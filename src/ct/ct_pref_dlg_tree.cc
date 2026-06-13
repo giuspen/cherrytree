@@ -149,11 +149,14 @@ Gtk::Widget* CtPrefDlg::build_tab_tree()
     checkbutton_tree_click_focus_text->set_active(_pConfig->treeClickFocusText);
     auto checkbutton_tree_click_expand = Gtk::manage(new Gtk::CheckButton{_("Expand Node at Mouse Click")});
     checkbutton_tree_click_expand->set_active(_pConfig->treeClickExpand);
+    auto checkbutton_multi_node_titles = Gtk::manage(new Gtk::CheckButton{_("Show Node Titles in Multi-Node Selection")});
+    checkbutton_multi_node_titles->set_active(_pConfig->multiNodeShowTitles);
 
     add_to_box(vbox_misc_tree, *hbox_tree_nodes_names_width);
     add_to_box(vbox_misc_tree, *checkbutton_tree_right_side);
     add_to_box(vbox_misc_tree, *checkbutton_tree_click_focus_text);
     add_to_box(vbox_misc_tree, *checkbutton_tree_click_expand);
+    add_to_box(vbox_misc_tree, *checkbutton_multi_node_titles);
     Gtk::Frame* frame_misc_tree = new_managed_frame_with_align(_("Miscellaneous"), vbox_misc_tree);
 
     auto pMainBox = Gtk::manage(new Gtk::Box{
@@ -189,6 +192,10 @@ Gtk::Widget* CtPrefDlg::build_tab_tree()
     });
     checkbutton_tree_click_expand->signal_toggled().connect([this, checkbutton_tree_click_expand](){
         _pConfig->treeClickExpand = checkbutton_tree_click_expand->get_active();
+    });
+    checkbutton_multi_node_titles->signal_toggled().connect([this, checkbutton_multi_node_titles](){
+        _pConfig->multiNodeShowTitles = checkbutton_multi_node_titles->get_active();
+        apply_for_each_window([](CtMainWin* win) { win->refresh_multi_node_editor(); });
     });
 
     radiobutton_node_icon_cherry->signal_toggled().connect([this, radiobutton_node_icon_cherry](){

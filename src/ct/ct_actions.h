@@ -122,6 +122,7 @@ public:
 
 private:
     // helpers for tree actions
+    CtTreeIter _tree_cursor_iter() { return _pCtMainWin->tree_cursor_iter(); }
     Gtk::TreeModel::iterator _node_add(const CtDuplicateShared duplicate_shared,
                    const bool add_as_child,
                    const CtTreeIter* pCtTreeIterFrom = nullptr,
@@ -160,12 +161,12 @@ public:
     gint64 node_duplicate_cli(gint64 source_node_id, const Glib::ustring* pNewName);
     void node_duplicate() {
         if (not _is_there_selected_node_or_error()) return;
-        CtTreeIter treeIter = _pCtMainWin->curr_tree_iter();
+        CtTreeIter treeIter = _tree_cursor_iter();
         _node_add(CtDuplicateShared::Duplicate, false/*add_as_child*/, &treeIter, _pCtMainWin);
     }
     void node_make_shared() {
         if (not _is_there_selected_node_or_error()) return;
-        CtTreeIter treeIter = _pCtMainWin->curr_tree_iter();
+        CtTreeIter treeIter = _tree_cursor_iter();
         _node_add(CtDuplicateShared::Shared, false/*add_as_child*/, &treeIter, _pCtMainWin);
     }
     void node_child_add() {
