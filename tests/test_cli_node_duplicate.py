@@ -34,6 +34,28 @@ def main(executable, fixture):
                 check=False,
             )
 
+        # Verify short option -i works equivalently to --node-id
+        short_opt = run(document, "-i", source_id, "--duplicate")
+        check(short_opt.returncode == 0, f"Duplicate with -i failed: {short_opt.stderr.strip()}")
+        check(re.fullmatch(r"[1-9][0-9]*\n", short_opt.stdout) is not None,
+              f"Expected numeric ID for -i duplicate; got {short_opt.stdout!r}")
+
+        # Verify unencrypted CTD (XML) duplication
+        ctd_fixture = fixture.with_suffix(".ctd")
+        if ctd_fixture.is_file():
+            ctd_document = temp / "test.ctd"
+            shutil.copyfile(ctd_fixture, ctd_document)
+            ctd_dup = run(ctd_document, "-i", "4", "--duplicate")
+            check(ctd_dup.returncode == 0, f"CTD duplicate failed: {ctd_dup.stderr.strip()}")
+            check(re.fullmatch(r"[1-9][0-9]*\n", ctd_dup.stdout) is not None,
+                  f"Expected numeric ID for CTD duplicate; got {ctd_dup.stdout!r}")
+
+        # Verify encrypted document (CTX) is rejected
+        ctx_fixture = fixture.with_suffix(".ctx")
+        if ctx_fixture.is_file():
+            ctx_res = run(ctx_fixture, "-i", "1", "--duplicate")
+            check(ctx_res.returncode == 2, "Encrypted CTX document must be rejected with status 2")
+
         with sqlite3.connect(document) as db:
             row = db.execute("""
                 SELECT n.node_id, n.txt, n.syntax
@@ -65,6 +87,28 @@ def main(executable, fixture):
               f"Expected only a numeric ID on stdout; got {created.stdout!r}")
         new_id = int(created.stdout.strip())
         check(new_id != source_id, "Duplicate returned the original node ID")
+
+        # Verify short option -i works equivalently to --node-id
+        short_opt = run(document, "-i", source_id, "--duplicate")
+        check(short_opt.returncode == 0, f"Duplicate with -i failed: {short_opt.stderr.strip()}")
+        check(re.fullmatch(r"[1-9][0-9]*\n", short_opt.stdout) is not None,
+              f"Expected numeric ID for -i duplicate; got {short_opt.stdout!r}")
+
+        # Verify unencrypted CTD (XML) duplication
+        ctd_fixture = fixture.with_suffix(".ctd")
+        if ctd_fixture.is_file():
+            ctd_document = temp / "test.ctd"
+            shutil.copyfile(ctd_fixture, ctd_document)
+            ctd_dup = run(ctd_document, "-i", "4", "--duplicate")
+            check(ctd_dup.returncode == 0, f"CTD duplicate failed: {ctd_dup.stderr.strip()}")
+            check(re.fullmatch(r"[1-9][0-9]*\n", ctd_dup.stdout) is not None,
+                  f"Expected numeric ID for CTD duplicate; got {ctd_dup.stdout!r}")
+
+        # Verify encrypted document (CTX) is rejected
+        ctx_fixture = fixture.with_suffix(".ctx")
+        if ctx_fixture.is_file():
+            ctx_res = run(ctx_fixture, "-i", "1", "--duplicate")
+            check(ctx_res.returncode == 2, "Encrypted CTX document must be rejected with status 2")
 
         with sqlite3.connect(document) as db:
             new_row = db.execute("SELECT name, txt, syntax FROM node WHERE node_id = ?", (new_id,)).fetchone()

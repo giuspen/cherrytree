@@ -402,19 +402,23 @@ int CtApp::on_command_line(const Glib::RefPtr<Gio::ApplicationCommandLine>& comm
         if (argc == 2) file = command_line->create_file_for_arg(argv[1]);
         g_strfreev(argv);
         if (not file) {
-            command_line->printerr("Specify exactly one CherryTree .ctb document\n");
+            command_line->printerr("Specify exactly one CherryTree document\n");
             return 2;
         }
 
-        // Initially limit the write operation to unencrypted SQLite documents:
+        // Support unencrypted documents (.ctb, .ctd, or multifile directory):
         // encrypted saves can finish asynchronously after save() returns.
         std::string path;
         try {
             path = fs::canonical(file->get_path()).string();
-            if (not fs::is_regular_file(path) or
-                fs::get_doc_type_from_file_ext(path) != CtDocType::SQLite or
-                fs::path(path).extension() != ".ctb") {
-                command_line->printerr("This CLI operation currently supports only unencrypted .ctb files\n");
+            const CtDocType doc_type = fs::is_directory(path) ? CtDocType::MultiFile : fs::get_doc_type_from_file_ext(path);
+            const CtDocEncrypt doc_encrypt = fs::is_directory(path) ? CtDocEncrypt::False : fs::get_doc_encrypt_from_file_ext(path);
+            if (CtDocEncrypt::True == doc_encrypt) {
+                command_line->printerr("This CLI operation currently supports only unencrypted documents\n");
+                return 2;
+            }
+            if (CtDocType::None == doc_type or (not fs::is_directory(path) and not fs::is_regular_file(path))) {
+                command_line->printerr("Unsupported document format. Specify an unencrypted CherryTree document (.ctb, .ctd, or directory)\n");
                 return 2;
             }
         }
@@ -856,7 +860,7 @@ void CtApp::_add_main_option_entries()
 {
 #if GTKMM_MAJOR_VERSION >= 4
     add_main_option_entry(Gio::Application::OptionType::BOOL,     "version",            'V', _("Print CherryTree version"));
-    add_main_option_entry(Gio::Application::OptionType::STRING,   "node-id",            0,   _("Numeric node ID to focus or duplicate"));
+    add_main_option_entry(Gio::Application::OptionType::STRING,   "node-id",            'i', _("Numeric node ID to focus or duplicate"));
     add_main_option_entry(Gio::Application::OptionType::BOOL,     "duplicate",          0,   _("Duplicate the node selected by --node-id"));
     add_main_option_entry(Gio::Application::OptionType::STRING,   "name",               0,   _("Name of duplicated node (optional)"));
     add_main_option_entry(Gio::Application::OptionType::STRING,   "node",               'n', _("Node name to focus"));
@@ -871,7 +875,7 @@ void CtApp::_add_main_option_entries()
     add_main_option_entry(Gio::Application::OptionType::BOOL,     "secondary_session",  'S', _("Run in secondary session, independent from main session"));
 #else
     add_main_option_entry(Gio::Application::OPTION_TYPE_BOOL,     "version",            'V', _("Print CherryTree version"));
-    add_main_option_entry(Gio::Application::OPTION_TYPE_STRING,   "node-id",            0,   _("Numeric node ID to focus or duplicate"));
+    add_main_option_entry(Gio::Application::OPTION_TYPE_STRING,   "node-id",            'i', _("Numeric node ID to focus or duplicate"));
     add_main_option_entry(Gio::Application::OPTION_TYPE_BOOL,     "duplicate",          0,   _("Duplicate the node selected by --node-id"));
     add_main_option_entry(Gio::Application::OPTION_TYPE_STRING,   "name",               0,   _("Name of duplicated node (optional)"));
     add_main_option_entry(Gio::Application::OPTION_TYPE_STRING,   "node",               'n', _("Node name to focus"));
