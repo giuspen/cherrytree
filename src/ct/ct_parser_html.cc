@@ -26,6 +26,7 @@
 #include "ct_misc_utils.h"
 #include "ct_const.h"
 #include "ct_storage_xml.h"
+#include "ct_filesystem.h"
 #include <cassert>
 
 //#define DEBUG_HTML_PARSING
@@ -623,46 +624,61 @@ void CtHtml2Xml::_insert_image(std::string img_path, std::string trailing_chars)
         spdlog::warn("failed to decode base64 image: {}", ex.what());
     }
 
-    // 2. trying to download
-    try {
-        std::string file_buffer = fs::download_file(img_path);
-        if (!file_buffer.empty()) {
-            Glib::RefPtr<Gdk::PixbufLoader> pixbuf_loader = Gdk::PixbufLoader::create();
-            pixbuf_loader->write((const guint8*)file_buffer.c_str(), file_buffer.size());
-            pixbuf_loader->close();
-            auto pixbuf = pixbuf_loader->get_pixbuf();
-            insert_image(pixbuf);
-            image_good = true;
+    // 2. trying to download (only for http/https URLs and if not already decoded)
+    if (!image_good && (str::startswith(img_path, "http://") || str::startswith(img_path, "https://"))) {
+        try {
+            std::string file_buffer = fs::download_file(img_path);
+            if (!file_buffer.empty()) {
+                Glib::RefPtr<Gdk::PixbufLoader> pixbuf_loader = Gdk::PixbufLoader::create();
+                pixbuf_loader->write((const guint8*)file_buffer.c_str(), file_buffer.size());
+                pixbuf_loader->close();
+                auto pixbuf = pixbuf_loader->get_pixbuf();
+                insert_image(pixbuf);
+                image_good = true;
+            }
+            else {
+                spdlog::warn("downloaded image payload is empty for '{}'", img_path);
+            }
         }
-        else {
-            spdlog::warn("downloaded image payload is empty for '{}'", img_path);
+        catch (const Glib::Error& ex) {
+            spdlog::warn("failed to decode downloaded image '{}': {}", img_path, ex.what().raw());
         }
-    }
-    catch (const Glib::Error& ex) {
-        spdlog::warn("failed to decode downloaded image '{}': {}", img_path, ex.what().raw());
-    }
-    catch (const std::exception& ex) {
-        spdlog::warn("failed to decode downloaded image '{}': {}", img_path, ex.what());
+        catch (const std::exception& ex) {
+            spdlog::warn("failed to decode downloaded image '{}': {}", img_path, ex.what());
+        }
     }
 
-    // 3. trying to load from disk
-    try {
-        if (!image_good) {
-            std::string local_image = Glib::build_filename(_local_dir, img_path);
-            if (Glib::file_test(local_image, Glib::FILE_TEST_IS_REGULAR)) {
-                Glib::RefPtr<Gdk::Pixbuf> pixbuf = Gdk::Pixbuf::create_from_file(local_image);
-                if (pixbuf) {
-                    insert_image(pixbuf);
-                    image_good = true;
+    // 3. trying to load from disk (only during file import where _local_dir is set)
+    if (!image_good && !_local_dir.empty()) {
+        try {
+            // Only allow strictly descending relative paths within _local_dir:
+            // - No URI schemes or drive letters (no ':')
+            // - No absolute paths or UNC paths (cannot start with '/' or '\')
+            // - No directory traversal (cannot contain '..')
+            // - No home dir shorthand (cannot start with '~')
+            if (img_path.find(':') == std::string::npos &&
+                img_path.find("..") == std::string::npos &&
+                !img_path.empty() &&
+                img_path.front() != '/' &&
+                img_path.front() != '\\' &&
+                img_path.front() != '~')
+            {
+                const std::string local_image = Glib::build_filename(_local_dir, img_path);
+                if (Glib::file_test(local_image, Glib::FILE_TEST_IS_REGULAR)) {
+                    Glib::RefPtr<Gdk::Pixbuf> pixbuf = Gdk::Pixbuf::create_from_file(local_image);
+                    if (pixbuf) {
+                        insert_image(pixbuf);
+                        image_good = true;
+                    }
                 }
             }
         }
-    }
-    catch (const Glib::Error& ex) {
-        spdlog::warn("failed to load image from disk '{}': {}", img_path, ex.what().raw());
-    }
-    catch (const std::exception& ex) {
-        spdlog::warn("failed to load image from disk '{}': {}", img_path, ex.what());
+        catch (const Glib::Error& ex) {
+            spdlog::warn("failed to load image from disk '{}': {}", img_path, ex.what().raw());
+        }
+        catch (const std::exception& ex) {
+            spdlog::warn("failed to load image from disk '{}': {}", img_path, ex.what());
+        }
     }
 
     if (image_good) {

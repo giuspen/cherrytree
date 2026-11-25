@@ -22,6 +22,7 @@
  */
 
 #include "ct_imports.h"
+#include "ct_parser.h"
 #include "ct_config.h"
 #include "ct_filesystem.h"
 #include "tests_common.h"
@@ -73,4 +74,31 @@ TEST(ImportsGroup, TomboyEmptyTagDoesNotCrash)
     if (importedNode) {
       ASSERT_STREQ("Harmless Meeting Note", importedNode->node_name.c_str());
     }
+}
+
+TEST(ImportsGroup, HtmlImageFileProtocolAndTraversalBlocked)
+{
+    Glib::init();
+
+    // 1. Test clipboard paste scenario (_local_dir is empty)
+    // Local files (file:// or plain local paths) must NOT be embedded.
+    CtHtml2Xml parserClipboard{CtConfig::GetCtConfig()};
+    const std::string htmlClipboard = "<html><body>"
+                                      "<img src=\"file:///" + UT::testImagePng + "\">"
+                                      "<img src=\"" + UT::testImagePng + "\">"
+                                      "</body></html>";
+    parserClipboard.feed(htmlClipboard);
+    EXPECT_EQ(parserClipboard.to_string().find("encoded_png"), std::string::npos);
+
+    // 2. Test import scenario with path traversal outside _local_dir
+    const fs::path subDir = fs::path{UT::unitTestsDataDir} / "sub_test_dir";
+    CtHtml2Xml parserTraversal{CtConfig::GetCtConfig()};
+    parserTraversal.set_local_dir(subDir.string());
+    // ../testimage.png traverses outside _local_dir, absolute path is also rejected
+    const std::string htmlTraversal = "<html><body>"
+                                      "<img src=\"../testimage.png\">"
+                                      "<img src=\"" + UT::testImagePng + "\">"
+                                      "</body></html>";
+    parserTraversal.feed(htmlTraversal);
+    EXPECT_EQ(parserTraversal.to_string().find("encoded_png"), std::string::npos);
 }

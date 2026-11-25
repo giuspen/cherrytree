@@ -626,6 +626,13 @@ std::string download_file(const std::string& filepath)
     CURL* pCurlHandle = curl_easy_init();
 
     curl_easy_setopt(pCurlHandle, CURLOPT_URL, filepath.c_str());
+#if LIBCURL_VERSION_NUM >= 0x075500 // 7.85.0+
+    curl_easy_setopt(pCurlHandle, CURLOPT_PROTOCOLS_STR, "http,https");
+    curl_easy_setopt(pCurlHandle, CURLOPT_REDIR_PROTOCOLS_STR, "http,https");
+#else
+    curl_easy_setopt(pCurlHandle, CURLOPT_PROTOCOLS, CURLPROTO_HTTP | CURLPROTO_HTTPS);
+    curl_easy_setopt(pCurlHandle, CURLOPT_REDIR_PROTOCOLS, CURLPROTO_HTTP | CURLPROTO_HTTPS);
+#endif
     if (not pCtConfig->proxyUrlColonPort.empty()) {
         curl_easy_setopt(pCurlHandle, CURLOPT_PROXY, pCtConfig->proxyUrlColonPort.c_str());
         if (not pCtConfig->proxyUsername.empty()) {
