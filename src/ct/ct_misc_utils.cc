@@ -1025,6 +1025,29 @@ gint64 CtStrUtil::gint64_from_gstring(const gchar* inGstring, bool hexPrefix)
     return retVal;
 }
 
+int CtStrUtil::stoi_or_default(const std::string& inStr, int defaultVal)
+{
+    const gint64 val = stoll_or_default(inStr, static_cast<gint64>(defaultVal));
+    if (val < std::numeric_limits<int>::min() or val > std::numeric_limits<int>::max()) {
+        return defaultVal;
+    }
+    return static_cast<int>(val);
+}
+
+gint64 CtStrUtil::stoll_or_default(const std::string& inStr, gint64 defaultVal)
+{
+    if (inStr.empty()) {
+        return defaultVal;
+    }
+    errno = 0;
+    char* endptr = nullptr;
+    const gint64 val = g_ascii_strtoll(inStr.c_str(), &endptr, 10);
+    if (errno == ERANGE or endptr == inStr.c_str()) {
+        return defaultVal;
+    }
+    return val;
+}
+
 guint32 CtStrUtil::guint32_from_hex_chars(const char* hexChars, guint8 numChars)
 {
     char hexstring[9];

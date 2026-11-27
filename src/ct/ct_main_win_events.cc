@@ -57,7 +57,7 @@ void CtMainWin::_on_treeview_cursor_changed()
     Glib::RefPtr<Gtk::TextBuffer> pTextBuffer = treeIter.get_node_text_buffer();
     if (not pTextBuffer) {
         CtDialogs::error_dialog(str::format(_("Failed to retrieve the content of the node '%s'"), treeIter.get_node_name().raw()), *this);
-        if (_prevTreeIter) {
+        if (_prevTreeIter and _prevTreeIter.get_node_id() != nodeId and _prevTreeIter.get_node_buffer_already_loaded()) {
             _uCtTreeview->set_cursor_safe(_prevTreeIter);
         }
         return;

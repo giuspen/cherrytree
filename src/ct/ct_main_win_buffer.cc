@@ -246,7 +246,8 @@ std::string CtMainWin::get_text_tag_name_exist_or_create(const std::string& prop
         bool identified{true};
         rTextTag = Gtk::TextTag::create(tagName);
         if (CtConst::TAG_INDENT == propertyName) {
-            rTextTag->property_left_margin() = CtConst::INDENT_MARGIN * std::stoi(propertyValue) + _pCtConfig->textMarginLeft;
+            const int indentVal = std::max(0, CtStrUtil::stoi_or_default(propertyValue, 0));
+            rTextTag->property_left_margin() = CtConst::INDENT_MARGIN * indentVal + _pCtConfig->textMarginLeft;
             rTextTag->property_indent() = 0;
         }
         else if (CtConst::TAG_WEIGHT == propertyName and CtConst::TAG_PROP_VAL_HEAVY == propertyValue) {

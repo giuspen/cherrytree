@@ -372,6 +372,9 @@ bool is_256sum(const Glib::ustring& in_string);
 
 gint64 gint64_from_gstring(const gchar* inGstring, bool hexPrefix=false);
 
+int stoi_or_default(const std::string& inStr, int defaultVal = 0);
+gint64 stoll_or_default(const std::string& inStr, gint64 defaultVal = 0);
+
 guint32 guint32_from_hex_chars(const char* hexChars, guint8 numChars);
 
 std::vector<int> gstring_split_to_int(const gchar* inStr, const gchar* delimiter, gint max_tokens=-1);

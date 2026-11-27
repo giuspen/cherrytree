@@ -152,6 +152,27 @@ TEST(MiscUtilsGroup, gint64_from_gstring)
     ASSERT_EQ(0x123f, CtStrUtil::gint64_from_gstring("123f", true));
 }
 
+TEST(MiscUtilsGroup, stoi_or_default)
+{
+    ASSERT_EQ(42, CtStrUtil::stoi_or_default("", 42));
+    ASSERT_EQ(42, CtStrUtil::stoi_or_default("xxx", 42));
+    ASSERT_EQ(42, CtStrUtil::stoi_or_default("99999999999999999999999", 42));
+    ASSERT_EQ(42, CtStrUtil::stoi_or_default("2147483648", 42));
+    ASSERT_EQ(42, CtStrUtil::stoi_or_default("-2147483649", 42));
+    ASSERT_EQ(1234, CtStrUtil::stoi_or_default("1234", 42));
+    ASSERT_EQ(-1234, CtStrUtil::stoi_or_default("-1234", 42));
+}
+
+TEST(MiscUtilsGroup, stoll_or_default)
+{
+    ASSERT_EQ(42, CtStrUtil::stoll_or_default("", 42));
+    ASSERT_EQ(42, CtStrUtil::stoll_or_default("yyy", 42));
+    ASSERT_EQ(42, CtStrUtil::stoll_or_default("99999999999999999999999", 42));
+    ASSERT_EQ(42, CtStrUtil::stoll_or_default("-99999999999999999999999", 42));
+    ASSERT_EQ(9223372036854775807LL, CtStrUtil::stoll_or_default("9223372036854775807", 42));
+    ASSERT_EQ(-1234567890123LL, CtStrUtil::stoll_or_default("-1234567890123", 42));
+}
+
 TEST(MiscUtilsGroup, guint32_from_hex_chars)
 {
     ASSERT_EQ(0xaf, CtStrUtil::guint32_from_hex_chars("aff", 2));

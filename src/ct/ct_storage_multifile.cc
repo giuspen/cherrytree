@@ -1,7 +1,7 @@
 /*
  * ct_storage_multifile.cc
  *
- * Copyright 2009-2025
+ * Copyright 2009-2026
  * Giuseppe Penone <giuspen@gmail.com>
  * Evgenii Gurianov <https://github.com/txe>
  *
@@ -729,12 +729,18 @@ Glib::RefPtr<Gtk::TextBuffer> CtStorageMultiFile::get_delayed_text_buffer(const 
         spdlog::error("!! {} node_id {}", __FUNCTION__, node_id);
         return Glib::RefPtr<Gtk::TextBuffer>{};
     }
-    std::shared_ptr<xmlpp::Document> node_buffer = _delayed_text_buffers[node_id];
-    auto xml_element = dynamic_cast<xmlpp::Element*>(node_buffer->get_root_node()->get_first_child());
-    const fs::path multifile_dir = _get_node_dirpath(_pCtMainWin->get_tree_store().get_node_from_node_id(node_id));
-    auto ret_buffer = CtStorageXmlHelper{_pCtMainWin}.create_buffer_and_widgets_from_xml(xml_element, syntax, widgets, nullptr, -1, multifile_dir.string());
-    if (ret_buffer) {
-        _delayed_text_buffers.erase(node_id);
+    try {
+        std::shared_ptr<xmlpp::Document> node_buffer = _delayed_text_buffers[node_id];
+        auto xml_element = dynamic_cast<xmlpp::Element*>(node_buffer->get_root_node()->get_first_child());
+        const fs::path multifile_dir = _get_node_dirpath(_pCtMainWin->get_tree_store().get_node_from_node_id(node_id));
+        auto ret_buffer = CtStorageXmlHelper{_pCtMainWin}.create_buffer_and_widgets_from_xml(xml_element, syntax, widgets, nullptr, -1, multifile_dir.string());
+        if (ret_buffer) {
+            _delayed_text_buffers.erase(node_id);
+        }
+        return ret_buffer;
     }
-    return ret_buffer;
+    catch (const std::exception& e) {
+        spdlog::error("!! {} node_id {}: {}", __FUNCTION__, node_id, e.what());
+        return Glib::RefPtr<Gtk::TextBuffer>{};
+    }
 }
