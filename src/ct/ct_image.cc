@@ -527,12 +527,14 @@ static const char* get_dvipng_bin_cmd()
     return dvipng_bin_cmd;
 }
 
-/*static*/bool CtImageLatex::_is_latex_text_safe(const Glib::ustring& latexText)
+/*static*/bool CtImageLatex::isLatexTextSafe(const Glib::ustring& latexText)
 {
     // https://github.com/giuspen/cherrytree/issues/2846
     // Block LaTeX commands that allow arbitrary file-system reads/writes.
     // The -safer flag passed to latex is not reliable across all TeX distributions;
-    // this in-process check is the primary defence.
+    // this in-process check is also not a substitute for an OS-level sandbox.
+    // Macro expansion can construct blocked commands, so expansion primitives and
+    // file-I/O primitives must be rejected as well as their literal command names.
 
     // Commands that are always dangerous in this context:
     //   \verbatiminput  - reads a file verbatim (verbatim package)
@@ -540,13 +542,12 @@ static const char* get_dvipng_bin_cmd()
     //   \openin         - TeX primitive: opens a file handle for reading
     //   \openout        - TeX primitive: opens a file handle for writing
     static const std::regex re_blocked{
-        R"(\\verbatiminput|\\lstinputlisting|\\openin|\\openout)"
+        R"(\\(?:verbatiminput|lstinputlisting|openin|openout|closein|closeout|newread|newwrite|read|readline|write|immediate|csname|endcsname|expandafter|noexpand|lowercase|uppercase|catcode|makeatletter|makeatother|let|def|gdef|xdef|edef|meaning|scantokens|@@input|@@include)\b)"
     };
 
-    // \input / \include / \InputIfFileExists with absolute or traversal paths:
-    //   /path, ~path, ../path, ..\ path, C:\path, C:/path
-    static const std::regex re_input_unsafe{
-        R"(\\(?:input|include|InputIfFileExists)\s*\{\s*(?:/|~|\.\.[/\\]|[A-Za-z]:))"
+    // \input and \include accept both braced and unbraced filenames.
+    static const std::regex re_input_blocked{
+        R"(\\(?:input|include|InputIfFileExists)\b)"
     };
 
     const std::string text{latexText};
@@ -554,8 +555,8 @@ static const char* get_dvipng_bin_cmd()
         spdlog::warn("LaTeX content blocked: contains dangerous file I/O command");
         return false;
     }
-    if (std::regex_search(text, re_input_unsafe)) {
-        spdlog::warn("LaTeX content blocked: \\input/\\include with absolute or traversal path");
+    if (std::regex_search(text, re_input_blocked)) {
+        spdlog::warn("LaTeX content blocked: file input/include command");
         return false;
     }
     return true;
@@ -572,7 +573,7 @@ static const char* get_dvipng_bin_cmd()
         return Glib::RefPtr<Gdk::Pixbuf>{};
         #endif
     }
-    if (not _is_latex_text_safe(latexText)) {
+    if (not isLatexTextSafe(latexText)) {
         // blocked: dangerous file I/O commands detected
         return pCtMainWin->get_icon_theme()->load_icon("ct_warning", 48);
     }
@@ -720,7 +721,7 @@ static const char* get_dvipng_bin_cmd()
 
 /*static*/Glib::ustring CtImageLatex::getRenderingErrorMessage(const Glib::ustring* pLatexText)
 {
-    if (pLatexText and not _is_latex_text_safe(*pLatexText)) {
+    if (pLatexText and not isLatexTextSafe(*pLatexText)) {
         return Glib::ustring{"<b><span foreground=\"red\">"} +
                _("LaTeX rendering was blocked for security reasons") +
                Glib::ustring{"</span></b>\n"} +

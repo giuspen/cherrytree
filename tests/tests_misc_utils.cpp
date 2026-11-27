@@ -24,9 +24,26 @@
 #include "ct_misc_utils.h"
 #include "ct_const.h"
 #include "ct_filesystem.h"
+#include "ct_image.h"
 #include "tests_common.h"
 #include <cstdint>
 #include <thread>
+
+TEST(MiscUtilsGroup, latex_file_io_bypass_filter)
+{
+    ASSERT_FALSE(CtImageLatex::isLatexTextSafe(
+        "\\csname verbatiminput\\endcsname{C:/Windows/win.ini}"));
+    ASSERT_FALSE(CtImageLatex::isLatexTextSafe(
+        "\\lowercase{\\def\\foo{\\input{/etc/passwd}}}"));
+    ASSERT_FALSE(CtImageLatex::isLatexTextSafe(
+        "\\input /etc/passwd"));
+    ASSERT_FALSE(CtImageLatex::isLatexTextSafe(
+        "\\newread\\fh\\openin\\fh=C:/Windows/win.ini"));
+    ASSERT_FALSE(CtImageLatex::isLatexTextSafe(
+        "\\@@input C:/Windows/win.ini"));
+    ASSERT_TRUE(CtImageLatex::isLatexTextSafe(
+        "\\documentclass{article}\\begin{document}$a^2+b^2=c^2$\\end{document}"));
+}
 
 TEST(MiscUtilsGroup, get_encoding)
 {
