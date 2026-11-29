@@ -345,7 +345,9 @@ private:
     static const std::set<std::string> HTML_A_TAGS;
 
 public:
-    CtHtml2Xml(CtConfig* config);
+    CtHtml2Xml(CtConfig* config,
+               std::string image_referrer = "",
+               bool use_image_origin_as_referrer = false);
 
 public:
     // virtuals of CtHtmlParser
@@ -383,6 +385,8 @@ private:
     CtConfig* const       _pCtConfig;
     CtStatusBar*          _status_bar{nullptr};
     std::string           _local_dir;
+    std::string           _image_referrer;
+    bool                  _use_image_origin_as_referrer{false};
 
     // releated to parsing html
     ParserState           _state;

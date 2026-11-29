@@ -847,12 +847,14 @@ void CtClipboard::on_received_to_html(const Gtk::SelectionData& selection_data, 
     std::string html_content = selection_data.get_text(); // returns UTF-8 string if text type recognised and could be converted to UTF-8; empty otherwise
     if (html_content.empty()) {
         html_content = selection_data.get_data_as_string();
+    }
+
+    std::string source_url;
+    if (not html_content.empty()) {
 #ifdef _WIN32
-        if (not html_content.empty())
-            html_content = Win32HtmlFormat().convert_from_ms_clipboard(html_content);
+        html_content = Win32HtmlFormat().convert_from_ms_clipboard(html_content, &source_url);
 #else
-        if (not html_content.empty())
-            CtStrUtil::convert_if_not_utf8(html_content, false/*sanitise*/);
+        CtStrUtil::convert_if_not_utf8(html_content, false/*sanitise*/);
 #endif
     }
 
@@ -879,7 +881,7 @@ void CtClipboard::on_received_to_html(const Gtk::SelectionData& selection_data, 
     html_content = str::sanitize_bad_symbols(html_content);
 
     try {
-        CtHtml2Xml parser(_pCtMainWin->get_ct_config());
+        CtHtml2Xml parser(_pCtMainWin->get_ct_config(), source_url, true);
         parser.feed(html_content);
         bool pasteHadWidgets{false};
         from_xml_string_to_buffer(pTextView->get_buffer(), parser.to_string(), &pasteHadWidgets);
@@ -1282,7 +1284,7 @@ std::string Win32HtmlFormat::encode(std::string html_in)
     return prefix + html;
 }
 
-Glib::ustring Win32HtmlFormat::convert_from_ms_clipboard(const Glib::ustring& html_in)
+Glib::ustring Win32HtmlFormat::convert_from_ms_clipboard(const Glib::ustring& html_in, std::string* source_url)
 {
     auto f_get_arg_value = [&](Glib::ustring arg_name) {
 #if GTKMM_MAJOR_VERSION < 4
@@ -1296,6 +1298,20 @@ Glib::ustring Win32HtmlFormat::convert_from_ms_clipboard(const Glib::ustring& ht
         }
         return std::atoi(match.fetch(1).c_str());
     };
+
+    if (source_url) {
+#if GTKMM_MAJOR_VERSION < 4
+        auto source_url_regex = Glib::Regex::create("(?im)^SourceURL\\s*:\\s*(.*?)$");
+#else
+        auto source_url_regex = Glib::Regex::create("SourceURL\\s*:\\s*(.*?)$", Glib::Regex::CompileFlags::CASELESS | Glib::Regex::CompileFlags::MULTILINE);
+#endif
+        Glib::MatchInfo match;
+        if (source_url_regex->match(html_in, match)) {
+            const auto candidate = str::trim(match.fetch(1));
+            if (str::startswith(candidate, "http://") || str::startswith(candidate, "https://"))
+                *source_url = candidate.raw();
+        }
+    }
 
     const int start = f_get_arg_value("StartHTML");
     const int end = f_get_arg_value("EndHTML");

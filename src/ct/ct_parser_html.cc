@@ -148,7 +148,12 @@ const std::set<std::string> CtHtml2Xml::HTML_A_TAGS{
     CtConst::TAG_PROP_VAL_H4, CtConst::TAG_PROP_VAL_H5, CtConst::TAG_PROP_VAL_H6,
     "span", "font"};
 
-CtHtml2Xml::CtHtml2Xml(CtConfig* config) : _pCtConfig{config}
+CtHtml2Xml::CtHtml2Xml(CtConfig* config,
+                       std::string image_referrer,
+                       bool use_image_origin_as_referrer)
+ : _pCtConfig{config}
+ , _image_referrer{std::move(image_referrer)}
+ , _use_image_origin_as_referrer{use_image_origin_as_referrer}
 {
 }
 
@@ -627,7 +632,7 @@ void CtHtml2Xml::_insert_image(std::string img_path, std::string trailing_chars)
     // 2. trying to download (only for http/https URLs and if not already decoded)
     if (!image_good && (str::startswith(img_path, "http://") || str::startswith(img_path, "https://"))) {
         try {
-            std::string file_buffer = fs::download_file(img_path);
+            std::string file_buffer = fs::download_file(img_path, _image_referrer, _use_image_origin_as_referrer);
             if (!file_buffer.empty()) {
                 Glib::RefPtr<Gdk::PixbufLoader> pixbuf_loader = Gdk::PixbufLoader::create();
                 pixbuf_loader->write((const guint8*)file_buffer.c_str(), file_buffer.size());

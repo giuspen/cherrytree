@@ -119,7 +119,9 @@ path get_cherrytree_config_styles_dirpath();
 path get_cherrytree_config_icons_dirpath();
 path get_cherrytree_config_user_style_filepath(const unsigned num);
 // Filepath is a url so not an fs::path
-std::string download_file(const std::string& filepath);
+std::string download_file(const std::string& filepath,
+                          const std::string& referer = "",
+                          bool use_image_origin_as_referer = false);
 
 /**
 * @class path

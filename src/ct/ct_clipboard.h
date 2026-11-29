@@ -1,7 +1,7 @@
 /*
  * ct_clipboard.h
  *
- * Copyright 2009-2025
+ * Copyright 2009-2026
  * Giuseppe Penone <giuspen@gmail.com>
  * Evgenii Gurianov <https://github.com/txe>
  *
@@ -137,5 +137,5 @@ class Win32HtmlFormat
 {
 public:
     std::string encode(std::string html_in);
-    Glib::ustring convert_from_ms_clipboard(const Glib::ustring& html_in);
+    Glib::ustring convert_from_ms_clipboard(const Glib::ustring& html_in, std::string* source_url = nullptr);
 };

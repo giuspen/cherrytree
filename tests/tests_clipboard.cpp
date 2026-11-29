@@ -41,5 +41,13 @@ TEST(ClipboardGroup, ms_clip_convert)
     std::string html = "<html></html>";
     std::string converted_2 = Win32HtmlFormat().convert_from_ms_clipboard(html);
     ASSERT_STREQ(html.c_str(), converted_2.c_str());
+
+    const std::string clipboard_with_source =
+        "Version:1.0\r\nStartHTML:-1\r\nEndHTML:-1\r\n"
+        "SourceURL:https://www.gndown.com/7358.html\r\n"
+        "<html></html>";
+    std::string source_url;
+    Win32HtmlFormat().convert_from_ms_clipboard(clipboard_with_source, &source_url);
+    ASSERT_STREQ("https://www.gndown.com/7358.html", source_url.c_str());
 #endif
 }

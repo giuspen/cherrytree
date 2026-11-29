@@ -604,8 +604,26 @@ fs::path get_cherrytree_config_user_style_filepath(const unsigned num)
     return fs::canonical(get_cherrytree_config_styles_dirpath() / ("user-style-" + std::to_string(num) + ".xml"));
 }
 
-std::string download_file(const std::string& filepath)
+std::string download_file(const std::string& filepath,
+                          const std::string& referer,
+                          bool use_image_origin_as_referer)
 {
+    const auto get_http_origin = [](const std::string& url) {
+        const auto scheme_end = url.find("://");
+        if (scheme_end == std::string::npos) return std::string{};
+
+        const auto scheme = Glib::ustring{url.substr(0, scheme_end)}.lowercase().raw();
+        if (scheme != "http" && scheme != "https") return std::string{};
+
+        const auto authority_start = scheme_end + 3;
+        const auto authority_end = url.find_first_of("/?#", authority_start);
+        const auto authority = url.substr(authority_start, authority_end - authority_start);
+        if (authority.empty() || authority.find_first_of("@\\ \t\r\n") != std::string::npos)
+            return std::string{};
+
+        return scheme + "://" + Glib::ustring{authority}.lowercase().raw();
+    };
+
     struct local {
         static size_t write_memory_callback(void *contents, size_t size, size_t nmemb, void *userp)
         {
@@ -625,13 +643,10 @@ std::string download_file(const std::string& filepath)
     curl_global_init(CURL_GLOBAL_ALL);
     CURL* pCurlHandle = curl_easy_init();
 
-    curl_easy_setopt(pCurlHandle, CURLOPT_URL, filepath.c_str());
 #if LIBCURL_VERSION_NUM >= 0x075500 // 7.85.0+
     curl_easy_setopt(pCurlHandle, CURLOPT_PROTOCOLS_STR, "http,https");
-    curl_easy_setopt(pCurlHandle, CURLOPT_REDIR_PROTOCOLS_STR, "http,https");
 #else
     curl_easy_setopt(pCurlHandle, CURLOPT_PROTOCOLS, CURLPROTO_HTTP | CURLPROTO_HTTPS);
-    curl_easy_setopt(pCurlHandle, CURLOPT_REDIR_PROTOCOLS, CURLPROTO_HTTP | CURLPROTO_HTTPS);
 #endif
     if (not pCtConfig->proxyUrlColonPort.empty()) {
         curl_easy_setopt(pCurlHandle, CURLOPT_PROXY, pCtConfig->proxyUrlColonPort.c_str());
@@ -647,15 +662,58 @@ std::string download_file(const std::string& filepath)
     curl_easy_setopt(pCurlHandle, CURLOPT_CONNECTTIMEOUT, 5L);
     curl_easy_setopt(pCurlHandle, CURLOPT_TIMEOUT, 10L);
     curl_easy_setopt(pCurlHandle, CURLOPT_USERAGENT, "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36");
-    curl_easy_setopt(pCurlHandle, CURLOPT_FOLLOWLOCATION, 1L);
-    curl_easy_setopt(pCurlHandle, CURLOPT_MAXREDIRS, 5L);
+    curl_easy_setopt(pCurlHandle, CURLOPT_FOLLOWLOCATION, 0L);
     curl_easy_setopt(pCurlHandle, CURLOPT_FAILONERROR, 1L);
-    const CURLcode res = curl_easy_perform(pCurlHandle);
+
+    const std::string requested_origin = get_http_origin(filepath);
+    std::string effective_referer = referer;
+    const bool source_referer_matches = not referer.empty() &&
+        referer.find_first_of("\r\n") == std::string::npos &&
+        not requested_origin.empty() &&
+        requested_origin == get_http_origin(referer);
+    // Clipboard formats without a source URL get only the image origin as referrer.
+    if (not source_referer_matches && use_image_origin_as_referer && not requested_origin.empty())
+        effective_referer = requested_origin + "/";
+    const bool use_referer = not requested_origin.empty() &&
+        (source_referer_matches || use_image_origin_as_referer);
+    std::string current_url = filepath;
+    CURLcode res = CURLE_OK;
     long http_code = 0;
-    curl_easy_getinfo(pCurlHandle, CURLINFO_RESPONSE_CODE, &http_code);
+    bool redirect_error = false;
+    unsigned int redirects_followed = 0;
+    while (true) {
+        buffer.clear();
+        curl_easy_setopt(pCurlHandle, CURLOPT_URL, current_url.c_str());
+        curl_easy_setopt(pCurlHandle, CURLOPT_REFERER,
+                         use_referer && get_http_origin(current_url) == requested_origin ? effective_referer.c_str() : nullptr);
+        res = curl_easy_perform(pCurlHandle);
+        curl_easy_getinfo(pCurlHandle, CURLINFO_RESPONSE_CODE, &http_code);
+        if (res != CURLE_OK || http_code < 300 || http_code >= 400)
+            break;
+
+        if (redirects_followed >= 5) {
+            res = CURLE_TOO_MANY_REDIRECTS;
+            break;
+        }
+
+        char* redirect_url = nullptr;
+        curl_easy_getinfo(pCurlHandle, CURLINFO_REDIRECT_URL, &redirect_url);
+        if (not redirect_url || get_http_origin(redirect_url).empty()) {
+            redirect_error = true;
+            break;
+        }
+
+        current_url = redirect_url;
+        ++redirects_followed;
+    }
+
     curl_easy_cleanup(pCurlHandle);
     curl_global_cleanup();
 
+    if (redirect_error) {
+        spdlog::error("fs::download_file: refusing redirect without a valid HTTP(S) Location (HTTP {})", http_code);
+        return "";
+    }
     if (res != CURLE_OK) {
         spdlog::error("fs::download_file: curl_easy_perform() failed, {} (HTTP {})", curl_easy_strerror(res), http_code);
         return "";
