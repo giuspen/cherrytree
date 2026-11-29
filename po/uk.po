@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CherryTree\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-03 19:59+0000\n"
+"POT-Creation-Date: 2026-11-29 10:08+0000\n"
 "PO-Revision-Date: 2025-12-20 19:43+0000\n"
 "Last-Translator: Giuseppe Penone <giuspen@gmail.com>\n"
 "Language-Team: Ukrainian <kovtunos@yandex.ru>\n"
@@ -318,8 +318,17 @@ msgstr "Розмір іконок панелі інструментів міні
 msgid "Print CherryTree version"
 msgstr "Показати версію CherryTree"
 
-msgid "Node name to focus"
-msgstr "Назва гілки для фокуса"
+msgid "Numeric node ID to select"
+msgstr "Числовий ідентифікатор гілки для вибору"
+
+msgid "Duplicate the selected node"
+msgstr "Дублювати вибрану гілку"
+
+msgid "Name of duplicated node (optional)"
+msgstr "Назва дубльованої гілки (необов’язково)"
+
+msgid "Node name to select"
+msgstr "Назва гілки для вибору"
 
 msgid "Anchor name to scroll to in node"
 msgstr "Назва якоря, до якого прокрутити у гілці"

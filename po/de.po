@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: svn_cherrytree 0.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-03 19:59+0000\n"
+"POT-Creation-Date: 2026-11-29 10:08+0000\n"
 "PO-Revision-Date: 2025-12-09 00:14+0100\n"
 "Last-Translator: Mr. Update\n"
 "Language-Team: German\n"
@@ -327,8 +327,17 @@ msgstr "Minimale Icongröße ist bereits erreicht."
 msgid "Print CherryTree version"
 msgstr "CherryTree-Version anzeigen"
 
-msgid "Node name to focus"
-msgstr "Knotennamen fokussieren"
+msgid "Numeric node ID to select"
+msgstr "Numerische ID des auszuwählenden Knotens"
+
+msgid "Duplicate the selected node"
+msgstr "Ausgewählten Knoten duplizieren"
+
+msgid "Name of duplicated node (optional)"
+msgstr "Name des duplizierten Knotens (optional)"
+
+msgid "Node name to select"
+msgstr "Name des auszuwählenden Knotens"
 
 msgid "Anchor name to scroll to in node"
 msgstr "Anker im Knoten, zu dem positioniert werden soll"

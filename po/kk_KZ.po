@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CherryTree\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-03 19:59+0000\n"
+"POT-Creation-Date: 2026-11-29 10:08+0000\n"
 "PO-Revision-Date: 2025-02-09 21:45+0500\n"
 "Last-Translator: Viktor Polyanskiy <camilot55@ya.ru>\n"
 "Language-Team: Kazakh<camilot55@yandex.ru>\n"
@@ -361,8 +361,17 @@ msgstr "Құрал-саймандар өлшем минималды"
 msgid "Print CherryTree version"
 msgstr "Мөр үшiн нобай"
 
-msgid "Node name to focus"
-msgstr "Есiм фокус үшiн тарал"
+msgid "Numeric node ID to select"
+msgstr "Таңдалатын тармақтың сандық идентификаторы"
+
+msgid "Duplicate the selected node"
+msgstr "Таңдалған тармақты қайталау"
+
+msgid "Name of duplicated node (optional)"
+msgstr "Көшірілетін тармақтың атауы (міндетті емес)"
+
+msgid "Node name to select"
+msgstr "Таңдалатын тармақтың атауы"
 
 msgid "Anchor name to scroll to in node"
 msgstr "Тармаққа жылжу үшін якорь атауы"

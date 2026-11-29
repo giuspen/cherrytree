@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CherryTree 0.30.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-03 19:59+0000\n"
+"POT-Creation-Date: 2026-11-29 10:08+0000\n"
 "PO-Revision-Date: 2025-09-01 10:16+0100\n"
 "Last-Translator: Rui Santos <eagle75pt@gmail.com>\n"
 "Language-Team: Portuguese\n"
@@ -322,8 +322,17 @@ msgstr "O tamanho dos ícones da barra de ferramentos já está no valor mínimo
 msgid "Print CherryTree version"
 msgstr "Mostrar versão CherryTree"
 
-msgid "Node name to focus"
-msgstr "Nome do nó para destacar"
+msgid "Numeric node ID to select"
+msgstr "ID numérico do nó a selecionar"
+
+msgid "Duplicate the selected node"
+msgstr "Duplicar o nó selecionado"
+
+msgid "Name of duplicated node (optional)"
+msgstr "Nome do nó duplicado (opcional)"
+
+msgid "Node name to select"
+msgstr "Nome do nó a selecionar"
 
 msgid "Anchor name to scroll to in node"
 msgstr "Nome da âncora para deslizar no nó"

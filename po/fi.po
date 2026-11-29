@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-03 19:59+0000\n"
+"POT-Creation-Date: 2026-11-29 10:08+0000\n"
 "PO-Revision-Date: 2022-04-06 16:25+0300\n"
 "Last-Translator: henri k <henrikau@posteo.net>\n"
 "Language-Team: Finnish\n"
@@ -321,8 +321,17 @@ msgstr "Työkalurivin ikonien koko on jo pienin mahdollinen."
 msgid "Print CherryTree version"
 msgstr "Tulosta CherryTree:n versio"
 
-msgid "Node name to focus"
-msgstr "Kohdistettavan solmun nimi"
+msgid "Numeric node ID to select"
+msgstr "Valittavan solmun numeerinen tunniste"
+
+msgid "Duplicate the selected node"
+msgstr "Monista valittu solmu"
+
+msgid "Name of duplicated node (optional)"
+msgstr "Monistettavan solmun nimi (valinnainen)"
+
+msgid "Node name to select"
+msgstr "Valittavan solmun nimi"
 
 msgid "Anchor name to scroll to in node"
 msgstr "Ankkurin nimi, johon vieritetään solmussa"

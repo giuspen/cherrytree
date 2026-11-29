@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-03 19:59+0000\n"
+"POT-Creation-Date: 2026-11-29 10:08+0000\n"
 "PO-Revision-Date: 2026-05-11 00:15+0400\n"
 "Last-Translator: Seda Stamboltsyan <sedastam@yandex.com>\n"
 "Language-Team: Armenian\n"
@@ -316,8 +316,17 @@ msgstr "Գործիքագոտու պատկերակներն արդեն իսկ նվ
 msgid "Print CherryTree version"
 msgstr "Տպել CherryTree-ի տարբերակը"
 
-msgid "Node name to focus"
-msgstr "Ճյուղի անունը՝ կիզակետված"
+msgid "Numeric node ID to select"
+msgstr "Ընտրվող հանգույցի թվային ID-ն"
+
+msgid "Duplicate the selected node"
+msgstr "Կրկնօրինակել ընտրված հանգույցը"
+
+msgid "Name of duplicated node (optional)"
+msgstr "Կրկնօրինակված հանգույցի անունը (ըստ ցանկության)"
+
+msgid "Node name to select"
+msgstr "Ընտրվող հանգույցի անունը"
 
 msgid "Anchor name to scroll to in node"
 msgstr "Խարսխի անունը՝ ճյուղում ոլորմամբ գտնելու"

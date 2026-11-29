@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-03 19:59+0000\n"
+"POT-Creation-Date: 2026-11-29 10:08+0000\n"
 "PO-Revision-Date: 2025-12-09 21:36+0300\n"
 "Last-Translator: Ferhat AYDIN <ferhataydin44@gmail.com>\n"
 "Language-Team: Turkish\n"
@@ -321,8 +321,17 @@ msgstr "Araç Çubuğu Simge Boyutu Zaten En Küçük Değerinde Seçili Durumda
 msgid "Print CherryTree version"
 msgstr "CherryTreeyi Sürümünü Yazdır"
 
-msgid "Node name to focus"
-msgstr "Odaklanacak Not Adı"
+msgid "Numeric node ID to select"
+msgstr "Seçilecek notun sayısal kimliği"
+
+msgid "Duplicate the selected node"
+msgstr "Seçili notu çoğalt"
+
+msgid "Name of duplicated node (optional)"
+msgstr "Çoğaltılan notun adı (isteğe bağlı)"
+
+msgid "Node name to select"
+msgstr "Seçilecek notun adı"
 
 msgid "Anchor name to scroll to in node"
 msgstr "Notta kaydırılacak bağlantı adı"

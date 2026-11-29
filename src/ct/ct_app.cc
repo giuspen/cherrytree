@@ -859,36 +859,31 @@ void CtApp::close_all_windows(const bool fromKillCallback)
 void CtApp::_add_main_option_entries()
 {
 #if GTKMM_MAJOR_VERSION >= 4
-    add_main_option_entry(Gio::Application::OptionType::BOOL,     "version",            'V', _("Print CherryTree version"));
-    add_main_option_entry(Gio::Application::OptionType::STRING,   "node-id",            'i', _("Numeric node ID to focus or duplicate"));
-    add_main_option_entry(Gio::Application::OptionType::BOOL,     "duplicate",          0,   _("Duplicate the node selected by --node-id"));
-    add_main_option_entry(Gio::Application::OptionType::STRING,   "name",               0,   _("Name of duplicated node (optional)"));
-    add_main_option_entry(Gio::Application::OptionType::STRING,   "node",               'n', _("Node name to focus"));
-    add_main_option_entry(Gio::Application::OptionType::STRING,   "anchor",             'a', _("Anchor name to scroll to in node"));
-    add_main_option_entry(Gio::Application::OptionType::FILENAME, "export_to_html_dir", 'x', _("Export to HTML at specified directory path"));
-    add_main_option_entry(Gio::Application::OptionType::FILENAME, "export_to_txt_dir",  't', _("Export to Text at specified directory path"));
-    add_main_option_entry(Gio::Application::OptionType::FILENAME, "export_to_pdf_dir",  'p', _("Export to PDF at specified directory path"));
-    add_main_option_entry(Gio::Application::OptionType::BOOL,     "export_overwrite",   'w', _("Overwrite if export path already exists"));
-    add_main_option_entry(Gio::Application::OptionType::BOOL,     "export_single_file", 's', _("Export to a single file (for HTML or TXT)"));
-    add_main_option_entry(Gio::Application::OptionType::STRING,   "password",           'P', _("Password to open document"));
-    add_main_option_entry(Gio::Application::OptionType::BOOL,     "new_window",         'N', _("Create a new window"));
-    add_main_option_entry(Gio::Application::OptionType::BOOL,     "secondary_session",  'S', _("Run in secondary session, independent from main session"));
+#define CT_OPTION_TYPE_BOOL     Gio::Application::OptionType::BOOL
+#define CT_OPTION_TYPE_STRING   Gio::Application::OptionType::STRING
+#define CT_OPTION_TYPE_FILENAME Gio::Application::OptionType::FILENAME
 #else
-    add_main_option_entry(Gio::Application::OPTION_TYPE_BOOL,     "version",            'V', _("Print CherryTree version"));
-    add_main_option_entry(Gio::Application::OPTION_TYPE_STRING,   "node-id",            'i', _("Numeric node ID to focus or duplicate"));
-    add_main_option_entry(Gio::Application::OPTION_TYPE_BOOL,     "duplicate",          0,   _("Duplicate the node selected by --node-id"));
-    add_main_option_entry(Gio::Application::OPTION_TYPE_STRING,   "name",               0,   _("Name of duplicated node (optional)"));
-    add_main_option_entry(Gio::Application::OPTION_TYPE_STRING,   "node",               'n', _("Node name to focus"));
-    add_main_option_entry(Gio::Application::OPTION_TYPE_STRING,   "anchor",             'a', _("Anchor name to scroll to in node"));
-    add_main_option_entry(Gio::Application::OPTION_TYPE_FILENAME, "export_to_html_dir", 'x', _("Export to HTML at specified directory path"));
-    add_main_option_entry(Gio::Application::OPTION_TYPE_FILENAME, "export_to_txt_dir",  't', _("Export to Text at specified directory path"));
-    add_main_option_entry(Gio::Application::OPTION_TYPE_FILENAME, "export_to_pdf_dir",  'p', _("Export to PDF at specified directory path"));
-    add_main_option_entry(Gio::Application::OPTION_TYPE_BOOL,     "export_overwrite",   'w', _("Overwrite if export path already exists"));
-    add_main_option_entry(Gio::Application::OPTION_TYPE_BOOL,     "export_single_file", 's', _("Export to a single file (for HTML or TXT)"));
-    add_main_option_entry(Gio::Application::OPTION_TYPE_STRING,   "password",           'P', _("Password to open document"));
-    add_main_option_entry(Gio::Application::OPTION_TYPE_BOOL,     "new_window",         'N', _("Create a new window"));
-    add_main_option_entry(Gio::Application::OPTION_TYPE_BOOL,     "secondary_session",  'S', _("Run in secondary session, independent from main session"));
+#define CT_OPTION_TYPE_BOOL     Gio::Application::OPTION_TYPE_BOOL
+#define CT_OPTION_TYPE_STRING   Gio::Application::OPTION_TYPE_STRING
+#define CT_OPTION_TYPE_FILENAME Gio::Application::OPTION_TYPE_FILENAME
 #endif
+    add_main_option_entry(CT_OPTION_TYPE_BOOL,     "version",            'V', _("Print CherryTree version"));
+    add_main_option_entry(CT_OPTION_TYPE_STRING,   "node-id",            'i', _("Numeric node ID to select"));
+    add_main_option_entry(CT_OPTION_TYPE_BOOL,     "duplicate",          0,   _("Duplicate the selected node"));
+    add_main_option_entry(CT_OPTION_TYPE_STRING,   "name",               0,   _("Name of duplicated node (optional)"));
+    add_main_option_entry(CT_OPTION_TYPE_STRING,   "node",               'n', _("Node name to select"));
+    add_main_option_entry(CT_OPTION_TYPE_STRING,   "anchor",             'a', _("Anchor name to scroll to in node"));
+    add_main_option_entry(CT_OPTION_TYPE_FILENAME, "export_to_html_dir", 'x', _("Export to HTML at specified directory path"));
+    add_main_option_entry(CT_OPTION_TYPE_FILENAME, "export_to_txt_dir",  't', _("Export to Text at specified directory path"));
+    add_main_option_entry(CT_OPTION_TYPE_FILENAME, "export_to_pdf_dir",  'p', _("Export to PDF at specified directory path"));
+    add_main_option_entry(CT_OPTION_TYPE_BOOL,     "export_overwrite",   'w', _("Overwrite if export path already exists"));
+    add_main_option_entry(CT_OPTION_TYPE_BOOL,     "export_single_file", 's', _("Export to a single file (for HTML or TXT)"));
+    add_main_option_entry(CT_OPTION_TYPE_STRING,   "password",           'P', _("Password to open document"));
+    add_main_option_entry(CT_OPTION_TYPE_BOOL,     "new_window",         'N', _("Create a new window"));
+    add_main_option_entry(CT_OPTION_TYPE_BOOL,     "secondary_session",  'S', _("Run in secondary session, independent from main session"));
+#undef CT_OPTION_TYPE_BOOL
+#undef CT_OPTION_TYPE_STRING
+#undef CT_OPTION_TYPE_FILENAME
 }
 
 void CtApp::_print_gresource_icons()

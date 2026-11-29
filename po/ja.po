@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-03 19:59+0000\n"
+"POT-Creation-Date: 2026-11-29 10:08+0000\n"
 "PO-Revision-Date: 2026-05-11 04:20+0900\n"
 "Last-Translator: Giuseppe Penone <giuspen@gmail.com>\n"
 "Language-Team: Japanese\n"
@@ -316,8 +316,17 @@ msgstr "ツールバー アイコンはすでに最小の大きさです。"
 msgid "Print CherryTree version"
 msgstr "CherryTreeのバージョンを印刷"
 
-msgid "Node name to focus"
-msgstr "ノード名のフォーカス"
+msgid "Numeric node ID to select"
+msgstr "選択するノードの数値ID"
+
+msgid "Duplicate the selected node"
+msgstr "選択したノードを複製"
+
+msgid "Name of duplicated node (optional)"
+msgstr "複製したノードの名前（任意）"
+
+msgid "Node name to select"
+msgstr "選択するノード名"
 
 msgid "Anchor name to scroll to in node"
 msgstr "ノード内でスクロールするアンカー名"

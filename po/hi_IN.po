@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-03 19:59+0000\n"
+"POT-Creation-Date: 2026-11-29 10:08+0000\n"
 "PO-Revision-Date: 2022-01-02 09:41+0530\n"
 "Last-Translator: giuspen <giuspen@gmail.com>\n"
 "Language-Team: Hindi <fedora-trans-hi@redhat.com>\n"
@@ -312,8 +312,17 @@ msgstr "टूलबार चिह्नों का आकार पहल�
 msgid "Print CherryTree version"
 msgstr "चेरी ट्री की संस्करण संख्या दिखाएं"
 
-msgid "Node name to focus"
-msgstr "नोड के नाम को फोकस करो"
+msgid "Numeric node ID to select"
+msgstr "चयन के लिए नोड की संख्यात्मक ID"
+
+msgid "Duplicate the selected node"
+msgstr "चयनित नोड की प्रतिलिपि बनाएँ"
+
+msgid "Name of duplicated node (optional)"
+msgstr "डुप्लिकेट किए गए नोड का नाम (वैकल्पिक)"
+
+msgid "Node name to select"
+msgstr "चयन के लिए नोड का नाम"
 
 msgid "Anchor name to scroll to in node"
 msgstr "नोड में स्क्रॉल करने के लिए एंकर नाम"

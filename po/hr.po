@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-03 19:59+0000\n"
+"POT-Creation-Date: 2026-11-29 10:08+0000\n"
 "PO-Revision-Date: 2024-03-05 12:52+0100\n"
 "Last-Translator: Giuseppe Penone <giuspen@gmail.com>\n"
 "Language-Team: Croatian\n"
@@ -324,8 +324,17 @@ msgstr "Veličina ikona alatne trake već je na minimalnoj vrijednosti."
 msgid "Print CherryTree version"
 msgstr "Prikaz verzije CherryTree"
 
-msgid "Node name to focus"
-msgstr "Naziv čvora na koji se želite fokusirati"
+msgid "Numeric node ID to select"
+msgstr "Numerički ID čvora za odabir"
+
+msgid "Duplicate the selected node"
+msgstr "Dupliciraj odabrani čvor"
+
+msgid "Name of duplicated node (optional)"
+msgstr "Naziv dupliciranog čvora (neobavezno)"
+
+msgid "Node name to select"
+msgstr "Naziv čvora za odabir"
 
 msgid "Anchor name to scroll to in node"
 msgstr "Naziv sidra za pomicanje u čvoru"

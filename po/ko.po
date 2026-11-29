@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-03 19:59+0000\n"
+"POT-Creation-Date: 2026-11-29 10:08+0000\n"
 "PO-Revision-Date: 2025-12-25 19:08+0900\n"
 "Last-Translator: sean.lee <icarusean@gmail.com>\n"
 "Language-Team: Korean\n"
@@ -314,8 +314,17 @@ msgstr "툴바 아이콘은 이미 최소 크기입니다."
 msgid "Print CherryTree version"
 msgstr "CherryTree 버전을 인쇄"
 
-msgid "Node name to focus"
-msgstr "노트 이름의 초점"
+msgid "Numeric node ID to select"
+msgstr "선택할 노트의 숫자 ID"
+
+msgid "Duplicate the selected node"
+msgstr "선택한 노트 복제"
+
+msgid "Name of duplicated node (optional)"
+msgstr "복제된 노트 이름(선택 사항)"
+
+msgid "Node name to select"
+msgstr "선택할 노트 이름"
 
 msgid "Anchor name to scroll to in node"
 msgstr "노트에서 스크롤할 앵커 이름"

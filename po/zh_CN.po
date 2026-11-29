@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cherrytree 0.26\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-03 19:59+0000\n"
+"POT-Creation-Date: 2026-11-29 10:08+0000\n"
 "PO-Revision-Date: 2023-07-16 20:44+0100\n"
 "Last-Translator: Wang Yu <krwy0330@gmail.com>\n"
 "Language-Team: Chinese (simplified)\n"
@@ -310,8 +310,17 @@ msgstr "工具栏图标已经最小"
 msgid "Print CherryTree version"
 msgstr "打印CherryTree版本"
 
-msgid "Node name to focus"
-msgstr "要关注的节点名称"
+msgid "Numeric node ID to select"
+msgstr "要选择的节点数字 ID"
+
+msgid "Duplicate the selected node"
+msgstr "复制选中的节点"
+
+msgid "Name of duplicated node (optional)"
+msgstr "复制的节点名称（可选）"
+
+msgid "Node name to select"
+msgstr "要选择的节点名称"
 
 msgid "Anchor name to scroll to in node"
 msgstr "节点中想要滚动到的锚点名称"

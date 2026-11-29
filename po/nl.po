@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cherrytree 0.38-rc2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-03 19:59+0000\n"
+"POT-Creation-Date: 2026-11-29 10:08+0000\n"
 "PO-Revision-Date: 2025-01-26 15:13+0100\n"
 "Last-Translator: Luuk Geurts\n"
 "Language-Team: Nederlands <>\n"
@@ -323,8 +323,17 @@ msgstr "De grootte van de knoppenbalk is al op de minimale waarde."
 msgid "Print CherryTree version"
 msgstr "Toon CherryTree versie"
 
-msgid "Node name to focus"
-msgstr "Knoop naam om op te focussen"
+msgid "Numeric node ID to select"
+msgstr "Numerieke ID van de te selecteren knoop"
+
+msgid "Duplicate the selected node"
+msgstr "Geselecteerde knoop dupliceren"
+
+msgid "Name of duplicated node (optional)"
+msgstr "Naam van de gedupliceerde knoop (optioneel)"
+
+msgid "Node name to select"
+msgstr "Naam van de te selecteren knoop"
 
 msgid "Anchor name to scroll to in node"
 msgstr "Anker naam om naar toe te scrollen in knooppunt"

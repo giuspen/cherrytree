@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-03 19:59+0000\n"
+"POT-Creation-Date: 2026-11-29 10:08+0000\n"
 "PO-Revision-Date: 2024-09-22 09:09+0300\n"
 "Last-Translator: zygis <zygimantus@gmail.com>\n"
 "Language-Team: Lithuanian\n"
@@ -320,8 +320,17 @@ msgstr "Įrankių juostos ikonų dydis jau yra minimaliausias."
 msgid "Print CherryTree version"
 msgstr "Išspausdinti CherryTree versiją"
 
-msgid "Node name to focus"
-msgstr "Sufokusuoti ant užrašo pavadinimo"
+msgid "Numeric node ID to select"
+msgstr "Pasirenkamo užrašo skaitinis ID"
+
+msgid "Duplicate the selected node"
+msgstr "Dubliuoti pasirinktą užrašą"
+
+msgid "Name of duplicated node (optional)"
+msgstr "Dubliuoto užrašo pavadinimas (pasirinktinai)"
+
+msgid "Node name to select"
+msgstr "Pasirenkamo užrašo pavadinimas"
 
 msgid "Anchor name to scroll to in node"
 msgstr "Inkaro pavadinimas, kurį parodyti Užrašo lange"

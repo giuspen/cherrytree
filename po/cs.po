@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: svn_cherrytree 0.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-03 19:59+0000\n"
+"POT-Creation-Date: 2026-11-29 10:08+0000\n"
 "PO-Revision-Date: 2026-08-22 08:45+0200\n"
 "Last-Translator: Pavel Fric <pavelfric@seznam.cz>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
@@ -322,8 +322,17 @@ msgstr "Velikost ikon v pruhu s nástroji je již nastavena na nejmenší hodnot
 msgid "Print CherryTree version"
 msgstr "Verze CherryTree"
 
-msgid "Node name to focus"
-msgstr "Název uzlu k zaměření"
+msgid "Numeric node ID to select"
+msgstr "Číselné ID uzlu k výběru"
+
+msgid "Duplicate the selected node"
+msgstr "Duplikovat vybraný uzel"
+
+msgid "Name of duplicated node (optional)"
+msgstr "Název duplikovaného uzlu (volitelné)"
+
+msgid "Node name to select"
+msgstr "Název uzlu k výběru"
 
 msgid "Anchor name to scroll to in node"
 msgstr "Název kotvy, na kterou se má v uzlu přejít"

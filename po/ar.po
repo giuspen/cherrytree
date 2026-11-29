@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-03 19:59+0000\n"
+"POT-Creation-Date: 2026-11-29 10:08+0000\n"
 "PO-Revision-Date: 2024-03-02 22:35+0300\n"
 "Last-Translator: mil0d1med <milodi500@gmail.com>\n"
 "Language-Team: Arabic\n"
@@ -314,8 +314,17 @@ msgstr "حجم أيقونات شريط الأدوات في الحد الأذني
 msgid "Print CherryTree version"
 msgstr "عرض إصدار البرنامج"
 
-msgid "Node name to focus"
-msgstr "الفرع المراد التركيز عليه"
+msgid "Numeric node ID to select"
+msgstr "المعرّف الرقمي للعقدة المراد تحديدها"
+
+msgid "Duplicate the selected node"
+msgstr "كرّر العقدة المحددة"
+
+msgid "Name of duplicated node (optional)"
+msgstr "اسم العقدة المكررة (اختياري)"
+
+msgid "Node name to select"
+msgstr "اسم العقدة المراد تحديدها"
 
 msgid "Anchor name to scroll to in node"
 msgstr "اسم الرسو للتمرير إليه في الفرع"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-03 19:59+0000\n"
+"POT-Creation-Date: 2026-11-29 10:08+0000\n"
 "PO-Revision-Date: 2026-10-08 09:19\n"
 "Last-Translator: தமிழ்நேரம் <TamilNeram247@gmail.com>\n"
 "Language-Team: தமிழ்நேரம் <TamilNeram247@gmail.com>\n"
@@ -317,8 +317,17 @@ msgstr "கருவிப்பட்டி ஐகான்களின் அ�
 msgid "Print CherryTree version"
 msgstr "செர்ரிமர பதிப்பை அச்சிடுங்கள்"
 
-msgid "Node name to focus"
-msgstr "கவனம் செலுத்த முனை பெயர்"
+msgid "Numeric node ID to select"
+msgstr "தேர்ந்தெடுக்க வேண்டிய முனையின் எண் அடையாளம்"
+
+msgid "Duplicate the selected node"
+msgstr "தேர்ந்தெடுக்கப்பட்ட முனையை நகலெடுக்கவும்"
+
+msgid "Name of duplicated node (optional)"
+msgstr "நகலெடுக்கப்பட்ட முனையின் பெயர் (விருப்பத்தேர்வு)"
+
+msgid "Node name to select"
+msgstr "தேர்ந்தெடுக்க வேண்டிய முனையின் பெயர்"
 
 msgid "Anchor name to scroll to in node"
 msgstr "முனையில் உருட்ட வேண்டிய ஆங்கர் பெயர்"

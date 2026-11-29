@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cherrytree\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-03 19:59+0000\n"
+"POT-Creation-Date: 2026-11-29 10:08+0000\n"
 "PO-Revision-Date: 2026-06-11 16:09+0100\n"
 "Last-Translator: Vincenzo Reale <smart2128vr@gmail.com>\n"
 "Language-Team: Italian <kde-i18n-it@kde.org>\n"
@@ -317,8 +317,17 @@ msgstr "La dimensione della barra degli strumenti è già al valore minimo."
 msgid "Print CherryTree version"
 msgstr "Stampa la versione di CherryTree"
 
-msgid "Node name to focus"
-msgstr "Nome del nodo da mettere a fuoco"
+msgid "Numeric node ID to select"
+msgstr "ID numerico del nodo da selezionare"
+
+msgid "Duplicate the selected node"
+msgstr "Duplica il nodo selezionato"
+
+msgid "Name of duplicated node (optional)"
+msgstr "Nome del nodo duplicato (facoltativo)"
+
+msgid "Node name to select"
+msgstr "Nome del nodo da selezionare"
 
 msgid "Anchor name to scroll to in node"
 msgstr "Nome dell'ancora su cui scorrere nel nodo"
@@ -3233,11 +3242,3 @@ msgstr "Documento di Leo"
 msgid "Are you sure to Reset to Default?"
 msgstr "Sei sicuro di voler ripristinare i valori predefiniti?"
 
-#~ msgid "Format _Latest"
-#~ msgstr "_Formatta ultima"
-
-#~ msgid "Find in Multiple Nodes..."
-#~ msgstr "Trova in più nodi..."
-
-#~ msgid "Replace in Multiple Nodes..."
-#~ msgstr "Sostituisci in più nodi..."

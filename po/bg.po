@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CherryTree\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-03 19:59+0000\n"
+"POT-Creation-Date: 2026-11-29 10:08+0000\n"
 "PO-Revision-Date: 2025-05-14 18:58+0300\n"
 "Last-Translator: Iliya Nikolaev <iliya.nikolaev@gmail.com>\n"
 "Language-Team: Bulgarian <iliya.nikolaev@gmail.com>\n"
@@ -316,8 +316,17 @@ msgstr "Размерът на иконите на лентите с инстру
 msgid "Print CherryTree version"
 msgstr "Изход от CherryTree"
 
-msgid "Node name to focus"
-msgstr "Име на клон на фокус"
+msgid "Numeric node ID to select"
+msgstr "Числов идентификатор на клона за избор"
+
+msgid "Duplicate the selected node"
+msgstr "Дублиране на избрания клон"
+
+msgid "Name of duplicated node (optional)"
+msgstr "Име на дублирания клон (незадължително)"
+
+msgid "Node name to select"
+msgstr "Име на клон за избор"
 
 msgid "Anchor name to scroll to in node"
 msgstr "Име на котва за превъртане в клон"

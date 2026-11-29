@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-03 19:59+0000\n"
+"POT-Creation-Date: 2026-11-29 10:08+0000\n"
 "PO-Revision-Date: 2026-02-05 20:45+0100\n"
 "Last-Translator: giuspen <giuspen@gmail.com>\n"
 "Language-Team: Hungarian <translation-team-hu@lists.sourceforge.net>\n"
@@ -317,8 +317,17 @@ msgstr "Az eszköztár ikonjai nem kicsinyíthetők tovább."
 msgid "Print CherryTree version"
 msgstr "CherryTree verzió megjelenítése"
 
-msgid "Node name to focus"
-msgstr "Csomópont kiválasztása"
+msgid "Numeric node ID to select"
+msgstr "A kiválasztandó csomópont numerikus azonosítója"
+
+msgid "Duplicate the selected node"
+msgstr "A kijelölt csomópont duplikálása"
+
+msgid "Name of duplicated node (optional)"
+msgstr "A duplikált csomópont neve (nem kötelező)"
+
+msgid "Node name to select"
+msgstr "A kiválasztandó csomópont neve"
 
 msgid "Anchor name to scroll to in node"
 msgstr "Horgony neve, melyhez görgetni lehet a csomópontban"

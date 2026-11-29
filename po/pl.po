@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 0.30.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-03 19:59+0000\n"
+"POT-Creation-Date: 2026-11-29 10:08+0000\n"
 "PO-Revision-Date: 2026-05-11 01:03+0200\n"
 "Last-Translator: Giuseppe Penone <giuspen@gmail.com>\n"
 "Language-Team: Polish\n"
@@ -317,8 +317,17 @@ msgstr "Rozmiar ikon w pasku narzędzi jest już najmniejszy."
 msgid "Print CherryTree version"
 msgstr "Wyświetl wersję CherryTree"
 
-msgid "Node name to focus"
-msgstr "Nazwa gałęzi do aktywacji"
+msgid "Numeric node ID to select"
+msgstr "Numeryczny identyfikator wybieranej gałęzi"
+
+msgid "Duplicate the selected node"
+msgstr "Duplikuj wybraną gałąź"
+
+msgid "Name of duplicated node (optional)"
+msgstr "Nazwa zduplikowanej gałęzi (opcjonalnie)"
+
+msgid "Node name to select"
+msgstr "Nazwa wybieranej gałęzi"
 
 msgid "Anchor name to scroll to in node"
 msgstr "Nazwa kotwicy w węźle do której przewinąć"

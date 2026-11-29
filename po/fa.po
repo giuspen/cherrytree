@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-03 19:59+0000\n"
+"POT-Creation-Date: 2026-11-29 10:08+0000\n"
 "PO-Revision-Date: 2025-05-14 11:02+0330\n"
 "Last-Translator: giuspen <giuspen@gmail.com>\n"
 "Language-Team: Persian <translation-team-fa@lists.sourceforge.net>\n"
@@ -318,8 +318,17 @@ msgstr "اندازه نمادهای نوار ابزار در حداقل اندا
 msgid "Print CherryTree version"
 msgstr "چاپ ورژن 'درخت گیلاس'"
 
-msgid "Node name to focus"
-msgstr "نام گره برای تمرکز"
+msgid "Numeric node ID to select"
+msgstr "شناسهٔ عددی گره برای انتخاب"
+
+msgid "Duplicate the selected node"
+msgstr "تکثیر گرهٔ انتخاب‌شده"
+
+msgid "Name of duplicated node (optional)"
+msgstr "نام گرهٔ تکراری (اختیاری)"
+
+msgid "Node name to select"
+msgstr "نام گره برای انتخاب"
 
 msgid "Anchor name to scroll to in node"
 msgstr "نام لنگر برای رفتن به داخل گره"

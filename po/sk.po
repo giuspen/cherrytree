@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-03 19:59+0000\n"
+"POT-Creation-Date: 2026-11-29 10:08+0000\n"
 "PO-Revision-Date: 2026-05-17 19:20+0200\n"
 "Last-Translator: Michal Fusaty <fusaty@proton.me>\n"
 "Language-Team: Slovak\n"
@@ -323,8 +323,17 @@ msgstr "Veľkosť ikon na paneli nástrojov je už nastavená na minimálnu hodn
 msgid "Print CherryTree version"
 msgstr "Verzia CherryTree"
 
-msgid "Node name to focus"
-msgstr "Názov uzla, na zameranie"
+msgid "Numeric node ID to select"
+msgstr "Číselné ID uzla na výber"
+
+msgid "Duplicate the selected node"
+msgstr "Duplikovať vybraný uzol"
+
+msgid "Name of duplicated node (optional)"
+msgstr "Názov duplikovaného uzla (voliteľné)"
+
+msgid "Node name to select"
+msgstr "Názov uzla na výber"
 
 msgid "Anchor name to scroll to in node"
 msgstr "Názov kotvy, na ktorú sa má posúvať v uzle"

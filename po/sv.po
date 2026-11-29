@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cherrytree 0.38.11\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-03 19:59+0000\n"
+"POT-Creation-Date: 2026-11-29 10:08+0000\n"
 "PO-Revision-Date: 2024-09-22 08:35+0200\n"
 "Last-Translator: Åke Engelbrektson <eson@svenskasprakfiler.se>\n"
 "Language-Team: Swedish\n"
@@ -317,8 +317,17 @@ msgstr "Storleken på verktygsfältets ikoner är redan minsta möjliga."
 msgid "Print CherryTree version"
 msgstr "Skriv ut CherryTree-version"
 
-msgid "Node name to focus"
-msgstr "Postnamn att fokusera"
+msgid "Numeric node ID to select"
+msgstr "Numeriskt ID för noden som ska väljas"
+
+msgid "Duplicate the selected node"
+msgstr "Duplicera den markerade posten"
+
+msgid "Name of duplicated node (optional)"
+msgstr "Namn på den duplicerade posten (valfritt)"
+
+msgid "Node name to select"
+msgstr "Namn på posten som ska väljas"
 
 msgid "Anchor name to scroll to in node"
 msgstr "Fästpunktsnamn att skrolla till i post"
