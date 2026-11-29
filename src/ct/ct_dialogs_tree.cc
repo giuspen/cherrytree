@@ -529,16 +529,6 @@ bool CtDialogs::node_prop_dialog(const Glib::ustring &title,
     fg_checkbutton->signal_toggled().connect([fg_colorbutton, fg_checkbutton](){
         fg_colorbutton->set_sensitive(fg_checkbutton->get_active());
     });
-    fg_colorbutton->signal_clicked().connect([pCtMainWin, fg_colorbutton](){
-        Glib::ustring ret_colour = fg_colorbutton->get_rgba().to_string();
-        CtDialogs::CtPickDlgState res{CtDialogs::CtPickDlgState::CALL_AGAIN};
-        while (CtDialogs::CtPickDlgState::CALL_AGAIN == res) {
-            res = CtDialogs::colour_pick_dialog(pCtMainWin, _("Pick a Color"), ret_colour, false/*allow_remove_colour*/);
-        }
-        if (CtPickDlgState::SELECTED == res) {
-            fg_colorbutton->set_rgba(Gdk::RGBA{ret_colour});
-        }
-    });
     c_icon_checkbutton->signal_toggled().connect([c_icon_checkbutton, c_icon_button, &nodeData, &currCustomIconId](){
         const bool custom_icon_active = c_icon_checkbutton->get_active();
         c_icon_button->set_sensitive(custom_icon_active);
