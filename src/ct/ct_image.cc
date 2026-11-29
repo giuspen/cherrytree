@@ -551,6 +551,10 @@ static const char* get_dvipng_bin_cmd()
     };
 
     const std::string text{latexText};
+    if (text.find("^^") != std::string::npos) {
+        spdlog::warn("LaTeX content blocked: contains TeX character notation");
+        return false;
+    }
     if (std::regex_search(text, re_blocked)) {
         spdlog::warn("LaTeX content blocked: contains dangerous file I/O command");
         return false;

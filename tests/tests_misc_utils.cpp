@@ -41,6 +41,10 @@ TEST(MiscUtilsGroup, latex_file_io_bypass_filter)
         "\\newread\\fh\\openin\\fh=C:/Windows/win.ini"));
     ASSERT_FALSE(CtImageLatex::isLatexTextSafe(
         "\\@@input C:/Windows/win.ini"));
+    ASSERT_FALSE(CtImageLatex::isLatexTextSafe(
+        "\\^^69nput{/tmp/secret.txt}"));
+    ASSERT_FALSE(CtImageLatex::isLatexTextSafe(
+        "\\^^76erbatiminput{/tmp/secret.txt}"));
     ASSERT_TRUE(CtImageLatex::isLatexTextSafe(
         "\\documentclass{article}\\begin{document}$a^2+b^2=c^2$\\end{document}"));
 }
