@@ -372,6 +372,9 @@ static CTX_PTR CreateSuccessors(CPpmd7 *p, Bool skip)
     }
     ps[numPs++] = s;
   }
+
+  if (numPs == 0)
+    return c;
   
   upState.Symbol = *(const Byte *)Ppmd7_GetPtr(p, upBranch);
   SetSuccessor(&upState, upBranch + 1);

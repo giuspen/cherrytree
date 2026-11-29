@@ -119,9 +119,14 @@ HRESULT CDecoder::CodeReal(ISequentialInStream *inStream, ISequentialOutStream *
     
     while (cur >= 256)
     {
+      if (cur >= kNumItems || i >= kNumItems)
+        return S_FALSE;
       _stack[i++] = _suffixes[cur];
       cur = _parents[cur];
     }
+
+    if (i >= kNumItems)
+      return S_FALSE;
     
     _stack[i++] = (Byte)cur;
     lastChar2 = (Byte)cur;
