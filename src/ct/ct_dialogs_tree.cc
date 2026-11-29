@@ -27,6 +27,16 @@
 
 namespace {
 
+Glib::RefPtr<Gdk::Pixbuf> _create_colour_swatch(const Gdk::RGBA& colour)
+{
+    auto pixbuf = Gdk::Pixbuf::create(Gdk::COLORSPACE_RGB, true, 8, 32, 20);
+    const guint32 red = static_cast<guint32>(colour.get_red() * 255.0);
+    const guint32 green = static_cast<guint32>(colour.get_green() * 255.0);
+    const guint32 blue = static_cast<guint32>(colour.get_blue() * 255.0);
+    pixbuf->fill((red << 24) | (green << 16) | (blue << 8) | 0xff);
+    return pixbuf;
+}
+
 #if GTKMM_MAJOR_VERSION >= 4
 int _run_dialog_blocking(Gtk::Dialog& dialog)
 {
@@ -85,7 +95,11 @@ bool CtDialogs::node_prop_dialog(const Glib::ustring &title,
     auto fg_checkbutton = Gtk::manage(new Gtk::CheckButton{_("Use Selected Color")});
     fg_checkbutton->set_active(not nodeData.foregroundRgb24.empty());
     Glib::ustring real_fg = not nodeData.foregroundRgb24.empty() ? nodeData.foregroundRgb24 : (not pCtConfig->currColour_nn.empty() ? pCtConfig->currColour_nn.c_str() : "red");
-    auto fg_colorbutton = Gtk::manage(new Gtk::ColorButton{Gdk::RGBA{real_fg}});
+    Gdk::RGBA selected_colour{real_fg};
+    auto fg_colorbutton = Gtk::manage(new Gtk::Button{});
+    auto fg_colour_swatch = Gtk::manage(new Gtk::Image{_create_colour_swatch(selected_colour)});
+    fg_colorbutton->set_child(*fg_colour_swatch);
+    fg_colorbutton->set_size_request(44, 30);
     fg_colorbutton->set_sensitive(not nodeData.foregroundRgb24.empty());
 
     auto c_icon_checkbutton = Gtk::manage(new Gtk::CheckButton{_("Use Selected Icon")});
@@ -250,7 +264,17 @@ bool CtDialogs::node_prop_dialog(const Glib::ustring &title,
     fg_checkbutton->signal_toggled().connect([fg_colorbutton, fg_checkbutton]() {
         fg_colorbutton->set_sensitive(fg_checkbutton->get_active());
     });
-    fg_colorbutton->signal_color_set().connect([](){});
+    fg_colorbutton->signal_clicked().connect([pCtMainWin, fg_colour_swatch, &selected_colour](){
+        Glib::ustring ret_colour = selected_colour.to_string();
+        CtDialogs::CtPickDlgState res{CtDialogs::CtPickDlgState::CALL_AGAIN};
+        while (CtDialogs::CtPickDlgState::CALL_AGAIN == res) {
+            res = CtDialogs::colour_pick_dialog(pCtMainWin, _("Pick a Color"), ret_colour, false/*allow_remove_colour*/);
+        }
+        if (CtPickDlgState::SELECTED == res) {
+            selected_colour = Gdk::RGBA{ret_colour};
+            fg_colour_swatch->set(_create_colour_swatch(selected_colour));
+        }
+    });
     c_icon_checkbutton->signal_toggled().connect([c_icon_checkbutton, c_icon_button, &nodeData, &currCustomIconId]() {
         const bool custom_icon_active = c_icon_checkbutton->get_active();
         c_icon_button->set_sensitive(custom_icon_active);
@@ -314,7 +338,7 @@ bool CtDialogs::node_prop_dialog(const Glib::ustring &title,
     nodeData.isUnderline = is_underline_checkbutton->get_active();
     nodeData.isStrikethrough = is_strikethrough_checkbutton->get_active();
     if (fg_checkbutton->get_active()) {
-        nodeData.foregroundRgb24 = CtRgbUtil::get_rgb24str_from_str_any(fg_colorbutton->get_rgba().to_string());
+        nodeData.foregroundRgb24 = CtRgbUtil::get_rgb24str_from_str_any(selected_colour.to_string());
         pCtConfig->currColour_nn = nodeData.foregroundRgb24;
     }
     else {
@@ -353,7 +377,11 @@ bool CtDialogs::node_prop_dialog(const Glib::ustring &title,
     auto fg_checkbutton = Gtk::manage(new Gtk::CheckButton{_("Use Selected Color")});
     fg_checkbutton->set_active(not nodeData.foregroundRgb24.empty());
     Glib::ustring real_fg = not nodeData.foregroundRgb24.empty() ? nodeData.foregroundRgb24 : (not pCtConfig->currColour_nn.empty() ? pCtConfig->currColour_nn.c_str() : "red");
-    auto fg_colorbutton = Gtk::manage(new Gtk::ColorButton{Gdk::RGBA{real_fg}});
+    Gdk::RGBA selected_colour{real_fg};
+    auto fg_colorbutton = Gtk::manage(new Gtk::Button);
+    auto fg_colour_swatch = Gtk::manage(new Gtk::Image{_create_colour_swatch(selected_colour)});
+    fg_colorbutton->set_image(*fg_colour_swatch);
+    fg_colorbutton->set_size_request(44, 30);
     fg_colorbutton->set_sensitive(not nodeData.foregroundRgb24.empty());
 
     auto c_icon_checkbutton = Gtk::manage(new Gtk::CheckButton{_("Use Selected Icon")});
@@ -529,6 +557,17 @@ bool CtDialogs::node_prop_dialog(const Glib::ustring &title,
     fg_checkbutton->signal_toggled().connect([fg_colorbutton, fg_checkbutton](){
         fg_colorbutton->set_sensitive(fg_checkbutton->get_active());
     });
+    fg_colorbutton->signal_clicked().connect([pCtMainWin, fg_colour_swatch, &selected_colour](){
+        Glib::ustring ret_colour = selected_colour.to_string();
+        CtDialogs::CtPickDlgState res{CtDialogs::CtPickDlgState::CALL_AGAIN};
+        while (CtDialogs::CtPickDlgState::CALL_AGAIN == res) {
+            res = CtDialogs::colour_pick_dialog(pCtMainWin, _("Pick a Color"), ret_colour, false/*allow_remove_colour*/);
+        }
+        if (CtPickDlgState::SELECTED == res) {
+            selected_colour = Gdk::RGBA{ret_colour};
+            fg_colour_swatch->set(_create_colour_swatch(selected_colour));
+        }
+    });
     c_icon_checkbutton->signal_toggled().connect([c_icon_checkbutton, c_icon_button, &nodeData, &currCustomIconId](){
         const bool custom_icon_active = c_icon_checkbutton->get_active();
         c_icon_button->set_sensitive(custom_icon_active);
@@ -615,7 +654,7 @@ bool CtDialogs::node_prop_dialog(const Glib::ustring &title,
     nodeData.isUnderline = is_underline_checkbutton->get_active();
     nodeData.isStrikethrough = is_strikethrough_checkbutton->get_active();
     if (fg_checkbutton->get_active()) {
-        nodeData.foregroundRgb24 = CtRgbUtil::get_rgb24str_from_str_any(fg_colorbutton->get_rgba().to_string());
+        nodeData.foregroundRgb24 = CtRgbUtil::get_rgb24str_from_str_any(selected_colour.to_string());
         pCtConfig->currColour_nn = nodeData.foregroundRgb24;
     }
     else {
