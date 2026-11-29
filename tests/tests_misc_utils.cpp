@@ -45,6 +45,12 @@ TEST(MiscUtilsGroup, latex_file_io_bypass_filter)
         "\\^^69nput{/tmp/secret.txt}"));
     ASSERT_FALSE(CtImageLatex::isLatexTextSafe(
         "\\^^76erbatiminput{/tmp/secret.txt}"));
+    ASSERT_FALSE(CtImageLatex::isLatexTextSafe(
+        "\\documentclass{article}\\usepackage{fancyvrb}\\begin{document}"
+        "\\VerbatimInput{/etc/hostname}\\end{document}"));
+    ASSERT_FALSE(CtImageLatex::isLatexTextSafe(
+        "\\documentclass{article}\\usepackage{catchfile}\\begin{document}"
+        "\\CatchFileDef{\\x}{/etc/hostname}{}\\x\\end{document}"));
     ASSERT_TRUE(CtImageLatex::isLatexTextSafe(
         "\\documentclass{article}\\begin{document}$a^2+b^2=c^2$\\end{document}"));
 }

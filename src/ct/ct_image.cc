@@ -538,11 +538,13 @@ static const char* get_dvipng_bin_cmd()
 
     // Commands that are always dangerous in this context:
     //   \verbatiminput  - reads a file verbatim (verbatim package)
+    //   \VerbatimInput  - reads a file verbatim (fancyvrb package)
     //   \lstinputlisting - reads a file (listings package)
+    //   \CatchFileDef   - reads a file into a macro (catchfile package)
     //   \openin         - TeX primitive: opens a file handle for reading
     //   \openout        - TeX primitive: opens a file handle for writing
     static const std::regex re_blocked{
-        R"(\\(?:verbatiminput|lstinputlisting|openin|openout|closein|closeout|newread|newwrite|read|readline|write|immediate|csname|endcsname|expandafter|noexpand|lowercase|uppercase|catcode|makeatletter|makeatother|let|def|gdef|xdef|edef|meaning|scantokens|@@input|@@include)\b)"
+        R"(\\(?:verbatiminput|VerbatimInput|lstinputlisting|CatchFileDef|openin|openout|closein|closeout|newread|newwrite|read|readline|write|immediate|csname|endcsname|expandafter|noexpand|lowercase|uppercase|catcode|makeatletter|makeatother|let|def|gdef|xdef|edef|meaning|scantokens|@@input|@@include)\b)"
     };
 
     // \input and \include accept both braced and unbraced filenames.
