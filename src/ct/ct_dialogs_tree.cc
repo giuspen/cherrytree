@@ -75,7 +75,12 @@ bool CtDialogs::node_prop_dialog(const Glib::ustring &title,
 
     auto is_bold_checkbutton = Gtk::manage(new Gtk::CheckButton{_("Bold")});
     is_bold_checkbutton->set_active(nodeData.isBold);
-    is_bold_checkbutton->set_margin_top(4);
+    auto is_italic_checkbutton = Gtk::manage(new Gtk::CheckButton{_("Italic")});
+    is_italic_checkbutton->set_active(nodeData.isItalic);
+    auto is_underline_checkbutton = Gtk::manage(new Gtk::CheckButton{_("Underline")});
+    is_underline_checkbutton->set_active(nodeData.isUnderline);
+    auto is_strikethrough_checkbutton = Gtk::manage(new Gtk::CheckButton{_("Strikethrough")});
+    is_strikethrough_checkbutton->set_active(nodeData.isStrikethrough);
 
     auto fg_checkbutton = Gtk::manage(new Gtk::CheckButton{_("Use Selected Color")});
     fg_checkbutton->set_active(not nodeData.foregroundRgb24.empty());
@@ -95,9 +100,16 @@ bool CtDialogs::node_prop_dialog(const Glib::ustring &title,
     grid_icons->attach(*c_icon_checkbutton, 0, 2, 1, 1);
     grid_icons->attach(*c_icon_button, 1, 2, 1, 1);
 
+    auto format_hbox = Gtk::manage(new Gtk::Box{Gtk::Orientation::HORIZONTAL});
+    format_hbox->set_spacing(8);
+    format_hbox->append(*is_bold_checkbutton);
+    format_hbox->append(*is_italic_checkbutton);
+    format_hbox->append(*is_underline_checkbutton);
+    format_hbox->append(*is_strikethrough_checkbutton);
+
     auto name_vbox = Gtk::manage(new Gtk::Box{Gtk::Orientation::VERTICAL});
     name_vbox->append(*name_entry);
-    name_vbox->append(*is_bold_checkbutton);
+    name_vbox->append(*format_hbox);
     name_vbox->append(*grid_icons);
     auto name_frame = Gtk::manage(new Gtk::Frame{Glib::ustring{"<b>"} + _("Node Name") + "</b>"});
     dynamic_cast<Gtk::Label*>(name_frame->get_label_widget())->set_use_markup(true);
@@ -298,6 +310,9 @@ bool CtDialogs::node_prop_dialog(const Glib::ustring &title,
         pCtConfig->lastIconSel = nodeData.customIconId;
     }
     nodeData.isBold = is_bold_checkbutton->get_active();
+    nodeData.isItalic = is_italic_checkbutton->get_active();
+    nodeData.isUnderline = is_underline_checkbutton->get_active();
+    nodeData.isStrikethrough = is_strikethrough_checkbutton->get_active();
     if (fg_checkbutton->get_active()) {
         nodeData.foregroundRgb24 = CtRgbUtil::get_rgb24str_from_str_any(fg_colorbutton->get_rgba().to_string());
         pCtConfig->currColour_nn = nodeData.foregroundRgb24;
@@ -327,7 +342,13 @@ bool CtDialogs::node_prop_dialog(const Glib::ustring &title,
 
     auto is_bold_checkbutton = Gtk::manage(new Gtk::CheckButton{_("Bold")});
     is_bold_checkbutton->set_active(nodeData.isBold);
-    is_bold_checkbutton->set_margin_top(4);
+
+    auto is_italic_checkbutton = Gtk::manage(new Gtk::CheckButton{_("Italic")});
+    is_italic_checkbutton->set_active(nodeData.isItalic);
+    auto is_underline_checkbutton = Gtk::manage(new Gtk::CheckButton{_("Underline")});
+    is_underline_checkbutton->set_active(nodeData.isUnderline);
+    auto is_strikethrough_checkbutton = Gtk::manage(new Gtk::CheckButton{_("Strikethrough")});
+    is_strikethrough_checkbutton->set_active(nodeData.isStrikethrough);
 
     auto fg_checkbutton = Gtk::manage(new Gtk::CheckButton{_("Use Selected Color")});
     fg_checkbutton->set_active(not nodeData.foregroundRgb24.empty());
@@ -347,9 +368,16 @@ bool CtDialogs::node_prop_dialog(const Glib::ustring &title,
     grid_icons->attach(*c_icon_checkbutton, 0, 2, 1, 1);
     grid_icons->attach(*c_icon_button, 1, 2, 1, 1);
 
+    auto format_hbox = Gtk::manage(new Gtk::Box{Gtk::ORIENTATION_HORIZONTAL});
+    format_hbox->set_spacing(8);
+    format_hbox->pack_start(*is_bold_checkbutton, false, false);
+    format_hbox->pack_start(*is_italic_checkbutton, false, false);
+    format_hbox->pack_start(*is_underline_checkbutton, false, false);
+    format_hbox->pack_start(*is_strikethrough_checkbutton, false, false);
+
     auto name_vbox = Gtk::manage(new Gtk::Box{Gtk::ORIENTATION_VERTICAL});
     name_vbox->pack_start(*name_entry);
-    name_vbox->pack_start(*is_bold_checkbutton);
+    name_vbox->pack_start(*format_hbox);
     name_vbox->pack_start(*grid_icons);
     auto name_frame = Gtk::manage(new Gtk::Frame{Glib::ustring{"<b>"}+_("Node Name")+"</b>"});
     dynamic_cast<Gtk::Label*>(name_frame->get_label_widget())->set_use_markup(true);
@@ -593,6 +621,9 @@ bool CtDialogs::node_prop_dialog(const Glib::ustring &title,
         pCtConfig->lastIconSel = nodeData.customIconId;
     }
     nodeData.isBold = is_bold_checkbutton->get_active();
+    nodeData.isItalic = is_italic_checkbutton->get_active();
+    nodeData.isUnderline = is_underline_checkbutton->get_active();
+    nodeData.isStrikethrough = is_strikethrough_checkbutton->get_active();
     if (fg_checkbutton->get_active()) {
         nodeData.foregroundRgb24 = CtRgbUtil::get_rgb24str_from_str_any(fg_colorbutton->get_rgba().to_string());
         pCtConfig->currColour_nn = nodeData.foregroundRgb24;

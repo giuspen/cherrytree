@@ -44,6 +44,9 @@ struct CtNodeData
     bool           isReadOnly{false};
     guint32        customIconId{0};
     bool           isBold{false};
+    bool           isItalic{false};
+    bool           isUnderline{false};
+    bool           isStrikethrough{false};
     bool           excludeMeFromSearch{false};
     bool           excludeChildrenFromSearch{false};
     std::string    foregroundRgb24;
@@ -60,6 +63,7 @@ struct CtTreeModelColumns : public Gtk::TreeModelColumnRecord
         add(colSyntaxHighlighting); add(colNodeSequence); add(colNodeTags); add(colNodeIsReadOnly);
         add(colNodeIsExcludedFromSearch); add(colNodeChildrenAreExcludedFromSearch);
         add(rColPixbufAux); add(colCustomIconId); add(colWeight); add(colForeground);
+        add(colStyle); add(colUnderline); add(colStrikethrough);
         add(colTsCreation); add(colTsLastSave); add(colAnchoredWidgets);
     }
     Gtk::TreeModelColumn<Glib::RefPtr<Gdk::Pixbuf>>    rColPixbuf;
@@ -77,6 +81,9 @@ struct CtTreeModelColumns : public Gtk::TreeModelColumnRecord
     Gtk::TreeModelColumn<guint16>                      colCustomIconId;
     Gtk::TreeModelColumn<int>                          colWeight;
     Gtk::TreeModelColumn<std::string>                  colForeground;
+    Gtk::TreeModelColumn<Pango::Style>                 colStyle;
+    Gtk::TreeModelColumn<Pango::Underline>             colUnderline;
+    Gtk::TreeModelColumn<bool>                         colStrikethrough;
     Gtk::TreeModelColumn<gint64>                       colTsCreation;
     Gtk::TreeModelColumn<gint64>                       colTsLastSave;
     Gtk::TreeModelColumn<std::list<CtAnchoredWidget*>> colAnchoredWidgets;
@@ -98,6 +105,13 @@ public:
     bool          get_node_children_are_excluded_from_search() const;
     void          set_node_children_are_excluded_from_search(const bool val);
     bool          get_node_is_bold() const;
+    bool          get_node_is_italic() const;
+    bool          get_node_is_underline() const;
+    bool          get_node_is_strikethrough() const;
+    void          set_node_is_bold(const bool val);
+    void          set_node_is_italic(const bool val);
+    void          set_node_is_underline(const bool val);
+    void          set_node_is_strikethrough(const bool val);
     bool          get_node_read_only() const;
     void          set_node_read_only(const bool val);
     gint64        get_node_sequence() const;

@@ -164,6 +164,9 @@ void TestCtApp::_run_test(const fs::path doc_filepath_from, const fs::path doc_f
         // edit node "d", prop
         CtTreeIter ctTreeIter = pWin2->get_tree_store().get_node_from_node_name("d");
         ctTreeIter.set_node_read_only(false);
+        ctTreeIter.set_node_is_italic(true);
+        ctTreeIter.set_node_is_underline(true);
+        ctTreeIter.set_node_is_strikethrough(true);
         pWin2->update_window_save_needed(CtSaveNeededUpdType::npro, false/*new_machine_state*/, &ctTreeIter);
         const auto node_id = ctTreeIter.get_node_id();
         ASSERT_TRUE(pCtStorageSyncPending->nodes_to_write_dict.at(node_id).prop);
@@ -498,6 +501,16 @@ void TestCtApp::_assert_tree_data(CtMainWin* pWin, const bool after_mods)
         ASSERT_TRUE(node_d_id > 0);
         ASSERT_STREQ("2", pWin->get_tree_store().get_path(ctTreeIter).to_string().c_str());
         ASSERT_TRUE(ctTreeIter.get_node_is_bold());
+        if (after_mods) {
+            ASSERT_TRUE(ctTreeIter.get_node_is_italic());
+            ASSERT_TRUE(ctTreeIter.get_node_is_underline());
+            ASSERT_TRUE(ctTreeIter.get_node_is_strikethrough());
+        }
+        else {
+            ASSERT_FALSE(ctTreeIter.get_node_is_italic());
+            ASSERT_FALSE(ctTreeIter.get_node_is_underline());
+            ASSERT_FALSE(ctTreeIter.get_node_is_strikethrough());
+        }
         if (after_mods) ASSERT_FALSE(ctTreeIter.get_node_read_only());
         else ASSERT_TRUE(ctTreeIter.get_node_read_only());
         ASSERT_FALSE(ctTreeIter.get_node_is_excluded_from_search());

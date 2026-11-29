@@ -45,7 +45,7 @@ const char CtStorageSqlite::TABLE_NODE_CREATE[]{"CREATE TABLE node ("
 "syntax TEXT,"
 "tags TEXT,"
 "is_ro INTEGER,"        /* is_ro is bitfield [ custom_icon_id | is_readonly ] */
-"is_richtxt INTEGER,"   /* is_richtxt is bitfield [ foreground_rgb24 | foreground_set | is_bold | is_rich ] */
+"is_richtxt INTEGER,"   /* is_richtxt is bitfield [ strike | underline | italic | foreground_rgb24 | foreground_set | is_bold | is_rich ] */
 "has_codebox INTEGER,"
 "has_table INTEGER,"
 "has_image INTEGER,"
@@ -463,6 +463,9 @@ Gtk::TreeModel::iterator CtStorageSqlite::_node_from_db(const gint64 node_id,
     nodeData.customIconId = readonly_n_custom_icon_id >> 1;
     const gint64 richtxt_bold_foreground = sqlite3_column_int64(*uStmt, 4);
     nodeData.isBold = static_cast<bool>((richtxt_bold_foreground >> 1) & 0x01);
+    nodeData.isItalic = static_cast<bool>((richtxt_bold_foreground >> 27) & 0x01);
+    nodeData.isUnderline = static_cast<bool>((richtxt_bold_foreground >> 28) & 0x01);
+    nodeData.isStrikethrough = static_cast<bool>((richtxt_bold_foreground >> 29) & 0x01);
     if (static_cast<bool>((richtxt_bold_foreground >> 2) & 0x01)) {
         char foregroundRgb24[8];
         CtRgbUtil::set_rgb24str_from_rgb24int((richtxt_bold_foreground >> 3) & 0xffffff, foregroundRgb24);
@@ -752,10 +755,19 @@ void CtStorageSqlite::_write_node_to_db(const CtTreeIter* ct_tree_iter,
     /* is_ro is bitfield [ custom_icon_id | is_readonly ] */
     gint64 is_ro = ct_tree_iter->get_node_read_only();
     is_ro |= (ct_tree_iter->get_node_custom_icon_id() << 1);
-    /* is_richtxt is bitfield [ foreground_rgb24 | foreground_set | is_bold | is_rich ] */
+    /* is_richtxt is bitfield [ strike | underline | italic | foreground_rgb24 | foreground_set | is_bold | is_rich ] */
     gint64 is_richtxt = ct_tree_iter->get_node_is_rich_text();
     if (ct_tree_iter->get_node_is_bold()) {
         is_richtxt |= 0x02;
+    }
+    if (ct_tree_iter->get_node_is_italic()) {
+        is_richtxt |= (static_cast<gint64>(1) << 27);
+    }
+    if (ct_tree_iter->get_node_is_underline()) {
+        is_richtxt |= (static_cast<gint64>(1) << 28);
+    }
+    if (ct_tree_iter->get_node_is_strikethrough()) {
+        is_richtxt |= (static_cast<gint64>(1) << 29);
     }
     if (not ct_tree_iter->get_node_foreground().empty()) {
         is_richtxt |= 0x04;
