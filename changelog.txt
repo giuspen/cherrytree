@@ -1,3 +1,14 @@
+1.7.4 (December 1st, 2026)
+  * fixed malformed archive handling in bundled 7-Zip decoders (CVE-2017-17969, CVE-2023-31102)
+  * fixed latex injection vulnerabilities, arbitrary file read surviving the 1.7.0 fix (@paulpierce34, @kta1kri, follow-up to #2846, CVE-2026-138299)
+  * prevent crash on open from malformed XML attributes (@paulpierce34, CVE-2026-138300)
+  * prevent local file read in HTML paste/import image fetch (@paulpierce34)
+  * fixed regression - start on system tray docking no longer working (#2957)
+  * fixed regression - colour picker no longer working in node properties dialog
+  * fixed numbered list renumbering after indentation (@AshleyCutiePie, #2955)
+  * fixed pasting images from hotlink-protected pages (#2958)
+  * added CLI node selection by ID and duplication (@cross7de, #2943)
+
 1.7.3 (November 7th, 2026)
   * fixed command injection with custom link actions (@r3vpwnx, @Afnaan-Ahmed #2945 CVE-2026-118692)
   * fixed arbitrary local file read via crafted embedded-file name (@Afnaan-Ahmed, #2944 CVE-2026-118693)
