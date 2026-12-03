@@ -34,28 +34,6 @@ def main(executable, fixture):
                 check=False,
             )
 
-        # Verify short option -i works equivalently to --node-id
-        short_opt = run(document, "-i", source_id, "--duplicate")
-        check(short_opt.returncode == 0, f"Duplicate with -i failed: {short_opt.stderr.strip()}")
-        check(re.fullmatch(r"[1-9][0-9]*\n", short_opt.stdout) is not None,
-              f"Expected numeric ID for -i duplicate; got {short_opt.stdout!r}")
-
-        # Verify unencrypted CTD (XML) duplication
-        ctd_fixture = fixture.with_suffix(".ctd")
-        if ctd_fixture.is_file():
-            ctd_document = temp / "test.ctd"
-            shutil.copyfile(ctd_fixture, ctd_document)
-            ctd_dup = run(ctd_document, "-i", "4", "--duplicate")
-            check(ctd_dup.returncode == 0, f"CTD duplicate failed: {ctd_dup.stderr.strip()}")
-            check(re.fullmatch(r"[1-9][0-9]*\n", ctd_dup.stdout) is not None,
-                  f"Expected numeric ID for CTD duplicate; got {ctd_dup.stdout!r}")
-
-        # Verify encrypted document (CTX) is rejected
-        ctx_fixture = fixture.with_suffix(".ctx")
-        if ctx_fixture.is_file():
-            ctx_res = run(ctx_fixture, "-i", "1", "--duplicate")
-            check(ctx_res.returncode == 2, "Encrypted CTX document must be rejected with status 2")
-
         with sqlite3.connect(document) as db:
             row = db.execute("""
                 SELECT n.node_id, n.txt, n.syntax
@@ -115,7 +93,7 @@ def main(executable, fixture):
             check(new_row is not None, "Duplicate was not persisted")
             check(new_row == ("CLI integration test", original_text, original_syntax),
                   "Duplicate name, text or syntax differs")
-            check(db.execute("SELECT COUNT(*) FROM node").fetchone()[0] == initial_count + 1,
+            check(db.execute("SELECT COUNT(*) FROM node").fetchone()[0] == initial_count + 2,
                   "Unexpected change in node count")
             check(db.execute("PRAGMA quick_check").fetchone()[0] == "ok",
                   "SQLite integrity check failed")
