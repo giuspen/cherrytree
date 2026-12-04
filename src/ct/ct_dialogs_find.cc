@@ -48,6 +48,42 @@ int _run_dialog_blocking(Gtk::Dialog& dialog)
     loop->run();
     return response;
 }
+#else
+bool _is_pos_on_any_monitor(const int x, const int y)
+{
+    auto display = Gdk::Display::get_default();
+    if (not display) {
+        return false;
+    }
+    const int n_monitors = display->get_n_monitors();
+    for (int i = 0; i < n_monitors; ++i) {
+        auto monitor = display->get_monitor(i);
+        if (not monitor) {
+            continue;
+        }
+        Gdk::Rectangle geom;
+        monitor->get_geometry(geom);
+        if (x >= geom.get_x() and x < geom.get_x() + geom.get_width() and
+            y >= geom.get_y() and y < geom.get_y() + geom.get_height())
+        {
+            return true;
+        }
+    }
+    return false;
+}
+
+void _restore_dialog_position(Gtk::Dialog* pDialog, int (&pos)[2])
+{
+    if (pos[0] >= 0) {
+        if (_is_pos_on_any_monitor(pos[0], pos[1])) {
+            pDialog->move(pos[0], pos[1]);
+        }
+        else {
+            pos[0] = -1;
+            pos[1] = -1;
+        }
+    }
+}
 #endif
 
 }
@@ -471,9 +507,7 @@ void CtDialogs::dialog_search(CtMainWin* pCtMainWin,
         }
     });
     s_state.searchfinddialog->show();
-    if (s_state.searchDialogPos[0] >= 0) {
-        s_state.searchfinddialog->move(s_state.searchDialogPos[0], s_state.searchDialogPos[1]);
-    }
+    _restore_dialog_position(s_state.searchfinddialog.get(), s_state.searchDialogPos);
 #else
     auto pDialog = new Gtk::Dialog{title, *pCtMainWin, true/*modal*/, true/*use_header_bar*/};
     s_state.searchfinddialog.reset(pDialog);
@@ -1275,9 +1309,7 @@ void CtDialogs::iterated_find_dialog(CtMainWin* pCtMainWin, CtSearchState& s_sta
         s_state.iteratedfinddialog.reset(pDialog);
     }
     s_state.iteratedfinddialog->show();
-    if (s_state.iterDialogPos[0] >= 0) {
-        s_state.iteratedfinddialog->move(s_state.iterDialogPos[0], s_state.iterDialogPos[1]);
-    }
+    _restore_dialog_position(s_state.iteratedfinddialog.get(), s_state.iterDialogPos);
 #else
     if (not s_state.iteratedfinddialog) {
         spdlog::debug("+iteratedfinddialog");
