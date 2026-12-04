@@ -12,7 +12,7 @@ sudo snap install snapcraft --classic
 sudo usermod -aG lxd giuspen
 newgrp lxd
 
-snapcraft
+snapcraft pack
 
 
 
