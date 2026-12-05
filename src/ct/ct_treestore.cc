@@ -1139,7 +1139,7 @@ void CtTreeStore::text_view_apply_textbuffer(CtTreeIter& treeIter,
     if (connect_scroll and treeIter.get_node_is_rich_text()) {
         const auto nodeIdDataHolder = treeIter.get_node_id_data_holder();
         _curr_node_sigc_conn.push_back(
-            _pCtMainWin->getScrolledwindowText().get_vadjustment()->signal_value_changed().connect([this, nodeIdDataHolder](){
+            _pCtMainWin->getScrolledwindowText().get_vadjustment()->signal_value_changed().connect([this, nodeIdDataHolder, pCtTextView](){
                 _pCtMainWin->get_state_machine().update_curr_state_v_adj_val(nodeIdDataHolder);
 #if GTKMM_MAJOR_VERSION >= 4
                 CtTreeIter currTreeIter = _pCtMainWin->curr_tree_iter();

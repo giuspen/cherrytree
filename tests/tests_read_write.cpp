@@ -71,10 +71,12 @@ class TestCtApp : public CtApp
 {
 public:
     TestCtApp(const std::vector<std::string>& vec_args,
-              const bool test_save)
+              const bool test_save,
+              const bool multi_node_only = false)
      : CtApp{"_test_read_write"}
      , _vec_args{vec_args}
      , _test_save{test_save}
+     , _multi_node_only{multi_node_only}
     {
         _no_gui = true;
     }
@@ -95,6 +97,7 @@ private:
     void _process_rich_text_buffer(CtMainWin* pWin, std::list<ExpectedTag>& expectedTags, Glib::RefPtr<Gtk::TextBuffer> pTextBuffer);
     const std::vector<std::string>& _vec_args;
     const bool _test_save;
+    const bool _multi_node_only;
 };
 
 void TestCtApp::on_activate()
@@ -123,7 +126,12 @@ void TestCtApp::_run_test(const fs::path doc_filepath_from, const fs::path doc_f
     ASSERT_FALSE(pWin->get_tree_store().get_iter_first());
     // load file
     ASSERT_TRUE(pWin->file_open(doc_filepath_from, ""/*node_to_focus*/, ""/*anchor_to_focus*/, docEncrypt_from != CtDocEncrypt::True ? "" : UT::testPassword));
-    assert_multi_node_selection(pWin);
+    if (_multi_node_only) {
+        assert_multi_node_selection(pWin);
+        pWin->force_exit() = true;
+        remove_window(*pWin);
+        return;
+    }
     // do not check/walk the tree before calling the save_as to test that
     // even without visiting each node we save it all
 
@@ -779,3 +787,12 @@ INSTANTIATE_TEST_CASE_P(
                 std::make_tuple(UT::testCtzDocPath, UT::testCtxDocPath, false/*test_save*/),
                 std::make_tuple(UT::testCtzDocPath, UT::testMultiFilePath, false/*test_save*/))
 );
+
+TEST(ReadWriteTests, MultiNodeSelectionAndMovement)
+{
+    const std::vector<std::string> vec_args{"cherrytree", UT::testCtbDocPath, "-t", UT::testCtbDocPath};
+    gchar** pp_args = CtStrUtil::vector_to_array(vec_args);
+    TestCtApp testCtApp{vec_args, false/*test_save*/, true/*multi_node_only*/};
+    testCtApp.run(vec_args.size(), pp_args);
+    g_strfreev(pp_args);
+}

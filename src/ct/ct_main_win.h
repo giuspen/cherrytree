@@ -147,7 +147,10 @@ public:
     // The tree cursor node targeted by structural tree actions.
     CtTreeIter                        tree_cursor_iter();
     // Selected data holders in tree order, with shared nodes returned once.
-    std::vector<CtTreeIter>           selected_tree_iters();
+    std::vector<CtTreeIter>           selected_tree_iters(bool unique_data_holders = true);
+    std::vector<CtTreeIter>           selected_tree_root_iters();
+    std::vector<gint64>               selected_tree_node_ids();
+    void                              restore_tree_selection(const std::vector<gint64>& node_ids, gint64 cursor_id);
     CtTreeStore&                      get_tree_store()  { return *_uCtTreestore; }
     CtTreeView&                       get_tree_view()   { return *_uCtTreeview; }
     CtTextView&                       get_text_view()   { return *_pActiveTextview; }
@@ -290,6 +293,11 @@ private:
     void _connect_text_view_events(CtTextView& text_view);
     void _update_multi_node_section_height(CtTextView& text_view);
 #if GTKMM_MAJOR_VERSION < 4
+    void _reselect_tree_nodes(const std::vector<gint64>& node_ids);
+    bool _multi_node_tree_button_press(GdkEventButton* event);
+    void _multi_node_tree_button_release(GdkEventButton* event);
+    void _multi_node_tree_event_after(GdkEvent* event);
+    bool _on_treeview_button_press_event(GdkEventButton* event);
     bool _on_treeview_button_release_event(GdkEventButton* event);
     void _on_treeview_event_after(GdkEvent* event); // pygtk: on_event_after_tree
 #endif
@@ -304,6 +312,10 @@ private:
     bool _on_treeview_scroll_event(GdkEventScroll* event);
 #endif
     #if GTKMM_MAJOR_VERSION < 4 && !defined(GTKMM_DISABLE_DEPRECATED)
+    void _multi_node_drag_data_received(const Glib::RefPtr<Gdk::DragContext>& context,
+                                       int x, int y,
+                                       const Gtk::SelectionData& selection_data, guint time);
+    void _multi_node_drag_data_get(Gtk::SelectionData& selection_data);
     bool _on_treeview_drag_motion(const Glib::RefPtr<Gdk::DragContext>& context,
                                   int x,
                                   int y,
@@ -396,8 +408,13 @@ private:
     CtMenuAction*                _pSaveMenuAction{nullptr};
     Gtk::ScrolledWindow          _scrolledwindowTree;
     Gtk::ScrolledWindow          _scrolledwindowText;
+#if GTKMM_MAJOR_VERSION >= 4
+    Gtk::Box                     _multiNodeBox{Gtk::Orientation::VERTICAL};
+    Gtk::Box                     _multiNodePageBar{Gtk::Orientation::HORIZONTAL, 6};
+#else
     Gtk::Box                     _multiNodeBox{Gtk::ORIENTATION_VERTICAL};
     Gtk::Box                     _multiNodePageBar{Gtk::ORIENTATION_HORIZONTAL, 6};
+#endif
     Gtk::Button                  _multiNodePrevButton;
     Gtk::Label                   _multiNodePageLabel;
     Gtk::Button                  _multiNodeNextButton;
@@ -450,6 +467,10 @@ private:
     sigc::connection    _startDialogShowConn;
     bool                _tree_just_auto_expanded{false};
     bool                _treeRestoreInProgress{false};
+    std::vector<gint64> _treeRightClickSelectionIds;
+    std::vector<gint64> _treeDragSelectionIds;
+    gint64              _treeDragSourceNodeId{-1};
+    bool                _treeDragStarted{false};
     bool                _drag_shift_held{false};
     std::unordered_set<gint64> _treeExpandedNodeIds;
     std::unordered_map<gint64, int> _nodesCursorPos;

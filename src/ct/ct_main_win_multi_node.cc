@@ -84,6 +84,19 @@ void CtMainWin::_clear_multi_node_editor()
         section->heightConnection.disconnect();
     }
     for (auto& section : _multiNodeSections) {
+        if (section->textView != &_ctTextview) {
+            for (CtAnchoredWidget* pCtAnchoredWidget : section->treeIter.get_anchored_widgets_fast()) {
+                auto pParent = pCtAnchoredWidget->get_parent();
+                if (pParent == &section->textView->mm()) {
+#if GTKMM_MAJOR_VERSION >= 4
+                    gtk_widget_unparent(pCtAnchoredWidget->gobj());
+#else
+                    pParent->remove(*pCtAnchoredWidget);
+#endif
+                }
+            }
+            section->textView->set_buffer(Glib::RefPtr<Gtk::TextBuffer>{});
+        }
         if (section->usesScrolledWindow) {
 #if GTKMM_MAJOR_VERSION >= 4
             section->scrolledWindow.set_child(nullptr);
@@ -103,6 +116,7 @@ void CtMainWin::_clear_multi_node_editor()
         _multiNodePageBarVisible = false;
     }
     _multiNodeSections.clear();
+    _ctTextview.mm().set_size_request(-1, -1);
 
 #if GTKMM_MAJOR_VERSION >= 4
     _scrolledwindowText.set_child(_ctTextview.mm());

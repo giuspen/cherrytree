@@ -24,77 +24,6 @@
 #include "ct_main_win.h"
 #include "ct_actions.h"
 #include "ct_list.h"
-#include <unordered_set>
-
-CtTreeIter CtMainWin::tree_cursor_iter()
-{
-    if (not _uCtTreeview or not _uCtTreestore) return CtTreeIter{};
-    Gtk::TreeModel::Path path;
-    Gtk::TreeViewColumn* pColumn{nullptr};
-    _uCtTreeview->get_cursor(path, pColumn);
-    if (path.empty()) return CtTreeIter{};
-    if (auto iter = _uCtTreeview->get_model()->get_iter(path)) {
-        return _uCtTreestore->to_ct_tree_iter(iter);
-    }
-    return CtTreeIter{};
-}
-
-std::vector<CtTreeIter> CtMainWin::selected_tree_iters()
-{
-    std::vector<CtTreeIter> ret;
-    if (not _uCtTreeview or not _uCtTreestore) return ret;
-
-    std::unordered_set<gint64> seen_data_holders;
-    for (const auto& path : _uCtTreeview->get_selection()->get_selected_rows()) {
-        auto iter = _uCtTreeview->get_model()->get_iter(path);
-        if (not iter) continue;
-        CtTreeIter tree_iter = _uCtTreestore->to_ct_tree_iter(iter);
-        const gint64 data_holder_id = tree_iter.get_node_id_data_holder();
-        if (seen_data_holders.insert(data_holder_id).second) {
-            ret.push_back(tree_iter);
-        }
-    }
-    return ret;
-}
-
-void CtMainWin::_store_previous_editor_state(CtTreeIter next_tree_iter)
-{
-    if (not _prevTreeIter or (_prevTreeIter.get_node_id() == next_tree_iter.get_node_id())) return;
-
-    const gint64 prev_node_id_data_holder = _prevTreeIter.get_node_id_data_holder();
-    auto pTextBuffer = _prevTreeIter.get_node_text_buffer();
-    if (pTextBuffer->get_modified()) {
-        _fileSaveNeeded = true;
-        pTextBuffer->set_modified(false);
-        _ctStateMachine.update_state(_prevTreeIter);
-    }
-    _nodesCursorPos[prev_node_id_data_holder] = pTextBuffer->property_cursor_position();
-    if (not _multiNodeMode) {
-        _nodesVScrollPos[prev_node_id_data_holder] = round(_scrolledwindowText.get_vadjustment()->get_value());
-    }
-}
-
-void CtMainWin::_set_active_editor(CtTreeIter tree_iter, CtTextView* pTextView, const bool update_history)
-{
-    if (_multiNodeEditorRebuilding or not tree_iter or not pTextView) return;
-    _store_previous_editor_state(tree_iter);
-    _activeTreeIter = tree_iter;
-    _pActiveTextview = pTextView;
-    _prevTreeIter = tree_iter;
-
-    if (user_active()) {
-        const bool is_bookmarked = _uCtTreestore->is_node_bookmarked(tree_iter.get_node_id());
-        menu_update_bookmark_menu_item(is_bookmarked);
-        window_header_update();
-        window_header_update_lock_icon(tree_iter.get_node_read_only());
-        window_header_update_ghost_icon(tree_iter.get_node_is_excluded_from_search() or tree_iter.get_node_children_are_excluded_from_search());
-        window_header_update_bookmark_icon(is_bookmarked);
-        update_selected_node_statusbar_info();
-    }
-    if (update_history) {
-        _ctStateMachine.node_selected_changed(tree_iter.get_node_id_data_holder());
-    }
-}
 
 void CtMainWin::_on_treeview_selection_changed()
 {
@@ -156,12 +85,18 @@ void CtMainWin::_on_treeview_selection_changed()
 
 // GTK3 event handlers (not used in GTK4)
 #if GTKMM_MAJOR_VERSION < 4
+bool CtMainWin::_on_treeview_button_press_event(GdkEventButton* event)
+{
+    return _multi_node_tree_button_press(event);
+}
+
 bool CtMainWin::_on_treeview_button_release_event(GdkEventButton* event)
 {
     if (event->button == 3) {
         _uCtMenu->get_popup_menu(CtMenu::POPUP_MENU_TYPE::Node)->popup_at_pointer((GdkEvent*)event);
         return true;
     }
+    _multi_node_tree_button_release(event);
     return false;
 }
 
@@ -182,6 +117,7 @@ bool CtMainWin::_on_window_key_press_event(GdkEventKey* event)
 
 void CtMainWin::_on_treeview_event_after(GdkEvent* event)
 {
+    _multi_node_tree_event_after(event);
     if (event->type == GDK_BUTTON_PRESS and event->button.button == 1) {
         if (_pCtConfig->treeClickFocusText) {
             get_text_view().mm().grab_focus();
@@ -297,7 +233,8 @@ bool CtMainWin::_on_treeview_test_collapse_row(const Gtk::TreeModel::iterator&,c
 
 bool CtMainWin::_on_treeview_key_press_event(GdkEventKey* event)
 {
-    if (not curr_tree_iter()) return false;
+    CtTreeIter cursor_iter = tree_cursor_iter();
+    if (not cursor_iter) return false;
     if (event->state & GDK_MOD1_MASK) {
     }
     else if (event->state & GDK_CONTROL_MASK) {
@@ -308,25 +245,25 @@ bool CtMainWin::_on_treeview_key_press_event(GdkEventKey* event)
             return result;
         };
         if (GDK_KEY_Up == event->keyval) {
-            auto fist_sibling = reduce(curr_tree_iter(), [](Gtk::TreeModel::iterator iter) { return --iter;});
+            auto fist_sibling = reduce(cursor_iter, [](Gtk::TreeModel::iterator iter) { return --iter;});
             if (fist_sibling)
                 get_tree_view().set_cursor_safe(fist_sibling);
             return true;
         }
         if (GDK_KEY_Down == event->keyval) {
-            auto last_sibling = reduce(curr_tree_iter(), [](Gtk::TreeModel::iterator iter) { return ++iter;});
+            auto last_sibling = reduce(cursor_iter, [](Gtk::TreeModel::iterator iter) { return ++iter;});
             if (last_sibling)
                 get_tree_view().set_cursor_safe(last_sibling);
             return true;
         }
         if (GDK_KEY_Left == event->keyval) {
-            auto fist_parent = reduce(curr_tree_iter(), [](Gtk::TreeModel::iterator iter) { return iter->parent();});
+            auto fist_parent = reduce(cursor_iter, [](Gtk::TreeModel::iterator iter) { return iter->parent();});
             if (fist_parent)
                 get_tree_view().set_cursor_safe(fist_parent);
             return true;
         }
         if (GDK_KEY_Right == event->keyval) {
-            auto last_child = reduce(curr_tree_iter(), [](Gtk::TreeModel::iterator iter) { return iter->children().begin();});
+            auto last_child = reduce(cursor_iter, [](Gtk::TreeModel::iterator iter) { return iter->children().begin();});
             if (last_child)
                 get_tree_view().set_cursor_safe(last_child);
             return true;
@@ -346,18 +283,18 @@ bool CtMainWin::_on_treeview_key_press_event(GdkEventKey* event)
     }
     else {
         if (GDK_KEY_Left == event->keyval) {
-            if (_uCtTreeview->row_expanded(_uCtTreestore->get_path(curr_tree_iter())))
-                _uCtTreeview->collapse_row(_uCtTreestore->get_path(curr_tree_iter()));
-            else if (curr_tree_iter().parent())
-                get_tree_view().set_cursor_safe(curr_tree_iter().parent());
+            if (_uCtTreeview->row_expanded(_uCtTreestore->get_path(cursor_iter)))
+                _uCtTreeview->collapse_row(_uCtTreestore->get_path(cursor_iter));
+            else if (cursor_iter.parent())
+                get_tree_view().set_cursor_safe(cursor_iter.parent());
             return true;
         }
         if (GDK_KEY_Right == event->keyval) {
-            get_tree_view().expand_row(get_tree_store().get_path(curr_tree_iter()), false);
+            get_tree_view().expand_row(get_tree_store().get_path(cursor_iter), false);
             return true;
         }
         if (GDK_KEY_Return == event->keyval or GDK_KEY_KP_Enter == event->keyval) {
-            auto p = get_tree_store().get_path(curr_tree_iter());
+            auto p = get_tree_store().get_path(cursor_iter);
             if (_uCtTreeview->row_expanded(p))
                 _uCtTreeview->collapse_row(p);
             else
@@ -751,9 +688,7 @@ bool CtMainWin::_on_treeview_drag_motion(const Glib::RefPtr<Gdk::DragContext>& /
         int px, py;
         window->get_pointer(px, py, rawState);
     }
-
     _drag_shift_held = (rawState & Gdk::SHIFT_MASK) != 0;
-    //spdlog::debug("drag_motion: rawState=0x{:x} shift={}", (unsigned)rawState, _drag_shift_held);
 
     if (y < CtConst::TREE_DRAG_EDGE_PROX or y > (_uCtTreeview->get_allocation().get_height() - CtConst::TREE_DRAG_EDGE_PROX)) {
         const int delta = y < CtConst::TREE_DRAG_EDGE_PROX ? -CtConst::TREE_DRAG_EDGE_SCROLL : CtConst::TREE_DRAG_EDGE_SCROLL;
@@ -773,70 +708,24 @@ bool CtMainWin::_on_treeview_drag_motion(const Glib::RefPtr<Gdk::DragContext>& /
     return true;
 }
 
-void CtMainWin::_on_treeview_drag_data_received(const Glib::RefPtr<Gdk::DragContext>& context,
-                                                int x,
-                                                int y,
-                                                const Gtk::SelectionData& selection_data,
-                                                guint /*info*/,
-                                                guint time)
+void CtMainWin::_on_treeview_drag_data_received(
+    const Glib::RefPtr<Gdk::DragContext>& context,
+    int x,
+    int y,
+    const Gtk::SelectionData& selection_data,
+    guint /*info*/,
+    guint time)
 {
-    auto on_scope_exit = scope_guard([&](void*) { context->drag_finish(false, false, time); });
-    Gtk::TreePath treePathDest;
-    Gtk::TreeViewDropPosition treeDropPos{Gtk::TREE_VIEW_DROP_BEFORE};
-    if (not _uCtTreeview->get_dest_row_at_pos(x, y, treePathDest, treeDropPos)) {
-        return;
-    }
-    const std::string treePathSrcStr = selection_data.get_data_as_string();
-    if (treePathSrcStr.empty()) {
-        return;
-    }
-    Gtk::TreePath treePathSrc{treePathSrcStr};
-    if (treePathDest == treePathSrc) {
-        return;
-    }
-    CtTreeIter drag_iter = _uCtTreestore->get_iter(treePathSrc);
-    if (not drag_iter) {
-        return;
-    }
-    CtTreeIter drop_iter = _uCtTreestore->get_iter(treePathDest);
-    if (not drop_iter) {
-        return;
-    }
-    CtTreeIter move_towards_top_iter = drop_iter.parent();
-    while (move_towards_top_iter) {
-        if (move_towards_top_iter == drag_iter) {
-            CtDialogs::error_dialog(_("The new parent can't be one of his children!"), *this);
-            return;
-        }
-        move_towards_top_iter = move_towards_top_iter.parent();
-    }
-    // Use the Shift state captured during the last drag_motion event
-    const bool keep_focus = _drag_shift_held;
-    spdlog::debug("drag_data_received: keep_focus={} _drag_shift_held={}", keep_focus, _drag_shift_held);
-    if (treeDropPos == Gtk::TREE_VIEW_DROP_BEFORE) {
-        auto prev_iter = drop_iter;
-        --prev_iter;
-        // note: prev_iter could be None, use drop_iter to retrieve the parent
-        _uCtActions->node_move_after(drag_iter, drop_iter.parent(), prev_iter, true/*set_first*/, keep_focus);
-    }
-    else if (treeDropPos == Gtk::TREE_VIEW_DROP_AFTER) {
-        _uCtActions->node_move_after(drag_iter, drop_iter.parent(), drop_iter, false/*set_first*/, keep_focus);
-    }
-    else {
-        _uCtActions->node_move_after(drag_iter, drop_iter, Gtk::TreeModel::iterator{}, false/*set_first*/, keep_focus);
-    }
+    _multi_node_drag_data_received(context, x, y, selection_data, time);
 }
 
-void CtMainWin::_on_treeview_drag_data_get(const Glib::RefPtr<Gdk::DragContext>& /*context*/,
-                                           Gtk::SelectionData& selection_data,
-                                           guint /*info*/,
-                                           guint /*time*/)
+void CtMainWin::_on_treeview_drag_data_get(
+    const Glib::RefPtr<Gdk::DragContext>& /*context*/,
+    Gtk::SelectionData& selection_data,
+    guint /*info*/,
+    guint /*time*/)
 {
-    CtTreeIter tree_iter = tree_cursor_iter();
-    if (tree_iter) {
-        const Glib::ustring treePathStr = _uCtTreeview->get_model()->get_path(tree_iter).to_string();
-        selection_data.set("UTF8_STRING", 8, (const guint8*)treePathStr.c_str(), (int)treePathStr.size());
-    }
+    _multi_node_drag_data_get(selection_data);
 }
 #else
 // GTK4 stubs for future TreeView Drag & Drop migration
