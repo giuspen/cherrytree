@@ -458,7 +458,10 @@ void CtActions::_node_move_after(Gtk::TreeModel::iterator iter_to_move,
             ctTreeView.set_cursor(new_node_path);
         }
     }
-    _pCtMainWin->update_window_save_needed();
+    CtTreeIter moved_tree_iter = ctTreeStore.to_ct_tree_iter(new_node_iter);
+    if (not skip_fix_and_cursor) {
+        _pCtMainWin->update_window_save_needed(CtSaveNeededUpdType::None, false, &moved_tree_iter);
+    }
 }
 
 bool CtActions::_need_node_swap(Gtk::TreeModel::iterator& leftIter, Gtk::TreeModel::iterator& rightIter, bool ascending)

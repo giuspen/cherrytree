@@ -135,6 +135,8 @@ public:
 
     void update_selected_node_statusbar_info();
     void refresh_multi_node_editor();
+    void begin_multi_node_tree_update();
+    void end_multi_node_tree_update();
     void activate_editor_for_widget(CtAnchoredWidget* pWidget);
     void set_show_line_numbers(bool show);
     void set_scroll_beyond_last_line(bool enabled);

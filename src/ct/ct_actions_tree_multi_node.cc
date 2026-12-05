@@ -45,7 +45,12 @@ void CtActions::nodes_move_after(const std::vector<gint64>& node_ids,
     const CtTreeIter cursor = _tree_cursor_iter();
     const gint64 cursor_id = cursor ? cursor.get_node_id() : node_ids.front();
 
-    const bool is_batch = node_ids.size() > 1;
+    const bool update_multi_node_editor = selection_ids.size() > 1;
+    if (update_multi_node_editor) {
+        _pCtMainWin->begin_multi_node_tree_update();
+    }
+
+    const bool defer_node_updates = node_ids.size() > 1 or update_multi_node_editor;
     auto move_node = [&](gint64 node_id) {
         CtTreeIter iter = tree_store.get_node_from_node_id(node_id);
         if (not iter) return;
@@ -57,7 +62,7 @@ void CtActions::nodes_move_after(const std::vector<gint64>& node_ids,
             brother_id >= 0
                 ? tree_store.get_node_from_node_id(brother_id)
                 : Gtk::TreeModel::iterator{};
-        _node_move_after(iter, father, brother, set_first, keep_focus, is_batch/*skip_fix_and_cursor*/);
+        _node_move_after(iter, father, brother, set_first, keep_focus, defer_node_updates/*skip_fix_and_cursor*/);
     };
 
     if (brother_iter or set_first) {
@@ -71,11 +76,19 @@ void CtActions::nodes_move_after(const std::vector<gint64>& node_ids,
         }
     }
 
-    if (is_batch) {
+    if (defer_node_updates) {
         tree_store.nodes_sequences_fix(Gtk::TreeModel::iterator{}, true);
     }
     if (not keep_focus) {
         _pCtMainWin->restore_tree_selection(selection_ids, cursor_id);
+    }
+    if (update_multi_node_editor) {
+        _pCtMainWin->end_multi_node_tree_update();
+    }
+    if (defer_node_updates) {
+        if (CtTreeIter iter = tree_store.get_node_from_node_id(node_ids.front())) {
+            _pCtMainWin->update_window_save_needed(CtSaveNeededUpdType::None, false, &iter);
+        }
     }
     for (const gint64 id : node_ids) {
         if (CtTreeIter iter = tree_store.get_node_from_node_id(id)) {

@@ -71,6 +71,7 @@ void CtMainWin::_update_multi_node_section_height(CtTextView& text_view)
 void CtMainWin::_clear_multi_node_editor()
 {
     if (not _multiNodeMode and _multiNodeSections.empty()) return;
+    const bool was_rebuilding = _multiNodeEditorRebuilding;
     _multiNodeEditorRebuilding = true;
     ++_multiNodeEditorGeneration;
 
@@ -130,7 +131,7 @@ void CtMainWin::_clear_multi_node_editor()
     _scrolledwindowText.set_overlay_scrolling(static_cast<bool>(_pCtConfig->overlayScroll));
     _multiNodeMode = false;
     _ctTextview.set_scroll_beyond_last_line(_pCtConfig->scrollBeyondLastLine);
-    _multiNodeEditorRebuilding = false;
+    _multiNodeEditorRebuilding = was_rebuilding;
 }
 
 void CtMainWin::_show_multi_node_editor(const std::vector<CtTreeIter>& tree_iters, size_t requested_page_start)

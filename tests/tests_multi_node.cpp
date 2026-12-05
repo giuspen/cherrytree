@@ -157,6 +157,32 @@ void assert_editor_preferences(CtMainWin* pWin)
                                               "ct-view-no-scroll-beyond"));
 #endif
     }
+
+    CtConfig* config = pWin->get_ct_config();
+    const int old_tabs_width = config->tabsWidth;
+    const int old_wrapping_indent = config->wrappingIndent;
+    const int old_space_around_lines = config->spaceAroundLines;
+    const bool old_line_wrapping = config->lineWrapping;
+    const bool old_show_line_numbers = config->showLineNumbers;
+    config->tabsWidth = 7;
+    config->wrappingIndent = 9;
+    config->spaceAroundLines = 6;
+    config->lineWrapping = false;
+    config->showLineNumbers = false;
+    pWin->config_apply();
+    for (GtkWidget* text_view : text_views) {
+        EXPECT_EQ(7, gtk_source_view_get_tab_width(GTK_SOURCE_VIEW(text_view)));
+        EXPECT_EQ(9, gtk_text_view_get_indent(GTK_TEXT_VIEW(text_view)));
+        EXPECT_EQ(6, gtk_text_view_get_pixels_above_lines(GTK_TEXT_VIEW(text_view)));
+        EXPECT_FALSE(gtk_source_view_get_show_line_numbers(GTK_SOURCE_VIEW(text_view)));
+        EXPECT_EQ(GTK_WRAP_NONE, gtk_text_view_get_wrap_mode(GTK_TEXT_VIEW(text_view)));
+    }
+    config->tabsWidth = old_tabs_width;
+    config->wrappingIndent = old_wrapping_indent;
+    config->spaceAroundLines = old_space_around_lines;
+    config->lineWrapping = old_line_wrapping;
+    config->showLineNumbers = old_show_line_numbers;
+    pWin->config_apply();
 }
 
 void assert_repeated_focus_rebuild_and_teardown(CtMainWin* pWin,

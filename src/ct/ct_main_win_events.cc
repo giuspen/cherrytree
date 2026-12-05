@@ -34,6 +34,7 @@ void CtMainWin::_on_treeview_selection_changed()
         return;
     }
 
+    const bool was_multi_node_mode = _multiNodeMode or not _multiNodeSections.empty();
     _clear_multi_node_editor();
     CtTreeIter treeIter = selected.empty() ? tree_cursor_iter() : selected.front();
     if (not treeIter) {
@@ -45,10 +46,13 @@ void CtMainWin::_on_treeview_selection_changed()
     }
     const gint64 nodeId = treeIter.get_node_id();
     const gint64 nodeIdDataHolder = treeIter.get_node_id_data_holder();
-    if (_prevTreeIter and _prevTreeIter.get_node_id() == nodeId and _activeTreeIter.get_node_id() == nodeId) return;
+    Glib::RefPtr<Gtk::TextBuffer> pTextBuffer = treeIter.get_node_text_buffer();
+    if (not was_multi_node_mode and pTextBuffer and _prevTreeIter and _prevTreeIter.get_node_id() == nodeId and
+        _activeTreeIter.get_node_id() == nodeId and _ctTextview.get_buffer() == pTextBuffer) {
+        return;
+    }
     _store_previous_editor_state(treeIter);
 
-    Glib::RefPtr<Gtk::TextBuffer> pTextBuffer = treeIter.get_node_text_buffer();
     if (not pTextBuffer) {
         CtDialogs::error_dialog(str::format(_("Failed to retrieve the content of the node '%s'"), treeIter.get_node_name().raw()), *this);
         if (_prevTreeIter and _prevTreeIter.get_node_id() != nodeId and _prevTreeIter.get_node_buffer_already_loaded()) {

@@ -45,7 +45,7 @@ std::vector<CtTreeIter> CtMainWin::selected_tree_iters(bool unique_data_holders)
     std::vector<CtTreeIter> selected;
     if (not _uCtTreeview or not _uCtTreestore) return selected;
     std::unordered_set<gint64> seen;
-    for (const auto& path : _uCtTreeview->get_selection()->get_selected_rows()) {
+    for (auto path : _uCtTreeview->get_selection()->get_selected_rows()) {
         CtTreeIter iter = _uCtTreestore->get_iter(path);
         if (iter and (not unique_data_holders or seen.insert(iter.get_node_id_data_holder()).second)) {
             selected.push_back(iter);
@@ -92,6 +92,20 @@ void CtMainWin::restore_tree_selection(const std::vector<gint64>& node_ids, gint
     if (not was_rebuilding) {
         _on_treeview_selection_changed();
     }
+}
+
+void CtMainWin::begin_multi_node_tree_update()
+{
+    _multiNodeEditorRebuilding = true;
+    _clear_multi_node_editor();
+    _activeTreeIter = CtTreeIter{};
+    _prevTreeIter = CtTreeIter{};
+}
+
+void CtMainWin::end_multi_node_tree_update()
+{
+    _multiNodeEditorRebuilding = false;
+    _on_treeview_selection_changed();
 }
 
 std::vector<CtTreeIter> CtMainWin::selected_tree_root_iters()

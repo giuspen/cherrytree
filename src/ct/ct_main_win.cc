@@ -691,21 +691,29 @@ void CtMainWin::config_apply()
 
     menu_set_visible_exit_app(_pCtConfig->systrayOn);
 
-    auto pGtkSourceView = GTK_SOURCE_VIEW(_ctTextview.gobj());
-    auto& textView = _ctTextview.mm();
-    _ctTextview.set_show_line_numbers(_pCtConfig->showLineNumbers);
-    gtk_source_view_set_insert_spaces_instead_of_tabs(pGtkSourceView, _pCtConfig->spacesInsteadTabs);
-    gtk_source_view_set_tab_width(pGtkSourceView, _pCtConfig->tabsWidth);
-    textView.set_indent(_pCtConfig->wrappingIndent);
-    textView.set_pixels_above_lines(_pCtConfig->spaceAroundLines);
-    textView.set_pixels_below_lines(_pCtConfig->spaceAroundLines);
-    _ctTextview.set_pixels_inside_wrap(_pCtConfig->spaceAroundLines, _pCtConfig->relativeWrappedSpace);
-    _ctTextview.set_scroll_beyond_last_line(_pCtConfig->scrollBeyondLastLine);
-    #if GTKMM_MAJOR_VERSION >= 4
-    textView.set_wrap_mode(_pCtConfig->lineWrapping ? Gtk::WrapMode::WORD_CHAR : Gtk::WrapMode::NONE);
-    #else
-    textView.set_wrap_mode(_pCtConfig->lineWrapping ? Gtk::WrapMode::WRAP_WORD_CHAR : Gtk::WrapMode::WRAP_NONE);
-    #endif
+    auto apply_text_view_config = [this](CtTextView& ctTextView) {
+        auto pGtkSourceView = GTK_SOURCE_VIEW(ctTextView.gobj());
+        auto& textView = ctTextView.mm();
+        gtk_source_view_set_insert_spaces_instead_of_tabs(pGtkSourceView, _pCtConfig->spacesInsteadTabs);
+        gtk_source_view_set_tab_width(pGtkSourceView, _pCtConfig->tabsWidth);
+        textView.set_indent(_pCtConfig->wrappingIndent);
+        textView.set_pixels_above_lines(_pCtConfig->spaceAroundLines);
+        textView.set_pixels_below_lines(_pCtConfig->spaceAroundLines);
+        ctTextView.set_pixels_inside_wrap(_pCtConfig->spaceAroundLines, _pCtConfig->relativeWrappedSpace);
+        #if GTKMM_MAJOR_VERSION >= 4
+        textView.set_wrap_mode(_pCtConfig->lineWrapping ? Gtk::WrapMode::WORD_CHAR : Gtk::WrapMode::NONE);
+        #else
+        textView.set_wrap_mode(_pCtConfig->lineWrapping ? Gtk::WrapMode::WRAP_WORD_CHAR : Gtk::WrapMode::WRAP_NONE);
+        #endif
+    };
+    apply_text_view_config(_ctTextview);
+    for (const auto& section : _multiNodeSections) {
+        if (section->textView != &_ctTextview) {
+            apply_text_view_config(*section->textView);
+        }
+    }
+    set_show_line_numbers(_pCtConfig->showLineNumbers);
+    set_scroll_beyond_last_line(_pCtConfig->scrollBeyondLastLine);
 
     Glib::RefPtr<Gtk::Settings> pSettings = Gtk::Settings::get_default();
     if (2 != _pCtConfig->cursorBlink) {
