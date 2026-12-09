@@ -369,7 +369,7 @@ std::vector<std::string> custom_action_build_argv(const std::string& template_cm
         argv = Glib::shell_parse_argv(template_cmd);
     }
     catch (const Glib::Error& error) {
-        spdlog::error("custom_action_build_argv: failed to parse template '{}': {}", template_cmd, error.what().raw());
+        spdlog::error("custom_action_build_argv: failed to parse template '{}': {}", template_cmd, CtMiscUtil::get_glib_error_message(error));
         return {};
     }
     if (argv.empty()) {
@@ -417,7 +417,7 @@ bool open_custom_action(const std::string& template_cmd, const std::string& targ
         spawned = true;
     }
     catch (const Glib::Error& error) {
-        spdlog::error("open_custom_action: failed to spawn '{}': {}", argv.front(), error.what().raw());
+        spdlog::error("open_custom_action: failed to spawn '{}': {}", argv.front(), CtMiscUtil::get_glib_error_message(error));
     }
     _locale_env_vars_set_for_external_cmd(false/*isPre*/);
     return spawned;

@@ -29,8 +29,18 @@ Gtk::Widget* CtPrefDlg::build_tab_tree()
     auto add_to_box = [](Gtk::Box* box, Gtk::Widget& child, bool expand = false, bool fill = false) {
 #if GTKMM_MAJOR_VERSION >= 4
         box->append(child);
-        child.set_hexpand(expand);
-        child.set_vexpand(expand);
+        if (box->get_orientation() == Gtk::Orientation::HORIZONTAL) {
+            child.set_hexpand(expand);
+            if (expand) {
+                child.set_halign(fill ? Gtk::Align::FILL : Gtk::Align::CENTER);
+            }
+        }
+        else {
+            child.set_vexpand(expand);
+            if (expand) {
+                child.set_valign(fill ? Gtk::Align::FILL : Gtk::Align::CENTER);
+            }
+        }
 #else
         box->pack_start(child, expand, fill);
 #endif
@@ -62,7 +72,7 @@ Gtk::Widget* CtPrefDlg::build_tab_tree()
 
     auto c_icon_button = Gtk::manage(new Gtk::Button{});
 #if GTKMM_MAJOR_VERSION >= 4
-    c_icon_button->set_child(*_pCtMainWin->new_managed_image_from_stock(CtStockIcon::at(_pConfig->defaultIconText), static_cast<Gtk::BuiltinIconSize>(GTK_ICON_SIZE_BUTTON)));
+    c_icon_button->set_child(*_pCtMainWin->new_managed_image_from_stock(CtStockIcon::at(_pConfig->defaultIconText), Gtk::BuiltinIconSize::ICON_SIZE_BUTTON));
 #else
     c_icon_button->set_image(*_pCtMainWin->new_managed_image_from_stock(CtStockIcon::at(_pConfig->defaultIconText), Gtk::ICON_SIZE_BUTTON));
 #endif
@@ -226,7 +236,7 @@ Gtk::Widget* CtPrefDlg::build_tab_tree()
         if (res) {
             _pConfig->defaultIconText = std::stoi(res->get_value(itemStore->columns.key));
 #if GTKMM_MAJOR_VERSION >= 4
-            c_icon_button->set_child(*_pCtMainWin->new_managed_image_from_stock(res->get_value(itemStore->columns.stock_id), static_cast<Gtk::BuiltinIconSize>(GTK_ICON_SIZE_BUTTON)));
+            c_icon_button->set_child(*_pCtMainWin->new_managed_image_from_stock(res->get_value(itemStore->columns.stock_id), Gtk::BuiltinIconSize::ICON_SIZE_BUTTON));
 #else
             c_icon_button->set_image(*_pCtMainWin->new_managed_image_from_stock(res->get_value(itemStore->columns.stock_id), Gtk::ICON_SIZE_BUTTON));
 #endif

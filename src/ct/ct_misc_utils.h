@@ -48,7 +48,8 @@ namespace Gtk {
         ICON_SIZE_SMALL_TOOLBAR,
         ICON_SIZE_LARGE_TOOLBAR,
         ICON_SIZE_DND,
-        ICON_SIZE_DIALOG
+        ICON_SIZE_DIALOG,
+        ICON_SIZE_BUTTON
     };
 }
 
@@ -173,6 +174,15 @@ std::string table_to_csv(const CtStringTable& table);
 } // namespace CtCSV
 
 namespace CtMiscUtil {
+
+inline std::string get_glib_error_message(const Glib::Error& error)
+{
+#if GTKMM_MAJOR_VERSION >= 4
+    return error.what();
+#else
+    return error.what().raw();
+#endif
+}
 
 bool system_cmd(const char* shell_cmd, const char* cwd);
 

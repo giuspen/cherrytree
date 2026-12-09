@@ -29,7 +29,11 @@ namespace {
 
 Glib::RefPtr<Gdk::Pixbuf> _create_colour_swatch(const Gdk::RGBA& colour)
 {
+#if GTKMM_MAJOR_VERSION >= 4
+    auto pixbuf = Gdk::Pixbuf::create(Gdk::Colorspace::RGB, true, 8, 32, 20);
+#else
     auto pixbuf = Gdk::Pixbuf::create(Gdk::COLORSPACE_RGB, true, 8, 32, 20);
+#endif
     const guint32 red = static_cast<guint32>(colour.get_red() * 255.0);
     const guint32 green = static_cast<guint32>(colour.get_green() * 255.0);
     const guint32 blue = static_cast<guint32>(colour.get_blue() * 255.0);

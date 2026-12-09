@@ -418,23 +418,39 @@ bool CtStorageMultiFile::_nodes_to_multifile(const CtTreeIter* ct_tree_iter,
                 error = fmt::format("parse {} after write: {}", xml_filepath, ex.what());
                 if (CtExporting::NONESAVE == export_type) {
                     // restore from BEFORE_SAVE
-                    for (const fs::path& file_from : fs::get_dir_entries(dir_before_save)) {
-                        if (fs::is_regular_file(file_from)) {
-                            const fs::path name_from = file_from.filename();
-                            const fs::path file_to = dir_path / name_from;
-                            fs::move_file(file_from, file_to);
+                    try {
+                        for (const fs::path& file_from : fs::get_dir_entries(dir_before_save)) {
+                            if (fs::is_regular_file(file_from)) {
+                                const fs::path name_from = file_from.filename();
+                                const fs::path file_to = dir_path / name_from;
+                                fs::move_file(file_from, file_to);
+                            }
                         }
+                    }
+                    catch (const Glib::Error& restore_error) {
+                        error = fmt::format("{}; failed to restore {}: {}",
+                                            error.raw(),
+                                            dir_before_save,
+                                            CtMiscUtil::get_glib_error_message(restore_error));
+                        return false;
                     }
                 }
                 return false;
             }
         }
         if (CtExporting::NONESAVE == export_type) {
+            // Keep queued backup work separate from the .before directory used by later saves.
+            g_autofree gchar* backup_id = g_uuid_string_random();
+            const fs::path dir_backup = dir_path / fmt::format("{}.{}.{}", BEFORE_SAVE, backup_id, BEFORE_SAVE);
+            if (not fs::move_file(dir_before_save, dir_backup)) {
+                error = fmt::format("failed to move {} to {}", dir_before_save, dir_backup);
+                return false;
+            }
             auto pBackupEncryptData = std::make_shared<CtBackupEncryptData>();
             pBackupEncryptData->backupType = CtBackupType::MultiFile;
             pBackupEncryptData->needEncrypt = false;
             pBackupEncryptData->file_path = _dir_path.string();
-            pBackupEncryptData->main_backup = dir_before_save.string();
+            pBackupEncryptData->main_backup = dir_backup.string();
             pBackupEncryptData->p_mod_time = nullptr;
             _pCtMainWin->get_ct_storage()->backupEncryptDEQueue.push_back(pBackupEncryptData);
         }

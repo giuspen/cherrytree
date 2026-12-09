@@ -155,7 +155,11 @@ public:
     void set_tooltips_enable(const bool on);
 
 private:
+#if GTKMM_MAJOR_VERSION >= 4
+    bool _on_query_tooltip(int x, int y, bool keyboard_tooltip, const std::shared_ptr<Gtk::Tooltip>& tooltip);
+#else
     bool _on_query_tooltip(int x, int y, bool keyboard_tooltip, const Glib::RefPtr<Gtk::Tooltip>& tooltip);
+#endif
 
     CtConfig* const _pCtConfig;
 };

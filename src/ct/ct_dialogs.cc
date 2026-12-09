@@ -121,11 +121,27 @@ CtDialogs::CtStartDialogAction CtDialogs::start_dialog(CtMainWin* pCtMainWin,
     constexpr int RESPONSE_OPEN_FOLDER = 3;
     constexpr int RESPONSE_OPEN_RECENT = 4;
 
+#if GTKMM_MAJOR_VERSION >= 4
+    auto set_button_icon = [pCtMainWin](Gtk::Button* button, const std::string& icon_name) {
+        auto* button_contents = Gtk::manage(new Gtk::Box{Gtk::Orientation::HORIZONTAL, 6});
+        button_contents->append(*pCtMainWin->new_managed_image_from_stock(icon_name, Gtk::BuiltinIconSize::ICON_SIZE_BUTTON));
+        auto* label = Gtk::manage(new Gtk::Label{button->get_label()});
+        label->set_use_underline(button->get_use_underline());
+        label->set_mnemonic_widget(*button);
+        button_contents->append(*label);
+        button->set_child(*button_contents);
+    };
+#endif
+
     Gtk::Button* btn_new_doc = dialog.add_button(_("New Document"), RESPONSE_NEW_DOC);
     Gtk::Button* btn_open_file = dialog.add_button(_("Open File"), RESPONSE_OPEN_FILE);
     Gtk::Button* btn_open_folder = dialog.add_button(_("Open Folder"), RESPONSE_OPEN_FOLDER);
 #if GTKMM_MAJOR_VERSION >= 4
-    dialog.add_button(_("Cancel"), Gtk::ResponseType::CANCEL);
+    set_button_icon(btn_new_doc, "ct_new-instance");
+    set_button_icon(btn_open_file, "ct_open");
+    set_button_icon(btn_open_folder, "ct_open");
+    Gtk::Button* btn_cancel = dialog.add_button(_("Cancel"), Gtk::ResponseType::CANCEL);
+    set_button_icon(btn_cancel, "ct_close");
 #else
     Gtk::Button* btn_cancel = dialog.add_button(Gtk::Stock::CANCEL, Gtk::RESPONSE_CANCEL);
 
@@ -200,7 +216,9 @@ CtDialogs::CtStartDialogAction CtDialogs::start_dialog(CtMainWin* pCtMainWin,
     #endif
 
         open_recent_button = dialog.add_button(_("Open Selected"), RESPONSE_OPEN_RECENT);
-#if GTKMM_MAJOR_VERSION < 4
+#if GTKMM_MAJOR_VERSION >= 4
+        set_button_icon(open_recent_button, "ct_open");
+#else
         open_recent_button->set_image(*pCtMainWin->new_managed_image_from_stock("ct_open", Gtk::ICON_SIZE_BUTTON));
         open_recent_button->set_always_show_image(true);
 #endif
