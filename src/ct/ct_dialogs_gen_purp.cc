@@ -73,6 +73,7 @@ int _run_native_dialog_blocking(Gtk::NativeDialog& dialog)
             loop->quit();
         }
     });
+    dialog.set_modal(true);
     dialog.show();
     if (not response_received) {
         loop->run();
