@@ -623,7 +623,7 @@ void CtHtml2Xml::_insert_image(std::string img_path, std::string trailing_chars)
         }
     }
     catch (const Glib::Error& ex) {
-        spdlog::warn("failed to decode base64 image: {}", ex.what().raw());
+        spdlog::warn("failed to decode base64 image: {}", CtMiscUtil::get_glib_error_message(ex));
     }
     catch (const std::exception& ex) {
         spdlog::warn("failed to decode base64 image: {}", ex.what());
@@ -646,7 +646,7 @@ void CtHtml2Xml::_insert_image(std::string img_path, std::string trailing_chars)
             }
         }
         catch (const Glib::Error& ex) {
-            spdlog::warn("failed to decode downloaded image '{}': {}", img_path, ex.what().raw());
+            spdlog::warn("failed to decode downloaded image '{}': {}", img_path, CtMiscUtil::get_glib_error_message(ex));
         }
         catch (const std::exception& ex) {
             spdlog::warn("failed to decode downloaded image '{}': {}", img_path, ex.what());
@@ -679,7 +679,7 @@ void CtHtml2Xml::_insert_image(std::string img_path, std::string trailing_chars)
             }
         }
         catch (const Glib::Error& ex) {
-            spdlog::warn("failed to load image from disk '{}': {}", img_path, ex.what().raw());
+            spdlog::warn("failed to load image from disk '{}': {}", img_path, CtMiscUtil::get_glib_error_message(ex));
         }
         catch (const std::exception& ex) {
             spdlog::warn("failed to load image from disk '{}': {}", img_path, ex.what());

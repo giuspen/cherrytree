@@ -30,6 +30,9 @@
 #if defined(_WIN32)
 #include <locale>
 #include <codecvt>
+#if GTKMM_MAJOR_VERSION >= 4
+#include <glibmm/init.h>
+#endif
 #endif /* _WIN32 */
 
 void glib_log_handler(const gchar*/*log_domain*/, GLogLevelFlags log_level, const gchar* message, gpointer user_data)
@@ -37,6 +40,14 @@ void glib_log_handler(const gchar*/*log_domain*/, GLogLevelFlags log_level, cons
     if (not message or not user_data) {
         return;
     }
+#if GTKMM_MAJOR_VERSION >= 4 && defined(_WIN32)
+    // MinGW libstdc++ only supports "C"/"POSIX" std::locale names, so gtkmm4's
+    // post-gtk_init() sync of std::locale::global() to the Windows C locale warns harmlessly.
+    if (log_level == G_LOG_LEVEL_WARNING &&
+        g_str_has_prefix(message, "Can't make the global C++ locale equal to the C locale.")) {
+        return;
+    }
+#endif
     auto pGtkLogger = static_cast<spdlog::logger*>(user_data);
     switch (log_level) {
         case G_LOG_LEVEL_ERROR:    pGtkLogger->error(message);    break;
@@ -152,6 +163,10 @@ int main(int argc, char *argv[])
         }
     }
 
+#if GTKMM_MAJOR_VERSION >= 4 && defined(_WIN32)
+    // Avoid std::locale("") in Glib::init() on Windows/MinGW where non-C std::locale names throw.
+    Glib::set_init_to_users_preferred_locale(false);
+#endif
     Glib::RefPtr<CtApp> r_app = CtApp::create(is_secondary_session ? "_2" : "");
     return r_app->run(argc, argv);
 }

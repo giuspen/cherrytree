@@ -158,7 +158,7 @@ CtTreeView::CtTreeView(CtConfig* pCtConfig)
 {
     set_headers_visible(false);
     set_enable_search(false);
-    signal_query_tooltip().connect(sigc::mem_fun(*this, &CtTreeView::_on_query_tooltip));
+    signal_query_tooltip().connect(sigc::mem_fun(*this, &CtTreeView::_on_query_tooltip), false);
     if (_pCtConfig->treeTooltips) {
         set_tooltips_enable(true/*on*/);
     }
@@ -169,14 +169,22 @@ void CtTreeView::set_tooltips_enable(const bool on)
     set_has_tooltip(on);
 }
 
+#if GTKMM_MAJOR_VERSION >= 4
+bool CtTreeView::_on_query_tooltip(int x, int y, bool keyboard_tooltip, const std::shared_ptr<Gtk::Tooltip>& tooltip)
+#else
 bool CtTreeView::_on_query_tooltip(int x, int y, bool keyboard_tooltip, const Glib::RefPtr<Gtk::Tooltip>& tooltip)
+#endif
 {
     // gtk_tree_view_set_tooltip_context converts widget coords to bin-window coords,
     // retrieves the path/iter under the pointer and returns FALSE when there is none.
     GtkTreeModel* pModel = nullptr;
     GtkTreePath* pPath = nullptr;
     GtkTreeIter treeIter;
+#if GTKMM_MAJOR_VERSION >= 4
+    if (not gtk_tree_view_get_tooltip_context(gobj(), x, y, keyboard_tooltip,
+#else
     if (not gtk_tree_view_get_tooltip_context(gobj(), &x, &y, keyboard_tooltip,
+#endif
                                               &pModel, &pPath, &treeIter)) {
         return false;
     }

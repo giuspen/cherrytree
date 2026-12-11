@@ -29,6 +29,20 @@
 #include "ct_actions.h"
 #include "ct_logging.h"
 
+namespace {
+#if GTKMM_MAJOR_VERSION >= 4
+constexpr Pango::Style CT_PANGO_STYLE_ITALIC = Pango::Style::ITALIC;
+constexpr Pango::Style CT_PANGO_STYLE_NORMAL = Pango::Style::NORMAL;
+constexpr Pango::Underline CT_PANGO_UNDERLINE_NONE = Pango::Underline::NONE;
+constexpr Pango::Underline CT_PANGO_UNDERLINE_SINGLE = Pango::Underline::SINGLE;
+#else
+constexpr Pango::Style CT_PANGO_STYLE_ITALIC = Pango::Style::STYLE_ITALIC;
+constexpr Pango::Style CT_PANGO_STYLE_NORMAL = Pango::Style::STYLE_NORMAL;
+constexpr Pango::Underline CT_PANGO_UNDERLINE_NONE = Pango::Underline::UNDERLINE_NONE;
+constexpr Pango::Underline CT_PANGO_UNDERLINE_SINGLE = Pango::Underline::UNDERLINE_SINGLE;
+#endif
+}
+
 #if GTKMM_MAJOR_VERSION >= 4
 namespace {
 void gtk4_refresh_anchored_widgets(Gtk::TextView& textView,
@@ -241,7 +255,7 @@ bool CtTreeIter::get_node_is_italic() const
             if (masterIter) return masterIter.get_node_is_italic();
             spdlog::error("!! {} master {}", __FUNCTION__, masterId);
         }
-        return (*this)->get_value(_pColumns->colStyle) == Pango::Style::STYLE_ITALIC;
+        return (*this)->get_value(_pColumns->colStyle) == CT_PANGO_STYLE_ITALIC;
     }
     spdlog::error("!! {}", __FUNCTION__);
     return false;
@@ -256,7 +270,7 @@ bool CtTreeIter::get_node_is_underline() const
             if (masterIter) return masterIter.get_node_is_underline();
             spdlog::error("!! {} master {}", __FUNCTION__, masterId);
         }
-        return (*this)->get_value(_pColumns->colUnderline) != Pango::Underline::UNDERLINE_NONE;
+        return (*this)->get_value(_pColumns->colUnderline) != CT_PANGO_UNDERLINE_NONE;
     }
     spdlog::error("!! {}", __FUNCTION__);
     return false;
@@ -285,13 +299,13 @@ void CtTreeIter::set_node_is_bold(const bool val)
 
 void CtTreeIter::set_node_is_italic(const bool val)
 {
-    if (*this) (*this)->set_value(_pColumns->colStyle, val ? Pango::Style::STYLE_ITALIC : Pango::Style::STYLE_NORMAL);
+    if (*this) (*this)->set_value(_pColumns->colStyle, val ? CT_PANGO_STYLE_ITALIC : CT_PANGO_STYLE_NORMAL);
     else spdlog::error("!! {}", __FUNCTION__);
 }
 
 void CtTreeIter::set_node_is_underline(const bool val)
 {
-    if (*this) (*this)->set_value(_pColumns->colUnderline, val ? Pango::Underline::UNDERLINE_SINGLE : Pango::Underline::UNDERLINE_NONE);
+    if (*this) (*this)->set_value(_pColumns->colUnderline, val ? CT_PANGO_UNDERLINE_SINGLE : CT_PANGO_UNDERLINE_NONE);
     else spdlog::error("!! {}", __FUNCTION__);
 }
 
@@ -980,7 +994,7 @@ void CtTreeStore::tree_view_connect(Gtk::TreeView* pTreeView)
         if (nullptr != pCellRendererAux) {
             pTVCol0->set_cell_data_func(
                 *pCellRendererAux,
-                [this](Gtk::CellRenderer* pCell, const Gtk::TreeModel::iterator& treeIter){
+                [this](Gtk::CellRenderer* pCell, const auto& treeIter){
                     pCell->property_visible() = not _pCtMainWin->get_ct_config()->auxIconHide
                                                 and bool(treeIter->get_value(_columns.rColPixbufAux));
                 }
@@ -995,8 +1009,8 @@ void CtTreeStore::tree_view_connect(Gtk::TreeView* pTreeView)
                 pTVCol0->add_attribute(pCellRendererText->property_strikethrough(), _columns.colStrikethrough);
                 pTVCol0->set_cell_data_func(
                     *pCellRendererText,
-                    [this](Gtk::CellRenderer* pCell, const Gtk::TreeModel::iterator& treeIter){
-                        Gtk::TreeRow row = *treeIter;
+                    [this](Gtk::CellRenderer* pCell, const auto& treeIter){
+                        auto row = *treeIter;
                         if (row.get_value(_columns.colForeground).empty()) {
                             dynamic_cast<Gtk::CellRendererText*>(pCell)->property_foreground() = _pCtMainWin->get_ct_config()->ttDefFg;
                         }
@@ -1241,8 +1255,8 @@ void CtTreeStore::get_node_data(const Gtk::TreeModel::iterator& treeIter, CtNode
     nodeData.excludeChildrenFromSearch = row[_columns.colNodeChildrenAreExcludedFromSearch];
     nodeData.customIconId = row[_columns.colCustomIconId];
     nodeData.isBold = CtTreeIter::get_is_bold_from_pango_weight(row[_columns.colWeight]);
-    nodeData.isItalic = row[_columns.colStyle] == Pango::Style::STYLE_ITALIC;
-    nodeData.isUnderline = row[_columns.colUnderline] != Pango::Underline::UNDERLINE_NONE;
+    nodeData.isItalic = row[_columns.colStyle] == CT_PANGO_STYLE_ITALIC;
+    nodeData.isUnderline = row[_columns.colUnderline] != CT_PANGO_UNDERLINE_NONE;
     nodeData.isStrikethrough = row[_columns.colStrikethrough];
     nodeData.foregroundRgb24 = row[_columns.colForeground];
     nodeData.tsCreation = row[_columns.colTsCreation];
@@ -1267,8 +1281,8 @@ void CtTreeStore::update_node_data(const Gtk::TreeModel::iterator& treeIter, con
     row[_columns.colNodeChildrenAreExcludedFromSearch] = nodeData.excludeChildrenFromSearch;
     row[_columns.colCustomIconId] = (guint16)nodeData.customIconId;
     row[_columns.colWeight] = CtTreeIter::get_pango_weight_from_is_bold(nodeData.isBold);
-    row[_columns.colStyle] = nodeData.isItalic ? Pango::Style::STYLE_ITALIC : Pango::Style::STYLE_NORMAL;
-    row[_columns.colUnderline] = nodeData.isUnderline ? Pango::Underline::UNDERLINE_SINGLE : Pango::Underline::UNDERLINE_NONE;
+    row[_columns.colStyle] = nodeData.isItalic ? CT_PANGO_STYLE_ITALIC : CT_PANGO_STYLE_NORMAL;
+    row[_columns.colUnderline] = nodeData.isUnderline ? CT_PANGO_UNDERLINE_SINGLE : CT_PANGO_UNDERLINE_NONE;
     row[_columns.colStrikethrough] = nodeData.isStrikethrough;
     row[_columns.colForeground] = nodeData.foregroundRgb24;
     row[_columns.colTsCreation] = nodeData.tsCreation;

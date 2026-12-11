@@ -29,8 +29,18 @@ Gtk::Widget* CtPrefDlg::build_tab_toolbar()
     auto add_to_box = [](Gtk::Box* box, Gtk::Widget& child, bool expand = false, bool fill = false) {
 #if GTKMM_MAJOR_VERSION >= 4
         box->append(child);
-        child.set_hexpand(expand);
-        child.set_vexpand(expand);
+        if (box->get_orientation() == Gtk::Orientation::HORIZONTAL) {
+            child.set_hexpand(expand);
+            if (expand) {
+                child.set_halign(fill ? Gtk::Align::FILL : Gtk::Align::CENTER);
+            }
+        }
+        else {
+            child.set_vexpand(expand);
+            if (expand) {
+                child.set_valign(fill ? Gtk::Align::FILL : Gtk::Align::CENTER);
+            }
+        }
 #else
         box->pack_start(child, expand, fill);
 #endif
@@ -269,7 +279,11 @@ bool CtPrefDlg::add_new_item_in_toolbar_model(Gtk::TreeView* treeview, Glib::Ref
                                                     std::make_pair(500, _pConfig->winRect[3]));
     if (chosen_row) {
         auto selected_row = treeview->get_selection()->get_selected();
+#if GTKMM_MAJOR_VERSION >= 4
+        auto new_row = selected_row ? model->insert_after(selected_row) : model->append();
+#else
         auto new_row = selected_row ? model->insert_after(*selected_row) : model->append();
+#endif
         populate_row_in_toolbar_model(new_row, chosen_row->get_value(itemStore->columns.key));
         return true;
     }

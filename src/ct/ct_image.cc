@@ -568,20 +568,31 @@ static const char* get_dvipng_bin_cmd()
     return true;
 }
 
+static Glib::RefPtr<Gdk::Pixbuf> _load_stock_pixbuf(CtMainWin* pCtMainWin, const char* stockIcon, int size)
+{
+#if GTKMM_MAJOR_VERSION < 4
+    return pCtMainWin->get_icon_theme()->load_icon(stockIcon, size);
+#else
+    (void)pCtMainWin;
+    try {
+        return Gdk::Pixbuf::create_from_resource(std::string{"/icons/"} + stockIcon + ".svg", size, size, false);
+    }
+    catch (...) {
+        return Glib::RefPtr<Gdk::Pixbuf>{};
+    }
+#endif
+}
+
 /*static*/Glib::RefPtr<Gdk::Pixbuf> CtImageLatex::_get_latex_image(CtMainWin* pCtMainWin, const Glib::ustring& latexText, const size_t uniqueId, const int zoom)
 {
     CtImageLatex::ensureRenderingBinariesTested();
     if (not _renderingBinariesLatexOk or not _renderingBinariesDviPngOk) {
         // fallback
-        #if GTKMM_MAJOR_VERSION < 4
-        return pCtMainWin->get_icon_theme()->load_icon("ct_warning", 48);
-        #else
-        return Glib::RefPtr<Gdk::Pixbuf>{};
-        #endif
+        return _load_stock_pixbuf(pCtMainWin, "ct_warning", 48);
     }
     if (not isLatexTextSafe(latexText)) {
         // blocked: dangerous file I/O commands detected
-        return pCtMainWin->get_icon_theme()->load_icon("ct_warning", 48);
+        return _load_stock_pixbuf(pCtMainWin, "ct_warning", 48);
     }
     const fs::path filename = std::to_string(uniqueId) +
                               CtConst::CHAR_MINUS + std::to_string(getpid()) +
@@ -667,11 +678,7 @@ static const char* get_dvipng_bin_cmd()
     if (not success or not fs::is_regular_file(tmp_filepath_dvi)) {
         if (success) spdlog::debug("!! cmd '{}' ok but missing {}", cmd, tmp_filepath_dvi.c_str());
         // fallback
-        #if GTKMM_MAJOR_VERSION < 4
-        return pCtMainWin->get_icon_theme()->load_icon("ct_bug", 48);
-        #else
-        return Glib::RefPtr<Gdk::Pixbuf>{};
-        #endif
+        return _load_stock_pixbuf(pCtMainWin, "ct_bug", 48);
     }
     const fs::path tmp_filepath_png = tmp_filepath_noext + "png";
     const int latexSizeDpi = zoom * pCtMainWin->get_ct_config()->latexSizeDpi;
@@ -685,11 +692,7 @@ static const char* get_dvipng_bin_cmd()
         if (success) spdlog::debug("!! cmd '{}' ok but missing {}", cmd, tmp_filepath_png.c_str());
         _renderingBinariesDviPngOk = false;
         // fallback
-        #if GTKMM_MAJOR_VERSION < 4
-        return pCtMainWin->get_icon_theme()->load_icon("ct_warning", 48);
-        #else
-        return Glib::RefPtr<Gdk::Pixbuf>{};
-        #endif
+        return _load_stock_pixbuf(pCtMainWin, "ct_warning", 48);
     }
     Glib::RefPtr<Gdk::Pixbuf> rPixbuf;
     try {
@@ -700,11 +703,7 @@ static const char* get_dvipng_bin_cmd()
         spdlog::error("{} {}", __FUNCTION__, std::string(error.what()));
     }
     // fallback
-    #if GTKMM_MAJOR_VERSION < 4
-    return pCtMainWin->get_icon_theme()->load_icon("ct_warning", 48);
-    #else
-    return Glib::RefPtr<Gdk::Pixbuf>{};
-    #endif
+    return _load_stock_pixbuf(pCtMainWin, "ct_warning", 48);
 }
 
 /*static*/void CtImageLatex::ensureRenderingBinariesTested()

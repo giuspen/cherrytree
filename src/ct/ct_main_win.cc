@@ -985,11 +985,22 @@ void CtMainWin::window_header_update()
         currTreeIter.get_node_syntax_highlighting(),
         currTreeIter.get_node_custom_icon_id());
     const int icon_size = ctTreestore.get_tree_icon_size();
+#if GTKMM_MAJOR_VERSION >= 4
+    _ctWinHeader.nodeIcon.set_from_icon_name(node_icon);
+    _ctWinHeader.nodeIcon.set_pixel_size(icon_size);
+    _ctWinHeader.lockIcon.set_from_icon_name("ct_locked");
+    _ctWinHeader.lockIcon.set_pixel_size(icon_size);
+    _ctWinHeader.bookmarkIcon.set_from_icon_name("ct_pin");
+    _ctWinHeader.bookmarkIcon.set_pixel_size(icon_size);
+    _ctWinHeader.ghostIcon.set_from_icon_name("ct_ghost");
+    _ctWinHeader.ghostIcon.set_pixel_size(icon_size);
+#else
     _ctWinHeader.nodeIcon.set(get_icon_theme()->load_icon(node_icon, icon_size));
-    _ctWinHeader.nodeIcon.set_visible(true);
     _ctWinHeader.lockIcon.set(get_icon_theme()->load_icon("ct_locked", icon_size));
     _ctWinHeader.bookmarkIcon.set(get_icon_theme()->load_icon("ct_pin", icon_size));
     _ctWinHeader.ghostIcon.set(get_icon_theme()->load_icon("ct_ghost", icon_size));
+#endif
+    _ctWinHeader.nodeIcon.set_visible(true);
 
     // update last visited buttons
     if (0 == _pCtConfig->nodesOnNodeNameHeader) {
@@ -1140,6 +1151,7 @@ void CtMainWin::window_header_update_bookmark_icon(const bool show)
 
 void CtMainWin::_resolve_bookmarks_submenus()
 {
+#if GTKMM_MAJOR_VERSION < 4
     if (_pMenuBar) {
         if (Gtk::MenuItem* pTreeMenuItem = CtMenu::find_menu_item(_pMenuBar, "TreeMenu")) {
             if (Gtk::Menu* pTreeMenu = pTreeMenuItem->get_submenu()) {
@@ -1153,6 +1165,7 @@ void CtMainWin::_resolve_bookmarks_submenus()
             _pBookmarksSubmenus[1] = CtMenu::find_menu_item(pPopupMenuTree, "BookmarksSubMenu");
         }
     }
+#endif
 }
 
 void CtMainWin::menu_top_optional_bookmarks_enforce()

@@ -55,4 +55,10 @@
 #ifdef DOUBLE_CLICK
 #undef DOUBLE_CLICK
 #endif
+#ifdef DIFFERENCE
+#undef DIFFERENCE
+#endif
+#ifdef WINDING
+#undef WINDING
+#endif
 #endif
