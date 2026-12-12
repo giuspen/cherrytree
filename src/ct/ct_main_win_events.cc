@@ -27,7 +27,7 @@
 
 void CtMainWin::_on_treeview_selection_changed()
 {
-    if (_multiNodeEditorRebuilding) return;
+    if (_multiNodeEditorRebuilding or _treePreservingSelectionOnPress) return;
     auto selected = selected_tree_iters();
     if (selected.size() > 1) {
         _show_multi_node_editor(selected);
@@ -123,10 +123,11 @@ void CtMainWin::_on_treeview_event_after(GdkEvent* event)
 {
     _multi_node_tree_event_after(event);
     if (event->type == GDK_BUTTON_PRESS and event->button.button == 1) {
-        if (_pCtConfig->treeClickFocusText) {
+        const bool has_select_modifier = (event->button.state & (GDK_CONTROL_MASK | GDK_SHIFT_MASK)) != 0;
+        if (_pCtConfig->treeClickFocusText and not has_select_modifier and _treeDragSelectionIds.size() <= 1) {
             get_text_view().mm().grab_focus();
         }
-        if (_pCtConfig->treeClickExpand) {
+        if (_pCtConfig->treeClickExpand and not has_select_modifier) {
             _tree_just_auto_expanded = false;
             Gtk::TreePath path_at_click;
             if (get_tree_view().get_path_at_pos((int)event->button.x, (int)event->button.y, path_at_click)) {
@@ -138,11 +139,13 @@ void CtMainWin::_on_treeview_event_after(GdkEvent* event)
         }
     }
     if (event->type == GDK_BUTTON_PRESS && event->button.button == 2 /* wheel click */) {
-        auto path = get_tree_store().get_path(curr_tree_iter());
-        if (_uCtTreeview->row_expanded(path))
-            _uCtTreeview->collapse_row(path);
-        else
-            _uCtTreeview->expand_row(path, true);
+        if (CtTreeIter cursor_iter = tree_cursor_iter()) {
+            auto path = get_tree_store().get_path(cursor_iter);
+            if (_uCtTreeview->row_expanded(path))
+                _uCtTreeview->collapse_row(path);
+            else
+                _uCtTreeview->expand_row(path, true);
+        }
     }
     else if (event->type == GDK_2BUTTON_PRESS and event->button.button == 1) {
         // _on_treeview_row_activated works better for double-click
@@ -151,12 +154,14 @@ void CtMainWin::_on_treeview_event_after(GdkEvent* event)
         if (_pCtConfig->treeClickExpand) {
             Gtk::TreePath path_at_click;
             if (get_tree_view().get_path_at_pos((int)event->button.x, (int)event->button.y, path_at_click)) {
-                if (path_at_click == get_tree_store().get_path(curr_tree_iter()))
-                {
-                    if (_uCtTreeview->row_expanded(path_at_click))
-                        _uCtTreeview->collapse_row(path_at_click);
-                    else
-                        _uCtTreeview->expand_row(path_at_click, false);
+                if (CtTreeIter cursor_iter = tree_cursor_iter()) {
+                    if (path_at_click == get_tree_store().get_path(cursor_iter))
+                    {
+                        if (_uCtTreeview->row_expanded(path_at_click))
+                            _uCtTreeview->collapse_row(path_at_click);
+                        else
+                            _uCtTreeview->expand_row(path_at_click, false);
+                    }
                 }
             }
         }

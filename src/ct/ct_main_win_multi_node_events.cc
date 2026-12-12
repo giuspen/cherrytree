@@ -191,7 +191,7 @@ void CtMainWin::_reselect_tree_nodes(const std::vector<gint64>& node_ids)
             if (iter) selection->select(_uCtTreestore->get_path(iter));
         }
     }
-    if (not was_rebuilding) {
+    if (not was_rebuilding and not _treePreservingSelectionOnPress) {
         _on_treeview_selection_changed();
     }
 }
@@ -199,6 +199,7 @@ void CtMainWin::_reselect_tree_nodes(const std::vector<gint64>& node_ids)
 bool CtMainWin::_multi_node_tree_button_press(GdkEventButton* event)
 {
     _treeRightClickSelectionIds.clear();
+    _treePreservingSelectionOnPress = false;
     if (event->button == 1) {
         _treeDragSelectionIds.clear();
         _treeDragSourceNodeId = -1;
@@ -220,11 +221,13 @@ bool CtMainWin::_multi_node_tree_button_press(GdkEventButton* event)
     else if (selection->is_selected(path)) {
         _treeRightClickSelectionIds = selected_tree_node_ids();
     }
+    _treePreservingSelectionOnPress = (_treeDragSelectionIds.size() > 1 or _treeRightClickSelectionIds.size() > 1);
     return false;
 }
 
 void CtMainWin::_multi_node_tree_button_release(GdkEventButton* event)
 {
+    _treePreservingSelectionOnPress = false;
     if (event->button == 1) {
         /*
          * A normal click on a member of a multi-selection temporarily
@@ -241,9 +244,22 @@ void CtMainWin::_multi_node_tree_button_release(GdkEventButton* event)
                     static_cast<int>(event->y),
                     path))
             {
-                auto selection = _uCtTreeview->get_selection();
-                selection->unselect_all();
-                selection->select(path);
+                const bool was_rebuilding = _multiNodeEditorRebuilding;
+                _multiNodeEditorRebuilding = true;
+                {
+                    auto on_scope_exit = scope_guard([&](void*) {
+                        _multiNodeEditorRebuilding = was_rebuilding;
+                    });
+                    auto selection = _uCtTreeview->get_selection();
+                    selection->unselect_all();
+                    selection->select(path);
+                }
+                if (not was_rebuilding) {
+                    _on_treeview_selection_changed();
+                }
+                if (_pCtConfig->treeClickFocusText and not (event->state & (GDK_CONTROL_MASK | GDK_SHIFT_MASK))) {
+                    get_text_view().mm().grab_focus();
+                }
             }
         }
 
@@ -267,6 +283,9 @@ void CtMainWin::_multi_node_tree_event_after(GdkEvent* event)
         if (_treeDragSelectionIds.size() > 1) {
             _reselect_tree_nodes(_treeDragSelectionIds);
         }
+    }
+    if (event->type == GDK_BUTTON_PRESS) {
+        _treePreservingSelectionOnPress = false;
     }
 }
 

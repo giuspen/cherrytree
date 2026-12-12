@@ -473,6 +473,7 @@ private:
     std::vector<gint64> _treeDragSelectionIds;
     gint64              _treeDragSourceNodeId{-1};
     bool                _treeDragStarted{false};
+    bool                _treePreservingSelectionOnPress{false};
     bool                _drag_shift_held{false};
     std::unordered_set<gint64> _treeExpandedNodeIds;
     std::unordered_map<gint64, int> _nodesCursorPos;
