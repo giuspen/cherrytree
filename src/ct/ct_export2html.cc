@@ -1,7 +1,7 @@
 /*
  * ct_export2html.cc
  *
- * Copyright 2009-2025
+ * Copyright 2009-2026
  * Giuseppe Penone <giuspen@gmail.com>
  * Evgenii Gurianov <https://github.com/txe>
  *
@@ -160,7 +160,8 @@ void CtExport2Html::node_export_to_html(CtTreeIter tree_iter,
 }
 
 void CtExport2Html::nodes_all_export_to_multiple_html(bool all_tree,
-                                                      const CtExportOptions& options)
+                                                      const CtExportOptions& options,
+                                                      const std::vector<CtTreeIter>& selected_roots)
 {
     fs::path home_svg = fs::get_cherrytree_datadir() / fs::path("icons") / "ct_home.svg";
     fs::copy_file(home_svg, _images_dir / "home.svg");
@@ -173,10 +174,20 @@ void CtExport2Html::nodes_all_export_to_multiple_html(bool all_tree,
           "<button onclick='expandAllSubtrees()'>Expand All</button> <button onclick='collapseAllSubtrees()'>Collapse All</button>\n"
           "</p>\n"
           "<ul class='outermost'>\n";
-    CtTreeIter tree_iter = all_tree ? _pCtMainWin->get_tree_store().get_ct_iter_first() : _pCtMainWin->curr_tree_iter();
-    for (; tree_iter; ++tree_iter) {
-        _tree_links_text_iter(tree_iter, tree_links_text, 1, options.index_in_page);
-        if (not all_tree) break;
+    std::vector<CtTreeIter> roots;
+    if (all_tree) {
+        for (CtTreeIter iter = _pCtMainWin->get_tree_store().get_ct_iter_first(); iter; ++iter) {
+            roots.push_back(iter);
+        }
+    }
+    else if (not selected_roots.empty()) {
+        roots = selected_roots;
+    }
+    else if (CtTreeIter iter = _pCtMainWin->curr_tree_iter()) {
+        roots.push_back(iter);
+    }
+    for (const CtTreeIter& root : roots) {
+        _tree_links_text_iter(root, tree_links_text, 1, options.index_in_page);
     }
     tree_links_text += "</ul>\n";
     tree_links_text += "</div>\n";
@@ -208,14 +219,14 @@ void CtExport2Html::nodes_all_export_to_multiple_html(bool all_tree,
         }
     };
     // start to iterarte nodes
-    tree_iter = all_tree ? _pCtMainWin->get_tree_store().get_ct_iter_first() : _pCtMainWin->curr_tree_iter();
-    for (; tree_iter; ++tree_iter) {
-        f_traverseFunc(tree_iter);
-        if (not all_tree) break;
+    for (const CtTreeIter& root : roots) {
+        f_traverseFunc(root);
     }
 }
 
-void CtExport2Html::nodes_all_export_to_single_html(bool all_tree, const CtExportOptions&)
+void CtExport2Html::nodes_all_export_to_single_html(bool all_tree,
+                                                    const CtExportOptions&,
+                                                    const std::vector<CtTreeIter>& selected_roots)
 {
     fs::path index_html_filepath = _export_dir / "index.html";
     Glib::RefPtr<Gio::File> rFile = Gio::File::create_for_path(index_html_filepath.string());
@@ -289,10 +300,20 @@ void CtExport2Html::nodes_all_export_to_single_html(bool all_tree, const CtExpor
     rFileStream->write(html_header.c_str(), html_header.bytes());
 
     // start to iterarte nodes
-    CtTreeIter tree_iter = all_tree ? _pCtMainWin->get_tree_store().get_ct_iter_first() : _pCtMainWin->curr_tree_iter();
-    for (; tree_iter; ++tree_iter) {
-        f_traverseFunc(tree_iter, 1);
-        if (not all_tree) break;
+    std::vector<CtTreeIter> roots;
+    if (all_tree) {
+        for (CtTreeIter iter = _pCtMainWin->get_tree_store().get_ct_iter_first(); iter; ++iter) {
+            roots.push_back(iter);
+        }
+    }
+    else if (not selected_roots.empty()) {
+        roots = selected_roots;
+    }
+    else if (CtTreeIter iter = _pCtMainWin->curr_tree_iter()) {
+        roots.push_back(iter);
+    }
+    for (const CtTreeIter& root : roots) {
+        f_traverseFunc(root, 1);
     }
     rFileStream->write(HTML_FOOTER.c_str(), HTML_FOOTER.bytes());
     rFileStream->flush();

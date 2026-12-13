@@ -981,6 +981,12 @@ msgstr ""
 msgid "Selected Node and Subnodes"
 msgstr ""
 
+msgid "Selected Nodes Only"
+msgstr ""
+
+msgid "Selected Nodes and Subnodes"
+msgstr ""
+
 msgid "All the Tree"
 msgstr ""
 

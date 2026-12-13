@@ -44,7 +44,7 @@ static std::optional<Gtk::TreeModel::iterator> select_parent_dialog(CtMainWin* p
     #if GTKMM_MAJOR_VERSION >= 4
     // GTK4: Legacy dialog APIs (flags, run, responses) are removed.
     // Provide a simple fallback: use current node if present, else root.
-    Gtk::TreeModel::iterator curr = pCtMainWin->curr_tree_iter();
+    Gtk::TreeModel::iterator curr = pCtMainWin->tree_cursor_iter();
     if (curr) return curr;
     CtTreeStore& ctTreeStore = pCtMainWin->get_tree_store();
     if (auto first = ctTreeStore.get_iter_first()) {
@@ -52,7 +52,7 @@ static std::optional<Gtk::TreeModel::iterator> select_parent_dialog(CtMainWin* p
     }
     return std::nullopt;
     #else
-    if (!pCtMainWin->curr_tree_iter()) {
+    if (!pCtMainWin->tree_cursor_iter()) {
         return Gtk::TreeModel::iterator{};
     }
     Gtk::Dialog dialog{_("Who is the Parent?"),
@@ -93,7 +93,7 @@ static std::optional<Gtk::TreeModel::iterator> select_parent_dialog(CtMainWin* p
 
     if (dialog.run() == Gtk::RESPONSE_ACCEPT) {
         if (radiobutton_curr_node.get_active()) {
-            return pCtMainWin->curr_tree_iter();
+            return pCtMainWin->tree_cursor_iter();
         }
         return Gtk::TreeModel::iterator{};
     }

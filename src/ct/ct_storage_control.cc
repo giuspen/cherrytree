@@ -1,7 +1,7 @@
 /*
  * ct_storage_control.cc
  *
- * Copyright 2009-2025
+ * Copyright 2009-2026
  * Giuseppe Penone <giuspen@gmail.com>
  * Evgenii Gurianov <https://github.com/txe>
  *
@@ -259,7 +259,9 @@ static bool _move_dir_with_fallback(const fs::path& dir_from, const fs::path& di
                     f_collect_ids_to_export(child);
                 }
             };
-            f_collect_ids_to_export(pCtMainWin->curr_tree_iter());
+            for (const CtTreeIter& root : pCtMainWin->selected_tree_root_iters_or_cursor()) {
+                f_collect_ids_to_export(root);
+            }
             for (const gint64 expo_node_id : nodeIdsToExport) {
                 for (const auto& currPair : shared_nodes_map) {
                     if (vec::exists(currPair.second, expo_node_id)) {

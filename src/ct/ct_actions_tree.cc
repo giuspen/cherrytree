@@ -30,12 +30,19 @@
 #include "ct_logging.h"
 #include <ctime>
 #include <gtkmm/dialog.h>
+#include <algorithm>
+#include <unordered_set>
 
 bool CtActions::_is_there_selected_node_or_error()
 {
     if (_pCtMainWin->curr_tree_iter()) return true;
     CtDialogs::warning_dialog(_("No Node is Selected"), *_pCtMainWin);
     return false;
+}
+
+std::vector<CtTreeIter> CtActions::_selected_tree_roots()
+{
+    return _pCtMainWin->selected_tree_root_iters_or_cursor();
 }
 
 bool CtActions::_is_tree_not_empty_or_error()
@@ -185,8 +192,27 @@ void CtActions::node_subnodes_paste()
     _pCtMainWin->emit_app_tree_node_paste();
 }
 
-void CtActions::node_subnodes_paste2(CtTreeIter& other_ct_tree_iter,
+void CtActions::node_subnodes_paste2(const std::vector<gint64>& node_ids,
                                      CtMainWin* pWinToCopyFrom)
+{
+    if (node_ids.empty()) return;
+    std::vector<CtTreeIter> source_iters;
+    source_iters.reserve(node_ids.size());
+    for (const gint64 node_id : node_ids) {
+        CtTreeIter source_iter = pWinToCopyFrom->get_tree_store().get_node_from_node_id(node_id);
+        if (not source_iter) {
+            CtDialogs::warning_dialog(_("The Source Tree Node is No Longer Available."), *_pCtMainWin);
+            return;
+        }
+        source_iters.push_back(source_iter);
+    }
+    for (CtTreeIter& source_iter : source_iters) {
+        _node_subnodes_duplicate_one(source_iter, pWinToCopyFrom);
+    }
+}
+
+void CtActions::_node_subnodes_duplicate_one(CtTreeIter& other_ct_tree_iter,
+                                              CtMainWin* pWinToCopyFrom)
 {
     // create duplicate of the top node
     _node_add(CtDuplicateShared::Duplicate, false/*add_as_child*/, &other_ct_tree_iter, pWinToCopyFrom);
@@ -250,8 +276,34 @@ void CtActions::node_subnodes_duplicate()
     auto on_scope_exit = scope_guard([this](void*) { _in_action = false; });
 
     if (not _is_there_selected_node_or_error()) return;
-    CtTreeIter top_iter = _tree_cursor_iter();
-    node_subnodes_paste2(top_iter, _pCtMainWin);
+    auto selected = _selected_tree_roots();
+    for (CtTreeIter& source_iter : selected) {
+        _pCtMainWin->get_tree_view().set_cursor_safe(source_iter);
+        _node_subnodes_duplicate_one(source_iter, _pCtMainWin);
+    }
+}
+
+void CtActions::node_duplicate()
+{
+    if (not _is_there_selected_node_or_error()) return;
+    for (CtTreeIter& source_iter : _selected_tree_roots()) {
+        _pCtMainWin->get_tree_view().set_cursor_safe(source_iter);
+        _node_add(CtDuplicateShared::Duplicate, false/*add_as_child*/, &source_iter, _pCtMainWin);
+    }
+}
+
+void CtActions::node_make_shared()
+{
+    if (_in_action) { spdlog::debug("?? 2*{}", __FUNCTION__); return; }
+    _in_action = true;
+    auto on_scope_exit = scope_guard([this](void*) { _in_action = false; });
+
+    if (not _is_there_selected_node_or_error()) return;
+    auto selected = _selected_tree_roots();
+    for (CtTreeIter& source_iter : selected) {
+        _pCtMainWin->get_tree_view().set_cursor_safe(source_iter);
+        _node_add(CtDuplicateShared::Shared, false/*add_as_child*/, &source_iter, _pCtMainWin);
+    }
 }
 
 Gtk::TreeModel::iterator CtActions::_node_add(const CtDuplicateShared duplicate_shared,
@@ -594,9 +646,9 @@ void CtActions::node_inherit_syntax()
 
     if (not _is_there_selected_node_or_error()) return;
 
-    const std::string& new_syntax = _tree_cursor_iter().get_node_syntax_highlighting();
-    std::function<void(Gtk::TreeModel::iterator)> f_iterate_childs;
-    f_iterate_childs = [&](Gtk::TreeModel::iterator parent){
+    const auto selected_roots = _selected_tree_roots();
+    std::function<void(Gtk::TreeModel::iterator, const std::string&)> f_iterate_childs;
+    f_iterate_childs = [&](Gtk::TreeModel::iterator parent, const std::string& new_syntax){
         #if GTKMM_MAJOR_VERSION >= 4
         for (Gtk::TreeModel::iterator child = parent->children().begin(); child; ++child) {
         #else
@@ -621,17 +673,26 @@ void CtActions::node_inherit_syntax()
                 _pCtMainWin->get_tree_store().update_node_icon(iter);
                 iter.pending_edit_db_node_prop();
             }
-            f_iterate_childs(child);
+            f_iterate_childs(child, new_syntax);
         }
     };
 
-    f_iterate_childs(_tree_cursor_iter());
-
-    // to recover text view
-    _pCtMainWin->resetPrevTreeIter();
-    _pCtMainWin->get_tree_view().set_cursor(_pCtMainWin->get_tree_store().get_path(_tree_cursor_iter()));
+    for (const CtTreeIter& root : selected_roots) {
+        f_iterate_childs(root, root.get_node_syntax_highlighting());
+    }
 
     _pCtMainWin->update_window_save_needed();
+    const auto selected_ids = _pCtMainWin->selected_tree_node_ids();
+    const CtTreeIter cursor = _tree_cursor_iter();
+    if (not selected_ids.empty()) {
+        _pCtMainWin->restore_tree_selection(selected_ids, cursor ? cursor.get_node_id() : selected_ids.front());
+    }
+    else {
+        _pCtMainWin->resetPrevTreeIter();
+        if (cursor) {
+            _pCtMainWin->get_tree_view().set_cursor(_pCtMainWin->get_tree_store().get_path(cursor));
+        }
+    }
 }
 
 void CtActions::node_delete()
@@ -641,10 +702,12 @@ void CtActions::node_delete()
     auto on_scope_exit = scope_guard([this](void*) { _in_action = false; });
 
     if (not _is_there_selected_node_or_error()) return;
-    CtTreeIter tree_iter = _tree_cursor_iter();
-    if (tree_iter.get_node_read_only()) {
-        CtDialogs::error_dialog(_("The Selected Node is Read Only."), *_pCtMainWin);
-        return;
+    const auto selected_roots = _selected_tree_roots();
+    for (const CtTreeIter& root : selected_roots) {
+        if (root.get_node_read_only()) {
+            CtDialogs::error_dialog(_("The Selected Node is Read Only."), *_pCtMainWin);
+            return;
+        }
     }
 
     CtTreeStore& ctTreeStore = _pCtMainWin->get_tree_store();
@@ -673,11 +736,27 @@ void CtActions::node_delete()
         }
         #endif
     };
-    f_collect_ids_to_rm(tree_iter, 0);
+    for (const CtTreeIter& root : selected_roots) {
+        f_collect_ids_to_rm(root, 0);
+    }
 
-    Glib::ustring warning_label = str::format(_("Are you sure to <b>Delete the node '%s'?</b>"), str::xml_escape(tree_iter.get_node_name()));
-    if (nodeIdsToRemove.size() > 1u) {
-        warning_label += str::repeat(CtConst::CHAR_NEWLINE, 2) + _("The node <b>has Children, they will be Deleted too!</b>");
+    Glib::ustring warning_label;
+    if (selected_roots.size() == 1u) {
+        warning_label = str::format(_("Are you sure to <b>Delete the node '%s'?</b>"),
+                                    str::xml_escape(selected_roots.front().get_node_name()));
+    }
+    else {
+        warning_label = str::format(_("Are you sure to <b>Delete %s selected nodes?</b>"),
+                                    std::to_string(selected_roots.size()));
+    }
+    if (nodeIdsToRemove.size() > selected_roots.size()) {
+        warning_label += str::repeat(CtConst::CHAR_NEWLINE, 2);
+        warning_label += selected_roots.size() == 1u
+            ? _("The node <b>has Children, they will be Deleted too!</b>")
+            : _("Selected nodes with children will be deleted too.");
+    }
+    if (selected_roots.size() > 1u or nodeIdsToRemove.size() > selected_roots.size()) {
+        warning_label += str::repeat(CtConst::CHAR_NEWLINE, 2);
         warning_label += str::xml_escape(str::join(lstNodesWarn, ""));
     }
     if (not CtDialogs::question_dialog(warning_label, *_pCtMainWin)) {
@@ -733,19 +812,43 @@ void CtActions::node_delete()
         }
     }
 
-    // next selected node will be previous sibling or next sibling or parent or None
-    Gtk::TreeModel::iterator new_iter = tree_iter;
-    --new_iter;
-    if (not new_iter) {
-        new_iter = tree_iter;
-        ++new_iter;
+    const auto is_being_deleted = [&nodeIdsToRemove, &ctTreeStore](Gtk::TreeModel::iterator iter) {
+        return iter and vec::exists(nodeIdsToRemove,
+                                    ctTreeStore.to_ct_tree_iter(iter).get_node_id());
+    };
+    Gtk::TreeModel::iterator new_iter;
+    for (const CtTreeIter& root : selected_roots) {
+        Gtk::TreeModel::iterator previous = root;
+        while (--previous) {
+            if (not is_being_deleted(previous)) {
+                new_iter = previous;
+                break;
+            }
+        }
+        if (new_iter) break;
+        Gtk::TreeModel::iterator next = root;
+        while (++next) {
+            if (not is_being_deleted(next)) {
+                new_iter = next;
+                break;
+            }
+        }
+        if (new_iter) break;
+        Gtk::TreeModel::iterator parent = root->parent();
+        if (parent and not is_being_deleted(parent)) {
+            new_iter = parent;
+            break;
+        }
     }
-    if (not new_iter) new_iter = tree_iter.parent();
 
     _pCtMainWin->resetPrevTreeIter();
     _pCtMainWin->update_window_save_needed(CtSaveNeededUpdType::ndel);
 
-    Gtk::TreeModel::iterator erase_iter = tree_iter;
+    const bool update_multi_node_editor =
+        _pCtMainWin->selected_tree_node_ids().size() > 1u;
+    if (update_multi_node_editor) {
+        _pCtMainWin->begin_multi_node_tree_update();
+    }
 
     if (new_iter) {
         _pCtMainWin->get_tree_view().set_cursor_safe(new_iter);
@@ -758,7 +861,11 @@ void CtActions::node_delete()
         _pCtMainWin->get_text_view().mm().set_sensitive(false);
     }
 
-    ctTreeStore.get_store()->erase(erase_iter);
+    for (const CtTreeIter& root : selected_roots) {
+        if (CtTreeIter iter = ctTreeStore.get_node_from_node_id(root.get_node_id())) {
+            ctTreeStore.get_store()->erase(iter);
+        }
+    }
 
     bool anyRemovedBookmarked{false};
     for (gint64 nodeId : nodeIdsToRemove) {
@@ -770,6 +877,9 @@ void CtActions::node_delete()
         _pCtMainWin->menu_set_bookmark_menu_items();
         _pCtMainWin->update_window_save_needed(CtSaveNeededUpdType::book);
     }
+    if (update_multi_node_editor) {
+        _pCtMainWin->end_multi_node_tree_update();
+    }
 }
 
 void CtActions::node_toggle_read_only()
@@ -779,41 +889,48 @@ void CtActions::node_toggle_read_only()
     auto on_scope_exit = scope_guard([this](void*) { _in_action = false; });
 
     if (not _is_there_selected_node_or_error()) return;
-    CtTreeIter currTreeIter = _tree_cursor_iter();
-    const bool node_is_ro = not currTreeIter.get_node_read_only();
-    currTreeIter.set_node_read_only(node_is_ro);
     CtTreeStore& ct_treestore = _pCtMainWin->get_tree_store();
-    ct_treestore.update_node_aux_icon(currTreeIter);
-    _pCtMainWin->update_window_save_needed(CtSaveNeededUpdType::npro);
+    CtTreeIter cursor = _tree_cursor_iter();
+    auto selected = _pCtMainWin->selected_tree_iters();
+    if (selected.empty() and cursor) selected.push_back(cursor);
+    if (selected.empty()) {
+        CtDialogs::warning_dialog(_("No Node is Selected"), *_pCtMainWin);
+        return;
+    }
+    const CtTreeIter state_source = cursor ? cursor : selected.front();
+    const bool node_is_ro = not state_source.get_node_read_only();
+    std::unordered_set<gint64> selected_data_holders;
+    for (const CtTreeIter& iter : selected) {
+        selected_data_holders.insert(iter.get_node_id_data_holder());
+    }
 
-    // if this node belongs to a shared group, we need to update all the nodes of the group
     CtSharedNodesMap shared_nodes_map;
-    if (ct_treestore.populate_shared_nodes_map(shared_nodes_map) > 0u) {
-        const gint64 currNodeId = currTreeIter.get_node_id();
-        const gint64 currNodeMasterId = currTreeIter.get_node_shared_master_id();
-        for (auto& currPair : shared_nodes_map) {
-            if (currNodeId == currPair.first or
-                currNodeMasterId == currPair.first)
-            {
-                // add the master id to the set of non master ids of the group
-                currPair.second.insert(currPair.first);
-                // loop all the ids of the group
-                for (const gint64 nodeId : currPair.second) {
-                    CtTreeIter other_ct_tree_iter = ct_treestore.get_node_from_node_id(nodeId);
-                    if (other_ct_tree_iter) {
-                        other_ct_tree_iter->set_value(ct_treestore.get_columns().colNodeIsReadOnly, node_is_ro);
-                        ct_treestore.update_node_aux_icon(other_ct_tree_iter);
+    ct_treestore.populate_shared_nodes_map(shared_nodes_map);
+    for (CtTreeIter iter : selected) {
+        iter.set_node_read_only(node_is_ro);
+        ct_treestore.update_node_aux_icon(iter);
+        const gint64 node_id = iter.get_node_id();
+        const gint64 master_id = iter.get_node_shared_master_id();
+        for (auto& pair : shared_nodes_map) {
+            if (node_id == pair.first or master_id == pair.first) {
+                pair.second.insert(pair.first);
+                for (const gint64 shared_id : pair.second) {
+                    if (CtTreeIter shared_iter = ct_treestore.get_node_from_node_id(shared_id)) {
+                        shared_iter->set_value(ct_treestore.get_columns().colNodeIsReadOnly, node_is_ro);
+                        ct_treestore.update_node_aux_icon(shared_iter);
                     }
                 }
                 break;
             }
         }
     }
-    if (_pCtMainWin->curr_tree_iter().get_node_id() == currTreeIter.get_node_id()) {
+
+    _pCtMainWin->update_window_save_needed(CtSaveNeededUpdType::npro);
+    const CtTreeIter active = _pCtMainWin->curr_tree_iter();
+    if (selected_data_holders.count(active.get_node_id_data_holder()) > 0) {
         _pCtMainWin->get_text_view().mm().set_editable(not node_is_ro);
         _pCtMainWin->window_header_update_lock_icon(node_is_ro);
         _pCtMainWin->update_selected_node_statusbar_info();
-        _pCtMainWin->get_text_view().mm().grab_focus();
     }
     _pCtMainWin->refresh_multi_node_editor();
 }
@@ -829,16 +946,25 @@ void CtActions::_node_date(const bool from_sel_not_root, const int days_offset)
     const Glib::ustring month = str::time_format("%B", time);
     const Glib::ustring day = str::time_format("%d %a", time);
 
-    _pCtMainWin->get_state_machine().set_go_bk_fw_active(true); // so nodes won't be in the list of visited
-    Gtk::TreeModel::iterator nodeParent;
+    std::vector<CtTreeIter> selected_roots;
     if (from_sel_not_root) {
         if (not _is_there_selected_node_or_error()) return;
-        nodeParent = _tree_cursor_iter();
+        selected_roots = _selected_tree_roots();
     }
-    Gtk::TreeModel::iterator treeIterYear = node_child_exist_or_create(nodeParent, year, false/*focusIfExisting*/);
-    Gtk::TreeModel::iterator treeIterMonth = node_child_exist_or_create(treeIterYear, month, false/*focusIfExisting*/);
-    _pCtMainWin->get_state_machine().set_go_bk_fw_active(false);
-    (void)node_child_exist_or_create(treeIterMonth, day, true/*focusIfExisting*/);
+    else {
+        selected_roots.push_back(CtTreeIter{});
+    }
+
+    CtStateMachine& state_machine = _pCtMainWin->get_state_machine();
+    state_machine.set_go_bk_fw_active(true); // so nodes won't be in the list of visited
+    auto on_scope_exit_state = scope_guard([&](void*) { state_machine.set_go_bk_fw_active(false); });
+    for (Gtk::TreeModel::iterator node_parent : selected_roots) {
+        Gtk::TreeModel::iterator tree_iter_year =
+            node_child_exist_or_create(node_parent, year, false/*focusIfExisting*/);
+        Gtk::TreeModel::iterator tree_iter_month =
+            node_child_exist_or_create(tree_iter_year, month, false/*focusIfExisting*/);
+        (void)node_child_exist_or_create(tree_iter_month, day, true/*focusIfExisting*/);
+    }
 }
 
 void CtActions::node_up() { _nodes_move_vertical(true); }
@@ -875,30 +1001,40 @@ void CtActions::node_change_father()
     auto on_scope_exit = scope_guard([this](void*) { _in_action = false; });
 
     if (not _is_there_selected_node_or_error()) return;
-    CtTreeIter curr_iter = _tree_cursor_iter();
-    CtTreeIter old_father_iter = curr_iter.parent();
+    const auto selected_roots = _selected_tree_roots();
+    CtTreeIter cursor = _tree_cursor_iter();
     CtTreeIter father_iter = _pCtMainWin->get_tree_store().to_ct_tree_iter(CtDialogs::choose_node_dialog(_pCtMainWin,
-                                   _pCtMainWin->get_tree_view(), _("Select the New Parent"), &_pCtMainWin->get_tree_store(), curr_iter));
+                                   _pCtMainWin->get_tree_view(), _("Select the New Parent"), &_pCtMainWin->get_tree_store(), cursor));
     if (not father_iter) return;
-    gint64 curr_node_id = curr_iter.get_node_id();
-    gint64 old_father_node_id = old_father_iter.get_node_id();
-    gint64 new_father_node_id = father_iter.get_node_id();
-    if (curr_node_id == new_father_node_id) {
-        CtDialogs::error_dialog(_("The new parent can't be the very node to move!"), *_pCtMainWin);
-        return;
-    }
-    if (old_father_node_id != -1 && new_father_node_id == old_father_node_id) {
+    const gint64 new_parent_id = father_iter.get_node_id();
+    const bool all_already_under_parent = std::all_of(
+        selected_roots.begin(), selected_roots.end(), [&new_parent_id](const CtTreeIter& root) {
+            const CtTreeIter parent = root.parent();
+            return (parent ? parent.get_node_id() : -1) == new_parent_id;
+        });
+    if (all_already_under_parent) {
         CtDialogs::info_dialog(_("The new chosen parent is still the old parent!"), *_pCtMainWin);
         return;
     }
-    for (CtTreeIter move_towards_top_iter = father_iter.parent(); move_towards_top_iter; move_towards_top_iter = move_towards_top_iter.parent())
-        if (move_towards_top_iter.get_node_id() == curr_node_id) {
-            CtDialogs::error_dialog(_("The new parent can't be one of his children!"), *_pCtMainWin);
+    for (const CtTreeIter& root : selected_roots) {
+        if (root.get_node_id() == new_parent_id) {
+            CtDialogs::error_dialog(_("The new parent can't be one of the nodes to move."), *_pCtMainWin);
             return;
         }
+        for (CtTreeIter ancestor = father_iter.parent(); ancestor; ancestor = ancestor.parent()) {
+            if (ancestor.get_node_id() == root.get_node_id()) {
+                CtDialogs::error_dialog(_("The new parent can't be a descendant of a node to move."), *_pCtMainWin);
+                return;
+            }
+        }
+    }
 
-    node_move_after(curr_iter, father_iter);
-    _pCtMainWin->get_tree_store().update_nodes_icon(curr_iter, true);
+    std::vector<gint64> selected_ids;
+    selected_ids.reserve(selected_roots.size());
+    for (const CtTreeIter& root : selected_roots) {
+        selected_ids.push_back(root.get_node_id());
+    }
+    nodes_move_after(selected_ids, father_iter);
 }
 
 bool CtActions::node_move(Gtk::TreeModel::Path src_path, Gtk::TreeModel::Path dest_path, bool only_test_dest)
@@ -969,37 +1105,50 @@ void CtActions::tree_sort_descending()
     }
 }
 
-void CtActions::node_siblings_sort_ascending()
+void CtActions::_node_siblings_sort(const bool ascending)
 {
     if (_in_action) { spdlog::debug("?? 2*{}", __FUNCTION__); return; }
     _in_action = true;
     auto on_scope_exit = scope_guard([this](void*) { _in_action = false; });
 
     if (not _is_there_selected_node_or_error()) return;
-    Gtk::TreeModel::iterator father_iter = _tree_cursor_iter()->parent();
-    const Gtk::TreeNodeChildren& children = father_iter ? father_iter->children() : _pCtMainWin->get_tree_store().get_store()->children();
-    auto need_swap = [this](Gtk::TreeModel::iterator& l, Gtk::TreeModel::iterator& r) { return _need_node_swap(l, r, true); };
-    if (CtMiscUtil::node_siblings_sort(_pCtMainWin->get_tree_store().get_store(), children, need_swap)) {
-        _pCtMainWin->get_tree_store().nodes_sequences_fix(father_iter, true);
+    const auto selected_ids = _pCtMainWin->selected_tree_node_ids();
+    const CtTreeIter cursor = _tree_cursor_iter();
+    auto selected = _pCtMainWin->selected_tree_iters(false);
+    if (selected.empty()) {
+        if (cursor) selected.push_back(cursor);
+    }
+    CtTreeStore& tree_store = _pCtMainWin->get_tree_store();
+    std::unordered_set<gint64> processed_parents;
+    bool changed = false;
+    for (const CtTreeIter& iter : selected) {
+        Gtk::TreeModel::iterator father_iter = iter->parent();
+        const gint64 father_id = father_iter
+            ? tree_store.to_ct_tree_iter(father_iter).get_node_id()
+            : -1;
+        if (not processed_parents.insert(father_id).second) continue;
+        const Gtk::TreeNodeChildren& children = father_iter
+            ? father_iter->children()
+            : tree_store.get_store()->children();
+        auto need_swap = [this, &ascending](Gtk::TreeModel::iterator& l, Gtk::TreeModel::iterator& r) {
+            return _need_node_swap(l, r, ascending);
+        };
+        if (CtMiscUtil::node_siblings_sort(tree_store.get_store(), children, need_swap)) {
+            tree_store.nodes_sequences_fix(father_iter, true);
+            changed = true;
+        }
+    }
+    if (changed) {
         _pCtMainWin->update_window_save_needed();
+        if (selected_ids.size() > 1u) {
+            _pCtMainWin->restore_tree_selection(
+                selected_ids, cursor ? cursor.get_node_id() : selected_ids.front());
+        }
     }
 }
 
-void CtActions::node_siblings_sort_descending()
-{
-    if (_in_action) { spdlog::debug("?? 2*{}", __FUNCTION__); return; }
-    _in_action = true;
-    auto on_scope_exit = scope_guard([this](void*) { _in_action = false; });
-
-    if (not _is_there_selected_node_or_error()) return;
-    Gtk::TreeModel::iterator father_iter = _tree_cursor_iter()->parent();
-    const Gtk::TreeNodeChildren& children = father_iter ? father_iter->children() : _pCtMainWin->get_tree_store().get_store()->children();
-    auto need_swap = [this](Gtk::TreeModel::iterator& l, Gtk::TreeModel::iterator& r) { return _need_node_swap(l, r, false); };
-    if (CtMiscUtil::node_siblings_sort(_pCtMainWin->get_tree_store().get_store(), children, need_swap)) {
-        _pCtMainWin->get_tree_store().nodes_sequences_fix(father_iter, true);
-        _pCtMainWin->update_window_save_needed();
-    }
-}
+void CtActions::node_siblings_sort_ascending() { _node_siblings_sort(true); }
+void CtActions::node_siblings_sort_descending() { _node_siblings_sort(false); }
 
 // Go to the Previous Visited Node
 void CtActions::node_go_back()
@@ -1054,13 +1203,21 @@ void CtActions::bookmark_curr_node()
     auto on_scope_exit = scope_guard([this](void*) { _in_action = false; });
 
     if (not _is_there_selected_node_or_error()) return;
-    CtTreeIter tree_iter = _tree_cursor_iter();
-    gint64 node_id = tree_iter.get_node_id();
-
-    if (_pCtMainWin->get_tree_store().bookmarks_add(node_id)) {
+    auto selected = _selected_tree_roots();
+    CtTreeStore& tree_store = _pCtMainWin->get_tree_store();
+    bool changed = false;
+    for (const CtTreeIter& iter : selected) {
+        if (tree_store.bookmarks_add(iter.get_node_id())) {
+            tree_store.update_node_aux_icon(iter);
+            changed = true;
+        }
+    }
+    if (changed) {
         _pCtMainWin->menu_set_bookmark_menu_items();
-        _pCtMainWin->get_tree_store().update_node_aux_icon(tree_iter);
-        if (_pCtMainWin->curr_tree_iter().get_node_id() == node_id) {
+        const CtTreeIter active = _pCtMainWin->curr_tree_iter();
+        if (std::any_of(selected.begin(), selected.end(), [&active](const CtTreeIter& iter) {
+                return iter.get_node_id() == active.get_node_id();
+            })) {
             _pCtMainWin->window_header_update_bookmark_icon(true);
             _pCtMainWin->menu_update_bookmark_menu_item(true);
         }
@@ -1075,13 +1232,21 @@ void CtActions::bookmark_curr_node_remove()
     auto on_scope_exit = scope_guard([this](void*) { _in_action = false; });
 
     if (not _is_there_selected_node_or_error()) return;
-    CtTreeIter tree_iter = _tree_cursor_iter();
-    gint64 node_id = tree_iter.get_node_id();
-
-    if (_pCtMainWin->get_tree_store().bookmarks_remove(node_id)) {
+    auto selected = _selected_tree_roots();
+    CtTreeStore& tree_store = _pCtMainWin->get_tree_store();
+    bool changed = false;
+    for (const CtTreeIter& iter : selected) {
+        if (tree_store.bookmarks_remove(iter.get_node_id())) {
+            tree_store.update_node_aux_icon(iter);
+            changed = true;
+        }
+    }
+    if (changed) {
         _pCtMainWin->menu_set_bookmark_menu_items();
-        _pCtMainWin->get_tree_store().update_node_aux_icon(tree_iter);
-        if (_pCtMainWin->curr_tree_iter().get_node_id() == node_id) {
+        const CtTreeIter active = _pCtMainWin->curr_tree_iter();
+        if (std::any_of(selected.begin(), selected.end(), [&active](const CtTreeIter& iter) {
+                return iter.get_node_id() == active.get_node_id();
+            })) {
             _pCtMainWin->window_header_update_bookmark_icon(false);
             _pCtMainWin->menu_update_bookmark_menu_item(false);
         }
@@ -1124,5 +1289,5 @@ void CtActions::tree_clear_property_exclude_from_search()
 void CtActions::node_link_to_clipboard()
 {
     if (not _is_there_selected_node_or_error()) return;
-    CtClipboard(_pCtMainWin).node_link_to_clipboard(_tree_cursor_iter());
+    CtClipboard(_pCtMainWin).node_links_to_clipboard(_selected_tree_roots());
 }

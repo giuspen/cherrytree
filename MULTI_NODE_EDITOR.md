@@ -58,15 +58,27 @@ Multi-selection introduces three related but different concepts:
 
 - `curr_tree_iter()` is the node represented by the focused editor section.
 - `get_text_view()` is the focused section's `CtTextView`.
-- `tree_cursor_iter()` is the row carrying the GTK tree cursor and is the target
-  for structural operations such as adding, moving, duplicating, or deleting a
-  node.
+- `tree_cursor_iter()` is the row carrying the GTK tree cursor and remains the
+  target for single-destination operations such as adding one node, editing
+  node properties, and choosing the parent for an import.
 - `selected_tree_iters()` is the complete logical selection, returned in tree
   order and deduplicated by data-holder ID.
+- `selected_tree_root_iters()` returns selected nodes whose ancestors are not
+  also selected, for operations that apply to selected subtrees.
 
-Text editing, formatting, clipboard operations, status information, and
-embedded-widget actions use the focused editor pair. Structural tree actions
-use the tree cursor even when focus is inside a different selected section.
+Text editing, formatting, text clipboard operations, status information, and
+embedded-widget actions use the focused editor pair. Batch tree actions use the
+selected roots: delete, duplicate, subtree copy, make-shared, syntax
+inheritance, date creation, parent changes, bookmarks, node links, and
+node-based exports. Exporting selected nodes combines the selected roots in
+tree order; when subnodes are included, each selected root's subtree is added
+without duplicating selected descendants.
+Read-only toggling applies to every selected data holder and sets them all to
+the inverse of the tree cursor node's current value. Tree movement actions
+continue to operate on the selected roots and require a common parent for
+up/down/left/right movement; sibling sorting sorts each distinct sibling group
+containing a selected node. Single-target tree actions use the tree cursor even
+when focus is inside another selected section.
 
 `CtMainWin::_set_active_editor()` updates `_activeTreeIter` and
 `_pActiveTextview` together. It also stores the previous editor's modified and
@@ -227,6 +239,9 @@ from the existing read/write application lifecycle. It covers:
 
 - tree-order selection and shared-data-holder deduplication;
 - focused editor buffer routing versus structural tree cursor targeting;
+- selected-root action behavior for duplication, sharing, read-only state,
+  bookmarks, syntax inheritance, date creation, sibling sorting, and subtree
+  copying;
 - line-number and Scroll Beyond Last Line propagation;
 - repeated focus changes, rebuilds, and single-selection teardown;
 - inner scrollers for large documents;

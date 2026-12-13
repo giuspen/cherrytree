@@ -15,8 +15,11 @@
 
 #include "ct_main_win.h"
 #include "ct_actions.h"
+#include "ct_export2txt.h"
 #include "ct_storage_control.h"
 #include "tests_common.h"
+#include <functional>
+#include <unordered_set>
 
 namespace {
 
@@ -475,6 +478,180 @@ void assert_multi_node_movement(CtMainWin* pWin, Gtk::TreeModel::iterator origin
     EXPECT_EQ((std::vector<gint64>{child}), children(b));
 }
 
+void assert_multi_node_selected_actions(CtMainWin* pWin,
+                                        Gtk::TreeModel::iterator original_cursor)
+{
+    auto& store = pWin->get_tree_store();
+    auto& view = pWin->get_tree_view();
+    auto& actions = *pWin->get_ct_actions();
+    gint64 root_id{-1};
+    auto cleanup = scope_guard([&](void*) {
+        pWin->resetPrevTreeIter();
+        view.set_cursor_safe(original_cursor);
+        process_gtk_events();
+        std::vector<gint64> node_ids;
+        std::function<void(CtTreeIter)> collect_ids;
+        collect_ids = [&](CtTreeIter iter) {
+            node_ids.push_back(iter.get_node_id());
+            pWin->get_state_machine().delete_states(iter.get_node_id_data_holder());
+            for (auto child = iter->children().begin(); child; ++child) {
+                collect_ids(store.to_ct_tree_iter(child));
+            }
+        };
+        if (CtTreeIter root = store.get_node_from_node_id(root_id)) {
+            collect_ids(root);
+            store.get_store()->erase(root);
+        }
+        store.pending_rm_db_nodes(node_ids);
+        store.nodes_sequences_fix({}, true);
+    });
+    auto add_node = [&](gint64 parent_id, const std::string& name,
+                        const std::string& syntax, const std::string& text) {
+        CtNodeData data{};
+        data.nodeId = store.node_id_get();
+        data.name = name;
+        data.syntax = syntax;
+        data.pTextBuffer = pWin->get_new_text_buffer(text);
+        Gtk::TreeModel::iterator parent = store.get_node_from_node_id(parent_id);
+        data.sequence = parent ? parent->children().size() + 1
+                               : store.get_store()->children().size() + 1;
+        return store.append_node(&data, parent ? &parent : nullptr);
+    };
+    auto child_ids = [&](gint64 parent_id) {
+        Gtk::TreeModel::iterator parent = store.get_node_from_node_id(parent_id);
+        std::vector<gint64> ids;
+        for (auto child = parent->children().begin(); child; ++child) {
+            ids.push_back(store.to_ct_tree_iter(child).get_node_id());
+        }
+        return ids;
+    };
+    auto new_ids = [](const std::vector<gint64>& before,
+                      const std::vector<gint64>& after) {
+        const std::unordered_set<gint64> old_ids(before.begin(), before.end());
+        std::vector<gint64> added;
+        for (const gint64 id : after) {
+            if (old_ids.count(id) == 0) added.push_back(id);
+        }
+        return added;
+    };
+    auto select_nodes = [&](gint64 first_id, gint64 second_id, gint64 cursor_id) {
+        pWin->restore_tree_selection({first_id, second_id}, cursor_id);
+        process_gtk_events();
+    };
+
+    Gtk::TreeModel::iterator root = add_node(-1, "batch-action-root", CtConst::RICH_TEXT_ID, "");
+    root_id = store.to_ct_tree_iter(root).get_node_id();
+    const gint64 a = store.to_ct_tree_iter(add_node(root_id, "batch-action-a", CtConst::RICH_TEXT_ID, "a")).get_node_id();
+    const gint64 b = store.to_ct_tree_iter(add_node(root_id, "batch-action-b", CtConst::PLAIN_TEXT_ID, "b")).get_node_id();
+    const gint64 child_a = store.to_ct_tree_iter(add_node(a, "batch-action-child-a", CtConst::PLAIN_TEXT_ID, "child a")).get_node_id();
+    const gint64 child_b = store.to_ct_tree_iter(add_node(b, "batch-action-child-b", CtConst::RICH_TEXT_ID, "child b")).get_node_id();
+    add_node(a, "z-child-a", CtConst::PLAIN_TEXT_ID, "z");
+    add_node(a, "a-child-a", CtConst::PLAIN_TEXT_ID, "a");
+    add_node(b, "z-child-b", CtConst::RICH_TEXT_ID, "z");
+    add_node(b, "a-child-b", CtConst::RICH_TEXT_ID, "a");
+    store.nodes_sequences_fix({}, true);
+    pWin->show();
+
+    select_nodes(a, b, b);
+    auto before = child_ids(root_id);
+    actions.node_duplicate();
+    process_gtk_events();
+    auto added = new_ids(before, child_ids(root_id));
+    ASSERT_EQ(2u, added.size());
+
+    select_nodes(a, b, b);
+    before = child_ids(root_id);
+    actions.node_subnodes_duplicate();
+    process_gtk_events();
+    added = new_ids(before, child_ids(root_id));
+    ASSERT_EQ(2u, added.size());
+    EXPECT_EQ(child_ids(a).size(), child_ids(added[0]).size());
+    EXPECT_EQ(child_ids(b).size(), child_ids(added[1]).size());
+
+    select_nodes(a, b, b);
+    before = child_ids(root_id);
+    actions.node_make_shared();
+    process_gtk_events();
+    added = new_ids(before, child_ids(root_id));
+    ASSERT_EQ(2u, added.size());
+    EXPECT_EQ(store.get_node_from_node_id(a).get_node_id_data_holder(),
+              store.get_node_from_node_id(added[0]).get_node_id_data_holder());
+    EXPECT_EQ(store.get_node_from_node_id(b).get_node_id_data_holder(),
+              store.get_node_from_node_id(added[1]).get_node_id_data_holder());
+
+    store.get_node_from_node_id(a).set_node_read_only(false);
+    store.get_node_from_node_id(b).set_node_read_only(true);
+    select_nodes(a, b, a);
+    actions.node_toggle_read_only();
+    EXPECT_TRUE(store.get_node_from_node_id(a).get_node_read_only());
+    EXPECT_TRUE(store.get_node_from_node_id(b).get_node_read_only());
+    select_nodes(a, b, b);
+    actions.node_toggle_read_only();
+    EXPECT_FALSE(store.get_node_from_node_id(a).get_node_read_only());
+    EXPECT_FALSE(store.get_node_from_node_id(b).get_node_read_only());
+
+    select_nodes(child_a, child_b, child_a);
+    actions.node_siblings_sort_ascending();
+    EXPECT_EQ("a-child-a", store.get_node_from_node_id(child_ids(a).front()).get_node_name().raw());
+    EXPECT_EQ("a-child-b", store.get_node_from_node_id(child_ids(b).front()).get_node_name().raw());
+
+    select_nodes(a, b, b);
+    actions.bookmark_curr_node();
+    EXPECT_TRUE(store.is_node_bookmarked(a));
+    EXPECT_TRUE(store.is_node_bookmarked(b));
+    actions.bookmark_curr_node_remove();
+    EXPECT_FALSE(store.is_node_bookmarked(a));
+    EXPECT_FALSE(store.is_node_bookmarked(b));
+
+    select_nodes(a, b, b);
+    actions.node_inherit_syntax();
+    EXPECT_EQ(CtConst::RICH_TEXT_ID, store.get_node_from_node_id(child_a).get_node_syntax_highlighting());
+    EXPECT_EQ(CtConst::PLAIN_TEXT_ID, store.get_node_from_node_id(child_b).get_node_syntax_highlighting());
+
+    select_nodes(a, b, b);
+    const size_t a_child_count = child_ids(a).size();
+    const size_t b_child_count = child_ids(b).size();
+    actions.node_date_from_sel();
+    EXPECT_EQ(a_child_count + 1, child_ids(a).size());
+    EXPECT_EQ(b_child_count + 1, child_ids(b).size());
+
+    GError* temp_error{nullptr};
+    gchar* temp_dir_raw = g_dir_make_tmp("cherrytree-multi-export-XXXXXX", &temp_error);
+    ASSERT_NE(nullptr, temp_dir_raw) << (temp_error ? temp_error->message : "");
+    const fs::path temp_dir{temp_dir_raw};
+    g_free(temp_dir_raw);
+    if (temp_error) g_error_free(temp_error);
+    auto remove_temp_dir = scope_guard([&](void*) { fs::remove_all(temp_dir); });
+    const fs::path selected_nodes_txt = temp_dir / "selected-nodes.txt";
+    const std::vector<CtTreeIter> export_roots{
+        store.get_node_from_node_id(a),
+        store.get_node_from_node_id(b)
+    };
+    CtExportOptions export_options{};
+    export_options.include_node_name = true;
+    CtExport2Txt{pWin}.nodes_all_export_to_txt(
+        false, "", selected_nodes_txt, export_options, export_roots, false);
+    const Glib::ustring selected_nodes_text = Glib::file_get_contents(selected_nodes_txt.string());
+    EXPECT_NE(std::string::npos, selected_nodes_text.find("batch-action-a"));
+    EXPECT_NE(std::string::npos, selected_nodes_text.find("batch-action-b"));
+    EXPECT_EQ(std::string::npos, selected_nodes_text.find("batch-action-child-a"));
+
+    CtExport2Txt{pWin}.nodes_all_export_to_txt(
+        false, "", selected_nodes_txt, export_options, export_roots, true);
+    const Glib::ustring selected_subtrees_text = Glib::file_get_contents(selected_nodes_txt.string());
+    EXPECT_NE(std::string::npos, selected_subtrees_text.find("batch-action-child-a"));
+    EXPECT_NE(std::string::npos, selected_subtrees_text.find("batch-action-child-b"));
+
+    view.set_cursor_safe(store.get_node_from_node_id(a));
+    before = child_ids(root_id);
+    actions.node_subnodes_paste2({a, b}, pWin);
+    process_gtk_events();
+    added = new_ids(before, child_ids(root_id));
+    ASSERT_EQ(2u, added.size());
+    EXPECT_EQ(child_ids(a).size(), child_ids(added[0]).size());
+    EXPECT_EQ(child_ids(b).size(), child_ids(added[1]).size());
+}
+
 }
 
 void assert_multi_node_selection(CtMainWin* pWin)
@@ -497,6 +674,11 @@ void assert_multi_node_selection(CtMainWin* pWin)
     if (not movement_scenarios_done) {
         movement_scenarios_done = true;
         assert_multi_node_movement(pWin, first);
+    }
+    static bool selected_action_scenarios_done{false};
+    if (not selected_action_scenarios_done) {
+        selected_action_scenarios_done = true;
+        assert_multi_node_selected_actions(pWin, first);
     }
     assert_single_editor_transition(pWin, first, second);
     select_primary_nodes(pWin, first, second);

@@ -791,7 +791,8 @@ CtExporting CtDialogs::selnode_selnodeandsub_alltree_dialog(Gtk::Window& parent,
                                                             bool* last_include_node_name,
                                                             bool* last_new_node_page,
                                                             bool* last_index_in_page,
-                                                            bool* last_single_file)
+                                                            bool* last_single_file,
+                                                            bool multiple_nodes_selected)
 {
     Gtk::Dialog dialog{_("Involved Nodes"),
                        parent,
@@ -804,8 +805,8 @@ CtExporting CtDialogs::selnode_selnodeandsub_alltree_dialog(Gtk::Window& parent,
     dialog.set_position(Gtk::WindowPosition::WIN_POS_CENTER_ON_PARENT);
 
     auto radiobutton_selection = Gtk::RadioButton{_("Selected Text Only")};
-    auto radiobutton_selnode = Gtk::RadioButton{_("Selected Node Only")};
-    auto radiobutton_selnodeandsub = Gtk::RadioButton{_("Selected Node and Subnodes")};
+    auto radiobutton_selnode = Gtk::RadioButton{multiple_nodes_selected ? _("Selected Nodes Only") : _("Selected Node Only")};
+    auto radiobutton_selnodeandsub = Gtk::RadioButton{multiple_nodes_selected ? _("Selected Nodes and Subnodes") : _("Selected Node and Subnodes")};
     auto radiobutton_alltree = Gtk::RadioButton{_("All the Tree")};
     radiobutton_selnodeandsub.join_group(radiobutton_selnode);
     radiobutton_alltree.join_group(radiobutton_selnode);
@@ -863,15 +864,16 @@ CtExporting CtDialogs::selnode_selnodeandsub_alltree_dialog(Gtk::Window& parent,
                                                             bool* last_include_node_name,
                                                             bool* last_new_node_page,
                                                             bool* last_index_in_page,
-                                                            bool* last_single_file)
+                                                            bool* last_single_file,
+                                                            bool multiple_nodes_selected)
 {
     Gtk::Dialog dialog{_("Involved Nodes"), parent, true/*modal*/, true/*use_header_bar*/};
     dialog.add_button(_("Cancel"), Gtk::ResponseType::REJECT);
     dialog.add_button(_("OK"), Gtk::ResponseType::ACCEPT);
 
     auto radiobutton_selection = Gtk::CheckButton{_("Selected Text Only")};
-    auto radiobutton_selnode = Gtk::CheckButton{_("Selected Node Only")};
-    auto radiobutton_selnodeandsub = Gtk::CheckButton{_("Selected Node and Subnodes")};
+    auto radiobutton_selnode = Gtk::CheckButton{multiple_nodes_selected ? _("Selected Nodes Only") : _("Selected Node Only")};
+    auto radiobutton_selnodeandsub = Gtk::CheckButton{multiple_nodes_selected ? _("Selected Nodes and Subnodes") : _("Selected Node and Subnodes")};
     auto radiobutton_alltree = Gtk::CheckButton{_("All the Tree")};
     radiobutton_selnodeandsub.set_group(radiobutton_selnode);
     radiobutton_alltree.set_group(radiobutton_selnode);

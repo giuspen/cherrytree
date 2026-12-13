@@ -136,6 +136,17 @@ std::vector<CtTreeIter> CtMainWin::selected_tree_root_iters()
     return roots;
 }
 
+std::vector<CtTreeIter> CtMainWin::selected_tree_root_iters_or_cursor()
+{
+    auto roots = selected_tree_root_iters();
+    if (roots.empty()) {
+        if (CtTreeIter cursor = tree_cursor_iter()) {
+            roots.push_back(cursor);
+        }
+    }
+    return roots;
+}
+
 void CtMainWin::_store_previous_editor_state(CtTreeIter next_tree_iter)
 {
     if (not _prevTreeIter or (_prevTreeIter.get_node_id() == next_tree_iter.get_node_id())) return;

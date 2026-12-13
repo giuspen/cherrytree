@@ -1614,17 +1614,24 @@ void CtMainWin::update_selected_node_statusbar_info()
     _ctStatusBar.update_status(statusbar_text);
 }
 
-void CtMainWin::tree_node_paste_from_other_window(CtMainWin* pWinToCopyFrom, gint64 nodeIdToCopyFrom)
+void CtMainWin::tree_node_paste_from_other_window(
+    CtMainWin* pWinToCopyFrom,
+    const std::vector<gint64>& nodeIdsToCopyFrom)
 {
     if (not pWinToCopyFrom) {
         CtDialogs::warning_dialog(_("No Previous Node Copy Was Performed During This Session or the Source Tree is No Longer Available."), *this);
         return;
     }
-    CtTreeStore& other_ct_tree_store = pWinToCopyFrom->get_tree_store();
-    CtTreeIter   other_ct_tree_iter = other_ct_tree_store.get_node_from_node_id(nodeIdToCopyFrom);
-    if (not other_ct_tree_iter) {
-        CtDialogs::warning_dialog(_("The Source Tree Node is No Longer Available."), *this);
+    if (nodeIdsToCopyFrom.empty()) {
+        CtDialogs::warning_dialog(_("No Previous Node Copy Was Performed During This Session or the Source Tree is No Longer Available."), *this);
         return;
     }
-    _uCtActions->node_subnodes_paste2(other_ct_tree_iter, pWinToCopyFrom);
+    CtTreeStore& other_ct_tree_store = pWinToCopyFrom->get_tree_store();
+    for (const gint64 node_id : nodeIdsToCopyFrom) {
+        if (not other_ct_tree_store.get_node_from_node_id(node_id)) {
+            CtDialogs::warning_dialog(_("The Source Tree Node is No Longer Available."), *this);
+            return;
+        }
+    }
+    _uCtActions->node_subnodes_paste2(nodeIdsToCopyFrom, pWinToCopyFrom);
 }

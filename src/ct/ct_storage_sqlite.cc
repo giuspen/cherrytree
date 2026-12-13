@@ -353,6 +353,12 @@ bool CtStorageSqlite::save_treestore(const fs::path& file_path,
                     ++ct_tree_iter;
                 }
             }
+            else if (CtExporting::CURRENT_NODE == export_type or
+                     CtExporting::CURRENT_NODE_AND_SUBNODES == export_type) {
+                for (CtTreeIter& ct_tree_iter : _pCtMainWin->selected_tree_root_iters_or_cursor()) {
+                    f_save_node(ct_tree_iter, ++sequence, 0);
+                }
+            }
             else {
                 CtTreeIter ct_tree_iter = _pCtMainWin->curr_tree_iter();
                 f_save_node(ct_tree_iter, sequence, 0);

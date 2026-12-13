@@ -1,7 +1,7 @@
 /*
  * ct_export2txt.cc
  *
- * Copyright 2009-2025
+ * Copyright 2009-2026
  * Giuseppe Penone <giuspen@gmail.com>
  * Evgenii Gurianov <https://github.com/txe>
  *
@@ -52,12 +52,18 @@ Glib::ustring CtExport2Txt::node_export_to_txt(CtTreeIter tree_iter, fs::path fi
 }
 
 // Export All Nodes To Txt
-void CtExport2Txt::nodes_all_export_to_txt(bool all_tree, fs::path export_dir, fs::path single_txt_filepath, CtExportOptions export_options)
+void CtExport2Txt::nodes_all_export_to_txt(bool all_tree,
+                                           fs::path export_dir,
+                                           fs::path single_txt_filepath,
+                                           CtExportOptions export_options,
+                                           const std::vector<CtTreeIter>& selected_roots,
+                                           bool include_subnodes)
 {
     // function to iterate nodes
     Glib::ustring tree_plain_text;
-    std::function<void(CtTreeIter)> f_traverseFunc;
-    f_traverseFunc = [this, &f_traverseFunc, &export_options, &tree_plain_text, &export_dir](CtTreeIter tree_iter) {
+    std::function<void(CtTreeIter, bool)> f_traverseFunc;
+    f_traverseFunc = [this, &f_traverseFunc, &export_options, &tree_plain_text, &export_dir](CtTreeIter tree_iter,
+                                                                                           bool include_children) {
         if (export_dir.empty()) {
             tree_plain_text += node_export_to_txt(tree_iter, "", export_options, -1, -1);
         }
@@ -66,15 +72,26 @@ void CtExport2Txt::nodes_all_export_to_txt(bool all_tree, fs::path export_dir, f
                                                 true/*for_filename*/, true/*root_to_leaf*/, true/*trail_node_id*/, ".txt"/*trailer*/);
             node_export_to_txt(tree_iter, filepath, export_options, -1, -1);
         }
-        for (auto child_iter = tree_iter->children().begin(); child_iter != tree_iter->children().end(); ++child_iter) {
-            f_traverseFunc(_pCtMainWin->get_tree_store().to_ct_tree_iter(child_iter));
+        if (include_children) {
+            for (auto child_iter = tree_iter->children().begin(); child_iter != tree_iter->children().end(); ++child_iter) {
+                f_traverseFunc(_pCtMainWin->get_tree_store().to_ct_tree_iter(child_iter), true);
+            }
         }
     };
     // start to iterarte nodes
-    CtTreeIter tree_iter = all_tree ? _pCtMainWin->get_tree_store().get_ct_iter_first() : _pCtMainWin->curr_tree_iter();
-    for (; tree_iter; ++tree_iter) {
-        f_traverseFunc(tree_iter);
-        if (!all_tree) break;
+    if (all_tree) {
+        CtTreeIter tree_iter = _pCtMainWin->get_tree_store().get_ct_iter_first();
+        for (; tree_iter; ++tree_iter) {
+            f_traverseFunc(tree_iter, true);
+        }
+    }
+    else {
+        const auto roots = selected_roots.empty()
+            ? std::vector<CtTreeIter>{_pCtMainWin->curr_tree_iter()}
+            : selected_roots;
+        for (const CtTreeIter& root : roots) {
+            if (root) f_traverseFunc(root, include_subnodes);
+        }
     }
 
     if (not single_txt_filepath.empty()) {

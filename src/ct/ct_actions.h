@@ -160,12 +160,15 @@ private:
                           bool skip_fix_and_cursor);
     std::vector<gint64> _selected_sibling_node_ids();
     void _nodes_move_vertical(bool up);
+    void _node_siblings_sort(bool ascending);
     bool _need_node_swap(Gtk::TreeModel::iterator& leftIter,
                          Gtk::TreeModel::iterator& rightIter,
                          bool ascendings);
     bool _tree_sort_level_and_sublevels(const Gtk::TreeNodeChildren& children,
                                         bool ascending);
     void _node_date(const bool from_sel_not_root, const int days_offset = 0);
+    std::vector<CtTreeIter> _selected_tree_roots();
+    void _node_subnodes_duplicate_one(CtTreeIter& source_iter, CtMainWin* pWinToCopyFrom);
 
 public:
     // tree actions
@@ -173,16 +176,8 @@ public:
         _node_add(CtDuplicateShared::None, false/*add_as_child*/);
     }
     gint64 node_duplicate_cli(gint64 source_node_id, const Glib::ustring* pNewName);
-    void node_duplicate() {
-        if (not _is_there_selected_node_or_error()) return;
-        CtTreeIter treeIter = _tree_cursor_iter();
-        _node_add(CtDuplicateShared::Duplicate, false/*add_as_child*/, &treeIter, _pCtMainWin);
-    }
-    void node_make_shared() {
-        if (not _is_there_selected_node_or_error()) return;
-        CtTreeIter treeIter = _tree_cursor_iter();
-        _node_add(CtDuplicateShared::Shared, false/*add_as_child*/, &treeIter, _pCtMainWin);
-    }
+    void node_duplicate();
+    void node_make_shared();
     void node_child_add() {
         if (not _is_there_selected_node_or_error()) return;
         _node_add(CtDuplicateShared::None, true/*add_as_child*/);
@@ -190,7 +185,7 @@ public:
     void node_subnodes_duplicate();
     void node_subnodes_copy();
     void node_subnodes_paste();
-    void node_subnodes_paste2(CtTreeIter& other_ct_tree_iter,
+    void node_subnodes_paste2(const std::vector<gint64>& node_ids,
                               CtMainWin* pWinToCopyFrom);
     void node_edit();
     void node_inherit_syntax();

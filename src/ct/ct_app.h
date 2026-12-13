@@ -1,7 +1,7 @@
 /*
  * ct_app.h
  *
- * Copyright 2009-2025
+ * Copyright 2009-2026
  * Giuseppe Penone <giuspen@gmail.com>
  * Evgenii Gurianov <https://github.com/txe>
  *
@@ -22,6 +22,8 @@
  */
 
 #pragma once
+
+#include <vector>
 
 #include <glibmm/i18n.h>
 #include <gtkmm.h>
@@ -93,5 +95,5 @@ protected:
 
 private:
     Gtk::Window* _pWinToCopyFrom{nullptr};
-    gint64       _nodeIdToCopyFrom;
+    std::vector<gint64> _nodeIdsToCopyFrom;
 };

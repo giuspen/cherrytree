@@ -155,6 +155,18 @@ bool CtStorageXml::save_treestore(const fs::path& file_path,
                 ++ct_tree_iter;
             }
         }
+        else if (CtExporting::CURRENT_NODE == export_type or
+                 CtExporting::CURRENT_NODE_AND_SUBNODES == export_type) {
+            for (CtTreeIter& ct_tree_iter : _pCtMainWin->selected_tree_root_iters_or_cursor()) {
+                _nodes_to_xml(&ct_tree_iter,
+                              xml_doc.get_root_node(),
+                              &storage_cache,
+                              export_type,
+                              pExpoMasterReassign,
+                              start_offset,
+                              end_offset);
+            }
+        }
         else {
             CtTreeIter ct_tree_iter = _pCtMainWin->curr_tree_iter();
             _nodes_to_xml(&ct_tree_iter,

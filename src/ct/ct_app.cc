@@ -720,7 +720,15 @@ CtMainWin* CtApp::_create_window(const bool no_gui)
 #endif /* GTKMM_MAJOR_VERSION < 4 && !defined(GTKMM_DISABLE_DEPRECATED) */
     pCtMainWin->connect_app_tree_node_copy([this, pCtMainWin]() {
         _pWinToCopyFrom = pCtMainWin;
-        _nodeIdToCopyFrom = pCtMainWin->curr_tree_iter().get_node_id();
+        _nodeIdsToCopyFrom.clear();
+        for (const CtTreeIter& iter : pCtMainWin->selected_tree_root_iters()) {
+            _nodeIdsToCopyFrom.push_back(iter.get_node_id());
+        }
+        if (_nodeIdsToCopyFrom.empty()) {
+            if (CtTreeIter iter = pCtMainWin->tree_cursor_iter()) {
+                _nodeIdsToCopyFrom.push_back(iter.get_node_id());
+            }
+        }
     });
     pCtMainWin->connect_app_tree_node_paste([this, pCtMainWin]() {
         Gtk::Window* pWinToCopyFromValidated{nullptr};
@@ -732,7 +740,8 @@ CtMainWin* CtApp::_create_window(const bool no_gui)
                 }
             }
         }
-        pCtMainWin->tree_node_paste_from_other_window(dynamic_cast<CtMainWin*>(pWinToCopyFromValidated), _nodeIdToCopyFrom);
+        pCtMainWin->tree_node_paste_from_other_window(
+            dynamic_cast<CtMainWin*>(pWinToCopyFromValidated), _nodeIdsToCopyFrom);
     });
 
     return pCtMainWin;

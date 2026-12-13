@@ -100,7 +100,7 @@ void CtActions::nodes_move_after(const std::vector<gint64>& node_ids,
 std::vector<gint64> CtActions::_selected_sibling_node_ids()
 {
     if (not _is_there_selected_node_or_error()) return {};
-    const auto selected = _pCtMainWin->selected_tree_root_iters();
+    const auto selected = _selected_tree_roots();
     if (selected.empty()) return {};
     const CtTreeIter parent = selected.front().parent();
     const gint64 parent_id = parent ? parent.get_node_id() : -1;

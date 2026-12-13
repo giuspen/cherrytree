@@ -1,7 +1,7 @@
 /*
  * ct_export2pdf.h
  *
- * Copyright 2009-2024
+ * Copyright 2009-2026
  * Giuseppe Penone <giuspen@gmail.com>
  * Evgenii Gurianov <https://github.com/txe>
  *
@@ -134,6 +134,10 @@ public:
     void node_and_subnodes_export_print(const fs::path& pdf_filepath,
                                         CtTreeIter tree_iter,
                                         const CtExportOptions& options);
+    void nodes_export_print(const fs::path& pdf_filepath,
+                            const std::vector<CtTreeIter>& nodes,
+                            bool include_subnodes,
+                            const CtExportOptions& options);
     void tree_export_print(const fs::path& pdf_filepath,
                            CtTreeIter tree_iter,
                            const CtExportOptions& options);

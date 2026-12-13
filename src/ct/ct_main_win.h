@@ -141,7 +141,8 @@ public:
     void set_show_line_numbers(bool show);
     void set_scroll_beyond_last_line(bool enabled);
 
-    void tree_node_paste_from_other_window(CtMainWin* pWinToCopyFrom, gint64 nodeIdToCopyFrom);
+    void tree_node_paste_from_other_window(CtMainWin* pWinToCopyFrom,
+                                           const std::vector<gint64>& nodeIdsToCopyFrom);
 
     Glib::RefPtr<Gtk::TextBuffer>     curr_buffer() { return get_text_view().get_buffer(); }
     // The node displayed by the focused editor section.
@@ -151,6 +152,7 @@ public:
     // Selected data holders in tree order, with shared nodes returned once.
     std::vector<CtTreeIter>           selected_tree_iters(bool unique_data_holders = true);
     std::vector<CtTreeIter>           selected_tree_root_iters();
+    std::vector<CtTreeIter>           selected_tree_root_iters_or_cursor();
     std::vector<gint64>               selected_tree_node_ids();
     void                              restore_tree_selection(const std::vector<gint64>& node_ids, gint64 cursor_id);
     CtTreeStore&                      get_tree_store()  { return *_uCtTreestore; }

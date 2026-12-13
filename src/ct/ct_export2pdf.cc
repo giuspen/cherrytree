@@ -1,7 +1,7 @@
 /*
  * ct_export2pdf.cc
  *
- * Copyright 2009-2025
+ * Copyright 2009-2026
  * Giuseppe Penone <giuspen@gmail.com>
  * Evgenii Gurianov <https://github.com/txe>
  *
@@ -402,6 +402,53 @@ void CtExport2Pdf::node_and_subnodes_export_print(const fs::path& pdf_filepath, 
 {
     std::vector<CtPangoObjectPtr> tree_pango_slots;
     _nodes_all_export_print_iter(tree_iter, options, tree_pango_slots);
+
+    _pCtMainWin->get_ct_print().print_text(pdf_filepath, tree_pango_slots);
+}
+
+void CtExport2Pdf::nodes_export_print(const fs::path& pdf_filepath,
+                                     const std::vector<CtTreeIter>& nodes,
+                                     const bool include_subnodes,
+                                     const CtExportOptions& options)
+{
+    std::vector<CtPangoObjectPtr> tree_pango_slots;
+    for (const CtTreeIter& tree_iter : nodes) {
+        if (include_subnodes) {
+            _nodes_all_export_print_iter(tree_iter, options, tree_pango_slots);
+            continue;
+        }
+
+        Glib::RefPtr<Gtk::TextBuffer> pTextBuffer = tree_iter.get_node_text_buffer();
+        if (not pTextBuffer) {
+            throw std::runtime_error(str::format(_("Failed to retrieve the content of the node '%s'"), tree_iter.get_node_name().raw()));
+        }
+        std::vector<CtPangoObjectPtr> node_pango_slots;
+        if (tree_iter.get_node_is_text()) {
+            CtExport2Pango{_pCtMainWin}.pango_get_from_treestore_node(tree_iter, -1, -1, node_pango_slots);
+        }
+        else {
+            Glib::ustring text = CtExport2Pango{_pCtMainWin}.pango_get_from_code_buffer(
+                pTextBuffer, -1, -1, tree_iter.get_node_syntax_highlighting());
+            node_pango_slots.push_back(std::make_shared<CtPangoText>(
+                text, tree_iter.get_node_syntax_highlighting(), 0/*indent*/, PANGO_DIRECTION_LTR));
+        }
+        if (options.include_node_name) {
+            node_pango_slots.emplace(node_pango_slots.begin(), _generate_pango_node_name(tree_iter));
+        }
+        if (not tree_pango_slots.empty()) {
+            if (options.new_node_page) {
+                tree_pango_slots.push_back(std::make_shared<CtPangoNewPage>());
+            }
+            else {
+                tree_pango_slots.push_back(std::make_shared<CtPangoText>(
+                    str::repeat(CtConst::CHAR_NEWLINE, 3),
+                    tree_iter.get_node_syntax_highlighting(),
+                    0/*indent*/,
+                    PANGO_DIRECTION_NEUTRAL));
+            }
+        }
+        vec::vector_extend(tree_pango_slots, node_pango_slots);
+    }
 
     _pCtMainWin->get_ct_print().print_text(pdf_filepath, tree_pango_slots);
 }

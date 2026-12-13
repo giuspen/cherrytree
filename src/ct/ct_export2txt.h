@@ -1,7 +1,7 @@
 /*
  * ct_export2txt.h
  *
- * Copyright 2009-2022
+ * Copyright 2009-2026
  * Giuseppe Penone <giuspen@gmail.com>
  * Evgenii Gurianov <https://github.com/txe>
  *
@@ -37,7 +37,12 @@ public:
 
 public:
     Glib::ustring node_export_to_txt(CtTreeIter tree_iter, fs::path filepath, CtExportOptions export_options, int sel_start, int sel_end);
-    void          nodes_all_export_to_txt(bool all_tree, fs::path export_dir, fs::path single_txt_filepath, CtExportOptions export_options);
+    void          nodes_all_export_to_txt(bool all_tree,
+                                          fs::path export_dir,
+                                          fs::path single_txt_filepath,
+                                          CtExportOptions export_options,
+                                          const std::vector<CtTreeIter>& selected_roots = {},
+                                          bool include_subnodes = true);
     Glib::ustring selection_export_to_txt(CtTreeIter tree_iter, Glib::RefPtr<Gtk::TextBuffer> text_buffer, int sel_start, int sel_end, bool check_link_target);
 
     Glib::ustring get_table_plain(CtTableCommon* table_orig);
