@@ -4,7 +4,6 @@ set -e
 ARG1_VAL_LOWER="$(echo ${1} | tr [:upper:] [:lower:])"
 ARG2_VAL_LOWER="$(echo ${2} | tr [:upper:] [:lower:])"
 ARG3_VAL_LOWER="$(echo ${3} | tr [:upper:] [:lower:])"
-BUILD_DIR="build"
 MAKE_DEB=""
 MAKE_RPM=""
 MAKE_APPIMAGE=""
@@ -14,7 +13,6 @@ NO_DEPRECATED=""
 WITH_GTK4=""
 WITH_LIBXMLPP5=""
 RET_VAL=""
-[ -d ${BUILD_DIR} ] || mkdir ${BUILD_DIR}
 
 [ -n "${MINGW_PACKAGE_PREFIX}" ] && WITH_LIBXMLPP5="Y"
 
@@ -54,6 +52,15 @@ f_any_argument_matches "rpm"
 
 f_any_argument_matches "gtk4" "gtkmm4"
 [ -n "${RET_VAL}" ] && WITH_GTK4="Y"
+
+if [ -n "${WITH_GTK4}" ]
+then
+  BUILD_DIR="build-gtk4"
+else
+  BUILD_DIR="build"
+fi
+mkdir -p "${BUILD_DIR}"
+echo "BUILD_DIR=${BUILD_DIR}"
 
 f_any_argument_matches "xmlpp5" "xml++5"
 [ -n "${RET_VAL}" ] && WITH_LIBXMLPP5="Y"
@@ -160,7 +167,7 @@ else
 fi
 
 git submodule update --init --recursive
-cd ${BUILD_DIR}
+cd "${BUILD_DIR}"
 cmake .. -DCMAKE_C_COMPILER=gcc \
          -DCMAKE_CXX_COMPILER=g++ \
          -DCMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE} \

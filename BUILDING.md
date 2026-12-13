@@ -242,6 +242,16 @@ git submodule update --init
 ./build/cherrytree.exe
 ```
 
+GTK3 builds use `build/`; add `gtk4` to build into a separate `build-gtk4/`
+directory, so each configuration can be incrementally rebuilt without
+reconfiguring the other:
+```sh
+./build.sh gtk4
+./build-gtk4/cherrytree.exe
+```
+The build type can still be selected independently, for example
+`./build.sh debug gtk4`.
+
 Troubleshooting:
 - Cannot build: make sure to start 64-bit terminal
 - Cannot build: remove `cherrytree/build` folder and start `build.sh` script again

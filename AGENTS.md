@@ -23,62 +23,35 @@ when changing shared UI code.
 
 Avoid editing bundled third-party code unless the task explicitly concerns it.
 
-## Dependencies
+## Dependencies and Build
 
-Initialize submodules before the first build:
+Follow [BUILDING.md](BUILDING.md) for submodules, platform-specific
+dependencies, build commands, and debug setup. It is the source of truth for
+distribution-specific package names, including libxml++ versions.
 
-```sh
-git submodule update --init --recursive
-```
+Keep the GTK3 `build/` and GTK4 `build-gtk4/` directories separate and
+incremental. Do not delete or recreate either build directory unless its
+configuration is actually the problem.
 
-On Debian/Ubuntu, the main build dependencies are:
+### Windows
 
-```sh
-sudo apt install build-essential cmake ninja-build libgtkmm-3.0-dev \
-  libgtksourceview-4-dev libxml++2.6-dev libsqlite3-dev gettext \
-  libgspell-1-dev libcurl4-openssl-dev libuchardet-dev libfribidi-dev \
-  libvte-2.91-dev libfmt-dev libspdlog-dev file libxml2-utils xvfb
-```
-
-See `BUILDING.md` for other platforms and optional LaTeX support.
-
-## Build
-
-The standard development build is:
-
-```sh
-./build.sh debug
-```
-
-For an explicit testable configuration without automatically running tests:
-
-```sh
-cmake -S . -B build -GNinja \
-  -DCMAKE_BUILD_TYPE=Debug \
-  -DBUILD_TESTING=ON \
-  -DAUTO_RUN_TESTING=OFF
-ninja -C build
-```
-
-Useful variants:
-
-```sh
-./build.sh release
-./build.sh debug bundledspdfmt
-./build.sh debug gtk4
-```
-
-Do not delete or recreate the build directory unless configuration state is
-actually the problem. Prefer an incremental `ninja -C build` build.
+On Windows, run builds from the **MSYS2 UCRT64** terminal, at the repository
+root, using `build.sh`. The terminal provides the expected UCRT64 compiler and
+package environment; a PowerShell or VS Code CMake Tools build may not have it.
+`./build.sh` builds GTK3 in `build/`; `./build.sh gtk4` builds GTK4 in
+`build-gtk4/`. See the [Windows build instructions](BUILDING.md#building-cherrytree-on-windows)
+for setup and dependencies.
 
 ## Tests
 
-Run all three project test executables after behavior changes:
+Run all three project test executables after behavior changes. Use `build/`
+for GTK3 or `build-gtk4/` for GTK4:
 
 ```sh
-build/run_tests_no_x
-xvfb-run -a build/run_tests_with_x_1
-xvfb-run -a build/run_tests_with_x_2
+BUILD_DIR=build # use build-gtk4 for GTK4
+"$BUILD_DIR"/run_tests_no_x
+xvfb-run -a "$BUILD_DIR"/run_tests_with_x_1
+xvfb-run -a "$BUILD_DIR"/run_tests_with_x_2
 ```
 
 - `run_tests_no_x`: utility and non-GUI tests
@@ -89,7 +62,7 @@ GUI tests require an X server. In headless environments, use `xvfb-run -a`.
 Focused GoogleTest runs are encouraged while iterating:
 
 ```sh
-xvfb-run -a build/run_tests_with_x_2 \
+xvfb-run -a "$BUILD_DIR"/run_tests_with_x_2 \
   --gtest_filter='ReadWriteTests/ReadWriteMultipleParametersTests.ChecksReadWrite/0'
 ```
 
@@ -163,19 +136,7 @@ rebuilds, shared-node deduplication, paging, and large-document scrollers.
 
 ## Debugging Crashes
 
-Build in debug mode and reproduce under GDB:
-
-```sh
-./build.sh debug
-gdb ./build/cherrytree
-```
-
-For GUI crashes in a headless environment:
-
-```sh
-xvfb-run -a gdb ./build/cherrytree
-```
-
+Follow [BUILDING.md](BUILDING.md) for debug builds and backtrace setup.
 Focus-related crashes are often synchronous GTK callback or object-lifetime
 issues. Inspect signal disconnection order and temporary widget ownership before
 adding defensive null checks.

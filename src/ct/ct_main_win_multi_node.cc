@@ -90,7 +90,7 @@ void CtMainWin::_clear_multi_node_editor()
                 auto pParent = pCtAnchoredWidget->get_parent();
                 if (pParent == &section->textView->mm()) {
 #if GTKMM_MAJOR_VERSION >= 4
-                    gtk_widget_unparent(pCtAnchoredWidget->gobj());
+                    gtk_widget_unparent(GTK_WIDGET(pCtAnchoredWidget->gobj()));
 #else
                     pParent->remove(*pCtAnchoredWidget);
 #endif
@@ -100,7 +100,7 @@ void CtMainWin::_clear_multi_node_editor()
         }
         if (section->usesScrolledWindow) {
 #if GTKMM_MAJOR_VERSION >= 4
-            section->scrolledWindow.set_child(nullptr);
+            gtk_scrolled_window_set_child(section->scrolledWindow.gobj(), nullptr);
 #else
             section->scrolledWindow.remove();
 #endif

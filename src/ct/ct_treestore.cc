@@ -46,7 +46,7 @@ constexpr Pango::Underline CT_PANGO_UNDERLINE_SINGLE = Pango::Underline::UNDERLI
 #if GTKMM_MAJOR_VERSION >= 4
 namespace {
 void gtk4_refresh_anchored_widgets(Gtk::TextView& textView,
-                                   const std::list<CtAnchoredWidget*>& anchoredWidgets,
+                                   const std::list<Glib::RefPtr<Gtk::TextChildAnchor>>& childAnchors,
                                    const char* reason,
                                    const bool doWrapToggle)
 {
@@ -56,23 +56,20 @@ void gtk4_refresh_anchored_widgets(Gtk::TextView& textView,
         return;
     }
 
-    for (CtAnchoredWidget* pCtAnchoredWidget : anchoredWidgets) {
-        Glib::RefPtr<Gtk::TextChildAnchor> pChildAnchor = pCtAnchoredWidget->getTextChildAnchor();
-        if (pChildAnchor) {
-            const auto anchorWidgets = pChildAnchor->get_widgets();
-            const bool hasAnyWidget = not anchorWidgets.empty();
-            const bool hasThisWidget = std::find(anchorWidgets.begin(), anchorWidgets.end(), pCtAnchoredWidget) != anchorWidgets.end();
-            if (not hasAnyWidget or not hasThisWidget) {
-                textView.add_child_at_anchor(*pCtAnchoredWidget, pChildAnchor);
+    for (const auto& pChildAnchor : childAnchors) {
+        for (Gtk::Widget* pWidget : pChildAnchor->get_widgets()) {
+            auto* pCtAnchoredWidget = dynamic_cast<CtAnchoredWidget*>(pWidget);
+            if (not pCtAnchoredWidget or pCtAnchoredWidget->get_parent() != &textView) {
+                continue;
             }
-        }
-        pCtAnchoredWidget->apply_width_height(width);
-        if (not pCtAnchoredWidget->get_hidden()) {
-            pCtAnchoredWidget->show();
-        }
-        pCtAnchoredWidget->queue_draw();
-        if (doWrapToggle) {
-            pCtAnchoredWidget->queue_allocate();
+            pCtAnchoredWidget->apply_width_height(width);
+            if (not pCtAnchoredWidget->get_hidden()) {
+                pCtAnchoredWidget->show();
+            }
+            pCtAnchoredWidget->queue_draw();
+            if (doWrapToggle) {
+                pCtAnchoredWidget->queue_allocate();
+            }
         }
     }
 
@@ -1066,7 +1063,7 @@ void CtTreeStore::text_view_apply_textbuffer(CtTreeIter& treeIter,
 
     std::list<CtAnchoredWidget*> anchored_widgets_to_hide;
 #if GTKMM_MAJOR_VERSION >= 4
-    std::list<CtAnchoredWidget*> anchored_widgets_to_relayout;
+    std::list<Glib::RefPtr<Gtk::TextChildAnchor>> anchored_anchors_to_relayout;
 #endif
     for (CtAnchoredWidget* pCtAnchoredWidget : treeIter.get_anchored_widgets_fast()) {
         Glib::RefPtr<Gtk::TextChildAnchor> pChildAnchor = pCtAnchoredWidget->getTextChildAnchor();
@@ -1074,7 +1071,7 @@ void CtTreeStore::text_view_apply_textbuffer(CtTreeIter& treeIter,
             auto pParent = pCtAnchoredWidget->get_parent();
             if (pParent and pParent != &textView) {
 #if GTKMM_MAJOR_VERSION >= 4
-                gtk_widget_unparent(pCtAnchoredWidget->gobj());
+                gtk_widget_unparent(GTK_WIDGET(pCtAnchoredWidget->gobj()));
 #else
                 pParent->remove(*pCtAnchoredWidget);
 #endif
@@ -1089,7 +1086,7 @@ void CtTreeStore::text_view_apply_textbuffer(CtTreeIter& treeIter,
     #if GTKMM_MAJOR_VERSION >= 4
                 // GTK4: widgets don't auto-show after add_child_at_anchor
                 pCtAnchoredWidget->show();
-                anchored_widgets_to_relayout.push_back(pCtAnchoredWidget);
+                anchored_anchors_to_relayout.push_back(pChildAnchor);
     #endif
             }
             else {
@@ -1108,10 +1105,10 @@ void CtTreeStore::text_view_apply_textbuffer(CtTreeIter& treeIter,
 #if GTKMM_MAJOR_VERSION < 4 && !defined(GTKMM_DISABLE_DEPRECATED)
     textView.show_all();
 #else
-    Glib::signal_idle().connect([pCtTextView, anchored_widgets_to_relayout]() {
-        gtk4_refresh_anchored_widgets(pCtTextView->mm(), anchored_widgets_to_relayout, "post-load-idle", true/*doWrapToggle*/);
-        return false;
-    });
+    Glib::signal_idle().connect_once(sigc::track_obj(
+        [pCtTextView, anchored_anchors_to_relayout]() {
+            gtk4_refresh_anchored_widgets(pCtTextView->mm(), anchored_anchors_to_relayout, "post-load-idle", true/*doWrapToggle*/);
+        }, textView));
     // GTK4: queue_draw to ensure proper rendering of text and anchored widgets
     textView.queue_draw();
 #endif
@@ -1496,10 +1493,15 @@ void CtTreeStore::addAnchoredWidgets(CtTreeIter ctTreeIter,
         }
     }
 #if GTKMM_MAJOR_VERSION >= 4
-    Glib::signal_idle().connect([pTextView, anchoredWidgetList]() {
-        gtk4_refresh_anchored_widgets(*pTextView, anchoredWidgetList, "addAnchoredWidgets-idle", true/*doWrapToggle*/);
-        return false;
-    });
+    std::list<Glib::RefPtr<Gtk::TextChildAnchor>> childAnchors;
+    for (CtAnchoredWidget* pCtAnchoredWidget : anchoredWidgetList) {
+        Glib::RefPtr<Gtk::TextChildAnchor> pChildAnchor = pCtAnchoredWidget->getTextChildAnchor();
+        if (pChildAnchor) childAnchors.push_back(pChildAnchor);
+    }
+    Glib::signal_idle().connect_once(sigc::track_obj(
+        [pTextView, childAnchors]() {
+            gtk4_refresh_anchored_widgets(*pTextView, childAnchors, "addAnchoredWidgets-idle", true/*doWrapToggle*/);
+        }, *pTextView));
 #endif
 }
 
