@@ -346,6 +346,58 @@ void assert_single_editor_transition(CtMainWin* pWin,
     }
 }
 
+#if GTKMM_MAJOR_VERSION < 4
+void assert_modified_double_click_does_not_expand(CtMainWin* pWin, const CtTreeIter& node)
+{
+    auto& view = pWin->get_tree_view();
+    auto path = pWin->get_tree_store().get_path(node);
+    const bool old_click_expand = pWin->get_ct_config()->treeClickExpand;
+    auto restore = scope_guard([&](void*) {
+        pWin->get_ct_config()->treeClickExpand = old_click_expand;
+        view.collapse_row(path);
+    });
+    view.set_cursor_safe(node);
+    view.scroll_to_row(path);
+    process_gtk_events();
+
+    GdkRectangle area;
+    gtk_tree_view_get_cell_area(view.gobj(), path.gobj(), nullptr, &area);
+    auto double_click = [&](GdkModifierType modifiers) {
+        GdkEvent* event = gdk_event_new(GDK_2BUTTON_PRESS);
+        event->button.window = GDK_WINDOW(g_object_ref(gtk_tree_view_get_bin_window(view.gobj())));
+        event->button.send_event = TRUE;
+        event->button.time = GDK_CURRENT_TIME;
+        event->button.x = area.x + area.width / 2;
+        event->button.y = area.y + area.height / 2;
+        event->button.state = modifiers;
+        event->button.button = 1;
+        const bool handled = gtk_widget_event(GTK_WIDGET(view.gobj()), event);
+        gdk_event_free(event);
+        return handled;
+    };
+
+    for (const bool click_expand : {false, true}) {
+        pWin->get_ct_config()->treeClickExpand = click_expand;
+        for (const auto modifiers : {GDK_CONTROL_MASK, GDK_SHIFT_MASK}) {
+            view.collapse_row(path);
+            EXPECT_TRUE(double_click(modifiers));
+            EXPECT_FALSE(view.row_expanded(path));
+            view.expand_row(path, false);
+            EXPECT_TRUE(double_click(modifiers));
+            EXPECT_TRUE(view.row_expanded(path));
+        }
+        view.collapse_row(path);
+        if (click_expand) {
+            double_click(static_cast<GdkModifierType>(0));
+        }
+        else {
+            gtk_tree_view_row_activated(view.gobj(), path.gobj(), gtk_tree_view_get_column(view.gobj(), 0));
+        }
+        EXPECT_TRUE(view.row_expanded(path));
+    }
+}
+#endif
+
 void assert_multi_node_movement(CtMainWin* pWin, Gtk::TreeModel::iterator original_cursor)
 {
     auto& store = pWin->get_tree_store();
@@ -396,6 +448,10 @@ void assert_multi_node_movement(CtMainWin* pWin, Gtk::TreeModel::iterator origin
     const auto b_buffer = store.get_node_from_node_id(b).get_node_text_buffer();
     store.nodes_sequences_fix({}, true);
     pWin->show();
+#if GTKMM_MAJOR_VERSION < 4
+    process_gtk_events();
+    assert_modified_double_click_does_not_expand(pWin, store.get_node_from_node_id(root));
+#endif
     // Disjoint roots move one position without changing their relative order.
     select_nodes({b, d});
     const auto& pending = pWin->get_ct_storage()->get_storage_sync_pending()->nodes_to_write_dict;

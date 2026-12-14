@@ -25,6 +25,12 @@
 #include "ct_misc_utils.h"
 #include "config.h"
 #include "ct_logging.h"
+#include <gtk/gtk.h>
+#include <gtksourceview/gtksource.h>
+#include <pango/pango.h>
+#include <cairo.h>
+#include <sqlite3.h>
+#include <libxml/parser.h>
 #include <spdlog/sinks/stdout_color_sinks.h>
 #include <spdlog/sinks/rotating_file_sink.h>
 #if defined(_WIN32)
@@ -151,6 +157,11 @@ int main(int argc, char *argv[])
     spdlog::flush_on(spdlog::level::debug);                // flush when "info" or higher message is logged on all loggers
     spdlog::set_level(spdlog::level::debug);               // Setup spdlog, use debug level by default for now
 
+    spdlog::debug("GTK {}.{}.{}, GLib {}.{}.{}, GtkSourceView {}.{}.{}, Pango {}, Cairo {}, SQLite {}, libxml2 {} (runtime versions)",
+                  gtk_get_major_version(), gtk_get_minor_version(), gtk_get_micro_version(),
+                  glib_major_version, glib_minor_version, glib_micro_version,
+                  gtk_source_get_major_version(), gtk_source_get_minor_version(), gtk_source_get_micro_version(),
+                  pango_version_string(), cairo_version_string(), sqlite3_libversion(), xmlParserVersion);
     g_log_set_default_handler(glib_log_handler, gtk_logger.get()); // Redirect Gtk log messages to spdlog
 
     bool is_secondary_session{false};

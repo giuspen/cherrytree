@@ -91,6 +91,15 @@ void CtMainWin::_on_treeview_selection_changed()
 #if GTKMM_MAJOR_VERSION < 4
 bool CtMainWin::_on_treeview_button_press_event(GdkEventButton* event)
 {
+    if (event->button == 1 and (event->state & (GDK_CONTROL_MASK | GDK_SHIFT_MASK)) and not _uCtTreeview->has_focus()) {
+        // GTK ignores the selection change of a modified click that only gives focus to the tree
+        _uCtTreeview->grab_focus();
+    }
+    if (event->button == 1 and
+        (event->type == GDK_2BUTTON_PRESS or event->type == GDK_3BUTTON_PRESS) and
+        (event->state & (GDK_CONTROL_MASK | GDK_SHIFT_MASK))) {
+        return true;
+    }
     return _multi_node_tree_button_press(event);
 }
 
@@ -147,7 +156,8 @@ void CtMainWin::_on_treeview_event_after(GdkEvent* event)
                 _uCtTreeview->expand_row(path, true);
         }
     }
-    else if (event->type == GDK_2BUTTON_PRESS and event->button.button == 1) {
+    else if (event->type == GDK_2BUTTON_PRESS and event->button.button == 1 and
+             not (event->button.state & (GDK_CONTROL_MASK | GDK_SHIFT_MASK))) {
         // _on_treeview_row_activated works better for double-click
         // but it doesn't work with one click
         // in this case use real double click
@@ -177,6 +187,10 @@ void CtMainWin::_on_treeview_row_activated(const Gtk::TreeModel::Path& path, Gtk
     // _on_treeview_row_activated works better for double-click
     // but it doesn't work with one click
     // in this case use real double click
+    GdkModifierType state{};
+    gtk_get_current_event_state(&state);
+    if (state & (GDK_CONTROL_MASK | GDK_SHIFT_MASK))
+        return;
     if (_pCtConfig->treeClickExpand)
         return;
     if (_uCtTreeview->row_expanded(path))
