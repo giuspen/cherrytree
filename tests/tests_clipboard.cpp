@@ -24,6 +24,32 @@
 #include "ct_clipboard.h"
 #include "tests_common.h"
 
+TEST(ClipboardGroup, ms_clip_encode_html_body)
+{
+    const std::string fragment = "<p>Example &amp; caf\xc3\xa9</p>";
+    const std::string document = "<!doctype html><html><head></head><body>" + fragment + "</body></html>";
+    const auto encoded = Win32HtmlFormat{}.encode(document);
+    const auto start = encoded.find("<!--StartFragment-->");
+    const auto end = encoded.find("<!--EndFragment-->");
+    ASSERT_NE(std::string::npos, start);
+    ASSERT_NE(std::string::npos, end);
+    const auto fragment_start = start + std::string{"<!--StartFragment-->"}.size();
+    ASSERT_GE(end, fragment_start);
+    EXPECT_EQ(fragment, encoded.substr(fragment_start, end - fragment_start));
+    const auto offset = [&encoded](const std::string& field) {
+        const auto pos = encoded.find(field);
+        return pos == std::string::npos ? std::string::npos : std::stoul(encoded.substr(pos + field.size(), 9));
+    };
+    EXPECT_EQ(fragment_start, offset("StartFragment:"));
+    EXPECT_EQ(end, offset("EndFragment:"));
+    EXPECT_EQ(encoded.find("<BODY>"), encoded.rfind("<BODY>"));
+    EXPECT_EQ(std::string::npos, encoded.find("<body>"));
+    EXPECT_EQ(std::string::npos, encoded.find("</body>"));
+
+    const auto encoded_fragment = Win32HtmlFormat{}.encode(fragment);
+    EXPECT_NE(std::string::npos, encoded_fragment.find("<!--StartFragment-->" + fragment + "<!--EndFragment-->"));
+}
+
 TEST(ClipboardGroup, ms_clip_convert)
 {
 // this test is for WIN32 and doesn't work on TRAVIS

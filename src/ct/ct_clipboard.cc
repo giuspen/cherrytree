@@ -558,10 +558,7 @@ void CtClipboard::_on_clip_data_get(Gtk::SelectionData& selection_data, CtClipbo
             }
         }
         else {
-            const auto bodyStart = clip_data->html_text.find("<body>");
-            const auto bodyEnd = clip_data->html_text.rfind("</body>");
-            std::string html = Win32HtmlFormat{}.encode(bodyStart != std::string::npos and bodyEnd != std::string::npos ?
-                clip_data->html_text.substr(bodyStart, bodyEnd - bodyStart) : clip_data->html_text);
+            std::string html = Win32HtmlFormat{}.encode(clip_data->html_text);
             selection_data.set(target, 8, (const guint8*)html.c_str(), (int)html.size());
         }
 #endif // _WIN32
@@ -1267,6 +1264,12 @@ void CtClipboard::_xml_to_codebox(const Glib::ustring &xml_text, Gtk::TextView* 
 
 std::string Win32HtmlFormat::encode(std::string html_in)
 {
+    const auto bodyStart = html_in.find("<body>");
+    const auto bodyEnd = html_in.rfind("</body>");
+    if (bodyStart != std::string::npos and bodyEnd != std::string::npos and bodyEnd >= bodyStart + 6) {
+        html_in = html_in.substr(bodyStart + 6, bodyEnd - bodyStart - 6);
+    }
+
     std::string MARKER_BLOCK_OUTPUT = \
             "Version:1.0\r\n" \
             "StartHTML:{:09d}\r\n" \
