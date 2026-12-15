@@ -1798,4 +1798,10 @@ Long B - line 0800
 </rich_text>
     </node>
   </node>
+  <node unique_id="45" master_id="0" name="PDF link repro (Windows path)" prog_lang="custom-colors" tags="" readonly="0" nosearch_me="0" nosearch_ch="0" custom_icon_id="0" is_bold="0" foreground="" ts_creation="1700000000" ts_lastsave="0">
+    <rich_text link="file RDpcZm9vXGJhciAodGVzdCkudHh0">D:\foo\bar (test).txt</rich_text>
+  </node>
+  <node unique_id="46" master_id="0" name="PDF link repro (Unicode Windows path)" prog_lang="custom-colors" tags="" readonly="0" nosearch_me="0" nosearch_ch="0" custom_icon_id="0" is_bold="0" foreground="" ts_creation="1700000000" ts_lastsave="0">
+    <rich_text link="file RDpcZm9vXGJhciAocsOpc3Vtw6kpLnR4dA==">D:\foo\bar (résumé).txt</rich_text>
+  </node>
 </cherrytree>

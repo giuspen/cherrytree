@@ -23,6 +23,7 @@
 
 #include "ct_export2pdf.h"
 #include "ct_dialogs.h"
+#include <glibmm/uriutils.h>
 #include <utility>
 
 namespace {
@@ -364,7 +365,8 @@ std::shared_ptr<CtPangoText> CtExport2Pango::_pango_link_url(const Glib::ustring
             uri = "uri='file://non_supported_encoding_" + encoding + "'";
         }
 #else /* !_WIN32 && !__APPLE__ */
-        uri = (Glib::path_is_absolute(fileOrFold) ? "uri='file://":"uri='") + str::xml_escape(fileOrFold) + "'";
+        const std::string escapedPath = Glib::uri_escape_string(fileOrFold, "/-._~!$&'()*+,;=:@", false);
+        uri = (Glib::path_is_absolute(fileOrFold) ? "uri='file://":"uri='") + str::xml_escape(escapedPath) + "'";
 #endif /* !_WIN32 && !__APPLE__ */
     }
     else {

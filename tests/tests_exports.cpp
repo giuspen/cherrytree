@@ -114,6 +114,8 @@ TEST_P(ExportsMultipleParametersTests, ChecksExports)
     }
     else if (ExportType::Pdf == exportType) {
         ASSERT_NE(0, fs::file_size(tmpFilepath));
+        const std::string resultPdf = Glib::file_get_contents(tmpFilepath.string());
+        ASSERT_NE(resultPdf.rfind("%%EOF"), std::string::npos);
     }
     else if (ExportType::Html == exportType) {
         std::string expectHtml_path{Glib::build_filename(UT::unitTestsDataDir, "test.export.html")};
@@ -140,6 +142,7 @@ INSTANTIATE_TEST_CASE_P(
             std::make_tuple(UT::testCtdDocPath, "--export_to_txt_dir"),
             std::make_tuple(UT::testCtbDocPath, "--export_to_pdf_dir"),
             std::make_tuple(UT::testCtdDocPath, "--export_to_pdf_dir"),
+            std::make_tuple(Glib::build_filename(UT::unitTestsDataDir, "test_pdf_unicode_link.ctd"), "--export_to_pdf_dir"),
             std::make_tuple(UT::testCtbDocPath, "--export_to_html_dir"),
             std::make_tuple(UT::testCtdDocPath, "--export_to_html_dir"),
             std::make_tuple(UT::testMultiFileSourCherry, "--export_to_txt_dir"))

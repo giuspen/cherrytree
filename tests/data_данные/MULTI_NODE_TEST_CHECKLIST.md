@@ -28,9 +28,11 @@ regressions. A checked box means the expected result was observed.
 
   `Other-parent` also contains a shared copy of A and a read-only node.
   `Paging - 30 nodes` provides the paging selection; `Long documents`
-  contains two 800-line nodes for the large-layout check. Use disposable
-  copies of the fixture for tests that change or delete nodes. Expand the
-  tree as needed.
+  contains two 800-line nodes for the large-layout check. `PDF link repro
+  (Windows path)` and `PDF link repro (Unicode Windows path)` contain missing
+  ASCII and Unicode Windows file links for PDF export testing. Use disposable
+  copies of the fixture for tests that change or delete nodes. Expand the tree
+  as needed.
 - [ ] Save and reopen the sample once before testing. Note the tree cursor
   (the row used as the target of single-node tree actions) separately from the
   section whose editor currently has focus.
@@ -147,6 +149,8 @@ Select A and C, with A-child unselected, then test each available output:
 CherryTree, PDF/print, HTML, and plain text. Open the actual output rather
 than checking only that a file was created.
 
+- [ ] Export both `PDF link repro` nodes to PDF. Their Windows-style file
+  targets intentionally do not exist; the second target includes `é`.
 - [ ] With one row selected, the dialog uses singular **Selected Node Only**
   and **Selected Node and Subnodes**. With multiple rows, it uses plural
   **Selected Nodes Only** and **Selected Nodes and Subnodes**.
