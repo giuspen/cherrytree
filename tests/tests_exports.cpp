@@ -70,6 +70,39 @@ void TestCtApp::on_activate()
 
 enum class ExportType { None, Txt, Pdf, Html };
 
+static std::string pdf_with_inflated_streams(const std::string& pdf)
+{
+    std::string result = pdf;
+    size_t pos = 0;
+    while ((pos = pdf.find("\nstream\n", pos)) != std::string::npos) {
+        pos += 8;
+        const size_t end = pdf.find("\nendstream", pos);
+        if (end == std::string::npos) break;
+        GZlibDecompressor* decompressor = g_zlib_decompressor_new(G_ZLIB_COMPRESSOR_FORMAT_ZLIB);
+        std::string inflated;
+        size_t inputPos = pos;
+        for (;;) {
+            char buffer[4096];
+            gsize bytesRead = 0, bytesWritten = 0;
+            GError* error = nullptr;
+            const GConverterResult converted = g_converter_convert(
+                G_CONVERTER(decompressor), pdf.data() + inputPos, end - inputPos,
+                buffer, sizeof(buffer), G_CONVERTER_INPUT_AT_END, &bytesRead, &bytesWritten, &error);
+            inputPos += bytesRead;
+            inflated.append(buffer, bytesWritten);
+            if (error) g_error_free(error);
+            if (converted == G_CONVERTER_FINISHED) {
+                result += inflated;
+                break;
+            }
+            if (converted == G_CONVERTER_ERROR || (bytesRead == 0 && bytesWritten == 0)) break;
+        }
+        g_object_unref(decompressor);
+        pos = end + 1;
+    }
+    return result;
+}
+
 class ExportsMultipleParametersTests : public ::testing::TestWithParam<std::tuple<std::string, std::string>>
 {
 };
@@ -116,6 +149,20 @@ TEST_P(ExportsMultipleParametersTests, ChecksExports)
         ASSERT_NE(0, fs::file_size(tmpFilepath));
         const std::string resultPdf = Glib::file_get_contents(tmpFilepath.string());
         ASSERT_NE(resultPdf.rfind("%%EOF"), std::string::npos);
+        if (Glib::path_get_basename(inDocPath) == "test_pdf_unicode_link.ctd") {
+            const std::string pdfContents = pdf_with_inflated_streams(resultPdf);
+            EXPECT_EQ(pdfContents.find("non_supported_encoding"), std::string::npos);
+#ifdef _WIN32
+            EXPECT_NE(pdfContents.find("/URI (file:///D:/foo/bar%20\\(r%C3%A9sum%C3%A9\\).txt)"), std::string::npos);
+            EXPECT_NE(pdfContents.find("/URI (file:///C:/foo/bar%20\\(r%C3%A9sum%C3%A9\\).txt)"), std::string::npos);
+            EXPECT_NE(pdfContents.find("/URI (file:///C:/foo/a%23b&c%27d%25.txt)"), std::string::npos);
+            EXPECT_NE(pdfContents.find("/URI (relative/r%C3%A9sum%C3%A9.txt)"), std::string::npos);
+#else
+            EXPECT_NE(pdfContents.find("/URI (D:%5Cfoo%5Cbar%20%28r%C3%A9sum%C3%A9%29.txt)"), std::string::npos);
+            EXPECT_NE(pdfContents.find("/URI (C:%5Cfoo%5Ca%23b%26c%27d%25.txt)"), std::string::npos);
+            EXPECT_NE(pdfContents.find("/URI (relative%5Cr%C3%A9sum%C3%A9.txt)"), std::string::npos);
+#endif
+        }
     }
     else if (ExportType::Html == exportType) {
         std::string expectHtml_path{Glib::build_filename(UT::unitTestsDataDir, "test.export.html")};

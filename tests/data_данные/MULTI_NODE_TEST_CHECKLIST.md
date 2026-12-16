@@ -149,8 +149,9 @@ Select A and C, with A-child unselected, then test each available output:
 CherryTree, PDF/print, HTML, and plain text. Open the actual output rather
 than checking only that a file was created.
 
-- [ ] Export both `PDF link repro` nodes to PDF. Their Windows-style file
-  targets intentionally do not exist; the second target includes `é`.
+- [ ] Export both `PDF link repro` nodes to PDF. The D: targets need not exist.
+  To test opening the Unicode C: link on Windows, create
+  `C:\foo\bar (résumé).txt` and click the link in the exported PDF.
 - [ ] With one row selected, the dialog uses singular **Selected Node Only**
   and **Selected Node and Subnodes**. With multiple rows, it uses plural
   **Selected Nodes Only** and **Selected Nodes and Subnodes**.

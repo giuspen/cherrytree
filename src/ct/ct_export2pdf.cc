@@ -355,19 +355,20 @@ std::shared_ptr<CtPangoText> CtExport2Pango::_pango_link_url(const Glib::ustring
     else if (CtLinkType::File == link_entry.type or
              CtLinkType::Fold == link_entry.type)
     {
-        std::string fileOrFold = CtLinkType::File == link_entry.type ? link_entry.file.raw() : link_entry.fold.raw();
-#if defined(_WIN32) || defined(__APPLE__)
-        const std::string encoding = CtStrUtil::get_encoding(fileOrFold.c_str(), fileOrFold.size());
-        if (encoding == "ASCII") {
-            uri = (Glib::path_is_absolute(fileOrFold) ? "uri='file://":"uri='") + str::xml_escape(fs::path{fileOrFold}.string_unix()) + "'";
+        const std::string fileOrFold = CtLinkType::File == link_entry.type ? link_entry.file.raw() : link_entry.fold.raw();
+        std::string escapedPath;
+        if (Glib::path_is_absolute(fileOrFold)) {
+            escapedPath = Glib::filename_to_uri(fileOrFold);
+            escapedPath = str::replace(escapedPath, "'", "%27");
         }
         else {
-            uri = "uri='file://non_supported_encoding_" + encoding + "'";
+#ifdef _WIN32
+            escapedPath = Glib::uri_escape_string(fs::path{fileOrFold}.string_unix(), "/:", false);
+#else
+            escapedPath = Glib::uri_escape_string(fileOrFold, "/:", false);
+#endif
         }
-#else /* !_WIN32 && !__APPLE__ */
-        const std::string escapedPath = Glib::uri_escape_string(fileOrFold, "/-._~!$&'()*+,;=:@", false);
-        uri = (Glib::path_is_absolute(fileOrFold) ? "uri='file://":"uri='") + str::xml_escape(escapedPath) + "'";
-#endif /* !_WIN32 && !__APPLE__ */
+        uri = "uri='" + escapedPath + "'";
     }
     else {
         spdlog::debug("invalid link entry {}, text {}", link.raw(), tagged_text.raw());

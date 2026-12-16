@@ -3,5 +3,14 @@
   <bookmarks list="" />
   <node unique_id="1" master_id="0" name="Unicode file link" prog_lang="custom-colors" tags="" readonly="0" nosearch_me="0" nosearch_ch="0" custom_icon_id="0" is_bold="0" foreground="" ts_creation="1700000000" ts_lastsave="0">
     <rich_text link="file RDpcZm9vXGJhciAocsOpc3Vtw6kpLnR4dA==">D:\foo\bar (résumé).txt</rich_text>
+    <rich_text>
+</rich_text>
+    <rich_text link="file QzpcZm9vXGJhciAocsOpc3Vtw6kpLnR4dA==">C:\foo\bar (résumé).txt</rich_text>
+    <rich_text>
+</rich_text>
+    <rich_text link="file QzpcZm9vXGEjYiZjJ2QlLnR4dA==">C:\foo\a#b&amp;c'd%.txt</rich_text>
+    <rich_text>
+</rich_text>
+    <rich_text link="fold cmVsYXRpdmVccsOpc3Vtw6kudHh0">relative\résumé.txt</rich_text>
   </node>
 </cherrytree>
