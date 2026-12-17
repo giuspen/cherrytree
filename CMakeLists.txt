@@ -136,8 +136,8 @@ elseif(CMAKE_BUILD_TYPE STREQUAL "Debug")
   add_compile_options(-O0 -g)
 endif()
 
-# Create the configuration files config.h in the root dir
-configure_file(${CMAKE_SOURCE_DIR}/config.h.cmake ${CMAKE_SOURCE_DIR}/config.h)
+# Keep the build-specific paths in config.h local to each build tree.
+configure_file(config.h.cmake "${CMAKE_BINARY_DIR}/config.h")
 
 option(BUILD_TESTING "Build tests" ON)
 # the ppa build server must not build google test because that would add those files to the debian package
@@ -220,6 +220,7 @@ add_subdirectory(src/7za)
 include(FindPackageHandleStandardArgs)
 
 # For both src and tests targets
+include_directories("${CMAKE_BINARY_DIR}")
 include_directories(
   SYSTEM ${GTKMM_INCLUDE_DIRS}
   SYSTEM ${GTKSV_INCLUDE_DIRS}
@@ -230,7 +231,6 @@ include_directories(
   SYSTEM ${CURL_INCLUDE_DIRS}
   SYSTEM ${UCHARDET_INCLUDE_DIRS}
   SYSTEM ${FRIBIDI_INCLUDE_DIRS}
-  . # config.h
 )
 if(CT_USE_GSPELL)
   include_directories(

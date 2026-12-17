@@ -236,7 +236,7 @@ ninja -j ${NUM_JOBS}
 if [ -n "${MAKE_DEB}" ]
 then
   cpack -G DEB
-  PACKAGE_VERSION="$(grep 'PACKAGE_VERSION ' ../config.h | awk -F\" '{print $2}')"
+  PACKAGE_VERSION="$(grep 'PACKAGE_VERSION ' config.h | awk -F\" '{print $2}')"
   TARGET_PACKAGE_NAME="cherrytree-${PACKAGE_VERSION}~${DISTRIB_ID}${DISTRIB_RELEASE}_amd64.deb"
   mv -v cherrytree-${PACKAGE_VERSION}-Linux.deb ${TARGET_PACKAGE_NAME}
   mv -v cherrytree-${PACKAGE_VERSION}-Linux.deb.sha256 ${TARGET_PACKAGE_NAME}.sha256
@@ -244,7 +244,7 @@ fi
 if [ -n "${MAKE_RPM}" ]
 then
   cpack -G RPM
-  PACKAGE_VERSION="$(grep 'PACKAGE_VERSION ' ../config.h | awk -F\" '{print $2}')"
+  PACKAGE_VERSION="$(grep 'PACKAGE_VERSION ' config.h | awk -F\" '{print $2}')"
   TARGET_PACKAGE_NAME="cherrytree-${PACKAGE_VERSION}~${DISTRIB_ID}${DISTRIB_RELEASE}_amd64.rpm"
   mv -v cherrytree-${PACKAGE_VERSION}-Linux.rpm ${TARGET_PACKAGE_NAME}
   mv -v cherrytree-${PACKAGE_VERSION}-Linux.rpm.sha256 ${TARGET_PACKAGE_NAME}.sha256
@@ -269,7 +269,7 @@ then
         --output appimage \
         --icon-file ../icons/cherrytree.svg \
         --desktop-file ../data/cherrytree.desktop
-  PACKAGE_VERSION="$(grep 'PACKAGE_VERSION ' ../config.h | awk -F\" '{print $2}')"
+  PACKAGE_VERSION="$(grep 'PACKAGE_VERSION ' config.h | awk -F\" '{print $2}')"
   TARGET_PACKAGE_NAME="CherryTree-${PACKAGE_VERSION}-x86_64.AppImage"
   mv -v CherryTree-x86_64.AppImage ${TARGET_PACKAGE_NAME}
 fi
