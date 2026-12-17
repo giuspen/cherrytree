@@ -225,8 +225,9 @@ void CtExport2Html::nodes_all_export_to_multiple_html(bool all_tree,
 }
 
 void CtExport2Html::nodes_all_export_to_single_html(bool all_tree,
-                                                    const CtExportOptions&,
-                                                    const std::vector<CtTreeIter>& selected_roots)
+                                                    const CtExportOptions& options,
+                                                    const std::vector<CtTreeIter>& selected_roots,
+                                                    bool include_subnodes)
 {
     fs::path index_html_filepath = _export_dir / "index.html";
     Glib::RefPtr<Gio::File> rFile = Gio::File::create_for_path(index_html_filepath.string());
@@ -236,10 +237,12 @@ void CtExport2Html::nodes_all_export_to_single_html(bool all_tree,
     // function to iterate nodes
     Glib::ustring tree_links_text;
     std::function<void(CtTreeIter, int)> f_traverseFunc;
-    f_traverseFunc = [this, &f_traverseFunc, rFileStream](CtTreeIter tree_iter, int node_level) {
+    f_traverseFunc = [this, &f_traverseFunc, &options, rFileStream, include_subnodes](CtTreeIter tree_iter, int node_level) {
         Glib::ustring html_text = "<div class='page'>";
         html_text += "<a name=\"" + _get_html_filename(tree_iter) + "\"></a>";
-        html_text += "<h1 class='title level-" + std::to_string(node_level) + "'>" + tree_iter.get_node_name() + "</h1><br/>";
+        if (options.include_node_name) {
+            html_text += "<h1 class='title level-" + std::to_string(node_level) + "'>" + tree_iter.get_node_name() + "</h1><br/>";
+        }
         std::vector<Glib::ustring> html_slots;
         std::vector<CtAnchoredWidget*> widgets;
         if (tree_iter.get_node_is_text()) {
@@ -291,6 +294,7 @@ void CtExport2Html::nodes_all_export_to_single_html(bool all_tree,
         rFileStream->write(html_text.c_str(), html_text.bytes());
         html_text.clear();
 
+        if (not include_subnodes) return;
         for (auto child_iter = tree_iter->children().begin(); child_iter != tree_iter->children().end(); ++child_iter) {
             f_traverseFunc(_pCtMainWin->get_tree_store().to_ct_tree_iter(child_iter), node_level + 1);
         }

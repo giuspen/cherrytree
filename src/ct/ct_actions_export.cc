@@ -300,7 +300,11 @@ void CtActions::_export_to_html(const fs::path& auto_path, bool auto_overwrite)
                 : selected_roots.front();
             std::string folder_name = CtMiscUtil::get_node_hierarchical_name(name_node);
             if (export2html.prepare_html_folder("", folder_name, false, ret_html_path)) {
-                if (selected_roots.size() > 1u) {
+                if (selected_roots.size() > 1u and _export_options.single_file) {
+                    export2html.nodes_all_export_to_single_html(
+                        false, _export_options, selected_roots, false/*include_subnodes*/);
+                }
+                else if (selected_roots.size() > 1u) {
                     for (const CtTreeIter& root : selected_roots) {
                         export2html.node_export_to_html(root, _export_options, "", -1, -1);
                     }
@@ -378,8 +382,15 @@ void CtActions::_export_to_txt(const fs::path& auto_path, bool auto_overwrite)
             const CtTreeIter name_node = selected_roots.empty()
                 ? _pCtMainWin->curr_tree_iter()
                 : selected_roots.front();
-            fs::path txt_filepath = CtMiscUtil::get_node_hierarchical_name(name_node);
-            txt_filepath = _get_txt_filepath("", txt_filepath);
+            const fs::path proposed_name = CtMiscUtil::get_node_hierarchical_name(name_node);
+            if (selected_roots.size() > 1u and not _export_options.single_file) {
+                const fs::path folder_path = _get_txt_folder("", proposed_name, false);
+                if (folder_path.empty()) return;
+                CtExport2Txt{_pCtMainWin}.nodes_all_export_to_txt(
+                    false, folder_path, "", _export_options, selected_roots, false/*include_subnodes*/);
+                return;
+            }
+            const fs::path txt_filepath = _get_txt_filepath("", proposed_name);
             if (txt_filepath.empty()) return;
             if (selected_roots.size() > 1u) {
                 CtExport2Txt{_pCtMainWin}.nodes_all_export_to_txt(
