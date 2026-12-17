@@ -96,6 +96,45 @@ TEST(MiscUtilsGroup, convert_if_not_utf8)
     }
 }
 
+TEST(MiscUtilsGroup, encoding_prefers_valid_utf8)
+{
+    for (const std::string& text : {std::string{"caf\xC3\xA9"}, std::string{"hello \xF0\x9F\x8C\xB3"}}) {
+        EXPECT_EQ("UTF-8", CtStrUtil::get_encoding(text.data(), text.size()));
+        std::string converted = text;
+        EXPECT_TRUE(CtStrUtil::convert_if_not_utf8(converted, false));
+        EXPECT_EQ(text, converted);
+    }
+    const char oneByte[] = {'a'};
+    EXPECT_EQ("ASCII", CtStrUtil::get_encoding(oneByte, sizeof(oneByte)));
+    EXPECT_EQ("ASCII", CtStrUtil::get_encoding("+/v plain text", 13));
+    EXPECT_EQ("UTF-7", CtStrUtil::get_encoding("+/v8-", 5));
+}
+
+TEST(MiscUtilsGroup, encoding_conversion_preserves_failed_input)
+{
+    std::string truncatedUtf16{"\xFF\xFE\x41", 3};
+    const std::string original = truncatedUtf16;
+    EXPECT_FALSE(CtStrUtil::convert_if_not_utf8(truncatedUtf16, true));
+    EXPECT_EQ(original, truncatedUtf16);
+
+    std::string invalidUtf8Bom{"\xEF\xBB\xBF\xFF", 4};
+    const std::string invalidOriginal = invalidUtf8Bom;
+    EXPECT_FALSE(CtStrUtil::convert_if_not_utf8(invalidUtf8Bom, false));
+    EXPECT_EQ(invalidOriginal, invalidUtf8Bom);
+
+    std::string embeddedNull{"H\0i\0", 4};
+    const std::string nullOriginal = embeddedNull;
+    EXPECT_FALSE(CtStrUtil::convert_if_not_utf8(embeddedNull, false));
+    EXPECT_EQ(nullOriginal, embeddedNull);
+}
+
+TEST(MiscUtilsGroup, encoding_legacy_fallback)
+{
+    std::string text{"\xCF\xF0\xE8\xE2\xE5\xF2", 6};
+    ASSERT_TRUE(CtStrUtil::convert_if_not_utf8(text, false));
+    EXPECT_EQ("Привет", text);
+}
+
 TEST(MiscUtilsGroup, is_str_true)
 {
     ASSERT_TRUE(CtStrUtil::is_str_true("true"));

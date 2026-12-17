@@ -321,7 +321,9 @@ void CtStorageXml::_nodes_to_xml(CtTreeIter* ct_tree_iter,
         spdlog::error("{} {} {}", __FUNCTION__, file_path.string(), e.what());
 
         std::string buffer = Glib::file_get_contents(file_path.string());
-        CtStrUtil::convert_if_not_utf8(buffer, true/*sanitise*/);
+        if (not CtStrUtil::convert_if_not_utf8(buffer, true/*sanitise*/)) {
+            spdlog::warn("Could not decode {}, attempting XML recovery", file_path.string());
+        }
         parseOk = CtXmlHelper::safe_parse_memory(*parser, buffer);
     }
 
@@ -346,7 +348,9 @@ void CtStorageXml::_nodes_to_xml(CtTreeIter* ct_tree_iter,
     parser->set_parser_options(xmlParserOption::XML_PARSE_HUGE);
 
     std::string buffer = Glib::file_get_contents(file_path.string());
-    CtStrUtil::convert_if_not_utf8(buffer, true /*sanitise*/);
+    if (not CtStrUtil::convert_if_not_utf8(buffer, true /*sanitise*/)) {
+        spdlog::warn("Could not decode {}, attempting XML header recovery", file_path.string());
+    }
 
     // Remove the file content, only keeps headers
     buffer = str::replace_xml_body(buffer, "<rich_text>PARSING ERROR</rich_text>");

@@ -1207,19 +1207,26 @@ std::string CtStrUtil::get_internal_link_from_http_url(std::string link_url)
 std::string CtStrUtil::get_encoding(const char* const pData, const size_t dataLen)
 {
     std::string charset;
+    const auto has_prefix = [pData, dataLen](const char* prefix, const size_t length) {
+        return dataLen >= length and 0 == memcmp(pData, prefix, length);
+    };
     // look at the BOM first if present
     // https://en.wikipedia.org/wiki/Byte_order_mark
-    if      (g_str_has_prefix(pData,             "\xEF\xBB\xBF"))        { charset = "UTF-8"; }
-    else if (dataLen >= 4 and 0 == memcmp(pData, "\x00\x00\xFE\xFF", 4)) { charset = "UTF-32BE"; }
-    else if (dataLen >= 4 and 0 == memcmp(pData, "\xFF\xFE\x00\x00", 4)) { charset = "UTF-32LE"; }
-    else if (g_str_has_prefix(pData,             "\xFE\xFF"))            { charset = "UTF-16BE"; }
-    else if (g_str_has_prefix(pData,             "\xFF\xFE"))            { charset = "UTF-16LE"; }
-    else if (g_str_has_prefix(pData,             "\x2B\x2F\x76"))        { charset = "UTF-7"; }
-    else if (g_str_has_prefix(pData,             "\xF7\x64\x4C"))        { charset = "UTF-1"; }
-    else if (g_str_has_prefix(pData,             "\xDD\x73\x66\x73"))    { charset = "UTF-EBCDIC"; }
-    else if (g_str_has_prefix(pData,             "\x0E\xFE\xFF"))        { charset = "SCSU"; }
-    else if (g_str_has_prefix(pData,             "\xFB\xEE\x28"))        { charset = "BOCU-1"; }
-    else if (g_str_has_prefix(pData,             "\x84\x31\x95\x33"))    { charset = "GB-18030"; }
+    if      (has_prefix("\xEF\xBB\xBF", 3))     { charset = "UTF-8"; }
+    else if (has_prefix("\x00\x00\xFE\xFF", 4)) { charset = "UTF-32BE"; }
+    else if (has_prefix("\xFF\xFE\x00\x00", 4)) { charset = "UTF-32LE"; }
+    else if (has_prefix("\xFE\xFF", 2))         { charset = "UTF-16BE"; }
+    else if (has_prefix("\xFF\xFE", 2))         { charset = "UTF-16LE"; }
+    else if (has_prefix("\x2B\x2F\x76", 3) and dataLen >= 4 and
+             (pData[3] == '8' or pData[3] == '9' or pData[3] == '+' or pData[3] == '/')) { charset = "UTF-7"; }
+    else if (has_prefix("\xF7\x64\x4C", 3))     { charset = "UTF-1"; }
+    else if (has_prefix("\xDD\x73\x66\x73", 4)) { charset = "UTF-EBCDIC"; }
+    else if (has_prefix("\x0E\xFE\xFF", 3))     { charset = "SCSU"; }
+    else if (has_prefix("\xFB\xEE\x28", 3))     { charset = "BOCU-1"; }
+    else if (has_prefix("\x84\x31\x95\x33", 4)) { charset = "GB-18030"; }
+    else if (g_utf8_validate(pData, dataLen, nullptr)) {
+        charset = std::all_of(pData, pData + dataLen, [](unsigned char ch) { return ch < 0x80; }) ? "ASCII" : "UTF-8";
+    }
     else {
         // no BOM, try with uchardet
         uchardet_t handle = uchardet_new();
@@ -1238,43 +1245,54 @@ bool CtStrUtil::is_codeset_not_utf8(const std::string& codeset)
     return not codeset.empty() and codeset != "ASCII" and codeset != "UTF-8";
 }
 
-void CtStrUtil::convert_if_not_utf8(std::string& inOutText, const bool sanitise)
+bool CtStrUtil::convert_if_not_utf8(std::string& inOutText, const bool sanitise)
 {
     const std::string codeset = CtStrUtil::get_encoding(inOutText.c_str(), inOutText.size());
+    std::string converted = inOutText;
     if (CtStrUtil::is_codeset_not_utf8(codeset)) {
-        gsize bytes_read, bytes_written;
-        g_autofree gchar* pConverted = g_convert_with_fallback(
-            inOutText.c_str(), inOutText.size(), "UTF-8", codeset.c_str(), "?"/*fallback*/,
-            &bytes_read, &bytes_written, NULL);
-        if (pConverted) {
-            // ok converted
-            if (g_str_has_prefix(pConverted, "\xEF\xBB\xBF")) {
-                // remove UTF-8 BOM
-                inOutText = std::string{pConverted+3, bytes_written-3};
-            }
-            else {
-                inOutText = std::string{pConverted, bytes_written};
-            }
+        gsize bytes_read = 0, bytes_written = 0;
+        g_autoptr(GError) error = nullptr;
+        g_autofree gchar* pConverted = g_convert(
+            inOutText.data(), inOutText.size(), "UTF-8", codeset.c_str(),
+            &bytes_read, &bytes_written, &error);
+        if (not pConverted or bytes_read != inOutText.size()) {
+            spdlog::warn("Failed to convert text from {} to UTF-8: {}", codeset,
+                         error ? error->message : "incomplete input");
+            return false;
         }
-        else {
-            spdlog::debug("!! {} pConverted", __FUNCTION__);
-            return;
-        }
+        converted.assign(pConverted, bytes_written);
     }
-    else if (Glib::str_has_prefix(inOutText, "\xEF\xBB\xBF")) {
-        // remove UTF-8 BOM
-        inOutText = inOutText.substr(3);
+    if (Glib::str_has_prefix(converted, "\xEF\xBB\xBF")) {
+        converted.erase(0, 3);
+    }
+    if (not g_utf8_validate(converted.data(), converted.size(), nullptr)) {
+        spdlog::warn("Failed to determine a valid UTF-8 encoding for text");
+        return false;
     }
     if (sanitise) {
-        inOutText = str::sanitize_bad_symbols(inOutText);
+        converted = str::sanitize_bad_symbols(converted);
     }
+    inOutText = std::move(converted);
+    return true;
 }
 
-static bool _g_file_load_into_source_buffer(GFile* pGFile, GtkSourceBuffer* pGtkSourceBuffer)
+static bool _g_file_load_into_source_buffer(GFile* pGFile, GtkSourceBuffer* pGtkSourceBuffer, const std::string& encoding = "")
 {
     GtkSourceFile* pGtkSourceFile = gtk_source_file_new();
     gtk_source_file_set_location(pGtkSourceFile, pGFile);
     GtkSourceFileLoader* pGtkSourceFileLoader = gtk_source_file_loader_new(pGtkSourceBuffer, pGtkSourceFile);
+    if (not encoding.empty()) {
+        const GtkSourceEncoding* candidate = gtk_source_encoding_get_from_charset(encoding.c_str());
+        if (not candidate) {
+            spdlog::warn("Unknown text encoding: {}", encoding);
+            g_object_unref(pGtkSourceFileLoader);
+            g_object_unref(pGtkSourceFile);
+            return false;
+        }
+        GSList* candidates = g_slist_prepend(nullptr, const_cast<GtkSourceEncoding*>(candidate));
+        gtk_source_file_loader_set_candidate_encodings(pGtkSourceFileLoader, candidates);
+        g_slist_free(candidates);
+    }
     int operationStatus{0};
     auto f_GAsyncReadyCallback = [](GObject* pSourceObject, GAsyncResult* pRes, gpointer user_data){
         g_autoptr(GError) pError{nullptr};
@@ -1353,10 +1371,13 @@ bool CtStrUtil::string_any_encoding_to_utf8(const char* pChar, Glib::ustring& ut
     return false;
 }
 
-bool CtStrUtil::file_any_encoding_to_utf8(const std::string& filepath, Glib::ustring& utf8_text)
+bool CtStrUtil::file_any_encoding_to_utf8(const std::string& filepath, Glib::ustring& utf8_text, const std::string& encoding)
 {
     GtkSourceBuffer* pGtkSourceBuffer = gtk_source_buffer_new(NULL);
-    if (CtStrUtil::file_any_encoding_load_into_source_buffer(filepath, pGtkSourceBuffer)) {
+    GFile* pGFile = g_file_new_for_path(filepath.c_str());
+    const bool loaded = _g_file_load_into_source_buffer(pGFile, pGtkSourceBuffer, encoding);
+    g_object_unref(pGFile);
+    if (loaded) {
         auto pGtkTextBuffer = GTK_TEXT_BUFFER(pGtkSourceBuffer);
         GtkTextIter start, end;
         gtk_text_buffer_get_start_iter(pGtkTextBuffer, &start);
@@ -1370,9 +1391,11 @@ bool CtStrUtil::file_any_encoding_to_utf8(const std::string& filepath, Glib::ust
             else {
                 utf8_text = pText;
             }
+            g_object_unref(pGtkSourceBuffer);
             return true;
         }
     }
+    g_object_unref(pGtkSourceBuffer);
     return false;
 }
 
@@ -1771,9 +1794,11 @@ Glib::ustring str::time_format(const std::string& format, const time_t& time)
     g_autofree gchar* date = g_locale_to_utf8(buffer, len, NULL, NULL, NULL);
     if (date) return date;
 
-    const std::string codeset = CtStrUtil::get_encoding(buffer, len);
     std::string converted{buffer, len};
-    CtStrUtil::convert_if_not_utf8(converted, true/*sanitise*/);
+    if (not CtStrUtil::convert_if_not_utf8(converted, true/*sanitise*/)) {
+        spdlog::warn("Failed to decode locale-formatted time");
+        return {};
+    }
     return converted;
 }
 

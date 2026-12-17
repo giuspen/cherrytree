@@ -1,7 +1,7 @@
 /*
  * ct_imports.h
  *
- * Copyright 2009-2023
+ * Copyright 2009-2026
  * Giuseppe Penone <giuspen@gmail.com>
  * Evgenii Gurianov <https://github.com/txe>
  *
@@ -172,6 +172,7 @@ class CtPlainTextImport : public CtImporterInterface
 {
 public:
     CtPlainTextImport(CtConfig*) {}
+    void set_encoding(const std::string& encoding) { _encoding = encoding; }
 
     // virtuals of CtImporterInterface
     std::unique_ptr<CtImportedNode> import_file(const fs::path& file) override;
@@ -181,6 +182,9 @@ public:
 #else
     std::vector<Glib::ustring>      file_mime_types() override { return {"text/*"}; }
 #endif
+
+private:
+    std::string _encoding;
 };
 
 class CtMDParser;

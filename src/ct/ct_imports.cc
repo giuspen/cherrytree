@@ -451,19 +451,14 @@ std::unique_ptr<CtImportedNode> CtPlainTextImport::import_file(const fs::path& f
     if (not CtMiscUtil::mime_type_contains(file.string(), "text/")) {
         return nullptr;
     }
-    try {
-        Glib::ustring utf8_text;
-        if (CtStrUtil::file_any_encoding_to_utf8(file.string(), utf8_text)) {
-            auto pNode = std::make_unique<CtImportedNode>(file, file.stem());
-            pNode->xml_content->create_root_node("root")->add_child("slot")->add_child("rich_text")->add_child_text(CT_XML_TEXT(utf8_text));
-            pNode->node_syntax = CtConst::PLAIN_TEXT_ID;
-            return pNode;
-        }
+    Glib::ustring utf8_text;
+    if (not CtStrUtil::file_any_encoding_to_utf8(file.string(), utf8_text, _encoding)) {
+        throw std::runtime_error(str::format(_("Failed to decode the text file '%s'. Try another encoding."), file.string()));
     }
-    catch (std::exception& ex) {
-        spdlog::error("{}, what: {}, file: {}", __FUNCTION__, ex.what(), file.string());
-    }
-    return nullptr;
+    auto pNode = std::make_unique<CtImportedNode>(file, file.stem());
+    pNode->xml_content->create_root_node("root")->add_child("slot")->add_child("rich_text")->add_child_text(CT_XML_TEXT(utf8_text));
+    pNode->node_syntax = CtConst::PLAIN_TEXT_ID;
+    return pNode;
 }
 
 CtMDImport::CtMDImport(CtConfig* config) : _parser{std::make_unique<CtMDParser>(config)}

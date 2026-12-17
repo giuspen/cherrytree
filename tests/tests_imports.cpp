@@ -76,6 +76,37 @@ TEST(ImportsGroup, TomboyEmptyTagDoesNotCrash)
     }
 }
 
+TEST(ImportsGroup, PlainTextExplicitEncoding)
+{
+    g_autoptr(GError) error = nullptr;
+    g_autofree gchar* tempDir = g_dir_make_tmp("cherrytree-encoding-XXXXXX", &error);
+    ASSERT_NE(tempDir, nullptr) << (error ? error->message : "");
+    const fs::path filePath = fs::path{tempDir} / "input.txt";
+    Glib::file_set_contents(filePath.string(), std::string{"caf\xE9", 4});
+
+    CtPlainTextImport importer{CtConfig::GetCtConfig()};
+    importer.set_encoding("WINDOWS-1252");
+    auto node = importer.import_file(filePath);
+    ASSERT_NE(node, nullptr);
+    const std::string xml = CT_XML_STRING(node->xml_content->write_to_string());
+    EXPECT_NE(xml.find("caf\xC3\xA9"), std::string::npos);
+
+    importer.set_encoding("UTF-8");
+    EXPECT_THROW(importer.import_file(filePath), std::runtime_error);
+    Glib::file_set_contents(filePath.string(), std::string{"caf\xC3\xA9"});
+    auto utf8Node = importer.import_file(filePath);
+    ASSERT_NE(utf8Node, nullptr);
+    const std::string utf8Xml = CT_XML_STRING(utf8Node->xml_content->write_to_string());
+    EXPECT_NE(utf8Xml.find("caf\xC3\xA9"), std::string::npos);
+    importer.set_encoding("WINDOWS-1252");
+    auto overriddenNode = importer.import_file(filePath);
+    ASSERT_NE(overriddenNode, nullptr);
+    const std::string overriddenXml = CT_XML_STRING(overriddenNode->xml_content->write_to_string());
+    EXPECT_NE(overriddenXml.find("caf\xC3\x83\xC2\xA9"), std::string::npos);
+    EXPECT_TRUE(fs::remove(filePath));
+    EXPECT_EQ(0, g_rmdir(tempDir));
+}
+
 TEST(ImportsGroup, HtmlImageFileProtocolAndTraversalBlocked)
 {
     Glib::init();

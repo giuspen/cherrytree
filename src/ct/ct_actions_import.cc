@@ -101,6 +101,29 @@ static std::optional<Gtk::TreeModel::iterator> select_parent_dialog(CtMainWin* p
     #endif
 }
 
+static bool select_text_import_encoding(CtMainWin* pCtMainWin, CtImporterInterface* importer)
+{
+    auto plainTextImporter = dynamic_cast<CtPlainTextImport*>(importer);
+    if (not plainTextImporter) return true;
+
+    auto model = CtChooseDialogListStore::create();
+    model->add_row("", "", _("Automatic"));
+    GSList* encodings = gtk_source_encoding_get_all();
+    for (GSList* item = encodings; item; item = item->next) {
+        const auto encoding = static_cast<const GtkSourceEncoding*>(item->data);
+        const char* charset = gtk_source_encoding_get_charset(encoding);
+        model->add_row("", charset, Glib::ustring{charset} + " - " + gtk_source_encoding_get_name(encoding));
+    }
+    g_slist_free(encodings);
+    const auto selected = CtDialogs::choose_item_dialog(
+        *pCtMainWin, _("Select Text Encoding (applies to all imported files)"),
+        model, _("Encoding"), "0", std::make_pair(450, 450));
+    if (not selected) return false;
+    const Glib::ustring encoding = (*selected)[model->columns.key];
+    plainTextImporter->set_encoding(encoding.raw());
+    return true;
+}
+
 // Import a node from a html file
 void CtActions::import_node_from_html_file()
 {
@@ -282,6 +305,7 @@ void CtActions::_import_from_file(CtImporterInterface* importer, const bool dumm
     spdlog::debug("{} {}", __FUNCTION__, filepath);
     _pCtConfig->pickDirImport = Glib::path_get_dirname(filepath);
 
+    if (not select_text_import_encoding(_pCtMainWin, importer)) return;
     try {
         std::unique_ptr<CtImportedNode> pNode = importer->import_file(filepath);
         if (pNode) {
@@ -290,6 +314,9 @@ void CtActions::_import_from_file(CtImporterInterface* importer, const bool dumm
     }
     catch (std::exception& ex) {
         spdlog::error("import exception: {}", ex.what());
+        if (dynamic_cast<CtPlainTextImport*>(importer)) {
+            CtDialogs::error_dialog(str::xml_escape(ex.what()), *_pCtMainWin);
+        }
     }
 }
 
@@ -301,12 +328,16 @@ void CtActions::_import_from_dir(CtImporterInterface* importer, const std::strin
     if (custom_dir.empty()) {
         _pCtConfig->pickDirImport = import_dir;
     }
+    if (not select_text_import_encoding(_pCtMainWin, importer)) return;
     try {
         auto dir_node = CtImports::traverse_dir(import_dir, importer);
         _create_imported_nodes(dir_node.get());
     }
     catch (std::exception& ex) {
         spdlog::error("import exception: {}", ex.what());
+        if (dynamic_cast<CtPlainTextImport*>(importer)) {
+            CtDialogs::error_dialog(str::xml_escape(ex.what()), *_pCtMainWin);
+        }
     }
 }
 

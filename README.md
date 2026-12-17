@@ -30,7 +30,7 @@ Written by Giuseppe Penone (aka giuspen) and Evgenii Gurianov (aka txe).
 - Replace in nodes names, replace in selected node, replace in selected node and subnodes, replace in all nodes
 - Iteration of the latest find, iteration of the latest replace, iteration of the latest applied text formatting
 - Import from html file, import from folder of html files
-- Import from plain text file, import from folder of plain text files
+- Import from plain text file or folder of plain text files, with automatic or manually selected character encoding (one encoding applies to the whole folder)
 - Import from basket, cherrytree, epim html, gnote, keepnote, keynote, knowit, mempad, notecase, rednotebook, tomboy, treepad lite, tuxcards, zim
 - Export to cherrytree file of a selection / node / node and subnodes / the whole tree
 - Password protection (using https://www.7-zip.org/) available only for storage as single file – NOTE: while a cherrytree password protected document is opened, an unprotected copy is extracted to a temporary -folder of the filesystem; this copy is removed when you close cherrytree

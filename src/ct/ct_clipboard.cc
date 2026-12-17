@@ -584,7 +584,10 @@ void CtClipboard::on_received_to_plain_text(const Gtk::SelectionData& selection_
     std::string plain_text = selection_data.get_text(); // returns UTF-8 string if text type recognised and could be converted to UTF-8; empty otherwise
     if (plain_text.empty()) {
         plain_text = selection_data.get_data_as_string();
-        CtStrUtil::convert_if_not_utf8(plain_text, false/*sanitise*/);
+        if (not CtStrUtil::convert_if_not_utf8(plain_text, false/*sanitise*/)) {
+            CtDialogs::error_dialog(_("Failed to decode clipboard text."), *_pCtMainWin);
+            return;
+        }
     }
     plain_text = str::sanitize_bad_symbols(plain_text);
     if (plain_text.empty()) {
@@ -858,14 +861,18 @@ void CtClipboard::on_received_to_html(const Gtk::SelectionData& selection_data, 
     std::string html_content = selection_data.get_text(); // returns UTF-8 string if text type recognised and could be converted to UTF-8; empty otherwise
     if (html_content.empty()) {
         html_content = selection_data.get_data_as_string();
+#ifndef _WIN32
+        if (not CtStrUtil::convert_if_not_utf8(html_content, false/*sanitise*/)) {
+            CtDialogs::error_dialog(_("Failed to decode clipboard HTML."), *_pCtMainWin);
+            return;
+        }
+#endif
     }
 
     std::string source_url;
     if (not html_content.empty()) {
 #ifdef _WIN32
         html_content = Win32HtmlFormat().convert_from_ms_clipboard(html_content, &source_url);
-#else
-        CtStrUtil::convert_if_not_utf8(html_content, false/*sanitise*/);
 #endif
     }
 
@@ -1107,7 +1114,10 @@ void CtClipboard::on_received_to_uri_list(const Gtk::SelectionData& selection_da
     if (uri_content.empty()) {
         uri_content = selection_data.get_data_as_string();
         //spdlog::debug("2: '{}'", uri_content);
-        CtStrUtil::convert_if_not_utf8(uri_content, false/*sanitise*/);
+        if (not CtStrUtil::convert_if_not_utf8(uri_content, false/*sanitise*/)) {
+            CtDialogs::error_dialog(_("Failed to decode clipboard links."), *_pCtMainWin);
+            return;
+        }
     }
     uri_content = str::sanitize_bad_symbols(uri_content);
 
