@@ -64,7 +64,8 @@ public:
                                                     const std::vector<CtTreeIter>& selected_roots = {});
     void          nodes_all_export_to_single_html(bool all_tree,
                                                   const CtExportOptions& options,
-                                                  const std::vector<CtTreeIter>& selected_roots = {});
+                                                  const std::vector<CtTreeIter>& selected_roots = {},
+                                                  bool include_subnodes = true);
     Glib::ustring selection_export_to_html(Glib::RefPtr<Gtk::TextBuffer> text_buffer, Gtk::TextIter start_iter,
                                            Gtk::TextIter end_iter, const Glib::ustring& syntax_highlighting);
     Glib::ustring table_export_to_html(CtTableCommon* table);

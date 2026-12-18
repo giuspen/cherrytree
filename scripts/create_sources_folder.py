@@ -19,6 +19,7 @@ BLACKLIST = (
     ".github",
     ".travis.yml",
     "build",
+    "build-gtk4",
     "config.h",
     "hunspell",
     "pygtk2",

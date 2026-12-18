@@ -10,9 +10,14 @@ execute_process(
 # Generating rc file (with icon) for windows
 if(MINGW)
   add_custom_command(OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/cherrytree_rc.o
-                     COMMAND windres.exe -I${CMAKE_SOURCE_DIR}/icons 
+                     COMMAND windres.exe -I${CMAKE_BINARY_DIR}
+                                         -I${CMAKE_SOURCE_DIR}/icons
                                          -i${CMAKE_SOURCE_DIR}/data/windows.rc
-                                         -o ${CMAKE_CURRENT_BINARY_DIR}/cherrytree_rc.o )
+                                         -o ${CMAKE_CURRENT_BINARY_DIR}/cherrytree_rc.o
+                     DEPENDS ${CMAKE_BINARY_DIR}/config.h
+                             ${CMAKE_SOURCE_DIR}/data/windows.rc
+                             ${CMAKE_SOURCE_DIR}/icons/cherrytree.ico
+                     VERBATIM)
   set(CHERRY_EXE_RC ${CMAKE_CURRENT_BINARY_DIR}/cherrytree_rc.o)
 endif(MINGW)
 

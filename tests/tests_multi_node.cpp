@@ -15,7 +15,9 @@
 
 #include "ct_main_win.h"
 #include "ct_actions.h"
+#include "ct_export2html.h"
 #include "ct_export2txt.h"
+#include "ct_misc_utils.h"
 #include "ct_storage_control.h"
 #include "tests_common.h"
 #include <functional>
@@ -685,6 +687,7 @@ void assert_multi_node_selected_actions(CtMainWin* pWin,
     };
     CtExportOptions export_options{};
     export_options.include_node_name = true;
+    export_options.single_file = true;
     CtExport2Txt{pWin}.nodes_all_export_to_txt(
         false, "", selected_nodes_txt, export_options, export_roots, false);
     const Glib::ustring selected_nodes_text = Glib::file_get_contents(selected_nodes_txt.string());
@@ -697,6 +700,53 @@ void assert_multi_node_selected_actions(CtMainWin* pWin,
     const Glib::ustring selected_subtrees_text = Glib::file_get_contents(selected_nodes_txt.string());
     EXPECT_NE(std::string::npos, selected_subtrees_text.find("batch-action-child-a"));
     EXPECT_NE(std::string::npos, selected_subtrees_text.find("batch-action-child-b"));
+
+    const fs::path selected_nodes_dir = temp_dir / "selected-nodes";
+    ASSERT_EQ(0, g_mkdir_with_parents(selected_nodes_dir.c_str(), 0755));
+    CtExportOptions separate_files = export_options;
+    separate_files.single_file = false;
+    CtExport2Txt{pWin}.nodes_all_export_to_txt(
+        false, selected_nodes_dir, "", separate_files, export_roots, false/*include_subnodes*/);
+    ASSERT_EQ(2u, fs::get_dir_entries(selected_nodes_dir).size());
+    Glib::ustring combined_text;
+    for (const auto& export_root : export_roots) {
+        const fs::path file = selected_nodes_dir / CtMiscUtil::get_node_hierarchical_name(
+            export_root, "--", true, true, true, ".txt");
+        ASSERT_TRUE(fs::is_regular_file(file));
+        const Glib::ustring text = Glib::file_get_contents(file.string());
+        EXPECT_NE(std::string::npos, text.find(export_root.get_node_name()));
+        combined_text += text;
+    }
+    EXPECT_EQ(selected_nodes_text, combined_text);
+
+    for (const bool include_names : {true, false}) {
+        CtExport2Html html{pWin};
+        fs::path output_dir;
+        ASSERT_TRUE(html.prepare_html_folder(temp_dir, include_names ? "named" : "unnamed", false, output_dir));
+        export_options.include_node_name = include_names;
+        html.nodes_all_export_to_single_html(false, export_options, export_roots);
+        const std::string page = Glib::file_get_contents((output_dir / "index.html").string());
+        EXPECT_EQ(include_names, page.find(">batch-action-a</h1>") != std::string::npos);
+        EXPECT_EQ(include_names, page.find(">batch-action-child-b</h1>") != std::string::npos);
+        EXPECT_NE(std::string::npos, page.find("child a"));
+        EXPECT_NE(std::string::npos, page.find("<a name="));
+    }
+
+    {
+        CtExport2Html html{pWin};
+        fs::path output_dir;
+        ASSERT_TRUE(html.prepare_html_folder(temp_dir, "roots-only", false, output_dir));
+        export_options.include_node_name = true;
+        html.nodes_all_export_to_single_html(false, export_options, export_roots, false/*include_subnodes*/);
+        const std::string page = Glib::file_get_contents((output_dir / "index.html").string());
+        const auto first = page.find(">batch-action-a</h1>");
+        const auto second = page.find(">batch-action-b</h1>");
+        EXPECT_NE(std::string::npos, second);
+        EXPECT_LT(first, second);
+        EXPECT_EQ(std::string::npos, page.find("batch-action-child-"));
+        EXPECT_EQ(std::string::npos, page.find("child a"));
+        EXPECT_EQ(std::string::npos, page.find("child b"));
+    }
 
     view.set_cursor_safe(store.get_node_from_node_id(a));
     before = child_ids(root_id);

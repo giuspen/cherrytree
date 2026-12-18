@@ -1,6 +1,6 @@
 IDI_ICON1               ICON    DISCARDABLE     "cherrytree.ico"
 
-#include "../config.h"
+#include "config.h"
 
 /* see https://docs.microsoft.com/en-us/windows/win32/menurc/versioninfo-resource */
 
