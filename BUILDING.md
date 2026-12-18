@@ -53,10 +53,10 @@ gdb ./build/cherrytree
 ## Building Cherrytree on Debian (+Ubuntu/Linux Mint)
 Install dependencies:
 ```sh
-sudo apt install build-essential cmake ninja-build libgtkmm-3.0-dev libgtksourceview-4-dev libxml++2.6-dev libsqlite3-dev gettext libgspell-1-dev libcurl4-openssl-dev libuchardet-dev libfribidi-dev libvte-2.91-dev libfmt-dev libspdlog-dev file libxml2-utils webp-pixbuf-loader
+sudo apt install build-essential cmake ninja-build libgtkmm-3.0-dev libgtksourceview-4-dev libxml++-5.0-dev libsqlite3-dev gettext libgspell-1-dev libcurl4-openssl-dev libuchardet-dev libfribidi-dev libvte-2.91-dev libfmt-dev libspdlog-dev file libxml2-utils webp-pixbuf-loader
 sudo apt install texlive-latex-base dvipng # optional for LatexBoxes support
 ```
-Note: On Ubuntu 26.04+ it builds looking for libxml++-5.0-dev instead of libxml++2.6-dev
+Note: The command above uses libxml++-5.0-dev, required on Ubuntu 26.04+ and Linux Mint 27. For earlier Ubuntu versions and all currently supported Debian stable releases, use libxml++2.6-dev instead.
 Note: On Debian 10 / Ubuntu 18.04 libfmt-dev and libspdlog-dev are not used since too old; bundled source code is built instead. Replace libgtksourceview-4-dev in the command above with libgtksourceview-3.0-dev, which is available on these older distributions. CMake uses GtkSourceView 4 when available and falls back to GtkSourceView 3.
 Get cherrytree source, compile and run:
 ```sh
