@@ -25,6 +25,7 @@
 #include "ct_misc_utils.h"
 #include "ct_storage_control.h"
 #include "tests_common.h"
+#include "tests_export_txt_folders.h"
 #include "tests_multi_node.h"
 
 namespace
@@ -128,6 +129,7 @@ void TestCtApp::_run_test(const fs::path doc_filepath_from, const fs::path doc_f
     ASSERT_TRUE(pWin->file_open(doc_filepath_from, ""/*node_to_focus*/, ""/*anchor_to_focus*/, docEncrypt_from != CtDocEncrypt::True ? "" : UT::testPassword));
     if (_multi_node_only) {
         assert_multi_node_selection(pWin);
+        assert_txt_export_to_subfolders(pWin);
         pWin->force_exit() = true;
         remove_window(*pWin);
         return;

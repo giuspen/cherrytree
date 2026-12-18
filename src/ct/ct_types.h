@@ -333,6 +333,9 @@ struct CtExportOptions
     bool new_node_page{false};
     bool index_in_page{true};
     bool single_file{false};
+    bool subfolders{false};
+    bool exclude_node_id{false};
+    bool include_empty_parents{false};
 };
 
 struct CtSummaryInfo

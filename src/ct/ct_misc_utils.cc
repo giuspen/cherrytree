@@ -212,6 +212,122 @@ std::string CtMiscUtil::clean_from_chars_not_for_filename(std::string filename)
     return filename;
 }
 
+namespace {
+
+size_t utf16_length(const std::string& utf8_text)
+{
+    size_t len{0u};
+    for (const gunichar ch : Glib::ustring{utf8_text}) {
+        len += ch > 0xFFFF ? 2u : 1u;
+    }
+    return len;
+}
+
+std::string utf8_truncate(const std::string& text, const size_t max_bytes, const bool keep_tail)
+{
+    if (text.size() <= max_bytes) return text;
+    auto is_continuation_byte = [&text](const size_t pos) {
+        return (static_cast<unsigned char>(text[pos]) & 0xC0) == 0x80;
+    };
+    if (keep_tail) {
+        size_t start = text.size() - max_bytes;
+        while (start < text.size() and is_continuation_byte(start)) ++start;
+        return text.substr(start);
+    }
+    size_t end = max_bytes;
+    while (end > 0u and is_continuation_byte(end)) --end;
+    return text.substr(0u, end);
+}
+
+bool is_windows_reserved_filename(const std::string& name)
+{
+    // device names are reserved also when followed by an extension
+    std::string base = name.substr(0u, name.find('.'));
+    while (not base.empty() and base.back() == ' ') base.pop_back();
+    for (char& ch : base) ch = g_ascii_toupper(ch);
+    if (base == "CON" or base == "PRN" or base == "AUX" or base == "NUL") return true;
+    if (base.compare(0u, 3u, "COM") != 0 and base.compare(0u, 3u, "LPT") != 0) return false;
+    const std::string port = base.substr(3u);
+    return (port.size() == 1u and port[0] >= '1' and port[0] <= '9') or
+           port == "¹" or port == "²" or port == "³";
+}
+
+std::string make_portable(std::string name)
+{
+    // Windows silently drops trailing dots and spaces
+    while (not name.empty() and (name.back() == '.' or name.back() == ' ')) name.pop_back();
+    if (name.empty()) return CtConst::CHAR_USCORE;
+    if (is_windows_reserved_filename(name)) name = CtConst::CHAR_USCORE + name;
+    return name;
+}
+
+std::string truncate_portable(const std::string& name, const size_t max_bytes, const bool keep_tail)
+{
+    if (name.size() <= max_bytes) return name;
+    std::string truncated = make_portable(utf8_truncate(name, max_bytes, keep_tail));
+    // the prefix added to a reserved name may need one more cut
+    if (truncated.size() > max_bytes) truncated = make_portable(utf8_truncate(truncated, max_bytes, false));
+    return truncated;
+}
+
+std::string get_filename_key(const std::string& name)
+{
+    // file systems on Windows and macOS are case-insensitive, macOS also normalises unicode
+    gchar* pNormalized = g_utf8_normalize(name.c_str(), -1, G_NORMALIZE_DEFAULT_COMPOSE);
+    gchar* pFolded = g_utf8_casefold(pNormalized ? pNormalized : name.c_str(), -1);
+    std::string key{pFolded};
+    g_free(pFolded);
+    g_free(pNormalized);
+    return key;
+}
+
+} // namespace
+
+std::string CtMiscUtil::get_portable_filename(const std::string& name)
+{
+    std::string filename = clean_from_chars_not_for_filename(name);
+    filename.erase(std::remove_if(filename.begin(), filename.end(), [](const char ch){
+        return static_cast<unsigned char>(ch) < 0x20 or ch == 0x7F;
+    }), filename.end());
+    return make_portable(filename);
+}
+
+std::string CtMiscUtil::get_unique_export_stem(const std::string& name,
+                                               const std::string& parent_dir,
+                                               const std::string& extension,
+                                               const bool also_folder,
+                                               std::set<std::string>& used_keys,
+                                               const bool keep_tail/*= false*/,
+                                               const size_t max_file_path_len/*= MAX_EXPORT_FILE_PATH_LEN*/,
+                                               const size_t max_dir_path_len/*= MAX_EXPORT_DIR_PATH_LEN*/)
+{
+    const std::string portable_name = get_portable_filename(name);
+    const size_t parent_len = utf16_length(parent_dir) + 1u/*separator*/;
+    auto room_left = [parent_len](const size_t max_path_len, const size_t reserved) {
+        return max_path_len > parent_len + reserved ? max_path_len - parent_len - reserved : 0u;
+    };
+    // byte counts are used for the stem since they are never lower than the UTF-16 length
+    size_t max_stem_bytes = std::min((size_t)CtConst::MAX_FILE_NAME_LEN - extension.size(),
+                                     room_left(max_file_path_len, utf16_length(extension)));
+    if (also_folder) {
+        max_stem_bytes = std::min(max_stem_bytes, room_left(max_dir_path_len, 0u));
+    }
+    // with no room left the write fails and gets reported, rather than dropping the node
+    max_stem_bytes = std::max(max_stem_bytes, (size_t)1u);
+    for (unsigned n = 0u; ; ++n) {
+        const std::string suffix = 0u == n ? "" : fmt::format(" ({})", n);
+        const size_t max_base_bytes = max_stem_bytes > suffix.size() ? max_stem_bytes - suffix.size() : 1u;
+        const std::string stem = truncate_portable(portable_name, max_base_bytes, keep_tail) + suffix;
+        const std::string folder_key = get_filename_key(stem);
+        const std::string file_key = get_filename_key(stem + extension);
+        if (0u == used_keys.count(folder_key) and 0u == used_keys.count(file_key)) {
+            used_keys.insert(folder_key);
+            used_keys.insert(file_key);
+            return stem;
+        }
+    }
+}
+
 Gtk::BuiltinIconSize CtMiscUtil::getIconSize(int size)
 {
     switch (size) {
