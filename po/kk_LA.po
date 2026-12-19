@@ -938,10 +938,10 @@ msgid ""
 "In order to clear all the exclusions, use the menu:\n"
 "Search -> Clear All Exclusions From Search"
 msgstr ""
-"По крайней мере одна ветвь была пропущена из-за установленных в её свойствач "
-"исключений.\n"
-"Чтобы снять все исключения, воспользуйтесь меню:\n"
-"Поиск -> Удалить все исключения из поиска"
+"Kem degende bir tarmaq onyń qasıetterinde ornatylǵan erekshelikterge "
+"baılanysty ótkizilip jiberildi.\n"
+"Barlyq erekshelikterdi alyp tastau úshin mázirdi paıdalanyńyz:\n"
+"Izdeý -> Izdeýden barlyq erekshelikterdi alyp tastau"
 
 #, c-format
 msgid "Hide (Restore with '%s')"
@@ -1662,7 +1662,7 @@ msgstr ""
 "Árip bári túrlendirý erekshelengen mátin kishisi"
 
 msgid "_Upper Case of Selection/Word"
-msgstr "Tirkeý qaǵazy"
+msgstr "Tańdalǵan mátindi/sózdi bas áripterge aınaldyrý"
 
 msgid "Upper the Case of the Selection/the Underlying Word"
 msgstr "Erekshelengen mátin nemese kursor astyndaǵy sózdi bas áripke túrlendirý"
@@ -2834,7 +2834,7 @@ msgstr ""
 "tez oryn aýystyrý"
 
 msgid "Show/Hide Te_rminal"
-msgstr "Терминал"
+msgstr "Terminal"
 
 msgid "Toggle Show/Hide Terminal"
 msgstr "Termınaldy kórsetý/jasyrý"
@@ -3752,7 +3752,7 @@ msgid "Limit of Undoable Steps Per Node"
 msgstr "Toqtatýdyń operasıalaryn eń joǵary san"
 
 msgid "Auto Link CamelCase Text to Node With Same Name"
-msgstr "Camelcase мәтінін филиалға байланыстыру"
+msgstr "CamelCase mátinin attas tarmaqqa avtomatty túrde silteý"
 
 msgid "Auto Link URLs"
 msgstr "Avtomatty URL siltemeleri"

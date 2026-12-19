@@ -340,7 +340,7 @@ msgid "The Size of the Toolbar Icons is already at the Minimum Value."
 msgstr "حجم أيقونات شريط الأدوات عند الحد الأدنى بالفعل."
 
 msgid "Print CherryTree version"
-msgstr "عرض إصدار البرنامج"
+msgstr "عرض إصدار CherryTree"
 
 msgid "Numeric node ID to select"
 msgstr "المعرّف الرقمي للعقدة المراد تحديدها"
@@ -355,7 +355,7 @@ msgid "Node name to select"
 msgstr "اسم العقدة المراد تحديدها"
 
 msgid "Anchor name to scroll to in node"
-msgstr "اسم الرسو للتمرير إليه في الفرع"
+msgstr "اسم المرساة للتمرير إليها في الفرع"
 
 msgid "Export to HTML at specified directory path"
 msgstr "تصدير إلى HTML في مسار محدد"
@@ -1029,7 +1029,7 @@ msgid "Read Only"
 msgstr "محمي ضد الكتابة"
 
 msgid "Unique Id"
-msgstr "هويه فريده"
+msgstr "معرّف فريد"
 
 msgid "Shared Nodes Group"
 msgstr "مجموعة الافرع المشتركة"
@@ -1262,7 +1262,7 @@ msgid "_Search"
 msgstr "_بحث"
 
 msgid "_View"
-msgstr "_رؤية"
+msgstr "_عرض"
 
 msgid "_Bookmarks"
 msgstr "_إشارات مرجعية"
@@ -1301,7 +1301,7 @@ msgid "L_ist"
 msgstr "قا_ئمة"
 
 msgid "_Justify"
-msgstr "_علل"
+msgstr "_ضبط"
 
 msgid "Toggle _Font Property"
 msgstr "تبديل خاصية _الخط"
@@ -1334,7 +1334,7 @@ msgid "_New Instance..."
 msgstr "_نافدة جديدة..."
 
 msgid "Start a New Instance of CherryTree"
-msgstr "فتح نافدة جديدة من البرنامج"
+msgstr "بدء مثيل جديد من CherryTree"
 
 msgid "_Open File..."
 msgstr "_فتح ملف..."
@@ -1349,7 +1349,7 @@ msgid "Open a CherryTree Folder"
 msgstr "فتح ملف تشيري تري"
 
 msgid "_Save"
-msgstr "_حفط"
+msgstr "_حفظ"
 
 msgid "Save File"
 msgstr "حفظ الملف"
@@ -1385,7 +1385,7 @@ msgid "_Import Preferences..."
 msgstr "_إعدادات الإستيراد..."
 
 msgid "Import Preferences"
-msgstr "إعدادات الإيستيراد"
+msgstr "استيراد الإعدادات"
 
 msgid "_Export Preferences..."
 msgstr "_إعدادات التصدير..."
@@ -1493,7 +1493,7 @@ msgid "Lower the Case of the Selection/the Underlying Word"
 msgstr "تحويل الأحرف المحددة/الكلمة الموجودة أسفل المؤشر إلى أحرف صغيرة"
 
 msgid "_Upper Case of Selection/Word"
-msgstr "العلوي حالة التحديد/ الكلمة"
+msgstr "_تحويل التحديد/الكلمة إلى أحرف كبيرة"
 
 msgid "Upper the Case of the Selection/the Underlying Word"
 msgstr "العلوي حالة التحديد/ الكلمة الأساسية"
@@ -1643,7 +1643,7 @@ msgid "Cut a Table Row"
 msgstr "قص صف الجدول"
 
 msgid "_Copy Row"
-msgstr "_ نسخ الصف"
+msgstr "_نسخ الصف"
 
 msgid "Copy a Table Row"
 msgstr "انسخ صف الجدول"
@@ -1919,7 +1919,7 @@ msgid "Justify Right the Current Paragraph"
 msgstr "تبرير لليمين في الفقرة الحالية"
 
 msgid "Justify _Fill"
-msgstr "تبرير _تعبئة"
+msgstr "ضبط _كامل"
 
 msgid "Justify Fill the Current Paragraph"
 msgstr "تبرير تعبئة الفقرة الحالية"
@@ -1982,7 +1982,7 @@ msgid "Command Palette"
 msgstr "لوحة القيادة"
 
 msgid "_Execute Code All"
-msgstr "_تنفيد الكود"
+msgstr "_تنفيذ كل الكود"
 
 msgid "Execute All Code in CodeBox or Node"
 msgstr "تنفيذ الكود في النص البرمجي المضمن أو الفرع"
@@ -2103,7 +2103,7 @@ msgstr "الفروع الفرعية _ترث بناء الجملة"
 msgid ""
 "Change the Selected Node's Children Syntax Highlighting to the Parent's "
 "Syntax Highlighting"
-msgstr "تغيير خصائص النص في الفرع المحدد إلى الخصائص الخاصة بالشجرة الأم"
+msgstr "تغيير تمييز بناء الجملة لأغصان الفرع المحدد إلى تمييز بناء الجملة للفرع الأم"
 
 msgid "_Handle Bookmarks..."
 msgstr "_مقبض الإشارات المرجعية..."
@@ -2112,7 +2112,7 @@ msgid "Add to Boo_kmarks"
 msgstr "إضافة إلى القائمة _المرجعية"
 
 msgid "Add the Current Node to the Bookmarks List"
-msgstr "إضافة الفرع الحالي إلى القائمة المرجعية"
+msgstr "إضافة الفرع الحالي إلى قائمة الإشارات المرجعية"
 
 msgid "Remove from Boo_kmarks"
 msgstr "حذف من الإشارات _المرجعية"
@@ -2139,7 +2139,7 @@ msgid "Move the Selected Node Up"
 msgstr "نقل الفرع المحدد للأعلى"
 
 msgid "Node _Down"
-msgstr "الفرع __للأسفل"
+msgstr "الفرع _للأسفل"
 
 msgid "Move the Selected Node Down"
 msgstr "نقل الفرع المحدد للأسفل"
@@ -2268,7 +2268,7 @@ msgid "Toggle Show/Hide Tree"
 msgstr "تبديل إظهار/إخفاء الشجرة"
 
 msgid "Show/Hide Te_rminal"
-msgstr "إظهار/إخفاء المح_طه"
+msgstr "إظهار/إخفاء الم_حطة الطرفية"
 
 msgid "Toggle Show/Hide Terminal"
 msgstr "تبديل إظهار/إخفاء المحطه"
@@ -2295,7 +2295,7 @@ msgid "Show/Hide _Statusbar"
 msgstr "إظهار/إخفاء شريط الحالة"
 
 msgid "Toggle Show/Hide Statusbar"
-msgstr "تفعيل إظهار/إخفاء شريط الأدوات"
+msgstr "تبديل إظهار/إخفاء شريط الحالة"
 
 msgid "Show/Hide _Lines Node Parent to Children"
 msgstr "إظهار/إخفاء أسطر الفرع في الغصن"
@@ -2337,7 +2337,7 @@ msgid "L_ess Last Visited Nodes on Node Name Header"
 msgstr "_تقليل عدد آخر الفروع التي تمت زيارتها في ترويسة اسم الفرع"
 
 msgid "Decrease the Number of Last Visited Nodes on Node Name Header"
-msgstr "تقليل عدد الفروع الأخيرة المزورة على رأس اسم الفرع"
+msgstr "تقليل عدد الفروع التي تمت زيارتها مؤخرًا في ترويسة اسم الفرع"
 
 msgid "Full Screen _On/Off"
 msgstr "ملء الشاشة _تشغيل/إيقاف"
@@ -2406,7 +2406,7 @@ msgid "From _Folder of HTML Files"
 msgstr "من _مجلد HTML"
 
 msgid "Add Nodes from a Folder of HTML Files to the Current Tree"
-msgstr "إضافة فروع من ملف مستندات HTML إلى الشجرة الحالية"
+msgstr "إضافة فروع من مجلد ملفات HTML إلى الشجرة الحالية"
 
 msgid "From _Markdown File"
 msgstr "من ملف _Markdown"
@@ -2616,10 +2616,10 @@ msgid "_Edit LatexBox..."
 msgstr "_تعديل خانة LaTeX..."
 
 msgid "Edit the Selected LatexBox"
-msgstr "تعديل الصورة المحددة"
+msgstr "تعديل مربع LaTeX المحدد"
 
 msgid "C_ut LatexBox"
-msgstr "ق_ص خانة النص البرمجي"
+msgstr "ق_ص مربع LaTeX"
 
 msgid "Cut the Selected LatexBox"
 msgstr "قص خانة النص البرمجي"
@@ -2978,7 +2978,7 @@ msgid "Workaround for clipboard-related freezes on KDE 6 with Klipper"
 msgstr "حل مؤقت للتجمد المتعلق بالحافظة في KDE 6 مع Klipper"
 
 msgid "Limit of Undoable Steps Per Node"
-msgstr "حد الخطوات غير القابلة للتنفيذ لكل فرع"
+msgstr "حد الخطوات التي يمكن التراجع عنها لكل فرع"
 
 msgid "Auto Link CamelCase Text to Node With Same Name"
 msgstr "ربط تلقائي لنص CamelCase  إلى الفرع الذي بنفس الإسم"
@@ -3035,7 +3035,7 @@ msgid "Only at the Start of the Line"
 msgstr "فقط عند بداية السطر"
 
 msgid "Tab Width"
-msgstr "علامة تبويب"
+msgstr "عرض علامة التبويب"
 
 msgid "Insert Spaces Instead of Tabs"
 msgstr "إدراج مساحة بدل علامات التبويب"
@@ -3113,7 +3113,7 @@ msgid "Text Background"
 msgstr "خلفية النص"
 
 msgid "Selection Foreground"
-msgstr "المقدمة المحددة"
+msgstr "لون النص المحدد"
 
 msgid "Cursor"
 msgstr "مؤشر الماوس"
@@ -3158,7 +3158,7 @@ msgid "Default Text Nodes Icons"
 msgstr "أيقونات أفرع النص الإفتراضية"
 
 msgid "Restore Expanded/Collapsed Status"
-msgstr "طي الفروع/توسيع الفروع"
+msgstr "استعادة حالة توسيع/طي الفروع"
 
 msgid "Expand all Nodes"
 msgstr "توسيع كافة الفروع"

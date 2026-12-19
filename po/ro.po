@@ -306,7 +306,7 @@ msgid "Selected nodes with children will be deleted too."
 msgstr "Copiii nodurilor selectate vor fi de asemenea șterși."
 
 msgid "Select the New Parent"
-msgstr "Selectați nou părinte"
+msgstr "Selectați noul părinte"
 
 msgid "The new chosen parent is still the old parent!"
 msgstr "Noul părinte selectat este în continuare vechiul părinte!"
@@ -321,7 +321,7 @@ msgid "The new parent can't be the very node to move!"
 msgstr "Noul părinte nu poate să fie nodul în curs de mutare!"
 
 msgid "The new parent can't be one of his children!"
-msgstr "Noul părinte nu poate să fie unul din copii săi!"
+msgstr "Noul părinte nu poate fi unul dintre copiii săi!"
 
 #, c-format
 msgid "%s Nodes Properties Changed"
@@ -352,7 +352,7 @@ msgid "The Size of the Toolbar Icons is already at the Minimum Value."
 msgstr "Dimensiunea pictogramelor barei de instrumente este deja la valoarea minimă."
 
 msgid "Print CherryTree version"
-msgstr "Printează versiune CherryTree"
+msgstr "Afișează versiunea CherryTree"
 
 msgid "Numeric node ID to select"
 msgstr "ID-ul numeric al nodului de selectat"
@@ -367,7 +367,7 @@ msgid "Node name to select"
 msgstr "Numele nodului de selectat"
 
 msgid "Anchor name to scroll to in node"
-msgstr "Numele ancorei pentru a derula in nod"
+msgstr "Numele ancorei la care să derulezi în nod"
 
 msgid "Export to HTML at specified directory path"
 msgstr "Exportă în format HTML către o locație indicată"
@@ -570,7 +570,7 @@ msgid "Single SQLite File, 7-zip Encrypted and Password Protected"
 msgstr "Fișier SQLite singular, criptat cu 7-zip și protejat de o parolă"
 
 msgid "Single XML File"
-msgstr "Fișier XML singular"
+msgstr "Fișier XML unic"
 
 msgid "Single XML File, 7-zip Encrypted and Password Protected"
 msgstr "Fișier XML singular, criptat cu 7-zip și protejat de o parolă"
@@ -705,7 +705,7 @@ msgid "Number of Shared Nodes / Groups"
 msgstr "Număr de noduri comune / Grupuri"
 
 msgid "Latex Text"
-msgstr "Text latex"
+msgstr "Text LaTeX"
 
 msgid "Image Size dpi"
 msgstr "Mărimea imaginii dpi"
@@ -714,7 +714,7 @@ msgid "Tutorial"
 msgstr "Tutorial"
 
 msgid "Reference"
-msgstr "Referințe"
+msgstr "Referință"
 
 msgid "LaTeX Math and Equations Tutorial"
 msgstr "Tutorial ecuații și matematică LaTeX"
@@ -1124,9 +1124,7 @@ msgstr ""
 msgid ""
 "Remove commands such as \\verbatiminput, \\openin, \\openout and unsafe "
 "\\input/\\include paths"
-msgstr ""
-"Elimină comenzile precum \\verbatiminput, \\openin, \\openout și căile "
-"nesigure din \\input / \\include căi"
+msgstr "Elimină comenzi precum \\verbatiminput, \\openin, \\openout și căile nesigure pentru \\input/\\include"
 
 msgid "Could not access the executables 'latex' and 'dvipng'"
 msgstr "Nu s-au putut accesa executabilele 'latex' și 'dvipng'"
@@ -1286,7 +1284,7 @@ msgid "_Search"
 msgstr "_Căutare"
 
 msgid "_View"
-msgstr "_Vizionează"
+msgstr "_Vizualizare"
 
 msgid "_Bookmarks"
 msgstr "_Marcaje"
@@ -1379,7 +1377,7 @@ msgid "Save File"
 msgstr "Salvează fișier"
 
 msgid "Save and _Vacuum"
-msgstr "Salvează și _aspiră"
+msgstr "Salvează și _compactează"
 
 msgid "Save File and Vacuum"
 msgstr "Salvează fișier și aspiră"
@@ -1478,7 +1476,7 @@ msgid "Insert/Edit _Link..."
 msgstr "Inserează/editează _legătură..."
 
 msgid "Insert a Link/Edit the Underlying Link"
-msgstr "Inserează o legătură/Editează legătura subordonată"
+msgstr "Inserează o legătură/Editează legătura asociată"
 
 msgid "Insert _Anchor..."
 msgstr "Inserează _ancoră..."
@@ -1529,7 +1527,7 @@ msgid "Toggle the Case of the Selection/the Underlying Word"
 msgstr "Comută majusculele/minusculele selecției sau ale cuvântului de sub cursor"
 
 msgid "Cu_t as Plain Text"
-msgstr "Taie _drept text simplu"
+msgstr "Taie _ca text simplu"
 
 msgid "Cut as Plain Text, Discard the Rich Text Formatting"
 msgstr "Taie drept text simplu, elimină formatarea de tip text bogat"
@@ -1559,7 +1557,7 @@ msgid "Copy the Current Row/Selected Rows"
 msgstr "Copiază rândul curent/rândurile selectate"
 
 msgid "De_lete Row"
-msgstr "Șterge _rândurile"
+msgstr "Șterge _rândul"
 
 msgid "Delete the Current Row/Selected Rows"
 msgstr "Șterge rândul curent/rândurile selectate"
@@ -1622,7 +1620,7 @@ msgid "_Paste Column"
 msgstr "_Lipește coloana"
 
 msgid "Paste a Table Column"
-msgstr "Lipește un rând din tabel"
+msgstr "Lipește o coloană din tabel"
 
 msgid "De_lete Column"
 msgstr "_Șterge coloana"
@@ -1631,13 +1629,13 @@ msgid "Delete the Selected Table Column"
 msgstr "Șterge coloana de tabel selectată"
 
 msgid "Move Column _Left"
-msgstr "Mută coloana _stânga"
+msgstr "Mută coloana _la stânga"
 
 msgid "Move the Selected Column Left"
 msgstr "Mută coloana selectată la stânga"
 
 msgid "Move Column _Right"
-msgstr "Mută coloana _dreapta"
+msgstr "Mută coloana _la dreapta"
 
 msgid "Move the Selected Column Right"
 msgstr "Mută coloana selectată la dreapta"
@@ -1700,7 +1698,7 @@ msgid "Sort all the Rows Descending"
 msgstr "Sortează toate rândurile descrescător"
 
 msgid "Sort Rows As_cending"
-msgstr "Sortează rânduri _Ascending"
+msgstr "Sortează _rândurile crescător"
 
 msgid "Sort all the Rows Ascending"
 msgstr "Sortează toate rândurile crescător"
@@ -1751,7 +1749,7 @@ msgid "_Copy CodeBox Content"
 msgstr "_Copiază conținut CodeBox"
 
 msgid "Copy the Content of the Selected CodeBox"
-msgstr "Copiază conținut pentru CodeBox-ul selectat"
+msgstr "Copiază conținutul CodeBox-ului selectat"
 
 msgid "_Delete CodeBox"
 msgstr "_Șterge CodeBox"
@@ -1760,7 +1758,7 @@ msgid "Delete the Selected CodeBox"
 msgstr "Șterge CodeBox-ul selectat"
 
 msgid "Delete CodeBox _Keep Content"
-msgstr "Șterge CodeBox _Păstrează Conținut"
+msgstr "Șterge CodeBox _păstrând conținutul"
 
 msgid "Delete the Selected CodeBox But Keep Its Content"
 msgstr "Șterge CodeBox-ul selectat dar păstrează-i conținutul"
@@ -1796,7 +1794,7 @@ msgid "Format Clo_ne"
 msgstr "Clonează _formatarea"
 
 msgid "Clone the Text Format Type at Cursor"
-msgstr "Clonează tipul de formatarea al textului la cursor"
+msgstr "Clonează tipul formatului textului de la cursor"
 
 msgid "Repeat _Last Format"
 msgstr "Repetă _ultima formatare"
@@ -1829,7 +1827,7 @@ msgid "Toggle Bold Property of the Selected Text"
 msgstr "Activează caracteristică îngroșare a textului selectat"
 
 msgid "Toggle _Italic Property"
-msgstr "Activează _caracteristică italic"
+msgstr "Comută _stilul cursiv"
 
 msgid "Toggle Italic Property of the Selected Text"
 msgstr "Activează caracteristică italic a textului selectat"
@@ -1868,7 +1866,7 @@ msgid "Toggle h_4 Property"
 msgstr "Activează caracteristica h_4"
 
 msgid "Toggle h4 Property of the Selected Text"
-msgstr "Activează caracteristica h4 a textului selectat"
+msgstr "Comută proprietatea h4 a textului selectat"
 
 msgid "Toggle h_5 Property"
 msgstr "Comută proprietatea h_5"
@@ -1946,7 +1944,7 @@ msgid "Justify Right the Current Paragraph"
 msgstr "Aliniază dreapta paragraful actual"
 
 msgid "Justify _Fill"
-msgstr "Justificați _Umplere"
+msgstr "Justifică _complet"
 
 msgid "Justify Fill the Current Paragraph"
 msgstr "Justificați umplere paragraf curent"
@@ -1964,7 +1962,7 @@ msgid "Unindent the Current Paragraph"
 msgstr "Elimină indentarea paragrafului curent"
 
 msgid "_Expand TOC Headers"
-msgstr "_Dezvoltă capetele TOC"
+msgstr "_Extinde titlurile cuprinsului"
 
 msgid "Expand TOC Headers"
 msgstr "Extinde antetele cuprinsului"
@@ -2009,7 +2007,7 @@ msgid "Command Palette"
 msgstr "Paletă de comenzi"
 
 msgid "_Execute Code All"
-msgstr "_Lansează cod tot"
+msgstr "_Execută tot codul"
 
 msgid "Execute All Code in CodeBox or Node"
 msgstr "Execută tot codul din CodeBox sau nod"
@@ -2039,7 +2037,7 @@ msgid "Add _Node..."
 msgstr "Adaugă _nod..."
 
 msgid "Add a Node having the same Parent of the Selected Node"
-msgstr "Adaugă un nod cu aceiași părinți ai nodului selectat"
+msgstr "Adaugă un nod cu același părinte ca nodul selectat"
 
 msgid "Add _Subnode..."
 msgstr "Adaugă _subnod..."
@@ -2054,7 +2052,7 @@ msgid "Duplicate the Selected Node"
 msgstr "Duplică nodul selectat"
 
 msgid "Duplicate Node _and Subnodes"
-msgstr "Duplică nodul _și subdonurile"
+msgstr "Duplică nodul _și subnodurile"
 
 msgid "Duplicate the Selected Node and the Subnodes"
 msgstr "Duplică nodul selectat cu subnoduri"
@@ -2066,7 +2064,7 @@ msgid "Create a New Node Sharing the Same Data of the Selected Node"
 msgstr "Adaugă un nod cu aceleași informații ale nodului selectat"
 
 msgid "Copy Node and S_ubnodes"
-msgstr "Duplică nodul și s_ubdonurile"
+msgstr "Copiază nodul și s_ubnodurile"
 
 msgid "Copy the Selected Node and the Subnodes"
 msgstr "Copiază nodul selectat și subnoduri"
@@ -2163,7 +2161,7 @@ msgid "_Collapse All Nodes"
 msgstr "_Restrânge toate nodurile"
 
 msgid "Collapse All the Tree Nodes"
-msgstr "Restrânge toate nodurile de arbori"
+msgstr "Restrânge toate nodurile din arbore"
 
 msgid "Node _Up"
 msgstr "Nod _Sus"
@@ -2172,7 +2170,7 @@ msgid "Move the Selected Node Up"
 msgstr "Mută nodul selectat sus"
 
 msgid "Node _Down"
-msgstr "Nod _Jos"
+msgstr "Mută nodul _în jos"
 
 msgid "Move the Selected Node Down"
 msgstr "Mută nodul selectat jos"
@@ -2286,7 +2284,7 @@ msgid "Show Search All Matches Dialog"
 msgstr "Afișează mesajul tuturor potrivirilor"
 
 msgid "_Clear All Exclusions From Search"
-msgstr "_Șterge toate excepțiile din căutare"
+msgstr "_Șterge toate excluderile din căutare"
 
 msgid "Clear All Tree Nodes Properties of Exclusions From Search"
 msgstr ""
@@ -2303,7 +2301,7 @@ msgid "Toggle Show/Hide Tree"
 msgstr "Comută arată/ascunde arbore"
 
 msgid "Show/Hide Te_rminal"
-msgstr "Arată/ascunde te-rminalul"
+msgstr "Arată/ascunde te_rminalul"
 
 msgid "Toggle Show/Hide Terminal"
 msgstr "Comută arată/ascunde terminalul"
@@ -2327,10 +2325,10 @@ msgid "Toggle Show/Hide Toolbar"
 msgstr "Comută arată/ascunde bara de instrumente"
 
 msgid "Show/Hide _Statusbar"
-msgstr "Arată/ascunde bara de status"
+msgstr "Arată/ascunde bara de _stare"
 
 msgid "Toggle Show/Hide Statusbar"
-msgstr "Comută arată/ascunde bara de status"
+msgstr "Comută afișarea/ascunderea barei de stare"
 
 msgid "Show/Hide _Lines Node Parent to Children"
 msgstr "Arată/ascunde _Nodul rândurilor părinte către copil"
@@ -2342,7 +2340,7 @@ msgid "Show/Hide Node Name _Header"
 msgstr "Arată/ascunde nume nod _antet"
 
 msgid "Toggle Show/Hide Node Name Header"
-msgstr "Comută arată/ascunde antet nume nod"
+msgstr "Comută afișarea/ascunderea antetului cu numele nodului"
 
 msgid "Toggle _Focus Tree/Text"
 msgstr "Comută _focalizarea arborelui/textului"
@@ -2580,7 +2578,7 @@ msgid "_About"
 msgstr "_Despre"
 
 msgid "_Open Preferences Directory"
-msgstr "_Deschide preferințe Director"
+msgstr "_Deschide directorul de preferințe"
 
 msgid "Open the Directory with Preferences Files"
 msgstr "Deschide directorul cu fișiere de preferință"
@@ -2718,10 +2716,10 @@ msgid "Show/Hide _CherryTree"
 msgstr "Afișează/Ascunde _CherryTree"
 
 msgid "Toggle Show/Hide CherryTree"
-msgstr "Activează Afișare/Ascundere CherryTree"
+msgstr "Comută afișarea/ascunderea CherryTree"
 
 msgid "Edit the Underlying Link"
-msgstr "Editează linkul sub"
+msgstr "Editează legătura asociată"
 
 msgid "C_ut Link"
 msgstr "_Taie link"
@@ -2811,7 +2809,7 @@ msgid "Toolbar Icons Size"
 msgstr "Mărimea pictogramelor din bara de unelte"
 
 msgid "Last Visited Nodes on Node Name Header"
-msgstr "Ultimele noduri vizitate pe antetul cu nume de noduri"
+msgstr "Ultimele noduri vizitate în antetul numelui nodului"
 
 msgid "Scrollbar Slider Minimum Size (0 = System Default)"
 msgstr "Mărime minimă slider scrollbar (0 = Valoare implicită)"
@@ -2820,7 +2818,7 @@ msgid "Scrollbar Overlays Text Editor"
 msgstr "Bara de derulare se suprapune peste editorul de text"
 
 msgid "System Default"
-msgstr "Setări implicite sistem"
+msgstr "Valoarea implicită a sistemului"
 
 msgid "Yes"
 msgstr "Da"
@@ -2829,7 +2827,7 @@ msgid "No"
 msgstr "Nu"
 
 msgid "Enable Tooltips When Hovering"
-msgstr "Activează ajutor unelte la survolare"
+msgstr "Activează indicațiile la trecerea cursorului"
 
 msgid "Menus"
 msgstr "Meniuri"
@@ -2978,7 +2976,7 @@ msgid "Terminal Command"
 msgstr "Comandă terminal"
 
 msgid "Code Execution"
-msgstr "Implementare cod"
+msgstr "Executarea codului"
 
 msgid "Select Element to Add"
 msgstr "Selectează elementul pentru adăugare"
@@ -3017,7 +3015,7 @@ msgstr ""
 "Soluție de evitare pentru blocări legate de clipboard pe KDE 6 cu Klipper"
 
 msgid "Limit of Undoable Steps Per Node"
-msgstr "Limitează numărul pașilor reparabili per nod"
+msgstr "Limita numărului de pași anulabili per nod"
 
 msgid "Auto Link CamelCase Text to Node With Same Name"
 msgstr "Conectați automat textul CamelCase la nodul cu același nume"
@@ -3074,7 +3072,7 @@ msgid "Only at the Start of the Line"
 msgstr "Numai la începutul unui rând"
 
 msgid "Tab Width"
-msgstr "Lățime filă"
+msgstr "Lățimea tabulatorului"
 
 msgid "Insert Spaces Instead of Tabs"
 msgstr "Inserează spații în loc de file"
@@ -3083,13 +3081,13 @@ msgid "Use Line Wrapping"
 msgstr "Utilizează încadrarea liniilor"
 
 msgid "Line Wrapping Indentation"
-msgstr "Alineat la rânduri înfășurate"
+msgstr "Indentarea liniilor continuate"
 
 msgid "Enable Automatic Indentation"
 msgstr "Activează alineat automat"
 
 msgid "Scroll Beyond Last Line"
-msgstr "Deplasare dincolo de ultimul rând"
+msgstr "Derulează dincolo de ultima linie"
 
 msgid "Cursor Blinking"
 msgstr "Cursorul clipește"
@@ -3152,7 +3150,7 @@ msgid "Text Background"
 msgstr "Fundal text"
 
 msgid "Selection Foreground"
-msgstr "Suprafață selecție"
+msgstr "Prim-planul selecției"
 
 msgid "Cursor"
 msgstr "Cursor"

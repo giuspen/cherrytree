@@ -478,7 +478,7 @@ msgid "Romanian"
 msgstr "ருமேனிய"
 
 msgid "Russian"
-msgstr "ரச்ய"
+msgstr "ரஷ்ய"
 
 msgid "Slovak"
 msgstr "ச்லோவாக்"
@@ -587,7 +587,7 @@ msgid "Enter the New Password Twice"
 msgstr "புதிய கடவுச்சொல்லை இரண்டு முறை உள்ளிடவும்"
 
 msgid "Autosave Every"
-msgstr "ஒவ்வொன்றையும் தானாகச் சேமி"
+msgstr "தானாகச் சேமிக்கும் இடைவெளி"
 
 msgid "Minutes"
 msgstr "நிமிடங்கள்"
@@ -1021,7 +1021,7 @@ msgid "Use Selected Icon"
 msgstr "தேர்ந்தெடுக்கப்பட்ட ஐகானைப் பயன்படுத்தவும்"
 
 msgid "Rich Text"
-msgstr "பணக்கார உரை"
+msgstr "வடிவமைக்கப்பட்ட உரை"
 
 msgid "Node Type"
 msgstr "முனை வகை"
@@ -1118,7 +1118,7 @@ msgid ""
 "Remove commands such as \\verbatiminput, \\openin, \\openout and unsafe "
 "\\input/\\include paths"
 msgstr ""
-"\\verbatiminput, \\openin, \\openout மற்றும் பாதுகாப்பற்ற \\input/\\paths போன்ற "
+"\\verbatiminput, \\openin, \\openout மற்றும் பாதுகாப்பற்ற \\input/\\include பாதைகள் போன்ற "
 "கட்டளைகளை அகற்று"
 
 msgid "Could not access the executables 'latex' and 'dvipng'"
@@ -1315,10 +1315,10 @@ msgid "C_hange Case"
 msgstr "வழக்கு மாற்று"
 
 msgid "L_ist"
-msgstr "பட்டியல்"
+msgstr "பட்டியல் (_I)"
 
 msgid "_Justify"
-msgstr "நிலைப்பட்டுத்து"
+msgstr "இருபுறமும் சீரமை (_J)"
 
 msgid "Toggle _Font Property"
 msgstr "எழுத்துரு பண்பை மாற்று"
@@ -1753,7 +1753,7 @@ msgid "Delete the Selected CodeBox"
 msgstr "தேர்ந்தெடுக்கப்பட்ட குறியீட்டுப்பெட்டியை நீக்கவும்"
 
 msgid "Delete CodeBox _Keep Content"
-msgstr "குறியீட்டுப்பெட்டி வைத்த உள்ளடக்கத்தை நீக்கவும்"
+msgstr "உள்ளடக்கத்தை வைத்துக்கொண்டு குறியீட்டுப் பெட்டியை நீக்கு (_K)"
 
 msgid "Delete the Selected CodeBox But Keep Its Content"
 msgstr "தேர்ந்தெடுக்கப்பட்ட குறியீட்டுப்பெட்டியை நீக்கவும் ஆனால் அதன் உள்ளடக்கத்தை வைத்திருங்கள்"
@@ -2044,7 +2044,7 @@ msgid "Duplicate the Selected Node"
 msgstr "தேர்ந்தெடுக்கப்பட்ட முனையை நகலெடுக்கவும்"
 
 msgid "Duplicate Node _and Subnodes"
-msgstr "நகல் முனை _மற்றும் துணை முனைகள்"
+msgstr "முனை மற்றும் துணை முனைகளின் நகலை உருவாக்கு (_A)"
 
 msgid "Duplicate the Selected Node and the Subnodes"
 msgstr "தேர்ந்தெடுக்கப்பட்ட முனை மற்றும் துணை முனைகளை நகலெடுக்கவும்"
@@ -2056,7 +2056,7 @@ msgid "Create a New Node Sharing the Same Data of the Selected Node"
 msgstr "தேர்ந்தெடுக்கப்பட்ட முனையின் அதே தரவைப் பகிரும் புதிய முனையை உருவாக்கவும்"
 
 msgid "Copy Node and S_ubnodes"
-msgstr "நகல் முனை மற்றும் S_ubnodes"
+msgstr "முனை மற்றும் துணை முனைகளை நகலெடு (_U)"
 
 msgid "Copy the Selected Node and the Subnodes"
 msgstr "தேர்ந்தெடுக்கப்பட்ட முனை மற்றும் துணை முனைகளை நகலெடுக்கவும்"
@@ -2104,7 +2104,7 @@ msgstr ""
 "செருகவும்"
 
 msgid "C_hange Node Properties..."
-msgstr "C_hange முனை பண்புகள்..."
+msgstr "முனை பண்புகளை மாற்று (_H)..."
 
 msgid "Edit the Properties of the Selected Node"
 msgstr "தேர்ந்தெடுக்கப்பட்ட முனையின் பண்புகளைத் திருத்தவும்"
@@ -2116,7 +2116,7 @@ msgid "Toggle the Read Only Property of the Selected Node"
 msgstr "தேர்ந்தெடுக்கப்பட்ட முனையின் படிக்க மட்டும் பண்பை மாற்றவும்"
 
 msgid "Cop_y Link to Node"
-msgstr "Node க்கான Cop_y இணைப்பு"
+msgstr "முனைக்கான இணைப்பை நகலெடு (_Y)"
 
 msgid "Copy Link to the Selected Node to Clipboard"
 msgstr "தேர்ந்தெடுக்கப்பட்ட முனைக்கான இணைப்பை இடைநிலைப்பலகைக்கு நகலெடு"
@@ -2138,7 +2138,7 @@ msgid "Add to Boo_kmarks"
 msgstr "புத்தக்குறிகளில் சேர்க்கவும்"
 
 msgid "Add the Current Node to the Bookmarks List"
-msgstr "புத்தக்குறிகள் பட்டியலில் தற்போதைய முனையைச் சேர்க்கவும்"
+msgstr "புத்தகக்குறிகள் பட்டியலில் தற்போதைய முனையைச் சேர்க்கவும்"
 
 msgid "Remove from Boo_kmarks"
 msgstr "Boo_kmarks இலிருந்து அகற்று"
@@ -2165,7 +2165,7 @@ msgid "Move the Selected Node Up"
 msgstr "தேர்ந்தெடுக்கப்பட்ட முனையை மேலே நகர்த்தவும்"
 
 msgid "Node _Down"
-msgstr "முனை _கீழ்"
+msgstr "முனையை கீழே நகர்த்து (_D)"
 
 msgid "Move the Selected Node Down"
 msgstr "தேர்ந்தெடுக்கப்பட்ட முனையை கீழே நகர்த்தவும்"
@@ -2195,7 +2195,7 @@ msgid "Sort the Tree Ascending"
 msgstr "மரத்தை ஏறுவரிசையில் வரிசைப்படுத்து"
 
 msgid "Sort Tree _Descending"
-msgstr "மரம் இறங்குவதை வரிசைப்படுத்தவும்"
+msgstr "மரத்தை இறங்குவரிசையில் வரிசைப்படுத்து (_D)"
 
 msgid "Sort the Tree Descending"
 msgstr "மரம் இறங்குவதை வரிசைப்படுத்தவும்"
@@ -2294,7 +2294,7 @@ msgid "Toggle Show/Hide Tree"
 msgstr "மரத்தைக் காட்டு/மறை என்பதை நிலைமாற்று"
 
 msgid "Show/Hide Te_rminal"
-msgstr "Te_rminal ஐக் காட்டு/மறை"
+msgstr "முனையத்தைக் காட்டு/மறை (_R)"
 
 msgid "Toggle Show/Hide Terminal"
 msgstr "டெர்மினலைக் காண்பி/மறை"
@@ -2318,7 +2318,7 @@ msgid "Toggle Show/Hide Toolbar"
 msgstr "கருவிப்பட்டியைக் காண்பி/மறை என்பதை நிலைமாற்று"
 
 msgid "Show/Hide _Statusbar"
-msgstr "_Statusbar காட்டு/மறை"
+msgstr "நிலைப்பட்டியைக் காட்டு/மறை (_S)"
 
 msgid "Toggle Show/Hide Statusbar"
 msgstr "நிலைப்பட்டியைக் காண்பி/மறை"
@@ -2348,7 +2348,7 @@ msgid "Increase the Size of the Toolbar Icons"
 msgstr "கருவிப்பட்டி ஐகான்களின் அளவை அதிகரிக்கவும்"
 
 msgid "_Decrease Toolbar Icons Size"
-msgstr "_ கருவிப்பட்டி ஐகான்களின் அளவைக் குறைக்கவும்"
+msgstr "கருவிப்பட்டி ஐகான்களின் அளவைக் குறைக்கவும் (_D)"
 
 msgid "Decrease the Size of the Toolbar Icons"
 msgstr "கருவிப்பட்டி ஐகான்களின் அளவைக் குறைக்கவும்"
@@ -3191,7 +3191,7 @@ msgid "Expand all Nodes"
 msgstr "அனைத்து முனைகளையும் விரிவுபடுத்து"
 
 msgid "Collapse all Nodes"
-msgstr "அனைத்தையும் முனைகளையும் சுருக்கு"
+msgstr "அனைத்து முனைகளையும் சுருக்கு"
 
 msgid "Nodes in Bookmarks Always Visible"
 msgstr "புத்தக்குறிகளில் உள்ள முனைகள் எப்போதும் தெரியும் வகையில் இருக்க வேண்டும்"
@@ -3235,7 +3235,7 @@ msgstr ""
 "கோப்பு -> இவ்வாறு சேமி என்பதை முயற்சிக்கவும்"
 
 msgid "Failed to encrypt the file"
-msgstr "கோப்பை மறைகுறியாக்கம் செய்வதில் தோல்வி"
+msgstr "கோப்பைக் குறியாக்கம் செய்வதில் தோல்வி"
 
 msgid "A Restore From Backup Was Necessary For:"
 msgstr "இதற்கு காப்புப்பிரதியிலிருந்து மீட்டமைத்தல் அவசியமாக இருந்தது:"

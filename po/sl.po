@@ -33,7 +33,7 @@ msgstr "Vstavi kodno polje"
 
 #, c-format
 msgid "The Maximum Size for Embedded Files is %s MB."
-msgstr "Največja velikost za vgrajeno datoteko je %s MB."
+msgstr "Največja velikost vgrajenih datotek je %s MB."
 
 msgid "Do you want to Continue?"
 msgstr "Ali želite nadaljevati?"
@@ -319,7 +319,7 @@ msgid "The new parent can't be the very node to move!"
 msgstr "Nadrejeno vozlišče ne more biti vozlišče, ki ga premikamo!"
 
 msgid "The new parent can't be one of his children!"
-msgstr "Novi nadrejeni ne mora biti eno izmed podrejenih vozlišč!"
+msgstr "Novi nadrejeni ne more biti eno izmed podrejenih vozlišč!"
 
 #, c-format
 msgid "%s Nodes Properties Changed"
@@ -1944,7 +1944,7 @@ msgid "Justify Right the Current Paragraph"
 msgstr "Desno poravnaj trenutni odstavek"
 
 msgid "Justify _Fill"
-msgstr "_Zapolni in poravnaj"
+msgstr "_Obojestranska poravnava"
 
 msgid "Justify Fill the Current Paragraph"
 msgstr "Zapolni in poravnaj trenutni odstavek"
@@ -2025,7 +2025,7 @@ msgid "Go _Back"
 msgstr "_Nazaj"
 
 msgid "Go to the Previous Visited Node"
-msgstr "Pojdi na zadnje obiskovano vozlišče"
+msgstr "Pojdi na prejšnje obiskano vozlišče"
 
 msgid "Go _Forward"
 msgstr "N_aprej"
@@ -2124,7 +2124,7 @@ msgid "Cop_y Link to Node"
 msgstr "Kopiraj _povezavo do vozlišča"
 
 msgid "Copy Link to the Selected Node to Clipboard"
-msgstr "Kopiraj povezavo trenutno izbranega vozlišča v beležko"
+msgstr "Kopiraj povezavo trenutno izbranega vozlišča v odložišče"
 
 msgid "Children _Inherit Syntax"
 msgstr "_Podrejena vozlišča podedujejo sintakso"

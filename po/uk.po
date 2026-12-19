@@ -145,7 +145,7 @@ msgid "Pick a Foreground Color"
 msgstr "Вибор кольору тексту"
 
 msgid "Pick a Background Color"
-msgstr "Вибор кольору фону"
+msgstr "Вибір кольору фону"
 
 msgid "Checking for Newer Version..."
 msgstr "Перевірка наявності нових версій..."
@@ -319,7 +319,7 @@ msgid "The new parent can't be the very node to move!"
 msgstr "Нова батьківська гілка не може бути тією самою гілкою, яку потрібно перемістити!"
 
 msgid "The new parent can't be one of his children!"
-msgstr "Нова батьківська гілка не може бути дочірньою!"
+msgstr "Нова батьківська гілка не може бути нащадком гілки, що переміщується!"
 
 #, c-format
 msgid "%s Nodes Properties Changed"
@@ -933,7 +933,7 @@ msgid "Find Previous"
 msgstr "Знайти попереднє"
 
 msgid "Find Next"
-msgstr "Найти наступний"
+msgstr "Знайти наступне"
 
 msgid "Replace"
 msgstr "Замінити"
@@ -1048,7 +1048,7 @@ msgid "Read Only"
 msgstr "Тільки читання"
 
 msgid "Unique Id"
-msgstr "Винятковий ідентифікатор"
+msgstr "Унікальний ідентифікатор"
 
 msgid "Shared Nodes Group"
 msgstr "Група спільних гілок"
@@ -1161,7 +1161,7 @@ msgid "_Hide"
 msgstr "Сховати"
 
 msgid "_Quit"
-msgstr "Вийти"
+msgstr "В_ийти"
 
 msgid "Hide the Window"
 msgstr "Сховати вікно"
@@ -1281,10 +1281,10 @@ msgid "Too_ls"
 msgstr "Інструменти"
 
 msgid "_Search"
-msgstr "Пошук"
+msgstr "_Пошук"
 
 msgid "_View"
-msgstr "Вид"
+msgstr "_Вид"
 
 msgid "_Bookmarks"
 msgstr "Закладки"
@@ -1305,7 +1305,7 @@ msgid "B_ookmarks"
 msgstr "Закладки"
 
 msgid "_Import"
-msgstr "Імпорт"
+msgstr "_Імпорт"
 
 msgid "_Export"
 msgstr "Експорт"
@@ -1320,10 +1320,10 @@ msgid "C_hange Case"
 msgstr "Змінити регістр символів"
 
 msgid "L_ist"
-msgstr "Список"
+msgstr "_Список"
 
 msgid "_Justify"
-msgstr "Вирівнювання"
+msgstr "_Вирівнювання"
 
 msgid "Toggle _Font Property"
 msgstr "Змінити шрифт"
@@ -1359,25 +1359,25 @@ msgid "Start a New Instance of CherryTree"
 msgstr "Відкрити нове вікно CherryTree"
 
 msgid "_Open File..."
-msgstr "Відкрити файл..."
+msgstr "_Відкрити файл..."
 
 msgid "Open a CherryTree File"
 msgstr "Відкрийте файл CherryTree"
 
 msgid "Open Fo_lder..."
-msgstr "Відкрити папку..."
+msgstr "Відкрити _папку..."
 
 msgid "Open a CherryTree Folder"
 msgstr "Відкрийте папку CherryTree"
 
 msgid "_Save"
-msgstr "Зберегти"
+msgstr "_Зберегти"
 
 msgid "Save File"
 msgstr "Зберегти файл"
 
 msgid "Save and _Vacuum"
-msgstr "Зберегти і стиснути"
+msgstr "Зберегти і с_тиснути"
 
 msgid "Save File and Vacuum"
 msgstr "Зберегти файл і стиснути"
@@ -1416,7 +1416,7 @@ msgid "Export Preferences"
 msgstr "Експорт налаштувань"
 
 msgid "Tree In_fo"
-msgstr "Інформація про дерево"
+msgstr "Ін_формація про дерево"
 
 msgid "_Document Path to Clipboard"
 msgstr "Шлях до документа в буфер обміну"
@@ -1467,7 +1467,7 @@ msgid "Insert _CodeBox..."
 msgstr "Вставити блок коду..."
 
 msgid "Insert _File..."
-msgstr "Вставити файл..."
+msgstr "Вставити _файл..."
 
 msgid "Insert File"
 msgstr "Вставити файл"
@@ -1515,10 +1515,10 @@ msgid "Lower the Case of the Selection/the Underlying Word"
 msgstr "Нижній регістр виділеного тексту"
 
 msgid "_Upper Case of Selection/Word"
-msgstr "Верхній регістр"
+msgstr "_Верхній регістр виділеного тексту або слова"
 
 msgid "Upper the Case of the Selection/the Underlying Word"
-msgstr "Верхній регістр виділеного тексту"
+msgstr "Перевести у верхній регістр виділений текст або слово під курсором"
 
 msgid "_Toggle Case of Selection/Word"
 msgstr "Перемкнути регістр символів"
@@ -1527,7 +1527,7 @@ msgid "Toggle the Case of the Selection/the Underlying Word"
 msgstr "Перемкнути регістр виділеного тексту або слова під курсором"
 
 msgid "Cu_t as Plain Text"
-msgstr "Вирізати як звичайний текст"
+msgstr "_Вирізати як звичайний текст"
 
 msgid "Cut as Plain Text, Discard the Rich Text Formatting"
 msgstr "Вирізати як текст, ігноруючи форматування"
@@ -1557,7 +1557,7 @@ msgid "Copy the Current Row/Selected Rows"
 msgstr "Копіювати виділений рядок / рядки"
 
 msgid "De_lete Row"
-msgstr "Видалити рядок"
+msgstr "В_идалити рядок"
 
 msgid "Delete the Current Row/Selected Rows"
 msgstr "Видалити виділений рядок / рядки"
@@ -1593,13 +1593,13 @@ msgid "Copy the Selected Table"
 msgstr "Копіювати виділену таблицю"
 
 msgid "_Delete Table"
-msgstr "Видалити таблицю"
+msgstr "_Видалити таблицю"
 
 msgid "Delete the Selected Table"
 msgstr "Видалити виділену таблицю"
 
 msgid "_Add Column"
-msgstr "Додати стовпець"
+msgstr "_Додати стовпець"
 
 msgid "Add a Table Column"
 msgstr "Додати стовпець таблиці"
@@ -1629,13 +1629,13 @@ msgid "Delete the Selected Table Column"
 msgstr "Видалити виділений стовпець"
 
 msgid "Move Column _Left"
-msgstr "Стовпець ліворуч"
+msgstr "Стовпець _ліворуч"
 
 msgid "Move the Selected Column Left"
 msgstr "Пересунути виділений стовпець ліворуч"
 
 msgid "Move Column _Right"
-msgstr "Стовпець праворуч"
+msgstr "Стовпець п_раворуч"
 
 msgid "Move the Selected Column Right"
 msgstr "Пересунути виділений стовпець праворуч"
@@ -1665,7 +1665,7 @@ msgid "Cut a Table Row"
 msgstr "Вирізати рядок"
 
 msgid "_Copy Row"
-msgstr "Копіювати рядок"
+msgstr "_Копіювати рядок"
 
 msgid "Copy a Table Row"
 msgstr "Копіювати рядок"
@@ -1686,7 +1686,7 @@ msgid "Move the Selected Row Up"
 msgstr "Пересунути рядок вгору"
 
 msgid "Move Row _Down"
-msgstr "Пересунути рядок вниз"
+msgstr "Пересунути рядок в_низ"
 
 msgid "Move the Selected Row Down"
 msgstr "Пересунути рядок вниз"
@@ -1698,13 +1698,13 @@ msgid "Sort all the Rows Descending"
 msgstr "Сортувати рядки в порядку спадання"
 
 msgid "Sort Rows As_cending"
-msgstr "Сортувати рядки в порядку зростання"
+msgstr "Сортувати рядки в порядку _зростання"
 
 msgid "Sort all the Rows Ascending"
 msgstr "Сортувати рядки в порядку зростання"
 
 msgid "_Edit Table Properties..."
-msgstr "Редагувати властивості таблиці..."
+msgstr "Редагувати властивості _таблиці..."
 
 msgid "Edit the Table Properties"
 msgstr "Редагувати властивості таблиці"
@@ -1716,7 +1716,7 @@ msgid "Export Table as CSV File"
 msgstr "Експорт таблиці в файл CSV"
 
 msgid "Change CodeBox _Properties..."
-msgstr "Змінити параметри блока коду..."
+msgstr "Змінити _параметри блока коду..."
 
 msgid "Edit the Properties of the CodeBox"
 msgstr "Редагувати параметри блока коду"
@@ -1740,7 +1740,7 @@ msgid "Cut the Selected CodeBox"
 msgstr "Вирізати виділений блок коду"
 
 msgid "_Copy CodeBox"
-msgstr "Копіювати блок коду"
+msgstr "_Копіювати блок коду"
 
 msgid "Copy the Selected CodeBox"
 msgstr "Копіювати виділений блок коду"
@@ -1749,7 +1749,7 @@ msgid "_Copy CodeBox Content"
 msgstr "Копіювати текст блок коду"
 
 msgid "Copy the Content of the Selected CodeBox"
-msgstr "Копіювати текст вибраного блок коду"
+msgstr "Копіювати текст вибраного блока коду"
 
 msgid "_Delete CodeBox"
 msgstr "Видалити блок коду"
@@ -1758,7 +1758,7 @@ msgid "Delete the Selected CodeBox"
 msgstr "Видалити виділений блок коду"
 
 msgid "Delete CodeBox _Keep Content"
-msgstr "Видалити блок коду зі зберіганням тексту"
+msgstr "Видалити блок коду зі з_беріганням тексту"
 
 msgid "Delete the Selected CodeBox But Keep Its Content"
 msgstr "Видалити блок коду зі зберіганням тексту"
@@ -1827,7 +1827,7 @@ msgid "Toggle Bold Property of the Selected Text"
 msgstr "Увімкнути/вимкнути напівжирне накреслення виділеного тексту"
 
 msgid "Toggle _Italic Property"
-msgstr "Курсивне написання"
+msgstr "_Курсивне написання"
 
 msgid "Toggle Italic Property of the Selected Text"
 msgstr "Застосувати курсивне написання до тексту"
@@ -1866,10 +1866,10 @@ msgid "Toggle h_4 Property"
 msgstr "Заголовок h4"
 
 msgid "Toggle h4 Property of the Selected Text"
-msgstr "Застосувати заголовок h4 до тексту"
+msgstr "Увімкнути / Вимкнути заголовок h4 для виділеного тексту"
 
 msgid "Toggle h_5 Property"
-msgstr "Заголовок h5"
+msgstr "Заголовок h_5"
 
 msgid "Toggle h5 Property of the Selected Text"
 msgstr "Застосувати заголовок h5 до тексту"
@@ -1890,10 +1890,10 @@ msgid "Toggle Su_bscript Property"
 msgstr "Нижній індекс"
 
 msgid "Toggle Subscript Property of the Selected Text"
-msgstr "Застосувати нижній індекс до тексту"
+msgstr "Увімкнути / Вимкнути нижній індекс для виділеного тексту"
 
 msgid "Toggle Su_perscript Property"
-msgstr "Верхній індекс"
+msgstr "В_ерхній індекс"
 
 msgid "Toggle Superscript Property of the Selected Text"
 msgstr "Застосувати верхній індекс до тексту"
@@ -1914,7 +1914,7 @@ msgid "Set/Unset _Numbered List"
 msgstr "Нумерований список"
 
 msgid "Set/Unset the Current Paragraph/Selection as a Numbered List"
-msgstr "Ввімкнути / Вимкнути нумерований список"
+msgstr "Ввімкнути / Вимкнути нумерований список для поточного абзацу або виділеного тексту"
 
 msgid "Set/Unset _To-Do List"
 msgstr "Список To-Do"
@@ -1941,7 +1941,7 @@ msgid "Justify Right the Current Paragraph"
 msgstr "Вирівняти поточний абзац по правому краю"
 
 msgid "Justify _Fill"
-msgstr "Вирівняти по обох краях"
+msgstr "Вирівняти по _обох краях"
 
 msgid "Justify Fill the Current Paragraph"
 msgstr "Вирівняти поточний абзац по обох краях"
@@ -1959,16 +1959,16 @@ msgid "Unindent the Current Paragraph"
 msgstr "Прибрати відступ параграфа"
 
 msgid "_Expand TOC Headers"
-msgstr "Розгорнути таблицю змісту заголовку"
+msgstr "_Розгорнути розділи заголовків"
 
 msgid "Expand TOC Headers"
-msgstr "Розгорнути таблицю змісту заголовку"
+msgstr "Розгорнути розділи, позначені якорями заголовків"
 
 msgid "_Collapse TOC Headers"
-msgstr "Згорнути таблицю змісту заголовку"
+msgstr "_Згорнути розділи заголовків"
 
 msgid "Collapse TOC Headers"
-msgstr "Згорнути заголовки, включені до змісту"
+msgstr "Згорнути розділи, позначені якорями заголовків"
 
 msgid "Tools"
 msgstr "Інструменти"
@@ -2004,7 +2004,7 @@ msgid "Command Palette"
 msgstr "Палітра команд"
 
 msgid "_Execute Code All"
-msgstr "Виконати весь код"
+msgstr "Виконати в_есь код"
 
 msgid "Execute All Code in CodeBox or Node"
 msgstr "Виконати весь код у блоці коду або гілці"
@@ -2022,7 +2022,7 @@ msgid "Go _Back"
 msgstr "Назад"
 
 msgid "Go to the Previous Visited Node"
-msgstr "Перейти до попередньої гілки"
+msgstr "Перейти до попередньої відвіданої гілки"
 
 msgid "Go _Forward"
 msgstr "Вперед"
@@ -2031,10 +2031,10 @@ msgid "Go to the Next Visited Node"
 msgstr "Перейти до наступної гілки"
 
 msgid "Add _Node..."
-msgstr "Додати гілку..."
+msgstr "Додати _гілку..."
 
 msgid "Add a Node having the same Parent of the Selected Node"
-msgstr "Додати гілку від цієї батьківської гілки"
+msgstr "Додати гілку з тією самою батьківською гілкою, що й у виділеної"
 
 msgid "Add _Subnode..."
 msgstr "Додати дочірню гілку..."
@@ -2043,13 +2043,13 @@ msgid "Add a Child Node to the Selected Node"
 msgstr "Додати дочірню гілку"
 
 msgid "_Duplicate Node"
-msgstr "Продублювати гілку"
+msgstr "_Продублювати гілку"
 
 msgid "Duplicate the Selected Node"
 msgstr "Продублювати гілку"
 
 msgid "Duplicate Node _and Subnodes"
-msgstr "Продублювати гілку з дочірніми гілками"
+msgstr "Продублювати гілку з _дочірніми гілками"
 
 msgid "Duplicate the Selected Node and the Subnodes"
 msgstr "Продублювати виділену гілку з дочірніми гілками"
@@ -2061,7 +2061,7 @@ msgid "Create a New Node Sharing the Same Data of the Selected Node"
 msgstr "Створіть нову гілку з даними виділеної гілки"
 
 msgid "Copy Node and S_ubnodes"
-msgstr "Копіювати гілку з дочірніми гілками"
+msgstr "_Копіювати гілку з дочірніми гілками"
 
 msgid "Copy the Selected Node and the Subnodes"
 msgstr "Копіювати виділену гілку з дочірніми гілками"
@@ -2103,19 +2103,19 @@ msgid ""
 msgstr "Вставити гілку з ієрархією Рік/Місяць/День на завтра під виділену гілку"
 
 msgid "C_hange Node Properties..."
-msgstr "Змінити параметри гілки..."
+msgstr "_Змінити параметри гілки..."
 
 msgid "Edit the Properties of the Selected Node"
 msgstr "Редагувати параметри виділеної гілки"
 
 msgid "Toggle _Read Only"
-msgstr "Тільки читання"
+msgstr "_Тільки читання"
 
 msgid "Toggle the Read Only Property of the Selected Node"
 msgstr "Режим тільки читання для гілки"
 
 msgid "Cop_y Link to Node"
-msgstr "Копіювати посилання на гілку"
+msgstr "Копіювати пос_илання на гілку"
 
 msgid "Copy Link to the Selected Node to Clipboard"
 msgstr "Копіювати посилання на гілку в буфер обміну"
@@ -2126,7 +2126,7 @@ msgstr "Наслідувати синтаксис"
 msgid ""
 "Change the Selected Node's Children Syntax Highlighting to the Parent's "
 "Syntax Highlighting"
-msgstr "Синхронізувати тип підсвічування синтаксису з батьківською гілкою"
+msgstr "Змінити підсвічування синтаксису дочірніх гілок виділеної гілки відповідно до батьківської"
 
 msgid "_Handle Bookmarks..."
 msgstr "Керування закладками..."
@@ -2150,7 +2150,7 @@ msgid "Expand All the Tree Nodes"
 msgstr "Розгорнути гілки дерева"
 
 msgid "_Collapse All Nodes"
-msgstr "Згорнути гілки"
+msgstr "Зг_орнути гілки"
 
 msgid "Collapse All the Tree Nodes"
 msgstr "Згорнути гілки дерева"
@@ -2162,7 +2162,7 @@ msgid "Move the Selected Node Up"
 msgstr "Пересунути гілку вгору"
 
 msgid "Node _Down"
-msgstr "Пересунути гілку вниз"
+msgstr "Пересунути гілку в_низ"
 
 msgid "Move the Selected Node Down"
 msgstr "Пересунути гілку вниз"
@@ -2192,7 +2192,7 @@ msgid "Sort the Tree Ascending"
 msgstr "Сортувати дерево за зростанням"
 
 msgid "Sort Tree _Descending"
-msgstr "Рядки в порядку спадання"
+msgstr "Сортувати дерево в порядку с_падання"
 
 msgid "Sort the Tree Descending"
 msgstr "Рядки в порядку спадання"
@@ -2264,7 +2264,7 @@ msgid "Replace in _Multiple Nodes..."
 msgstr "Заміна в декількох гілках..."
 
 msgid "Replace A_gain"
-msgstr "Повторити заміну"
+msgstr "Повторити _заміну"
 
 msgid "Iterate the Last Replace Operation"
 msgstr "Повторити останню заміну"
@@ -2276,7 +2276,7 @@ msgid "Show Search All Matches Dialog"
 msgstr "Показати діалог усіх знайдених збігів"
 
 msgid "_Clear All Exclusions From Search"
-msgstr "Очистити всі виключення з пошуку"
+msgstr "_Очистити всі виключення з пошуку"
 
 msgid "Clear All Tree Nodes Properties of Exclusions From Search"
 msgstr "Очистити всі виключення з пошуку"
@@ -2291,7 +2291,7 @@ msgid "Toggle Show/Hide Tree"
 msgstr "Показати / Сховати дерево"
 
 msgid "Show/Hide Te_rminal"
-msgstr "Показати / Сховати термінал"
+msgstr "Показати / Сховати _термінал"
 
 msgid "Toggle Show/Hide Terminal"
 msgstr "Показати / Сховати термінал"
@@ -2315,7 +2315,7 @@ msgid "Toggle Show/Hide Toolbar"
 msgstr "Показати / Сховати панель інструментів"
 
 msgid "Show/Hide _Statusbar"
-msgstr "Показати / Сховати панель інструментів"
+msgstr "Показати / Сховати панель _статусу"
 
 msgid "Toggle Show/Hide Statusbar"
 msgstr "Показати / Сховати панель статусу"
@@ -2345,7 +2345,7 @@ msgid "Increase the Size of the Toolbar Icons"
 msgstr "Збільшити іконки панелі інструментів"
 
 msgid "_Decrease Toolbar Icons Size"
-msgstr "Зменшити іконки панелі інструментів"
+msgstr "_Зменшити іконки панелі інструментів"
 
 msgid "Decrease the Size of the Toolbar Icons"
 msgstr "Зменшити іконки панелі інструментів"
@@ -2360,7 +2360,7 @@ msgid "L_ess Last Visited Nodes on Node Name Header"
 msgstr "М_енше останніх відвіданих гілок у заголовку назви гілки"
 
 msgid "Decrease the Number of Last Visited Nodes on Node Name Header"
-msgstr "Зменшити кількість останніх відвіданих гілок у гілки заголовку"
+msgstr "Зменшити кількість останніх відвіданих гілок у заголовку назви гілки"
 
 msgid "Full Screen _On/Off"
 msgstr "Повноекранний режим"
@@ -2474,7 +2474,7 @@ msgid "Add Nodes of a NoteCase HTML File to the Current Tree"
 msgstr "Імпортувати з HTML файлу NoteCase в існуюче дерево"
 
 msgid "From _RedNotebook HTML File"
-msgstr "З файлу RedNotebook HTML"
+msgstr "З файлу _RedNotebook HTML"
 
 msgid "Add Nodes of a RedNotebook HTML file to the Current Tree"
 msgstr "Імпортувати з RedNotebook HTML файлу в існуюче дерево"
@@ -2528,7 +2528,7 @@ msgid "Help"
 msgstr "Допомога"
 
 msgid "_Check Newer Version"
-msgstr "Перевірити оновлення"
+msgstr "Пер_евірити оновлення"
 
 msgid "Check for a Newer Version Available Online"
 msgstr "Перевірте наявність новішої версії в Інтернеті"
@@ -2546,7 +2546,7 @@ msgid "Browse CherryTree's Source Code Online"
 msgstr "Перегляньте вихідний код CherryTree в Інтернеті"
 
 msgid "_Report a Bug"
-msgstr "Повідомити про помилку"
+msgstr "Повідомити про п_омилку"
 
 msgid "Report a Bug in CherryTree"
 msgstr "Повідомити про помилку в CherryTree"
@@ -2567,7 +2567,7 @@ msgid "_About"
 msgstr "Про програму"
 
 msgid "_Open Preferences Directory"
-msgstr "Відкрити каталог налаштувань"
+msgstr "Відкрити _каталог налаштувань"
 
 msgid "Open the Directory with Preferences Files"
 msgstr "Відкрити каталог з файлами налаштувань"
@@ -2585,7 +2585,7 @@ msgid "Copy the Selected Anchor"
 msgstr "Копіювати виділений якір"
 
 msgid "_Delete Anchor"
-msgstr "Видалити якір"
+msgstr "_Видалити якір"
 
 msgid "Delete the Selected Anchor"
 msgstr "Видалити виділений якір"
@@ -2630,7 +2630,7 @@ msgid "Rename Embedded File"
 msgstr "Перейменувати вбудований файл"
 
 msgid "_Save LatexBox as PNG..."
-msgstr "Зберегти блок LaTeX в формат PNG..."
+msgstr "_Зберегти блок LaTeX в формат PNG..."
 
 msgid "Save the Selected LatexBox as a PNG file"
 msgstr "Зберегти виділене блок LaTeX в формат PNG"
@@ -2639,10 +2639,10 @@ msgid "_Edit LatexBox..."
 msgstr "Редагувати блок LaTeX..."
 
 msgid "Edit the Selected LatexBox"
-msgstr "Редагувати виділене блок LaTeX"
+msgstr "Редагувати виділений блок LaTeX"
 
 msgid "C_ut LatexBox"
-msgstr "Вирізати блок LaTeX"
+msgstr "_Вирізати блок LaTeX"
 
 msgid "Cut the Selected LatexBox"
 msgstr "Вирізати виділений блок LaTeX"
@@ -2666,7 +2666,7 @@ msgid "Save the Selected Image as a PNG file"
 msgstr "Зберегти виділене зображення в формат PNG"
 
 msgid "_Edit Image..."
-msgstr "Редагувати зображення..."
+msgstr "_Редагувати зображення..."
 
 msgid "Edit the Selected Image"
 msgstr "Редагувати виділене зображення"
@@ -2678,7 +2678,7 @@ msgid "Cut the Selected Image"
 msgstr "Вирізати виділене зображення"
 
 msgid "_Copy Image"
-msgstr "Копіювати зображення"
+msgstr "_Копіювати зображення"
 
 msgid "Copy the Selected Image"
 msgstr "Копіювати виділене зображення"
@@ -2807,7 +2807,7 @@ msgid "Scrollbar Overlays Text Editor"
 msgstr "Прокрутка накладається на текстовий редактор"
 
 msgid "System Default"
-msgstr "Скинути налаштування"
+msgstr "Типово для системи"
 
 msgid "Yes"
 msgstr "Так"
@@ -2912,7 +2912,7 @@ msgid "Enable Debug Log"
 msgstr "Ввімкнути логування"
 
 msgid "Debug Log Directory"
-msgstr "Каталог для логів"
+msgstr "Каталог журналу налагодження"
 
 msgid "Enable System Tray Docking"
 msgstr "Сховати в системний трей"
@@ -3002,10 +3002,10 @@ msgid "Workaround for clipboard-related freezes on KDE 6 with Klipper"
 msgstr "Обхідне рішення для зависань буфера обміну в KDE 6 з Klipper"
 
 msgid "Limit of Undoable Steps Per Node"
-msgstr "Ліміт операцій відміни"
+msgstr "Ліміт операцій скасування для кожної гілки"
 
 msgid "Auto Link CamelCase Text to Node With Same Name"
-msgstr "Автоматично прикріпляти текст в CamelCase до ноди з такою ж назвою"
+msgstr "Автоматично створювати посилання з тексту CamelCase на гілку з такою ж назвою"
 
 msgid "Auto Link URLs"
 msgstr "URL-адреси автоматичного посилання"
@@ -3086,7 +3086,7 @@ msgid "Off"
 msgstr "Вимк"
 
 msgid "Text Margin: Left"
-msgstr "Текстове поле: Вліво"
+msgstr "Поле тексту: ліворуч"
 
 msgid "Right"
 msgstr "Праворуч"
@@ -3182,7 +3182,7 @@ msgid "Default Text Nodes Icons"
 msgstr "Іконки для текстових гілок"
 
 msgid "Restore Expanded/Collapsed Status"
-msgstr "Зберігати статус гілок"
+msgstr "Відновлювати стан розгорнутих / згорнутих гілок"
 
 msgid "Expand all Nodes"
 msgstr "Розгорнути гілки"
@@ -3245,11 +3245,11 @@ msgstr "Файл бази даних %s пошкоджений, дивіться
 msgid ""
 "%s write failed - file is missing. Reattach USB drive or shared resource."
 msgstr ""
-"%s запис неможливий - файл відсутній. Підключіть USB пристрій повторно."
+"%s запис неможливий - файл відсутній. Підключіть USB пристрій або спільний ресурс повторно."
 
 #, c-format
 msgid "%s write failed - is file blocked by a sync program?"
-msgstr "%s запис неможливий - можливо файл заблокований іншою програмою?"
+msgstr "%s запис неможливий - можливо файл заблокований програмою синхронізації?"
 
 #, c-format
 msgid ""

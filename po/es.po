@@ -32,7 +32,7 @@ msgstr "Inserta Caja de Código"
 
 #, c-format
 msgid "The Maximum Size for Embedded Files is %s MB."
-msgstr "El tamaño máximo para archivos incluídos es %s MB."
+msgstr "El tamaño máximo para archivos insertados es %s MB."
 
 msgid "Do you want to Continue?"
 msgstr "¿Desea continuar?"
@@ -365,7 +365,7 @@ msgid "Node name to select"
 msgstr "Nombre del nodo que se va a seleccionar"
 
 msgid "Anchor name to scroll to in node"
-msgstr "Nombre de ancla a dirigirse en nodo"
+msgstr "Nombre del ancla a la que desplazarse dentro del nodo"
 
 msgid "Export to HTML at specified directory path"
 msgstr "Exportar a HTML al Directorio de ruta especificada"
@@ -566,7 +566,7 @@ msgid "Single SQLite File, 7-zip Encrypted and Password Protected"
 msgstr "Archivo SQLite único, cifrado con 7-Zip y protegido con contraseña"
 
 msgid "Single XML File"
-msgstr "Archivo tipo XML"
+msgstr "Archivo XML individual"
 
 msgid "Single XML File, 7-zip Encrypted and Password Protected"
 msgstr "Archivo XML único, cifrado con 7-Zip y protegido con contraseña"
@@ -717,7 +717,7 @@ msgid "Tutorial"
 msgstr "Tutorial"
 
 msgid "Reference"
-msgstr "Referencias"
+msgstr "Referencia"
 
 msgid "LaTeX Math and Equations Tutorial"
 msgstr "Tutorial de LateX para Matemáticas y Ecuaciones"
@@ -792,7 +792,7 @@ msgid "Column Properties"
 msgstr "Propiedades de columnas"
 
 msgid "Lightweight Interface (much faster for large tables)"
-msgstr "Interface ágil (mas rápido para tablas grandes)"
+msgstr "Interfaz ligera (mucho más rápida para tablas grandes)"
 
 msgid "Import from CSV File"
 msgstr "Importar desde archivo CSV"
@@ -903,10 +903,10 @@ msgid ""
 "In order to clear all the exclusions, use the menu:\n"
 "Search -> Clear All Exclusions From Search"
 msgstr ""
-"Al menos un nodo a sido ignorado debido a exclusiones en las propiedades del "
-"nodo.\n"
-"En orden de eliminar las exclusiones, use el menu:\n"
-"Buscar  -> Eliminar Exclusiones bajo Buscar"
+"Al menos un nodo se ha omitido debido a las exclusiones configuradas en sus "
+"propiedades.\n"
+"Para eliminar todas las exclusiones, use el menú:\n"
+"Buscar -> Eliminar todas las exclusiones de la búsqueda"
 
 #, c-format
 msgid "Hide (Restore with '%s')"
@@ -1049,7 +1049,7 @@ msgid "Read Only"
 msgstr "Sólo lectura"
 
 msgid "Unique Id"
-msgstr "Identidad Única"
+msgstr "Identificador único"
 
 msgid "Shared Nodes Group"
 msgstr "Grupo de Nodos Compartidos"
@@ -1365,13 +1365,13 @@ msgid "Start a New Instance of CherryTree"
 msgstr "Abrir una nueva instancia de CherryTree"
 
 msgid "_Open File..."
-msgstr "Ab_rir archivo."
+msgstr "Ab_rir archivo..."
 
 msgid "Open a CherryTree File"
 msgstr "Abrir Archivo de CherryTree"
 
 msgid "Open Fo_lder..."
-msgstr "Abrir archivo."
+msgstr "Abrir car_peta..."
 
 msgid "Open a CherryTree Folder"
 msgstr "Abrir una carpeta de CherryTree"
@@ -1521,7 +1521,7 @@ msgid "Lower the Case of the Selection/the Underlying Word"
 msgstr "Cambia a minúsculas la palabra actual o selección"
 
 msgid "_Upper Case of Selection/Word"
-msgstr "May_usculas para la palabra/seleccion"
+msgstr "May_úsculas para la palabra/selección"
 
 msgid "Upper the Case of the Selection/the Underlying Word"
 msgstr "Cambia a mayúsculas la palabra actual o selección"
@@ -1800,7 +1800,7 @@ msgid "Format Clo_ne"
 msgstr "Clonar formato"
 
 msgid "Clone the Text Format Type at Cursor"
-msgstr "Guardar en memoria formato del texto bajo el cursor"
+msgstr "Copiar el formato de texto bajo el cursor"
 
 msgid "Repeat _Last Format"
 msgstr "Repetir el _último formato"
@@ -1879,7 +1879,7 @@ msgstr ""
 "Activar/Desactivar título de cuarto nivel (h4) para el texto seleccionado"
 
 msgid "Toggle h_5 Property"
-msgstr "Activar propiedad Título h_5"
+msgstr "Activar/desactivar título h_5"
 
 msgid "Toggle h5 Property of the Selected Text"
 msgstr ""
@@ -1928,7 +1928,7 @@ msgid "Set/Unset _Numbered List"
 msgstr "Activar/Desactivar lista _numerada"
 
 msgid "Set/Unset the Current Paragraph/Selection as a Numbered List"
-msgstr "Marcar/Desmarcar párrafo actual como elemento de una lista numerada"
+msgstr "Marcar/desmarcar el párrafo o la selección actual como lista numerada"
 
 msgid "Set/Unset _To-Do List"
 msgstr "Activar/Desactivar lista de _Tareas"
@@ -2385,7 +2385,7 @@ msgstr "Últimos nodos visitados en cabecera del nombre del nodo"
 
 msgid "Decrease the Number of Last Visited Nodes on Node Name Header"
 msgstr ""
-"Reduce el número de Últimos nodos visitados en Título de Nombres de Nodo"
+"Reducir el número de últimos nodos visitados en la cabecera del nombre del nodo"
 
 msgid "Full Screen _On/Off"
 msgstr "Activar/Desactivar Pantalla completa"
@@ -2430,7 +2430,7 @@ msgid "From _Indented List File"
 msgstr "Desde Lista de archivo Indentado"
 
 msgid "Add Nodes from an Indented List File to the Current Tree"
-msgstr "Añadir nodos desde Lista de Archivo indentado al árbol actual"
+msgstr "Añadir nodos desde un archivo de lista con sangría al árbol actual"
 
 msgid "From _Plain Text File"
 msgstr "Desde archivo de texto _sin formato"
@@ -2501,7 +2501,7 @@ msgid "Add Nodes of a NoteCase HTML File to the Current Tree"
 msgstr "Añadir nodos de un archivo de NoteCase  HTML al árbol actual"
 
 msgid "From _RedNotebook HTML File"
-msgstr "Desde carpeta de _RedNotebook HTML"
+msgstr "Desde archivo HTML de _RedNotebook"
 
 msgid "Add Nodes of a RedNotebook HTML file to the Current Tree"
 msgstr "Añadir nodos de un archivo de RedNotebook HTML al árbol actual"
@@ -2510,7 +2510,7 @@ msgid "From T_omboy Folder"
 msgstr "Desde carpeta de T_omboy"
 
 msgid "Add Nodes of a Tomboy Folder to the Current Tree"
-msgstr "Añadir nodos de de una carpeta de Tomboy al árbol actual"
+msgstr "Añadir nodos de una carpeta de Tomboy al árbol actual"
 
 msgid "From T_reepad Lite File"
 msgstr "Desde archivo de T_reepad Lite"
@@ -2693,7 +2693,7 @@ msgid "Save the Selected Image as a PNG file"
 msgstr "Guardar la imagen seleccionada como archivo PNG"
 
 msgid "_Edit Image..."
-msgstr "Editar _imagen."
+msgstr "Editar _imagen..."
 
 msgid "Edit the Selected Image"
 msgstr "Editar la imagen seleccionada"
@@ -2843,7 +2843,7 @@ msgid "No"
 msgstr "No"
 
 msgid "Enable Tooltips When Hovering"
-msgstr "Habilita Sugerencias al Cernir"
+msgstr "Activar sugerencias al pasar el cursor"
 
 msgid "Menus"
 msgstr "Menus"
@@ -3097,13 +3097,13 @@ msgid "Use Line Wrapping"
 msgstr "Usar Ajuste de línea"
 
 msgid "Line Wrapping Indentation"
-msgstr "Indentar de ajuste de línea"
+msgstr "Sangría de las líneas ajustadas"
 
 msgid "Enable Automatic Indentation"
 msgstr "Habilitar indentación automática"
 
 msgid "Scroll Beyond Last Line"
-msgstr "Desplazar posterior a última línea"
+msgstr "Desplazarse más allá de la última línea"
 
 msgid "Cursor Blinking"
 msgstr "Cursor parpadeando"
@@ -3262,7 +3262,7 @@ msgid "Failed to encrypt the file"
 msgstr "Fallo al encriptar archivo"
 
 msgid "A Restore From Backup Was Necessary For:"
-msgstr "Una Restauración de Backup fue necesaria para:"
+msgstr "Fue necesaria una restauración desde el respaldo para:"
 
 #, c-format
 msgid "The database file %s is corrupt, see log for more details."
@@ -3279,7 +3279,8 @@ msgstr ""
 #, c-format
 msgid "%s write failed - is file blocked by a sync program?"
 msgstr ""
-"Fallo al escribir %s- archivo bloqueado por un programa de sincronización?"
+"Error al escribir %s: ¿el archivo está bloqueado por un programa de "
+"sincronización?"
 
 #, c-format
 msgid ""

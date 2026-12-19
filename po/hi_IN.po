@@ -189,7 +189,7 @@ msgstr "PNG छवि"
 
 #, c-format
 msgid "Write to %s Failed"
-msgstr "%s को लिखें विफल"
+msgstr "%s में लिखना विफल रहा"
 
 #, c-format
 msgid "The Folder Link '%s' is Not Valid."
@@ -297,7 +297,7 @@ msgid "Selected nodes with children will be deleted too."
 msgstr "चयनित नोड उनके चाइल्ड नोड सहित हटाए जाएँगे।"
 
 msgid "Select the New Parent"
-msgstr "नए पॆरॆंट का चयन करें"
+msgstr "नए पैरेंट का चयन करें"
 
 msgid "The new chosen parent is still the old parent!"
 msgstr "नया चुना हुआ पॆरॆंटअभी भी पुराना पॆरॆंट है!"
@@ -312,7 +312,7 @@ msgid "The new parent can't be the very node to move!"
 msgstr "नया पैरेंट स्थानांतरित किए जाने वाला नोड स्वयं नहीं हो सकता!"
 
 msgid "The new parent can't be one of his children!"
-msgstr "नया पॆरॆंट नोड उसके चाइल्ड  में से एक नहीं हो सकता!"
+msgstr "नया पैरेंट नोड उसके उपनोड्स में से एक नहीं हो सकता!"
 
 #, c-format
 msgid "%s Nodes Properties Changed"
@@ -414,7 +414,7 @@ msgid "Croatian"
 msgstr "क्रोएशियाई"
 
 msgid "Czech"
-msgstr "Czech"
+msgstr "चेक"
 
 msgid "Dutch"
 msgstr "डच"
@@ -891,7 +891,7 @@ msgid ""
 "In order to clear all the exclusions, use the menu:\n"
 "Search -> Clear All Exclusions From Search"
 msgstr ""
-"उनकी नोड गुणों में निर्धारित बहिष्करणों के कारण कम से कम एक नोड छोड़ दिया गया।\n"
+"नोड गुणों में निर्धारित बहिष्करणों के कारण कम से कम एक नोड छोड़ दिया गया।\n"
 "सभी बहिष्करण हटाने के लिए, मेनू का उपयोग करें:\n"
 "खोजें -> खोज से सभी बहिष्करण साफ़ करें"
 
@@ -1267,10 +1267,10 @@ msgid "Too_ls"
 msgstr "उप_करण"
 
 msgid "_Search"
-msgstr "ढूंढो"
+msgstr "_खोजें"
 
 msgid "_View"
-msgstr "देखना"
+msgstr "_दृश्य"
 
 msgid "_Bookmarks"
 msgstr "बुकमार्क"
@@ -1291,7 +1291,7 @@ msgid "B_ookmarks"
 msgstr "बु_कमार्क"
 
 msgid "_Import"
-msgstr "आयात"
+msgstr "_आयात"
 
 msgid "_Export"
 msgstr "_निर्यात"
@@ -1309,7 +1309,7 @@ msgid "L_ist"
 msgstr "स_ूची"
 
 msgid "_Justify"
-msgstr "जस्टिफाई"
+msgstr "_दोनों ओर संरेखित करें"
 
 msgid "Toggle _Font Property"
 msgstr "_फ़ॉन्ट गुण टॉगल करें"
@@ -1357,13 +1357,13 @@ msgid "Open a CherryTree Folder"
 msgstr "चेरीट्री फ़ोल्डर खोलें"
 
 msgid "_Save"
-msgstr "सहेजें"
+msgstr "_सहेजें"
 
 msgid "Save File"
 msgstr "फ़ाइल सहेजें"
 
 msgid "Save and _Vacuum"
-msgstr "सहेजें और _वैक्यूम"
+msgstr "सहेजें और _संकुचित करें"
 
 msgid "Save File and Vacuum"
 msgstr "फ़ाइल सहेजें और वैक्यूम करें"
@@ -1393,7 +1393,7 @@ msgid "_Import Preferences..."
 msgstr "_प्रेफरेंस आयात करें..."
 
 msgid "Import Preferences"
-msgstr "आयत करे प्रेफरेंस"
+msgstr "प्राथमिकताएँ आयात करें"
 
 msgid "_Export Preferences..."
 msgstr "_प्रेफरेंस निर्यात करें..."
@@ -1501,7 +1501,7 @@ msgid "Lower the Case of the Selection/the Underlying Word"
 msgstr "चयनित टेक्स्ट/कर्सर के नीचे के शब्द को लोअरकेस में बदलें"
 
 msgid "_Upper Case of Selection/Word"
-msgstr "_चयन/शब्द का ऊपरी मामला"
+msgstr "_चयन/शब्द को बड़े अक्षरों में बदलें"
 
 msgid "Upper the Case of the Selection/the Underlying Word"
 msgstr "चयन या कर्सर के नीचे के शब्द को बड़े अक्षरों में बदलें"
@@ -1513,7 +1513,7 @@ msgid "Toggle the Case of the Selection/the Underlying Word"
 msgstr "चयन/कर्सर के नीचे के शब्द के अक्षरों का रूप बदलें"
 
 msgid "Cu_t as Plain Text"
-msgstr "Plain Text के रूप में काटें"
+msgstr "_सादे टेक्स्ट के रूप में काटें"
 
 msgid "Cut as Plain Text, Discard the Rich Text Formatting"
 msgstr "Plain Text के रूप में काटें , Rich text को त्यागें"
@@ -1543,7 +1543,7 @@ msgid "Copy the Current Row/Selected Rows"
 msgstr "वर्तमान पंक्ति/चयनित पंक्तियों की कॉपी  बनाएँ"
 
 msgid "De_lete Row"
-msgstr "पंक्ति को हटाएं"
+msgstr "पंक्ति को _हटाएँ"
 
 msgid "Delete the Current Row/Selected Rows"
 msgstr "वर्तमान पंक्ति/चयनित पंक्तियाँ हटाएँ"
@@ -1684,7 +1684,7 @@ msgid "Sort all the Rows Descending"
 msgstr "अवरोही सभी पंक्तियों को क्रमबद्ध करें"
 
 msgid "Sort Rows As_cending"
-msgstr "आरोही पंक्तियों को क्रमबद्ध करें"
+msgstr "पंक्तियों को _आरोही क्रम में क्रमबद्ध करें"
 
 msgid "Sort all the Rows Ascending"
 msgstr "आरोही सभी पंक्तियों को क्रमबद्ध करें"
@@ -1876,10 +1876,10 @@ msgid "Toggle Su_bscript Property"
 msgstr "चयनित टेक्स्ट की _सबस्क्रिप्ट प्रॉपर्टी टॉगल करें"
 
 msgid "Toggle Subscript Property of the Selected Text"
-msgstr "चयनित पाठ की सुपरस्क्रिप्ट प्रॉपर्टी टॉगल करें"
+msgstr "चयनित पाठ की सबस्क्रिप्ट प्रॉपर्टी टॉगल करें"
 
 msgid "Toggle Su_perscript Property"
-msgstr "सुपरस्क्रिप्ट प्रॉपर्टी टॉगल करें"
+msgstr "_सुपरस्क्रिप्ट प्रॉपर्टी टॉगल करें"
 
 msgid "Toggle Superscript Property of the Selected Text"
 msgstr "चयनित पाठ की सुपरस्क्रिप्ट प्रॉपर्टी टॉगल करें"
@@ -1927,7 +1927,7 @@ msgid "Justify Right the Current Paragraph"
 msgstr "जस्टिफाई राइट द करंट पैराग्राफ"
 
 msgid "Justify _Fill"
-msgstr "जस्टिफाई फिल"
+msgstr "दोनों ओर _संरेखण"
 
 msgid "Justify Fill the Current Paragraph"
 msgstr "वर्तमान पैराग्राफ को भरने का औचित्य सिद्ध करें"
@@ -1948,7 +1948,7 @@ msgid "_Expand TOC Headers"
 msgstr "TOC शीर्षक _विस्तृत करें"
 
 msgid "Expand TOC Headers"
-msgstr "TOC शीर्षक विस्तृत करें"
+msgstr "विषय-सूची शीर्षक विस्तृत करें"
 
 msgid "_Collapse TOC Headers"
 msgstr "TOC शीर्षक _संकुचित करें"
@@ -2111,7 +2111,7 @@ msgstr "चिल्ड्रन सिंटैक्स _इनहेरिट
 msgid ""
 "Change the Selected Node's Children Syntax Highlighting to the Parent's "
 "Syntax Highlighting"
-msgstr "चयनित नोड के चिल्ड्रन सिंटैक्स हाइलाइटिंग को पॆरॆंट नोड के सिंटैक्स हाइलाइटिंग में बदलें"
+msgstr "चयनित नोड के चाइल्ड नोड्स की सिंटैक्स हाइलाइटिंग को पैरेंट नोड की सिंटैक्स हाइलाइटिंग में बदलें"
 
 msgid "_Handle Bookmarks..."
 msgstr "_बुकमार्क संभालें..."
@@ -2147,7 +2147,7 @@ msgid "Move the Selected Node Up"
 msgstr "चयनित नोड को ऊपर ले जाएँ"
 
 msgid "Node _Down"
-msgstr "नोड _नीचे"
+msgstr "नोड को _नीचे ले जाएँ"
 
 msgid "Move the Selected Node Down"
 msgstr "चयनित नोड को नीचे ले जाएँ"
@@ -2300,12 +2300,10 @@ msgid "Toggle Show/Hide Toolbar"
 msgstr "टूलबार दिखाएँ/छुपाएँ टॉगल करें"
 
 msgid "Show/Hide _Statusbar"
-msgstr "स्टेटसबार दिखाएँ/छुपाएँ"
+msgstr "_स्टेटसबार दिखाएँ/छुपाएँ"
 
 msgid "Toggle Show/Hide Statusbar"
-msgstr ""
-"टॉगल दिखाएँ/छुपाएँ\n"
-" स्टेटस बार"
+msgstr "स्टेटस बार दिखाएँ/छुपाएँ"
 
 msgid "Show/Hide _Lines Node Parent to Children"
 msgstr "दिखाएँ/छुपाएँ _लाइन्स नोड पेरेंट टु चाइल्ड"
@@ -2503,7 +2501,7 @@ msgid "Export to Plain _Text"
 msgstr "Plain Text  में निर्यात करें"
 
 msgid "Export to Plain Text"
-msgstr "Plain Text  में निर्यात करें"
+msgstr "सादे टेक्स्ट में निर्यात करें"
 
 msgid "_Export To CherryTree"
 msgstr "_चेरीट्री में निर्यात करें"
@@ -2653,7 +2651,7 @@ msgid "Save the Selected Image as a PNG file"
 msgstr "चयनित Image को PNG फ़ाइल के रूप में सहेजें"
 
 msgid "_Edit Image..."
-msgstr "_Image संपादित करें..."
+msgstr "छवि _संपादित करें..."
 
 msgid "Edit the Selected Image"
 msgstr "चयनित Image संपादित करें"
@@ -2665,10 +2663,10 @@ msgid "Cut the Selected Image"
 msgstr "चयनित छवि काटें"
 
 msgid "_Copy Image"
-msgstr "_नकल Image"
+msgstr "छवि _कॉपी करें"
 
 msgid "Copy the Selected Image"
-msgstr "चयनित Image की प्रतिलिपि बनाएँ"
+msgstr "चयनित छवि की प्रतिलिपि बनाएँ"
 
 msgid "_Delete Image"
 msgstr "_छवि हटाएं"
@@ -2898,7 +2896,7 @@ msgid "Enable Debug Log"
 msgstr "डीबग लॉग सक्षम करें"
 
 msgid "Debug Log Directory"
-msgstr "डीबग लॉग सक्षम करें"
+msgstr "डीबग लॉग निर्देशिका"
 
 msgid "Enable System Tray Docking"
 msgstr "सिस्टम ट्रे डॉकिंग सक्षम करें"
@@ -3120,7 +3118,7 @@ msgid "Text Foreground"
 msgstr "पाठ अग्रभूमि"
 
 msgid "Text Background"
-msgstr "टेक्स्ट  बैकग्राउंड"
+msgstr "पाठ की पृष्ठभूमि"
 
 msgid "Selection Foreground"
 msgstr "चयन अग्रभूमि"
@@ -3246,7 +3244,7 @@ msgid "_Exit CherryTree"
 msgstr "_चेरी ट्री से बाहर निकलें"
 
 msgid "HTML Document"
-msgstr "HTMLडाक्यूमेंट"
+msgstr "HTML दस्तावेज़"
 
 msgid "Markdown Document"
 msgstr "Markdown डाक्यूमेंट"

@@ -306,7 +306,7 @@ msgid "The new parent can't be the very node to move!"
 msgstr "新的父節點不能隨意移動！"
 
 msgid "The new parent can't be one of his children!"
-msgstr "父節點不能是其自身的子節點！"
+msgstr "新的父節點不能是要移動節點的後代節點！"
 
 #, c-format
 msgid "%s Nodes Properties Changed"
@@ -347,7 +347,7 @@ msgid "Node name to select"
 msgstr "要選取的節點名稱"
 
 msgid "Anchor name to scroll to in node"
-msgstr "捲動到節點中的錨點"
+msgstr "節點中要捲動到的錨點名稱"
 
 msgid "Export to HTML at specified directory path"
 msgstr "在指定的目錄路徑下匯出為 HTML"
@@ -607,7 +607,7 @@ msgid "Do you want to Execute the Code?"
 msgstr "你想執行代碼嗎？"
 
 msgid "Ask Confirmation Before Executing the Code"
-msgstr "執行代碼前請確認"
+msgstr "執行代碼前要求確認"
 
 msgid "Use Internal Terminal"
 msgstr "使用內部終端機"
@@ -882,7 +882,7 @@ msgid ""
 msgstr ""
 "由於在節點屬性中設置了排除項，至少跳過了一個節點。\n"
 "為了清除所有排除項，請使用選單：\n"
-"搜索 -> 從搜尋中清除所有排除項"
+"搜尋 -> 從搜尋中清除所有排除項"
 
 #, c-format
 msgid "Hide (Restore with '%s')"
@@ -1025,7 +1025,7 @@ msgid "Read Only"
 msgstr "唯讀"
 
 msgid "Unique Id"
-msgstr "單一 ID"
+msgstr "唯一 ID"
 
 msgid "Shared Nodes Group"
 msgstr "分享的節點群組"
@@ -1052,7 +1052,7 @@ msgid "Selected Nodes Only"
 msgstr "僅選取的節點"
 
 msgid "Selected Node Only"
-msgstr "已選擇的節點"
+msgstr "僅選取的節點"
 
 msgid "Selected Nodes and Subnodes"
 msgstr "選取的節點及其子節點"
@@ -1294,7 +1294,7 @@ msgid "C_hange Case"
 msgstr "改變大小寫(_H)"
 
 msgid "L_ist"
-msgstr "列出(_I)"
+msgstr "列表(_I)"
 
 msgid "_Justify"
 msgstr "對齊(_J)"
@@ -1489,10 +1489,10 @@ msgid "Lower the Case of the Selection/the Underlying Word"
 msgstr "選中文字轉換為小寫"
 
 msgid "_Upper Case of Selection/Word"
-msgstr "選中文字轉換為大寫(_U)"
+msgstr "將選取內容或單詞轉換為大寫(_U)"
 
 msgid "Upper the Case of the Selection/the Underlying Word"
-msgstr "選中文字轉換為大寫"
+msgstr "將選取內容或游標所在單字轉換為大寫"
 
 msgid "_Toggle Case of Selection/Word"
 msgstr "切換已選中文字的大小寫(_T)"
@@ -1732,7 +1732,7 @@ msgid "Delete the Selected CodeBox"
 msgstr "刪除當前所選的代碼框"
 
 msgid "Delete CodeBox _Keep Content"
-msgstr "刪除代碼框但保留其內容(_ K)"
+msgstr "刪除代碼框但保留其內容(_K)"
 
 msgid "Delete the Selected CodeBox But Keep Its Content"
 msgstr "刪除所選的代碼框但保留其內容"
@@ -1888,7 +1888,7 @@ msgid "Set/Unset _Numbered List"
 msgstr "設置/取消數字列表(_N)"
 
 msgid "Set/Unset the Current Paragraph/Selection as a Numbered List"
-msgstr "設置/取消數字列表"
+msgstr "將目前段落/選取內容設為或取消為數字列表"
 
 msgid "Set/Unset _To-Do List"
 msgstr "設置/取消To-Do列表(_T)"
@@ -1933,16 +1933,16 @@ msgid "Unindent the Current Paragraph"
 msgstr "解除當前段落的縮排"
 
 msgid "_Expand TOC Headers"
-msgstr "展開目錄標題(_E)"
+msgstr "展開標題對應的內容(_E)"
 
 msgid "Expand TOC Headers"
-msgstr "展開目錄標題"
+msgstr "展開由標題錨點標記的內容"
 
 msgid "_Collapse TOC Headers"
-msgstr "折疊目錄標題(_C)"
+msgstr "折疊標題對應的內容(_C)"
 
 msgid "Collapse TOC Headers"
-msgstr "折疊所有目錄標題"
+msgstr "折疊由標題錨點標記的內容"
 
 msgid "Tools"
 msgstr "工具"
@@ -2008,7 +2008,7 @@ msgid "Add _Node..."
 msgstr "新增節點(_N)..."
 
 msgid "Add a Node having the same Parent of the Selected Node"
-msgstr "新增一個當前選中節點的上級節點"
+msgstr "新增一個與當前選中節點具有相同父節點的節點"
 
 msgid "Add _Subnode..."
 msgstr "新增子節點(_S)..."
@@ -2088,7 +2088,7 @@ msgid "Toggle the Read Only Property of the Selected Node"
 msgstr "切換已選節點的唯讀屬性"
 
 msgid "Cop_y Link to Node"
-msgstr "將連結複製到節點(_Y)"
+msgstr "複製指向節點的連結(_Y)"
 
 msgid "Copy Link to the Selected Node to Clipboard"
 msgstr "將指向選定節點的連結複製到剪貼板"
@@ -2333,7 +2333,7 @@ msgid "L_ess Last Visited Nodes on Node Name Header"
 msgstr "在節點名稱標題中顯示較少的最近訪問節點(_E)"
 
 msgid "Decrease the Number of Last Visited Nodes on Node Name Header"
-msgstr "減少節點標題頭上次訪問的節點"
+msgstr "減少節點名稱標題中最近訪問節點的數量"
 
 msgid "Full Screen _On/Off"
 msgstr "切換全螢幕(_O)"
@@ -2402,7 +2402,7 @@ msgid "From _Folder of HTML Files"
 msgstr "來自 HTML 目錄(_F)"
 
 msgid "Add Nodes from a Folder of HTML Files to the Current Tree"
-msgstr "將 HTML 目錄新增節點到當前樹"
+msgstr "將 HTML 目錄中的節點新增到當前樹"
 
 msgid "From _Markdown File"
 msgstr "來自 Markdown 檔案"
@@ -2456,7 +2456,7 @@ msgid "From T_omboy Folder"
 msgstr "來自 Tomboy 目錄(_O)"
 
 msgid "Add Nodes of a Tomboy Folder to the Current Tree"
-msgstr "將 Tomboy 目錄新增節點到當前樹"
+msgstr "將 Tomboy 目錄中的節點新增到當前樹"
 
 msgid "From T_reepad Lite File"
 msgstr "來自 Treepad 檔案(_R)"
@@ -2600,7 +2600,7 @@ msgid "_Rename"
 msgstr "重命名(_R)"
 
 msgid "Rename Embedded File"
-msgstr "命名嵌入檔案"
+msgstr "重新命名嵌入檔案"
 
 msgid "_Save LatexBox as PNG..."
 msgstr "將 LaTeXBox 另存為 PNG(_S)..."
@@ -2771,7 +2771,7 @@ msgid "Toolbar Icons Size"
 msgstr "工具欄圖示大小"
 
 msgid "Last Visited Nodes on Node Name Header"
-msgstr "節點標題頭上次訪問的節點"
+msgstr "節點名稱標題中最近訪問的節點"
 
 msgid "Scrollbar Slider Minimum Size (0 = System Default)"
 msgstr "滾動條浮動塊最小尺寸（0=系統預設）"
@@ -2971,7 +2971,7 @@ msgid "Do Not Auto-Select Objects on Single Click"
 msgstr "點擊時不要自動選擇對象"
 
 msgid "Workaround for clipboard-related freezes on KDE 6 with Klipper"
-msgstr "使用 Klipper 解決 KDE 6 上剪貼簿相關卡頓問題的變通方法"
+msgstr "針對使用 Klipper 的 KDE 6 上剪貼簿相關凍結問題的變通方法"
 
 msgid "Limit of Undoable Steps Per Node"
 msgstr "每個節點撤銷步數限制"
@@ -3025,7 +3025,7 @@ msgid "Enable Symbol Auto Replacement"
 msgstr "啟用符號自動替換"
 
 msgid "Supported Symbols Auto Replacements"
-msgstr "啟用符號自動替換"
+msgstr "支援的符號自動替換"
 
 msgid "Only at the Start of the Line"
 msgstr "僅在行首"
@@ -3130,7 +3130,7 @@ msgid "Set Dark Theme Icons"
 msgstr "設定暗黑主題圖示"
 
 msgid "Set Light Theme Icons"
-msgstr "設定清新主題圖示"
+msgstr "設定淺色主題圖示"
 
 msgid "Set Default Icons"
 msgstr "設定預設圖示"

@@ -146,7 +146,7 @@ msgid "Pick a Background Color"
 msgstr "Choisir une couleur de fond"
 
 msgid "Checking for Newer Version..."
-msgstr "Vérifications de la version..."
+msgstr "Recherche d'une version plus récente..."
 
 msgid "Failed to Retrieve Latest Version Information - Try Again Later."
 msgstr ""
@@ -354,7 +354,7 @@ msgid "The Size of the Toolbar Icons is already at the Minimum Value."
 msgstr "La taille des icônes de la barre d'outils est au minimum."
 
 msgid "Print CherryTree version"
-msgstr "Afficher la version de CherryTree"
+msgstr "Imprimer la version de CherryTree"
 
 msgid "Numeric node ID to select"
 msgstr "ID numérique du nœud à sélectionner"
@@ -1354,11 +1354,11 @@ msgid "C_hange Case"
 msgstr "C_hanger la casse"
 
 msgid "L_ist"
-msgstr "L_istes"
+msgstr "L_iste"
 
 # where to place the underscore?
 msgid "_Justify"
-msgstr "Alignement"
+msgstr "_Justifier"
 
 msgid "Toggle _Font Property"
 msgstr "Changer les propriétés de la_fonte"
@@ -1437,7 +1437,7 @@ msgid "P_rint..."
 msgstr "Imp_rimer..."
 
 msgid "Print"
-msgstr "Impression"
+msgstr "Imprimer"
 
 msgid "Preferences"
 msgstr "Préférences"
@@ -1670,7 +1670,7 @@ msgid "_Paste Column"
 msgstr "Coller la colonne"
 
 msgid "Paste a Table Column"
-msgstr "Coller une ligne au tableau"
+msgstr "Coller une colonne du tableau"
 
 msgid "De_lete Column"
 msgstr "Supprimer la Co_lonne"
@@ -1971,7 +1971,7 @@ msgid "Set/Unset _Numbered List"
 msgstr "(Dés)Activer la liste _numérotée"
 
 msgid "Set/Unset the Current Paragraph/Selection as a Numbered List"
-msgstr "(Dés)Afficher le paragraphe courant/la sélection en liste numérotée"
+msgstr "Activer/désactiver la numérotation du paragraphe courant/de la sélection"
 
 # where to place the underscore?
 msgid "Set/Unset _To-Do List"
@@ -2000,7 +2000,7 @@ msgid "Justify Right the Current Paragraph"
 msgstr "Aligner à droite le paragraphe courant"
 
 msgid "Justify _Fill"
-msgstr "Justifier"
+msgstr "_Justifier"
 
 msgid "Justify Fill the Current Paragraph"
 msgstr "Justifier le paragraphe courant"
@@ -2189,7 +2189,7 @@ msgid "Cop_y Link to Node"
 msgstr "Copier le lien vers le nœud"
 
 msgid "Copy Link to the Selected Node to Clipboard"
-msgstr "Copier le lien du nœud sélectionné vers le bloc-notes"
+msgstr "Copier le lien du nœud sélectionné vers le presse-papiers"
 
 msgid "Children _Inherit Syntax"
 msgstr "Propager la colorat_ion syntaxe vers les enfants"
@@ -2197,7 +2197,7 @@ msgstr "Propager la colorat_ion syntaxe vers les enfants"
 msgid ""
 "Change the Selected Node's Children Syntax Highlighting to the Parent's "
 "Syntax Highlighting"
-msgstr "Propager la coloration syntaxique du nœud sélectionné vers ses enfants"
+msgstr "Remplacer la coloration syntaxique des enfants du nœud sélectionné par celle du parent"
 
 # where to place the underscore?
 msgid "_Handle Bookmarks..."
@@ -2434,7 +2434,7 @@ msgid "Increase the Size of the Toolbar Icons"
 msgstr "Augmenter la taille des icônes de la Barre d'Outils"
 
 msgid "_Decrease Toolbar Icons Size"
-msgstr "_Diminuer la taille des icônes de la Barre d'Icônes"
+msgstr "_Diminuer la taille des icônes de la barre d'outils"
 
 msgid "Decrease the Size of the Toolbar Icons"
 msgstr "Diminuer la taille des icônes de la Barre d'Outils"
@@ -2456,7 +2456,7 @@ msgstr "Moins de nœuds récemment consultés dans la barre de nom de nœ_ud"
 # à vérifier à l'usage
 msgid "Decrease the Number of Last Visited Nodes on Node Name Header"
 msgstr ""
-"Réduire le nombre de derniers nœuds consultés dans dans la barre de nom de "
+"Réduire le nombre de derniers nœuds consultés dans la barre de nom de "
 "nœud"
 
 msgid "Full Screen _On/Off"
@@ -2638,7 +2638,7 @@ msgid "_Check Newer Version"
 msgstr "Vérifier les mises-à-jour"
 
 msgid "Check for a Newer Version Available Online"
-msgstr "Vérifier l'existence d'une nouvelle version"
+msgstr "Vérifier la disponibilité en ligne d'une nouvelle version"
 
 msgid "_Website"
 msgstr "site _Web"
@@ -2820,7 +2820,7 @@ msgid "Toggle Show/Hide CherryTree"
 msgstr "Bascule Afficher/Masquer CherryTree"
 
 msgid "Edit the Underlying Link"
-msgstr "Éditer le lien souligné"
+msgstr "Modifier le lien associé"
 
 msgid "C_ut Link"
 msgstr "Co_uper le lien"
@@ -2908,7 +2908,7 @@ msgid "Menubar in Titlebar"
 msgstr "Activer la Barre des Menus dans la Barre de Titre"
 
 msgid "Toolbar Icons Size"
-msgstr "Taille des icônes de la Barre d'Icônes"
+msgstr "Taille des icônes de la barre d'outils"
 
 msgid "Last Visited Nodes on Node Name Header"
 msgstr "Afficher le nombre de nœuds consultés dans la barre de nom de nœud"
@@ -3191,7 +3191,7 @@ msgid "Enable Automatic Indentation"
 msgstr "Activer l'Indentation automatique"
 
 msgid "Scroll Beyond Last Line"
-msgstr "Défilement jusqu'à la dernière ligne"
+msgstr "Défilement au-delà de la dernière ligne"
 
 msgid "Cursor Blinking"
 msgstr "Curseur clignotant"
@@ -3254,7 +3254,7 @@ msgid "Text Background"
 msgstr "Couleur de fond du texte"
 
 msgid "Selection Foreground"
-msgstr "Choisir une couleur de premier plan"
+msgstr "Couleur de premier plan de la sélection"
 
 msgid "Cursor"
 msgstr "Curseur"
@@ -3275,7 +3275,7 @@ msgid "Set Dark Theme Icons"
 msgstr "Définir les icônes pour le thème sombre"
 
 msgid "Set Light Theme Icons"
-msgstr "Définir les icônes par defaut"
+msgstr "Définir les icônes du thème clair"
 
 msgid "Set Default Icons"
 msgstr "Définir les icônes par défaut"
@@ -3352,7 +3352,7 @@ msgid "Failed to encrypt the file"
 msgstr "Échec du chiffrement du fichier"
 
 msgid "A Restore From Backup Was Necessary For:"
-msgstr "Une restauration depuis une sauvegarde est nécessaire pour :"
+msgstr "Une restauration depuis une sauvegarde a été nécessaire pour :"
 
 #, c-format
 msgid "The database file %s is corrupt, see log for more details."
@@ -3370,8 +3370,8 @@ msgstr ""
 #, c-format
 msgid "%s write failed - is file blocked by a sync program?"
 msgstr ""
-"%s écriture manquée - est-ce que le fichier est bloqué par une "
-"synchronisation en cours ?"
+"Échec de l'écriture de %s : le fichier est-il bloqué par un programme de "
+"synchronisation ?"
 
 #, c-format
 msgid ""

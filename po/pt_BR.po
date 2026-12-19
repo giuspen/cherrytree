@@ -348,7 +348,7 @@ msgid "The Size of the Toolbar Icons is already at the Minimum Value."
 msgstr "O tamanho dos ícones da barra de ferramentas já está no valor mínimo."
 
 msgid "Print CherryTree version"
-msgstr "Mostrar versão CherryTree"
+msgstr "Mostrar versão do CherryTree"
 
 msgid "Numeric node ID to select"
 msgstr "ID numérico do nó a selecionar"
@@ -363,7 +363,7 @@ msgid "Node name to select"
 msgstr "Nome do nó a selecionar"
 
 msgid "Anchor name to scroll to in node"
-msgstr "Nome da âncora para deslizar no nó"
+msgstr "Nome da âncora a ser alcançada ao rolar pelo nó"
 
 msgid "Export to HTML at specified directory path"
 msgstr "Exportar para HTML e especificar o caminho do diretório"
@@ -552,7 +552,7 @@ msgid "Sort the Bookmarks Descending"
 msgstr "Ordenar os marcadores de forma descendente"
 
 msgid "Sort the Bookmarks Ascending"
-msgstr "Ordenar os marcadores de forma descendente"
+msgstr "Ordenar os marcadores de forma crescente"
 
 msgid "Choose Storage Type"
 msgstr "Escolha o tipo de armazenamento"
@@ -715,7 +715,7 @@ msgid "Number of Shared Nodes / Groups"
 msgstr "Número de Nós / Grupos Compartilhados"
 
 msgid "Latex Text"
-msgstr "Testo Latex"
+msgstr "Texto LaTeX"
 
 msgid "Image Size dpi"
 msgstr "Tamanho DPI da imagem"
@@ -724,7 +724,7 @@ msgid "Tutorial"
 msgstr "Tutorial"
 
 msgid "Reference"
-msgstr "Referencia"
+msgstr "Referência"
 
 msgid "LaTeX Math and Equations Tutorial"
 msgstr "Tutorial LaTeX Math and Equatios"
@@ -798,7 +798,7 @@ msgid "Column Properties"
 msgstr "Propriedades da coluna"
 
 msgid "Lightweight Interface (much faster for large tables)"
-msgstr "Interface gráfico leve (muito mais rápido para tabelas grandes)"
+msgstr "Interface gráfica leve (muito mais rápida para tabelas grandes)"
 
 msgid "Import from CSV File"
 msgstr "Importar de um arquivo CSV"
@@ -873,19 +873,19 @@ msgid "Node Created Before"
 msgstr "Nó criado antes"
 
 msgid "Node Modified After"
-msgstr "Modificar nó depois"
+msgstr "Nó modificado após"
 
 msgid "Node Modified Before"
 msgstr "Modificar nó antes"
 
 msgid "Time filter"
-msgstr "Fitro de tempo"
+msgstr "Filtro de tempo"
 
 msgid "Node Content"
 msgstr "Conteúdo do nó"
 
 msgid "Node Name and Tags"
-msgstr "Pesquisa nos nomes ou etiquetas dos nós"
+msgstr "Nome do nó e etiquetas"
 
 msgid "Only Selected Node and Subnodes"
 msgstr "Apenas Nó selecionado e filhos"
@@ -1035,7 +1035,7 @@ msgid "Use Selected Icon"
 msgstr "Usar o ícone selecionado"
 
 msgid "Rich Text"
-msgstr "Texto Rico"
+msgstr "Texto formatado"
 
 msgid "Node Type"
 msgstr "Tipo do nó"
@@ -1168,7 +1168,7 @@ msgid "_Hide"
 msgstr "Ocultar"
 
 msgid "_Quit"
-msgstr "Sair"
+msgstr "_Sair"
 
 msgid "Hide the Window"
 msgstr "Ocultar janela"
@@ -1214,7 +1214,7 @@ msgstr ""
 "\"%s\""
 
 msgid "Do you want to Open the Last Backup?"
-msgstr "Você quer Abrir o Último Backup?"
+msgstr "Você quer abrir o último backup?"
 
 msgid "Failed to Load from Backup Data"
 msgstr "Falha ao carregar Dados de Backup"
@@ -1290,10 +1290,10 @@ msgid "Too_ls"
 msgstr "_Ferramentas"
 
 msgid "_Search"
-msgstr "Pesquisar"
+msgstr "_Pesquisar"
 
 msgid "_View"
-msgstr "Exibir"
+msgstr "_Exibir"
 
 msgid "_Bookmarks"
 msgstr "_Favoritos"
@@ -1368,13 +1368,13 @@ msgid "Start a New Instance of CherryTree"
 msgstr "Iniciar uma nova sessão do CherryTree"
 
 msgid "_Open File..."
-msgstr "Abrir arquivo..."
+msgstr "_Abrir arquivo..."
 
 msgid "Open a CherryTree File"
 msgstr "Abrir um arquivo do CherryTree"
 
 msgid "Open Fo_lder..."
-msgstr "Abrir pasta..."
+msgstr "Abrir _pasta..."
 
 msgid "Open a CherryTree Folder"
 msgstr "Abrir uma pasta do CherryTree"
@@ -1386,7 +1386,7 @@ msgid "Save File"
 msgstr "Salva arquivo"
 
 msgid "Save and _Vacuum"
-msgstr "Salvar e fechar"
+msgstr "Salvar e _compactar"
 
 msgid "Save File and Vacuum"
 msgstr "Salva arquivo e fecha"
@@ -1476,7 +1476,7 @@ msgid "Insert _CodeBox..."
 msgstr "Inserir _Caixa de Código..."
 
 msgid "Insert _File..."
-msgstr "Inserir Arquivo..."
+msgstr "Inserir _Arquivo..."
 
 msgid "Insert File"
 msgstr "Insere arquivo"
@@ -1485,7 +1485,7 @@ msgid "Insert/Edit _Link..."
 msgstr "Inserir/Editar _Link..."
 
 msgid "Insert a Link/Edit the Underlying Link"
-msgstr "Insere um link/Edita o link selecionado"
+msgstr "Insere um link/edita o link subjacente"
 
 msgid "Insert _Anchor..."
 msgstr "Inserir _Ancora..."
@@ -1524,7 +1524,7 @@ msgid "Lower the Case of the Selection/the Underlying Word"
 msgstr "Converte para minúsculas a seleção/a palavra subjacente"
 
 msgid "_Upper Case of Selection/Word"
-msgstr "Tornar Maiúscula Seleção/Palavra"
+msgstr "_Converter seleção/palavra para maiúsculas"
 
 msgid "Upper the Case of the Selection/the Underlying Word"
 msgstr "Torna maiúscula a região selecionada"
@@ -1566,7 +1566,7 @@ msgid "Copy the Current Row/Selected Rows"
 msgstr "Copia as linhas selecionadas/linha atual"
 
 msgid "De_lete Row"
-msgstr "Excluir linha"
+msgstr "E_xcluir linha"
 
 msgid "Delete the Current Row/Selected Rows"
 msgstr "Exclui as linhas selecionadas/linha atual"
@@ -1638,13 +1638,13 @@ msgid "Delete the Selected Table Column"
 msgstr "Deletar a coluna selecionada"
 
 msgid "Move Column _Left"
-msgstr "Mover coluna para a esquerda"
+msgstr "Mover coluna para a _esquerda"
 
 msgid "Move the Selected Column Left"
 msgstr "Move a coluna selecionada para a esquerda"
 
 msgid "Move Column _Right"
-msgstr "Mover coluna para a direita"
+msgstr "Mover coluna para a _direita"
 
 msgid "Move the Selected Column Right"
 msgstr "Move a coluna selecionada para a direita"
@@ -1686,7 +1686,7 @@ msgid "Paste a Table Row"
 msgstr "Cola uma linha da tabela"
 
 msgid "Delete the Selected Table Row"
-msgstr "Deletar a linha selecionada"
+msgstr "Excluir a linha selecionada da tabela"
 
 msgid "Move Row _Up"
 msgstr "Mover linha para _cima"
@@ -1695,10 +1695,10 @@ msgid "Move the Selected Row Up"
 msgstr "Move para cima a linha selecionada"
 
 msgid "Move Row _Down"
-msgstr "Mover a linha para baixo"
+msgstr "Mover a linha para _baixo"
 
 msgid "Move the Selected Row Down"
-msgstr "Move para baixo a linha selecionada"
+msgstr "Move a linha selecionada para baixo"
 
 msgid "Sort Rows De_scending"
 msgstr "Ordenar linhas por ordem de_screscente"
@@ -1707,7 +1707,7 @@ msgid "Sort all the Rows Descending"
 msgstr "Ordena todas as linhas de forma descendente"
 
 msgid "Sort Rows As_cending"
-msgstr "Ordenar Linhas As_cendendo"
+msgstr "Ordenar linhas em ordem _crescente"
 
 msgid "Sort all the Rows Ascending"
 msgstr "Ordena todas as linhas de forma ascendente"
@@ -1767,7 +1767,7 @@ msgid "Delete the Selected CodeBox"
 msgstr "Deleta a caixa de código selecionada"
 
 msgid "Delete CodeBox _Keep Content"
-msgstr "Deletar Caixa de código mantendo o conteúdo"
+msgstr "Excluir caixa de código _mantendo o conteúdo"
 
 msgid "Delete the Selected CodeBox But Keep Its Content"
 msgstr "Apaga a Caixa de Código selecionada mas mantém seu conteúdo"
@@ -1803,7 +1803,7 @@ msgid "Format Clo_ne"
 msgstr "Clo_nar Formatação"
 
 msgid "Clone the Text Format Type at Cursor"
-msgstr "Clona o último tipo de formatação de texto"
+msgstr "Clona o tipo de formatação de texto no cursor"
 
 msgid "Repeat _Last Format"
 msgstr "Repetir a _última formatação"
@@ -1875,7 +1875,7 @@ msgid "Toggle h_4 Property"
 msgstr "Alternar h_4"
 
 msgid "Toggle h4 Property of the Selected Text"
-msgstr "Alterna o estado de h4 do estado selecionado"
+msgstr "Alterna a propriedade h4 do texto selecionado"
 
 msgid "Toggle h_5 Property"
 msgstr "Alternar h_5"
@@ -1951,7 +1951,7 @@ msgid "Justify Right the Current Paragraph"
 msgstr "Justifica à direita o parágrafo atual"
 
 msgid "Justify _Fill"
-msgstr "Justificar parágrafo"
+msgstr "Justificar _completamente"
 
 msgid "Justify Fill the Current Paragraph"
 msgstr "Justifica por completo o parágrafo atual"
@@ -2059,7 +2059,7 @@ msgid "Duplicate the Selected Node"
 msgstr "Duplica o nó selecionado"
 
 msgid "Duplicate Node _and Subnodes"
-msgstr "Duplicar Nó com os nós filhos"
+msgstr "Duplicar nó _e subnós"
 
 msgid "Duplicate the Selected Node and the Subnodes"
 msgstr "Duplica o nó selecionado com os nós filhos"
@@ -2071,7 +2071,7 @@ msgid "Create a New Node Sharing the Same Data of the Selected Node"
 msgstr "Criar um Novo Nó Compartilhando os Mesmos Dados do Nó Selecionado"
 
 msgid "Copy Node and S_ubnodes"
-msgstr "Copiar Nó com os nós filhos"
+msgstr "Copiar nó e s_ubnós"
 
 msgid "Copy the Selected Node and the Subnodes"
 msgstr "Copia o nó selecionado com os nós filhos"
@@ -2112,19 +2112,19 @@ msgid ""
 msgstr "Insere um novo nó com hierarquia Ano/Mês/Dia para amanhã"
 
 msgid "C_hange Node Properties..."
-msgstr "Alterar as propriedades do nó..."
+msgstr "Alterar as _propriedades do nó..."
 
 msgid "Edit the Properties of the Selected Node"
 msgstr "Edita as propriedades do nó selecionado"
 
 msgid "Toggle _Read Only"
-msgstr "Alternar Somente Leitura"
+msgstr "Alternar Somente _Leitura"
 
 msgid "Toggle the Read Only Property of the Selected Node"
 msgstr "Alterna o estado de somente leitura do nó selecionado"
 
 msgid "Cop_y Link to Node"
-msgstr "Copiar link para o nó"
+msgstr "_Copiar link para o nó"
 
 msgid "Copy Link to the Selected Node to Clipboard"
 msgstr "Copia o link do nó selecionado para a área de transferência"
@@ -2173,7 +2173,7 @@ msgid "Move the Selected Node Up"
 msgstr "Move para cima o nó selecionado"
 
 msgid "Node _Down"
-msgstr "Para baixo"
+msgstr "Para _baixo"
 
 msgid "Move the Selected Node Down"
 msgstr "Move para baixo o nó selecionado"
@@ -2203,7 +2203,7 @@ msgid "Sort the Tree Ascending"
 msgstr "Ordena a árvore de forma ascendente"
 
 msgid "Sort Tree _Descending"
-msgstr "Ordenar Árvore _Descendendo"
+msgstr "Ordenar árvore em ordem _decrescente"
 
 msgid "Sort the Tree Descending"
 msgstr "Ordena a árvore de forma descendente"
@@ -2275,7 +2275,7 @@ msgid "Replace in _Multiple Nodes..."
 msgstr "Substituir em Múltiplos nós..."
 
 msgid "Replace A_gain"
-msgstr "Substituir novamente"
+msgstr "Substituir _novamente"
 
 msgid "Iterate the Last Replace Operation"
 msgstr "Itera a última operação de substituição"
@@ -2327,10 +2327,10 @@ msgid "Toggle Show/Hide Toolbar"
 msgstr "Alterna Mostrar/Esconder Barra de ferramentas"
 
 msgid "Show/Hide _Statusbar"
-msgstr "Exibir/Ocultar Barra de Ferramentas"
+msgstr "Exibir/Ocultar Barra de _Status"
 
 msgid "Toggle Show/Hide Statusbar"
-msgstr "Alterna Mostrar/Esconder Barra de ferramentas"
+msgstr "Alterna mostrar/esconder barra de status"
 
 msgid "Show/Hide _Lines Node Parent to Children"
 msgstr "Mostrar/Esconder o nome do nó no cabeçalho"
@@ -2540,10 +2540,10 @@ msgid "Help"
 msgstr "Ajuda"
 
 msgid "_Check Newer Version"
-msgstr "Atualizar CherryTree"
+msgstr "_Verificar se há uma versão mais recente"
 
 msgid "Check for a Newer Version Available Online"
-msgstr "Verificar se há uma versão mais recente"
+msgstr "Verificar se há uma versão mais recente online"
 
 msgid "_Website"
 msgstr "_Site"
@@ -2579,7 +2579,7 @@ msgid "_About"
 msgstr "_Sobre"
 
 msgid "_Open Preferences Directory"
-msgstr "Abrir Diretório de Preferências"
+msgstr "_Abrir diretório de preferências"
 
 msgid "Open the Directory with Preferences Files"
 msgstr "Abre o diretório contendo os arquivos de preferências"
@@ -2642,7 +2642,7 @@ msgid "Rename Embedded File"
 msgstr "Renomear Arquivo Inserido"
 
 msgid "_Save LatexBox as PNG..."
-msgstr "_Salvar a caixa de código Latex como PNG..."
+msgstr "_Salvar caixa LaTeX como PNG..."
 
 msgid "Save the Selected LatexBox as a PNG file"
 msgstr "Salva a caixa de código Latex selecionada como um arquivo PNG"
@@ -2651,10 +2651,10 @@ msgid "_Edit LatexBox..."
 msgstr "_Editar a caixa de LaTeX..."
 
 msgid "Edit the Selected LatexBox"
-msgstr "Edita a caixa de código Latex selecionada"
+msgstr "Edita a caixa LaTeX selecionada"
 
 msgid "C_ut LatexBox"
-msgstr "Recortar a caixa de código Latex"
+msgstr "_Cortar caixa LaTeX"
 
 msgid "Cut the Selected LatexBox"
 msgstr "Recorta a caixa de código Latex selecionada"
@@ -2720,7 +2720,7 @@ msgid "Toggle Show/Hide CherryTree"
 msgstr "Alterna Exibir/Ocultar CherryTree"
 
 msgid "Edit the Underlying Link"
-msgstr "Edita o link selecionado"
+msgstr "Edita o link subjacente"
 
 msgid "C_ut Link"
 msgstr "_Cortar link"
@@ -2810,7 +2810,7 @@ msgid "Toolbar Icons Size"
 msgstr "Tamanho dos Ícones da Barra de Ferramentas"
 
 msgid "Last Visited Nodes on Node Name Header"
-msgstr "Últimos Nós Visitados no cabeçalho"
+msgstr "Últimos nós visitados no cabeçalho do nome do nó"
 
 msgid "Scrollbar Slider Minimum Size (0 = System Default)"
 msgstr ""
@@ -2821,7 +2821,7 @@ msgid "Scrollbar Overlays Text Editor"
 msgstr "Barra de Rolagem Sobrepõe o Editor de Texto"
 
 msgid "System Default"
-msgstr "Restaurar o sistema padrão"
+msgstr "Padrão do sistema"
 
 msgid "Yes"
 msgstr "Sim"
@@ -3151,10 +3151,10 @@ msgid "Text Foreground"
 msgstr "Cor de primeiro plano do texto"
 
 msgid "Text Background"
-msgstr "Texto do plano de fundo"
+msgstr "Plano de fundo do texto"
 
 msgid "Selection Foreground"
-msgstr "Selecionar primeiro plano"
+msgstr "Primeiro plano da seleção"
 
 msgid "Cursor"
 msgstr "Cursor"
@@ -3175,7 +3175,7 @@ msgid "Set Dark Theme Icons"
 msgstr "Definir Icones Tema Escuro"
 
 msgid "Set Light Theme Icons"
-msgstr "Definir Icones Tema Claro"
+msgstr "Definir ícones do tema claro"
 
 msgid "Set Default Icons"
 msgstr "Restaurar os ícones padrão"
@@ -3249,7 +3249,7 @@ msgstr ""
 ">Gravar como"
 
 msgid "Failed to encrypt the file"
-msgstr "Falha a criptografar o ficheiro"
+msgstr "Falha ao criptografar o arquivo"
 
 msgid "A Restore From Backup Was Necessary For:"
 msgstr "Uma Restauração Do Backup Foi Necessária Para:"
@@ -3261,9 +3261,7 @@ msgstr "O arquivo de banco de dados %s está corrompido; consulte o log para mai
 #, c-format
 msgid ""
 "%s write failed - file is missing. Reattach USB drive or shared resource."
-msgstr ""
-"%s falha na gravação - arquivo ausente. Reinserir o driver USB ou recurso "
-"compartilhado!."
+msgstr "%s falha na gravação - arquivo ausente. Reanexe o dispositivo USB ou o recurso compartilhado."
 
 #, c-format
 msgid "%s write failed - is file blocked by a sync program?"
@@ -3297,7 +3295,7 @@ msgid "Treepad Document"
 msgstr "Documento TreePad"
 
 msgid "Leo Document"
-msgstr "Documento Loe"
+msgstr "Documento Leo"
 
 msgid "Are you sure to Reset to Default?"
 msgstr "Você realmente quer restaurar aos valores padrão?"

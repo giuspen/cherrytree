@@ -190,7 +190,7 @@ msgstr "PNG 이미지"
 
 #, c-format
 msgid "Write to %s Failed"
-msgstr "'%s' 로 내보내기에 실패했습니다"
+msgstr "'%s'에 쓰기에 실패했습니다"
 
 #, c-format
 msgid "The Folder Link '%s' is Not Valid."
@@ -780,7 +780,7 @@ msgid "Column Properties"
 msgstr "열 속성"
 
 msgid "Lightweight Interface (much faster for large tables)"
-msgstr "경량 테이블 (큰 테이블일때 훨씬 빠름)"
+msgstr "경량 인터페이스(큰 테이블에서 훨씬 빠름)"
 
 msgid "Import from CSV File"
 msgstr "CSV 파일에서 가져 오기"
@@ -1344,7 +1344,7 @@ msgid "_New Instance..."
 msgstr "새 저장소만들기(_N)"
 
 msgid "Start a New Instance of CherryTree"
-msgstr "새 저장소로 CherryTree 시작"
+msgstr "새 CherryTree 인스턴스 시작"
 
 msgid "_Open File..."
 msgstr "파일 열기(_O)"
@@ -1608,7 +1608,7 @@ msgid "_Paste Column"
 msgstr "열 붙여넣기(_P)"
 
 msgid "Paste a Table Column"
-msgstr "테이블에 행 붙여넣기"
+msgstr "테이블 열 붙여넣기"
 
 msgid "De_lete Column"
 msgstr "열 제거(_L)"
@@ -2022,7 +2022,7 @@ msgid "Add _Node..."
 msgstr "노트 추가...(_N)"
 
 msgid "Add a Node having the same Parent of the Selected Node"
-msgstr "Tree에서 선택한 커서와 같은 열에 노트 추가"
+msgstr "선택한 노트와 같은 부모를 가진 노트 추가"
 
 msgid "Add _Subnode..."
 msgstr "하위 노트 추가...(_S)"

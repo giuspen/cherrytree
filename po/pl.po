@@ -896,7 +896,7 @@ msgid ""
 "In order to clear all the exclusions, use the menu:\n"
 "Search -> Clear All Exclusions From Search"
 msgstr ""
-"Pominięto conajmniej jedną gałąź z powodu wykluczeń ustawionych we "
+"Pominięto co najmniej jedną gałąź z powodu wykluczeń ustawionych we "
 "właściwościach gałęzi.\n"
 "Aby usunąć wszystkie wykluczenia, użyj menu:\n"
 "Szukaj -> Wyczyść wszystkie wykluczenia z Wyszukiwania"
@@ -1119,7 +1119,7 @@ msgid ""
 "\\input/\\include paths"
 msgstr ""
 "Usuń polecenia takie jak \\verbatiminput, \\openin, \\openout i "
-"niebiezpieczne ścieżki \\input/\\include"
+"niebezpieczne ścieżki \\input/\\include"
 
 msgid "Could not access the executables 'latex' and 'dvipng'"
 msgstr "Nie znaleziono pliku wykonywalnego 'latex' oraz 'dvipng'"
@@ -1509,7 +1509,7 @@ msgid "Lower the Case of the Selection/the Underlying Word"
 msgstr "Zamień zaznaczony tekst lub słowo pod kursorem na małe litery"
 
 msgid "_Upper Case of Selection/Word"
-msgstr "Duże znaki zaznaczenia/słowa"
+msgstr "_Zamień zaznaczenie/słowo na wielkie litery"
 
 msgid "Upper the Case of the Selection/the Underlying Word"
 msgstr "Zmień zaznaczenie/słowo na wielkie znaki"
@@ -1578,7 +1578,7 @@ msgid "C_ut Table"
 msgstr "Wytnij ta_belę"
 
 msgid "Cut the Selected Table"
-msgstr "Wytnij zaznaczony wiersz tabeli"
+msgstr "Wytnij zaznaczoną tabelę"
 
 msgid "_Copy Table"
 msgstr "_Kopiuj tabelę"
@@ -1623,13 +1623,13 @@ msgid "Delete the Selected Table Column"
 msgstr "Usuń zaznaczoną kolumnę tabeli"
 
 msgid "Move Column _Left"
-msgstr "Prznieś kolumnę w lewo"
+msgstr "Przenieś kolumnę w lewo"
 
 msgid "Move the Selected Column Left"
 msgstr "Przenieś zaznaczoną kolumnę w lewo"
 
 msgid "Move Column _Right"
-msgstr "Prznieś kolumnę w prawo"
+msgstr "Przenieś kolumnę w prawo"
 
 msgid "Move the Selected Column Right"
 msgstr "Przenieś zaznaczoną kolumnę w prawo"
@@ -1935,7 +1935,7 @@ msgid "Justify Right the Current Paragraph"
 msgstr "Wyjustuj do prawej aktualny paragraf"
 
 msgid "Justify _Fill"
-msgstr "Wyjustuj wypełniając"
+msgstr "Wyjustuj do obu _marginesów"
 
 msgid "Justify Fill the Current Paragraph"
 msgstr "Wyjustuj wypełniając aktualny paragraf"
@@ -2128,7 +2128,7 @@ msgid "Add to Boo_kmarks"
 msgstr "Dodaj do Za_kładek"
 
 msgid "Add the Current Node to the Bookmarks List"
-msgstr "Dodaj zakładkę do aktualnej gałęzi"
+msgstr "Dodaj aktualną gałąź do listy zakładek"
 
 msgid "Remove from Boo_kmarks"
 msgstr "_Usuń z zakładek"
@@ -3045,7 +3045,7 @@ msgid "Enable Symbol Auto Replacement"
 msgstr "Włącz automatyczną zamianę symboli"
 
 msgid "Supported Symbols Auto Replacements"
-msgstr "Automatyczna zamiana symboli"
+msgstr "Obsługiwane automatyczne zamiany symboli"
 
 msgid "Only at the Start of the Line"
 msgstr "Tylko na początku linii"
@@ -3066,7 +3066,7 @@ msgid "Enable Automatic Indentation"
 msgstr "Włącz automatyczne wcięcia"
 
 msgid "Scroll Beyond Last Line"
-msgstr "Przewiń poniżej ostatni wierszy"
+msgstr "Przewiń poza ostatni wiersz"
 
 msgid "Cursor Blinking"
 msgstr "Miganie kursora"
@@ -3150,7 +3150,7 @@ msgid "Set Dark Theme Icons"
 msgstr "Ciemny motyw ikon"
 
 msgid "Set Light Theme Icons"
-msgstr "Jasny motyw ikon"
+msgstr "Ustaw ikony jasnego motywu"
 
 msgid "Set Default Icons"
 msgstr "Ustaw domyślne ikony"
@@ -3162,7 +3162,7 @@ msgid "Split Toolbar"
 msgstr "Podziel panel narzędzi"
 
 msgid "Use Different Cherries per Level"
-msgstr "Użyj róznych wisienek z każdym poziomem"
+msgstr "Użyj różnych wisienek dla każdego poziomu"
 
 msgid "No Icon"
 msgstr "Bez ikony"

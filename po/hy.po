@@ -316,7 +316,7 @@ msgid "The new parent can't be the very node to move!"
 msgstr "Նոր ծնողը չի կարող լինել հենց տեղափոխվող ճյուղը։"
 
 msgid "The new parent can't be one of his children!"
-msgstr "Ծնողական նոր ճյուղը չի կարող նույնանալ դուստր ճյուղի հետ"
+msgstr "Նոր ծնող ճյուղը չի կարող լինել իր ենթաճյուղերից մեկը։"
 
 #, c-format
 msgid "%s Nodes Properties Changed"
@@ -1045,7 +1045,7 @@ msgid "Read Only"
 msgstr "Միայն ընթերցման համար"
 
 msgid "Unique Id"
-msgstr "Հատուկ Id"
+msgstr "Եզակի Id"
 
 msgid "Shared Nodes Group"
 msgstr "Համօգտագործվող ճյուղերի խումբ"
@@ -1351,10 +1351,10 @@ msgid "File"
 msgstr "Նիշք"
 
 msgid "_New Instance..."
-msgstr "_Նոր նիշք..."
+msgstr "Նոր _օրինակ..."
 
 msgid "Start a New Instance of CherryTree"
-msgstr "Բացել CherryTree-ի նոր նիշք"
+msgstr "Գործարկել CherryTree-ի նոր օրինակ"
 
 msgid "_Open File..."
 msgstr "_Բացել նիշք..."
@@ -1912,7 +1912,7 @@ msgid "Set/Unset _Numbered List"
 msgstr "Հա_մարակալված ցանկ"
 
 msgid "Set/Unset the Current Paragraph/Selection as a Numbered List"
-msgstr "Պարբերությունը/ընտրված մասը վերածել համարակալված ցանկի"
+msgstr "Ընթացիկ պարբերությունը/ընտրված մասը համարակալված ցանկի վերածել կամ ցանկից հանել"
 
 msgid "Set/Unset _To-Do List"
 msgstr "_Անելիքի ցանկ"
@@ -2113,10 +2113,10 @@ msgid "Toggle the Read Only Property of the Selected Node"
 msgstr "Ընտրված ճյուղը դարձնել միայն ընթերցվող"
 
 msgid "Cop_y Link to Node"
-msgstr "Պատ_ճենել հղումը ճյուղում"
+msgstr "Պատ_ճենել ճյուղի հղումը"
 
 msgid "Copy Link to the Selected Node to Clipboard"
-msgstr "Պատճենել ընտրված ճյուղի հղումը սեղմատախտակում"
+msgstr "Պատճենել ընտրված ճյուղի հղումը սեղմատախտակին"
 
 msgid "Children _Inherit Syntax"
 msgstr "Ժառանգել _շարահյուսությունը"
@@ -2125,8 +2125,8 @@ msgid ""
 "Change the Selected Node's Children Syntax Highlighting to the Parent's "
 "Syntax Highlighting"
 msgstr ""
-"Ճյուղի շարահյուսական գունանշումը փոխարինել ծնողական ճյուղի շարահյուսական "
-"գունանշմամբ"
+"Ընտրված ճյուղի ենթաճյուղերի շարահյուսական գունանշումը փոխել ծնողական ճյուղի "
+"շարահյուսական գունանշմամբ"
 
 msgid "_Handle Bookmarks..."
 msgstr "_Կարգավորել էջանիշները..."
@@ -2216,7 +2216,7 @@ msgid "Delete the Selected Node"
 msgstr "Ջնջել ընտրված ճյուղը"
 
 msgid "Find/Replace"
-msgstr "Որոնում"
+msgstr "Գտնել/փոխարինել"
 
 msgid "_Quick Node Selection..."
 msgstr "Ճյուղի արագ ընտրում..."
@@ -2630,10 +2630,10 @@ msgid "Rename Embedded File"
 msgstr "Վերանվանել ներդրված նիշքը"
 
 msgid "_Save LatexBox as PNG..."
-msgstr "Latex-ի տուփը _պահպանել ո՟պ PNG..."
+msgstr "Latex-ի տուփը _պահպանել որպես PNG..."
 
 msgid "Save the Selected LatexBox as a PNG file"
-msgstr "Latex-ի ընտրված տուփը պահպանել ո՟պ PNG նիշք"
+msgstr "Latex-ի ընտրված տուփը պահպանել որպես PNG նիշք"
 
 msgid "_Edit LatexBox..."
 msgstr "_Խմբագրել Latex-ի տուփը..."
@@ -2825,7 +2825,7 @@ msgid "Max Search Results per Page"
 msgstr "Որոնման առավելագույն արդյունքներն ըստ էջի"
 
 msgid "Save Search/Replace History Between Sessions"
-msgstr "Պահպանել որոնման/փոխարինման պատմությունը գործաժամերի միջև"
+msgstr "Պահպանել որոնման/փոխարինման պատմությունը աշխատաշրջանների միջև"
 
 msgid "Enable Custom Web Link Clicked Action"
 msgstr "Դեպի կայք հղման համար գործածել հետևյալը"
@@ -3157,7 +3157,7 @@ msgid "Set Dark Theme Icons"
 msgstr "Մուգ պատկերակներ"
 
 msgid "Set Light Theme Icons"
-msgstr "Բաց գույնի պատկերակներ"
+msgstr "Սահմանել պատկերակները բաց թեմայի համար"
 
 msgid "Set Default Icons"
 msgstr "Սկզբնադիր պատկերակներ"
@@ -3234,7 +3234,7 @@ msgid "Failed to encrypt the file"
 msgstr "Չհաջողվեց գաղտնագրել նիշքը"
 
 msgid "A Restore From Backup Was Necessary For:"
-msgstr "Պահուստից վերականգնումը պետք էր այս նպատակով․"
+msgstr "Պահուստից վերականգնումն անհրաժեշտ էր հետևյալի համար՝"
 
 #, c-format
 msgid "The database file %s is corrupt, see log for more details."

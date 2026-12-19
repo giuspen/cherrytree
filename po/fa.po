@@ -411,7 +411,7 @@ msgid "Bulgarian"
 msgstr "بلغاری"
 
 msgid "Chinese Simplified"
-msgstr "چینی مدرن"
+msgstr "چینی ساده‌شده"
 
 msgid "Chinese Traditional"
 msgstr "چینی سنتی"
@@ -891,7 +891,7 @@ msgid ""
 "In order to clear all the exclusions, use the menu:\n"
 "Search -> Clear All Exclusions From Search"
 msgstr ""
-"حداقل یک گره به دلیل استثناهای تعیین شده در ویژگی های گره نادیده گرفته شد..\n"
+"حداقل یک گره به دلیل استثناهای تعیین شده در ویژگی های گره نادیده گرفته شد.\n"
 "برای پاک کردن همه موارد استثنا، از منو استفاده کنید:\n"
 "جستجو -> پاک کردن همه موارد استثنا از جستجو"
 
@@ -1358,7 +1358,7 @@ msgid "Open a CherryTree Folder"
 msgstr "باز کردن پوشه 'درخت گیلاس'"
 
 msgid "_Save"
-msgstr "دخیره"
+msgstr "_ذخیره"
 
 msgid "Save File"
 msgstr "ذخیره فایل"
@@ -1901,7 +1901,7 @@ msgid "Set/Unset _Numbered List"
 msgstr "تنظیم/تنظیم نشدن لیست اعداد"
 
 msgid "Set/Unset the Current Paragraph/Selection as a Numbered List"
-msgstr "تنظیم/تنظیم نشدن  پاراگراف/انتخابی به عنوان لیست اعداد"
+msgstr "شماره‌دار کردن/برداشتن شماره‌گذاری از پاراگراف فعلی/انتخاب"
 
 msgid "Set/Unset _To-Do List"
 msgstr "تنظیم/تنظیم نشدن لیست امور"
@@ -2113,7 +2113,7 @@ msgid ""
 "Change the Selected Node's Children Syntax Highlighting to the Parent's "
 "Syntax Highlighting"
 msgstr ""
-"تغییر رنگ آمیخته‌های نوشتار گره‌های انتخاب شده به رنگ آمیخته‌های نوشتار گره والد"
+"تغییر رنگ‌آمیزی نحوی فرزندان گره انتخاب‌شده به رنگ‌آمیزی نحوی گره والد"
 
 msgid "_Handle Bookmarks..."
 msgstr "مدیریت نشانک‌ها..."
@@ -2122,7 +2122,7 @@ msgid "Add to Boo_kmarks"
 msgstr "اضافه کردن به نشان ها"
 
 msgid "Add the Current Node to the Bookmarks List"
-msgstr "اضفه کردن گره فعلی به لیست نشان ها"
+msgstr "اضافه کردن گره فعلی به فهرست نشانک‌ها"
 
 msgid "Remove from Boo_kmarks"
 msgstr "حذف از نشان ها"
@@ -2785,7 +2785,7 @@ msgid "Toolbar Icons Size"
 msgstr "سایز نمادهای نوار ابزار"
 
 msgid "Last Visited Nodes on Node Name Header"
-msgstr "آخرین گره مشاهده شده به روی سرصفحه گره"
+msgstr "گره‌های اخیراً بازدیدشده در سربرگ نام گره"
 
 msgid "Scrollbar Slider Minimum Size (0 = System Default)"
 msgstr "حداقل سایز اسلایدر نوار پیمایش (0=پیشفرض)"
@@ -2988,10 +2988,10 @@ msgid "Workaround for clipboard-related freezes on KDE 6 with Klipper"
 msgstr "راه‌حل موقت برای مشکل انجماد مرتبط با کلیپ بورد در KDE 6 با Klipper"
 
 msgid "Limit of Undoable Steps Per Node"
-msgstr "محدودیت گام های غیر قابل انجام به ازای هر گره"
+msgstr "محدودیت تعداد گام‌های قابل بازگردانی به‌ازای هر گره"
 
 msgid "Auto Link CamelCase Text to Node With Same Name"
-msgstr "خودکارسازی پیوند متن چسبیده به گره با نام یکسان"
+msgstr "پیوند خودکار متن CamelCase به گره هم‌نام"
 
 msgid "Auto Link URLs"
 msgstr "پیوند خودکار نشانی های اینترنتی"
@@ -3039,7 +3039,7 @@ msgid "Enable Symbol Auto Replacement"
 msgstr "فعالسازی جایگزینی خودکار سمبل ها"
 
 msgid "Supported Symbols Auto Replacements"
-msgstr "جایگزینی هوشمند سمیل های پشتیبانی شده"
+msgstr "جایگزینی خودکار نمادهای پشتیبانی‌شده"
 
 msgid "Only at the Start of the Line"
 msgstr "فقط در شروع خط"
@@ -3060,7 +3060,7 @@ msgid "Enable Automatic Indentation"
 msgstr "فعال سازی تو رفتگی خودکار"
 
 msgid "Scroll Beyond Last Line"
-msgstr "حرکت قیل از آخرین خط"
+msgstr "پیمایش فراتر از آخرین خط"
 
 msgid "Cursor Blinking"
 msgstr "نشانگر چشمک زن"
@@ -3069,7 +3069,7 @@ msgid "On"
 msgstr "روشن"
 
 msgid "Off"
-msgstr "روشن"
+msgstr "خاموش"
 
 msgid "Text Margin: Left"
 msgstr "حاشیه  چپ متن"
@@ -3123,7 +3123,7 @@ msgid "Text Background"
 msgstr "پس زمینه متن"
 
 msgid "Selection Foreground"
-msgstr "پیش زمینه انتخابی"
+msgstr "پیش‌زمینهٔ انتخاب"
 
 msgid "Cursor"
 msgstr "نشانگر"

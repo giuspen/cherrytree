@@ -725,7 +725,7 @@ msgid "Tutorial"
 msgstr "Οδηγός"
 
 msgid "Reference"
-msgstr "Πηγή"
+msgstr "Αναφορά"
 
 msgid "LaTeX Math and Equations Tutorial"
 msgstr "Οδηγός μαθηματικών και εξισώσεων LaTeX"
@@ -1172,7 +1172,7 @@ msgid "_Hide"
 msgstr "Απόκρυψη"
 
 msgid "_Quit"
-msgstr "Εγκατάλειψη"
+msgstr "_Έξοδος"
 
 msgid "Hide the Window"
 msgstr "Απόκρυψη παραθύρου"
@@ -1880,10 +1880,10 @@ msgid "Toggle h_4 Property"
 msgstr "Υ_4. Εναλλαγή ιδιότητας"
 
 msgid "Toggle h4 Property of the Selected Text"
-msgstr "Εναλλαγή της ιδιότητας Υ4(Ύψος 4) του επιλεγμένου κειμένου"
+msgstr "Εναλλαγή ιδιότητας επικεφαλίδας h4 του επιλεγμένου κειμένου"
 
 msgid "Toggle h_5 Property"
-msgstr "Υ_5. Εναλλαγή ιδιότητας"
+msgstr "Εναλλαγή ιδιότητας επικεφαλίδας h_5"
 
 msgid "Toggle h5 Property of the Selected Text"
 msgstr "Εναλλαγή ιδιότητας επικεφαλίδας h5 του επιλεγμένου κειμένου"
@@ -2063,7 +2063,7 @@ msgid "Add a Child Node to the Selected Node"
 msgstr "Προσθήκη ενός υποκόμβου στον επιλεγμένο κόμβο"
 
 msgid "_Duplicate Node"
-msgstr "Διπλότυπο κόμβου"
+msgstr "Δημιουργία _αντιγράφου κόμβου"
 
 msgid "Duplicate the Selected Node"
 msgstr "Διπλότυπο του επιλεγμένου κόμβου"
@@ -2191,7 +2191,7 @@ msgid "Move the Selected Node Up"
 msgstr "Μετακίνηση του επιλεγμένου κόμβου προς τα επάνω"
 
 msgid "Node _Down"
-msgstr "Κόμβος Κάτω"
+msgstr "Μετακίνηση κόμβου προς τα _κάτω"
 
 msgid "Move the Selected Node Down"
 msgstr "Μετακίνηση του επιλεγμένου κόμβου προς τα κάτω"
@@ -2390,7 +2390,7 @@ msgid "L_ess Last Visited Nodes on Node Name Header"
 msgstr "Λιγότερες πιο πρόσφατες επισκέψεις κόμβων στην επικεφαλίδα"
 
 msgid "Decrease the Number of Last Visited Nodes on Node Name Header"
-msgstr "Μείωση του αριθμού πιο προσφάτων επισκέψεων κόμβων στην επικεφαλίδα"
+msgstr "Μείωση του αριθμού των πιο πρόσφατων κόμβων στην επικεφαλίδα ονόματος κόμβου"
 
 msgid "Full Screen _On/Off"
 msgstr "Ενεργοποίηση/Απενεργοποίηση Πλήρους Οθόνης"
@@ -2964,7 +2964,7 @@ msgid "Port"
 msgstr "Θύρα"
 
 msgid "Username"
-msgstr "Όνομα"
+msgstr "Όνομα χρήστη"
 
 msgid "Password"
 msgstr "Κωδικός"
@@ -3100,13 +3100,13 @@ msgid "Use Line Wrapping"
 msgstr "Χρήση αναδίπλωσης γραμμής"
 
 msgid "Line Wrapping Indentation"
-msgstr "Αναδίπλωσης γραμμών με εσοχές"
+msgstr "Εσοχή στις αναδιπλωμένες γραμμές"
 
 msgid "Enable Automatic Indentation"
 msgstr "Ενεργοποίηση αυτόματων εσοχών"
 
 msgid "Scroll Beyond Last Line"
-msgstr "Κύλιση Πέρα από την Τελευταία Γραμμ΄΄η"
+msgstr "Κύλιση πέρα από την τελευταία γραμμή"
 
 msgid "Cursor Blinking"
 msgstr "Τρεμόπαιγμα κέρσορα"
@@ -3169,7 +3169,7 @@ msgid "Text Background"
 msgstr "Κείμενο φόντου"
 
 msgid "Selection Foreground"
-msgstr "Επιλογή Γραμματοσειράς"
+msgstr "Χρώμα προσκηνίου της επιλογής"
 
 msgid "Cursor"
 msgstr "Κέρσορας"
@@ -3264,7 +3264,7 @@ msgstr ""
 "Αρχείο → Αποθήκευση ως"
 
 msgid "Failed to encrypt the file"
-msgstr "Αποτυχία κρυπτογράφησης φακέλου"
+msgstr "Αποτυχία κρυπτογράφησης αρχείου"
 
 msgid "A Restore From Backup Was Necessary For:"
 msgstr "Η επανάκτηση δεδομένων από το εφεδρικό αρχείο ήταν αναγκαία για το:"
@@ -3285,7 +3285,7 @@ msgstr ""
 #, c-format
 msgid "%s write failed - is file blocked by a sync program?"
 msgstr ""
-"Εγγραφή στο %s απέτυχε - είναι ο φάκελος μπλοκαρισμένος από πρόγραμμα "
+"Εγγραφή στο %s απέτυχε - είναι το αρχείο μπλοκαρισμένο από πρόγραμμα "
 "συγχρονισμού?"
 
 #, c-format

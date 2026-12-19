@@ -348,7 +348,7 @@ msgid "The Size of the Toolbar Icons is already at the Minimum Value."
 msgstr "Velikost ikon v pruhu s nástroji je již nastavena na nejmenší hodnotu."
 
 msgid "Print CherryTree version"
-msgstr "Verze CherryTree"
+msgstr "Vypsat verzi CherryTree"
 
 msgid "Numeric node ID to select"
 msgstr "Číselné ID uzlu k výběru"
@@ -414,19 +414,19 @@ msgid "Armenian"
 msgstr "Překlad do arménštiny"
 
 msgid "Bulgarian"
-msgstr "Překlad do bulharštiny"
+msgstr "Bulharština"
 
 msgid "Chinese Simplified"
-msgstr "Překlad do zjednodušené čínštiny"
+msgstr "Zjednodušená čínština"
 
 msgid "Chinese Traditional"
 msgstr "Překlad do tradiční čínštiny"
 
 msgid "Croatian"
-msgstr "Překlad do chorvatštiny"
+msgstr "Chorvatština"
 
 msgid "Czech"
-msgstr "Překlad do češtiny"
+msgstr "Čeština"
 
 msgid "Dutch"
 msgstr "Překlad do holandštiny"
@@ -441,7 +441,7 @@ msgid "German"
 msgstr "Překlad do němčiny"
 
 msgid "Greek"
-msgstr "Překlad do řečtiny"
+msgstr "Řečtina"
 
 msgid "Hindi India"
 msgstr "Překlad do hindštiny"
@@ -483,7 +483,7 @@ msgid "Romanian"
 msgstr "Překlad do rumunštiny"
 
 msgid "Russian"
-msgstr "Překlad do ruštiny"
+msgstr "Ruština"
 
 msgid "Slovak"
 msgstr "Překlad do slovenštiny"
@@ -707,13 +707,13 @@ msgid "Latex Text"
 msgstr "Text v LaTeXu"
 
 msgid "Image Size dpi"
-msgstr "Rozlišení velikosti obrázku"
+msgstr "Rozlišení obrázku (DPI)"
 
 msgid "Tutorial"
 msgstr "Výukový materiál"
 
 msgid "Reference"
-msgstr "Odkaz"
+msgstr "Přehled"
 
 msgid "LaTeX Math and Equations Tutorial"
 msgstr "Výukový materiál k matematice a rovnicím v LaTeXu"
@@ -1120,8 +1120,8 @@ msgid ""
 "Remove commands such as \\verbatiminput, \\openin, \\openout and unsafe "
 "\\input/\\include paths"
 msgstr ""
-"Odstranit příkazy jako \\verbatiminput, \\openin, \\openout and unsafe "
-"\\input/\\include paths"
+"Odstranit příkazy jako \\verbatiminput, \\openin, \\openout a nebezpečné "
+"cesty \\input/\\include"
 
 msgid "Could not access the executables 'latex' and 'dvipng'"
 msgstr ""
@@ -1302,7 +1302,7 @@ msgid "B_ookmarks"
 msgstr "Zá_ložky"
 
 msgid "_Import"
-msgstr "_Zavedení"
+msgstr "_Importovat"
 
 msgid "_Export"
 msgstr "_Vyvedení"
@@ -1404,7 +1404,7 @@ msgid "_Import Preferences..."
 msgstr "_Zavést nastavení..."
 
 msgid "Import Preferences"
-msgstr "Vyvést nastavení"
+msgstr "Importovat nastavení"
 
 msgid "_Export Preferences..."
 msgstr "_Vyvést nastavení..."
@@ -1473,7 +1473,7 @@ msgid "Insert/Edit _Link..."
 msgstr "Vložit/Upravit o_dkaz..."
 
 msgid "Insert a Link/Edit the Underlying Link"
-msgstr "Vložit odkaz/Upravit označený odkaz"
+msgstr "Vložit odkaz/Upravit cílový odkaz"
 
 msgid "Insert _Anchor..."
 msgstr "Vložit _kotvu..."
@@ -2711,7 +2711,7 @@ msgid "Toggle Show/Hide CherryTree"
 msgstr "Ukázat/Skrýt CherryTree"
 
 msgid "Edit the Underlying Link"
-msgstr "Upravit označený odkaz"
+msgstr "Upravit cílový odkaz"
 
 msgid "C_ut Link"
 msgstr "V_yjmout odkaz"
@@ -2914,7 +2914,7 @@ msgid "Enable Debug Log"
 msgstr "Povolit zápis o ladění"
 
 msgid "Debug Log Directory"
-msgstr "Povolit adresář se zápisem"
+msgstr "Adresář protokolu ladění"
 
 msgid "Enable System Tray Docking"
 msgstr "Povolit ikonu v oznamovací oblasti panelu"
@@ -3255,7 +3255,7 @@ msgstr ""
 
 #, c-format
 msgid "%s write failed - is file blocked by a sync program?"
-msgstr "Zápis %s se nezdařil - je soubor blokován seřizovacím programem?"
+msgstr "Zápis %s se nezdařil - je soubor blokován synchronizačním programem?"
 
 #, c-format
 msgid ""

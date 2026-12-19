@@ -246,7 +246,7 @@ msgid "Embedded File Automatically Updated:"
 msgstr "Inbäddad fil automatiskt uppdaterad:"
 
 msgid "No Node is Selected"
-msgstr "Ingen kod vald"
+msgstr "Ingen post är markerad"
 
 msgid "The Tree is Empty!"
 msgstr "Trädet är tomt!"
@@ -1022,7 +1022,7 @@ msgid "Use Selected Icon"
 msgstr "Använd vald ikon"
 
 msgid "Rich Text"
-msgstr "Rich Text"
+msgstr "Formaterad text"
 
 msgid "Node Type"
 msgstr "Posttyp"
@@ -1710,7 +1710,7 @@ msgid "Export Table as CSV File"
 msgstr "Exportera tabell som CSV-fil"
 
 msgid "Change CodeBox _Properties..."
-msgstr "Ändra kodbox_egenskaper..."
+msgstr "Ändra kodboxens _egenskaper..."
 
 msgid "Edit the Properties of the CodeBox"
 msgstr "Redigera egenskaperna för kodboxen"
@@ -1887,7 +1887,7 @@ msgid "Toggle Subscript Property of the Selected Text"
 msgstr "Nedsänkt stil på/av för markerad text"
 
 msgid "Toggle Su_perscript Property"
-msgstr "Upphöjd stil på/av"
+msgstr "Upphöjd stil _på/av"
 
 msgid "Toggle Superscript Property of the Selected Text"
 msgstr "Upphöjd stil på/av för markerad text"
@@ -1908,7 +1908,7 @@ msgid "Set/Unset _Numbered List"
 msgstr "_Numrerad lista på/av"
 
 msgid "Set/Unset the Current Paragraph/Selection as a Numbered List"
-msgstr "Ange/förkasta det aktuella stycket/markeringen som en numrerad lista"
+msgstr "Växla numrerad lista för aktuellt stycke/markering"
 
 msgid "Set/Unset _To-Do List"
 msgstr "Att-göra-lista på/av"
@@ -1935,7 +1935,7 @@ msgid "Justify Right the Current Paragraph"
 msgstr "Justera aktuellt stycke åt höger"
 
 msgid "Justify _Fill"
-msgstr "_Sidanpassa"
+msgstr "Justera till båda _marginalerna"
 
 msgid "Justify Fill the Current Paragraph"
 msgstr "Fyll ut aktuellt stycke"
@@ -2028,7 +2028,7 @@ msgid "Add _Node..."
 msgstr "Lägg till _post..."
 
 msgid "Add a Node having the same Parent of the Selected Node"
-msgstr "Lägg till en post underdnad den markerade posten"
+msgstr "Lägg till en syskonpost till den markerade posten"
 
 msgid "Add _Subnode..."
 msgstr "Lägg till _underpost..."
@@ -2112,7 +2112,7 @@ msgid "Cop_y Link to Node"
 msgstr "Ko_piera länk till post"
 
 msgid "Copy Link to the Selected Node to Clipboard"
-msgstr "Kopiera länk markerad post, till urklipp"
+msgstr "Kopiera länken till den markerade posten till urklipp"
 
 msgid "Children _Inherit Syntax"
 msgstr "Underposter _ärver syntax"
@@ -2158,7 +2158,7 @@ msgid "Move the Selected Node Up"
 msgstr "Flytta upp markerad post"
 
 msgid "Node _Down"
-msgstr "Post _ner"
+msgstr "Flytta post _ned"
 
 msgid "Move the Selected Node Down"
 msgstr "Flytta ner markerad post"
@@ -2188,7 +2188,7 @@ msgid "Sort the Tree Ascending"
 msgstr "Sortera trädet stigande"
 
 msgid "Sort Tree _Descending"
-msgstr "Sortera trädet s_junkande"
+msgstr "Sortera trädet _sjunkande"
 
 msgid "Sort the Tree Descending"
 msgstr "Sortera trädet sjunkande"
@@ -2753,7 +2753,7 @@ msgid "Toolbar"
 msgstr "Verktygsfält"
 
 msgid "Keyboard Shortcuts"
-msgstr "Tangenbordsgenvägar"
+msgstr "Tangentbordsgenvägar"
 
 msgid "Miscellaneous"
 msgstr "Diverse"

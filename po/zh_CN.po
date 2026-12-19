@@ -310,7 +310,7 @@ msgid "The new parent can't be the very node to move!"
 msgstr "新的父节点不能是要移动的节点本身！"
 
 msgid "The new parent can't be one of his children!"
-msgstr "父节点不能是其自身的子节点！"
+msgstr "新的父节点不能是要移动节点的子孙节点！"
 
 #, c-format
 msgid "%s Nodes Properties Changed"
@@ -1055,7 +1055,7 @@ msgid "Selected Nodes Only"
 msgstr "仅选中的节点"
 
 msgid "Selected Node Only"
-msgstr "已选择的节点"
+msgstr "仅选中的节点"
 
 msgid "Selected Nodes and Subnodes"
 msgstr "选中的节点及其子节点"
@@ -1336,13 +1336,13 @@ msgid "Start a New Instance of CherryTree"
 msgstr "开始一个新的CherryTree实例"
 
 msgid "_Open File..."
-msgstr "打开文件(_O)"
+msgstr "打开文件(_O)..."
 
 msgid "Open a CherryTree File"
 msgstr "打开一个CherryTree文档"
 
 msgid "Open Fo_lder..."
-msgstr "打开文件夹(_L)"
+msgstr "打开文件夹(_L)..."
 
 msgid "Open a CherryTree Folder"
 msgstr "打开一个CherryTree文件夹"
@@ -1444,7 +1444,7 @@ msgid "Insert _CodeBox..."
 msgstr "插入代码框(_C)"
 
 msgid "Insert _File..."
-msgstr "插入文件(_F)"
+msgstr "插入文件(_F)..."
 
 msgid "Insert File"
 msgstr "插入文件"
@@ -1492,10 +1492,10 @@ msgid "Lower the Case of the Selection/the Underlying Word"
 msgstr "选中文字转换为小写"
 
 msgid "_Upper Case of Selection/Word"
-msgstr "选中文字转换为大写(_U)"
+msgstr "将选中内容或单词转换为大写(_U)"
 
 msgid "Upper the Case of the Selection/the Underlying Word"
-msgstr "选中文字转换为大写"
+msgstr "将选中内容或光标所在单词转换为大写"
 
 msgid "_Toggle Case of Selection/Word"
 msgstr "切换已选中文字的大小写(_T)"
@@ -1681,7 +1681,7 @@ msgid "Sort all the Rows Ascending"
 msgstr "升序排序所有行"
 
 msgid "_Edit Table Properties..."
-msgstr "编辑表格属性(_E)"
+msgstr "编辑表格属性(_E)..."
 
 msgid "Edit the Table Properties"
 msgstr "编辑表格属性"
@@ -1693,7 +1693,7 @@ msgid "Export Table as CSV File"
 msgstr "导出表格为CSV文件"
 
 msgid "Change CodeBox _Properties..."
-msgstr "修改代码框属性(_P)"
+msgstr "修改代码框属性(_P)..."
 
 msgid "Edit the Properties of the CodeBox"
 msgstr "编辑代码框属性"
@@ -1735,7 +1735,7 @@ msgid "Delete the Selected CodeBox"
 msgstr "删除当前所选的代码框"
 
 msgid "Delete CodeBox _Keep Content"
-msgstr "删除代码框但保留其内容(_ K)"
+msgstr "删除代码框但保留其内容(_K)"
 
 msgid "Delete the Selected CodeBox But Keep Its Content"
 msgstr "删除所选的代码框但保留其内容"
@@ -1891,7 +1891,7 @@ msgid "Set/Unset _Numbered List"
 msgstr "设置/取消数字列表(_N)"
 
 msgid "Set/Unset the Current Paragraph/Selection as a Numbered List"
-msgstr "设置/取消符号列表"
+msgstr "将当前段落/选中内容设为或取消为数字列表"
 
 msgid "Set/Unset _To-Do List"
 msgstr "设置/取消To-Do列表(_T)"
@@ -1936,16 +1936,16 @@ msgid "Unindent the Current Paragraph"
 msgstr "解除当前段落的缩进"
 
 msgid "_Expand TOC Headers"
-msgstr "展开目录标题(_E)"
+msgstr "展开标题对应的内容(_E)"
 
 msgid "Expand TOC Headers"
-msgstr "展开目录标题"
+msgstr "展开由标题锚点标记的内容"
 
 msgid "_Collapse TOC Headers"
-msgstr "收起目录标题(_C)"
+msgstr "收起标题对应的内容(_C)"
 
 msgid "Collapse TOC Headers"
-msgstr "收起目录标题"
+msgstr "收起由标题锚点标记的内容"
 
 msgid "Tools"
 msgstr "工具"
@@ -2008,10 +2008,10 @@ msgid "Go to the Next Visited Node"
 msgstr "回到下一个已访问过的节点"
 
 msgid "Add _Node..."
-msgstr "添加节点(_N)"
+msgstr "添加节点(_N)..."
 
 msgid "Add a Node having the same Parent of the Selected Node"
-msgstr "添加一个当前选中节点的上级节点"
+msgstr "添加一个与当前选中节点具有相同父节点的节点"
 
 msgid "Add _Subnode..."
 msgstr "添加子节点(_S)"
@@ -2079,7 +2079,7 @@ msgid ""
 msgstr "在选中节点下插入明日的年/月/日层级节点"
 
 msgid "C_hange Node Properties..."
-msgstr "修改节点属性(_H)"
+msgstr "修改节点属性(_H)..."
 
 msgid "Edit the Properties of the Selected Node"
 msgstr "编辑当前所选节点的属性"
@@ -2091,7 +2091,7 @@ msgid "Toggle the Read Only Property of the Selected Node"
 msgstr "切换已选节点的只读属性"
 
 msgid "Cop_y Link to Node"
-msgstr "将链接复制到节点(_y)"
+msgstr "复制指向节点的链接(_y)"
 
 msgid "Copy Link to the Selected Node to Clipboard"
 msgstr "将指向选定节点的链接复制到剪贴板"
@@ -2381,7 +2381,7 @@ msgid "From _Indented List File"
 msgstr "来自Indented List文件(_I)"
 
 msgid "Add Nodes from an Indented List File to the Current Tree"
-msgstr "将Indented List文件作为节点添加到当前树"
+msgstr "将缩进列表文件中的节点添加到当前树"
 
 msgid "From _Plain Text File"
 msgstr "来自纯文本文件(_P)"
@@ -2405,7 +2405,7 @@ msgid "From _Folder of HTML Files"
 msgstr "来自HTML文件夹(_F)"
 
 msgid "Add Nodes from a Folder of HTML Files to the Current Tree"
-msgstr "将HTML文件夹添加节点到当前树"
+msgstr "将HTML文件夹中的节点添加到当前树"
 
 msgid "From _Markdown File"
 msgstr "来自Markdown文件"
@@ -2459,7 +2459,7 @@ msgid "From T_omboy Folder"
 msgstr "来自Tomboy文件夹(_O)"
 
 msgid "Add Nodes of a Tomboy Folder to the Current Tree"
-msgstr "将Tomboy文件夹添加节点到当前树"
+msgstr "将Tomboy文件夹中的节点添加到当前树"
 
 msgid "From T_reepad Lite File"
 msgstr "来自Treepad文件(_R)"
@@ -2603,10 +2603,10 @@ msgid "_Rename"
 msgstr "重命名(_R)"
 
 msgid "Rename Embedded File"
-msgstr "命名嵌入文件"
+msgstr "重命名嵌入文件"
 
 msgid "_Save LatexBox as PNG..."
-msgstr "Latex框另存为PNG(_S)"
+msgstr "Latex框另存为PNG(_S)..."
 
 msgid "Save the Selected LatexBox as a PNG file"
 msgstr "将选中Latex框另存为PNG文件"
@@ -2642,7 +2642,7 @@ msgid "Save the Selected Image as a PNG file"
 msgstr "将选中图片另存为PNG文件"
 
 msgid "_Edit Image..."
-msgstr "编辑图片(_E)"
+msgstr "编辑图片(_E)..."
 
 msgid "Edit the Selected Image"
 msgstr "编辑选中图片"
@@ -2774,7 +2774,7 @@ msgid "Toolbar Icons Size"
 msgstr "工具栏图标大小"
 
 msgid "Last Visited Nodes on Node Name Header"
-msgstr "节点标题头上次访问的节点"
+msgstr "节点名称标题中最近访问的节点"
 
 msgid "Scrollbar Slider Minimum Size (0 = System Default)"
 msgstr "滚动条滑块最小大小（0=使用系统默认值）"
@@ -2974,7 +2974,7 @@ msgid "Do Not Auto-Select Objects on Single Click"
 msgstr "单击时不自动选择对象"
 
 msgid "Workaround for clipboard-related freezes on KDE 6 with Klipper"
-msgstr "针对KDE 6中Klipper导致的剪贴板卡顿问题的临时解决方案"
+msgstr "针对使用Klipper的KDE 6中剪贴板相关冻结问题的临时解决方案"
 
 msgid "Limit of Undoable Steps Per Node"
 msgstr "每个节点撤销步数限制"
@@ -3028,7 +3028,7 @@ msgid "Enable Symbol Auto Replacement"
 msgstr "启用符号自动替换"
 
 msgid "Supported Symbols Auto Replacements"
-msgstr "启用符号自动替换"
+msgstr "支持的符号自动替换"
 
 msgid "Only at the Start of the Line"
 msgstr "仅在行首"
@@ -3145,7 +3145,7 @@ msgid "Split Toolbar"
 msgstr "分割工具栏"
 
 msgid "Use Different Cherries per Level"
-msgstr "每层及使用不同的樱桃图标"
+msgstr "每层级使用不同的樱桃图标"
 
 msgid "No Icon"
 msgstr "无图标"

@@ -1154,7 +1154,7 @@ msgid "_Hide"
 msgstr "隠す(_H)"
 
 msgid "_Quit"
-msgstr "閉じる(_Q)"
+msgstr "終了(_Q)"
 
 msgid "Hide the Window"
 msgstr "ウィンドウを隠す"
@@ -2120,8 +2120,7 @@ msgid ""
 "Change the Selected Node's Children Syntax Highlighting to the Parent's "
 "Syntax Highlighting"
 msgstr ""
-"すべての子孫ノードに対し、ノードの種類/構文ハイライトを、選択しているノードと"
-"同じ種類に変更する（注意: 確認ダイアログなし！）"
+"選択ノードの子ノードの構文ハイライトを、親ノードの構文ハイライトに変更する"
 
 msgid "_Handle Bookmarks..."
 msgstr "ブックマークの管理(_H)..."

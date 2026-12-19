@@ -342,7 +342,7 @@ msgid "The Size of the Toolbar Icons is already at the Minimum Value."
 msgstr "Размерът на иконите на лентите с инструменти е вече минимален."
 
 msgid "Print CherryTree version"
-msgstr "Изход от CherryTree"
+msgstr "Показване на версията на CherryTree"
 
 msgid "Numeric node ID to select"
 msgstr "Числов идентификатор на клона за избор"
@@ -875,7 +875,7 @@ msgid "Node Modified Before"
 msgstr "Клонът е променен преди"
 
 msgid "Time filter"
-msgstr "Времеви филтр"
+msgstr "Времеви филтър"
 
 msgid "Node Content"
 msgstr "Съдържание на клона"
@@ -1009,7 +1009,7 @@ msgstr "Име на котвата"
 
 #, c-format
 msgid "The pattern '%s' was not found"
-msgstr "Шаблонът  '%s ' не е намерен"
+msgstr "Шаблонът '%s' не е намерен"
 
 msgid "Bold"
 msgstr "Удебелен"
@@ -1407,7 +1407,7 @@ msgid "Print"
 msgstr "Печат"
 
 msgid "Preferences"
-msgstr "Настроики"
+msgstr "Настройки"
 
 msgid "_Import Preferences..."
 msgstr "_Импорт на настройки..."
@@ -1626,7 +1626,7 @@ msgid "_Paste Column"
 msgstr "Постави колона"
 
 msgid "Paste a Table Column"
-msgstr "Вмъкване колона"
+msgstr "Поставяне на колона от таблица"
 
 msgid "De_lete Column"
 msgstr "Изтрий колона"
@@ -1920,7 +1920,7 @@ msgid "Set/Unset _Numbered List"
 msgstr "_Номериран списък"
 
 msgid "Set/Unset the Current Paragraph/Selection as a Numbered List"
-msgstr "Влючване / Изключване на номерирания списък"
+msgstr "Включване/изключване на номериран списък за текущия абзац/избрания текст"
 
 msgid "Set/Unset _To-Do List"
 msgstr "Задаване/премахване на списък със _задачи"
@@ -2134,8 +2134,8 @@ msgid ""
 "Change the Selected Node's Children Syntax Highlighting to the Parent's "
 "Syntax Highlighting"
 msgstr ""
-"Тип на осветяване на синтаксиса на избрания клон като родителскотоосветяване "
-"на систаксиса"
+"Синтактичното оцветяване на дъщерните клони на избрания клон да съответства "
+"на това на родителския клон"
 
 msgid "_Handle Bookmarks..."
 msgstr "Управление на отметки..."
@@ -2816,7 +2816,7 @@ msgid "Scrollbar Overlays Text Editor"
 msgstr "Скрол плъзгача покрива текстовия редактор"
 
 msgid "System Default"
-msgstr "Връщане на настройките на системата по подразбиране"
+msgstr "По подразбиране за системата"
 
 msgid "Yes"
 msgstr "Да"
@@ -2920,7 +2920,7 @@ msgid "Enable Debug Log"
 msgstr "Активиране на дневника за отстраняване на грешки"
 
 msgid "Debug Log Directory"
-msgstr "Папка за дневника за отстртраняване на грешки"
+msgstr "Папка за дневника за отстраняване на грешки"
 
 msgid "Enable System Tray Docking"
 msgstr "Скриване в системната област"
@@ -3076,7 +3076,7 @@ msgid "Use Line Wrapping"
 msgstr "Използвай пренасяне на текста"
 
 msgid "Line Wrapping Indentation"
-msgstr "Преместване на отстъп на текст"
+msgstr "Отстъп при пренасяне на редовете"
 
 msgid "Enable Automatic Indentation"
 msgstr "Активиране на автоматичен отстъп"
@@ -3094,7 +3094,7 @@ msgid "Off"
 msgstr "Изключено"
 
 msgid "Text Margin: Left"
-msgstr "Текстово поле: отляво"
+msgstr "Ляво поле на текста"
 
 msgid "Right"
 msgstr "Дясно поле"
@@ -3175,7 +3175,7 @@ msgid "Icon Theme"
 msgstr "Тема на иконите"
 
 msgid "Split Toolbar"
-msgstr "Панел с инструменти"
+msgstr "Разделяне на лентата с инструменти"
 
 msgid "Use Different Cherries per Level"
 msgstr "Използвайте различни череши за всяко ниво"
@@ -3190,7 +3190,7 @@ msgid "Default Text Nodes Icons"
 msgstr "Икони за текстови клони"
 
 msgid "Restore Expanded/Collapsed Status"
-msgstr "Превключване на разширено / свито състояние"
+msgstr "Възстановяване на състоянието на разгъване/свиване"
 
 msgid "Expand all Nodes"
 msgstr "Разгъни всички клони"

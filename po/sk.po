@@ -1379,7 +1379,7 @@ msgid "Save File"
 msgstr "Uložiť súbor"
 
 msgid "Save and _Vacuum"
-msgstr "Uložiť a vysať"
+msgstr "Uložiť a _zhutniť databázu"
 
 msgid "Save File and Vacuum"
 msgstr "Uložiť súbor a vysať"
@@ -1751,7 +1751,7 @@ msgid "_Copy CodeBox Content"
 msgstr "Kopírovať obsah pola s kódom"
 
 msgid "Copy the Content of the Selected CodeBox"
-msgstr "Kopírovať obsah vyraného poľa s kódom"
+msgstr "Kopírovať obsah vybraného poľa s kódom"
 
 msgid "_Delete CodeBox"
 msgstr "Odstránenie pola s kódom"
@@ -1784,7 +1784,7 @@ msgid "Increase the Height of the CodeBox"
 msgstr "Zvýšenie výšky pola s kódom"
 
 msgid "Decrease CodeBox Height"
-msgstr "Znížiť pole s kódom"
+msgstr "Znížiť výšku poľa s kódom"
 
 msgid "Decrease the Height of the CodeBox"
 msgstr "Zníženie výšky pola s kódom"
@@ -2180,7 +2180,7 @@ msgid "Node _Right"
 msgstr "Posunúť uzol vpravo"
 
 msgid "Move the Selected Node Right"
-msgstr "Pozunúť vybraný uzol vpravo"
+msgstr "Posunúť vybraný uzol vpravo"
 
 msgid "Node Change _Parent..."
 msgstr "Zmeniť _nadradený uzol..."

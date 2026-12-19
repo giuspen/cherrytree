@@ -1866,7 +1866,7 @@ msgid "Toggle h_4 Property"
 msgstr "Vaihda Otsikko _4 -ominaisuutta"
 
 msgid "Toggle h4 Property of the Selected Text"
-msgstr "Vaihda valitun tekstin Otsikko 5 -ominaisuutta"
+msgstr "Vaihda valitun tekstin Otsikko 4 -ominaisuutta"
 
 msgid "Toggle h_5 Property"
 msgstr "Vaihda Otsikko _5 -ominaisuutta"
@@ -2323,7 +2323,7 @@ msgid "Show/Hide _Statusbar"
 msgstr "Näytä/piilota _tilapalkki"
 
 msgid "Toggle Show/Hide Statusbar"
-msgstr "Vaihda Näytä/Piilota tilapakki"
+msgstr "Vaihda Näytä/Piilota tilapalkki"
 
 msgid "Show/Hide _Lines Node Parent to Children"
 msgstr "Näytä/piilota viivat solmun vanhemmasta lapseen"
@@ -3142,7 +3142,7 @@ msgid "Text Background"
 msgstr "Tekstin _tausta"
 
 msgid "Selection Foreground"
-msgstr "Valinta"
+msgstr "Valinnan tekstin väri"
 
 msgid "Cursor"
 msgstr "Kursori"

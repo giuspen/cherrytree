@@ -909,7 +909,7 @@ msgid ""
 msgstr ""
 "Minstens 1 knoop is overgeslagen vanwege uitsluitingen in knoop eigensch.\n"
 "Om uitsluitingen te verwijderen, gebruik het menu:\n"
-"Zoeken -> Verwijder alle uitzonderingen bij Zoeken"
+"Zoeken -> Alle zoekuitsluitingen wissen"
 
 #, c-format
 msgid "Hide (Restore with '%s')"
@@ -1626,7 +1626,7 @@ msgid "_Paste Column"
 msgstr "Ko_lom verwijderen"
 
 msgid "Paste a Table Column"
-msgstr "Tabel rij plakken"
+msgstr "Tabelkolom plakken"
 
 msgid "De_lete Column"
 msgstr "Ko_lom verwijderen"
@@ -1755,7 +1755,7 @@ msgid "_Copy CodeBox Content"
 msgstr "_Copy CodeBox Content"
 
 msgid "Copy the Content of the Selected CodeBox"
-msgstr "Kopieer het geselecteerde codevak"
+msgstr "Kopieer de inhoud van het geselecteerde codevak"
 
 msgid "_Delete CodeBox"
 msgstr "Codevak verwijderen"
@@ -1949,7 +1949,7 @@ msgid "Justify Right the Current Paragraph"
 msgstr "De huidige alinea rechts uitlijnen"
 
 msgid "Justify _Fill"
-msgstr "Volledig uitvullen"
+msgstr "Volledig _uitvullen"
 
 msgid "Justify Fill the Current Paragraph"
 msgstr "De huidige alinea volledig uitvullen"
@@ -2144,7 +2144,7 @@ msgid "Add to Boo_kmarks"
 msgstr "Toevoegen aan _Bladwijzers"
 
 msgid "Add the Current Node to the Bookmarks List"
-msgstr "Voegt dit knoop toe aan de bladwijzerlijst"
+msgstr "Voeg de huidige knoop toe aan de bladwijzerlijst"
 
 msgid "Remove from Boo_kmarks"
 msgstr "Verwijderen uit _Bladwijzers"
@@ -2415,7 +2415,7 @@ msgstr "Uit _Indented List bestand"
 
 msgid "Add Nodes from an Indented List File to the Current Tree"
 msgstr ""
-"Knooppunten uit een Indented List bestand aan de huidige boom toevoegen"
+"Knooppunten uit een ingesprongen lijstbestand aan de huidige boom toevoegen"
 
 msgid "From _Plain Text File"
 msgstr "Uit _platte tekst bestand"

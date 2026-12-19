@@ -363,7 +363,7 @@ msgid "Node name to select"
 msgstr "Nome do nó a selecionar"
 
 msgid "Anchor name to scroll to in node"
-msgstr "Nome da âncora para deslizar no nó"
+msgstr "Nome da âncora a que se deve deslocar no nó"
 
 msgid "Export to HTML at specified directory path"
 msgstr "Exportar para HTML e especificar o caminho do diretório"
@@ -552,7 +552,7 @@ msgid "Sort the Bookmarks Descending"
 msgstr "Ordenar os marcadores de forma descendente"
 
 msgid "Sort the Bookmarks Ascending"
-msgstr "Ordenar os marcadores de forma descendente"
+msgstr "Ordenar os marcadores de forma crescente"
 
 msgid "Choose Storage Type"
 msgstr "Escolha o tipo de armazenamento"
@@ -566,7 +566,7 @@ msgstr ""
 "passe"
 
 msgid "Single XML File"
-msgstr "Ficheiro XLM único"
+msgstr "Ficheiro XML único"
 
 msgid "Single XML File, 7-zip Encrypted and Password Protected"
 msgstr ""
@@ -716,7 +716,7 @@ msgid "Number of Shared Nodes / Groups"
 msgstr "Número de Nós/Grupos partilhados"
 
 msgid "Latex Text"
-msgstr "Código Latex"
+msgstr "Texto LaTeX"
 
 msgid "Image Size dpi"
 msgstr "Tamanho Imagem DPI"
@@ -725,7 +725,7 @@ msgid "Tutorial"
 msgstr "Tutorial"
 
 msgid "Reference"
-msgstr "Referencia"
+msgstr "Referência"
 
 msgid "LaTeX Math and Equations Tutorial"
 msgstr "Tutorial LaTeX Math e Equations"
@@ -799,7 +799,7 @@ msgid "Column Properties"
 msgstr "Propriedades da coluna"
 
 msgid "Lightweight Interface (much faster for large tables)"
-msgstr "Interface gráfico leve (muito mais rápido para tabelas grandes)"
+msgstr "Interface gráfica leve (muito mais rápida para tabelas grandes)"
 
 msgid "Import from CSV File"
 msgstr "Importar de um ficheiro CSV"
@@ -874,13 +874,13 @@ msgid "Node Created Before"
 msgstr "Nó criado antes"
 
 msgid "Node Modified After"
-msgstr "Modificar nó depois"
+msgstr "Nó modificado após"
 
 msgid "Node Modified Before"
 msgstr "Modificar nó antes"
 
 msgid "Time filter"
-msgstr "Fitro de tempo"
+msgstr "Filtro de tempo"
 
 msgid "Node Content"
 msgstr "Conteúdo do nó"
@@ -911,10 +911,10 @@ msgid ""
 "In order to clear all the exclusions, use the menu:\n"
 "Search -> Clear All Exclusions From Search"
 msgstr ""
-"Pelo menos um nó foi excluído devido às exclusões atribuídas às propriedades "
-"dos nós.\n"
-"De forma a limpar essas exclusões, utilize o menu:\n"
-"Presquisa -> Limpar todas as exclusões da pesquisa"
+"Pelo menos um nó foi ignorado devido às exclusões definidas nas propriedades "
+"do nó.\n"
+"Para limpar todas as exclusões, utilize o menu:\n"
+"Pesquisar -> Limpar todas as exclusões da pesquisa"
 
 #, c-format
 msgid "Hide (Restore with '%s')"
@@ -1015,7 +1015,7 @@ msgstr "Nome da âncora"
 
 #, c-format
 msgid "The pattern '%s' was not found"
-msgstr "A sequência '%s' não foi encontrado"
+msgstr "A sequência '%s' não foi encontrada"
 
 msgid "Bold"
 msgstr "Negrito"
@@ -1057,7 +1057,7 @@ msgid "Read Only"
 msgstr "Apenas Leitura"
 
 msgid "Unique Id"
-msgstr "ID Unico"
+msgstr "ID Único"
 
 msgid "Shared Nodes Group"
 msgstr "Grupo de Nós partilhados"
@@ -1216,7 +1216,7 @@ msgstr ""
 "\"%s\""
 
 msgid "Do you want to Open the Last Backup?"
-msgstr "Você quer abrir a última cópia de segurança?"
+msgstr "Pretende abrir a última cópia de segurança?"
 
 msgid "Failed to Load from Backup Data"
 msgstr "Falha a ler dados da Cópia de Segurança"
@@ -1388,7 +1388,7 @@ msgid "Save File"
 msgstr "Guarda Ficheiro"
 
 msgid "Save and _Vacuum"
-msgstr "Guardar e fechar"
+msgstr "Guardar e _compactar"
 
 msgid "Save File and Vacuum"
 msgstr "Guarda Ficheiro e fecha"
@@ -1487,7 +1487,7 @@ msgid "Insert/Edit _Link..."
 msgstr "Inserir/Editar _Link..."
 
 msgid "Insert a Link/Edit the Underlying Link"
-msgstr "Insere um link/Edita o link selecionado"
+msgstr "Insere um link/edita o link subjacente"
 
 msgid "Insert _Anchor..."
 msgstr "Inserir _Âncora..."
@@ -1526,7 +1526,7 @@ msgid "Lower the Case of the Selection/the Underlying Word"
 msgstr "Torna minúsculas a seleção/a palavra subjacente"
 
 msgid "_Upper Case of Selection/Word"
-msgstr "_Tornar em Maiúsculas Seleção/Palavra"
+msgstr "_Converter a seleção/palavra para maiúsculas"
 
 msgid "Upper the Case of the Selection/the Underlying Word"
 msgstr "Torna em maiúscula a região selecionada"
@@ -1610,7 +1610,7 @@ msgid "Delete the Selected Table"
 msgstr "Exclui a tabela selecionada"
 
 msgid "_Add Column"
-msgstr "Adicionar coluna"
+msgstr "_Adicionar coluna"
 
 msgid "Add a Table Column"
 msgstr "Adiciona uma coluna à tabela"
@@ -1640,13 +1640,13 @@ msgid "Delete the Selected Table Column"
 msgstr "Eliminar a coluna selecionada"
 
 msgid "Move Column _Left"
-msgstr "Mover coluna para a esquerda"
+msgstr "Mover coluna para a _esquerda"
 
 msgid "Move the Selected Column Left"
 msgstr "Move a coluna selecionada para a esquerda"
 
 msgid "Move Column _Right"
-msgstr "Mover coluna para a direita"
+msgstr "Mover coluna para a _direita"
 
 msgid "Move the Selected Column Right"
 msgstr "Move a coluna selecionada para a direita"
@@ -1688,7 +1688,7 @@ msgid "Paste a Table Row"
 msgstr "Cola uma linha da tabela"
 
 msgid "Delete the Selected Table Row"
-msgstr "Elimina a linha selecionada"
+msgstr "Elimina a linha selecionada da tabela"
 
 msgid "Move Row _Up"
 msgstr "Mover linha para _cima"
@@ -1700,7 +1700,7 @@ msgid "Move Row _Down"
 msgstr "Mover a linha para _baixo"
 
 msgid "Move the Selected Row Down"
-msgstr "Move para baixo a linha selecionada"
+msgstr "Move a linha selecionada para baixo"
 
 msgid "Sort Rows De_scending"
 msgstr "Ordenar linhas por ordem de_screscente"
@@ -1769,7 +1769,7 @@ msgid "Delete the Selected CodeBox"
 msgstr "Exclui a caixa de código selecionada"
 
 msgid "Delete CodeBox _Keep Content"
-msgstr "Exclui caixa de código, Manter conteúdo"
+msgstr "Eliminar caixa de código _mantendo o conteúdo"
 
 msgid "Delete the Selected CodeBox But Keep Its Content"
 msgstr "Exclui a Caixa de Código selecionada mas mantém seu conteúdo"
@@ -1805,7 +1805,7 @@ msgid "Format Clo_ne"
 msgstr "C_lonar Formatação"
 
 msgid "Clone the Text Format Type at Cursor"
-msgstr "Clona o último tipo de formatação de texto"
+msgstr "Clona o tipo de formatação de texto no cursor"
 
 msgid "Repeat _Last Format"
 msgstr "Repetir a _última formatação"
@@ -1877,7 +1877,7 @@ msgid "Toggle h_4 Property"
 msgstr "Alternar h_4"
 
 msgid "Toggle h4 Property of the Selected Text"
-msgstr "Alterna o estado de h4 do estado selecionado"
+msgstr "Alterna a propriedade h4 do texto selecionado"
 
 msgid "Toggle h_5 Property"
 msgstr "Alternar h_5"
@@ -2045,7 +2045,7 @@ msgid "Add _Node..."
 msgstr "Adicionar _nó..."
 
 msgid "Add a Node having the same Parent of the Selected Node"
-msgstr "Adiciona um nó com a mesmo pai do nó selecionado"
+msgstr "Adiciona um nó com o mesmo pai do nó selecionado"
 
 msgid "Add _Subnode..."
 msgstr "A_dicionar subnó..."
@@ -2072,7 +2072,7 @@ msgid "Create a New Node Sharing the Same Data of the Selected Node"
 msgstr "Adiciona um novo nó com a mesmo pai do nó selecionado"
 
 msgid "Copy Node and S_ubnodes"
-msgstr "Copiar Nós e S_ubnós"
+msgstr "Copiar nó e s_ubnós"
 
 msgid "Copy the Selected Node and the Subnodes"
 msgstr "Copiar o nó selecionado e os subnós"
@@ -2136,9 +2136,7 @@ msgstr "Subnós _herdam a sintaxe"
 msgid ""
 "Change the Selected Node's Children Syntax Highlighting to the Parent's "
 "Syntax Highlighting"
-msgstr ""
-"Altera o realce automático de sintaxe dos filhos do nó selecionado para o do "
-"pai"
+msgstr "Altera o realce de sintaxe dos filhos do nó selecionado para o do pai"
 
 msgid "_Handle Bookmarks..."
 msgstr "_Gerir favoritos..."
@@ -2204,7 +2202,7 @@ msgid "Sort the Tree Ascending"
 msgstr "Ordena a árvore por ordem crescente"
 
 msgid "Sort Tree _Descending"
-msgstr "Ordenar Árvore Ordem _Decrescente"
+msgstr "Ordenar árvore em ordem _decrescente"
 
 msgid "Sort the Tree Descending"
 msgstr "Ordena a árvore por ordem decrescente"
@@ -2304,7 +2302,7 @@ msgid "Toggle Show/Hide Tree"
 msgstr "Alterna Mostrar/Esconder árvore"
 
 msgid "Show/Hide Te_rminal"
-msgstr "Mostrar/Esconder Terminal"
+msgstr "Mostrar/Esconder Te_rminal"
 
 msgid "Toggle Show/Hide Terminal"
 msgstr "Alterna Mostrar/Esconder Terminal"
@@ -2328,10 +2326,10 @@ msgid "Toggle Show/Hide Toolbar"
 msgstr "Alterna Mostrar/Esconder Barra de ferramentas"
 
 msgid "Show/Hide _Statusbar"
-msgstr "Mostrar/Esconder Barra de Ferra_mentas"
+msgstr "Mostrar/Esconder Barra de _Estado"
 
 msgid "Toggle Show/Hide Statusbar"
-msgstr "Alterna Mostrar/Esconder Barra de ferramentas"
+msgstr "Alterna mostrar/esconder barra de estado"
 
 msgid "Show/Hide _Lines Node Parent to Children"
 msgstr "Exibir/Ocultar _Linhas de Nó Pai para Filho"
@@ -2418,7 +2416,7 @@ msgid "From _Indented List File"
 msgstr "De um ficheiro de lista _indentada"
 
 msgid "Add Nodes from an Indented List File to the Current Tree"
-msgstr "Adiciona nós de um ficheiro TreePad lite para a árvore atual"
+msgstr "Adiciona nós de um ficheiro de lista indentada à árvore atual"
 
 msgid "From _Plain Text File"
 msgstr "De Ficheiro de Texto _Simples"
@@ -2541,10 +2539,10 @@ msgid "Help"
 msgstr "_Ajuda"
 
 msgid "_Check Newer Version"
-msgstr "_Atualizar CherryTree"
+msgstr "_Verificar se há uma versão mais recente"
 
 msgid "Check for a Newer Version Available Online"
-msgstr "Verifica se há uma versão mais recente"
+msgstr "Verifica se há uma versão mais recente online"
 
 msgid "_Website"
 msgstr "_Site"
@@ -2643,7 +2641,7 @@ msgid "Rename Embedded File"
 msgstr "Renomear ficheiro Inserido"
 
 msgid "_Save LatexBox as PNG..."
-msgstr "_Salvar CaixaLatex como PNG..."
+msgstr "_Guardar caixa LaTeX como PNG..."
 
 msgid "Save the Selected LatexBox as a PNG file"
 msgstr "Salva a Caixa Latex selecionada como um ficheiro PNG"
@@ -2652,10 +2650,10 @@ msgid "_Edit LatexBox..."
 msgstr "_Editar a caixa de LaTeX..."
 
 msgid "Edit the Selected LatexBox"
-msgstr "Edita a Caixa Latex selecionada"
+msgstr "Edita a caixa LaTeX selecionada"
 
 msgid "C_ut LatexBox"
-msgstr "_Cortar caixa de código Latex"
+msgstr "_Cortar caixa LaTeX"
 
 msgid "Cut the Selected LatexBox"
 msgstr "Corta a caixa de código selecionada"
@@ -2721,7 +2719,7 @@ msgid "Toggle Show/Hide CherryTree"
 msgstr "Alterna Exibir/Ocultar CherryTree"
 
 msgid "Edit the Underlying Link"
-msgstr "Edita o link selecionado"
+msgstr "Edita o link subjacente"
 
 msgid "C_ut Link"
 msgstr "C_ortar Link"
@@ -2811,7 +2809,7 @@ msgid "Toolbar Icons Size"
 msgstr "Tamanho dos ícones da barra de ferramentas"
 
 msgid "Last Visited Nodes on Node Name Header"
-msgstr "Últimos Nós Visitados no cabeçalho"
+msgstr "Últimos nós visitados no cabeçalho do nome do nó"
 
 msgid "Scrollbar Slider Minimum Size (0 = System Default)"
 msgstr ""
@@ -2822,7 +2820,7 @@ msgid "Scrollbar Overlays Text Editor"
 msgstr "Barra de deslocamento sobrepõe-se ao editor de texto"
 
 msgid "System Default"
-msgstr "Restaurar o sistema padrão"
+msgstr "Padrão do sistema"
 
 msgid "Yes"
 msgstr "Sim"
@@ -2831,7 +2829,7 @@ msgid "No"
 msgstr "Não"
 
 msgid "Enable Tooltips When Hovering"
-msgstr "Ativar ajudas ao sobrepor o rato"
+msgstr "Ativar dicas de ferramenta ao passar o rato"
 
 msgid "Menus"
 msgstr "Menus"
@@ -2948,7 +2946,7 @@ msgid "Port"
 msgstr "Porta"
 
 msgid "Username"
-msgstr "Utilizador"
+msgstr "Nome de utilizador"
 
 msgid "Password"
 msgstr "Palavra passe"
@@ -3091,7 +3089,7 @@ msgid "Enable Automatic Indentation"
 msgstr "Habilitar indentação automática"
 
 msgid "Scroll Beyond Last Line"
-msgstr "Deslizar além da última linha"
+msgstr "Deslocar para além da última linha"
 
 msgid "Cursor Blinking"
 msgstr "Cursor a piscar"
@@ -3151,10 +3149,10 @@ msgid "Text Foreground"
 msgstr "Cor de primeiro plano do texto"
 
 msgid "Text Background"
-msgstr "Fubndo do texto"
+msgstr "Fundo do texto"
 
 msgid "Selection Foreground"
-msgstr "Selecionar primeiro plano"
+msgstr "Primeiro plano da seleção"
 
 msgid "Cursor"
 msgstr "Cursor"
@@ -3175,7 +3173,7 @@ msgid "Set Dark Theme Icons"
 msgstr "Definir Icones do Tema Escuro"
 
 msgid "Set Light Theme Icons"
-msgstr "Definir Icones do Tema Claro"
+msgstr "Definir ícones do tema claro"
 
 msgid "Set Default Icons"
 msgstr "Repor Ícones por defeito"
@@ -3249,7 +3247,7 @@ msgstr ""
 ">Gravar como"
 
 msgid "Failed to encrypt the file"
-msgstr "Falha a criptografar o ficheiro"
+msgstr "Falha ao encriptar o ficheiro"
 
 msgid "A Restore From Backup Was Necessary For:"
 msgstr "Um restauro a partir de Cópia de Segurança foi necessário para:"

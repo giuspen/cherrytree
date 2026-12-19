@@ -305,7 +305,7 @@ msgid "Selected nodes with children will be deleted too."
 msgstr "Podčvorovi odabranih čvorova također će biti izbrisani."
 
 msgid "Select the New Parent"
-msgstr "Odaberi novi parent čvor"
+msgstr "Odaberi novi nadređeni čvor"
 
 msgid "The new chosen parent is still the old parent!"
 msgstr "Novi odabrani parent je isti kao i stari parent!"
@@ -320,7 +320,7 @@ msgid "The new parent can't be the very node to move!"
 msgstr "Novi parent ne može biti čvor za kretanje!"
 
 msgid "The new parent can't be one of his children!"
-msgstr "Novi parent ne može biti jedan od njegovih childova!"
+msgstr "Novi nadređeni čvor ne može biti jedan od podčvorova!"
 
 #, c-format
 msgid "%s Nodes Properties Changed"
@@ -594,7 +594,7 @@ msgid "Enter the New Password Twice"
 msgstr "Unesite novu lozinku dva puta"
 
 msgid "Autosave Every"
-msgstr "Automatski spremi sve"
+msgstr "Automatsko spremanje svakih"
 
 msgid "Minutes"
 msgstr "Minute"
@@ -905,10 +905,10 @@ msgid ""
 "In order to clear all the exclusions, use the menu:\n"
 "Search -> Clear All Exclusions From Search"
 msgstr ""
-"Najmanje jedan čvor je preskočen zbog izuzetaka postavljenih u svojstvima "
+"Najmanje jedan čvor je preskočen zbog isključenja postavljenih u svojstvima "
 "čvora.\n"
-"Kako biste izbrisali sve izuzetke, koristite izbornik:\n"
-"Pretraživanje -> Očisti sve izuzetke iz pretraživanja"
+"Kako biste izbrisali sva isključenja, koristite izbornik:\n"
+"Pretraživanje -> Očisti sva isključenja iz pretrage"
 
 #, c-format
 msgid "Hide (Restore with '%s')"
@@ -1012,7 +1012,7 @@ msgid "The pattern '%s' was not found"
 msgstr "Uzorak '%s' nije pronađen"
 
 msgid "Bold"
-msgstr "Boldano"
+msgstr "Podebljano"
 
 msgid "Italic"
 msgstr "Kurziv"
@@ -1308,7 +1308,7 @@ msgid "B_ookmarks"
 msgstr "O_znake"
 
 msgid "_Import"
-msgstr "_Import"
+msgstr "_Uvoz"
 
 msgid "_Export"
 msgstr "_Izvoz"
@@ -1380,7 +1380,7 @@ msgid "Save File"
 msgstr "Spremi datoteku"
 
 msgid "Save and _Vacuum"
-msgstr "Spremi i _očisti"
+msgstr "Spremi i _optimiziraj"
 
 msgid "Save File and Vacuum"
 msgstr "Spremi datoteku i očisti"
@@ -1830,7 +1830,7 @@ msgid "Toggle Bold Property of the Selected Text"
 msgstr "Uključi/isključi boldanje odabranog teksta"
 
 msgid "Toggle _Italic Property"
-msgstr "Uključi/isključi Italic"
+msgstr "Uključi/isključi _kurziv"
 
 msgid "Toggle Italic Property of the Selected Text"
 msgstr "Uključi/isključi Italic nad odabranim tekstom"
@@ -1893,10 +1893,10 @@ msgid "Toggle Su_bscript Property"
 msgstr "Uključi/isključi Su_bscript svojstvo"
 
 msgid "Toggle Subscript Property of the Selected Text"
-msgstr "Uključi/isključi Subscript svojstvo nad odabranim tekstom"
+msgstr "Uključi/isključi svojstvo donjeg indeksa odabranog teksta"
 
 msgid "Toggle Su_perscript Property"
-msgstr "Uključi/isključi su_perscript svojstvo"
+msgstr "Uključi/isključi svojstvo _gornjeg indeksa"
 
 msgid "Toggle Superscript Property of the Selected Text"
 msgstr "Uključi/isključi superskript svojstvo nad odabranim tekstom"
@@ -2025,7 +2025,7 @@ msgid "Go _Back"
 msgstr "Idi _nazad"
 
 msgid "Go to the Previous Visited Node"
-msgstr "Idi na prethodni čvor"
+msgstr "Idi na prethodno posjećeni čvor"
 
 msgid "Go _Forward"
 msgstr "Idi _naprijed"
@@ -2037,7 +2037,7 @@ msgid "Add _Node..."
 msgstr "Dodaj _čvor..."
 
 msgid "Add a Node having the same Parent of the Selected Node"
-msgstr "Dodajte čvor koji ima isti parent kao i odabrani čvor"
+msgstr "Dodajte čvor koji ima istog roditelja kao odabrani čvor"
 
 msgid "Add _Subnode..."
 msgstr "Dodaj _podčvor..."
@@ -2133,8 +2133,8 @@ msgid ""
 "Change the Selected Node's Children Syntax Highlighting to the Parent's "
 "Syntax Highlighting"
 msgstr ""
-"Promijeni označavanje sintakse childa odabranog čvora u označavanje sintakse "
-"kakvo ima parent"
+"Promijeni isticanje sintakse podčvorova odabranog čvora na isticanje sintakse "
+"nadređenog čvora"
 
 msgid "_Handle Bookmarks..."
 msgstr "_Upravljajte oznakama..."
@@ -2170,7 +2170,7 @@ msgid "Move the Selected Node Up"
 msgstr "Pomaknite odabrani čvor prema gore"
 
 msgid "Node _Down"
-msgstr "Čvor _Dolje"
+msgstr "Pomakni čvor _dolje"
 
 msgid "Move the Selected Node Down"
 msgstr "Pomaknite odabrani čvor prema dolje"
@@ -2323,10 +2323,10 @@ msgid "Toggle Show/Hide Toolbar"
 msgstr "Prikaži/sakrij alatnu traku"
 
 msgid "Show/Hide _Statusbar"
-msgstr "Prikaži/Sakrij _alatnu traku"
+msgstr "Prikaži/sakrij _traku stanja"
 
 msgid "Toggle Show/Hide Statusbar"
-msgstr "Prikaži/sakrij gumb za prikaz/sakrivanje alatne trake"
+msgstr "Prikaži/sakrij traku stanja"
 
 msgid "Show/Hide _Lines Node Parent to Children"
 msgstr "Prikaži/sakrij _linije čvorova od parenta do childa"
@@ -2338,7 +2338,7 @@ msgid "Show/Hide Node Name _Header"
 msgstr "Prikaži/sakrij _zaglavlje s imenom čvora"
 
 msgid "Toggle Show/Hide Node Name Header"
-msgstr "Prikaži/sakrij gumb za prikaz/sakrivanje zaglavlja s imenom čvora"
+msgstr "Prikaži/sakrij zaglavlje s imenom čvora"
 
 msgid "Toggle _Focus Tree/Text"
 msgstr "Prebaci _fokus između stabla i teksta"
@@ -2413,7 +2413,7 @@ msgid "From _Indented List File"
 msgstr "Iz datoteke s _uvučenom listom"
 
 msgid "Add Nodes from an Indented List File to the Current Tree"
-msgstr "Dodajte čvorove iz datoteke u trenutno stablo"
+msgstr "Dodajte čvorove iz datoteke s uvučenim popisom u trenutno stablo"
 
 msgid "From _Plain Text File"
 msgstr "Iz _obične tekstualne datoteke"
@@ -2540,7 +2540,7 @@ msgid "_Check Newer Version"
 msgstr "_Provjeri postoji li novija verzija"
 
 msgid "Check for a Newer Version Available Online"
-msgstr "Provjeri postoji li novija verzija"
+msgstr "Provjeri postoji li novija verzija na internetu"
 
 msgid "_Website"
 msgstr "_Web stranica"
@@ -2591,7 +2591,7 @@ msgid "_Copy Anchor"
 msgstr "_Kopiraj sidro"
 
 msgid "Copy the Selected Anchor"
-msgstr "Kopiraj odabrano sidra"
+msgstr "Kopiraj odabrano sidro"
 
 msgid "_Delete Anchor"
 msgstr "_Izbriši sidro"
@@ -3013,7 +3013,7 @@ msgstr ""
 "Klipperom"
 
 msgid "Limit of Undoable Steps Per Node"
-msgstr "Ograniči korake koji se ne mogu izvršiti po čvoru"
+msgstr "Ograničenje broja poništivih koraka po čvoru"
 
 msgid "Auto Link CamelCase Text to Node With Same Name"
 msgstr "Automatski linkaj CamelCase text na čvor s istim imenom"
@@ -3070,7 +3070,7 @@ msgid "Only at the Start of the Line"
 msgstr "Samo na početku retka"
 
 msgid "Tab Width"
-msgstr "Širina kartice"
+msgstr "Širina tabulatora"
 
 msgid "Insert Spaces Instead of Tabs"
 msgstr "Umetnite razmake umjesto kartica"
@@ -3079,7 +3079,7 @@ msgid "Use Line Wrapping"
 msgstr "Koristi prelamanje redaka"
 
 msgid "Line Wrapping Indentation"
-msgstr "Line Wrapping uvlačenje"
+msgstr "Uvlačenje prijeloma retka"
 
 msgid "Enable Automatic Indentation"
 msgstr "Omogući automatsko uvlačenje"
@@ -3094,10 +3094,10 @@ msgid "On"
 msgstr "uključi"
 
 msgid "Off"
-msgstr "isključi"
+msgstr "Isključeno"
 
 msgid "Text Margin: Left"
-msgstr "Text Margina: Lijevo"
+msgstr "Lijeva margina teksta"
 
 msgid "Right"
 msgstr "Desna margina"
@@ -3145,10 +3145,10 @@ msgid "Text Foreground"
 msgstr "Boja teksta"
 
 msgid "Text Background"
-msgstr "Pozadinski tekst"
+msgstr "Pozadina teksta"
 
 msgid "Selection Foreground"
-msgstr "Primarni odabir"
+msgstr "Boja teksta odabira"
 
 msgid "Cursor"
 msgstr "Kursor"
@@ -3169,7 +3169,7 @@ msgid "Set Dark Theme Icons"
 msgstr "Postavite tamnu temu"
 
 msgid "Set Light Theme Icons"
-msgstr "Postavite svijetlu temu"
+msgstr "Postavite ikone za svijetlu temu"
 
 msgid "Set Default Icons"
 msgstr "Postavi zadane ikone"
@@ -3181,7 +3181,7 @@ msgid "Split Toolbar"
 msgstr "Podjeli alatnu traku"
 
 msgid "Use Different Cherries per Level"
-msgstr "Koristite različite Cherrie po razini"
+msgstr "Koristite različite trešnje po razini"
 
 msgid "No Icon"
 msgstr "Nema ikone"

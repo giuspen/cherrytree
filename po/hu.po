@@ -32,7 +32,7 @@ msgstr "CodeBox beszúrása"
 
 #, c-format
 msgid "The Maximum Size for Embedded Files is %s MB."
-msgstr "A beállított maximális fájlméret %s MB."
+msgstr "A beágyazott fájlok maximális mérete %s MB."
 
 msgid "Do you want to Continue?"
 msgstr "Biztosan folytatod?"
@@ -114,7 +114,7 @@ msgid "Replace in Multiple Nodes"
 msgstr "Csere az összes (keresésből nem kizárt) csomópontban"
 
 msgid "Search in Multiple Nodes"
-msgstr "Keresés az összes (keresésből nem kizárt) csomópontban"
+msgstr "Keresés több csomópontban"
 
 msgid "No Previous Search Was Performed During This Session."
 msgstr "Ebben a munkamenetben még nem történt keresés."
@@ -247,7 +247,7 @@ msgid "Embedded File Automatically Updated:"
 msgstr "Beágyazott fájl automatikusan frissítve:"
 
 msgid "No Node is Selected"
-msgstr "Nincs kielölt csomópont."
+msgstr "Nincs kijelölt csomópont."
 
 msgid "The Tree is Empty!"
 msgstr "A fa üres!"
@@ -379,7 +379,7 @@ msgid "Password to open document"
 msgstr "Jelszó a dokumentum megnyitásához"
 
 msgid "Create a new window"
-msgstr "Megnyitás új ablakban"
+msgstr "Új ablak létrehozása"
 
 msgid "Run in secondary session, independent from main session"
 msgstr "Indítás másodlagos munkamenetben, a jelenlegitől függetlenül"
@@ -587,7 +587,7 @@ msgid "Enter the New Password Twice"
 msgstr "Add meg az új jelszót kétszer"
 
 msgid "Autosave Every"
-msgstr "Automatikus mentés"
+msgstr "Automatikus mentés időköze"
 
 msgid "Minutes"
 msgstr "percenként"
@@ -896,10 +896,10 @@ msgid ""
 "In order to clear all the exclusions, use the menu:\n"
 "Search -> Clear All Exclusions From Search"
 msgstr ""
-"Egy vagy több csomópont ki lett hagyva a beállított keresési kivételek "
-"végett.\n"
-"A keresési kivételek töléséhez használd a következő menüpontot:\n"
-"Keresés -> Keresési kivételek ürítése"
+"Legalább egy csomópont kimaradt a csomópont tulajdonságaiban beállított "
+"kizárások miatt.\n"
+"Az összes kizárás törléséhez használd a következő menüpontot:\n"
+"Keresés -> Minden kizárás törlése a keresésből"
 
 #, c-format
 msgid "Hide (Restore with '%s')"
@@ -1021,7 +1021,7 @@ msgid "Use Selected Icon"
 msgstr "Kiválasztott ikon használata"
 
 msgid "Rich Text"
-msgstr "Rich Text"
+msgstr "Formázott szöveg"
 
 msgid "Node Type"
 msgstr "Csomópont típusa"
@@ -1373,7 +1373,7 @@ msgid "Save File"
 msgstr "Fájl mentése"
 
 msgid "Save and _Vacuum"
-msgstr "Mentés és _porszívózás"
+msgstr "Mentés és _tömörítés"
 
 msgid "Save File and Vacuum"
 msgstr "Fájl mentése és porszívózás"
@@ -1511,7 +1511,7 @@ msgid "Lower the Case of the Selection/the Underlying Word"
 msgstr "A kijelölt szöveg vagy a kurzor alatti szó kisbetűssé alakítása"
 
 msgid "_Upper Case of Selection/Word"
-msgstr "_Nagybetűs"
+msgstr "_Kijelölés/szó nagybetűssé alakítása"
 
 msgid "Upper the Case of the Selection/the Underlying Word"
 msgstr "Kijelölés nagybetűssé alakítása"
@@ -2112,7 +2112,7 @@ msgid "Edit the Properties of the Selected Node"
 msgstr "A kijelölt csomópont tulajdonságainak módosítása"
 
 msgid "Toggle _Read Only"
-msgstr "Írásvédett ki/be"
+msgstr "_Írásvédett ki/be"
 
 msgid "Toggle the Read Only Property of the Selected Node"
 msgstr "Írásvédett mód ki/be kapcsolása"
@@ -2166,7 +2166,7 @@ msgid "Move the Selected Node Up"
 msgstr "Kijelölt csomópont mozgatása felfelé"
 
 msgid "Node _Down"
-msgstr "_Lefelé"
+msgstr "Csomópont _lefelé mozgatása"
 
 msgid "Move the Selected Node Down"
 msgstr "Kijelölt csomópont mozgatása lefelé"
@@ -2281,7 +2281,7 @@ msgid "Show Search All Matches Dialog"
 msgstr "Az összes találatot megjelenítő párbeszédpanel"
 
 msgid "_Clear All Exclusions From Search"
-msgstr "_Keresési kivételek ürítése"
+msgstr "_Minden kizárás törlése a keresésből"
 
 msgid "Clear All Tree Nodes Properties of Exclusions From Search"
 msgstr "A keresésből kihagyott csomópontok tartalma újra kereshetővé válnak"
@@ -2490,7 +2490,7 @@ msgid "From T_omboy Folder"
 msgstr "_Tomboy mappából"
 
 msgid "Add Nodes of a Tomboy Folder to the Current Tree"
-msgstr "Csomópontok hozzáadása Tomboy mappából"
+msgstr "Csomópontok hozzáadása Tomboy mappából a jelenlegi fához"
 
 msgid "From T_reepad Lite File"
 msgstr "_Treepad Lite fájlból"
@@ -2814,7 +2814,7 @@ msgid "Scrollbar Overlays Text Editor"
 msgstr "A görgetősáv ráfed a szövegszerkesztőre"
 
 msgid "System Default"
-msgstr "Rendszer alapértelmezett"
+msgstr "Rendszer alapértelmezése"
 
 msgid "Yes"
 msgstr "Igen"
@@ -2823,7 +2823,7 @@ msgid "No"
 msgstr "Nem"
 
 msgid "Enable Tooltips When Hovering"
-msgstr "Lebegő súgó megjelenítése a következők felett"
+msgstr "Buboréksúgó megjelenítése rámutatáskor"
 
 msgid "Menus"
 msgstr "Menüpontok"
@@ -3060,7 +3060,7 @@ msgid "Enable Symbol Auto Replacement"
 msgstr "Szimbólumok automatikus cseréje"
 
 msgid "Supported Symbols Auto Replacements"
-msgstr "Támogatott szimbólumpárok"
+msgstr "Támogatott automatikus szimbólumhelyettesítések"
 
 msgid "Only at the Start of the Line"
 msgstr "Csak a sor elején"
@@ -3165,7 +3165,7 @@ msgid "Set Dark Theme Icons"
 msgstr "Sötét témájú (fehér) ikonok"
 
 msgid "Set Light Theme Icons"
-msgstr "Világos témájú (fekete) ikonok"
+msgstr "Világos témájú ikonok beállítása"
 
 msgid "Set Default Icons"
 msgstr "Alapértelmezett ikonok beállítása"
@@ -3177,7 +3177,7 @@ msgid "Split Toolbar"
 msgstr "Eszköztársáv-elválasztó"
 
 msgid "Use Different Cherries per Level"
-msgstr "Eltérő színű cseresznyék szintenként"
+msgstr "Eltérő cseresznyék használata szintenként"
 
 msgid "No Icon"
 msgstr "Nincs ikon"
@@ -3189,7 +3189,7 @@ msgid "Default Text Nodes Icons"
 msgstr "Csomópontok alapértelmezett ikonja"
 
 msgid "Restore Expanded/Collapsed Status"
-msgstr "Előző állapot helyreállítása"
+msgstr "Kibontott/összecsukott állapot helyreállítása"
 
 msgid "Expand all Nodes"
 msgstr "Összes csomópont kibontása"
@@ -3259,7 +3259,7 @@ msgstr ""
 
 #, c-format
 msgid "%s write failed - is file blocked by a sync program?"
-msgstr "\"%s\" írása sikertelen - a fájl blokkolva van."
+msgstr "\"%s\" írása sikertelen - egy szinkronizáló program blokkolja a fájlt?"
 
 #, c-format
 msgid ""

@@ -317,9 +317,7 @@ msgid "The new parent can't be the very node to move!"
 msgstr "Yeni üst not, taşınan notun kendisi olamaz!"
 
 msgid "The new parent can't be one of his children!"
-msgstr ""
-"Bir not, kendisine bağlı bir alt notun alt notu olamaz. (Biliyorum biraz "
-"karışık:))"
+msgstr "Yeni üst not, kendi alt notlarından biri olamaz!"
 
 #, c-format
 msgid "%s Nodes Properties Changed"
@@ -347,7 +345,7 @@ msgid "The Size of the Toolbar Icons is already at the Minimum Value."
 msgstr "Araç Çubuğu Simge Boyutu Zaten En Küçük Değerinde Seçili Durumda."
 
 msgid "Print CherryTree version"
-msgstr "CherryTreeyi Sürümünü Yazdır"
+msgstr "CherryTree sürümünü yazdır"
 
 msgid "Numeric node ID to select"
 msgstr "Seçilecek notun sayısal kimliği"
@@ -416,7 +414,7 @@ msgid "Bulgarian"
 msgstr "Bulgarca"
 
 msgid "Chinese Simplified"
-msgstr "Geleneksel Çince"
+msgstr "Basitleştirilmiş Çince"
 
 msgid "Chinese Traditional"
 msgstr "Geleneksel Çince"
@@ -591,7 +589,7 @@ msgid "Enter the New Password Twice"
 msgstr "Yeni Parolayı İki Defa Yazın"
 
 msgid "Autosave Every"
-msgstr "Sürekli Otomatik Kayıt"
+msgstr "Otomatik kaydetme aralığı"
 
 msgid "Minutes"
 msgstr "Dakika"
@@ -901,7 +899,7 @@ msgid ""
 msgstr ""
 "Not özelliklerinde ayarlanan dışlamalar nedeniyle en az bir not atlandı.\n"
 "Tüm hariç tutmaları temizlemek için menüyü kullanın:\n"
-"Ara -> Arama Dışındaki Dışlamaları Temizle"
+"Ara -> Aramadaki tüm dışlamaları temizle"
 
 #, c-format
 msgid "Hide (Restore with '%s')"
@@ -1002,10 +1000,10 @@ msgstr "Çapa İsmi"
 
 #, c-format
 msgid "The pattern '%s' was not found"
-msgstr "Şablon '%s' bulunamadı"
+msgstr "Aranan ifade '%s' bulunamadı"
 
 msgid "Bold"
-msgstr "Koyu"
+msgstr "Kalın"
 
 msgid "Italic"
 msgstr "Eğik"
@@ -1201,7 +1199,7 @@ msgstr ""
 "\"%s\""
 
 msgid "Do you want to Open the Last Backup?"
-msgstr "Son yedeklemeyi geri yüklemek ister misiniz?"
+msgstr "Son yedeği açmak istiyor musunuz?"
 
 msgid "Failed to Load from Backup Data"
 msgstr "Yedek Dosyasından Geri Yükleme Başarısız Oldu"
@@ -1318,7 +1316,7 @@ msgid "L_ist"
 msgstr "Liste"
 
 msgid "_Justify"
-msgstr "Doğrula"
+msgstr "İki yana _yasla"
 
 msgid "Toggle _Font Property"
 msgstr "Yazıtipi Özelliğini Değiştir"
@@ -1351,7 +1349,7 @@ msgid "_New Instance..."
 msgstr "Yeni _Veritabanı..."
 
 msgid "Start a New Instance of CherryTree"
-msgstr "CherryTreeyi Yeni Bir Veri Tabanıyla Başlat"
+msgstr "CherryTree'nin yeni bir örneğini başlat"
 
 msgid "_Open File..."
 msgstr "_Dosya Aç..."
@@ -1609,13 +1607,13 @@ msgid "_Copy Column"
 msgstr "_Sütun Kopyala"
 
 msgid "Copy a Table Column"
-msgstr "Bir Tablo Bir Sütununu Kopyala"
+msgstr "Tablonun bir sütununu kopyala"
 
 msgid "_Paste Column"
 msgstr "Sütun Yapıştır (_P)"
 
 msgid "Paste a Table Column"
-msgstr "Bir Tablo Bir Sütununu Yapıştır"
+msgstr "Tablonun bir sütununu yapıştır"
 
 msgid "De_lete Column"
 msgstr "Sütunu Sil"
@@ -1693,7 +1691,7 @@ msgid "Sort all the Rows Descending"
 msgstr "Tüm Satırları Sırala (A-Z)"
 
 msgid "Sort Rows As_cending"
-msgstr "Satırları Sırala (Z-A)"
+msgstr "Satırları _artan sırada sırala"
 
 msgid "Sort all the Rows Ascending"
 msgstr "Tüm Satırları Artan Sırada Sırala (A-Z)"
@@ -1753,7 +1751,7 @@ msgid "Delete the Selected CodeBox"
 msgstr "Seçili Kod Kutusunu Sil"
 
 msgid "Delete CodeBox _Keep Content"
-msgstr "Kod Kutusunun İçeriğini Sil"
+msgstr "İçeriği _koruyarak Kod Kutusunu Sil"
 
 msgid "Delete the Selected CodeBox But Keep Its Content"
 msgstr "Seçili Kod Kutusunu Sil Fakat İçeriğini Sakla"
@@ -1822,7 +1820,7 @@ msgid "Toggle Bold Property of the Selected Text"
 msgstr "Seçili Metnin Koyuluk Ayarını Uyarla"
 
 msgid "Toggle _Italic Property"
-msgstr "Yatıklık Ayarı"
+msgstr "İtalik özelliğini aç/kapat (_I)"
 
 msgid "Toggle Italic Property of the Selected Text"
 msgstr "Seçili Metnin Yatıklık Ayarını Uyarla"
@@ -1885,13 +1883,13 @@ msgid "Toggle Su_bscript Property"
 msgstr "Alt Simge Ayarını Aç/Kapat"
 
 msgid "Toggle Subscript Property of the Selected Text"
-msgstr "Seçili Metnin Subscript Ayarını Uyarla"
+msgstr "Seçili metnin alt simge özelliğini aç/kapat"
 
 msgid "Toggle Su_perscript Property"
-msgstr "Superscript Ayarı"
+msgstr "Üst simge özelliğini aç/kapat (_P)"
 
 msgid "Toggle Superscript Property of the Selected Text"
-msgstr "Seçili Metnin Superscript Ayarını Uyarla"
+msgstr "Seçili metnin üst simge özelliğini aç/kapat"
 
 msgid "Toggle _Monospace Property"
 msgstr "Sabit Boşluk Ayarını Uyarla"
@@ -1909,7 +1907,7 @@ msgid "Set/Unset _Numbered List"
 msgstr "Numaralandırmayı Uygula/Kaldır"
 
 msgid "Set/Unset the Current Paragraph/Selection as a Numbered List"
-msgstr "Seçili Metinde Numaralandırmayı Uygula/Kaldır"
+msgstr "Geçerli paragrafı/seçimi numaralı liste olarak ayarla/kaldır"
 
 msgid "Set/Unset _To-Do List"
 msgstr "Kutucuk Maddelendirmesini Uygula/Kaldır"
@@ -1936,7 +1934,7 @@ msgid "Justify Right the Current Paragraph"
 msgstr "Aktif Paragrafı Sağa Hizala"
 
 msgid "Justify _Fill"
-msgstr "Doluluğa Hizala"
+msgstr "İki yana _yasla"
 
 msgid "Justify Fill the Current Paragraph"
 msgstr "Geçerli Paragrafa Hizala"
@@ -2029,7 +2027,7 @@ msgid "Add _Node..."
 msgstr "Not Ekle..."
 
 msgid "Add a Node having the same Parent of the Selected Node"
-msgstr "Seçili Notun Üst Notuyla Aynı Özellikte Not Ekle"
+msgstr "Seçili notla aynı üst nota sahip bir not ekle"
 
 msgid "Add _Subnode..."
 msgstr "Alt Not Ekle..."
@@ -2097,13 +2095,13 @@ msgid ""
 msgstr "Yıl/Ay/Gün Hiyerarşisiyle Yarın İçin Seçili Not Altına Yeni Not Ekle"
 
 msgid "C_hange Node Properties..."
-msgstr "Not Özelliklerini Değiştir..."
+msgstr "Not özelliklerini değiştir... (_H)"
 
 msgid "Edit the Properties of the Selected Node"
 msgstr "Seçili Notun Özelliklerini Düzenle"
 
 msgid "Toggle _Read Only"
-msgstr "Yalnız Okunabilir Yap"
+msgstr "Salt okunur kipini aç/kapat (_R)"
 
 msgid "Toggle the Read Only Property of the Selected Node"
 msgstr "Seçili Notun Salt Okunur Özelliğini Aç/Kapat"
@@ -2129,7 +2127,7 @@ msgid "Add to Boo_kmarks"
 msgstr "Yer İmlerine Ekle"
 
 msgid "Add the Current Node to the Bookmarks List"
-msgstr "Seçili Notu Yer İmlerine Listesine Ekle"
+msgstr "Seçili notu yer imleri listesine ekle"
 
 msgid "Remove from Boo_kmarks"
 msgstr "Ye_r İmlerinden Sil"
@@ -2579,7 +2577,7 @@ msgid "Copy the Selected Anchor"
 msgstr "Seçili Çapa Metni Kopyala"
 
 msgid "_Delete Anchor"
-msgstr "Çapa Metni Sil"
+msgstr "_Çapayı Sil"
 
 msgid "Delete the Selected Anchor"
 msgstr "Seçili Çapa Metni Sil"
@@ -2702,7 +2700,7 @@ msgid "Toggle Show/Hide CherryTree"
 msgstr "CherryTree Yazılımını Göster/Gizle"
 
 msgid "Edit the Underlying Link"
-msgstr "Altı Çizili Linki Düzenle"
+msgstr "Bağlantının hedefini düzenle"
 
 msgid "C_ut Link"
 msgstr "Linki Kes"
@@ -2792,7 +2790,7 @@ msgid "Toolbar Icons Size"
 msgstr "Araç Çubuğu Simge Boyutu"
 
 msgid "Last Visited Nodes on Node Name Header"
-msgstr "Not Adı Başlağında Son Ziyaret Edilen Notlar"
+msgstr "Not Adı Başlığında Son Ziyaret Edilen Notlar"
 
 msgid "Scrollbar Slider Minimum Size (0 = System Default)"
 msgstr "Kaydırma Çubuğu Minimum Boyutu (0 = Sistem Varsayılanı)"
@@ -3061,7 +3059,7 @@ msgid "Use Line Wrapping"
 msgstr "Satır Kaydırmayı Kullan"
 
 msgid "Line Wrapping Indentation"
-msgstr "Satır Girintisi"
+msgstr "Satır Kaydırma Girintisi"
 
 msgid "Enable Automatic Indentation"
 msgstr "Otomatik Girintiyi Aktif Et"
@@ -3163,7 +3161,7 @@ msgid "Split Toolbar"
 msgstr "Araç Çubuğunu Böl"
 
 msgid "Use Different Cherries per Level"
-msgstr "Herbir Bölümde Farklı Çilek Simgeleri Kullan"
+msgstr "Her düzeyde farklı kiraz simgeleri kullan"
 
 msgid "No Icon"
 msgstr "Simge Yok"
@@ -3175,7 +3173,7 @@ msgid "Default Text Nodes Icons"
 msgstr "Yazı Notlarında Varsayılan Simgeler"
 
 msgid "Restore Expanded/Collapsed Status"
-msgstr "Notları Genişlet/Daralt"
+msgstr "Genişletilmiş/daraltılmış durumu geri yükle"
 
 msgid "Expand all Nodes"
 msgstr "Tüm Notları Genişlet"

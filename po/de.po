@@ -353,7 +353,7 @@ msgid "The Size of the Toolbar Icons is already at the Minimum Value."
 msgstr "Minimale Icongröße ist bereits erreicht."
 
 msgid "Print CherryTree version"
-msgstr "CherryTree-Version anzeigen"
+msgstr "CherryTree-Version ausgeben"
 
 msgid "Numeric node ID to select"
 msgstr "Numerische ID des auszuwählenden Knotens"
@@ -2532,7 +2532,7 @@ msgid "Export"
 msgstr "Export"
 
 msgid "Export To _PDF"
-msgstr "In _PDF-Datei"
+msgstr "Als _PDF exportieren"
 
 msgid "Export To PDF"
 msgstr "In PDF-Datei exportieren"

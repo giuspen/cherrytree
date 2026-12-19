@@ -937,10 +937,10 @@ msgid ""
 "In order to clear all the exclusions, use the menu:\n"
 "Search -> Clear All Exclusions From Search"
 msgstr ""
-"Onyń qasıetterinde belgilengen erekshelikterge baılanysty kem degende bir "
-"tarmaq alynyp tastaldy.\n"
-"Barlyq erekshelikterdi joıý úshin mázirdi paıdalanyńyz:\n"
-"Izdeý - > Barlyq izdeý erekshelikterin joıý"
+"Кем дегенде бір тармақ оның қасиеттерінде орнатылған ерекшеліктерге "
+"байланысты өткізіліп жіберілді.\n"
+"Барлық ерекшеліктерді алып тастау үшін мәзірді пайдаланыңыз:\n"
+"Іздеу -> Іздеуден барлық ерекшеліктерді алып тастау"
 
 #, c-format
 msgid "Hide (Restore with '%s')"
@@ -1660,7 +1660,7 @@ msgstr ""
 "Әрiп бәрi түрлендiру ерекшеленген мәтiн кiшiсi"
 
 msgid "_Upper Case of Selection/Word"
-msgstr "Тiркеу қағазы"
+msgstr "Таңдалған мәтінді/сөзді бас әріптерге айналдыру"
 
 msgid "Upper the Case of the Selection/the Underlying Word"
 msgstr "Ерекшелеген мәтін немесе курсор астындағы сөзді бас әріпке түрлендіру"
@@ -3747,7 +3747,7 @@ msgid "Limit of Undoable Steps Per Node"
 msgstr "Тоқтатудың операцияларын ең жоғары сан"
 
 msgid "Auto Link CamelCase Text to Node With Same Name"
-msgstr "Camelcase мәтінін филиалға байланыстыру"
+msgstr "CamelCase мәтінін аттас тармаққа автоматты түрде сілтеу"
 
 msgid "Auto Link URLs"
 msgstr "Автоматты URL сілтемелері"

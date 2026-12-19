@@ -867,7 +867,7 @@ msgid "Node Content"
 msgstr "Užrašo turinys"
 
 msgid "Node Name and Tags"
-msgstr "Užrašo pavadinime ir etiketėse"
+msgstr "Užrašo pavadinimas ir žymos"
 
 msgid "Only Selected Node and Subnodes"
 msgstr "Tik pažymėtas užrašas ir jo vaikai"
@@ -891,10 +891,9 @@ msgid ""
 "In order to clear all the exclusions, use the menu:\n"
 "Search -> Clear All Exclusions From Search"
 msgstr ""
-"Bent vienas užrašas buvo praleistas, nes buvo pasirinktą jį praleisti užrašo "
-"nustatymuose.\n"
+"Bent vienas užrašas praleistas dėl jo savybėse nustatytų išimčių.\n"
 "Norint išvalyti visas paieškos išimtis, naudokite meniu pasirinkimą:\n"
-"Ieškoti -> Išvalyti visas paieškos išimtis"
+"Paieška -> Išvalyti visas paieškos išimtis"
 
 #, c-format
 msgid "Hide (Restore with '%s')"
@@ -1574,7 +1573,7 @@ msgid "C_ut Table"
 msgstr "Iškirpti lentelę"
 
 msgid "Cut the Selected Table"
-msgstr "Iškirtpti pažymėtą lentelę"
+msgstr "Iškirpti pažymėtą lentelę"
 
 msgid "_Copy Table"
 msgstr "Kopijuoti lentelę"
@@ -1748,7 +1747,7 @@ msgid "Delete the Selected CodeBox"
 msgstr "Ištrinti pažymėtą kodo laukelį"
 
 msgid "Delete CodeBox _Keep Content"
-msgstr "Ištrinti kodo laukelio, palinkti turinį"
+msgstr "Ištrinti kodo laukelį, paliekant turinį"
 
 msgid "Delete the Selected CodeBox But Keep Its Content"
 msgstr "Ištrinti pažymėtą kodo laukelį, bet palikti jo turinį"
@@ -1936,7 +1935,7 @@ msgid "Justify Right the Current Paragraph"
 msgstr "Lygiuoti dabartinį paragrafą dešinėje"
 
 msgid "Justify _Fill"
-msgstr "Lygiuoti išpildant"
+msgstr "Lygiuoti pagal abi _paraštes"
 
 msgid "Justify Fill the Current Paragraph"
 msgstr "Išpildytas lygiavimas dabartiniam paragrafui"
@@ -2364,7 +2363,7 @@ msgid "L_ess Last Visited Nodes on Node Name Header"
 msgstr "Mažiau paskutinių aplankytų užrašų pavadinimo antraštėje"
 
 msgid "Decrease the Number of Last Visited Nodes on Node Name Header"
-msgstr "Sumažinti paskutinių aplankytų užrašų skaiciú pavadinimo antraštėje"
+msgstr "Sumažinti paskutinių aplankytų užrašų skaičių pavadinimo antraštėje"
 
 msgid "Full Screen _On/Off"
 msgstr "Įjungti/išjungti visą ekraną"
@@ -2811,7 +2810,7 @@ msgid "Scrollbar Overlays Text Editor"
 msgstr "Slinkties juosta uždengia teksto redaktorių"
 
 msgid "System Default"
-msgstr "Numatytosios pasirinktys"
+msgstr "Sistemos numatytoji reikšmė"
 
 msgid "Yes"
 msgstr "Taip"
@@ -2820,7 +2819,7 @@ msgid "No"
 msgstr "Ne"
 
 msgid "Enable Tooltips When Hovering"
-msgstr "Rodyti patarimus užvadus kursorių"
+msgstr "Rodyti patarimus užvedus kursorių"
 
 msgid "Menus"
 msgstr "Meniu"
@@ -3054,7 +3053,7 @@ msgid "Enable Smart Quotes Auto Replacement"
 msgstr "Įgalinti sumaniųjų kabučių pakeitimą"
 
 msgid "Enable Symbol Auto Replacement"
-msgstr "Įgalinti sumaniųjų kabučių pakeitimą"
+msgstr "Įgalinti automatinį simbolių keitimą"
 
 msgid "Supported Symbols Auto Replacements"
 msgstr "Palaikomų simbolių automatinis keitimas"
@@ -3162,7 +3161,7 @@ msgid "Set Dark Theme Icons"
 msgstr "Nustatyti tamsios temos ikoną"
 
 msgid "Set Light Theme Icons"
-msgstr "Nustatyti šviesios temos ikoną"
+msgstr "Nustatyti šviesios temos ikonas"
 
 msgid "Set Default Icons"
 msgstr "Nustatyti numatytąsias ikonas"
