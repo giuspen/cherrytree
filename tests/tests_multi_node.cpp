@@ -34,6 +34,21 @@ void process_gtk_events()
 #endif
 }
 
+void grab_focus_and_wait(GtkWidget* widget)
+{
+    gtk_widget_grab_focus(widget);
+    process_gtk_events();
+#if GTKMM_MAJOR_VERSION >= 4
+    // In GTK4, has-focus requires the toplevel window to be active, which can
+    // settle asynchronously on Windows after show().
+    const gint64 deadline = g_get_monotonic_time() + 500000;
+    while (not gtk_widget_has_focus(widget) and g_get_monotonic_time() < deadline) {
+        g_usleep(5000);
+        process_gtk_events();
+    }
+#endif
+}
+
 void collect_text_views(GtkWidget* widget, std::vector<GtkWidget*>& text_views)
 {
     const bool is_main_text_view = GTK_IS_TEXT_VIEW(widget) and
@@ -325,8 +340,7 @@ void assert_single_editor_transition(CtMainWin* pWin,
         }
         ASSERT_NE(nullptr, remaining_view);
         EXPECT_EQ(not keep_temporary_view, remaining_view == permanent_view);
-        gtk_widget_grab_focus(remaining_view);
-        process_gtk_events();
+        grab_focus_and_wait(remaining_view);
         ASSERT_EQ(remaining.get_node_id(), pWin->curr_tree_iter().get_node_id());
         selection->unselect(pWin->get_tree_store().get_path(keep_temporary_view ? second : first));
         process_gtk_events();
