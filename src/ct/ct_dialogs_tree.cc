@@ -864,21 +864,24 @@ CtExporting CtDialogs::selnode_selnodeandsub_alltree_dialog(Gtk::Window& parent,
         checkbutton_include_empty_parents.set_active(*last_include_empty_parents);
         content_area->pack_start(checkbutton_include_empty_parents);
     }
-    // these only apply when multiple nodes are exported into multiple files
+    // exclude_node_id applies to any multi-file export; subfolder options only apply when subnodes are exported
     auto update_files_options_sensitivity = [&]() {
-        const bool multiple_files = (radiobutton_selnodeandsub.get_active() or radiobutton_alltree.get_active()) and
-                                    not (last_single_file != nullptr and checkbutton_single_file.get_active());
-        checkbutton_subfolders.set_sensitive(multiple_files);
+        const bool single_file = last_single_file != nullptr and checkbutton_single_file.get_active();
+        const bool with_subnodes = radiobutton_selnodeandsub.get_active() or radiobutton_alltree.get_active();
+        const bool multiple_files = (with_subnodes or (multiple_nodes_selected and radiobutton_selnode.get_active())) and
+                                    not single_file;
+        const bool multiple_files_with_subnodes = with_subnodes and not single_file;
+        checkbutton_subfolders.set_sensitive(multiple_files_with_subnodes);
         checkbutton_exclude_node_id.set_sensitive(multiple_files);
-        checkbutton_include_empty_parents.set_sensitive(multiple_files and checkbutton_subfolders.get_active());
+        checkbutton_include_empty_parents.set_sensitive(multiple_files_with_subnodes and checkbutton_subfolders.get_active());
     };
     if (last_subfolders != nullptr or last_exclude_node_id != nullptr or last_include_empty_parents != nullptr) {
         radiobutton_selection.signal_toggled().connect(update_files_options_sensitivity);
         radiobutton_selnode.signal_toggled().connect(update_files_options_sensitivity);
         radiobutton_selnodeandsub.signal_toggled().connect(update_files_options_sensitivity);
         radiobutton_alltree.signal_toggled().connect(update_files_options_sensitivity);
-        checkbutton_single_file.signal_toggled().connect(update_files_options_sensitivity);
-        checkbutton_subfolders.signal_toggled().connect(update_files_options_sensitivity);
+        if (last_single_file != nullptr) checkbutton_single_file.signal_toggled().connect(update_files_options_sensitivity);
+        if (last_subfolders != nullptr) checkbutton_subfolders.signal_toggled().connect(update_files_options_sensitivity);
         update_files_options_sensitivity();
     }
     content_area->show_all();
@@ -971,21 +974,24 @@ CtExporting CtDialogs::selnode_selnodeandsub_alltree_dialog(Gtk::Window& parent,
         checkbutton_include_empty_parents.set_active(*last_include_empty_parents);
         content_area->append(checkbutton_include_empty_parents);
     }
-    // these only apply when multiple nodes are exported into multiple files
+    // exclude_node_id applies to any multi-file export; subfolder options only apply when subnodes are exported
     auto update_files_options_sensitivity = [&]() {
-        const bool multiple_files = (radiobutton_selnodeandsub.get_active() or radiobutton_alltree.get_active()) and
-                                    not (last_single_file != nullptr and checkbutton_single_file.get_active());
-        checkbutton_subfolders.set_sensitive(multiple_files);
+        const bool single_file = last_single_file != nullptr and checkbutton_single_file.get_active();
+        const bool with_subnodes = radiobutton_selnodeandsub.get_active() or radiobutton_alltree.get_active();
+        const bool multiple_files = (with_subnodes or (multiple_nodes_selected and radiobutton_selnode.get_active())) and
+                                    not single_file;
+        const bool multiple_files_with_subnodes = with_subnodes and not single_file;
+        checkbutton_subfolders.set_sensitive(multiple_files_with_subnodes);
         checkbutton_exclude_node_id.set_sensitive(multiple_files);
-        checkbutton_include_empty_parents.set_sensitive(multiple_files and checkbutton_subfolders.get_active());
+        checkbutton_include_empty_parents.set_sensitive(multiple_files_with_subnodes and checkbutton_subfolders.get_active());
     };
     if (last_subfolders != nullptr or last_exclude_node_id != nullptr or last_include_empty_parents != nullptr) {
         radiobutton_selection.signal_toggled().connect(update_files_options_sensitivity);
         radiobutton_selnode.signal_toggled().connect(update_files_options_sensitivity);
         radiobutton_selnodeandsub.signal_toggled().connect(update_files_options_sensitivity);
         radiobutton_alltree.signal_toggled().connect(update_files_options_sensitivity);
-        checkbutton_single_file.signal_toggled().connect(update_files_options_sensitivity);
-        checkbutton_subfolders.signal_toggled().connect(update_files_options_sensitivity);
+        if (last_single_file != nullptr) checkbutton_single_file.signal_toggled().connect(update_files_options_sensitivity);
+        if (last_subfolders != nullptr) checkbutton_subfolders.signal_toggled().connect(update_files_options_sensitivity);
         update_files_options_sensitivity();
     }
 

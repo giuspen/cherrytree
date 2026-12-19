@@ -274,8 +274,9 @@ std::string get_filename_key(const std::string& name)
 {
     // file systems on Windows and macOS are case-insensitive, macOS also normalises unicode
     gchar* pNormalized = g_utf8_normalize(name.c_str(), -1, G_NORMALIZE_DEFAULT_COMPOSE);
-    gchar* pFolded = g_utf8_casefold(pNormalized ? pNormalized : name.c_str(), -1);
-    std::string key{pFolded};
+    const gchar* pInput = pNormalized ? pNormalized : name.c_str();
+    gchar* pFolded = g_utf8_casefold(pInput, -1);
+    std::string key{pFolded ? pFolded : pInput};
     g_free(pFolded);
     g_free(pNormalized);
     return key;

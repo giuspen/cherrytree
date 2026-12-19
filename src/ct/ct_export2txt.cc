@@ -70,11 +70,12 @@ void CtExport2Txt::nodes_all_export_to_txt(bool all_tree,
     std::function<void(CtTreeIter, bool, const fs::path&, std::set<std::string>&)> f_traverseFunc;
     f_traverseFunc = [&](CtTreeIter tree_iter, bool include_children, const fs::path& dir, std::set<std::string>& used_names) {
         const bool has_children = include_children and not tree_iter->children().empty();
+        bool recurse_children = include_children;
         fs::path children_dir = dir;
         if (export_dir.empty()) {
             tree_plain_text += node_export_to_txt(tree_iter, "", export_options, -1, -1);
         }
-        else if (export_options.subfolders) {
+        else if (export_options.subfolders and include_children) {
             const std::string name = export_options.exclude_node_id
                 ? tree_iter.get_node_name().raw()
                 : fmt::format("{}_{}", tree_iter.get_node_name().raw(), tree_iter.get_node_id());
@@ -89,6 +90,7 @@ void CtExport2Txt::nodes_all_export_to_txt(bool all_tree,
                 children_dir = dir / stem;
                 if (0 != g_mkdir_with_parents(children_dir.c_str(), 0777)) {
                     failed_paths.push_back(children_dir.string());
+                    recurse_children = false;
                 }
             }
         }
@@ -103,7 +105,7 @@ void CtExport2Txt::nodes_all_export_to_txt(bool all_tree,
                                                 true/*for_filename*/, true/*root_to_leaf*/, true/*trail_node_id*/, ".txt"/*trailer*/);
             write_file(filepath, node_export_to_txt(tree_iter, "", export_options, -1, -1));
         }
-        if (include_children) {
+        if (recurse_children) {
             std::set<std::string> subfolder_used_names;
             std::set<std::string>& children_used_names = export_options.subfolders ? subfolder_used_names : used_names;
             for (auto child_iter = tree_iter->children().begin(); child_iter != tree_iter->children().end(); ++child_iter) {

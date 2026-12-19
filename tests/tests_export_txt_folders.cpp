@@ -135,4 +135,33 @@ void assert_txt_export_to_subfolders(CtMainWin* pWin)
         // without subfolders every node is exported, as before
         EXPECT_TRUE(fs::is_regular_file(dir / "Software.txt"));
     }
+    // multi-node "Selected Nodes Only" (include_subnodes = false) keeps hierarchical names
+    // even when subfolders is still enabled from a previous export
+    export_options.subfolders = true;
+    export_options.exclude_node_id = true;
+    {
+        const fs::path dir = temp_dir / "selected_only_no_subnodes";
+        g_mkdir_with_parents(dir.c_str(), 0777);
+        CtExport2Txt{pWin}.nodes_all_export_to_txt(
+            false/*all_tree*/, dir, "", export_options,
+            {store.get_node_from_node_id(playbooks), store.get_node_from_node_id(settings)},
+            false/*include_subnodes*/);
+        EXPECT_TRUE(file_contains(dir / "Software--Ansible--Playbooks.txt", "playbooks text"));
+        EXPECT_TRUE(file_contains(dir / "Software--Ansible--Playbooks--set_system_settings.ansible.txt", "settings text"));
+        EXPECT_FALSE(fs::exists(dir / "Playbooks"));
+        EXPECT_FALSE(fs::exists(dir / "Playbooks.txt"));
+        EXPECT_FALSE(fs::exists(dir / "set_system_settings.ansible"));
+    }
+    export_options.exclude_node_id = false;
+    {
+        const fs::path dir = temp_dir / "selected_only_no_subnodes_with_id";
+        g_mkdir_with_parents(dir.c_str(), 0777);
+        CtExport2Txt{pWin}.nodes_all_export_to_txt(
+            false/*all_tree*/, dir, "", export_options,
+            {store.get_node_from_node_id(playbooks), store.get_node_from_node_id(settings)},
+            false/*include_subnodes*/);
+        EXPECT_TRUE(file_contains(dir / fmt::format("Software--Ansible--Playbooks_{}.txt", playbooks), "playbooks text"));
+        EXPECT_TRUE(file_contains(dir / fmt::format("Software--Ansible--Playbooks--set_system_settings.ansible_{}.txt", settings), "settings text"));
+        EXPECT_FALSE(fs::exists(dir / fmt::format("Playbooks_{}.txt", playbooks)));
+    }
 }
