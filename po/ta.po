@@ -46,7 +46,7 @@ msgid "Tabs Replaced"
 msgstr "தாவல்கள் மாற்றப்பட்டன"
 
 msgid "Lines Stripped"
-msgstr "கோடுகள் அகற்றப்பட்டன"
+msgstr "வரிகளின் இறுதி இடைவெளிகள் நீக்கப்பட்டன"
 
 msgid "No Text is Selected."
 msgstr "எந்த உரையும் தேர்ந்தெடுக்கப்படவில்லை."
@@ -448,7 +448,7 @@ msgid "Italian"
 msgstr "இத்தாலிய"
 
 msgid "Japanese"
-msgstr "சப்பானியர்கள்"
+msgstr "ஜப்பானிய மொழி"
 
 msgid "Kazakh"
 msgstr "கசாக்"
@@ -1282,7 +1282,7 @@ msgid "_View"
 msgstr "காட்சி (_V)"
 
 msgid "_Bookmarks"
-msgstr "புத்தக்குறிகள்"
+msgstr "புத்தக்குறிகள் (_B)"
 
 msgid "_Help"
 msgstr "உதவி (_H)"
@@ -1291,7 +1291,7 @@ msgid "Insert _Date Node"
 msgstr "_தேதி முனையைச் செருகவும்"
 
 msgid "Node _Move"
-msgstr "முனை நகர்த்து"
+msgstr "முனை நகர்த்து (_M)"
 
 msgid "Nod_es Sort"
 msgstr "முனைகள் வரிசை"
@@ -1306,7 +1306,7 @@ msgid "_Export"
 msgstr "ஏற்றுமதி (_E)"
 
 msgid "_Preferences"
-msgstr "விருப்பங்கள்"
+msgstr "விருப்பங்கள் (_P)"
 
 msgid "_Recent Documents"
 msgstr "அண்மைகால ஆவணங்கள்"
@@ -1339,7 +1339,7 @@ msgid "Ro_w"
 msgstr "வரிசை"
 
 msgid "_Table"
-msgstr "அட்டவணை"
+msgstr "அட்டவணை (_T)"
 
 msgid "_CodeBox"
 msgstr "குறியீட்டுப்பெட்டி"
@@ -1390,7 +1390,7 @@ msgid "Set up the Page for Printing"
 msgstr "அச்சிடுவதற்கான பக்கத்தை அமைக்கவும்"
 
 msgid "P_rint..."
-msgstr "அச்சிடு..."
+msgstr "அச்சிடு... (_r)"
 
 msgid "Print"
 msgstr "அச்சிடு"
@@ -1447,13 +1447,13 @@ msgid "Insert an Image"
 msgstr "ஒரு படத்தைச் செருகவும்"
 
 msgid "Insert Late_x..."
-msgstr "LaTeX-ஐச் செருகு..."
+msgstr "LaTeX-ஐச் செருகு... (_x)"
 
 msgid "Insert LatexBox"
 msgstr "LaTeX பெட்டி செருகு"
 
 msgid "Insert _Table..."
-msgstr "அட்டவணையைச் செருகு..."
+msgstr "அட்டவணையைச் செருகு... (_T)"
 
 msgid "Insert a Table"
 msgstr "ஒரு அட்டவணையைச் செருகவும்"
@@ -1468,7 +1468,7 @@ msgid "Insert File"
 msgstr "கோப்பைச் செருகவும்"
 
 msgid "Insert/Edit _Link..."
-msgstr "இணைப்பைச் செருகு/திருத்து..."
+msgstr "இணைப்பைச் செருகு/திருத்து... (_L)"
 
 msgid "Insert a Link/Edit the Underlying Link"
 msgstr "இணைப்பைச் செருகவும் அல்லது அடிப்படை இணைப்பைத் திருத்தவும்"
@@ -1486,7 +1486,7 @@ msgid "Insert Table of Contents and Headers Collapsors/Expanders"
 msgstr "பொருளடக்கம் மற்றும் தலைப்பு சுருக்கிகள்/விரிவாக்கிகளைச் செருகு"
 
 msgid "Insert Timestam_p"
-msgstr "தேதி/நேர முத்திரையைச் செருகு"
+msgstr "தேதி/நேர முத்திரையைச் செருகு (_p)"
 
 msgid "Insert Timestamp"
 msgstr "தேதி/நேர முத்திரையைச் செருகவும்"
@@ -1498,7 +1498,7 @@ msgid "Insert a Special Character"
 msgstr "ஒரு சிறப்பு எழுத்தைச் செருகவும்"
 
 msgid "Insert _Horizontal Rule"
-msgstr "கிடைமட்ட கோட்டைக் காட்டு"
+msgstr "கிடைமட்ட கோட்டைச் செருகு (_H)"
 
 msgid "Insert Horizontal Rule"
 msgstr "கிடைமட்ட கோட்டைச் செருகவும்"
@@ -1558,13 +1558,13 @@ msgid "Delete the Current Row/Selected Rows"
 msgstr "தற்போதைய வரிசை/தேர்ந்தெடுக்கப்பட்ட வரிசைகளை நீக்கு"
 
 msgid "_Duplicate Row"
-msgstr "வரிசையை நகலெடு"
+msgstr "வரிசையை நகலெடு (_D)"
 
 msgid "Duplicate the Current Row/Selection"
 msgstr "தற்போதைய வரிசை/தேர்வை நகலெடு"
 
 msgid "_Move Up Row"
-msgstr "வரிசையை மேலே நகர்த்தவும்"
+msgstr "வரிசையை மேலே நகர்த்தவும் (_M)"
 
 msgid "Move Up the Current Row/Selected Rows"
 msgstr "தற்போதைய வரிசை/தேர்ந்தெடுக்கப்பட்ட வரிசைகளை மேலே நகர்த்தவும்"
@@ -1576,7 +1576,7 @@ msgid "Move Down the Current Row/Selected Rows"
 msgstr "தற்போதைய வரிசை/தேர்ந்தெடுக்கப்பட்ட வரிசைகளை கீழே நகர்த்தவும்"
 
 msgid "C_ut Table"
-msgstr "அட்டவணையை வெட்டு"
+msgstr "அட்டவணையை வெட்டு (_u)"
 
 msgid "Cut the Selected Table"
 msgstr "தேர்ந்தெடுக்கப்பட்ட அட்டவணையை வெட்டு"
@@ -1612,7 +1612,7 @@ msgid "Copy a Table Column"
 msgstr "அட்டவணை நெடுவரிசையை நகலெடு"
 
 msgid "_Paste Column"
-msgstr "நெடுவரிசையை ஒட்டு"
+msgstr "நெடுவரிசையை ஒட்டு (_P)"
 
 msgid "Paste a Table Column"
 msgstr "அட்டவணை நெடுவரிசையை ஒட்டு"
@@ -1729,7 +1729,7 @@ msgid "Save the CodeBox Content To a Text File"
 msgstr "குறியீட்டுப்பெட்டி உள்ளடக்கத்தை உரை கோப்பிற்கு சேமி"
 
 msgid "C_ut CodeBox"
-msgstr "குறியீட்டுப்பெட்டியை வெட்டு"
+msgstr "குறியீட்டுப்பெட்டியை வெட்டு (_u)"
 
 msgid "Cut the Selected CodeBox"
 msgstr "தேர்ந்தெடுக்கப்பட்ட குறியீட்டுப்பெட்டியை வெட்டு"
@@ -1804,7 +1804,7 @@ msgid "Remove the Formatting from the Selected Text"
 msgstr "தேர்ந்தெடுக்கப்பட்ட உரையிலிருந்து வடிவமைப்பை அகற்றவும்"
 
 msgid "Text _Color Foreground"
-msgstr "உரை வண்ண முன்பக்கம்"
+msgstr "உரை முன்புற நிறம் (_C)"
 
 msgid "Change the Color of the Selected Text Foreground"
 msgstr "தேர்ந்தெடுக்கப்பட்ட உரையின் முன்புறத்தின் நிறத்தை மாற்றவும்"
@@ -1834,7 +1834,7 @@ msgid "Toggle Underline Property of the Selected Text"
 msgstr "தேர்ந்தெடுக்கப்பட்ட உரையின் பண்புகளை அடிக்கோடிட்டு மாற்றவும்"
 
 msgid "Toggle Stri_kethrough Property"
-msgstr "Stri_kethrough பண்பை நிலைமாற்று"
+msgstr "குறுக்குக்கோடு பண்பை நிலைமாற்று (_k)"
 
 msgid "Toggle Strikethrough Property of the Selected Text"
 msgstr "தேர்ந்தெடுக்கப்பட்ட உரையின் நடுக்கோடு பண்பை நிலைமாற்று"
@@ -1876,7 +1876,7 @@ msgid "Toggle h6 Property of the Selected Text"
 msgstr "தேர்ந்தெடுக்கப்பட்ட உரையின் h6 பண்பை நிலைமாற்று"
 
 msgid "Toggle _Small Property"
-msgstr "சிறிய பண்பை நிலைமாற்று"
+msgstr "சிறிய பண்பை நிலைமாற்று (_S)"
 
 msgid "Toggle Small Property of the Selected Text"
 msgstr "தேர்ந்தெடுக்கப்பட்ட உரையின் சிறிய பண்பை நிலைமாற்று"
@@ -1924,7 +1924,7 @@ msgid "Justify Left the Current Paragraph"
 msgstr "தற்போதைய பத்தியை இடது சீரமை"
 
 msgid "Justify _Center"
-msgstr "மைய சீரமை"
+msgstr "மைய சீரமை (_C)"
 
 msgid "Justify Center the Current Paragraph"
 msgstr "தற்போதைய பத்தியை மையமாக சீரமை"
@@ -1993,7 +1993,7 @@ msgid "Replace Tabs with Spaces"
 msgstr "தாவல்களை இடைவெளிகளுடன் மாற்றவும்"
 
 msgid "_Command Palette..."
-msgstr "கட்டளை தட்டு..."
+msgstr "கட்டளை தட்டு... (_C)"
 
 msgid "Command Palette"
 msgstr "கட்டளை தட்டு"
@@ -2005,7 +2005,7 @@ msgid "Execute All Code in CodeBox or Node"
 msgstr "அனைத்து குறியீட்டையும் குறியீடுபெட்டி அல்லது நோடில் இயக்கவும்"
 
 msgid "E_xecute Code Line or Selection"
-msgstr "குறியீடு வரி அல்லது தேர்வை இயக்கவும்"
+msgstr "குறியீடு வரி அல்லது தேர்வை இயக்கவும் (_x)"
 
 msgid "Execute Code from Current Line or Selected Text"
 msgstr "நடப்பு வரி அல்லது தேர்ந்தெடுக்கப்பட்ட உரையிலிருந்து குறியீட்டை இயக்கவும்"
@@ -2014,13 +2014,13 @@ msgid "Tree"
 msgstr "மரம்"
 
 msgid "Go _Back"
-msgstr "பின் செல்"
+msgstr "பின் செல் (_B)"
 
 msgid "Go to the Previous Visited Node"
 msgstr "முந்தைய பார்வையிட்ட முனைக்குச் செல்லவும்"
 
 msgid "Go _Forward"
-msgstr "முன்னோக்கி செல்"
+msgstr "முன்னோக்கி செல் (_F)"
 
 msgid "Go to the Next Visited Node"
 msgstr "அடுத்து பார்வையிட்ட முனைக்குச் செல்லவும்"
@@ -2050,7 +2050,7 @@ msgid "Duplicate the Selected Node and the Subnodes"
 msgstr "தேர்ந்தெடுக்கப்பட்ட முனை மற்றும் துணை முனைகளை நகலெடுக்கவும்"
 
 msgid "_Create Shared Node"
-msgstr "பகிரப்பட்ட முனையை உருவாக்கவும்"
+msgstr "பகிரப்பட்ட முனையை உருவாக்கவும் (_C)"
 
 msgid "Create a New Node Sharing the Same Data of the Selected Node"
 msgstr "தேர்ந்தெடுக்கப்பட்ட முனையின் அதே தரவைப் பகிரும் புதிய முனையை உருவாக்கவும்"
@@ -2132,7 +2132,7 @@ msgstr ""
 "சிறப்பம்சமாக மாற்றவும்"
 
 msgid "_Handle Bookmarks..."
-msgstr "புத்தக்குறிகளைக் கையாளவும்..."
+msgstr "புத்தக்குறிகளைக் கையாளவும்... (_H)"
 
 msgid "Add to Boo_kmarks"
 msgstr "புத்தக்குறிகளில் சேர்க்கவும்"
@@ -2147,7 +2147,7 @@ msgid "Remove the Current Node from the Bookmarks List"
 msgstr "புத்தக்குறிகள் பட்டியலில் இருந்து தற்போதைய முனையை அகற்றவும்"
 
 msgid "E_xpand All Nodes"
-msgstr "அனைத்து முனைகளையும் விரிவாக்கு"
+msgstr "அனைத்து முனைகளையும் விரிவாக்கு (_x)"
 
 msgid "Expand All the Tree Nodes"
 msgstr "அனைத்து மர முனைகளையும் விரிவாக்குங்கள்"
@@ -2189,10 +2189,10 @@ msgid "Change the Selected Node's Parent"
 msgstr "தேர்ந்தெடுக்கப்பட்ட முனையின் பெற்றோரை மாற்றவும்"
 
 msgid "Sort Tree _Ascending"
-msgstr "வரிசை மரம் _ஏறும்"
+msgstr "மரத்தை ஏறுவரிசையில் வரிசைப்படுத்து (_A)"
 
 msgid "Sort the Tree Ascending"
-msgstr "மரம் ஏறுவதை வரிசைப்படுத்தவும்"
+msgstr "மரத்தை ஏறுவரிசையில் வரிசைப்படுத்து"
 
 msgid "Sort Tree _Descending"
 msgstr "மரம் இறங்குவதை வரிசைப்படுத்தவும்"
@@ -2210,10 +2210,10 @@ msgid "Sort Siblings D_escending"
 msgstr "உடன்பிறப்புகளை _இறங்கு வரிசையில் வரிசைப்படுத்து"
 
 msgid "Sort all the Siblings of the Selected Node Descending"
-msgstr "தேர்ந்தெடுக்கப்பட்ட முனையின் அனைத்து உடன்பிறப்புகளையும் வரிசைப்படுத்தவும்"
+msgstr "தேர்ந்தெடுக்கப்பட்ட முனையின் அனைத்து உடன்பிறப்புகளையும் இறங்குவரிசையில் வரிசைப்படுத்து"
 
 msgid "De_lete Node"
-msgstr "முனையை நீக்கு"
+msgstr "முனையை நீக்கு (_l)"
 
 msgid "Delete the Selected Node"
 msgstr "தேர்ந்தெடுக்கப்பட்ட முனையை நீக்கு"
@@ -2252,7 +2252,7 @@ msgid "Iterate the Last Find Operation"
 msgstr "கடைசி தேடல் செயல்பாட்டை மீண்டும் செய்"
 
 msgid "Find _Back"
-msgstr "முந்தையதைத் தேடு"
+msgstr "முந்தையதைத் தேடு (_B)"
 
 msgid "Iterate the Last Find Operation in Opposite Direction"
 msgstr "கடைசி தேடல் செயல்பாட்டை எதிர் திசையில் மீண்டும் செய்"
@@ -2300,7 +2300,7 @@ msgid "Toggle Show/Hide Terminal"
 msgstr "டெர்மினலைக் காண்பி/மறை"
 
 msgid "Toggle Focus Terminal/Te_xt"
-msgstr "முனை/உரை கவனம் நிலைமாற்று"
+msgstr "முனை/உரை கவனம் நிலைமாற்று (_x)"
 
 msgid "Toggle Focus Between Terminal and Text"
 msgstr "முனை மற்றும் உரை இடையே கவனத்தை மாற்றவும்"
@@ -2385,7 +2385,7 @@ msgid "Do Not Place the Menubar in the Titlebar"
 msgstr "தலைப்புப் பட்டியில் மெனுப் பட்டியை வைக்க வேண்டாம்"
 
 msgid "Enable Menubar i_n Titlebar"
-msgstr "தலைப்பு பட்டியில் பட்டியல் பட்டியை இயக்கவும்"
+msgstr "தலைப்பு பட்டியில் பட்டியல் பட்டியை இயக்கவும் (_n)"
 
 msgid "Place the Menubar in the Titlebar"
 msgstr "தலைப்பு பட்டியில் பட்டியல் பட்டியை வைக்கவும்"
@@ -2394,13 +2394,13 @@ msgid "Import"
 msgstr "இறக்குமதி"
 
 msgid "From _CherryTree File"
-msgstr "செர்ரிமர கோப்பிலிருந்து"
+msgstr "செர்ரிமர கோப்பிலிருந்து (_C)"
 
 msgid "Add Nodes of a CherryTree File to the Current Tree"
 msgstr "தற்போதைய மரத்தில் செர்ரிமர கோப்பின் முனைகளைச் சேர்க்கவும்"
 
 msgid "From _CherryTree Folder"
-msgstr "செர்ரிமர கோப்புறையிலிருந்து"
+msgstr "செர்ரிமர கோப்புறையிலிருந்து (_C)"
 
 msgid "Add Nodes of a CherryTree Folder to the Current Tree"
 msgstr "தற்போதைய மரத்தில் செர்ரிமர கோப்புறையின் முனைகளைச் சேர்க்கவும்"
@@ -2412,7 +2412,7 @@ msgid "Add Nodes from an Indented List File to the Current Tree"
 msgstr "உள்தள்ளப்பட்ட பட்டியல் கோப்பிலிருந்து தற்போதைய மரத்தில் முனைகளைச் சேர்க்கவும்"
 
 msgid "From _Plain Text File"
-msgstr "எளிய உரை கோப்பிலிருந்து"
+msgstr "எளிய உரை கோப்பிலிருந்து (_P)"
 
 msgid "Add Node from a Plain Text File to the Current Tree"
 msgstr "தற்போதைய மரத்திற்கு ஒரு எளிய உரை கோப்பிலிருந்து முனையைச் சேர்க்கவும்"
@@ -2445,7 +2445,7 @@ msgid "From _Folder of Markdown Files"
 msgstr "குறைகுறி கோப்புகளின் கோப்புறையிலிருந்து"
 
 msgid "Add Nodes from a Folder of Markdown Files to the Current Tree"
-msgstr "குறைகுறி கோப்புகளின் கோப்புறையிலிருந்து தற்போதைய மரத்தில் முனைகளைச் சேர்க்கவும்"
+msgstr "Markdown கோப்புகளின் கோப்புறையிலிருந்து தற்போதைய மரத்தில் முனைகளைச் சேர்க்கவும்"
 
 msgid "From _Gnote Folder"
 msgstr "_Gnote கோப்புறையிலிருந்து"
@@ -2544,7 +2544,7 @@ msgid "Visit CherryTree's Website"
 msgstr "செர்ரிமரத்தின் இணையதளத்தைப் பார்வையிடு"
 
 msgid "_Source Code"
-msgstr "மூலக் குறியீடு"
+msgstr "மூலக் குறியீடு (_S)"
 
 msgid "Browse CherryTree's Source Code Online"
 msgstr "செர்ரிமரத்தின் மூலக் குறியீட்டை இணையத்தில் பார்வையிடு"
@@ -2568,7 +2568,7 @@ msgid "CherryTree's Online Manual"
 msgstr "செர்ரிமரத்தின் இணையவழி கையேடு"
 
 msgid "_About"
-msgstr "பற்றி"
+msgstr "பற்றி (_A)"
 
 msgid "_Open Preferences Directory"
 msgstr "விருப்பத்தேர்வுகள் கோப்பகத்தைத் திற"
@@ -2577,7 +2577,7 @@ msgid "Open the Directory with Preferences Files"
 msgstr "விருப்பத்தேர்வுகள் கோப்புகள் உள்ள கோப்பகத்தைத் திற"
 
 msgid "C_ut Anchor"
-msgstr "நங்கூரத்தை வெட்டு"
+msgstr "நங்கூரத்தை வெட்டு (_u)"
 
 msgid "Cut the Selected Anchor"
 msgstr "தேர்ந்தெடுக்கப்பட்ட நங்கூரத்தை வெட்டு"
@@ -2640,7 +2640,7 @@ msgid "Save the Selected LatexBox as a PNG file"
 msgstr "தேர்ந்தெடுக்கப்பட்ட லேடெக்ஸ்பாக்ஸை ஒரு PNG ஆக சேமிக்கவும் கோப்பு"
 
 msgid "_Edit LatexBox..."
-msgstr "லேடெக்ஸ் பெட்டியைத் திருத்து..."
+msgstr "லேடெக்ஸ் பெட்டியைத் திருத்து... (_E)"
 
 msgid "Edit the Selected LatexBox"
 msgstr "தேர்ந்தெடுக்கப்பட்ட லேடெக்ஸ் பெட்டியைத் திருத்து"
@@ -2658,7 +2658,7 @@ msgid "Copy the Selected LatexBox"
 msgstr "தேர்ந்தெடுக்கப்பட்ட லேடெக்ஸ் பெட்டியை நகலெடு"
 
 msgid "_Delete LatexBox"
-msgstr "லேடெக்ஸ் பெட்டியை நீக்கு"
+msgstr "லேடெக்ஸ் பெட்டியை நீக்கு (_D)"
 
 msgid "Delete the Selected LatexBox"
 msgstr "தேர்ந்தெடுக்கப்பட்ட லேடெக்ஸ் பெட்டியை நீக்கு"
@@ -2694,7 +2694,7 @@ msgid "Delete the Selected Image"
 msgstr "தேர்ந்தெடுக்கப்பட்ட படத்தை நீக்கு"
 
 msgid "Edit _Link..."
-msgstr "இணைப்பைத் திருத்து..."
+msgstr "இணைப்பைத் திருத்து... (_L)"
 
 msgid "Edit the Link Associated to the Image"
 msgstr "படத்துடன் தொடர்புடைய இணைப்பைத் திருத்து"

@@ -48,7 +48,7 @@ msgid "Tabs Replaced"
 msgstr "Sarkaimia korvattu"
 
 msgid "Lines Stripped"
-msgstr "Rivejä karsittu"
+msgstr "Rivien lopusta poistetut välilyönnit"
 
 msgid "No Text is Selected."
 msgstr "Tekstiä ei ole valittu."
@@ -243,7 +243,7 @@ msgid "Cannot Edit Embedded File in Read Only Node."
 msgstr "Upotettua tiedostoa ei voida muokata Vain-luku -tilassa."
 
 msgid "Embedded File Automatically Updated:"
-msgstr "Upotetut, automaattisesti päivittyvät tiedostot:"
+msgstr "Upotettu tiedosto päivitettiin automaattisesti:"
 
 msgid "No Node is Selected"
 msgstr "Solmua ei ole valittu"
@@ -314,7 +314,7 @@ msgid "The new parent can't be a descendant of a node to move."
 msgstr "Uusi yläsolmu ei voi olla siirrettävän solmun jälkeläinen."
 
 msgid "The new parent can't be the very node to move!"
-msgstr "Uusi vanhempi ei voi olla uusin siirrettävä solmu!"
+msgstr "Uusi vanhempi ei voi olla sama solmu, jota ollaan siirtämässä!"
 
 msgid "The new parent can't be one of his children!"
 msgstr "Uusi vanhempi ei voi olla yksi sen jälkeläisistä!"
@@ -545,7 +545,7 @@ msgid "Move the Selected Bookmark Down"
 msgstr "Siirrä valittu kirjainmerkki alaspäin"
 
 msgid "Remove the Selected Bookmark"
-msgstr "Poista valittu kirjainmerkki"
+msgstr "Poista valittu kirjanmerkki"
 
 msgid "Sort the Bookmarks Descending"
 msgstr "Järjestä kirjainmerkit laskevasti"
@@ -554,7 +554,7 @@ msgid "Sort the Bookmarks Ascending"
 msgstr "Järjestä kirjainmerkit nousevasti"
 
 msgid "Choose Storage Type"
-msgstr "Vaihda tallennustyyppiä"
+msgstr "Valitse tallennustyyppi"
 
 msgid "Single SQLite File"
 msgstr "Yksittäinen SQLite-tiedosto"
@@ -1287,7 +1287,7 @@ msgid "_View"
 msgstr "_Näkymä"
 
 msgid "_Bookmarks"
-msgstr "_Kirjamerkit"
+msgstr "_Kirjanmerkit"
 
 msgid "_Help"
 msgstr "O_hje"
@@ -2212,7 +2212,7 @@ msgid "Sort Siblings D_escending"
 msgstr "Järjestä sisarussolmut _laskevasti"
 
 msgid "Sort all the Siblings of the Selected Node Descending"
-msgstr "Järjestä kaikki valitun solmun jälkeläiset laskevasti"
+msgstr "Järjestä kaikki valitun solmun sisarussolmut laskevasti"
 
 msgid "De_lete Node"
 msgstr "P_oista solmu"
@@ -2854,7 +2854,7 @@ msgid "Underline Links"
 msgstr "Alleviivaa linkit"
 
 msgid "Use Relative Paths for Files And Folders"
-msgstr "Käytä suhteellisia polkua tiedostoille ja kansioille"
+msgstr "Käytä suhteellisia polkuja tiedostoille ja kansioille"
 
 msgid "Anchor Size"
 msgstr "Ankkurin koko"
@@ -3151,7 +3151,7 @@ msgid "Current Line Background"
 msgstr "Nykyisen rivin tausta"
 
 msgid "Line Numbers Foreground"
-msgstr "Rivinumerot"
+msgstr "Rivinumeroiden tekstiväri"
 
 msgid "Line Numbers Background"
 msgstr "Rivinumeroiden tausta"
@@ -3261,7 +3261,7 @@ msgstr "%s kirjoittaminen epäonnistui. Estääkö synkronointi tiedoston käyt�
 msgid ""
 "%s reopen failed - file is missing. Reattach USB drive or shared resource."
 msgstr ""
-"%s uudelleenavaamineen epäonnistui - tiedosto puuttuu. Liitä USB-asema tai "
+"Tiedoston %s uudelleenavaaminen epäonnistui - tiedosto puuttuu. Liitä USB-asema tai "
 "jaettu resurssi uudelleen."
 
 msgid "CherryTree Hierarchical Note Taking"

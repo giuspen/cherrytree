@@ -47,7 +47,7 @@ msgid "Tabs Replaced"
 msgstr "टैब बदले गए"
 
 msgid "Lines Stripped"
-msgstr "लाइनें छीन ली गईं"
+msgstr "पंक्तियाँ अंतिम रिक्त स्थान हटाकर साफ़ की गईं"
 
 msgid "No Text is Selected."
 msgstr "कोई पाठ चयनित नहीं है।"
@@ -864,7 +864,7 @@ msgid "Time filter"
 msgstr "समय फ़िल्टर"
 
 msgid "Node Content"
-msgstr "नोड कंटैट"
+msgstr "नोड सामग्री"
 
 msgid "Node Name and Tags"
 msgstr "नोड नाम और टैग"
@@ -1510,7 +1510,7 @@ msgid "_Toggle Case of Selection/Word"
 msgstr "_चयन/शब्द का टॉगल केस"
 
 msgid "Toggle the Case of the Selection/the Underlying Word"
-msgstr "चयन/अंतर्निहित शब्द के मामले को टॉगल करें"
+msgstr "चयन/कर्सर के नीचे के शब्द के अक्षरों का रूप बदलें"
 
 msgid "Cu_t as Plain Text"
 msgstr "Plain Text के रूप में काटें"
@@ -1567,7 +1567,7 @@ msgid "Move Down the Current Row/Selected Rows"
 msgstr "वर्तमान पंक्ति/चयनित पंक्तियों को नीचे ले जाएँ"
 
 msgid "C_ut Table"
-msgstr "कट टेबल"
+msgstr "टेबल _काटें"
 
 msgid "Cut the Selected Table"
 msgstr "चयनित तालिका को काटें"
@@ -1720,7 +1720,7 @@ msgid "Save the CodeBox Content To a Text File"
 msgstr "कोडबॉक्स सामग्री को टेक्स्ट फ़ाइल में सहेजें"
 
 msgid "C_ut CodeBox"
-msgstr "कट कोडबॉक्स"
+msgstr "कोडबॉक्स _काटें"
 
 msgid "Cut the Selected CodeBox"
 msgstr "चयनित कोडबॉक्स को काटें"
@@ -1915,7 +1915,7 @@ msgid "Justify Left the Current Paragraph"
 msgstr "लेफ्ट पैराग्राफ को जस्टिफाई कीजिये"
 
 msgid "Justify _Center"
-msgstr "जस्टिफाई_सेंटर"
+msgstr "बीच में _संरेखित करें"
 
 msgid "Justify Center the Current Paragraph"
 msgstr "वर्तमान अनुच्छेद को मध्य में समायोजित करें"
@@ -2234,7 +2234,7 @@ msgid "Iterate the Last Find Operation"
 msgstr "अंतिम खोज ऑपरेशन को पुनरावृत्त करें"
 
 msgid "Find _Back"
-msgstr "ढूंढ_निकालो"
+msgstr "पीछे _खोजें"
 
 msgid "Iterate the Last Find Operation in Opposite Direction"
 msgstr "विपरीत दिशा में अंतिम खोज ऑपरेशन को पुनरावृत्त करें"
@@ -2311,7 +2311,7 @@ msgid "Show/Hide _Lines Node Parent to Children"
 msgstr "दिखाएँ/छुपाएँ _लाइन्स नोड पेरेंट टु चाइल्ड"
 
 msgid "Toggle Show/Hide Lines Between Node Parent and Children"
-msgstr "नोड के बीच की रेखाएँ दिखाएँ/छिपाएँ टॉगल करें पेरेंट और चाइल्ड"
+msgstr "नोड के पेरेंट और उसके चाइल्ड नोड्स के बीच की रेखाएँ दिखाएँ/छिपाएँ"
 
 msgid "Show/Hide Node Name _Header"
 msgstr "नोड नाम _शीर्षलेख दिखाएँ/छुपाएँ"
@@ -2395,7 +2395,7 @@ msgid "Add Nodes from an Indented List File to the Current Tree"
 msgstr "इंडेंटेड सूची फ़ाइल के नोड्स को वर्तमान ट्री में जोड़ें"
 
 msgid "From _Plain Text File"
-msgstr "_सादा टेक्स्ट फ़ाइल . से"
+msgstr "_सादा टेक्स्ट फ़ाइल से"
 
 msgid "Add Node from a Plain Text File to the Current Tree"
 msgstr "एक सादा टेक्स्ट फ़ाइल से वर्तमान पेड़ में नोड जोड़ें"
@@ -2446,10 +2446,10 @@ msgid "From _Leo File"
 msgstr "_Leo फ़ाइल . से"
 
 msgid "Add Nodes of a Leo File to the Current Tree"
-msgstr "_Leo File  फाइल के नोड्स को करंट ट्री में जोड़ें"
+msgstr "_Leo फ़ाइल के नोड्स को वर्तमान ट्री में जोड़ें"
 
 msgid "From _Mempad File"
-msgstr "_Mempad फ़ाइल . से"
+msgstr "_Mempad फ़ाइल से"
 
 msgid "Add Nodes of a Mempad File to the Current Tree"
 msgstr "एक Mempad  फ़ाइल के नोड्स को वर्तमान ट्री में जोड़ें"
@@ -2560,7 +2560,7 @@ msgid "Open the Directory with Preferences Files"
 msgstr "पसंद फाइलों के साथ निर्देशिका खोलें"
 
 msgid "C_ut Anchor"
-msgstr "कट एंकर"
+msgstr "एंकर _काटें"
 
 msgid "Cut the Selected Anchor"
 msgstr "चयनित एंकर को काटें"
@@ -2761,7 +2761,7 @@ msgid "Tree Font"
 msgstr "ट्री फ़ॉन्ट"
 
 msgid "Reset to Default"
-msgstr "वितथ पर ले जाएं"
+msgstr "डिफ़ॉल्ट पर लौटाएँ"
 
 msgid "Fonts"
 msgstr "फोंट्स"
@@ -2904,7 +2904,7 @@ msgid "Enable System Tray Docking"
 msgstr "सिस्टम ट्रे डॉकिंग सक्षम करें"
 
 msgid "Start Minimized in the System Tray"
-msgstr "सिस्टम ट्रे में छोटा शुरू करें"
+msgstr "सिस्टम ट्रे में न्यूनतम अवस्था में शुरू करें"
 
 msgid "System Tray"
 msgstr "सिस्टम ट्रे"
@@ -3087,7 +3087,7 @@ msgid "Timestamp Format"
 msgstr "टाइमस्टैम्प प्रारूप"
 
 msgid "Horizontal Rule"
-msgstr "क्षैतिज कायदा"
+msgstr "क्षैतिज रेखा"
 
 msgid "Chars to Select at Double Click"
 msgstr "डबल क्लिक पर चयन करने के लिए वर्ण"

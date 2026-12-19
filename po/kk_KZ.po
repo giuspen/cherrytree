@@ -61,7 +61,7 @@ msgid "Tabs Replaced"
 msgstr " табуляциялар ауыстырылған"
 
 msgid "Lines Stripped"
-msgstr " жол тазаланған"
+msgstr " жол соңындағы бос орындар жойылды"
 
 msgid "No Text is Selected."
 msgstr "Мәтiн ерекшеленген емес"
@@ -151,7 +151,7 @@ msgid "No Previous Text Format Was Performed During This Session."
 msgstr "Бұл сеанс ішінде мәтін пішімі қолданылған жоқ."
 
 msgid "Link Name"
-msgstr "Сiлтеме үстемелену"
+msgstr "Сiлтеме атауы"
 
 msgid "The Cursor is Not into a Paragraph."
 msgstr "Жүгiргi азатжолдың сыртына"
@@ -360,7 +360,7 @@ msgstr "Жаңа ата-ана бұтағы еншiлес мүмкiн емес �
 
 #, c-format
 msgid "%s Nodes Properties Changed"
-msgstr "%s қасиеттері тазартылды"
+msgstr "%s қасиеттері өзгертілді"
 
 msgid "Multiple selected nodes must have the same parent."
 msgstr "Таңдалған бірнеше тармақтың аталық тармағы бірдей болуы керек."

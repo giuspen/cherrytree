@@ -48,7 +48,7 @@ msgid "Tabs Replaced"
 msgstr "استبدال علامات التبويب"
 
 msgid "Lines Stripped"
-msgstr "خطوط مجردة"
+msgstr "أسطر أزيلت المسافات البيضاء في نهايتها"
 
 msgid "No Text is Selected."
 msgstr "لم يتم تحديد أي نص."
@@ -469,7 +469,7 @@ msgid "Portuguese"
 msgstr "البرتغالية"
 
 msgid "Portuguese Brazil"
-msgstr "الإسبانية(البرازيل)"
+msgstr "البرتغالية البرازيلية"
 
 msgid "Romanian"
 msgstr "الرومانية"
@@ -496,7 +496,7 @@ msgid "Turkish"
 msgstr "التركية"
 
 msgid "Ukrainian"
-msgstr "الأكرانية"
+msgstr "الأوكرانية"
 
 msgid "Start in CherryTree"
 msgstr "بدء في تشيري تري"
@@ -605,7 +605,7 @@ msgid "Save"
 msgstr "حفظ"
 
 msgid "The Current Document was Updated."
-msgstr "تم تحديث الملف."
+msgstr "تم تحديث المستند الحالي."
 
 msgid "Do you want to Save the Changes?"
 msgstr "هل تريد حفظ التغييرات؟"
@@ -866,7 +866,7 @@ msgid "Only Selected Node and Subnodes"
 msgstr "الفرع المحدد وأغصانه فقط"
 
 msgid "Show Iterated Find/Replace Dialog"
-msgstr "إظهار مربع البحث/استبدال الحوار"
+msgstr "إظهار مربع حوار تكرار البحث/الاستبدال"
 
 msgid "Search options"
 msgstr "خيارات البحث"
@@ -905,7 +905,7 @@ msgid "Hide"
 msgstr "إخفاء"
 
 msgid "Iterate Latest Find/Replace"
-msgstr "كرر أخر بحث/استبدال"
+msgstr "كرر آخر بحث/استبدال"
 
 msgid "Close"
 msgstr "إغلاق"
@@ -1092,7 +1092,7 @@ msgid "Index"
 msgstr "فهرس"
 
 msgid "Warning: One or More Images Were Reduced to Enter the Page!"
-msgstr "تحذير: تم تقليل صورة واحدة أو أكثر لدخول الصفحة!"
+msgstr "تحذير: تم تصغير صورة واحدة أو أكثر لتناسب الصفحة!"
 
 msgid "LaTeX rendering was blocked for security reasons"
 msgstr "تم حظر عرض LaTeX لأسباب أمنية"
@@ -1289,7 +1289,7 @@ msgid "_Export"
 msgstr "_تصدير"
 
 msgid "_Preferences"
-msgstr "_خصائص"
+msgstr "_إعدادات"
 
 msgid "_Recent Documents"
 msgstr "_الملفات الأخيرة"
@@ -1430,10 +1430,10 @@ msgid "Insert an Image"
 msgstr "إدراج صورة"
 
 msgid "Insert Late_x..."
-msgstr "إدراج  جدول..."
+msgstr "إدراج LaTe_x..."
 
 msgid "Insert LatexBox"
-msgstr "إدراج نص برمجي"
+msgstr "إدراج خانة LaTeX"
 
 msgid "Insert _Table..."
 msgstr "إدراج _جدول..."
@@ -1829,13 +1829,13 @@ msgid "Toggle h1 Property of the Selected Text"
 msgstr "تبديل النص المحدد إلى عنوان رقم 1"
 
 msgid "Toggle h_2 Property"
-msgstr "تبديل إلى العنوان ر_2"
+msgstr "تبديل خاصية العنوان h_2"
 
 msgid "Toggle h2 Property of the Selected Text"
 msgstr "تبديل النص المحدد إلى عنوان رقم 2"
 
 msgid "Toggle h_3 Property"
-msgstr "تبديل إلى العنوان ر_3"
+msgstr "تبديل خاصية العنوان h_3"
 
 msgid "Toggle h3 Property of the Selected Text"
 msgstr "تبديل النص المحدد إلى عنوان رقم 3"
@@ -1976,7 +1976,7 @@ msgid "Replace Tabs with Spaces"
 msgstr "استبدال علامة التبويب ب مساحة"
 
 msgid "_Command Palette..."
-msgstr "_لوحة القيادة..."
+msgstr "_لوحة الأوامر..."
 
 msgid "Command Palette"
 msgstr "لوحة القيادة"
@@ -2121,7 +2121,7 @@ msgid "Remove the Current Node from the Bookmarks List"
 msgstr "حذف الفرع الحالي من القائمة المرجعية"
 
 msgid "E_xpand All Nodes"
-msgstr "تو_سيع الفروع"
+msgstr "_توسيع جميع الفروع"
 
 msgid "Expand All the Tree Nodes"
 msgstr "قم بتوسيع كافة فروع الشجرة"
@@ -2226,7 +2226,7 @@ msgid "Iterate the Last Find Operation"
 msgstr "كرر عملية البحث الأخير"
 
 msgid "Find _Back"
-msgstr "ابحث __للخلف"
+msgstr "ابحث _للخلف"
 
 msgid "Iterate the Last Find Operation in Opposite Direction"
 msgstr "كرر آخر عملية بحث في الاتجاه المعاكس"
@@ -2274,7 +2274,7 @@ msgid "Toggle Show/Hide Terminal"
 msgstr "تبديل إظهار/إخفاء المحطه"
 
 msgid "Toggle Focus Terminal/Te_xt"
-msgstr "تبديل _التركيز على محطه/نص"
+msgstr "تبديل التركيز بين المحطة الطرفية والن_ص"
 
 msgid "Toggle Focus Between Terminal and Text"
 msgstr "تبديل التركيز بين المحطه والنص"
@@ -2301,7 +2301,7 @@ msgid "Show/Hide _Lines Node Parent to Children"
 msgstr "إظهار/إخفاء أسطر الفرع في الغصن"
 
 msgid "Toggle Show/Hide Lines Between Node Parent and Children"
-msgstr "تفعيل إظهار/إخفاء رأس اسم الفرع"
+msgstr "تبديل إظهار/إخفاء الخطوط بين الفرع الأب والفروع التابعة له"
 
 msgid "Show/Hide Node Name _Header"
 msgstr "إظهار / إخفاء عنوان الفرع"
@@ -2418,7 +2418,7 @@ msgid "From _Folder of Markdown Files"
 msgstr "من _مجلد ملفات Markdown"
 
 msgid "Add Nodes from a Folder of Markdown Files to the Current Tree"
-msgstr "إضافة فروع من مجلد Markdown Files إلى الشجرة الحالية"
+msgstr "إضافة فروع من مجلد ملفات Markdown إلى الشجرة الحالية"
 
 msgid "From _Gnote Folder"
 msgstr "من مجلد _Gnote"
@@ -2613,7 +2613,7 @@ msgid "Save the Selected LatexBox as a PNG file"
 msgstr "حفظ الصورة المحددة بصيغة PNG"
 
 msgid "_Edit LatexBox..."
-msgstr "تعديل خانة النص البرمجي..."
+msgstr "_تعديل خانة LaTeX..."
 
 msgid "Edit the Selected LatexBox"
 msgstr "تعديل الصورة المحددة"
@@ -2628,10 +2628,10 @@ msgid "_Copy LatexBox"
 msgstr "_نسخ خانة النص البرمجي"
 
 msgid "Copy the Selected LatexBox"
-msgstr "نسخ خانة النص البرمجي"
+msgstr "نسخ خانة LaTeX المحددة"
 
 msgid "_Delete LatexBox"
-msgstr "_حذف خانة النص البرمجي"
+msgstr "_حذف خانة LaTeX"
 
 msgid "Delete the Selected LatexBox"
 msgstr "حذف خانة النص البرمجي المحددة"
@@ -2742,10 +2742,10 @@ msgid "Monospace"
 msgstr "خط Monospace"
 
 msgid "Code Font"
-msgstr "خط الكود الرمجي"
+msgstr "خط الكود البرمجي"
 
 msgid "Terminal Font"
-msgstr "خط المحطه"
+msgstr "خط المحطة الطرفية"
 
 msgid "Tree Font"
 msgstr "خط الشجرة الأم"
@@ -2829,7 +2829,7 @@ msgid "Use Relative Paths for Files And Folders"
 msgstr "استخدم المسارات النسبية للملفات والمجلدات"
 
 msgid "Anchor Size"
-msgstr "حجم المرسات"
+msgstr "حجم المرساة"
 
 msgid "Change Selected"
 msgstr "تغيير المحدد"
@@ -2933,7 +2933,7 @@ msgid "Add"
 msgstr "إضافة"
 
 msgid "Remove Selected"
-msgstr "حدف المحدد"
+msgstr "حذف المحدد"
 
 msgid "Command per Node/CodeBox Type"
 msgstr "أمر لكل فرع/نوع خانة النص البرمجي"
@@ -2963,7 +2963,7 @@ msgid "Threshold Number of Table Cells for Lightweight Interface"
 msgstr "عتبة عدد خلايا الجدول للواجهة الخفيفة"
 
 msgid "Embedded File Icon Size"
-msgstr "حجم أيقونة الملف المصمن"
+msgstr "حجم أيقونة الملف المضمن"
 
 msgid "Embedded File Size Limit (MB)"
 msgstr "حد حجم الملف المضمن (ميغابايت)"
@@ -3167,7 +3167,7 @@ msgid "Collapse all Nodes"
 msgstr "طي كافة الفروع"
 
 msgid "Nodes in Bookmarks Always Visible"
-msgstr "حالة الفروع في القوام المرجعية ظاهرة دائما"
+msgstr "الفروع في الإشارات المرجعية ظاهرة دائمًا"
 
 msgid "Nodes Status at Startup"
 msgstr "حالة الفروع عند بدأ التشغيل"

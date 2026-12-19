@@ -48,7 +48,7 @@ msgid "Tabs Replaced"
 msgstr "タブを変換しました"
 
 msgid "Lines Stripped"
-msgstr "行の削除処理を実行"
+msgstr "行末の空白を除去した行"
 
 msgid "No Text is Selected."
 msgstr "テキストが選択されていません。"
@@ -555,7 +555,7 @@ msgid "Single SQLite File"
 msgstr "単一SQLファイル"
 
 msgid "Single SQLite File, 7-zip Encrypted and Password Protected"
-msgstr "単一SQLファイル、パスワード付き7zip"
+msgstr "単一のSQLiteファイル（7-Zipで暗号化、パスワード保護）"
 
 msgid "Single XML File"
 msgstr "単一XMLファイル"
@@ -1602,7 +1602,7 @@ msgid "Cu_t Column"
 msgstr "列を切り取り(_T)"
 
 msgid "Cut a Table Column"
-msgstr "表の列を削除"
+msgstr "表の列を切り取り"
 
 msgid "_Copy Column"
 msgstr "列をコピー(_C)"
@@ -1962,7 +1962,7 @@ msgid "_Collapse TOC Headers"
 msgstr "見出しを折りたたむ(_C)"
 
 msgid "Collapse TOC Headers"
-msgstr "見出しを折りたたむ"
+msgstr "目次の見出しを折りたたむ"
 
 msgid "Tools"
 msgstr "ツール"
@@ -2202,7 +2202,7 @@ msgid "Sort Siblings D_escending"
 msgstr "兄弟ノードを降順に並び替え(_E)"
 
 msgid "Sort all the Siblings of the Selected Node Descending"
-msgstr "兄弟ノードを降順に並び替え"
+msgstr "選択ノードの兄弟ノードをすべて降順に並び替え"
 
 msgid "De_lete Node"
 msgstr "ノードを削除(_L)"
@@ -2558,7 +2558,7 @@ msgid "Online _Manual"
 msgstr "オンライン マニュアル(_M)"
 
 msgid "CherryTree's Online Manual"
-msgstr "オンライン マニュアル"
+msgstr "CherryTree のオンラインマニュアル"
 
 msgid "_About"
 msgstr "CherryTree について(_A)"
@@ -2738,7 +2738,7 @@ msgid "Plain Text and Code"
 msgstr "プレーンテキストとコード"
 
 msgid "Tree Explorer"
-msgstr "ツリー"
+msgstr "ツリーエクスプローラー"
 
 msgid "Theme"
 msgstr "テーマ"
@@ -2801,7 +2801,7 @@ msgid "Scrollbar Slider Minimum Size (0 = System Default)"
 msgstr "スクロールバースライダーの最小サイズ (0 = システム標準)"
 
 msgid "Scrollbar Overlays Text Editor"
-msgstr "スクロールバーオーバーレイ テキストエディタ"
+msgstr "スクロールバーをテキストエディターに重ねて表示"
 
 msgid "System Default"
 msgstr "システムの既定値"
@@ -2980,7 +2980,7 @@ msgid "CodeBoxes Have Toolbar"
 msgstr "コードボックスにツールバーを表示する"
 
 msgid "Threshold Number of Table Cells for Lightweight Interface"
-msgstr "表で軽量インターフェイスを使用するセル数"
+msgstr "軽量インターフェースを使用する表のセル数のしきい値"
 
 msgid "Embedded File Icon Size"
 msgstr "添付ファイルアイコンの大きさ"
@@ -3020,7 +3020,7 @@ msgid "Text Color Foreground"
 msgstr "文字色"
 
 msgid "Text Color Background"
-msgstr "背景色"
+msgstr "文字の背景色"
 
 msgid "Small"
 msgstr "小さい"

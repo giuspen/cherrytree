@@ -49,7 +49,7 @@ msgid "Tabs Replaced"
 msgstr "Zamenjih tabulatorjev"
 
 msgid "Lines Stripped"
-msgstr "Vrstic odstranjenih"
+msgstr "vrstic z odstranjenimi presledki na koncu"
 
 msgid "No Text is Selected."
 msgstr "Ni izbranega besedila."
@@ -316,7 +316,7 @@ msgstr ""
 "Novo nadrejeno vozlišče ne more biti podrejeno vozlišču, ki ga premikate."
 
 msgid "The new parent can't be the very node to move!"
-msgstr "Novi nadrejeni ne mora biti vozlišče, ki se bo premaknilo!"
+msgstr "Nadrejeno vozlišče ne more biti vozlišče, ki ga premikamo!"
 
 msgid "The new parent can't be one of his children!"
 msgstr "Novi nadrejeni ne mora biti eno izmed podrejenih vozlišč!"
@@ -367,13 +367,13 @@ msgid "Anchor name to scroll to in node"
 msgstr "Ime sidra, do katerega se premakniti v vozlišču"
 
 msgid "Export to HTML at specified directory path"
-msgstr "Izvozi kot HTML v sledečo mapo"
+msgstr "Izvozi v HTML na navedeno pot do mape"
 
 msgid "Export to Text at specified directory path"
-msgstr "Izvozi kot besedilo v sledečo mapo"
+msgstr "Izvozi v besedilo na navedeno pot do mape"
 
 msgid "Export to PDF at specified directory path"
-msgstr "Izvozi kot PDF v sledečo mapo"
+msgstr "Izvozi v PDF na navedeno pot do mape"
 
 msgid "Overwrite if export path already exists"
 msgstr "Povozi v kolikor mapa za izvoz že obstaja"
@@ -601,7 +601,7 @@ msgid "Minutes"
 msgstr "Minut"
 
 msgid "The Password Fields Must be Filled."
-msgstr "Polja Geslo morata biti izpolnjena."
+msgstr "Polji za geslo morata biti izpolnjeni."
 
 msgid "The Two Inserted Passwords Do Not Match."
 msgstr "Vpisana gesla se ne ujemata."
@@ -625,7 +625,7 @@ msgid "Execute"
 msgstr "Izvedi"
 
 msgid "Do you want to Execute the Code?"
-msgstr "Ali želite izvsti kodo?"
+msgstr "Ali želite izvesti kodo?"
 
 msgid "Ask Confirmation Before Executing the Code"
 msgstr "Pred izvajanjem kode vprašajte za potrditev"
@@ -884,7 +884,7 @@ msgid "Only Selected Node and Subnodes"
 msgstr "Samo izbrano vozlišče in podrejena vozlišča"
 
 msgid "Show Iterated Find/Replace Dialog"
-msgstr "Prikaži ponovljena najdi/zamenjaj okna"
+msgstr "Prikaži pogovorno okno za ponavljanje iskanja/zamenjave"
 
 msgid "Search options"
 msgstr "Možnosti iskanja"
@@ -1111,7 +1111,7 @@ msgid "Index"
 msgstr "Indeks"
 
 msgid "Warning: One or More Images Were Reduced to Enter the Page!"
-msgstr "Pozor: ena ali več slik je bilo pomanjšanih ob vstopu na stran!"
+msgstr "Pozor: ena ali več slik je bilo pomanjšanih, da so se prilegale na stran!"
 
 msgid "LaTeX rendering was blocked for security reasons"
 msgstr "Prikazovanje LaTeX je bilo blokirano iz varnostnih razlogov"
@@ -1527,7 +1527,7 @@ msgid "_Toggle Case of Selection/Word"
 msgstr "_Spremeni malo/veliko pisavo v izboru/besedi"
 
 msgid "Toggle the Case of the Selection/the Underlying Word"
-msgstr "Spremeni malo/veliko pisavo v izboru/besedi"
+msgstr "Preklopi med malimi in velikimi črkami v izboru/besedi pod kazalcem"
 
 msgid "Cu_t as Plain Text"
 msgstr "Izreži kot _golo besedilo"
@@ -1854,13 +1854,13 @@ msgid "Toggle h1 Property of the Selected Text"
 msgstr "Preklopi h1 pisavo izbranega besedila"
 
 msgid "Toggle h_2 Property"
-msgstr "Preklopi h_2 pisavo"
+msgstr "Preklopi slog h_2"
 
 msgid "Toggle h2 Property of the Selected Text"
 msgstr "Preklopi h2 pisavo izbranega besedila"
 
 msgid "Toggle h_3 Property"
-msgstr "Preklopi h_3 pisavo"
+msgstr "Preklopi slog h_3"
 
 msgid "Toggle h3 Property of the Selected Text"
 msgstr "Preklopi h3 pisavo izbranega besedila"
@@ -2332,7 +2332,7 @@ msgid "Show/Hide _Lines Node Parent to Children"
 msgstr "Prikaži/Skrij vrstico _razsikovalca drevesne strukture"
 
 msgid "Toggle Show/Hide Lines Between Node Parent and Children"
-msgstr "Preklopi prikaži/skrij vrstice med nadrejenim in podrejenimi vozlišči"
+msgstr "Preklopi prikaz/skritje črt med nadrejenim in podrejenimi vozlišči"
 
 msgid "Show/Hide Node Name _Header"
 msgstr "Prikaži/Skrij ime _vozlišča v glavi"
@@ -2708,7 +2708,7 @@ msgid "D_ismiss Link"
 msgstr "Z_avrzi povezavo"
 
 msgid "Dismiss the Link Associated to the Image"
-msgstr "Zavrzi povezavo o sliki"
+msgstr "Odstrani povezavo, povezano s sliko"
 
 msgid "Show/Hide _CherryTree"
 msgstr "Prikaži/Skrij _CherryTree"
@@ -2777,7 +2777,7 @@ msgid "Code Font"
 msgstr "Pisava kode"
 
 msgid "Terminal Font"
-msgstr "Font iz terminala"
+msgstr "Pisava terminala"
 
 msgid "Tree Font"
 msgstr "Pisava drevesa"
@@ -3210,7 +3210,7 @@ msgid "Tree Nodes Names Wrapping Width"
 msgstr "Širina preloma imena vozlišč v drevesu"
 
 msgid "Display Tree on the Right Side"
-msgstr "Prikaži drevo desni strani"
+msgstr "Prikaži drevo na desni strani"
 
 msgid "Move Focus to Text at Mouse Click"
 msgstr "Premakni fokus na besedilo ob kliku miške"

@@ -48,7 +48,7 @@ msgid "Tabs Replaced"
 msgstr "탭을 변환했습니다"
 
 msgid "Lines Stripped"
-msgstr "행 삭제 작업을 수행"
+msgstr "줄에서 끝 공백 제거"
 
 msgid "No Text is Selected."
 msgstr "텍스트가 선택되어 있지 않습니다."
@@ -553,13 +553,13 @@ msgid "Single SQLite File"
 msgstr "단일 SQLite 파일"
 
 msgid "Single SQLite File, 7-zip Encrypted and Password Protected"
-msgstr "단일 SQLite 파일, 7-zip 암호화 및 비밀번호 설정"
+msgstr "단일 SQLite 파일, 7-zip 암호화 및 암호 보호"
 
 msgid "Single XML File"
 msgstr "단일 XML 파일"
 
 msgid "Single XML File, 7-zip Encrypted and Password Protected"
-msgstr "단일 XML 파일, 7-zip 암호화 및 비밀번호 설정"
+msgstr "단일 XML 파일, 7-zip 암호화 및 암호 보호"
 
 msgid "Multiple Files in Hierarchical Folder Structure"
 msgstr "로컬에 직접 폴더와 파일 형태로 구성"
@@ -1605,7 +1605,7 @@ msgid "Copy a Table Column"
 msgstr "테이블 열 복사하기"
 
 msgid "_Paste Column"
-msgstr "열 붙어넣기(_P)"
+msgstr "열 붙여넣기(_P)"
 
 msgid "Paste a Table Column"
 msgstr "테이블에 행 붙여넣기"
@@ -2058,7 +2058,7 @@ msgid "_Paste Node and Subnodes"
 msgstr "노트와 하위 노트 붙어넣기(_P)"
 
 msgid "Paste the Copied Node and Subnodes"
-msgstr "복사된 노트와 하위 노트를 붙어넣기"
+msgstr "복사된 노트와 하위 노트를 붙여넣기"
 
 msgid "Insert _Today's Node Under Tree Root"
 msgstr "오늘의 노트를 트리 루트 아래에 삽입(_T)"
@@ -2146,7 +2146,7 @@ msgid "Node _Up"
 msgstr "위로 이동(_U)"
 
 msgid "Move the Selected Node Up"
-msgstr "선택 노트를 이동"
+msgstr "선택 노트를 위로 이동"
 
 msgid "Node _Down"
 msgstr "아래로 이동(_D)"
@@ -3244,7 +3244,7 @@ msgstr "%s의 쓰기 실패 - 동기화 프로그램 파일이 차단되어 있�
 msgid ""
 "%s reopen failed - file is missing. Reattach USB drive or shared resource."
 msgstr ""
-"%s 다시열기 실패 - 파일이 없습니다 USB 드라이버 또는 공유 리소스를 다시 연결"
+"%s 다시열기 실패 - 파일이 없습니다 USB 드라이브 또는 공유 리소스를 다시 연결"
 "하세요."
 
 msgid "CherryTree Hierarchical Note Taking"

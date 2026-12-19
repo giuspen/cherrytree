@@ -307,7 +307,7 @@ msgid "The new parent can't be a descendant of a node to move."
 msgstr "新的父节点不能是要移动节点的子节点。"
 
 msgid "The new parent can't be the very node to move!"
-msgstr "新的父节点不能随意移动！"
+msgstr "新的父节点不能是要移动的节点本身！"
 
 msgid "The new parent can't be one of his children!"
 msgstr "父节点不能是其自身的子节点！"
@@ -599,7 +599,7 @@ msgid "Save"
 msgstr "保存"
 
 msgid "The Current Document was Updated."
-msgstr "当前文档已自动更新。"
+msgstr "当前文档已更新。"
 
 msgid "Do you want to Save the Changes?"
 msgstr "要保存文件的修改吗？"
@@ -669,7 +669,7 @@ msgid "Number of Code Nodes"
 msgstr "代码节点个数"
 
 msgid "Number of Images"
-msgstr "图片节点个数"
+msgstr "图片数量"
 
 msgid "Number of LatexBoxes"
 msgstr "Latex框个数"
@@ -961,16 +961,16 @@ msgid "Save To Folder"
 msgstr "保存到文件夹"
 
 msgid "To WebSite"
-msgstr "连接到网址"
+msgstr "链接到网站"
 
 msgid "To File"
 msgstr "连接到文件"
 
 msgid "To Folder"
-msgstr "连接到文件夹"
+msgstr "链接到文件夹"
 
 msgid "To Node"
-msgstr "连接到节点"
+msgstr "链接到节点"
 
 msgid "Anchor Name (optional)"
 msgstr "锚点名称(可选)"
@@ -1037,7 +1037,7 @@ msgid "Choose Existing Tag"
 msgstr "选择现有的标签"
 
 msgid "Tag Name"
-msgstr "变量名称"
+msgstr "标签名称"
 
 msgid "Pick a Color"
 msgstr "选择颜色"
@@ -1091,7 +1091,7 @@ msgid "Index"
 msgstr "索引"
 
 msgid "Warning: One or More Images Were Reduced to Enter the Page!"
-msgstr "警告：一张或多张图片被压缩并插入到当前页面"
+msgstr "警告：一张或多张图片被缩小以适应页面！"
 
 msgid "LaTeX rendering was blocked for security reasons"
 msgstr "出于安全原因，LaTeX渲染已被阻止"
@@ -1501,7 +1501,7 @@ msgid "_Toggle Case of Selection/Word"
 msgstr "切换已选中文字的大小写(_T)"
 
 msgid "Toggle the Case of the Selection/the Underlying Word"
-msgstr "切换已选中文字的大小写"
+msgstr "切换选中内容或光标所在单词的大小写"
 
 msgid "Cu_t as Plain Text"
 msgstr "剪切为纯文本(_t)"
@@ -1897,7 +1897,7 @@ msgid "Set/Unset _To-Do List"
 msgstr "设置/取消To-Do列表(_T)"
 
 msgid "Set/Unset the Current Paragraph/Selection as a To-Do List"
-msgstr "设置/取消符号列表"
+msgstr "将当前段落/选中内容设为或取消为待办事项列表"
 
 msgid "Justify _Left"
 msgstr "左对齐(_L)"
@@ -2061,7 +2061,7 @@ msgstr "在选中节点下插入今日节点(_Y)"
 
 msgid ""
 "Insert a Node with Hierarchy Year/Month/Day for Today Under the Selected Node"
-msgstr "在选中节点后插入今日的年/月/日层级节点"
+msgstr "在选中节点下插入今日的年/月/日层级节点"
 
 msgid "Insert T_omorrow's Node Under Tree Root"
 msgstr "在根节点下插入明日节点(_O)"
@@ -2076,7 +2076,7 @@ msgstr "在选中节点后插入明日节点(_W)"
 msgid ""
 "Insert a Node with Hierarchy Year/Month/Day for Tomorrow Under the Selected "
 "Node"
-msgstr "在选中节点后插入明日的年/月/日层级节点"
+msgstr "在选中节点下插入明日的年/月/日层级节点"
 
 msgid "C_hange Node Properties..."
 msgstr "修改节点属性(_H)"
@@ -2273,7 +2273,7 @@ msgid "Toggle Show/Hide Terminal"
 msgstr "切换终端的显示或隐藏"
 
 msgid "Toggle Focus Terminal/Te_xt"
-msgstr "切换树/文本焦点(_x)"
+msgstr "切换终端/文本焦点(_x)"
 
 msgid "Toggle Focus Between Terminal and Text"
 msgstr "在终端和文本之间切换焦点"
@@ -2387,13 +2387,13 @@ msgid "From _Plain Text File"
 msgstr "来自纯文本文件(_P)"
 
 msgid "Add Node from a Plain Text File to the Current Tree"
-msgstr "将纯文本文件添加节点到当前树"
+msgstr "从纯文本文件向当前树添加节点"
 
 msgid "From _Folder of Plain Text Files"
 msgstr "来自纯文本文件夹(_F)"
 
 msgid "Add Nodes from a Folder of Plain Text Files to the Current Tree"
-msgstr "将纯文本文件夹添加节点到当前树"
+msgstr "从包含纯文本文件的文件夹向当前树添加节点"
 
 msgid "From _HTML File"
 msgstr "来自HTML文件(_H)"
@@ -2675,7 +2675,7 @@ msgid "D_ismiss Link"
 msgstr "取消链接(_D)"
 
 msgid "Dismiss the Link Associated to the Image"
-msgstr "忽略图片所关联的链接"
+msgstr "移除与图片关联的链接"
 
 msgid "Show/Hide _CherryTree"
 msgstr "显示/隐藏CherryTree(_C)"
@@ -2950,10 +2950,10 @@ msgid "Enable Spell Check"
 msgstr "启用拼写检查"
 
 msgid "Spell Check Language"
-msgstr "语言拼写检查"
+msgstr "拼写检查语言"
 
 msgid "Expand CodeBoxes Automatically"
-msgstr "代码框自适应"
+msgstr "自动展开代码框"
 
 msgid "CodeBoxes Have Toolbar"
 msgstr "在代码框中开启工具栏"
@@ -2998,7 +2998,7 @@ msgid "Text Color Foreground"
 msgstr "文本颜色前景"
 
 msgid "Text Color Background"
-msgstr "文本颜色背景"
+msgstr "文本背景色"
 
 msgid "Small"
 msgstr "小型的"
@@ -3007,7 +3007,7 @@ msgid "Scalable Tags"
 msgstr "可伸缩标签"
 
 msgid "Chars for Bulleted List"
-msgstr "列举式列表的字符"
+msgstr "项目符号列表的字符"
 
 msgid "Chars for Todo List"
 msgstr "待办事项列表的字符"
@@ -3076,7 +3076,7 @@ msgid "Timestamp Format"
 msgstr "时间戳格式"
 
 msgid "Horizontal Rule"
-msgstr "定义分割线"
+msgstr "水平分隔线"
 
 msgid "Chars to Select at Double Click"
 msgstr "双击选择的字符"
@@ -3094,13 +3094,13 @@ msgid "Text"
 msgstr "文字"
 
 msgid "Selection Background"
-msgstr "选择背景"
+msgstr "选区背景色"
 
 msgid "Table"
-msgstr "列表"
+msgstr "表格"
 
 msgid "Code"
-msgstr "编码"
+msgstr "代码"
 
 msgid "Style Schemes"
 msgstr "样式方案"

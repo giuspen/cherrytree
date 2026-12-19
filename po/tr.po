@@ -48,7 +48,7 @@ msgid "Tabs Replaced"
 msgstr "Sekmeler Değiştirildi"
 
 msgid "Lines Stripped"
-msgstr "Boş Satırlar"
+msgstr "Satırların Sonundaki Boşluklar Temizlendi"
 
 msgid "No Text is Selected."
 msgstr "Seçili Metin Yok."
@@ -314,7 +314,7 @@ msgid "The new parent can't be a descendant of a node to move."
 msgstr "Yeni üst düğüm, taşınacak bir düğümün alt düğümü olamaz."
 
 msgid "The new parent can't be the very node to move!"
-msgstr "Yeni üst not, taşınan çok not olamaz!"
+msgstr "Yeni üst not, taşınan notun kendisi olamaz!"
 
 msgid "The new parent can't be one of his children!"
 msgstr ""
@@ -428,7 +428,7 @@ msgid "Czech"
 msgstr "Çekçe"
 
 msgid "Dutch"
-msgstr "Hollanda"
+msgstr "Felemenkçe"
 
 msgid "Finnish"
 msgstr "Fince"
@@ -554,7 +554,7 @@ msgid "Sort the Bookmarks Ascending"
 msgstr "Yer İmlerini Alfabetik Sırala (A-Z)"
 
 msgid "Choose Storage Type"
-msgstr "Kayıt Türünü Seçin"
+msgstr "Depolama Türünü Seçin"
 
 msgid "Single SQLite File"
 msgstr "Tekli SQLite dosyası"
@@ -1107,7 +1107,7 @@ msgid "Index"
 msgstr "İçindekiler"
 
 msgid "Warning: One or More Images Were Reduced to Enter the Page!"
-msgstr "Uyarı: Girilen Sayfada Bir Ya da Daha Fazla Resim Değiştirildi!"
+msgstr "Uyarı: Sayfaya Sığdırmak İçin Bir veya Daha Fazla Resim Küçültüldü!"
 
 msgid "LaTeX rendering was blocked for security reasons"
 msgstr "LaTeX görüntüleme güvenlik nedeniyle engellendi"
@@ -1224,7 +1224,7 @@ msgid "Cannot Save: \"%s\" is Read-Only"
 msgstr "Kaydedilemiyor: \"%s\" salt okunur"
 
 msgid "The Document was Reloaded After External Update to CT* File."
-msgstr "Belge CT* Dosyasını Güncelledikten Sonra Tekrar Yüklendi."
+msgstr "CT* Dosyası Haricen Güncellendikten Sonra Belge Yeniden Yüklendi."
 
 msgid "Previous"
 msgstr "Önceki"
@@ -1273,7 +1273,7 @@ msgid "_Tree"
 msgstr "_Ağaç"
 
 msgid "Too_ls"
-msgstr "Araçlar"
+msgstr "Araçlar (_l)"
 
 msgid "_Search"
 msgstr "A_ra"
@@ -1327,7 +1327,7 @@ msgid "_Toggle Heading Property"
 msgstr "Başlık Özelliğini Değiştir"
 
 msgid "I_nsert"
-msgstr "Ekle"
+msgstr "Ekle (_n)"
 
 msgid "_Find"
 msgstr "Bul"
@@ -1378,7 +1378,7 @@ msgid "Save File and Vacuum"
 msgstr "Dosyayı  Kaydet ve Boşlukları Kaldır"
 
 msgid "Save _As..."
-msgstr "Farklı Kaydet..."
+msgstr "Farklı Kaydet... (_A)"
 
 msgid "Save File As"
 msgstr "Yeni Dosya Olarak  Kaydet"
@@ -1390,7 +1390,7 @@ msgid "Set up the Page for Printing"
 msgstr "Yazdırma İçin Sayfayı Ayarla"
 
 msgid "P_rint..."
-msgstr "Yazdır..."
+msgstr "Yazdır... (_r)"
 
 msgid "Print"
 msgstr "Yazdır"
@@ -1420,7 +1420,7 @@ msgid "Copy Document Path to Clipboard"
 msgstr "Belge Yolunu Panoya Kopyala"
 
 msgid "E_xit CherryTree"
-msgstr "CherryTreeyi Kapat"
+msgstr "CherryTreeyi Kapat (_x)"
 
 msgid "Exit from CherryTree"
 msgstr "CherryTreeden Çıkış"
@@ -1447,7 +1447,7 @@ msgid "Insert an Image"
 msgstr "Bir Resim Ekle"
 
 msgid "Insert Late_x..."
-msgstr "Latex Ekle..."
+msgstr "Latex Ekle... (_x)"
 
 msgid "Insert LatexBox"
 msgstr "Latex Kutusu Ekle"
@@ -1477,7 +1477,7 @@ msgid "Insert _Anchor..."
 msgstr "Çapa Metin Ekle..."
 
 msgid "Insert an Anchor"
-msgstr "Çapa Metin Ekle"
+msgstr "Çapa Ekle"
 
 msgid "Insert T_OC and Headers Collapsors..."
 msgstr "T_OC ve Başlık Daraltıcılarını Ekle..."
@@ -1486,7 +1486,7 @@ msgid "Insert Table of Contents and Headers Collapsors/Expanders"
 msgstr "İçindekiler Tablosu ve Başlık Daraltıcılar/Genişleticiler Ekle"
 
 msgid "Insert Timestam_p"
-msgstr "Zaman Ekle"
+msgstr "Zaman Ekle (_p)"
 
 msgid "Insert Timestamp"
 msgstr "Zaman Ekle"
@@ -1498,7 +1498,7 @@ msgid "Insert a Special Character"
 msgstr "Özel Karakter Ekle"
 
 msgid "Insert _Horizontal Rule"
-msgstr "Yatay Ayırıcı Çizgi Ekle"
+msgstr "Yatay Ayırıcı Çizgi Ekle (_H)"
 
 msgid "Insert Horizontal Rule"
 msgstr "Yatay Ayırıcı Çizgi Ekle"
@@ -1519,7 +1519,7 @@ msgid "_Toggle Case of Selection/Word"
 msgstr "Seçimin/Kelimenin Büyük/Küçük Harfini Diğerlerine Uydur"
 
 msgid "Toggle the Case of the Selection/the Underlying Word"
-msgstr "Seçimin/Kelimenin Büyük/Küçük Harfini Diğerlerine Uydur"
+msgstr "Seçimin/Altındaki Sözcüğün Büyük/Küçük Harf Durumunu Değiştir"
 
 msgid "Cu_t as Plain Text"
 msgstr "Düz Metin Olarak Kes"
@@ -1558,13 +1558,13 @@ msgid "Delete the Current Row/Selected Rows"
 msgstr "Aktif Satırı/Seçili Satırları Sil"
 
 msgid "_Duplicate Row"
-msgstr "Satırı Birebir Kopyala"
+msgstr "Satırı Birebir Kopyala (_D)"
 
 msgid "Duplicate the Current Row/Selection"
 msgstr "Aktif Satırı/Seçimi Birebir Kopyala"
 
 msgid "_Move Up Row"
-msgstr "Satırı Üste Taşı"
+msgstr "Satırı Üste Taşı (_M)"
 
 msgid "Move Up the Current Row/Selected Rows"
 msgstr "Aktif Satırı/Seçili Satırları Üste Taşı"
@@ -1576,7 +1576,7 @@ msgid "Move Down the Current Row/Selected Rows"
 msgstr "Aktif Satırı/Seçili Satırları Alta Taşı"
 
 msgid "C_ut Table"
-msgstr "Tabloyu Kes"
+msgstr "Tabloyu Kes (_u)"
 
 msgid "Cut the Selected Table"
 msgstr "Seçili Tabloyu Kes"
@@ -1612,7 +1612,7 @@ msgid "Copy a Table Column"
 msgstr "Bir Tablo Bir Sütununu Kopyala"
 
 msgid "_Paste Column"
-msgstr "Sütun Yapıştır"
+msgstr "Sütun Yapıştır (_P)"
 
 msgid "Paste a Table Column"
 msgstr "Bir Tablo Bir Sütununu Yapıştır"
@@ -1696,7 +1696,7 @@ msgid "Sort Rows As_cending"
 msgstr "Satırları Sırala (Z-A)"
 
 msgid "Sort all the Rows Ascending"
-msgstr "Tüm Satırları Sırala (Z-A)"
+msgstr "Tüm Satırları Artan Sırada Sırala (A-Z)"
 
 msgid "_Edit Table Properties..."
 msgstr "Tablo Özelliklerini Düzenle..."
@@ -1705,7 +1705,7 @@ msgid "Edit the Table Properties"
 msgstr "Tablo Özelliklerini Düzenle"
 
 msgid "_Table Export..."
-msgstr "Tabloyu Dışa Aktar..."
+msgstr "Tabloyu Dışa Aktar... (_T)"
 
 msgid "Export Table as CSV File"
 msgstr "Tabloyu CSV Dosyası Olarak Dışa Aktar"
@@ -1729,7 +1729,7 @@ msgid "Save the CodeBox Content To a Text File"
 msgstr "Kod Kutusunun İçeriğini Bir Metin Dosyası Olarak Kaydet"
 
 msgid "C_ut CodeBox"
-msgstr "Kod Kutusunu Kes"
+msgstr "Kod Kutusunu Kes (_u)"
 
 msgid "Cut the Selected CodeBox"
 msgstr "Seçili Kod Kutusunu Kes"
@@ -1804,7 +1804,7 @@ msgid "Remove the Formatting from the Selected Text"
 msgstr "Seçili Metnin Biçimlendirmesini Kaldır"
 
 msgid "Text _Color Foreground"
-msgstr "Yazı Rengi"
+msgstr "Yazı Rengi (_C)"
 
 msgid "Change the Color of the Selected Text Foreground"
 msgstr "Seçili Metnin Yazı Rengini Değiştir"
@@ -1834,7 +1834,7 @@ msgid "Toggle Underline Property of the Selected Text"
 msgstr "Seçili Metnin Altıçizili Ayarını Uyarla"
 
 msgid "Toggle Stri_kethrough Property"
-msgstr "Üzeriçizili Ayarı"
+msgstr "Üstü Çizili Özelliğini Aç/Kapat (_k)"
 
 msgid "Toggle Strikethrough Property of the Selected Text"
 msgstr "Seçili Metnin Üzeriçizili Ayarını Uyarla"
@@ -1876,7 +1876,7 @@ msgid "Toggle h6 Property of the Selected Text"
 msgstr "Seçili Metnin h6 Özelliğini Aç/Kapat"
 
 msgid "Toggle _Small Property"
-msgstr "Dipnot Metni Ayarı"
+msgstr "Küçük Yazı Özelliğini Aç/Kapat (_S)"
 
 msgid "Toggle Small Property of the Selected Text"
 msgstr "Seçili Metnin Küçük Boyut Özelliğini Aç/Kapat"
@@ -1924,7 +1924,7 @@ msgid "Justify Left the Current Paragraph"
 msgstr "Aktif Paragrafı Sola Hizala"
 
 msgid "Justify _Center"
-msgstr "Ortaya Hizala"
+msgstr "Ortaya Hizala (_C)"
 
 msgid "Justify Center the Current Paragraph"
 msgstr "Aktif Paragrafı Ortaya Hizala"
@@ -1993,7 +1993,7 @@ msgid "Replace Tabs with Spaces"
 msgstr "Sekmeleri Boşlukla Değiştir"
 
 msgid "_Command Palette..."
-msgstr "Komut Listesi..."
+msgstr "Komut Listesi... (_C)"
 
 msgid "Command Palette"
 msgstr "Komut Listesi"
@@ -2005,7 +2005,7 @@ msgid "Execute All Code in CodeBox or Node"
 msgstr "Kod Kutusunda veya Notta Bulunan Tüm Kodu Çalıştır"
 
 msgid "E_xecute Code Line or Selection"
-msgstr "Kod Satırını veya Seçimi Çalıştır"
+msgstr "Kod Satırını veya Seçimi Çalıştır (_x)"
 
 msgid "Execute Code from Current Line or Selected Text"
 msgstr "Aktif Satırdan veya Seçili Metinden Kodu Çalıştır"
@@ -2014,13 +2014,13 @@ msgid "Tree"
 msgstr "Ağaç"
 
 msgid "Go _Back"
-msgstr "Geri Git"
+msgstr "Geri Git (_B)"
 
 msgid "Go to the Previous Visited Node"
 msgstr "Önceki Bakılan Nota Git"
 
 msgid "Go _Forward"
-msgstr "Sonrakine Git"
+msgstr "Sonrakine Git (_F)"
 
 msgid "Go to the Next Visited Node"
 msgstr "Sonraki Bakılan Nota Git"
@@ -2050,7 +2050,7 @@ msgid "Duplicate the Selected Node and the Subnodes"
 msgstr "Seçili Notun Alt Notlarıyla Kopyasını Oluştur"
 
 msgid "_Create Shared Node"
-msgstr "Paylaşılan Not Oluştur"
+msgstr "Paylaşılan Not Oluştur (_C)"
 
 msgid "Create a New Node Sharing the Same Data of the Selected Node"
 msgstr "Seçilen Not İle Aynı Verileri Paylaşan Yeni Bir Not Oluştur"
@@ -2123,7 +2123,7 @@ msgid ""
 msgstr "Seçili Alt Notun Söz Dizim Kuralını Ana Notun Kuralından Alarak Kullan"
 
 msgid "_Handle Bookmarks..."
-msgstr "Yer İmlerini Düzenle..."
+msgstr "Yer İmlerini Düzenle... (_H)"
 
 msgid "Add to Boo_kmarks"
 msgstr "Yer İmlerine Ekle"
@@ -2138,7 +2138,7 @@ msgid "Remove the Current Node from the Bookmarks List"
 msgstr "Geçerli Notu Yer İmleri Listesinden Kaldır"
 
 msgid "E_xpand All Nodes"
-msgstr "Tüm Notları Genişlet"
+msgstr "Tüm Notları Genişlet (_x)"
 
 msgid "Expand All the Tree Nodes"
 msgstr "Tüm Ağaçlardaki Notları Genişlet"
@@ -2180,7 +2180,7 @@ msgid "Change the Selected Node's Parent"
 msgstr "Seçili Notun Üst Not Bağlantısını Değiştir"
 
 msgid "Sort Tree _Ascending"
-msgstr "Ağacı Sırala (A-Z)"
+msgstr "Ağacı Sırala (A-Z) (_A)"
 
 msgid "Sort the Tree Ascending"
 msgstr "Ağacı Alfabetik Sırala (A-Z)"
@@ -2201,10 +2201,10 @@ msgid "Sort Siblings D_escending"
 msgstr "Alt Notları Ters Sırala (Z-A)"
 
 msgid "Sort all the Siblings of the Selected Node Descending"
-msgstr "Seçili Notun Alt Notlarını Ters-Alfabetik Sırala (Z-A)"
+msgstr "Seçili Notun Tüm Kardeşlerini Azalan Sırada Sırala (Z-A)"
 
 msgid "De_lete Node"
-msgstr "Notu Sil"
+msgstr "Notu Sil (_l)"
 
 msgid "Delete the Selected Node"
 msgstr "Seçili Notu Sil"
@@ -2243,7 +2243,7 @@ msgid "Iterate the Last Find Operation"
 msgstr "Son Arama İşlemini Yinele"
 
 msgid "Find _Back"
-msgstr "Öncekini Bul"
+msgstr "Öncekini Bul (_B)"
 
 msgid "Iterate the Last Find Operation in Opposite Direction"
 msgstr "Karşıt Yönde Son Arama İşlemini Yinele"
@@ -2291,7 +2291,7 @@ msgid "Toggle Show/Hide Terminal"
 msgstr "Konsola Ait Göster/Gizle Ayarını Belirle"
 
 msgid "Toggle Focus Terminal/Te_xt"
-msgstr "Konsol/Yazıya İmleci Götür"
+msgstr "Terminal/Metin Odağını Değiştir (_x)"
 
 msgid "Toggle Focus Between Terminal and Text"
 msgstr "Konsol/Yazıya İmleci Götür"
@@ -2345,7 +2345,7 @@ msgid "Decrease the Size of the Toolbar Icons"
 msgstr "Araç Çubuğundaki Simgelerin Boyutunu Küçült"
 
 msgid "More Last _Visited Nodes on Node Name Header"
-msgstr "Not Adı Başlığındaki Son Ziyaret Edilen Notlar"
+msgstr "Not Adı Başlığında Daha Fazla Son Ziyaret Edilen Not (_V)"
 
 msgid "Increase the Number of Last Visited Nodes on Node Name Header"
 msgstr "Not Adı Başlığında Son Ziyaret Edilen Notların Sayısını Artırın"
@@ -2375,7 +2375,7 @@ msgid "Do Not Place the Menubar in the Titlebar"
 msgstr "Başlık Çubuğuna Menüyü Ekleme"
 
 msgid "Enable Menubar i_n Titlebar"
-msgstr "Başlık Çubuğunda Menüyü Aktif Et"
+msgstr "Başlık Çubuğunda Menüyü Aktif Et (_n)"
 
 msgid "Place the Menubar in the Titlebar"
 msgstr "Başlık Çubuğuna Menüyü Ekle"
@@ -2384,13 +2384,13 @@ msgid "Import"
 msgstr "İçe Aktar"
 
 msgid "From _CherryTree File"
-msgstr "CherryTree Dosyasından"
+msgstr "CherryTree Dosyasından (_C)"
 
 msgid "Add Nodes of a CherryTree File to the Current Tree"
 msgstr "Bir CherryTree Dosyasından Aktif CherryTree Dosyasına Not Ekle"
 
 msgid "From _CherryTree Folder"
-msgstr "CherryTree Klasöründen"
+msgstr "CherryTree Klasöründen (_C)"
 
 msgid "Add Nodes of a CherryTree Folder to the Current Tree"
 msgstr "Bir CherryTree Klasöründen Aktif Ağaca Not Ekle"
@@ -2402,10 +2402,10 @@ msgid "Add Nodes from an Indented List File to the Current Tree"
 msgstr "Girintili Liste Dosyasından Aktif Ağaca Not Ekle"
 
 msgid "From _Plain Text File"
-msgstr "Düz Metin Dosyasından"
+msgstr "Düz Metin Dosyasından (_P)"
 
 msgid "Add Node from a Plain Text File to the Current Tree"
-msgstr "Bir Düz Metin Dosyasından Aktif CherryTree Dosyasına Not Ekle"
+msgstr "Düz Metin Dosyasından Aktif Ağaca Not Ekle"
 
 msgid "From _Folder of Plain Text Files"
 msgstr "Düz Metin Dosyalarının Klasöründen"
@@ -2435,7 +2435,7 @@ msgid "From _Folder of Markdown Files"
 msgstr "Markdown Dosyalarının Klasöründen"
 
 msgid "Add Nodes from a Folder of Markdown Files to the Current Tree"
-msgstr "Markdown Dosyalarının Klasöründen Aktif Ağaca Bir Not Ekle"
+msgstr "Markdown Dosyalarının Klasöründen Aktif Ağaca Notları Ekle"
 
 msgid "From _Gnote Folder"
 msgstr "Gnote Yazılımının Klasöründen Not Ekle"
@@ -2456,7 +2456,7 @@ msgid "Add Nodes of a Leo File to the Current Tree"
 msgstr "Leo Yazılımının Dosyasından Aktif Ağaca Not Ekle"
 
 msgid "From _Mempad File"
-msgstr "Mempad Dosyasından Ekle"
+msgstr "Mempad Dosyasından Ekle (_M)"
 
 msgid "Add Nodes of a Mempad File to the Current Tree"
 msgstr "Mempad Dosyasından Aktif Ağaca Not Ekle"
@@ -2486,7 +2486,7 @@ msgid "Add Nodes of a Treepad Lite File to the Current Tree"
 msgstr "Treepad Lite Dosyasından Etkin Ağaca Notları Ekle"
 
 msgid "From _Zim Folder"
-msgstr "Zim  Yazılımının Klasöründen Not Ekle"
+msgstr "Zim  Yazılımının Klasöründen Not Ekle (_Z)"
 
 msgid "Add Nodes of a Zim Folder to the Current Tree"
 msgstr "Zim   Yazılımının Klasöründen Aktif Ağaca Not Ekle"
@@ -2534,7 +2534,7 @@ msgid "Visit CherryTree's Website"
 msgstr "CherryTree'nin Sitesine Git"
 
 msgid "_Source Code"
-msgstr "Kaynak Kodu"
+msgstr "Kaynak Kodu (_S)"
 
 msgid "Browse CherryTree's Source Code Online"
 msgstr "CherryTree'nin Kaynak Koduna Çevrimiçi Gözat"
@@ -2543,7 +2543,7 @@ msgid "_Report a Bug"
 msgstr "Bir Hata Bildir"
 
 msgid "Report a Bug in CherryTree"
-msgstr "CherryTree'de Bir Hata Bildir Dışa Aktar"
+msgstr "CherryTree'de Bir Hata Bildir"
 
 msgid "_Donate"
 msgstr "_Bağış Yap"
@@ -2558,7 +2558,7 @@ msgid "CherryTree's Online Manual"
 msgstr "CherryTree'nin Çevrimiçi Yardım Dosyası"
 
 msgid "_About"
-msgstr "Hakkında"
+msgstr "Hakkında (_A)"
 
 msgid "_Open Preferences Directory"
 msgstr "Seçenek_ler Klasörünü Aç"
@@ -2567,7 +2567,7 @@ msgid "Open the Directory with Preferences Files"
 msgstr "Seçenek Dosyalarının Klasörünü Aç"
 
 msgid "C_ut Anchor"
-msgstr "Çapa Metni Kes"
+msgstr "Çapa Metni Kes (_u)"
 
 msgid "Cut the Selected Anchor"
 msgstr "Seçili Çapa Metni Kes"
@@ -2588,7 +2588,7 @@ msgid "Edit _Anchor..."
 msgstr "Çapa Metni Düzenle..."
 
 msgid "Edit the Underlying Anchor"
-msgstr "Altı Çizili Çapa Metni Düzenle"
+msgstr "Altındaki Çapayı Düzenle"
 
 msgid "Copy Anchor Link"
 msgstr "Çapa Linki Kopyala"
@@ -2630,7 +2630,7 @@ msgid "Save the Selected LatexBox as a PNG file"
 msgstr "Seçili Latex Kutusunu PNG Olarak Kaydet"
 
 msgid "_Edit LatexBox..."
-msgstr "Latex Kutusunu Düzenle..."
+msgstr "Latex Kutusunu Düzenle... (_E)"
 
 msgid "Edit the Selected LatexBox"
 msgstr "Seçili Latex Kutusunu Düzenle"
@@ -2648,7 +2648,7 @@ msgid "Copy the Selected LatexBox"
 msgstr "Seçili Latex Kutusunu Kopyala"
 
 msgid "_Delete LatexBox"
-msgstr "Latex Kutusunu Sil"
+msgstr "Latex Kutusunu Sil (_D)"
 
 msgid "Delete the Selected LatexBox"
 msgstr "Seçili Latex Kutusunu Sil"
@@ -2684,7 +2684,7 @@ msgid "Delete the Selected Image"
 msgstr "Seçili Resmi Sil"
 
 msgid "Edit _Link..."
-msgstr "Link Düzenle..."
+msgstr "Link Düzenle... (_L)"
 
 msgid "Edit the Link Associated to the Image"
 msgstr "Resimle Bağlantılı Linki Düzenle"
@@ -2798,7 +2798,7 @@ msgid "Scrollbar Slider Minimum Size (0 = System Default)"
 msgstr "Kaydırma Çubuğu Minimum Boyutu (0 = Sistem Varsayılanı)"
 
 msgid "Scrollbar Overlays Text Editor"
-msgstr "Kaydırma Çubuğu Kaplamaları Metin Düzenleyicisi"
+msgstr "Kaydırma Çubuğu Metin Düzenleyicisinin Üzerini Kaplıyor"
 
 msgid "System Default"
 msgstr "Sistem Varsayılanı"
@@ -2843,7 +2843,7 @@ msgid "Underline Links"
 msgstr "Altı Çizili Linkler"
 
 msgid "Use Relative Paths for Files And Folders"
-msgstr "Klasör ve Dosyalar İçin Göreceli Bağlantılar"
+msgstr "Dosya ve Klasörler İçin Göreceli Yolları Kullan"
 
 msgid "Anchor Size"
 msgstr "Çapa Boyutu"
@@ -3184,7 +3184,7 @@ msgid "Collapse all Nodes"
 msgstr "Tüm Notları Daralt"
 
 msgid "Nodes in Bookmarks Always Visible"
-msgstr "Yer İmlerindeki Notların Simgeleri Her Zaman Gizli"
+msgstr "Yer İmlerindeki Notlar Her Zaman Görünür"
 
 msgid "Nodes Status at Startup"
 msgstr "Başlangıçta Notların Durumu"

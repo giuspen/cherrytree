@@ -48,7 +48,7 @@ msgid "Tabs Replaced"
 msgstr "Zamjeni tabove"
 
 msgid "Lines Stripped"
-msgstr "Skraćene linije"
+msgstr "Linije očišćene od završnih razmaka"
 
 msgid "No Text is Selected."
 msgstr "Nije odabran nikakav tekst."
@@ -933,7 +933,7 @@ msgid "Close"
 msgstr "Zatvori"
 
 msgid "Find Previous"
-msgstr "Traži predhodno"
+msgstr "Pronađi prethodno"
 
 msgid "Find Next"
 msgstr "Traži sljedeće"
@@ -1232,7 +1232,7 @@ msgid "Cannot Save: \"%s\" is Read-Only"
 msgstr "Nije moguće spremiti: \"%s\" je samo za čitanje"
 
 msgid "The Document was Reloaded After External Update to CT* File."
-msgstr "Dokument je ponovo učitan nakon vanjskog ažuriranja u datoteku CT *."
+msgstr "Dokument je ponovo učitan nakon vanjske izmjene datoteke CT*."
 
 msgid "Previous"
 msgstr "Prethodni"
@@ -1248,7 +1248,7 @@ msgid "Copy Selection or All"
 msgstr "Kopiraj odabir ili sve"
 
 msgid "Paste"
-msgstr "Zaljepi"
+msgstr "Zalijepi"
 
 msgid "Menu"
 msgstr "Izbornik"
@@ -1281,7 +1281,7 @@ msgid "_Tree"
 msgstr "_Stablo"
 
 msgid "Too_ls"
-msgstr "Isto_Je"
+msgstr "_Alati"
 
 msgid "_Search"
 msgstr "_Pretraži"
@@ -1527,7 +1527,7 @@ msgid "_Toggle Case of Selection/Word"
 msgstr "_Uključi označeno/Riječ"
 
 msgid "Toggle the Case of the Selection/the Underlying Word"
-msgstr "Uključi označeno/temeljnu riječ"
+msgstr "Promijeni velika/mala slova u odabiru/riječi ispod kursora"
 
 msgid "Cu_t as Plain Text"
 msgstr "Iz_reži kao običan tekst"
@@ -1581,7 +1581,7 @@ msgid "Mo_ve Down Row"
 msgstr "Po_makni redak dolje"
 
 msgid "Move Down the Current Row/Selected Rows"
-msgstr "Pomaknite se dolje do trenutnog retka/označenih redaka"
+msgstr "Pomaknite trenutni/označene retke prema dolje"
 
 msgid "C_ut Table"
 msgstr "I_zreži tablicu"
@@ -1704,7 +1704,7 @@ msgid "Sort Rows As_cending"
 msgstr "Sortiraj redove uz_lazno"
 
 msgid "Sort all the Rows Ascending"
-msgstr "Sortirajsve redove uzlazno"
+msgstr "Sortiraj sve redove uzlazno"
 
 msgid "_Edit Table Properties..."
 msgstr "_Uredi postavke tablice..."
@@ -1842,7 +1842,7 @@ msgid "Toggle Underline Property of the Selected Text"
 msgstr "Uključi/isključi podcrtavanje odabranog teksta"
 
 msgid "Toggle Stri_kethrough Property"
-msgstr "Uključivanje pre_crtavanje"
+msgstr "Uključi/isključi precrtavanje"
 
 msgid "Toggle Strikethrough Property of the Selected Text"
 msgstr "Uključi/isključi precrtavanje nad odabranim tekstom"
@@ -1923,7 +1923,7 @@ msgid "Set/Unset _To-Do List"
 msgstr "Postavi/Poništi _To-Do listu"
 
 msgid "Set/Unset the Current Paragraph/Selection as a To-Do List"
-msgstr "Postavi/Poništi trenutni odlomak/odabrani tekst kao kao To-Do listu"
+msgstr "Postavi/Poništi trenutni odlomak/odabrani tekst kao To-Do listu"
 
 msgid "Justify _Left"
 msgstr "Obostrano poravnaj _lijevo"
@@ -1932,7 +1932,7 @@ msgid "Justify Left the Current Paragraph"
 msgstr "Poravnaj lijevo trenutni odlomak"
 
 msgid "Justify _Center"
-msgstr "Obostrano poravnaj_Centar"
+msgstr "Poravnaj _po sredini"
 
 msgid "Justify Center the Current Paragraph"
 msgstr "Poravnaj u sredinu trenutni odlomak"
@@ -2013,7 +2013,7 @@ msgid "Execute All Code in CodeBox or Node"
 msgstr "Izvrši sav kod u CodeBox-u ili čvoru"
 
 msgid "E_xecute Code Line or Selection"
-msgstr "I_zvrši liniju koda ili odjeljak koda"
+msgstr "I_zvrši liniju koda ili odabrani tekst"
 
 msgid "Execute Code from Current Line or Selected Text"
 msgstr "Izvrši kod iz trenutne linije ili odabranog teksta"
@@ -2089,7 +2089,7 @@ msgstr "Umetnite današnj_i čvor ispod odabranog čvora"
 msgid ""
 "Insert a Node with Hierarchy Year/Month/Day for Today Under the Selected Node"
 msgstr ""
-"Umetnite čvor s hijerarhijom Godina/Mjesec/Dan za danas u odabrani čvor"
+"Umetnite čvor s hijerarhijom Godina/Mjesec/Dan za danas ispod odabranog čvora"
 
 msgid "Insert T_omorrow's Node Under Tree Root"
 msgstr "Umetnite _sutrašnji čvor u korijen stabla"
@@ -2215,7 +2215,7 @@ msgid "Sort Siblings D_escending"
 msgstr "Poredaj srodne čvorove _silazno"
 
 msgid "Sort all the Siblings of the Selected Node Descending"
-msgstr "Poredaj sve childove odabranog čvora silazno"
+msgstr "Poredaj sve čvorove iste razine kao odabrani čvor silazno"
 
 msgid "De_lete Node"
 msgstr "Iz_briši Čvor"
@@ -2296,7 +2296,7 @@ msgid "Show/Hide _Tree Explorer"
 msgstr "Prikaži/sakrij _preglednik stabla"
 
 msgid "Toggle Show/Hide Tree"
-msgstr "Prikaži/sakrij gumb za prikaz/sakrivanje stabla"
+msgstr "Prikaži/sakrij stablo"
 
 msgid "Show/Hide Te_rminal"
 msgstr "Prikaži/Sakrij Te_rminal"
@@ -2305,7 +2305,7 @@ msgid "Toggle Show/Hide Terminal"
 msgstr "Prikaži/sakrij gumb za prikaz/sakrivanje terminala"
 
 msgid "Toggle Focus Terminal/Te_xt"
-msgstr "Prikaži/sakrij gumb za prebacivanje _fokusa između terminala/teksta"
+msgstr "Prebaci fokus između terminala i _teksta"
 
 msgid "Toggle Focus Between Terminal and Text"
 msgstr "Prebacivanje fokusa između terminala i teksta"
@@ -2332,7 +2332,7 @@ msgid "Show/Hide _Lines Node Parent to Children"
 msgstr "Prikaži/sakrij _linije čvorova od parenta do childa"
 
 msgid "Toggle Show/Hide Lines Between Node Parent and Children"
-msgstr "Prikaži/sakrij linije između parent čvora i childern čvorova"
+msgstr "Prikaži/sakrij linije između nadređenog čvora i podređenih čvorova"
 
 msgid "Show/Hide Node Name _Header"
 msgstr "Prikaži/sakrij _zaglavlje s imenom čvora"
@@ -2404,7 +2404,7 @@ msgid "Add Nodes of a CherryTree File to the Current Tree"
 msgstr "Dodajte čvorove iz CherryTree datoteke u trenutno stablo"
 
 msgid "From _CherryTree Folder"
-msgstr "Iz _CherryTree datoteke"
+msgstr "Iz _CherryTree mape"
 
 msgid "Add Nodes of a CherryTree Folder to the Current Tree"
 msgstr "Dodajte čvorove iz CherryTree direktorija u trenutno stablo"
@@ -2546,7 +2546,7 @@ msgid "_Website"
 msgstr "_Web stranica"
 
 msgid "Visit CherryTree's Website"
-msgstr "CherryTree web stranica"
+msgstr "Posjetite web-stranicu CherryTreeja"
 
 msgid "_Source Code"
 msgstr "_Izvorni kod"
@@ -2814,7 +2814,7 @@ msgstr ""
 "Minimalna veličina klizača trake za pomicanje (0 = zadana postavka sustava)"
 
 msgid "Scrollbar Overlays Text Editor"
-msgstr "Uređivač teksta s trakom za pomicanje"
+msgstr "Traka za pomicanje prekriva uređivač teksta"
 
 msgid "System Default"
 msgstr "Defaultne postavke"
@@ -2993,7 +2993,7 @@ msgid "CodeBoxes Have Toolbar"
 msgstr "CodeBoxes imaju alatnu traku"
 
 msgid "Threshold Number of Table Cells for Lightweight Interface"
-msgstr "Threshold broja ćelija tablice za lagano sučelje"
+msgstr "Granični broj ćelija tablice za jednostavno sučelje"
 
 msgid "Embedded File Icon Size"
 msgstr "Veličina ikone umetnute datoteke"

@@ -48,7 +48,7 @@ msgid "Tabs Replaced"
 msgstr "Tabulaciones reemplazadas"
 
 msgid "Lines Stripped"
-msgstr "Líneas rayadas"
+msgstr "Líneas con espacios en blanco finales eliminados"
 
 msgid "No Text is Selected."
 msgstr "No hay texto seleccionado."
@@ -323,7 +323,7 @@ msgstr "¡El nuevo padre no puede ser uno de sus hijos!"
 
 #, c-format
 msgid "%s Nodes Properties Changed"
-msgstr "%s Propiedades de nodo cambiadas"
+msgstr "Se cambiaron las propiedades de %s nodos"
 
 msgid "Multiple selected nodes must have the same parent."
 msgstr "Varios nodos seleccionados deben tener el mismo nodo padre."
@@ -461,7 +461,7 @@ msgid "Kazakh"
 msgstr "Kazajo"
 
 msgid "Kazakh (Latin)"
-msgstr "Kazajo"
+msgstr "Kazajo (alfabeto latino)"
 
 msgid "Korean"
 msgstr "Coreano"
@@ -563,13 +563,13 @@ msgid "Single SQLite File"
 msgstr "Archivo de SQLite"
 
 msgid "Single SQLite File, 7-zip Encrypted and Password Protected"
-msgstr "Archivo de SQLite, Encriptado y Protegido con clave en 7-zip"
+msgstr "Archivo SQLite único, cifrado con 7-Zip y protegido con contraseña"
 
 msgid "Single XML File"
 msgstr "Archivo tipo XML"
 
 msgid "Single XML File, 7-zip Encrypted and Password Protected"
-msgstr "Archivo tipo XML, Encriptado y Protegido con clave en 7-zip"
+msgstr "Archivo XML único, cifrado con 7-Zip y protegido con contraseña"
 
 msgid "Multiple Files in Hierarchical Folder Structure"
 msgstr "Multiples archivos en Estructura Jerarquica de Carpetas"
@@ -885,7 +885,7 @@ msgid "Only Selected Node and Subnodes"
 msgstr "Sólo Nodo y Subnodos Seleccionados"
 
 msgid "Show Iterated Find/Replace Dialog"
-msgstr "Mostrar diálogo de reemplazar"
+msgstr "Mostrar diálogo de búsqueda/reemplazo iterativo"
 
 msgid "Search options"
 msgstr "Opciones de búsqueda"
@@ -894,8 +894,8 @@ msgid ""
 "The Replace field is empty: all found occurrences will be erased.\n"
 "Do you want to continue?"
 msgstr ""
-"El campo a remplazar está en blanco: todas las ocurrencias serán borradas\n"
-"Desea Continuar?"
+"El campo de reemplazo está vacío: se borrarán todas las coincidencias.\n"
+"¿Desea continuar?"
 
 msgid ""
 "At least one node was skipped because of exclusions set in the node "
@@ -1350,7 +1350,7 @@ msgid "Ro_w"
 msgstr "F_ila"
 
 msgid "_Table"
-msgstr "Tabla"
+msgstr "Tab_la"
 
 msgid "_CodeBox"
 msgstr "Caja de Código"
@@ -1458,10 +1458,10 @@ msgid "Insert an Image"
 msgstr "Inserta una imagen"
 
 msgid "Insert Late_x..."
-msgstr "Insertar Código LaTex."
+msgstr "Insertar Ca_jaLatex..."
 
 msgid "Insert LatexBox"
-msgstr "Inserta CódigoLateX"
+msgstr "Insertar CajaLatex"
 
 msgid "Insert _Table..."
 msgstr "Insertar _tabla."
@@ -1494,10 +1494,10 @@ msgid "Insert T_OC and Headers Collapsors..."
 msgstr "Inserte T_OC y Colapsadores de Encabezados."
 
 msgid "Insert Table of Contents and Headers Collapsors/Expanders"
-msgstr "Inserte Table de Contenidos y Colapsadores de Encabezados/ Expansores"
+msgstr "Insertar tabla de contenidos y controles para contraer/expandir encabezados"
 
 msgid "Insert Timestam_p"
-msgstr "Insertar Fecha/Hora"
+msgstr "Insertar _Fecha/Hora"
 
 msgid "Insert Timestamp"
 msgstr "Insertar Fecha/Hora"
@@ -1584,7 +1584,7 @@ msgid "Mo_ve Down Row"
 msgstr "Mover fila a_bajo"
 
 msgid "Move Down the Current Row/Selected Rows"
-msgstr "Mover fila(s) seleccionada(s)_bajo"
+msgstr "Mover la fila actual/las filas seleccionadas hacia a_bajo"
 
 msgid "C_ut Table"
 msgstr "Cor_tar tabla"
@@ -1716,7 +1716,7 @@ msgid "Edit the Table Properties"
 msgstr "Editar las propiedades de la tabla"
 
 msgid "_Table Export..."
-msgstr "Exportar tabla."
+msgstr "E_xportar tabla..."
 
 msgid "Export Table as CSV File"
 msgstr "Exportar tabla como archivo CSV"
@@ -1934,7 +1934,7 @@ msgid "Set/Unset _To-Do List"
 msgstr "Activar/Desactivar lista de _Tareas"
 
 msgid "Set/Unset the Current Paragraph/Selection as a To-Do List"
-msgstr "Marcar/Desmarcar párrafo actual como una lista de Tareas"
+msgstr "Marcar/desmarcar el párrafo o la selección actual como lista de tareas"
 
 msgid "Justify _Left"
 msgstr "Alinear a la _izquierda"
@@ -2012,7 +2012,7 @@ msgid "Replace Tabs with Spaces"
 msgstr "Reemplazar Tabulaciones con Espacios"
 
 msgid "_Command Palette..."
-msgstr "Paleta de comandos."
+msgstr "Paleta de _comandos..."
 
 msgid "Command Palette"
 msgstr "Paleta de comandos"
@@ -2024,7 +2024,7 @@ msgid "Execute All Code in CodeBox or Node"
 msgstr "Ejecutar todo el código de la caja de código o del nodo"
 
 msgid "E_xecute Code Line or Selection"
-msgstr "Ejecutar Linea de Código o Selección"
+msgstr "_Ejecutar línea de código o selección"
 
 msgid "Execute Code from Current Line or Selected Text"
 msgstr "Ejecutar Código de Linea Actual o Texto Seleccionado"
@@ -2164,7 +2164,7 @@ msgid "Remove the Current Node from the Bookmarks List"
 msgstr "Eliminar actual nodo de la lista de marcadores"
 
 msgid "E_xpand All Nodes"
-msgstr "Expandir todos los nodos"
+msgstr "E_xpandir todos los nodos"
 
 msgid "Expand All the Tree Nodes"
 msgstr "Expandir todos los nodos del árbol"
@@ -2239,7 +2239,7 @@ msgid "Find/Replace"
 msgstr "Buscar/Reemplazar"
 
 msgid "_Quick Node Selection..."
-msgstr "Seleccion Rápida de Nodos..."
+msgstr "_Selección rápida de nodos..."
 
 msgid "Quick Node Selection"
 msgstr "Rápida selección de Nodo"
@@ -2373,7 +2373,7 @@ msgid "Decrease the Size of the Toolbar Icons"
 msgstr "Reducir el tamaño de los iconos de la barra de herramientas"
 
 msgid "More Last _Visited Nodes on Node Name Header"
-msgstr "Mas Últimos_Nodos Visitados en Encabezado de Nombre de Nodo"
+msgstr "Más nodos _visitados recientemente en el encabezado del nombre del nodo"
 
 msgid "Increase the Number of Last Visited Nodes on Node Name Header"
 msgstr ""
@@ -2433,10 +2433,10 @@ msgid "Add Nodes from an Indented List File to the Current Tree"
 msgstr "Añadir nodos desde Lista de Archivo indentado al árbol actual"
 
 msgid "From _Plain Text File"
-msgstr "Desde archivo de texto sin formato"
+msgstr "Desde archivo de texto _sin formato"
 
 msgid "Add Node from a Plain Text File to the Current Tree"
-msgstr "Añadir nodos de un archivo de texto sin formato al árbol actual"
+msgstr "Añadir un nodo de un archivo de texto sin formato al árbol actual"
 
 msgid "From _Folder of Plain Text Files"
 msgstr "Desde carpe_ta con archivos de texto sin formato"
@@ -2567,7 +2567,7 @@ msgid "Visit CherryTree's Website"
 msgstr "Visitar Sitio web de CherryTree"
 
 msgid "_Source Code"
-msgstr "Código Fuente"
+msgstr "Código _fuente"
 
 msgid "Browse CherryTree's Source Code Online"
 msgstr "Revisar en-linea Código Fuente de CherryTree"
@@ -2663,7 +2663,7 @@ msgid "Save the Selected LatexBox as a PNG file"
 msgstr "Guardar la CajaLatex seleccionada como archivo PNG"
 
 msgid "_Edit LatexBox..."
-msgstr "Editar CajaLatex."
+msgstr "Editar CajaLate_x..."
 
 msgid "Edit the Selected LatexBox"
 msgstr "Editar CajaLatex seleccionada"
@@ -2792,7 +2792,7 @@ msgid "Monospace"
 msgstr "Monoespaciado"
 
 msgid "Code Font"
-msgstr "Código fuente"
+msgstr "Tipografía para el código"
 
 msgid "Terminal Font"
 msgstr "Tipo para Terminal"
@@ -3003,7 +3003,7 @@ msgid "Enable Spell Check"
 msgstr "Activar corrector ortográfico"
 
 msgid "Spell Check Language"
-msgstr "Comprobar ortografía del lenguaje"
+msgstr "Idioma de corrección ortográfica"
 
 msgid "Expand CodeBoxes Automatically"
 msgstr "Expandir Caja de Código automáticamente"
@@ -3175,7 +3175,7 @@ msgid "Current Line Background"
 msgstr "Fondo de la línea activa"
 
 msgid "Line Numbers Foreground"
-msgstr "Fondo de números de línea"
+msgstr "Color de primer plano de los números de línea"
 
 msgid "Line Numbers Background"
 msgstr "Fondo de números de línea"
@@ -3256,7 +3256,7 @@ msgid "Enter Password for %s"
 msgstr "Introduce la contraseña para %s"
 
 msgid "Failed integrity check of the saved document. Try File-->Save As"
-msgstr "Fallo en Integridad del documento a Guardar. Intente -->Guardar Como"
+msgstr "Error en la comprobación de integridad del documento guardado. Intente Archivo → Guardar como"
 
 msgid "Failed to encrypt the file"
 msgstr "Fallo al encriptar archivo"

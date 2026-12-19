@@ -52,7 +52,7 @@ msgid "Tabs Replaced"
 msgstr "Табуляцію замінено"
 
 msgid "Lines Stripped"
-msgstr "Очищені рядки"
+msgstr "Рядки з видаленими кінцевими пробілами"
 
 msgid "No Text is Selected."
 msgstr "Текст не виділено."
@@ -316,7 +316,7 @@ msgstr ""
 "Нова батьківська гілка не може бути дочірньою для гілки, що переміщується."
 
 msgid "The new parent can't be the very node to move!"
-msgstr "Нову батьківську гілку неможливо пересунути!"
+msgstr "Нова батьківська гілка не може бути тією самою гілкою, яку потрібно перемістити!"
 
 msgid "The new parent can't be one of his children!"
 msgstr "Нова батьківська гілка не може бути дочірньою!"
@@ -363,13 +363,13 @@ msgid "Anchor name to scroll to in node"
 msgstr "Назва якоря, до якого прокрутити у гілці"
 
 msgid "Export to HTML at specified directory path"
-msgstr "Експорт в HTML в існуючий каталог"
+msgstr "Експорт у HTML за вказаним шляхом"
 
 msgid "Export to Text at specified directory path"
-msgstr "Експорт в TXT в існуючий каталог"
+msgstr "Експорт у TXT за вказаним шляхом"
 
 msgid "Export to PDF at specified directory path"
-msgstr "Експорт в PDF в існуючий каталог"
+msgstr "Експорт у PDF за вказаним шляхом"
 
 msgid "Overwrite if export path already exists"
 msgstr "Перезаписати, якщо файл існує"
@@ -558,13 +558,13 @@ msgid "Single SQLite File"
 msgstr "Один SQLite файл"
 
 msgid "Single SQLite File, 7-zip Encrypted and Password Protected"
-msgstr "Одинарний SQLite файл, зашифрований та захищений паролем"
+msgstr "Одинарний файл SQLite, зашифрований у форматі 7-Zip та захищений паролем"
 
 msgid "Single XML File"
 msgstr "Один XML файл"
 
 msgid "Single XML File, 7-zip Encrypted and Password Protected"
-msgstr "Одинарний XML файл, зашифрований та захищений паролем"
+msgstr "Одинарний XML-файл, зашифрований у форматі 7-Zip та захищений паролем"
 
 msgid "Multiple Files in Hierarchical Folder Structure"
 msgstr "Множинні файли в ієрархічній файловій структурі"
@@ -598,7 +598,7 @@ msgid "The Password Fields Must be Filled."
 msgstr "Пароль повинен бути уведений."
 
 msgid "The Two Inserted Passwords Do Not Match."
-msgstr "Уведені паролі не співпадають."
+msgstr "Введені паролі не збігаються."
 
 msgid "Warning"
 msgstr "Попередження"
@@ -836,7 +836,7 @@ msgid "Start Word"
 msgstr "Початок слова"
 
 msgid "More Words, Exact Match"
-msgstr "Декілька слів, точна співпадання"
+msgstr "Декілька слів, точний збіг"
 
 msgid "More Words, Disregard Order"
 msgstr "Декілька слів, ігнорувати порядок"
@@ -930,7 +930,7 @@ msgid "Close"
 msgstr "Закрити"
 
 msgid "Find Previous"
-msgstr "Найти попередній"
+msgstr "Знайти попереднє"
 
 msgid "Find Next"
 msgstr "Найти наступний"
@@ -981,16 +981,16 @@ msgid "Save To Folder"
 msgstr "Зберегти в папку"
 
 msgid "To WebSite"
-msgstr "Вебсайт"
+msgstr "На вебсайт"
 
 msgid "To File"
 msgstr "Файл"
 
 msgid "To Folder"
-msgstr "Каталог"
+msgstr "До папки"
 
 msgid "To Node"
-msgstr "Гілка"
+msgstr "До гілки"
 
 msgid "Anchor Name (optional)"
 msgstr "Назва якоря (за бажанням)"
@@ -1087,7 +1087,7 @@ msgid "All the Tree"
 msgstr "Усе дерево"
 
 msgid "Include Node Name"
-msgstr "Друкувати назву гілки"
+msgstr "Включити назву гілки"
 
 msgid "Links Tree in Every Page"
 msgstr "Дерево посилань на кожній сторінці"
@@ -1111,7 +1111,7 @@ msgid "Index"
 msgstr "Зміст"
 
 msgid "Warning: One or More Images Were Reduced to Enter the Page!"
-msgstr "Попередження: зображення були зменшені!"
+msgstr "Попередження: одне або кілька зображень зменшено, щоб умістити їх на сторінці!"
 
 msgid "LaTeX rendering was blocked for security reasons"
 msgstr "Відтворення LaTeX заблоковано з міркувань безпеки"
@@ -1488,13 +1488,13 @@ msgid "Insert T_OC and Headers Collapsors..."
 msgstr "Вставити таблицю змісту і заголовки колапсори..."
 
 msgid "Insert Table of Contents and Headers Collapsors/Expanders"
-msgstr "Вставити таблицю змісту і заголовки колапсори/еспандери"
+msgstr "Вставити зміст і елементи керування згортанням/розгортанням заголовків"
 
 msgid "Insert Timestam_p"
-msgstr "Вставити дату"
+msgstr "Вставити часову позначку"
 
 msgid "Insert Timestamp"
-msgstr "Вставити дату"
+msgstr "Вставити часову позначку"
 
 msgid "Insert _Special Character..."
 msgstr "Вставити символ..."
@@ -1503,10 +1503,10 @@ msgid "Insert a Special Character"
 msgstr "Вставити спеціальний символ"
 
 msgid "Insert _Horizontal Rule"
-msgstr "Bставити горизонтальну лінію"
+msgstr "Вставити горизонтальну лінію"
 
 msgid "Insert Horizontal Rule"
-msgstr "Bставити горизонтальну лінію"
+msgstr "Вставити горизонтальну лінію"
 
 msgid "_Lower Case of Selection/Word"
 msgstr "Нижній регістр"
@@ -1524,7 +1524,7 @@ msgid "_Toggle Case of Selection/Word"
 msgstr "Перемкнути регістр символів"
 
 msgid "Toggle the Case of the Selection/the Underlying Word"
-msgstr "Перемкнути регістр символів виділеного тексту"
+msgstr "Перемкнути регістр виділеного тексту або слова під курсором"
 
 msgid "Cu_t as Plain Text"
 msgstr "Вирізати як звичайний текст"
@@ -1968,7 +1968,7 @@ msgid "_Collapse TOC Headers"
 msgstr "Згорнути таблицю змісту заголовку"
 
 msgid "Collapse TOC Headers"
-msgstr "Згорнути таблицю змісту заголовку"
+msgstr "Згорнути заголовки, включені до змісту"
 
 msgid "Tools"
 msgstr "Інструменти"
@@ -2070,24 +2070,21 @@ msgid "_Paste Node and Subnodes"
 msgstr "Вставити гілку з дочірніми гілками"
 
 msgid "Paste the Copied Node and Subnodes"
-msgstr "Вставити гілка з дочірніми гілками"
+msgstr "Вставити гілку з дочірніми гілками"
 
 msgid "Insert _Today's Node Under Tree Root"
 msgstr "Вставити сьогоднішню гілку під дерево"
 
 msgid ""
 "Insert a Node with Hierarchy Year/Month/Day for Today Under the Tree Root"
-msgstr ""
-"Вставити гілку з ієрархією Рік/Місяць/День для сьогоднішнього дня під дерево"
+msgstr "Вставити гілку з ієрархією Рік/Місяць/День на сьогодні під корінь дерева"
 
 msgid "Insert Toda_y's Node Under Selected Node"
 msgstr "Вставити сьогоднішню гілку під виділену гілку"
 
 msgid ""
 "Insert a Node with Hierarchy Year/Month/Day for Today Under the Selected Node"
-msgstr ""
-"Вставити гілку з ієрархією Рік/Місяць/День для сьогоднішнього дня під "
-"виділену гілку"
+msgstr "Вставити гілку з ієрархією Рік/Місяць/День на сьогодні під виділену гілку"
 
 msgid "Insert T_omorrow's Node Under Tree Root"
 msgstr "Вставити завтрашню гілку під дерево"
@@ -2103,9 +2100,7 @@ msgstr "Вставити завтрашню гілку під виділену �
 msgid ""
 "Insert a Node with Hierarchy Year/Month/Day for Tomorrow Under the Selected "
 "Node"
-msgstr ""
-"Вставити гілку з ієрархією Рік/Місяць/День для завтрашнього дня під виділену "
-"гілку"
+msgstr "Вставити гілку з ієрархією Рік/Місяць/День на завтра під виділену гілку"
 
 msgid "C_hange Node Properties..."
 msgstr "Змінити параметри гілки..."
@@ -2149,7 +2144,7 @@ msgid "Remove the Current Node from the Bookmarks List"
 msgstr "Видалити поточну гілку з закладок"
 
 msgid "E_xpand All Nodes"
-msgstr "Розгорнути гілки"
+msgstr "Розгорнути всі гілки"
 
 msgid "Expand All the Tree Nodes"
 msgstr "Розгорнути гілки дерева"
@@ -2191,10 +2186,10 @@ msgid "Change the Selected Node's Parent"
 msgstr "Змінити батьківську гілку"
 
 msgid "Sort Tree _Ascending"
-msgstr "Рядки в порядку зростання"
+msgstr "Сортувати дерево за зростанням"
 
 msgid "Sort the Tree Ascending"
-msgstr "Рядки в порядку зростання"
+msgstr "Сортувати дерево за зростанням"
 
 msgid "Sort Tree _Descending"
 msgstr "Рядки в порядку спадання"
@@ -2329,7 +2324,7 @@ msgid "Show/Hide _Lines Node Parent to Children"
 msgstr "Показати / Сховати лінії"
 
 msgid "Toggle Show/Hide Lines Between Node Parent and Children"
-msgstr "Показати / Сховати лінії між батьківськими та дочірніми гілками"
+msgstr "Показати/сховати лінії між батьківськими та дочірніми гілками"
 
 msgid "Show/Hide Node Name _Header"
 msgstr "Показати / Сховати заголовок"
@@ -2356,7 +2351,7 @@ msgid "Decrease the Size of the Toolbar Icons"
 msgstr "Зменшити іконки панелі інструментів"
 
 msgid "More Last _Visited Nodes on Node Name Header"
-msgstr "Більше останніх відвіданих гілок у гілки заголовку"
+msgstr "Більше нещодавно відвіданих гілок у заголовку назви гілки"
 
 msgid "Increase the Number of Last Visited Nodes on Node Name Header"
 msgstr "Збільшити кількість останніх відвіданих гілок у заголовку назви гілки"
@@ -2704,7 +2699,7 @@ msgid "D_ismiss Link"
 msgstr "Забути посилання"
 
 msgid "Dismiss the Link Associated to the Image"
-msgstr "Забути посилання зв'язане з зображенням"
+msgstr "Видалити посилання, пов'язане із зображенням"
 
 msgid "Show/Hide _CherryTree"
 msgstr "Показати / Сховати _CherryTree"
@@ -2746,7 +2741,7 @@ msgid "Plain Text and Code"
 msgstr "Звичайний текст і код"
 
 msgid "Tree Explorer"
-msgstr "Дерево"
+msgstr "Оглядач дерева"
 
 msgid "Theme"
 msgstr "Тема"
@@ -2983,7 +2978,7 @@ msgid "Spell Check Language"
 msgstr "Мова перевірки орфографії"
 
 msgid "Expand CodeBoxes Automatically"
-msgstr "Автоматично розтягувати блоки коду"
+msgstr "Автоматично розгортати блоки коду"
 
 msgid "CodeBoxes Have Toolbar"
 msgstr "Блок коди мають панель інструментів"
@@ -3103,7 +3098,7 @@ msgid "Vertical Space in Wrapped Lines"
 msgstr "Вертикальний відступ для рядків"
 
 msgid "Timestamp Format"
-msgstr "Формат дати"
+msgstr "Формат часової позначки"
 
 msgid "Horizontal Rule"
 msgstr "Горизонтальна лінія"
@@ -3259,9 +3254,7 @@ msgstr "%s запис неможливий - можливо файл забло�
 #, c-format
 msgid ""
 "%s reopen failed - file is missing. Reattach USB drive or shared resource."
-msgstr ""
-"%s не вдалося повторне відкриття - файл відсутній. Підключіть USB пристрій "
-"повторно."
+msgstr "%s не вдалося повторно відкрити — файл відсутній. Повторно підключіть USB-накопичувач або спільний ресурс."
 
 msgid "CherryTree Hierarchical Note Taking"
 msgstr "Записник CherryTree"

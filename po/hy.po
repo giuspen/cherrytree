@@ -243,7 +243,7 @@ msgid "Cannot Edit Embedded File in Read Only Node."
 msgstr "Միայն ընթերցվող ճյուղում հնարավոր չէ խմբագրել ներդրված նիշքը։"
 
 msgid "Embedded File Automatically Updated:"
-msgstr "Ներդրված նիշքը լռելյայն թարմացվել է"
+msgstr "Ներդրված նիշքն ինքնաշխատ թարմացվել է:"
 
 msgid "No Node is Selected"
 msgstr "Որևէ ճյուղ չի ընտրված"
@@ -363,7 +363,7 @@ msgid "Export to HTML at specified directory path"
 msgstr "Արտահանել որպես HTML պանակի ընտրված ուղով"
 
 msgid "Export to Text at specified directory path"
-msgstr "Արտահանել որպես Text պանակի ընտրված ուղով"
+msgstr "Արտահանել որպես տեքստ պանակի ընտրված ուղով"
 
 msgid "Export to PDF at specified directory path"
 msgstr "Արտահանել որպես PDF պանակի ընտրված ուղով"
@@ -881,7 +881,7 @@ msgid "Only Selected Node and Subnodes"
 msgstr "Միայն ընտրված ճյուղն ու ենթաճյուղերը"
 
 msgid "Show Iterated Find/Replace Dialog"
-msgstr "Կրկնել որոնման/փոխարինման երկխոսությունը"
+msgstr "Ցուցադրել կրկնվող որոնման/փոխարինման երկխոսությունը"
 
 msgid "Search options"
 msgstr "Որոնման կարգավորումներ"
@@ -1227,7 +1227,7 @@ msgid "Cannot Save: \"%s\" is Read-Only"
 msgstr "Պահպանումը հնարավոր չէ․ \"%s\"-ը միայն ընթերցման համար է"
 
 msgid "The Document was Reloaded After External Update to CT* File."
-msgstr "Փաստաթուղթը բեռնվել է արտաքին թարմացումից հետո։"
+msgstr "Փաստաթուղթը վերաբեռնվել է CT* նիշքի արտաքին թարմացումից հետո։"
 
 msgid "Previous"
 msgstr "Նախորդ"
@@ -1330,7 +1330,7 @@ msgid "_Toggle Heading Property"
 msgstr "_Գլխագրի հատկություններ"
 
 msgid "I_nsert"
-msgstr "Ներ_մուծել "
+msgstr "Ներ_դնել "
 
 msgid "_Find"
 msgstr "_Գտնել"
@@ -1438,7 +1438,7 @@ msgid "Undo Last Operation"
 msgstr "Հետարկել վերջին գործողությունը"
 
 msgid "_Redo"
-msgstr "Վերականգնել"
+msgstr "Կրկնել"
 
 msgid "Redo Previously Discarded Operation"
 msgstr "Կրկնել հետարկված գործողությունը"
@@ -1450,7 +1450,7 @@ msgid "Insert an Image"
 msgstr "Ներմուծել նկար"
 
 msgid "Insert Late_x..."
-msgstr "Ներմուծել Late_x..."
+msgstr "Դնել Late_x..."
 
 msgid "Insert LatexBox"
 msgstr "Դնել Latex-ի տուփ"
@@ -2026,7 +2026,7 @@ msgid "Go _Forward"
 msgstr "_Առաջ գնալ"
 
 msgid "Go to the Next Visited Node"
-msgstr "Անցնել հաջորդ ճյուղին"
+msgstr "Անցնել հաջորդ այցելված ճյուղին"
 
 msgid "Add _Node..."
 msgstr "Ավելացնել _ճյուղ..."
@@ -2207,7 +2207,7 @@ msgid "Sort Siblings D_escending"
 msgstr "Դասավորել ենթաճյուղերն ըստ ն_վազման կարգի"
 
 msgid "Sort all the Siblings of the Selected Node Descending"
-msgstr "Դասավորել ընտրված ճյուղի ենթաճյուղերն ըստ նվազման կարգի"
+msgstr "Դասավորել ընտրված ճյուղի նույն մակարդակի բոլոր ճյուղերն ըստ նվազման կարգի"
 
 msgid "De_lete Node"
 msgstr "Ջնջել ճյուղը"

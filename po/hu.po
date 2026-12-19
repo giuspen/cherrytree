@@ -48,7 +48,7 @@ msgid "Tabs Replaced"
 msgstr "tabulátor lecserélve."
 
 msgid "Lines Stripped"
-msgstr "sor megtisztítva."
+msgstr "Sorvégi szóközök eltávolításával megtisztított sor"
 
 msgid "No Text is Selected."
 msgstr "Nincs kijelölt szöveg."
@@ -472,7 +472,7 @@ msgid "Portuguese"
 msgstr "Portugál"
 
 msgid "Portuguese Brazil"
-msgstr "Barzil portugál"
+msgstr "Brazíliai portugál"
 
 msgid "Romanian"
 msgstr "Román"
@@ -878,7 +878,7 @@ msgid "Only Selected Node and Subnodes"
 msgstr "Csak a kijelölt csomópont és alcsomópontjai"
 
 msgid "Show Iterated Find/Replace Dialog"
-msgstr "Iterált párbeszédpanel megjelenítése"
+msgstr "Iterált Keresés/Csere párbeszédpanel megjelenítése"
 
 msgid "Search options"
 msgstr "Keresési beállítások"
@@ -1081,7 +1081,7 @@ msgid "All the Tree"
 msgstr "Az egész fa"
 
 msgid "Include Node Name"
-msgstr "Csomópontok nevei"
+msgstr "Csomópont nevének felvétele"
 
 msgid "Links Tree in Every Page"
 msgstr "Hivatkozások fája minden oldalon"
@@ -1484,7 +1484,7 @@ msgid "Insert T_OC and Headers Collapsors..."
 msgstr "T_artalomjegyzék és fejléchorgonyok beszúrása..."
 
 msgid "Insert Table of Contents and Headers Collapsors/Expanders"
-msgstr "Tartalomjegyzék és összecsukható fejléchorgonyok beszúrása"
+msgstr "Tartalomjegyzék és fejlécek összecsukását/kibontását szolgáló elemek beszúrása"
 
 msgid "Insert Timestam_p"
 msgstr "_Időbélyeg beszúrása"
@@ -1520,7 +1520,7 @@ msgid "_Toggle Case of Selection/Word"
 msgstr "Kisbetű - nagybetű _cseréje"
 
 msgid "Toggle the Case of the Selection/the Underlying Word"
-msgstr "Kijelölés kis- és nagybetűinek felcserélése"
+msgstr "A kijelölt szöveg vagy a kurzor alatti szó kis- és nagybetűinek felcserélése"
 
 msgid "Cu_t as Plain Text"
 msgstr "_Kivágás egyszerű szövegként"
@@ -1574,7 +1574,7 @@ msgid "Mo_ve Down Row"
 msgstr "Sor mozgatása _lefelé"
 
 msgid "Move Down the Current Row/Selected Rows"
-msgstr "Kijelölt sor mozgatása lefelé"
+msgstr "Az aktuális vagy kijelölt sorok mozgatása lefelé"
 
 msgid "C_ut Table"
 msgstr "Táblázat _kivágása"
@@ -2006,7 +2006,7 @@ msgid "Execute All Code in CodeBox or Node"
 msgstr "Összes kód futtatása a CodeBox-ban vagy a csomópontban"
 
 msgid "E_xecute Code Line or Selection"
-msgstr "K_ijelölt kód futtatása"
+msgstr "K_ód futtatása az aktuális sorból vagy a kijelölt szövegből"
 
 msgid "Execute Code from Current Line or Selected Text"
 msgstr "Kód futtatása az aktuális sorból vagy a kijelölt szövegből"
@@ -2066,7 +2066,7 @@ msgid "_Paste Node and Subnodes"
 msgstr "Csomópont és alcsomópontok _beillesztése"
 
 msgid "Paste the Copied Node and Subnodes"
-msgstr "A kijelölt csomópont beillesztése alcsomópontjaival együtt"
+msgstr "A másolt csomópont beillesztése az alcsomópontjaival együtt"
 
 msgid "Insert _Today's Node Under Tree Root"
 msgstr "\"_Mai nap\" csomópont beszúrása a gyökér alá"
@@ -2211,7 +2211,7 @@ msgid "Sort Siblings D_escending"
 msgstr "Szomszédok rendezése _csökkenő sorrendbe"
 
 msgid "Sort all the Siblings of the Selected Node Descending"
-msgstr "Kijelölt csomópont szomszédjainak rendezése csökkenő sorrendbe"
+msgstr "A kijelölt csomópont testvércsomópontjainak rendezése csökkenő sorrendbe"
 
 msgid "De_lete Node"
 msgstr "Csomópont _törlése"
@@ -2388,10 +2388,10 @@ msgid "Do Not Place the Menubar in the Titlebar"
 msgstr "Menüsáv és címsáv szétválasztása"
 
 msgid "Enable Menubar i_n Titlebar"
-msgstr "_Menüsáv és címsáv összekapcsolása"
+msgstr "_Menüsáv megjelenítése a címsávban"
 
 msgid "Place the Menubar in the Titlebar"
-msgstr "Menüsáv és címsáv összekapcsolása"
+msgstr "Menüsáv elhelyezése a címsávban"
 
 msgid "Import"
 msgstr "Importálás"
@@ -2418,7 +2418,7 @@ msgid "From _Plain Text File"
 msgstr "_Egyszerű szöveges fájlból"
 
 msgid "Add Node from a Plain Text File to the Current Tree"
-msgstr "Csomópontok hozzáadása egyszerű szöveges fájlból"
+msgstr "Csomópont hozzáadása egyszerű szöveges fájlból az aktuális fához"
 
 msgid "From _Folder of Plain Text Files"
 msgstr "Egyszerű szövegfájlok _mappájából"
@@ -2448,7 +2448,7 @@ msgid "From _Folder of Markdown Files"
 msgstr "_Markdown mappából"
 
 msgid "Add Nodes from a Folder of Markdown Files to the Current Tree"
-msgstr "Csomópontok hozzáadása Markdown fájlokat tartalmazó mappából"
+msgstr "Csomópontok hozzáadása Markdown-fájlokat tartalmazó mappából az aktuális fához"
 
 msgid "From _Gnote Folder"
 msgstr "_Gnote mappából"
@@ -2811,7 +2811,7 @@ msgid "Scrollbar Slider Minimum Size (0 = System Default)"
 msgstr "Görgetősáv minimális mérete (0 = rendszer alapért.)"
 
 msgid "Scrollbar Overlays Text Editor"
-msgstr "Görgetősáv megjelenítése a szövegszerkesztő felett"
+msgstr "A görgetősáv ráfed a szövegszerkesztőre"
 
 msgid "System Default"
 msgstr "Rendszer alapértelmezett"
@@ -2924,7 +2924,7 @@ msgid "Enable System Tray Docking"
 msgstr "Tálcaikon engedélyezése"
 
 msgid "Start Minimized in the System Tray"
-msgstr "Indítás a háttérben"
+msgstr "Indítás kis méretben a tálcaikonban"
 
 msgid "System Tray"
 msgstr "Tálcaikon"
@@ -3030,7 +3030,7 @@ msgid "Text Color Foreground"
 msgstr "Betűszín"
 
 msgid "Text Color Background"
-msgstr "Háttérszín"
+msgstr "Szöveg háttérszíne"
 
 msgid "Small"
 msgstr "Apró"
@@ -3265,8 +3265,8 @@ msgstr "\"%s\" írása sikertelen - a fájl blokkolva van."
 msgid ""
 "%s reopen failed - file is missing. Reattach USB drive or shared resource."
 msgstr ""
-"\"%s\" olvasása sikertelen - a fájl nem található. Csatlakoztasd újra az USB "
-"meghajtót vagy megosztott erőforrást."
+"A(z) %s fájl újbóli megnyitása nem sikerült – a fájl hiányzik. Csatlakoztasd "
+"újra az USB-meghajtót vagy a megosztott erőforrást."
 
 msgid "CherryTree Hierarchical Note Taking"
 msgstr "CherryTree Hierarchikus jegyzetkészítő"

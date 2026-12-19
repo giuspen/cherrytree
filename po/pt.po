@@ -48,7 +48,7 @@ msgid "Tabs Replaced"
 msgstr "Tabulações substituídas"
 
 msgid "Lines Stripped"
-msgstr "Linhas Removidas"
+msgstr "Linhas com espaços finais removidos"
 
 msgid "No Text is Selected."
 msgstr "Nenhum texto foi selecionado."
@@ -562,7 +562,7 @@ msgstr "Ficheiro SQL único"
 
 msgid "Single SQLite File, 7-zip Encrypted and Password Protected"
 msgstr ""
-"Ficheiro SQL único, compactado 7-zip, encriptado e protegido por palavra "
+"Ficheiro SQLite único, compactado 7-zip, encriptado e protegido por palavra "
 "passe"
 
 msgid "Single XML File"
@@ -1355,7 +1355,7 @@ msgid "Ro_w"
 msgstr "_Linha"
 
 msgid "_Table"
-msgstr "Tabela"
+msgstr "_Tabela"
 
 msgid "_CodeBox"
 msgstr "caixa de código"
@@ -1514,7 +1514,7 @@ msgid "Insert a Special Character"
 msgstr "Insere um caractere especial"
 
 msgid "Insert _Horizontal Rule"
-msgstr "Inserir Régua _Horizontal"
+msgstr "Inserir _linha horizontal"
 
 msgid "Insert Horizontal Rule"
 msgstr "Insere uma régua horizontal"
@@ -1535,7 +1535,7 @@ msgid "_Toggle Case of Selection/Word"
 msgstr "_Alternar Maiúsculas/Minúsculas a Seleção/Palavra"
 
 msgid "Toggle the Case of the Selection/the Underlying Word"
-msgstr "Alterna o estado de capitalização da Seleção"
+msgstr "Alterna entre maiúsculas e minúsculas na seleção ou na palavra sob o cursor"
 
 msgid "Cu_t as Plain Text"
 msgstr "Cor_tar como texto simples"
@@ -1673,7 +1673,7 @@ msgid "Cu_t Row"
 msgstr "Cor_tar linha"
 
 msgid "Cut a Table Row"
-msgstr "Elimina uma linha da tabela"
+msgstr "Corta uma linha da tabela"
 
 msgid "_Copy Row"
 msgstr "_Copiar linha"
@@ -1820,7 +1820,7 @@ msgid "Remove the Formatting from the Selected Text"
 msgstr "Remove a formatação do texto selecionado"
 
 msgid "Text _Color Foreground"
-msgstr "_Cor do texto"
+msgstr "_Cor de primeiro plano do texto"
 
 msgid "Change the Color of the Selected Text Foreground"
 msgstr "Muda a cor do texto selecionado"
@@ -2009,7 +2009,7 @@ msgid "Replace Tabs with Spaces"
 msgstr "Substituir tabulações com espaços"
 
 msgid "_Command Palette..."
-msgstr "Paleta de Comandos..."
+msgstr "_Paleta de Comandos..."
 
 msgid "Command Palette"
 msgstr "Paleta de Comandos"
@@ -2261,7 +2261,7 @@ msgid "Iterate the Last Find Operation"
 msgstr "Itera a última operação de pesquisa"
 
 msgid "Find _Back"
-msgstr "Procurar _reverso"
+msgstr "Procurar _para trás"
 
 msgid "Iterate the Last Find Operation in Opposite Direction"
 msgstr "Itera a última operação de Encontrar na direção oposta"
@@ -2310,7 +2310,7 @@ msgid "Toggle Show/Hide Terminal"
 msgstr "Alterna Mostrar/Esconder Terminal"
 
 msgid "Toggle Focus Terminal/Te_xt"
-msgstr "Alternar _Foco Terminal/Texto"
+msgstr "Alternar foco entre terminal e te_xto"
 
 msgid "Toggle Focus Between Terminal and Text"
 msgstr "Alterna o foco entre Terminal e texto"
@@ -2337,7 +2337,7 @@ msgid "Show/Hide _Lines Node Parent to Children"
 msgstr "Exibir/Ocultar _Linhas de Nó Pai para Filho"
 
 msgid "Toggle Show/Hide Lines Between Node Parent and Children"
-msgstr "Alterna entre mostrar/esconder o nome do nó no cabeçalho"
+msgstr "Alterna entre mostrar e ocultar as linhas entre o nó pai e os filhos"
 
 msgid "Show/Hide Node Name _Header"
 msgstr "Exibir/ocultar _Cabeçalho do Nome do Nó"
@@ -2364,7 +2364,7 @@ msgid "Decrease the Size of the Toolbar Icons"
 msgstr "Diminui o tamanho dos ícones da barra de ferramentas"
 
 msgid "More Last _Visited Nodes on Node Name Header"
-msgstr "Mais Últimos Nós Visitados no cabeçalho"
+msgstr "_Mais nós visitados recentemente no cabeçalho do nome do nó"
 
 msgid "Increase the Number of Last Visited Nodes on Node Name Header"
 msgstr "Aumentar o número de Últimos Nós Visitados no cabeçalho"
@@ -2394,10 +2394,10 @@ msgid "Do Not Place the Menubar in the Titlebar"
 msgstr "Não colocar a barra de menu na barra de título"
 
 msgid "Enable Menubar i_n Titlebar"
-msgstr "Ativar a _Barra de Menu na barra de titulo"
+msgstr "Ativar a _barra de menu na barra de título"
 
 msgid "Place the Menubar in the Titlebar"
-msgstr "Colocar a Barra de Menu na Barra de Titulo"
+msgstr "Colocar a barra de menu na barra de título"
 
 msgid "Import"
 msgstr "Importar"
@@ -2409,7 +2409,7 @@ msgid "Add Nodes of a CherryTree File to the Current Tree"
 msgstr "Adiciona nós de um ficheiro CherryTree para a árvore atual"
 
 msgid "From _CherryTree Folder"
-msgstr "De um Ficheiro _CherryTree"
+msgstr "Da _pasta CherryTree"
 
 msgid "Add Nodes of a CherryTree Folder to the Current Tree"
 msgstr "Adiciona nós de uma pasta CherryTree para a árvore atual"
@@ -2424,7 +2424,7 @@ msgid "From _Plain Text File"
 msgstr "De Ficheiro de Texto _Simples"
 
 msgid "Add Node from a Plain Text File to the Current Tree"
-msgstr "Adiciona nó de um ficheiro de texto simples à arvore atual"
+msgstr "Adiciona nó de um ficheiro de texto simples à árvore atual"
 
 msgid "From _Folder of Plain Text Files"
 msgstr "De uma _pasta de ficheiros texto simples"
@@ -2454,7 +2454,7 @@ msgid "From _Folder of Markdown Files"
 msgstr "De uma _pasta de ficheiros Markdown(HTML)"
 
 msgid "Add Nodes from a Folder of Markdown Files to the Current Tree"
-msgstr "Adiciona nós de uma pasta de ficheiros Markdown(HTML) à árvore atual"
+msgstr "Adiciona nós de uma pasta de ficheiros Markdown à árvore atual"
 
 msgid "From _Gnote Folder"
 msgstr "De uma pasta do _Gnote"
@@ -2550,7 +2550,7 @@ msgid "_Website"
 msgstr "_Site"
 
 msgid "Visit CherryTree's Website"
-msgstr "Mostrar versão CherryTree"
+msgstr "Visitar o site do CherryTree"
 
 msgid "_Source Code"
 msgstr "_Código Fonte"
@@ -2649,7 +2649,7 @@ msgid "Save the Selected LatexBox as a PNG file"
 msgstr "Salva a Caixa Latex selecionada como um ficheiro PNG"
 
 msgid "_Edit LatexBox..."
-msgstr "Editar a caixa de código Latex..."
+msgstr "_Editar a caixa de LaTeX..."
 
 msgid "Edit the Selected LatexBox"
 msgstr "Edita a Caixa Latex selecionada"
@@ -2664,7 +2664,7 @@ msgid "_Copy LatexBox"
 msgstr "_Copiar caixa de código Latex"
 
 msgid "Copy the Selected LatexBox"
-msgstr "Copia a caixa de código Latex selecionada"
+msgstr "Copia a caixa de LaTeX selecionada"
 
 msgid "_Delete LatexBox"
 msgstr "_Excluir caixa de código Latex"
@@ -3118,7 +3118,7 @@ msgid "Timestamp Format"
 msgstr "Formato da marcação de tempo"
 
 msgid "Horizontal Rule"
-msgstr "Régua horizontal"
+msgstr "Linha horizontal"
 
 msgid "Chars to Select at Double Click"
 msgstr "Selecionar caracteres com clique duplo"
@@ -3136,7 +3136,7 @@ msgid "Text"
 msgstr "Texto"
 
 msgid "Selection Background"
-msgstr "Selecionar tipo de fundo"
+msgstr "Fundo da seleção"
 
 msgid "Table"
 msgstr "Tabela"

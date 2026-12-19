@@ -203,7 +203,7 @@ msgstr "Failo nuoroda '%s' yra neteisinga."
 
 #, c-format
 msgid "The Folder Link '%s' is Not Valid"
-msgstr "Aplanko nuorodą '%s' yra neteisinga"
+msgstr "Aplanko nuoroda '%s' yra neteisinga"
 
 #, c-format
 msgid "The Link Refers to a Node that Does Not Exist Anymore (Id = %s)"
@@ -367,7 +367,7 @@ msgid "Export to HTML at specified directory path"
 msgstr "Eksportuoti kaip HTML į nurodytą aplanką"
 
 msgid "Export to Text at specified directory path"
-msgstr "Eksportuoti kaip tekto failą į nurodytą aplanką"
+msgstr "Eksportuoti kaip teksto failą į nurodytą aplanką"
 
 msgid "Export to PDF at specified directory path"
 msgstr "Eksportuoti kaip PDF į nurodytą aplanką"
@@ -928,7 +928,7 @@ msgid "Replace"
 msgstr "Pakeisti"
 
 msgid "Undo"
-msgstr "Atkuri"
+msgstr "Atšaukti"
 
 msgid "Remove"
 msgstr "Pašalinti"
@@ -1101,7 +1101,7 @@ msgstr "Indeksas"
 
 msgid "Warning: One or More Images Were Reduced to Enter the Page!"
 msgstr ""
-"Perspėjimas: vienas ar daugiau paveiksliukų buvo sumažinti atidarant puslapį!"
+"Perspėjimas: vienas ar daugiau paveikslėlių buvo sumažinti, kad tilptų puslapyje!"
 
 msgid "LaTeX rendering was blocked for security reasons"
 msgstr "LaTeX atvaizdavimas buvo užblokuotas dėl saugumo priežasčių"
@@ -1219,7 +1219,7 @@ msgid "Cannot Save: \"%s\" is Read-Only"
 msgstr "Nepavyko išsaugoti: \"%s\" yra tik skaitymas"
 
 msgid "The Document was Reloaded After External Update to CT* File."
-msgstr "Dokumentas buvo perkrautas po išorinio atnaujinimo į CT* failą."
+msgstr "Dokumentas buvo įkeltas iš naujo po išorinio CT* failo atnaujinimo."
 
 msgid "Previous"
 msgstr "Ankstesnis"
@@ -1445,7 +1445,7 @@ msgid "Insert Late_x..."
 msgstr "Įterpti LaTeX..."
 
 msgid "Insert LatexBox"
-msgstr "Įterpti kodo langelį"
+msgstr "Įterpti LaTeX laukelį"
 
 msgid "Insert _Table..."
 msgstr "Įterpti lentelę..."
@@ -1493,10 +1493,10 @@ msgid "Insert a Special Character"
 msgstr "Įterpti specialųjį simbolį"
 
 msgid "Insert _Horizontal Rule"
-msgstr "Įterpti horizontalią liniuotę"
+msgstr "Įterpti _horizontalią liniją"
 
 msgid "Insert Horizontal Rule"
-msgstr "Įterpti horizontalią liniuotę"
+msgstr "Įterpti horizontalią liniją"
 
 msgid "_Lower Case of Selection/Word"
 msgstr "Paversti į mažąsias raides"
@@ -1568,7 +1568,7 @@ msgid "Mo_ve Down Row"
 msgstr "Perkelti eilutę žemyn"
 
 msgid "Move Down the Current Row/Selected Rows"
-msgstr "Perkelti pažymėtas eilutes/eilutę su kursoriumi į žemyn"
+msgstr "Perkelti dabartinę eilutę / pažymėtas eilutes žemyn"
 
 msgid "C_ut Table"
 msgstr "Iškirpti lentelę"
@@ -1847,7 +1847,7 @@ msgid "Toggle h2 Property of the Selected Text"
 msgstr "Įjungti/išjungti pažymėto teksto 2-ojo lygio antraštės savybę"
 
 msgid "Toggle h_3 Property"
-msgstr "Keisti 2-ojo lygio antraštės savybę"
+msgstr "Keisti 3-iojo lygio antraštės savybę"
 
 msgid "Toggle h3 Property of the Selected Text"
 msgstr "Įjungti/išjungti pažymėto teksto 3-ojo lygio antraštės savybę"
@@ -2772,7 +2772,7 @@ msgid "Code Font"
 msgstr "Kodo šriftas"
 
 msgid "Terminal Font"
-msgstr "Terminalo Šriftas"
+msgstr "Terminalo šriftas"
 
 msgid "Tree Font"
 msgstr "Medžio šriftas"
@@ -3105,7 +3105,7 @@ msgid "Timestamp Format"
 msgstr "Datos ir laiko formatas"
 
 msgid "Horizontal Rule"
-msgstr "Horizontalioji liniuotė"
+msgstr "Horizontali linija"
 
 msgid "Chars to Select at Double Click"
 msgstr "Pasirinkti simbolius dvigubu paspaudimu"

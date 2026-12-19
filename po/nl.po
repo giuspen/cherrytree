@@ -245,7 +245,7 @@ msgid "Cannot Edit Embedded File in Read Only Node."
 msgstr "Kan geen ingevoegde bestanden in Alleen Lezen modus bewerken."
 
 msgid "Embedded File Automatically Updated:"
-msgstr "Ingevoegde bestand is automatisch geüpdate:"
+msgstr "Ingevoegd bestand automatisch bijgewerkt:"
 
 msgid "No Node is Selected"
 msgstr "Geen knoop geselecteerd"
@@ -736,7 +736,7 @@ msgid "Rotate Left"
 msgstr "Linksom draaien"
 
 msgid "Rotate Right"
-msgstr "Knoop _rechts"
+msgstr "Rechtsom draaien"
 
 msgid ""
 "In order to crop the image, select the area with the mouse before clicking OK"
@@ -1116,7 +1116,7 @@ msgid "Index"
 msgstr "Index"
 
 msgid "Warning: One or More Images Were Reduced to Enter the Page!"
-msgstr "Waarschuwing: een of meer afbeeldingen zijn verkleind tot de pagina!"
+msgstr "Waarschuwing: een of meer afbeeldingen zijn verkleind zodat ze op de pagina passen!"
 
 msgid "LaTeX rendering was blocked for security reasons"
 msgstr "LaTeX-weergave is geblokkeerd om beveiligingsredenen"
@@ -2306,10 +2306,10 @@ msgid "Toggle Show/Hide Terminal"
 msgstr "Wissel weergeven/verbergen Terminal"
 
 msgid "Toggle Focus Terminal/Te_xt"
-msgstr "Boom/tekst focus wisselen"
+msgstr "Wissel focus tussen terminal en _tekst"
 
 msgid "Toggle Focus Between Terminal and Text"
-msgstr "Tussen boom en tekst focus wisselen"
+msgstr "Wissel focus tussen terminal en tekst"
 
 msgid "Show/Hide _Menubar"
 msgstr "Menubalk weergeven/verbergen"
@@ -2360,7 +2360,7 @@ msgid "Decrease the Size of the Toolbar Icons"
 msgstr "De afmetingen van de knoppenbalk pictogrammen verkleinen"
 
 msgid "More Last _Visited Nodes on Node Name Header"
-msgstr "Meer _bezochte knopen in knoopnaamkop"
+msgstr "Meer laatst _bezochte knopen in de kop met knoopnaam"
 
 msgid "Increase the Number of Last Visited Nodes on Node Name Header"
 msgstr "Vergroot het aantal bezochte knopen in knoopnaamkop"
@@ -2399,13 +2399,13 @@ msgid "Import"
 msgstr "Importeren"
 
 msgid "From _CherryTree File"
-msgstr "Uit_CherryTree bestand"
+msgstr "Uit _CherryTree-bestand"
 
 msgid "Add Nodes of a CherryTree File to the Current Tree"
 msgstr "Knopen uit een CherryTree tekst bestand aan de huidige boom toevoegen"
 
 msgid "From _CherryTree Folder"
-msgstr "Uit_CherryTree Map"
+msgstr "Uit _CherryTree-map"
 
 msgid "Add Nodes of a CherryTree Folder to the Current Tree"
 msgstr "Knopen uit een CherryTree map aan de huidige boom toevoegen"
@@ -2816,7 +2816,7 @@ msgid "Scrollbar Slider Minimum Size (0 = System Default)"
 msgstr "Schuifbalk minimum grootte (0 = Default)"
 
 msgid "Scrollbar Overlays Text Editor"
-msgstr "Schuifbalk Overlays Text Editor"
+msgstr "Schuifbalk bedekt de teksteditor"
 
 msgid "System Default"
 msgstr "Systeem standaard"
@@ -3137,7 +3137,7 @@ msgid "Table"
 msgstr "Tabel"
 
 msgid "Code"
-msgstr "Code lettertype"
+msgstr "Code"
 
 msgid "Style Schemes"
 msgstr "Stijlschema's"

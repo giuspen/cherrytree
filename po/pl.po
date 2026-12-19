@@ -48,7 +48,7 @@ msgid "Tabs Replaced"
 msgstr "Zamieniono TABy"
 
 msgid "Lines Stripped"
-msgstr "Linie przekreślone"
+msgstr "Oczyszczone linie"
 
 msgid "No Text is Selected."
 msgstr "Żaden tekst nie jest zaznaczony."
@@ -241,7 +241,7 @@ msgid "Cannot Edit Embedded File in Read Only Node."
 msgstr "Nie można edytować dołączonego pliku w gałęzi tylko do odczytu."
 
 msgid "Embedded File Automatically Updated:"
-msgstr "Dołączone pliki automatycznie zaktualizowane:"
+msgstr "Dołączony plik został automatycznie zaktualizowany:"
 
 msgid "No Node is Selected"
 msgstr "Nie zaznaczono gałęzi"
@@ -1106,8 +1106,7 @@ msgstr "Indeks"
 
 msgid "Warning: One or More Images Were Reduced to Enter the Page!"
 msgstr ""
-"Ostrzeżenie: Jeden lub wiele obrazków zostały zmniejszone aby pasowały do "
-"strony!"
+"Ostrzeżenie: zmniejszono jeden lub więcej obrazów, aby zmieściły się na stronie!"
 
 msgid "LaTeX rendering was blocked for security reasons"
 msgstr "Renderowanie LaTeX zostało zablokowane ze względów bezpieczeństwa"
@@ -1224,7 +1223,7 @@ msgid "Cannot Save: \"%s\" is Read-Only"
 msgstr "Nie można zapisać: \"%s\" jest tylko do odczytu"
 
 msgid "The Document was Reloaded After External Update to CT* File."
-msgstr "Dokument został przeładowany po zewnętrznej zmiane pliku CT*."
+msgstr "Dokument został ponownie wczytany po zewnętrznej zmianie pliku CT*."
 
 msgid "Previous"
 msgstr "Poprzedni"
@@ -2402,7 +2401,7 @@ msgid "Add Nodes from an Indented List File to the Current Tree"
 msgstr "Dodaj gałęzie z pliku listy z wcięciami do aktualnego drzewa"
 
 msgid "From _Plain Text File"
-msgstr "Z pojedynczego pliku tekstowewgo"
+msgstr "Z _pliku tekstowego"
 
 msgid "Add Node from a Plain Text File to the Current Tree"
 msgstr "Dodaj gałąź z pliku tekstowego do aktualnego drzewa"
@@ -3094,7 +3093,7 @@ msgid "Timestamp Format"
 msgstr "Format czasu"
 
 msgid "Horizontal Rule"
-msgstr "Dodaj poziomą linijkę"
+msgstr "Pozioma linia"
 
 msgid "Chars to Select at Double Click"
 msgstr "Znaki do zaznaczenia przez podwójne kliknięcie"

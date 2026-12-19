@@ -50,7 +50,7 @@ msgid "Tabs Replaced"
 msgstr "Zarážky nahrazeny"
 
 msgid "Lines Stripped"
-msgstr "Řádky odebrány"
+msgstr "Řádky s odstraněnými koncovými bílými znaky"
 
 msgid "No Text is Selected."
 msgstr "Není vybrán žádný text."
@@ -1106,7 +1106,7 @@ msgid "Index"
 msgstr "Rejstřík"
 
 msgid "Warning: One or More Images Were Reduced to Enter the Page!"
-msgstr "Varování: Pro vstup na stránku byl zmenšen jeden nebo více obrázků!"
+msgstr "Varování: Jeden nebo více obrázků bylo zmenšeno, aby se vešly na stránku!"
 
 msgid "LaTeX rendering was blocked for security reasons"
 msgstr "Zobrazení v LaTeXu bylo z bezpečnostních důvodů znemožněno"
@@ -1293,7 +1293,7 @@ msgid "Insert _Date Node"
 msgstr "Vložit uzel s _datem"
 
 msgid "Node _Move"
-msgstr "Po_sunutí uzlu"
+msgstr "_Přesun uzlu"
 
 msgid "Nod_es Sort"
 msgstr "Tří_dění uzlů"
@@ -1535,7 +1535,7 @@ msgstr "_Kopírovat jako prostý text"
 
 msgid "Copy as Plain Text, Discard the Rich Text Formatting"
 msgstr ""
-"Kopírovat jako prostý text, odložit formátování formátovaného textu (RTF)"
+"Kopírovat jako prostý text, zahodit formátování"
 
 msgid "_Paste as Plain Text"
 msgstr "_Vložit jako prostý text"

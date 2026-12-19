@@ -61,7 +61,7 @@ msgid "Tabs Replaced"
 msgstr " tabýlásıalar aýystyrylǵan"
 
 msgid "Lines Stripped"
-msgstr " jol tazalanǵan"
+msgstr " jol sońyndaǵy bos oryndar joıylǵan"
 
 msgid "No Text is Selected."
 msgstr "Mátin erekshelengen emes"
@@ -151,7 +151,7 @@ msgid "No Previous Text Format Was Performed During This Session."
 msgstr "Bul seans ishinde mátin pishimi qoldanylǵan joq."
 
 msgid "Link Name"
-msgstr "Silteme ústemelený"
+msgstr "Silteme ataýy"
 
 msgid "The Cursor is Not into a Paragraph."
 msgstr "Júgirgi azatjoldyń syrtyna"
@@ -360,7 +360,7 @@ msgstr "Jańa ata-ana butaǵy enshiles múmkin emes bolady!"
 
 #, c-format
 msgid "%s Nodes Properties Changed"
-msgstr "%s qasıetteri tazartyldy"
+msgstr "%s qasıetteri ózgertildi"
 
 msgid "Multiple selected nodes must have the same parent."
 msgstr "Tańdalǵan birneshe tarmaqtyń atalıq tarmaǵy birdeý bolýy kerek."
@@ -1800,7 +1800,7 @@ msgid "Cut a Table Column"
 msgstr ""
 "Baǵandy kesý\n"
 "\n"
-"Кестеден бағанды кесіңіз"
+"Kesteden baǵandy kesıńiz"
 
 msgid "_Copy Column"
 msgstr "Baǵandy kóshirý"
@@ -1993,7 +1993,7 @@ msgstr "CodeBox qıý"
 
 msgid "Cut the Selected CodeBox"
 msgstr ""
-"CodeBox қию\n"
+"CodeBox qıý\n"
 "\n"
 "CodeBox almasý býferine qıý"
 
@@ -2563,7 +2563,7 @@ msgstr "Qasıet taral..."
 
 msgid "Edit the Properties of the Selected Node"
 msgstr ""
-"Qasıet taralл...\n"
+"Qasıet taral...\n"
 "\n"
 "Qasıetti ózgert taral"
 

@@ -48,7 +48,7 @@ msgid "Tabs Replaced"
 msgstr "Tabbar ersatta"
 
 msgid "Lines Stripped"
-msgstr "Rader rensade"
+msgstr "rader där efterföljande blanksteg rensats"
 
 msgid "No Text is Selected."
 msgstr "Ingen text markerad."
@@ -596,7 +596,7 @@ msgid "Minutes"
 msgstr "Minuter"
 
 msgid "The Password Fields Must be Filled."
-msgstr "Lösenordsfältet måste fyllas i."
+msgstr "Lösenordsfälten måste fyllas i."
 
 msgid "The Two Inserted Passwords Do Not Match."
 msgstr "De två angivna lösenorden stämmer inte överens."
@@ -1833,7 +1833,7 @@ msgid "Toggle Underline Property of the Selected Text"
 msgstr "Understruken stil på/av för markerad text"
 
 msgid "Toggle Stri_kethrough Property"
-msgstr "Genomstruken stil på/av"
+msgstr "Genomstruken stil på/av (_k)"
 
 msgid "Toggle Strikethrough Property of the Selected Text"
 msgstr "Genomstruken stil på/av för markerad text"
@@ -1845,13 +1845,13 @@ msgid "Toggle h1 Property of the Selected Text"
 msgstr "H1 på/av för markerad text"
 
 msgid "Toggle h_2 Property"
-msgstr "H2 på/av"
+msgstr "H2 på/av (_2)"
 
 msgid "Toggle h2 Property of the Selected Text"
 msgstr "H2 på/av för markerad text"
 
 msgid "Toggle h_3 Property"
-msgstr "H3 på/av"
+msgstr "H3 på/av (_3)"
 
 msgid "Toggle h3 Property of the Selected Text"
 msgstr "H3 på/av för markerad text"
@@ -1875,7 +1875,7 @@ msgid "Toggle h6 Property of the Selected Text"
 msgstr "Växla H6-egenskap för markerad text"
 
 msgid "Toggle _Small Property"
-msgstr "Liten stil på/av"
+msgstr "Liten stil på/av (_S)"
 
 msgid "Toggle Small Property of the Selected Text"
 msgstr "Liten stil på/av för markerad text"
@@ -2380,7 +2380,7 @@ msgid "Enable Menubar i_n Titlebar"
 msgstr "Aktivera _menyfält i namnlisten"
 
 msgid "Place the Menubar in the Titlebar"
-msgstr "Placera inte menyfältet i namnlisten"
+msgstr "Placera menyfältet i namnlisten"
 
 msgid "Import"
 msgstr "Importera"
@@ -2801,7 +2801,7 @@ msgid "Scrollbar Slider Minimum Size (0 = System Default)"
 msgstr "Minsta storlek på skrollisten (0=Systemstandard)"
 
 msgid "Scrollbar Overlays Text Editor"
-msgstr "Textredigerare för rullningslistöverlägg"
+msgstr "Rullningslisten överlappar textredigeraren"
 
 msgid "System Default"
 msgstr "Systemstandard"

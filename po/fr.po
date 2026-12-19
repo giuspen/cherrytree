@@ -49,7 +49,7 @@ msgid "Tabs Replaced"
 msgstr "Tabulations remplacées"
 
 msgid "Lines Stripped"
-msgstr "Espaces au début et à la fin de la ligne retirés"
+msgstr "Espaces en fin de ligne supprimés"
 
 msgid "No Text is Selected."
 msgstr "Aucun texte sélectionné."
@@ -998,7 +998,7 @@ msgid "Save File as"
 msgstr "Enregistrer le fichier sous"
 
 msgid "Save To Folder"
-msgstr "Enregister dans un dossier"
+msgstr "Enregistrer dans un dossier"
 
 msgid "To WebSite"
 msgstr "Vers un site Web"
@@ -1108,7 +1108,7 @@ msgid "All the Tree"
 msgstr "Toute l'arborescence"
 
 msgid "Include Node Name"
-msgstr "Inclure le nom des nœuds"
+msgstr "Inclure le nom du nœud"
 
 msgid "Links Tree in Every Page"
 msgstr "Arborescence des liens sur chaque page"
@@ -1132,9 +1132,7 @@ msgid "Index"
 msgstr "Index"
 
 msgid "Warning: One or More Images Were Reduced to Enter the Page!"
-msgstr ""
-"Avertissement : Une ou plusieurs images ont été réduites\n"
-" pour entrer sur la page !"
+msgstr "Avertissement : une ou plusieurs images ont été réduites pour entrer sur la page !"
 
 msgid "LaTeX rendering was blocked for security reasons"
 msgstr "Le rendu LaTeX a été bloqué pour des raisons de sécurité"
@@ -1256,8 +1254,7 @@ msgid "Cannot Save: \"%s\" is Read-Only"
 msgstr "Impossible d'enregistrer : \"%s\" est en lecture seule"
 
 msgid "The Document was Reloaded After External Update to CT* File."
-msgstr ""
-"Le document a été rechargé après une modification extérieure du fichier CT."
+msgstr "Le document a été rechargé après la mise à jour externe du fichier CT*."
 
 msgid "Previous"
 msgstr "Précédent"
@@ -1571,7 +1568,7 @@ msgid "_Toggle Case of Selection/Word"
 msgstr "In_tervertir la casse (la sélection/le mot)"
 
 msgid "Toggle the Case of the Selection/the Underlying Word"
-msgstr "Intervertir la casse  (la sélection/le mot souligné)"
+msgstr "Intervertir la casse de la sélection/du mot sous-jacent"
 
 msgid "Cu_t as Plain Text"
 msgstr "Couper comme _texte brut"
@@ -1981,8 +1978,7 @@ msgid "Set/Unset _To-Do List"
 msgstr "(Dés)Activer la liste de choses à faire"
 
 msgid "Set/Unset the Current Paragraph/Selection as a To-Do List"
-msgstr ""
-"(Dés)Afficher le paragraphe courant/la sélection en liste de choses à faire"
+msgstr "Marquer/Démarquer le paragraphe courant/la sélection comme liste de tâches"
 
 # where to place the underscore?
 msgid "Justify _Left"
@@ -2446,7 +2442,7 @@ msgstr "Diminuer la taille des icônes de la Barre d'Outils"
 # à vérifier à l'usage
 # Où placer _ ?
 msgid "More Last _Visited Nodes on Node Name Header"
-msgstr "Nombre de derniers nœuds consultés dans la barre de nom de nœud"
+msgstr "Augmenter le nombre de nœuds récemment consultés dans l’en-tête du nom du nœud"
 
 # à vérifier à l'usage
 msgid "Increase the Number of Last Visited Nodes on Node Name Header"
@@ -2497,7 +2493,7 @@ msgid "Add Nodes of a CherryTree File to the Current Tree"
 msgstr "Ajouter les nœuds d'un fichier CherryTree à l'arborescence courante"
 
 msgid "From _CherryTree Folder"
-msgstr "Depuis d'un dossier _CherryTree"
+msgstr "Depuis le dossier _CherryTree"
 
 msgid "Add Nodes of a CherryTree Folder to the Current Tree"
 msgstr "Ajouter les nœuds d'un dossier CherryTree à l'arborescence courante"
@@ -2707,7 +2703,7 @@ msgid "Edit _Anchor..."
 msgstr "Éditer l'_ancre..."
 
 msgid "Edit the Underlying Anchor"
-msgstr "Éditer l'ancre soulignée"
+msgstr "Éditer l'ancre sous-jacente"
 
 msgid "Copy Anchor Link"
 msgstr "Copier le lien vers l'ancre"
@@ -3037,7 +3033,7 @@ msgid "Enable System Tray Docking"
 msgstr "Activer dans la Zone de Notification"
 
 msgid "Start Minimized in the System Tray"
-msgstr "Démarrage minimal dans la Zone de Notification"
+msgstr "Démarrer réduit dans la zone de notification"
 
 msgid "System Tray"
 msgstr "Zone de notification"
@@ -3240,7 +3236,7 @@ msgid "Text"
 msgstr "Texte"
 
 msgid "Selection Background"
-msgstr "Choisir une couleur de fond"
+msgstr "Couleur de fond de la sélection"
 
 msgid "Table"
 msgstr "Tableau"

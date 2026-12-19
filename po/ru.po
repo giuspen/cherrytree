@@ -24,7 +24,7 @@ msgstr ""
 "X-Generator: Poedit 3.4.2\n"
 
 msgid "Image Format Not Recognized"
-msgstr "Не известный формат изображения"
+msgstr "Неизвестный формат изображения"
 
 msgid "Insert Table"
 msgstr "Вставить таблицу"
@@ -60,7 +60,7 @@ msgid "Tabs Replaced"
 msgstr " табуляций заменено"
 
 msgid "Lines Stripped"
-msgstr " строк очищено"
+msgstr " строк с удалёнными пробелами в конце"
 
 msgid "No Text is Selected."
 msgstr "Текст не выделен."
@@ -152,7 +152,7 @@ msgid "No Previous Text Format Was Performed During This Session."
 msgstr "В этом сеансе вы ещё не форматировали текст."
 
 msgid "Link Name"
-msgstr "Вставить ссылку"
+msgstr "Название ссылки"
 
 msgid "The Cursor is Not into a Paragraph."
 msgstr "Курсор за пределами абзаца."
@@ -354,14 +354,14 @@ msgid "The new parent can't be a descendant of a node to move."
 msgstr "Новая родительская ветвь не может быть дочерней ветвью перемещаемой ветви."
 
 msgid "The new parent can't be the very node to move!"
-msgstr "Родительскую ветвь невозможно переместить!"
+msgstr "Нельзя назначить перемещаемую ветвь её же родительской ветвью!"
 
 msgid "The new parent can't be one of his children!"
 msgstr "Родительская ветвь не может стать дочерней!"
 
 #, c-format
 msgid "%s Nodes Properties Changed"
-msgstr "%s свойств очищено"
+msgstr "Изменены свойства %s узлов"
 
 msgid "Multiple selected nodes must have the same parent."
 msgstr "Несколько выбранных ветвей должны иметь общего родителя."
@@ -405,13 +405,13 @@ msgid "Anchor name to scroll to in node"
 msgstr "Имя якоря для прокрутки к ветви"
 
 msgid "Export to HTML at specified directory path"
-msgstr "Экспорт в HTML в существующую директорию"
+msgstr "Экспортировать в HTML по указанному пути к каталогу"
 
 msgid "Export to Text at specified directory path"
-msgstr "Экспорт в TXT в существующую директорию"
+msgstr "Экспортировать в TXT по указанному пути к каталогу"
 
 msgid "Export to PDF at specified directory path"
-msgstr "Экспорт в PDF в существующую директорию"
+msgstr "Экспортировать в PDF по указанному пути к каталогу"
 
 msgid "Overwrite if export path already exists"
 msgstr "Перезаписать, если файл уже существует"
@@ -594,19 +594,19 @@ msgid "Sort the Bookmarks Ascending"
 msgstr "Сортировать по возрастанию"
 
 msgid "Choose Storage Type"
-msgstr "Тип файла"
+msgstr "Выбрать тип хранения"
 
 msgid "Single SQLite File"
 msgstr "Файл SQLite"
 
 msgid "Single SQLite File, 7-zip Encrypted and Password Protected"
-msgstr "Файл SQLite, зашифрован в формате 7-zip и защищён паролем"
+msgstr "Один файл SQLite, зашифрованный в формате 7-zip и защищённый паролем"
 
 msgid "Single XML File"
 msgstr "Файл XML"
 
 msgid "Single XML File, 7-zip Encrypted and Password Protected"
-msgstr "Файл XML, зашифрован в формате 7-zip и защищён паролем"
+msgstr "Один файл XML, зашифрованный в формате 7-zip и защищённый паролем"
 
 msgid "Multiple Files in Hierarchical Folder Structure"
 msgstr "Несколько файлов в иерархической структуре папок"
@@ -918,7 +918,7 @@ msgid "Time filter"
 msgstr "По дате ветви..."
 
 msgid "Node Content"
-msgstr "В ветви"
+msgstr "Содержимое ветви"
 
 msgid "Node Name and Tags"
 msgstr "В именах ветвей и тегах"
@@ -927,7 +927,7 @@ msgid "Only Selected Node and Subnodes"
 msgstr "В выбранной ветви с дочерними"
 
 msgid "Show Iterated Find/Replace Dialog"
-msgstr "Показать диалоговое окно \"Совпадения...\" "
+msgstr "Показать диалоговое окно повторного поиска/замены"
 
 msgid "Search options"
 msgstr "Параметры поиска"
@@ -1115,7 +1115,7 @@ msgid "Involved Nodes"
 msgstr "Выбрать..."
 
 msgid "Selected Text Only"
-msgstr "Текст"
+msgstr "Только выделенный текст"
 
 msgid "Selected Nodes Only"
 msgstr "Только выбранные ветви"
@@ -1291,7 +1291,7 @@ msgid "Cannot Save: \"%s\" is Read-Only"
 msgstr "Невозможно сохранить: \"%s\" доступен только для чтения"
 
 msgid "The Document was Reloaded After External Update to CT* File."
-msgstr "Документ был перезагружен после внешнего обновления до файла CT*."
+msgstr "Документ был перезагружен после внешнего обновления файла CT*."
 
 msgid "Previous"
 msgstr "Предыдущий"
@@ -1540,7 +1540,7 @@ msgstr ""
 "Отменить последнее действие"
 
 msgid "_Redo"
-msgstr "Вернуть"
+msgstr "Повторить"
 
 msgid "Redo Previously Discarded Operation"
 msgstr ""
@@ -1559,7 +1559,7 @@ msgstr ""
 "иллюстрации определённого понятия"
 
 msgid "Insert Late_x..."
-msgstr "LaTeX"
+msgstr "Вставить LaTe_x..."
 
 msgid "Insert LatexBox"
 msgstr ""
@@ -1569,7 +1569,7 @@ msgstr ""
 "LaTeX - поддержка математических уравнений, формул"
 
 msgid "Insert _Table..."
-msgstr "Таблицу"
+msgstr "Вставить таблицу..."
 
 msgid "Insert a Table"
 msgstr ""
@@ -1655,7 +1655,7 @@ msgstr ""
 "Добавить или изменить символы можно в настройках программы"
 
 msgid "Insert _Horizontal Rule"
-msgstr "Линию"
+msgstr "Вставить _горизонтальную линию"
 
 msgid "Insert Horizontal Rule"
 msgstr ""
@@ -1778,7 +1778,7 @@ msgid "Move Down the Current Row/Selected Rows"
 msgstr ""
 "Строку вниз\n"
 "\n"
-"Переместить текстовую строку вниз на один уровень"
+"Переместить текущую/выбранные строки вниз"
 
 msgid "C_ut Table"
 msgstr "Вырезать таблицу"
@@ -1871,7 +1871,7 @@ msgstr ""
 "Переместить столбец таблицы вправо"
 
 msgid "Increase Column Width"
-msgstr "Увеличить ширину"
+msgstr "Увеличить ширину столбца"
 
 msgid "Increase the Width of the Column"
 msgstr ""
@@ -2125,7 +2125,7 @@ msgstr ""
 "Удалить форматирование из выделенного текста"
 
 msgid "Text _Color Foreground"
-msgstr "Текст"
+msgstr "Цвет текста"
 
 msgid "Change the Color of the Selected Text Foreground"
 msgstr ""
@@ -2309,7 +2309,7 @@ msgid "Set/Unset the Current Paragraph/Selection as a To-Do List"
 msgstr ""
 "Список задач\n"
 "\n"
-"Начало списка задач"
+"Включить или отключить список задач для текущего абзаца/выделения."
 
 msgid "Justify _Left"
 msgstr "По левому краю"
@@ -2659,7 +2659,7 @@ msgstr ""
 "Удалить ветвь из перечня закладок"
 
 msgid "E_xpand All Nodes"
-msgstr "Развернуть..."
+msgstr "Развернуть все ветви"
 
 msgid "Expand All the Tree Nodes"
 msgstr ""
@@ -2757,7 +2757,7 @@ msgid "Sort all the Siblings of the Selected Node Descending"
 msgstr ""
 "Ветви по убыванию\n"
 "\n"
-"Сортировать ветви по убыванию в выбранной ветви"
+"Сортировать соседние ветви по убыванию"
 
 msgid "De_lete Node"
 msgstr "Удалить ветвь"
@@ -2985,7 +2985,7 @@ msgstr ""
 "Уменьшить размер значков панели инструментов"
 
 msgid "More Last _Visited Nodes on Node Name Header"
-msgstr "Добавить в заголовок"
+msgstr "Больше последних посещённых ветвей в заголовке названия ветви"
 
 msgid "Increase the Number of Last Visited Nodes on Node Name Header"
 msgstr ""
@@ -3030,7 +3030,7 @@ msgstr ""
 "Переместить строку главного меню под заголовок окна"
 
 msgid "Enable Menubar i_n Titlebar"
-msgstr "Гланое меню..."
+msgstr "Включить строку меню _в заголовке окна"
 
 msgid "Place the Menubar in the Titlebar"
 msgstr ""
@@ -3602,19 +3602,19 @@ msgid "Monospace"
 msgstr "Моноширинный текст"
 
 msgid "Code Font"
-msgstr "Текст кода"
+msgstr "Шрифт кода"
 
 msgid "Terminal Font"
-msgstr "Текст терминала"
+msgstr "Шрифт терминала"
 
 msgid "Tree Font"
-msgstr "Текст дерева"
+msgstr "Шрифт дерева"
 
 msgid "Reset to Default"
 msgstr "Значение по умолчанию"
 
 msgid "Fonts"
-msgstr "Шрифты темы"
+msgstr "Шрифты"
 
 msgid "Enable Word Count in Statusbar"
 msgstr "Количество слов в строке состояния"
@@ -3641,7 +3641,7 @@ msgid "Scrollbar Slider Minimum Size (0 = System Default)"
 msgstr "Минимальный размер полосы прокрутки (0 = значение по умолчанию)"
 
 msgid "Scrollbar Overlays Text Editor"
-msgstr "Полоса прокрутки в текстовом редакторе"
+msgstr "Полоса прокрутки поверх текстового редактора"
 
 msgid "System Default"
 msgstr "По умолчанию"
@@ -3759,7 +3759,7 @@ msgid "Start Minimized in the System Tray"
 msgstr "Сворачивать CherryTree в область уведомлений после старта"
 
 msgid "System Tray"
-msgstr "Панель задач"
+msgstr "Область уведомлений"
 
 msgid "Language"
 msgstr "Язык"
@@ -3813,7 +3813,7 @@ msgid "Enable Spell Check"
 msgstr "Проверка орфографии"
 
 msgid "Spell Check Language"
-msgstr "Словарь:"
+msgstr "Язык проверки орфографии:"
 
 msgid "Expand CodeBoxes Automatically"
 msgstr "Автоподбор по содержимому CodeBox"
@@ -3822,7 +3822,7 @@ msgid "CodeBoxes Have Toolbar"
 msgstr "Панель инструментов в CodeBox"
 
 msgid "Threshold Number of Table Cells for Lightweight Interface"
-msgstr "Число ячеек таблицы для облегчённого интерфейса"
+msgstr "Пороговое число ячеек таблицы для облегчённого интерфейса"
 
 msgid "Embedded File Icon Size"
 msgstr "Размер значка вставляемого файла                          "
@@ -3861,7 +3861,7 @@ msgid "Text Color Foreground"
 msgstr "Текст"
 
 msgid "Text Color Background"
-msgstr "Фон "
+msgstr "Цвет фона текста"
 
 msgid "Small"
 msgstr "Мелкий"
@@ -3870,7 +3870,7 @@ msgid "Scalable Tags"
 msgstr "Масштабируемые теги"
 
 msgid "Chars for Bulleted List"
-msgstr "Маркированный список"
+msgstr "Символы маркированного списка"
 
 msgid "Chars for Todo List"
 msgstr "Символы списка задач"
@@ -3984,7 +3984,7 @@ msgid "Current Line Background"
 msgstr "Фон активной строки"
 
 msgid "Line Numbers Foreground"
-msgstr "Нумерация строк"
+msgstr "Цвет номеров строк"
 
 msgid "Line Numbers Background"
 msgstr "Фон нумерации строк"

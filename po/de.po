@@ -48,7 +48,7 @@ msgid "Tabs Replaced"
 msgstr "Tabs ersetzt"
 
 msgid "Lines Stripped"
-msgstr "Zeilen entfernt"
+msgstr "Zeilen mit am Ende entferntem Leerraum"
 
 msgid "No Text is Selected."
 msgstr "Es ist kein Text ausgewählt."
@@ -1297,7 +1297,7 @@ msgid "_Tree"
 msgstr "Ba_umstruktur"
 
 msgid "Too_ls"
-msgstr "_Tools"
+msgstr "_Werkzeuge"
 
 msgid "_Search"
 msgstr "_Suche"
@@ -1601,7 +1601,7 @@ msgid "Move Down the Current Row/Selected Rows"
 msgstr "Aktuelle/markierte Zeile(n) nach unten verschieben"
 
 msgid "C_ut Table"
-msgstr "Tabelle ausschneiden"
+msgstr "Tabelle _ausschneiden"
 
 msgid "Cut the Selected Table"
 msgstr "Ausgewählte Tabelle ausschneiden"
@@ -1637,7 +1637,7 @@ msgid "Copy a Table Column"
 msgstr "Tabellenspalte kopieren"
 
 msgid "_Paste Column"
-msgstr "Spalte einfügen"
+msgstr "Spalte ein_fügen"
 
 msgid "Paste a Table Column"
 msgstr "Tabellenspalte einfügen"
@@ -1976,7 +1976,7 @@ msgid "_Unindent Paragraph"
 msgstr "Absatz ausrüc_ken"
 
 msgid "Unindent the Current Paragraph"
-msgstr "Aktuellen Absatz ausrücken"
+msgstr "Einzug des aktuellen Absatzes verringern"
 
 msgid "_Expand TOC Headers"
 msgstr "Inhaltsverzeichnis-Kopfzeilen aufklappen"
@@ -2379,7 +2379,7 @@ msgid "Decrease the Size of the Toolbar Icons"
 msgstr "Icons in der Symbolleiste verkleinern"
 
 msgid "More Last _Visited Nodes on Node Name Header"
-msgstr "Mehr Namen zuletzt besuchter Knoten in der Kopfzeile"
+msgstr "Mehr zuletzt _besuchte Knoten in der Kopfzeile des Knotennamens"
 
 msgid "Increase the Number of Last Visited Nodes on Node Name Header"
 msgstr ""

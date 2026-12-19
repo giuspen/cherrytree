@@ -47,7 +47,7 @@ msgid "Tabs Replaced"
 msgstr "تب ها جایگزین شدند"
 
 msgid "Lines Stripped"
-msgstr "خط راه راه"
+msgstr "فاصله‌های انتهایی خطوط حذف‌شده"
 
 msgid "No Text is Selected."
 msgstr "هیچ متنی انتخاب نشده است."
@@ -244,7 +244,7 @@ msgid "Cannot Edit Embedded File in Read Only Node."
 msgstr "نمی توان فایل تعبیه شده را در حالت فقط خواندنی ویرایش نمود."
 
 msgid "Embedded File Automatically Updated:"
-msgstr "فابل تعبیه شده به صورت خودکار به رو رسانی شد:"
+msgstr "فایل تعبیه‌شده به‌طور خودکار به‌روزرسانی شد:"
 
 msgid "No Node is Selected"
 msgstr "هیچ گره ای انتخاب نشده است"
@@ -320,7 +320,7 @@ msgstr "والد جدید نمی تواند فرزند خود باشد!"
 
 #, c-format
 msgid "%s Nodes Properties Changed"
-msgstr "%s مشخصات گره تغییر نمود"
+msgstr "مشخصات %s گره تغییر کرد"
 
 msgid "Multiple selected nodes must have the same parent."
 msgstr "گره‌های انتخاب‌شده باید والد یکسانی داشته باشند."
@@ -540,7 +540,7 @@ msgid "Move the Selected Bookmark Down"
 msgstr "جابجایی نشان انتخاب شده به پایین"
 
 msgid "Remove the Selected Bookmark"
-msgstr "حذف نشان انتخاب شده"
+msgstr "حذف نشانک انتخاب‌شده"
 
 msgid "Sort the Bookmarks Descending"
 msgstr "مرتب سازی نزولی نشان ها"
@@ -607,7 +607,7 @@ msgid "Save"
 msgstr "ذخیره"
 
 msgid "The Current Document was Updated."
-msgstr "سندی فعلی به روز رسانی شد."
+msgstr "سند فعلی به‌روزرسانی شد."
 
 msgid "Do you want to Save the Changes?"
 msgstr "آیا مایل به ذخیره تغییرات هستید؟"
@@ -864,7 +864,7 @@ msgid "Time filter"
 msgstr "فیلتر زمان"
 
 msgid "Node Content"
-msgstr "محتوا گره"
+msgstr "محتوای گره"
 
 msgid "Node Name and Tags"
 msgstr "نام و تگ گره"
@@ -1216,7 +1216,7 @@ msgid "Cannot Save: \"%s\" is Read-Only"
 msgstr "امکان ذخیره وجود ندارد: \"%s\" فقط خواندنی است"
 
 msgid "The Document was Reloaded After External Update to CT* File."
-msgstr "بارگذاری مجدد سند بعد از به روز رسانی فایل خارجی *CT."
+msgstr "سند پس از به‌روزرسانی خارجی فایل CT* دوباره بارگذاری شد."
 
 msgid "Previous"
 msgstr "قبلی"
@@ -1274,7 +1274,7 @@ msgid "_View"
 msgstr "نما"
 
 msgid "_Bookmarks"
-msgstr "نشان ها"
+msgstr "نشانک‌ها"
 
 msgid "_Help"
 msgstr "کمک"
@@ -1460,7 +1460,7 @@ msgid "Insert File"
 msgstr "درج فایل"
 
 msgid "Insert/Edit _Link..."
-msgstr "درج/ویرایش فایل..."
+msgstr "درج/ویرایش پیوند..."
 
 msgid "Insert a Link/Edit the Underlying Link"
 msgstr "درج یک لینک/ویرایش زیرلینک"
@@ -1511,7 +1511,7 @@ msgid "_Toggle Case of Selection/Word"
 msgstr "تغییر وضعیت حروف کلمه/انتخابی"
 
 msgid "Toggle the Case of the Selection/the Underlying Word"
-msgstr "تغییر وضعیت حروف  زیرکلمه/انتخابی"
+msgstr "تغییر بزرگی و کوچکی حروفِ متنِ انتخاب‌شده/واژهٔ زیرِ نشانگر"
 
 msgid "Cu_t as Plain Text"
 msgstr "برش به عنوان متن ساده"
@@ -1796,7 +1796,7 @@ msgid "Remove the Formatting from the Selected Text"
 msgstr "حذف قالب بندی از متن انتخاب شده"
 
 msgid "Text _Color Foreground"
-msgstr "رنگ  زمینه متن"
+msgstr "رنگ پیش‌زمینهٔ متن"
 
 msgid "Change the Color of the Selected Text Foreground"
 msgstr "تغییر رنگ زمینه متن انتخابی"
@@ -1826,7 +1826,7 @@ msgid "Toggle Underline Property of the Selected Text"
 msgstr "تغییر وضعیت مشخصه زیر خط برای متن انتخاب شده"
 
 msgid "Toggle Stri_kethrough Property"
-msgstr "تغییر وضعیت مشخصه ضربه"
+msgstr "تغییر وضعیت ویژگی خط‌خورده"
 
 msgid "Toggle Strikethrough Property of the Selected Text"
 msgstr "تغییر وضعیت مشخصه ضربه برای متن انتخاب شده"
@@ -1907,7 +1907,7 @@ msgid "Set/Unset _To-Do List"
 msgstr "تنظیم/تنظیم نشدن لیست امور"
 
 msgid "Set/Unset the Current Paragraph/Selection as a To-Do List"
-msgstr "تنظیم/تنظیم نشدن  پاراگراف/انتخابی به عنوان لیست امور"
+msgstr "تنظیم/لغو وضعیت فهرست کارها برای پاراگراف/انتخاب فعلی"
 
 msgid "Justify _Left"
 msgstr "تراز چپ"
@@ -1943,7 +1943,7 @@ msgid "_Unindent Paragraph"
 msgstr "تراز سازی خط اول پاراگراف"
 
 msgid "Unindent the Current Paragraph"
-msgstr "تراز سازی خط اول پاراگراف فعلی"
+msgstr "برداشتن تورفتگی پاراگراف فعلی"
 
 msgid "_Expand TOC Headers"
 msgstr "بسط دادن سربرگ های TOC"
@@ -2116,7 +2116,7 @@ msgstr ""
 "تغییر رنگ آمیخته‌های نوشتار گره‌های انتخاب شده به رنگ آمیخته‌های نوشتار گره والد"
 
 msgid "_Handle Bookmarks..."
-msgstr "کنترل نشان ها..."
+msgstr "مدیریت نشانک‌ها..."
 
 msgid "Add to Boo_kmarks"
 msgstr "اضافه کردن به نشان ها"
@@ -2194,7 +2194,7 @@ msgid "Sort Siblings D_escending"
 msgstr "مرتب‌سازی _نزولی گره‌های هم‌والد"
 
 msgid "Sort all the Siblings of the Selected Node Descending"
-msgstr "مرتب سازی نزولی تمام خویشاوندان انتخابی"
+msgstr "مرتب‌سازی نزولی همهٔ گره‌های هم‌والدِ گره انتخاب‌شده"
 
 msgid "De_lete Node"
 msgstr "حذف گره"
@@ -2311,7 +2311,7 @@ msgid "Show/Hide _Lines Node Parent to Children"
 msgstr "نمایش/مخفی گره خطوط والد به فرزند"
 
 msgid "Toggle Show/Hide Lines Between Node Parent and Children"
-msgstr "تغییر وضعیت نمایش/مخفی بین گره خطوط والد و فرزند"
+msgstr "تغییر وضعیت نمایش/مخفی‌کردن خطوط بین گرهٔ والد و فرزندان"
 
 msgid "Show/Hide Node Name _Header"
 msgstr "نمایش/مخفی‌کردن _سرعنوان نام گره"
@@ -2338,7 +2338,7 @@ msgid "Decrease the Size of the Toolbar Icons"
 msgstr "کاهش سایز نمادهای نوار ابزار"
 
 msgid "More Last _Visited Nodes on Node Name Header"
-msgstr "گره های بیشتر آخرین بازدید در سرصفحه نام گره"
+msgstr "افزایش تعداد گره‌های اخیراً بازدیدشده در سرصفحه نام گره"
 
 msgid "Increase the Number of Last Visited Nodes on Node Name Header"
 msgstr "افزایش تعداد آخرین گره های بازدید شده در سرصفحه نام گره"
@@ -2524,7 +2524,7 @@ msgid "_Website"
 msgstr "_وب‌سایت"
 
 msgid "Visit CherryTree's Website"
-msgstr "چاپ ورژن 'درخت گیلاس'"
+msgstr "بازدید از وب‌سایت «CherryTree»"
 
 msgid "_Source Code"
 msgstr "کد منبع"
@@ -2536,7 +2536,7 @@ msgid "_Report a Bug"
 msgstr "گزارش ایراد"
 
 msgid "Report a Bug in CherryTree"
-msgstr "خروجی به عنوان 'درخت گیلاس'"
+msgstr "گزارش یک اشکال در CherryTree"
 
 msgid "_Donate"
 msgstr "_کمک مالی"
@@ -2836,7 +2836,7 @@ msgid "Underline Links"
 msgstr "پیوند های زیر خط دار"
 
 msgid "Use Relative Paths for Files And Folders"
-msgstr "استفاده از مسیر های مشابه برای فایل ها و پوشه ها"
+msgstr "استفاده از مسیرهای نسبی برای فایل‌ها و پوشه‌ها"
 
 msgid "Anchor Size"
 msgstr "اندازه لنگر"
@@ -2904,10 +2904,10 @@ msgid "Enable System Tray Docking"
 msgstr "فعال سازی در لیست نرم افزار ها(سینی سیستم)"
 
 msgid "Start Minimized in the System Tray"
-msgstr "شروع با حداقل اندازه در لیست نرم افزارها(سینی سیستم)"
+msgstr "شروع به‌صورت کمینه‌شده در سینی سیستم"
 
 msgid "System Tray"
-msgstr "لیست نرم افزار ها(سینی سیستم)"
+msgstr "سینی سیستم"
 
 msgid "Language"
 msgstr "زبان"
@@ -3087,7 +3087,7 @@ msgid "Timestamp Format"
 msgstr "قالب مهر زمانی"
 
 msgid "Horizontal Rule"
-msgstr "قانون افقی"
+msgstr "خط افقی"
 
 msgid "Chars to Select at Double Click"
 msgstr "انتخاب کاراکترها با دابل کلیک"
@@ -3177,7 +3177,7 @@ msgid "Collapse all Nodes"
 msgstr "جمع کردن تمام گره ها"
 
 msgid "Nodes in Bookmarks Always Visible"
-msgstr "گره های درون نشان ها همیشه ظاهر باشند"
+msgstr "گره‌های نشانک‌شده همیشه قابل مشاهده باشند"
 
 msgid "Nodes Status at Startup"
 msgstr "وضعیت گره ها هنگام شروع"

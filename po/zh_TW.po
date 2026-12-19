@@ -545,13 +545,13 @@ msgid "Single SQLite File"
 msgstr "單獨的 SQLite 檔案"
 
 msgid "Single SQLite File, 7-zip Encrypted and Password Protected"
-msgstr "單獨的 SQLite 檔案，已壓縮及密碼保護"
+msgstr "單一 SQLite 檔案，使用 7-Zip 加密並受密碼保護"
 
 msgid "Single XML File"
 msgstr "單獨的 XML 檔案"
 
 msgid "Single XML File, 7-zip Encrypted and Password Protected"
-msgstr "單獨的 XML 檔案，已壓縮及密碼保護"
+msgstr "單一 XML 檔案，使用 7-Zip 加密並受密碼保護"
 
 msgid "Multiple Files in Hierarchical Folder Structure"
 msgstr "在階層式目錄架構的多個檔案"
@@ -595,7 +595,7 @@ msgid "Save"
 msgstr "儲存"
 
 msgid "The Current Document was Updated."
-msgstr "當前檔案已自動更新。"
+msgstr "目前文件已更新。"
 
 msgid "Do you want to Save the Changes?"
 msgstr "要儲存檔案的修改嗎？"
@@ -958,16 +958,16 @@ msgid "Save To Folder"
 msgstr "儲存到目錄"
 
 msgid "To WebSite"
-msgstr "連接到網址"
+msgstr "連結到網站"
 
 msgid "To File"
 msgstr "連接到檔案"
 
 msgid "To Folder"
-msgstr "到目錄"
+msgstr "連結到目錄"
 
 msgid "To Node"
-msgstr "連接到節點"
+msgstr "連結到節點"
 
 msgid "Anchor Name (optional)"
 msgstr "錨點名稱(可選)"
@@ -1088,7 +1088,7 @@ msgid "Index"
 msgstr "索引"
 
 msgid "Warning: One or More Images Were Reduced to Enter the Page!"
-msgstr "警告：一張或多張圖片被壓縮並插入到當前頁面!"
+msgstr "警告：一張或多張圖片已縮小以符合頁面！"
 
 msgid "LaTeX rendering was blocked for security reasons"
 msgstr "出於安全原因，LaTeX渲染已被阻止"
@@ -1498,7 +1498,7 @@ msgid "_Toggle Case of Selection/Word"
 msgstr "切換已選中文字的大小寫(_T)"
 
 msgid "Toggle the Case of the Selection/the Underlying Word"
-msgstr "切換已選中文字的大小寫"
+msgstr "切換選取內容或游標所在單字的大小寫"
 
 msgid "Cu_t as Plain Text"
 msgstr "剪切為純文字(_T)"
@@ -1894,7 +1894,7 @@ msgid "Set/Unset _To-Do List"
 msgstr "設置/取消To-Do列表(_T)"
 
 msgid "Set/Unset the Current Paragraph/Selection as a To-Do List"
-msgstr "設置/取消To-Do列表"
+msgstr "將目前段落/選取內容設為或取消為待辦清單"
 
 msgid "Justify _Left"
 msgstr "左對齊(_L)"
@@ -2058,7 +2058,7 @@ msgstr "在選取的節點下插入今日節點(_y)"
 
 msgid ""
 "Insert a Node with Hierarchy Year/Month/Day for Today Under the Selected Node"
-msgstr "插入一個今日的 年/月/日 層級節點在選擇節點之下"
+msgstr "在選取節點下插入今日的年/月/日層級節點"
 
 msgid "Insert T_omorrow's Node Under Tree Root"
 msgstr "插入明日節點(_O)在樹根之下"
@@ -2073,7 +2073,7 @@ msgstr "插入明日節點(_W)在選擇節點之下"
 msgid ""
 "Insert a Node with Hierarchy Year/Month/Day for Tomorrow Under the Selected "
 "Node"
-msgstr "插入一個明日的 年/月/日 層級節點在選擇節點之下"
+msgstr "在選取節點下插入明日的年/月/日層級節點"
 
 msgid "C_hange Node Properties..."
 msgstr "修改節點屬性(_H)..."
@@ -2297,7 +2297,7 @@ msgid "Show/Hide _Lines Node Parent to Children"
 msgstr "顯示/隱藏"
 
 msgid "Toggle Show/Hide Lines Between Node Parent and Children"
-msgstr "切換顯示/隱藏父節點與子節點間的行"
+msgstr "切換顯示/隱藏父節點與子節點間的連線"
 
 msgid "Show/Hide Node Name _Header"
 msgstr "顯示/隱藏節點標題頭(_H)"
@@ -2384,13 +2384,13 @@ msgid "From _Plain Text File"
 msgstr "來自純文字檔案(_P)"
 
 msgid "Add Node from a Plain Text File to the Current Tree"
-msgstr "將純文字檔案新增節點到當前樹"
+msgstr "從純文字檔案新增節點到目前樹"
 
 msgid "From _Folder of Plain Text Files"
 msgstr "來自純文字目錄(_F)"
 
 msgid "Add Nodes from a Folder of Plain Text Files to the Current Tree"
-msgstr "將純文字目錄新增節點到當前樹"
+msgstr "從包含純文字檔案的目錄新增節點到目前樹"
 
 msgid "From _HTML File"
 msgstr "來自 HTML 檔案(_H)"
@@ -2672,7 +2672,7 @@ msgid "D_ismiss Link"
 msgstr "取消連結(_I)"
 
 msgid "Dismiss the Link Associated to the Image"
-msgstr "忽略圖片所關聯的連結"
+msgstr "移除與圖片關聯的連結"
 
 msgid "Show/Hide _CherryTree"
 msgstr "顯示/隱藏 CherryTree (_C)"
@@ -2947,7 +2947,7 @@ msgid "Enable Spell Check"
 msgstr "啟用拼寫檢查"
 
 msgid "Spell Check Language"
-msgstr "語言拼寫檢查"
+msgstr "拼字檢查語言"
 
 msgid "Expand CodeBoxes Automatically"
 msgstr "自動擴展代碼框"
@@ -2995,7 +2995,7 @@ msgid "Text Color Foreground"
 msgstr "文字顏色前景"
 
 msgid "Text Color Background"
-msgstr "文字顏色背景"
+msgstr "文字背景色"
 
 msgid "Small"
 msgstr "小型的"
@@ -3004,7 +3004,7 @@ msgid "Scalable Tags"
 msgstr "可伸縮標籤"
 
 msgid "Chars for Bulleted List"
-msgstr "列舉式列表的字元"
+msgstr "項目符號清單的字元"
 
 msgid "Chars for Todo List"
 msgstr "待辦事項列表的字元"
@@ -3073,7 +3073,7 @@ msgid "Timestamp Format"
 msgstr "時間戳格式"
 
 msgid "Horizontal Rule"
-msgstr "定義分割線"
+msgstr "水平分隔線"
 
 msgid "Chars to Select at Double Click"
 msgstr "雙擊選擇的字元"
@@ -3091,13 +3091,13 @@ msgid "Text"
 msgstr "文字"
 
 msgid "Selection Background"
-msgstr "選擇背景"
+msgstr "選取範圍背景色"
 
 msgid "Table"
 msgstr "表格"
 
 msgid "Code"
-msgstr "編碼"
+msgstr "代碼"
 
 msgid "Style Schemes"
 msgstr "樣式方案"

@@ -44,7 +44,7 @@ msgid "Tabs Replaced"
 msgstr "Tabulazioni sostituite"
 
 msgid "Lines Stripped"
-msgstr "Righe rimosse"
+msgstr "Righe con spazi bianchi finali rimossi"
 
 msgid "No Text is Selected."
 msgstr "Nessun testo selezionato."
@@ -1112,7 +1112,7 @@ msgstr "Indice"
 
 msgid "Warning: One or More Images Were Reduced to Enter the Page!"
 msgstr ""
-"Attenzione: una o più immagini è stata ridotta per adattarsi alla pagina!"
+"Attenzione: una o più immagini sono state ridotte per adattarsi alla pagina!"
 
 msgid "LaTeX rendering was blocked for security reasons"
 msgstr "Il rendering LaTeX è stato bloccato per motivi di sicurezza"
@@ -2718,7 +2718,7 @@ msgid "D_ismiss Link"
 msgstr "_Annulla collegamento"
 
 msgid "Dismiss the Link Associated to the Image"
-msgstr "Annulla il collegamento associato all'immagine"
+msgstr "Rimuovi il collegamento associato all'immagine"
 
 msgid "Show/Hide _CherryTree"
 msgstr "Mostra/Nascondi _CherryTree"
@@ -2760,7 +2760,7 @@ msgid "Plain Text and Code"
 msgstr "Testo semplice e codice"
 
 msgid "Tree Explorer"
-msgstr "Albero"
+msgstr "Esplora l'albero"
 
 msgid "Theme"
 msgstr "Tema"

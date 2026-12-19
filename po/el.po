@@ -48,7 +48,7 @@ msgid "Tabs Replaced"
 msgstr "Καρτέλες αντικαταστάθηκαν"
 
 msgid "Lines Stripped"
-msgstr "Διακριτή διαγραφή γραμμών"
+msgstr "Γραμμές από τις οποίες αφαιρέθηκαν χαρακτήρες κενού στο τέλος"
 
 msgid "No Text is Selected."
 msgstr "Δεν έχει επιλεγεί κείμενο."
@@ -323,14 +323,14 @@ msgid "The new parent can't be a descendant of a node to move."
 msgstr "Ο νέος γονικός κόμβος δεν μπορεί να είναι απόγονος ενός κόμβου προς μετακίνηση."
 
 msgid "The new parent can't be the very node to move!"
-msgstr "Άκυρη μετακίνηση γονέα!"
+msgstr "Ο νέος γονέας δεν μπορεί να είναι ο ίδιος ο κόμβος που μετακινείται!"
 
 msgid "The new parent can't be one of his children!"
 msgstr "Ο νέος γονέας δεν μπορεί να ανήκει σε υποκόμβους του!"
 
 #, c-format
 msgid "%s Nodes Properties Changed"
-msgstr "Ιδιότητες κόμβου %s Άλλαξαν"
+msgstr "Άλλαξαν οι ιδιότητες %s κόμβων"
 
 msgid "Multiple selected nodes must have the same parent."
 msgstr "Οι πολλαπλοί επιλεγμένοι κόμβοι πρέπει να έχουν τον ίδιο γονικό κόμβο."
@@ -435,7 +435,7 @@ msgid "Czech"
 msgstr "Τσέχικα"
 
 msgid "Dutch"
-msgstr "Δανικά"
+msgstr "Ολλανδικά"
 
 msgid "Finnish"
 msgstr "Φινλανδικά"
@@ -552,7 +552,7 @@ msgid "Move the Selected Bookmark Down"
 msgstr "Μετακίνηση Επιλεγμένου Σελιδοδείκτη προς τα κάτω"
 
 msgid "Remove the Selected Bookmark"
-msgstr "Μετακίνηση Επιλεγμένου Σελιδοδείκτη"
+msgstr "Αφαίρεση του επιλεγμένου σελιδοδείκτη"
 
 msgid "Sort the Bookmarks Descending"
 msgstr "Φθίνουσα Ταξινόμηση Σελιδοδεικτών"
@@ -893,7 +893,7 @@ msgid "Only Selected Node and Subnodes"
 msgstr "Μόνο επιλεγμένοι κόμβοι και υποκόμβοι"
 
 msgid "Show Iterated Find/Replace Dialog"
-msgstr "Παραθύρου επαναλαμβανόμενης αναζήτησης/αντικατάστασης"
+msgstr "Εμφάνιση διαλόγου επαναλαμβανόμενης αναζήτησης/αντικατάστασης"
 
 msgid "Search options"
 msgstr "Επιλογές αναζήτησης"
@@ -933,7 +933,7 @@ msgid "Hide"
 msgstr "Απόκρυψη"
 
 msgid "Iterate Latest Find/Replace"
-msgstr "Επιλογή τελευταίας αναζήτησης/αντικατάστασης"
+msgstr "Επανάληψη της τελευταίας αναζήτησης/αντικατάστασης"
 
 msgid "Close"
 msgstr "Κλείσιμο"
@@ -1242,7 +1242,7 @@ msgid "Cannot Save: \"%s\" is Read-Only"
 msgstr "Αδυναμία αποθήκευσης: το \"%s\" είναι μόνο για ανάγνωση"
 
 msgid "The Document was Reloaded After External Update to CT* File."
-msgstr "Το έγγραφο ανανεώθηκε έπειτα από εξωτερική ενημέρωση στο αρχείο CT* ."
+msgstr "Το έγγραφο ανανεώθηκε έπειτα από εξωτερική ενημέρωση στο αρχείο CT*."
 
 msgid "Previous"
 msgstr "Προηγούμενο"
@@ -1291,7 +1291,7 @@ msgid "_Tree"
 msgstr "Δέντρο"
 
 msgid "Too_ls"
-msgstr "Εργαλεία"
+msgstr "Ε_ργαλεία"
 
 msgid "_Search"
 msgstr "Αναζήτηση"
@@ -1300,16 +1300,16 @@ msgid "_View"
 msgstr "Προβολή"
 
 msgid "_Bookmarks"
-msgstr "Σελιδοδείκτες"
+msgstr "_Σελιδοδείκτες"
 
 msgid "_Help"
-msgstr "Βοήθεια"
+msgstr "_Βοήθεια"
 
 msgid "Insert _Date Node"
 msgstr "Εισαγωγή κόμβου _ημερομηνίας"
 
 msgid "Node _Move"
-msgstr "Μετακίνηση κόμβου"
+msgstr "Μετα_κίνηση κόμβου"
 
 msgid "Nod_es Sort"
 msgstr "Ταξινόμηση κόμβων"
@@ -1324,7 +1324,7 @@ msgid "_Export"
 msgstr "Εξαγωγή"
 
 msgid "_Preferences"
-msgstr "Ιδιότητες"
+msgstr "_Προτιμήσεις"
 
 msgid "_Recent Documents"
 msgstr "Πρόσφατα έγγραφα"
@@ -1345,7 +1345,7 @@ msgid "_Toggle Heading Property"
 msgstr "Εναλλαγή ιδιότητας Πλαγίων"
 
 msgid "I_nsert"
-msgstr "Εισαγωγή"
+msgstr "Ε_ισαγωγή"
 
 msgid "_Find"
 msgstr "Αναζήτηση"
@@ -1357,7 +1357,7 @@ msgid "Ro_w"
 msgstr "Γραμμή"
 
 msgid "_Table"
-msgstr "Πίνακας"
+msgstr "Πί_νακας"
 
 msgid "_CodeBox"
 msgstr "Πλαίσιο κώδικα"
@@ -1408,7 +1408,7 @@ msgid "Set up the Page for Printing"
 msgstr "Ρύθμιση της σελίδας προς εκτύπωση"
 
 msgid "P_rint..."
-msgstr "Εκτύπωση..."
+msgstr "_Εκτύπωση..."
 
 msgid "Print"
 msgstr "Εκτύπωση"
@@ -1438,7 +1438,7 @@ msgid "Copy Document Path to Clipboard"
 msgstr "Αντιγραφή του μονοπατιού του εγγράφου στο πρόχειρο"
 
 msgid "E_xit CherryTree"
-msgstr "Έξοδος CherryTree"
+msgstr "Έ_ξοδος CherryTree"
 
 msgid "Exit from CherryTree"
 msgstr "Έξοδος από το CherryTree"
@@ -1453,7 +1453,7 @@ msgid "Undo Last Operation"
 msgstr "Ακύρωση τελευταίας δραστηριότητας"
 
 msgid "_Redo"
-msgstr "Επαναφορά"
+msgstr "_Επανάληψη"
 
 msgid "Redo Previously Discarded Operation"
 msgstr "Επανάληψη προηγούμενης απορριπτέας δραστηριότητας"
@@ -1465,13 +1465,13 @@ msgid "Insert an Image"
 msgstr "Εισάγεται μία εικόνα"
 
 msgid "Insert Late_x..."
-msgstr "Εισαγωγή Latex..."
+msgstr "Εισαγωγή Late_x..."
 
 msgid "Insert LatexBox"
 msgstr "Εισαγωγή LatexBox"
 
 msgid "Insert _Table..."
-msgstr "Εισαγωγή πίνακα..."
+msgstr "Εισα_γωγή πίνακα..."
 
 msgid "Insert a Table"
 msgstr "Εισαγωγή πίνακα"
@@ -1504,7 +1504,7 @@ msgid "Insert Table of Contents and Headers Collapsors/Expanders"
 msgstr "Εισαγωγή Πίνακα Περιεχομένων και Σύμπτυκτες / Επεκτάτες Κεφαλίδας"
 
 msgid "Insert Timestam_p"
-msgstr "Εισαγωγή χρονοσήμανσης"
+msgstr "Εισαγωγή χρονοσή_μανσης"
 
 msgid "Insert Timestamp"
 msgstr "Εισαγωγή χρονικής σήμανσης"
@@ -1516,7 +1516,7 @@ msgid "Insert a Special Character"
 msgstr "Εισαγωγή Ειδικού Χαρακτήρα"
 
 msgid "Insert _Horizontal Rule"
-msgstr "Εισαγωγή Οριζόντιου Χάρακα"
+msgstr "Εισαγωγή _οριζόντιας γραμμής"
 
 msgid "Insert Horizontal Rule"
 msgstr "Εισαγωγή ενός οριζοντίου χάρακα"
@@ -1537,8 +1537,7 @@ msgid "_Toggle Case of Selection/Word"
 msgstr "Εναλλαγή πεζών-κεφαλαίων γραμμάτων της επιλογής/λέξεως"
 
 msgid "Toggle the Case of the Selection/the Underlying Word"
-msgstr ""
-"Εναλλαγή πεζών-κεφαλαίων γραμμάτων  της επιλογής/της υπογεγραμμένης λέξεως"
+msgstr "Εναλλαγή πεζών/κεφαλαίων στην επιλογή/στη λέξη κάτω από τον δρομέα"
 
 msgid "Cu_t as Plain Text"
 msgstr "Αποκοπή ως αμορφοποίητο κείμενο"
@@ -1577,13 +1576,13 @@ msgid "Delete the Current Row/Selected Rows"
 msgstr "Διαγραφή της τρέχουσας γραμμής/των επιλεγμένων γραμμών"
 
 msgid "_Duplicate Row"
-msgstr "Διπλότυπο γραμμής"
+msgstr "Διπ_λασιασμός γραμμής"
 
 msgid "Duplicate the Current Row/Selection"
 msgstr "Διπλοτυπία της τρέχουσας γραμμής/επιλογής"
 
 msgid "_Move Up Row"
-msgstr "Μετακίνηση γραμμής προς τα επάνω"
+msgstr "Μετακίνηση γραμμής προς τα επά_νω"
 
 msgid "Move Up the Current Row/Selected Rows"
 msgstr "Μετακίνηση τρέχουσας γραμμής/επιλεγμένων γραμμών προς τα πάνω"
@@ -1592,10 +1591,10 @@ msgid "Mo_ve Down Row"
 msgstr "Μετακίνηση γραμμής προς τα κάτω"
 
 msgid "Move Down the Current Row/Selected Rows"
-msgstr "Μετακίνηση τρέχουσας γραμμής/επιλεγμένων γραμμών προς τα πάνω"
+msgstr "Μετακίνηση της τρέχουσας γραμμής/των επιλεγμένων γραμμών προς τα κάτω"
 
 msgid "C_ut Table"
-msgstr "Αποκοπή πίνακα"
+msgstr "Αποκοπή _πίνακα"
 
 msgid "Cut the Selected Table"
 msgstr "Αποκοπή του επιλεγμένου πίνακα"
@@ -1631,7 +1630,7 @@ msgid "Copy a Table Column"
 msgstr "Αντιγραφή μίας Στήλης Πίνακα"
 
 msgid "_Paste Column"
-msgstr "Επικόλληση Στήλης"
+msgstr "Επικόλληση Σ_τήλης"
 
 msgid "Paste a Table Column"
 msgstr "Επικόλληση στήλης πίνακα"
@@ -1724,7 +1723,7 @@ msgid "Edit the Table Properties"
 msgstr "Επεξεργασία των ιδιοτήτων του πίνακα"
 
 msgid "_Table Export..."
-msgstr "Εξαγωγή πίνακα..."
+msgstr "Ε_ξαγωγή πίνακα..."
 
 msgid "Export Table as CSV File"
 msgstr "Εξαγωγή πίνακα ως αρχείο CSV"
@@ -1748,7 +1747,7 @@ msgid "Save the CodeBox Content To a Text File"
 msgstr "Αποθήκευση πλαισίου κώδικα από αρχείο κειμένου τύπου Text"
 
 msgid "C_ut CodeBox"
-msgstr "Αποκοπή πλαισίου κώδικα"
+msgstr "Αποκοπή πλαισίου _κώδικα"
 
 msgid "Cut the Selected CodeBox"
 msgstr "Αποκοπή του επιλεγμένου πλαισίου κώδικα"
@@ -1824,7 +1823,7 @@ msgid "Remove the Formatting from the Selected Text"
 msgstr "Καθαρισμός μορφοποίησης από το επιλεγμένο κείμενο"
 
 msgid "Text _Color Foreground"
-msgstr "Χρώμα γραμματοσειράς"
+msgstr "_Χρώμα γραμματοσειράς"
 
 msgid "Change the Color of the Selected Text Foreground"
 msgstr "Αλλαγή χρώματος της γραμματοσειράς του επιλεγμένου κειμένου."
@@ -1854,7 +1853,7 @@ msgid "Toggle Underline Property of the Selected Text"
 msgstr "Εναλλαγή της υπογράμμισης του επιλεγμένου κειμένου"
 
 msgid "Toggle Stri_kethrough Property"
-msgstr "Διακριτή διαγραφή. Εναλλαγή ιδιότητας"
+msgstr "Δια_γράμμιση"
 
 msgid "Toggle Strikethrough Property of the Selected Text"
 msgstr "Εναλλαγή της διακριτής διαγραφής του επιλεγμένου κειμένου"
@@ -1896,7 +1895,7 @@ msgid "Toggle h6 Property of the Selected Text"
 msgstr "Εναλλαγή της ιδιότητας Υ6 (Ύψος 6) του επιλεγμένου κειμένου"
 
 msgid "Toggle _Small Property"
-msgstr "Μικρά γράμματα. Εναλλαγή ιδιότητας"
+msgstr "_Μικρό μέγεθος"
 
 msgid "Toggle Small Property of the Selected Text"
 msgstr "Εναλλαγή μικρών γραμμάτων του επιλεγμένου κειμένου"
@@ -1950,7 +1949,7 @@ msgid "Justify Left the Current Paragraph"
 msgstr "Αριστερή στοίχιση της τρέχουσας παραγράφου"
 
 msgid "Justify _Center"
-msgstr "Οριζόντιο κεντράρισμα"
+msgstr "Οριζόντιο κεντράρι_σμα"
 
 msgid "Justify Center the Current Paragraph"
 msgstr "Οριζόντιο κεντράρισμα της τρέχουσας παραγράφου"
@@ -1977,7 +1976,7 @@ msgid "_Unindent Paragraph"
 msgstr "Χωρίς Εσοχή Παραγράφου"
 
 msgid "Unindent the Current Paragraph"
-msgstr "Χωρίς Εσοχή της τρέχουσας παραγράφου"
+msgstr "Μείωση εσοχής της τρέχουσας παραγράφου"
 
 msgid "_Expand TOC Headers"
 msgstr "Ανάπτυξη όλων των τίτλων περιεχομένου"
@@ -2019,7 +2018,7 @@ msgid "Replace Tabs with Spaces"
 msgstr "Αντικατάσταση καρτελών με κενά"
 
 msgid "_Command Palette..."
-msgstr "Παλέτα εντολών..."
+msgstr "_Παλέτα εντολών..."
 
 msgid "Command Palette"
 msgstr "Παλέτα εντολών"
@@ -2031,7 +2030,7 @@ msgid "Execute All Code in CodeBox or Node"
 msgstr "Εκτέλεση όλου του κώδικα εντός του πλαισίου ή του κόμβου"
 
 msgid "E_xecute Code Line or Selection"
-msgstr "Εκτέλεση γραμμής εντολών ή επιλογής"
+msgstr "_Εκτέλεση γραμμής κώδικα ή επιλογής"
 
 msgid "Execute Code from Current Line or Selected Text"
 msgstr "Εκτέλεση Κώδικα από την τρέχουσα γραμμή ή το επιλεγμένο κείμενο"
@@ -2040,16 +2039,16 @@ msgid "Tree"
 msgstr "Δέντρο"
 
 msgid "Go _Back"
-msgstr "Πίσω"
+msgstr "_Πίσω"
 
 msgid "Go to the Previous Visited Node"
 msgstr "Μετάβαση στον προηγούμενο κόμβο"
 
 msgid "Go _Forward"
-msgstr "Εμπρός"
+msgstr "_Εμπρός"
 
 msgid "Go to the Next Visited Node"
-msgstr "Μετάβαση στον επόμενο κόμβο"
+msgstr "Μετάβαση στον επόμενο κόμβο που επισκεφθήκατε"
 
 msgid "Add _Node..."
 msgstr "Προσθήκη κόμβου..."
@@ -2076,7 +2075,7 @@ msgid "Duplicate the Selected Node and the Subnodes"
 msgstr "Αντέγραψε τον επιλεγμένο κόμβο και υποκόμβους"
 
 msgid "_Create Shared Node"
-msgstr "Δημιουργία Κοινού Κόμβου"
+msgstr "Δημι_ουργία Κοινού Κόμβου"
 
 msgid "Create a New Node Sharing the Same Data of the Selected Node"
 msgstr "Προσθήκη ενός κόμβου με ίδια δεδομένα με τον επιλεγμένο κόμβο"
@@ -2159,7 +2158,7 @@ msgstr ""
 "κόμβων"
 
 msgid "_Handle Bookmarks..."
-msgstr "Επεξεργασία σελιδοδεικτών..."
+msgstr "Διαχείριση _σελιδοδεικτών..."
 
 msgid "Add to Boo_kmarks"
 msgstr "Προσθήκη στους σελιδοδείκτες"
@@ -2174,7 +2173,7 @@ msgid "Remove the Current Node from the Bookmarks List"
 msgstr "Απομάκρυνση του τρέχοντος κόμβου από τους σελιδοδείκτες"
 
 msgid "E_xpand All Nodes"
-msgstr "Ανάπτυξη κόμβων"
+msgstr "Ανάπτυξη όλων των κόμβ_ων"
 
 msgid "Expand All the Tree Nodes"
 msgstr "Ανάπτυξη όλων των κόμβων"
@@ -2216,7 +2215,7 @@ msgid "Change the Selected Node's Parent"
 msgstr "Αλλαγή γονέα στον επιλεγμένο κόμβο"
 
 msgid "Sort Tree _Ascending"
-msgstr "Αύξουσα ταξινόμηση δένδρου"
+msgstr "Αύξουσα τα_ξινόμηση δένδρου"
 
 msgid "Sort the Tree Ascending"
 msgstr "Αύξουσα ταξινόμηση του δένδρου"
@@ -2237,10 +2236,10 @@ msgid "Sort Siblings D_escending"
 msgstr "Φθίνουσα ταξινόμηση αμφιθαλών κόμβων"
 
 msgid "Sort all the Siblings of the Selected Node Descending"
-msgstr "Αύξουσα ταξινόμηση των επιλεγμένων υπό τον ίδιο γονέα κόμβων"
+msgstr "Ταξινόμηση όλων των αδελφών κόμβων του επιλεγμένου κόμβου κατά φθίνουσα σειρά"
 
 msgid "De_lete Node"
-msgstr "Διαγραφή κόμβου"
+msgstr "Διαγρα_φή κόμβου"
 
 msgid "Delete the Selected Node"
 msgstr "Διαγραφή του επιλεγμένου κόμβου"
@@ -2270,7 +2269,7 @@ msgid "Find _in Multiple Nodes..."
 msgstr "Αναζήτηση στους κόμβους..."
 
 msgid "Find in Multiple Nodes"
-msgstr "Αναζήτηση στους κόμβους"
+msgstr "Αναζήτηση σε πολλούς κόμβους"
 
 msgid "Find _Again"
 msgstr "Επανάληψη αναζήτησης"
@@ -2279,7 +2278,7 @@ msgid "Iterate the Last Find Operation"
 msgstr "Επανέλαβε την τελευταία αναζήτηση"
 
 msgid "Find _Back"
-msgstr "Προηγούμενη αναζήτηση"
+msgstr "_Προηγούμενη αναζήτηση"
 
 msgid "Iterate the Last Find Operation in Opposite Direction"
 msgstr "Επανέλαβε την τελευταία αναζήτηση προς αντίθετη κατεύθυνση"
@@ -2328,7 +2327,7 @@ msgid "Toggle Show/Hide Terminal"
 msgstr "Εμφάνιση/απόκρυψη του τερματικού"
 
 msgid "Toggle Focus Terminal/Te_xt"
-msgstr "Εναλλαγή εστίασης σε τερματικό/κείμενο"
+msgstr "Εναλλαγή εστίασης σε τερματικό/_κείμενο"
 
 msgid "Toggle Focus Between Terminal and Text"
 msgstr "Εναλλαγή εστίασης μεταξύ τερματικού και κειμένου"
@@ -2355,7 +2354,7 @@ msgid "Show/Hide _Lines Node Parent to Children"
 msgstr "Εμφάνιση/Απόκρυψη κόμβου Γονέα και Παιδιού"
 
 msgid "Toggle Show/Hide Lines Between Node Parent and Children"
-msgstr "Εναλλαγή εμφάνισης/απόκρυψης μεταξύ κόμβου γονέα και παιδιού"
+msgstr "Εναλλαγή εμφάνισης/απόκρυψης των γραμμών μεταξύ του γονικού και των θυγατρικών κόμβων"
 
 msgid "Show/Hide Node Name _Header"
 msgstr "Εμφάνιση/Απόκρυψη _επικεφαλίδας ονόματος κόμβου"
@@ -2382,7 +2381,7 @@ msgid "Decrease the Size of the Toolbar Icons"
 msgstr "Ελάττωση μεγέθους όλων των εικονιδίων της εργαλειοθήκης"
 
 msgid "More Last _Visited Nodes on Node Name Header"
-msgstr "Πιο πρόσφατες επισκέψεις κόμβων στην επικεφαλίδα"
+msgstr "Περισσότεροι πρόσφατα _επισκεφθέντες κόμβοι στην κεφαλίδα ονόματος κόμβου"
 
 msgid "Increase the Number of Last Visited Nodes on Node Name Header"
 msgstr "Αύξηση του αριθμού πιο προσφάτων επισκέψεων κόμβων στην επικεφαλίδα"
@@ -2412,7 +2411,7 @@ msgid "Do Not Place the Menubar in the Titlebar"
 msgstr "Μη τοποθέτηση της Μπάρας Μενού στην Μπάρα Τίτλου"
 
 msgid "Enable Menubar i_n Titlebar"
-msgstr "Ενεργοποίηση της Μπάρας Μενού στην Μπάρα Τίτλου"
+msgstr "Ενεργοποίηση της Μπάρας _Μενού στην Μπάρα Τίτλου"
 
 msgid "Place the Menubar in the Titlebar"
 msgstr "Τοποθέτηση της Μπάρας Μενού στην Μπάρα Τίτλου"
@@ -2421,13 +2420,13 @@ msgid "Import"
 msgstr "Εισαγωγή"
 
 msgid "From _CherryTree File"
-msgstr "Από αρχείο CherryTree"
+msgstr "Από _αρχείο CherryTree"
 
 msgid "Add Nodes of a CherryTree File to the Current Tree"
 msgstr "Εισαγωγή κόμβων από αρχείο CherryTree στο τρέχων δένδρο"
 
 msgid "From _CherryTree Folder"
-msgstr "Από φάκελο CherryTree"
+msgstr "Από φάκελο _CherryTree"
 
 msgid "Add Nodes of a CherryTree Folder to the Current Tree"
 msgstr "Εισαγωγή κόμβων από αρχείο CherryTree στο τρέχων δένδρο"
@@ -2439,10 +2438,10 @@ msgid "Add Nodes from an Indented List File to the Current Tree"
 msgstr "Εισαγωγή κόμβων από αρχείο λίστας εσοχής στο τρέχων δέντρο"
 
 msgid "From _Plain Text File"
-msgstr "Από αρχείο TEXT"
+msgstr "Από αρχείο _TEXT"
 
 msgid "Add Node from a Plain Text File to the Current Tree"
-msgstr "Εισαγωγή κόμβων από αρχείο TEXT στο τρέχων δένδρο"
+msgstr "Εισαγωγή κόμβου από αρχείο απλού κειμένου στο τρέχον δέντρο"
 
 msgid "From _Folder of Plain Text Files"
 msgstr "Από _φάκελο αρχείων απλού κειμένου"
@@ -2493,7 +2492,7 @@ msgid "Add Nodes of a Leo File to the Current Tree"
 msgstr "Εισαγωγή κόμβων από αρχείο Leo στο τρέχων δένδρο"
 
 msgid "From _Mempad File"
-msgstr "Από αρχείο Mempad"
+msgstr "Από αρχείο _Mempad"
 
 msgid "Add Nodes of a Mempad File to the Current Tree"
 msgstr "Εισαγωγή κόμβων από αρχείο Mempad στο τρέχων δένδρο"
@@ -2523,7 +2522,7 @@ msgid "Add Nodes of a Treepad Lite File to the Current Tree"
 msgstr "Εισαγωγή κόμβων από αρχείο Treepad στο τρέχων δένδρο"
 
 msgid "From _Zim Folder"
-msgstr "Από φάκελο Zim"
+msgstr "Από φάκελο _Zim"
 
 msgid "Add Nodes of a Zim Folder to the Current Tree"
 msgstr "Εισαγωγή κόμβων από φάκελο Zim στο τρέχων δένδρο"
@@ -2571,7 +2570,7 @@ msgid "Visit CherryTree's Website"
 msgstr "Επίσκεψη ιστοτόπου CherryTree"
 
 msgid "_Source Code"
-msgstr "Πηγαίος κώδικας"
+msgstr "Πηγαίος _κώδικας"
 
 msgid "Browse CherryTree's Source Code Online"
 msgstr "Περιήγηση στον Online Πηγαίο Κώδικα του CherryTree"
@@ -2595,7 +2594,7 @@ msgid "CherryTree's Online Manual"
 msgstr "Διαδικτυακό εγχειρίδιο CherryTree"
 
 msgid "_About"
-msgstr "Περί"
+msgstr "_Περί"
 
 msgid "_Open Preferences Directory"
 msgstr "Άνοιγμα καταλόγου ιδιοτήτων"
@@ -2604,7 +2603,7 @@ msgid "Open the Directory with Preferences Files"
 msgstr "Άνοιγμα του καταλόγου με τα αρχεία των ιδιοτήτων"
 
 msgid "C_ut Anchor"
-msgstr "Αποκοπή άγκυρας"
+msgstr "Αποκοπή _άγκυρας"
 
 msgid "Cut the Selected Anchor"
 msgstr "Αποκοπή της επιλεγμένης άγκυρας"
@@ -2667,7 +2666,7 @@ msgid "Save the Selected LatexBox as a PNG file"
 msgstr "Αποθήκευση του επιλεγμένου LatexBox σε αρχείο PNG"
 
 msgid "_Edit LatexBox..."
-msgstr "Επεξεργασία του LatexBox..."
+msgstr "Ε_πεξεργασία του LatexBox..."
 
 msgid "Edit the Selected LatexBox"
 msgstr "Επεξεργασία επιλεγμένου LatexBox"
@@ -2685,7 +2684,7 @@ msgid "Copy the Selected LatexBox"
 msgstr "Αντιγραφή του επιλεγμένου LatexBox"
 
 msgid "_Delete LatexBox"
-msgstr "Διαγραφή LatexBox"
+msgstr "Διαγρα_φή LatexBox"
 
 msgid "Delete the Selected LatexBox"
 msgstr "Διαγραφή του επιλεγμένου LatexBox"
@@ -2721,7 +2720,7 @@ msgid "Delete the Selected Image"
 msgstr "Διαγραφή της επιλεγμένης εικόνας"
 
 msgid "Edit _Link..."
-msgstr "Επεξεργασία συνδέσμου..."
+msgstr "Επεξεργασία _συνδέσμου..."
 
 msgid "Edit the Link Associated to the Image"
 msgstr "Εισαγωγή συνδέσμου στην εικόνα"
@@ -2799,7 +2798,7 @@ msgid "Code Font"
 msgstr "Γραμματοσειρά Κώδικα"
 
 msgid "Terminal Font"
-msgstr "Φόντο Γραμμής Εντολών"
+msgstr "Γραμματοσειρά τερματικού"
 
 msgid "Tree Font"
 msgstr "Γραμματοσειρά Δένδρου"
@@ -2836,7 +2835,7 @@ msgstr ""
 "Ελάχιστο μέγεθος ρυθμιστικού γραμμής κύλισης (0 = Προεπιλογή συστήματος)"
 
 msgid "Scrollbar Overlays Text Editor"
-msgstr "Επεξεργαστής κειμένου επικαλύψεων γραμμής κύλισης"
+msgstr "Η γραμμή κύλισης επικαλύπτει τον επεξεργαστή κειμένου"
 
 msgid "System Default"
 msgstr "Προεπιλογή συστήματος"
@@ -3134,7 +3133,7 @@ msgid "Timestamp Format"
 msgstr "Μορφοποίηση χρονικής σήμανσης"
 
 msgid "Horizontal Rule"
-msgstr "Οριζόντιος χάρακας"
+msgstr "Οριζόντια γραμμή"
 
 msgid "Chars to Select at Double Click"
 msgstr "Χαρακτήρες για την επιλογή με διπλό κλικ"
@@ -3261,8 +3260,8 @@ msgstr "Εισαγωγή κωδικού για %s"
 
 msgid "Failed integrity check of the saved document. Try File-->Save As"
 msgstr ""
-"Αποτυχία ελέγχου ακεραιότητας του αποθηκευμένου εγγράφου. Δοκιμάστε Φάκελος--"
-"> Αποθήκευση ως"
+"Αποτυχία ελέγχου ακεραιότητας του αποθηκευμένου εγγράφου. Δοκιμάστε "
+"Αρχείο → Αποθήκευση ως"
 
 msgid "Failed to encrypt the file"
 msgstr "Αποτυχία κρυπτογράφησης φακέλου"

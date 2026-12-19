@@ -48,7 +48,7 @@ msgid "Tabs Replaced"
 msgstr "Karty"
 
 msgid "Lines Stripped"
-msgstr "Odstránené čiary"
+msgstr "riadkov s odstránenými koncovými medzerami"
 
 msgid "No Text is Selected."
 msgstr "Nie je vybraný žiadny text."
@@ -246,7 +246,7 @@ msgid "Cannot Edit Embedded File in Read Only Node."
 msgstr "Nie je možné upraviť vložený súbor v uzle určenom len na čítanie."
 
 msgid "Embedded File Automatically Updated:"
-msgstr "Vložený súbor sa automaticky aktualizuje:"
+msgstr "Vložený súbor bol automaticky aktualizovaný:"
 
 msgid "No Node is Selected"
 msgstr "Nie je vybraný žiadny uzol"
@@ -977,7 +977,7 @@ msgid "Save File as"
 msgstr "Uložiť súbor ako"
 
 msgid "Save To Folder"
-msgstr "Uložiť do súboru"
+msgstr "Uložiť do priečinka"
 
 msgid "To WebSite"
 msgstr "Pre webstránku"
@@ -986,10 +986,10 @@ msgid "To File"
 msgstr "Pre súbor"
 
 msgid "To Folder"
-msgstr "Pre priečinok"
+msgstr "Do priečinka"
 
 msgid "To Node"
-msgstr "Pre uzol"
+msgstr "Do uzla"
 
 msgid "Anchor Name (optional)"
 msgstr "Názov kotvy (voliteľný)"
@@ -2414,7 +2414,7 @@ msgid "From _Plain Text File"
 msgstr "Z textového súboru"
 
 msgid "Add Node from a Plain Text File to the Current Tree"
-msgstr "Pridať uzly z textového súboru Indented List do aktuálneho stromu"
+msgstr "Pridať uzol z textového súboru do aktuálneho stromu"
 
 msgid "From _Folder of Plain Text Files"
 msgstr "Z priečinka s _textovými súbormi"
@@ -3027,7 +3027,7 @@ msgid "Text Color Foreground"
 msgstr "Farba písma"
 
 msgid "Text Color Background"
-msgstr "Farba pozadia"
+msgstr "Farba pozadia textu"
 
 msgid "Small"
 msgstr "Malé"

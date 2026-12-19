@@ -48,7 +48,7 @@ msgid "Tabs Replaced"
 msgstr "Substituir Tabulações"
 
 msgid "Lines Stripped"
-msgstr "Linhas Retiradas"
+msgstr "Linhas com espaços finais removidos"
 
 msgid "No Text is Selected."
 msgstr "Nenhum texto foi selecionado."
@@ -891,7 +891,7 @@ msgid "Only Selected Node and Subnodes"
 msgstr "Apenas Nó selecionado e filhos"
 
 msgid "Show Iterated Find/Replace Dialog"
-msgstr "Exibir Janela de Busca/Substituir texto"
+msgstr "Exibir janela de busca/substituição iterativa"
 
 msgid "Search options"
 msgstr "Opções de pesquisa"
@@ -1287,7 +1287,7 @@ msgid "_Tree"
 msgstr "_Árvore"
 
 msgid "Too_ls"
-msgstr "Ferramentas"
+msgstr "_Ferramentas"
 
 msgid "_Search"
 msgstr "Pesquisar"
@@ -1296,10 +1296,10 @@ msgid "_View"
 msgstr "Exibir"
 
 msgid "_Bookmarks"
-msgstr "Favoritos"
+msgstr "_Favoritos"
 
 msgid "_Help"
-msgstr "Ajuda"
+msgstr "_Ajuda"
 
 msgid "Insert _Date Node"
 msgstr "Inserir nó de _data"
@@ -1392,7 +1392,7 @@ msgid "Save File and Vacuum"
 msgstr "Salva arquivo e fecha"
 
 msgid "Save _As..."
-msgstr "Salvar Como..."
+msgstr "Salvar _como..."
 
 msgid "Save File As"
 msgstr "Salvar arquivo como"
@@ -1434,7 +1434,7 @@ msgid "Copy Document Path to Clipboard"
 msgstr "Copiar caminho do documento para a área de transferência"
 
 msgid "E_xit CherryTree"
-msgstr "Sair do CherryTree"
+msgstr "_Sair do CherryTree"
 
 msgid "Exit from CherryTree"
 msgstr "Sair do CherryTree"
@@ -1497,7 +1497,7 @@ msgid "Insert T_OC and Headers Collapsors..."
 msgstr "Inserir Índice e Cabeçalhos Colapsores..."
 
 msgid "Insert Table of Contents and Headers Collapsors/Expanders"
-msgstr "Inserir Índice e Cabeçalhos Colapsadores/Expansores"
+msgstr "Inserir índice e controles para recolher/expandir cabeçalhos"
 
 msgid "Insert Timestam_p"
 msgstr "Insere marcação de tem_po"
@@ -1512,7 +1512,7 @@ msgid "Insert a Special Character"
 msgstr "Insere um caractere especial"
 
 msgid "Insert _Horizontal Rule"
-msgstr "Inserir Régua _Horizontal"
+msgstr "Inserir _linha horizontal"
 
 msgid "Insert Horizontal Rule"
 msgstr "Insere uma régua horizontal"
@@ -1590,7 +1590,7 @@ msgid "Move Down the Current Row/Selected Rows"
 msgstr "Move abaixo as linhas selecionadas/linha atual"
 
 msgid "C_ut Table"
-msgstr "Recortar tabela"
+msgstr "Re_cortar tabela"
 
 msgid "Cut the Selected Table"
 msgstr "Recorta a tabela selecionada"
@@ -1626,7 +1626,7 @@ msgid "Copy a Table Column"
 msgstr "Copiar uma coluna da tabela"
 
 msgid "_Paste Column"
-msgstr "Colar uma coluna"
+msgstr "_Colar uma coluna"
 
 msgid "Paste a Table Column"
 msgstr "Colar uma coluna da tabela"
@@ -1743,7 +1743,7 @@ msgid "Save the CodeBox Content To a Text File"
 msgstr "Salva o conteúdo da Caixa de Código em um arquivo de texto"
 
 msgid "C_ut CodeBox"
-msgstr "Recortar caixa de código"
+msgstr "Re_cortar caixa de código"
 
 msgid "Cut the Selected CodeBox"
 msgstr "Recorta a caixa de código selecionada"
@@ -1848,7 +1848,7 @@ msgid "Toggle Underline Property of the Selected Text"
 msgstr "Alterna o estado de sublinhado do texto selecionado"
 
 msgid "Toggle Stri_kethrough Property"
-msgstr "Riscado"
+msgstr "Alternar texto _riscado"
 
 msgid "Toggle Strikethrough Property of the Selected Text"
 msgstr "Alterna o estado de riscado do texto selecionado"
@@ -1890,7 +1890,7 @@ msgid "Toggle h6 Property of the Selected Text"
 msgstr "Alterna o estado de h6 do texto selecionado"
 
 msgid "Toggle _Small Property"
-msgstr "Alternar Texto Pequeno"
+msgstr "Alternar _texto pequeno"
 
 msgid "Toggle Small Property of the Selected Text"
 msgstr "Alterna o estado de texto pequeno do texto selecionado"
@@ -2029,13 +2029,13 @@ msgid "Tree"
 msgstr "Árvore"
 
 msgid "Go _Back"
-msgstr "Retornar"
+msgstr "_Retornar"
 
 msgid "Go to the Previous Visited Node"
 msgstr "Retorna ao nó visitado anteriormente"
 
 msgid "Go _Forward"
-msgstr "Avançar"
+msgstr "_Avançar"
 
 msgid "Go to the Next Visited Node"
 msgstr "Ir ao próximo nó visitado"
@@ -2140,7 +2140,7 @@ msgstr ""
 "pai"
 
 msgid "_Handle Bookmarks..."
-msgstr "Gerenciar favoritos..."
+msgstr "_Gerenciar favoritos..."
 
 msgid "Add to Boo_kmarks"
 msgstr "Adicionar aos _favoritos"
@@ -2230,7 +2230,7 @@ msgid "Find/Replace"
 msgstr "Localizar/Substituir"
 
 msgid "_Quick Node Selection..."
-msgstr "Seleção rápida de nós..."
+msgstr "_Seleção rápida de nós..."
 
 msgid "Quick Node Selection"
 msgstr "Seleção rápida de nós"
@@ -2260,7 +2260,7 @@ msgid "Iterate the Last Find Operation"
 msgstr "Itera a última operação de pesquisa"
 
 msgid "Find _Back"
-msgstr "Procurar reverso"
+msgstr "Procurar _para trás"
 
 msgid "Iterate the Last Find Operation in Opposite Direction"
 msgstr "Itera a última operação de Encontrar na direção oposta"
@@ -2363,7 +2363,7 @@ msgid "Decrease the Size of the Toolbar Icons"
 msgstr "Diminui o tamanho dos ícones da barra de ferramentas"
 
 msgid "More Last _Visited Nodes on Node Name Header"
-msgstr "Mais nós visitados recentemente no cabeçalho do nome do nó"
+msgstr "_Mais nós visitados recentemente no cabeçalho do nome do nó"
 
 msgid "Increase the Number of Last Visited Nodes on Node Name Header"
 msgstr "Aumentar o número de últimos nós visitados no cabeçalho do nome do nó"
@@ -2393,10 +2393,10 @@ msgid "Do Not Place the Menubar in the Titlebar"
 msgstr "Não colocar a barra de menus na barra de título"
 
 msgid "Enable Menubar i_n Titlebar"
-msgstr "Habilitar Barra de Menu na Title Bar"
+msgstr "Habilitar _barra de menu na barra de título"
 
 msgid "Place the Menubar in the Titlebar"
-msgstr "Coloque a Manu Bar na Title Bar"
+msgstr "Colocar a barra de menu na barra de título"
 
 msgid "Import"
 msgstr "Importar"
@@ -2423,7 +2423,7 @@ msgid "From _Plain Text File"
 msgstr "De Arquivo Texto _Puro"
 
 msgid "Add Node from a Plain Text File to the Current Tree"
-msgstr "Adiciona nó de um arquivo de texto puro à arvore atual"
+msgstr "Adiciona nó de um arquivo de texto puro à árvore atual"
 
 msgid "From _Folder of Plain Text Files"
 msgstr "De uma _pasta de arquivos texto puro"
@@ -2453,7 +2453,7 @@ msgid "From _Folder of Markdown Files"
 msgstr "De uma _pasta de arquivos Markdown(HTML)"
 
 msgid "Add Nodes from a Folder of Markdown Files to the Current Tree"
-msgstr "Adiciona nós de uma pasta de arquivos Markdown(HTML) à árvore atual"
+msgstr "Adiciona nós de uma pasta de arquivos Markdown à árvore atual"
 
 msgid "From _Gnote Folder"
 msgstr "De uma pasta do _Gnote"
@@ -2549,10 +2549,10 @@ msgid "_Website"
 msgstr "_Site"
 
 msgid "Visit CherryTree's Website"
-msgstr "Visite CherryTree site"
+msgstr "Visite o site do CherryTree"
 
 msgid "_Source Code"
-msgstr "Código-fonte"
+msgstr "_Código-fonte"
 
 msgid "Browse CherryTree's Source Code Online"
 msgstr "Navegue pelo código-fonte do CherryTree on-line"
@@ -2576,7 +2576,7 @@ msgid "CherryTree's Online Manual"
 msgstr "Manual Online do CherryTree"
 
 msgid "_About"
-msgstr "Sobre"
+msgstr "_Sobre"
 
 msgid "_Open Preferences Directory"
 msgstr "Abrir Diretório de Preferências"
@@ -2585,7 +2585,7 @@ msgid "Open the Directory with Preferences Files"
 msgstr "Abre o diretório contendo os arquivos de preferências"
 
 msgid "C_ut Anchor"
-msgstr "Cortar Âncora"
+msgstr "C_ortar âncora"
 
 msgid "Cut the Selected Anchor"
 msgstr "Corta a âncora selecionada"
@@ -2648,7 +2648,7 @@ msgid "Save the Selected LatexBox as a PNG file"
 msgstr "Salva a caixa de código Latex selecionada como um arquivo PNG"
 
 msgid "_Edit LatexBox..."
-msgstr "_Editar a caixa de código Latex..."
+msgstr "_Editar a caixa de LaTeX..."
 
 msgid "Edit the Selected LatexBox"
 msgstr "Edita a caixa de código Latex selecionada"
@@ -2663,7 +2663,7 @@ msgid "_Copy LatexBox"
 msgstr "_Copiar a caixa de código Latex"
 
 msgid "Copy the Selected LatexBox"
-msgstr "Copia a caixa de código Latex selecionada"
+msgstr "Copia a caixa de LaTeX selecionada"
 
 msgid "_Delete LatexBox"
 msgstr "_Deletar a caixa de código Latex"
@@ -3049,7 +3049,7 @@ msgid "Scalable Tags"
 msgstr "Etiquetas escaláveis"
 
 msgid "Chars for Bulleted List"
-msgstr "Caracteres ara a lista de marcadores"
+msgstr "Caracteres para a lista de marcadores"
 
 msgid "Chars for Todo List"
 msgstr "Caracteres para a lista de tarefas"
@@ -3118,7 +3118,7 @@ msgid "Timestamp Format"
 msgstr "Formato da marcação de tempo"
 
 msgid "Horizontal Rule"
-msgstr "Régua horizontal"
+msgstr "Linha horizontal"
 
 msgid "Chars to Select at Double Click"
 msgstr "Selecionar caracteres com clique duplo"
@@ -3136,7 +3136,7 @@ msgid "Text"
 msgstr "Texto"
 
 msgid "Selection Background"
-msgstr "Selecionar plano de fundo"
+msgstr "Plano de fundo da seleção"
 
 msgid "Table"
 msgstr "Tabela"

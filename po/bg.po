@@ -47,7 +47,7 @@ msgid "Tabs Replaced"
 msgstr "Заменени табове"
 
 msgid "Lines Stripped"
-msgstr "Изчистени линии"
+msgstr "Редове с изчистени крайни интервали"
 
 msgid "No Text is Selected."
 msgstr "Няма избран текст."
@@ -555,7 +555,7 @@ msgid "Single SQLite File"
 msgstr "Един SQL файл"
 
 msgid "Single SQLite File, 7-zip Encrypted and Password Protected"
-msgstr "Един SQL файл, 7 zip шифрован и защитен с парола"
+msgstr "Един SQLite файл, шифрован с 7-zip и защитен с парола"
 
 msgid "Single XML File"
 msgstr "Един XML файл"
@@ -592,7 +592,7 @@ msgid "Minutes"
 msgstr "Минута"
 
 msgid "The Password Fields Must be Filled."
-msgstr "Полето парола задължително трябва да се попълни."
+msgstr "Полетата за парола трябва да бъдат попълнени."
 
 msgid "The Two Inserted Passwords Do Not Match."
 msgstr "Въведените пароли не съвпадат."
@@ -887,7 +887,7 @@ msgid "Only Selected Node and Subnodes"
 msgstr "Само избраният клон с дъщерните клони"
 
 msgid "Show Iterated Find/Replace Dialog"
-msgstr "Покажи диалога на последна замяна"
+msgstr "Покажи диалога за повторение на последното търсене/замяна"
 
 msgid "Search options"
 msgstr "Настройки за търсене"
@@ -927,7 +927,7 @@ msgid "Hide"
 msgstr "Скрий"
 
 msgid "Iterate Latest Find/Replace"
-msgstr "Възстановяване на последната промяна"
+msgstr "Повторете последното търсене/замяна"
 
 msgid "Close"
 msgstr "Затваряне"
@@ -1235,7 +1235,7 @@ msgid "Cannot Save: \"%s\" is Read-Only"
 msgstr "Не може да запише: \"%s\" е само за четене"
 
 msgid "The Document was Reloaded After External Update to CT* File."
-msgstr "Документът е презареден след обновяване с друга програма."
+msgstr "Документът беше презареден след външна актуализация на CT* файл."
 
 msgid "Previous"
 msgstr "Предишен"
@@ -1500,7 +1500,7 @@ msgid "Insert Timestam_p"
 msgstr "Вмъкване на времеви печат"
 
 msgid "Insert Timestamp"
-msgstr "Вмъкване на дата"
+msgstr "Вмъкване на времеви печат"
 
 msgid "Insert _Special Character..."
 msgstr "Вмъкване на специален символ..."
@@ -1926,7 +1926,7 @@ msgid "Set/Unset _To-Do List"
 msgstr "Задаване/премахване на списък със _задачи"
 
 msgid "Set/Unset the Current Paragraph/Selection as a To-Do List"
-msgstr "Влючване / Изключване на списъка To-Do"
+msgstr "Включване/изключване на списък със задачи за текущия абзац/избор"
 
 msgid "Justify _Left"
 msgstr "Ляво подравняване"
@@ -2216,7 +2216,7 @@ msgid "Sort Siblings D_escending"
 msgstr "Сортиране на възлите на същото ниво в низходящ _ред"
 
 msgid "Sort all the Siblings of the Selected Node Descending"
-msgstr "Сортирай елементи в намаляващ ред"
+msgstr "Сортирай всички клони на едно ниво с избрания в низходящ ред"
 
 msgid "De_lete Node"
 msgstr "Изтриване на клон"
@@ -2549,7 +2549,7 @@ msgid "Visit CherryTree's Website"
 msgstr "Посети уебсайта на Cherry Tree"
 
 msgid "_Source Code"
-msgstr "_Иззходен код"
+msgstr "_Изходен код"
 
 msgid "Browse CherryTree's Source Code Online"
 msgstr "Преглед на CherryTree изходен код онлайн"
@@ -2582,7 +2582,7 @@ msgid "Open the Directory with Preferences Files"
 msgstr "Отваряне на папка с файлове с настройки"
 
 msgid "C_ut Anchor"
-msgstr "Изряжи котвата"
+msgstr "_Изрежи котвата"
 
 msgid "Cut the Selected Anchor"
 msgstr "Изрязване на избрана котва"
@@ -2777,7 +2777,7 @@ msgid "Code Font"
 msgstr "Шрифт на кода"
 
 msgid "Terminal Font"
-msgstr "Шрифт на DOS конзолата"
+msgstr "Шрифт на терминала"
 
 msgid "Tree Font"
 msgstr "Шрифт на дървото"
@@ -2858,7 +2858,7 @@ msgid "Underline Links"
 msgstr "Подчертани връзки"
 
 msgid "Use Relative Paths for Files And Folders"
-msgstr "Използвай относителен път за файлове и папки"
+msgstr "Използвай относителни пътища за файлове и папки"
 
 msgid "Anchor Size"
 msgstr "Размер на котвата"
@@ -2926,7 +2926,7 @@ msgid "Enable System Tray Docking"
 msgstr "Скриване в системната област"
 
 msgid "Start Minimized in the System Tray"
-msgstr "Стартирай минимизирано в таскбара"
+msgstr "Стартирай минимизирано в системната област"
 
 msgid "System Tray"
 msgstr "Таскбар"
@@ -3106,7 +3106,7 @@ msgid "Vertical Space in Wrapped Lines"
 msgstr "Вертикален отстъп в редовете"
 
 msgid "Timestamp Format"
-msgstr "Формат на датата"
+msgstr "Формат на времевия печат"
 
 msgid "Horizontal Rule"
 msgstr "Хоризонтална линия"
@@ -3127,13 +3127,13 @@ msgid "Text"
 msgstr "Текст"
 
 msgid "Selection Background"
-msgstr "Друг цвят на фона"
+msgstr "Фон на селекцията"
 
 msgid "Table"
-msgstr "Изрежи таблица"
+msgstr "Таблица"
 
 msgid "Code"
-msgstr "Шрифт на кода"
+msgstr "Код"
 
 msgid "Style Schemes"
 msgstr "Стилова схема"
