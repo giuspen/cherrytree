@@ -373,7 +373,8 @@ void CtActions::_export_to_txt(const fs::path& auto_path, bool auto_overwrite)
         selected_roots = _selected_tree_roots();
         export_type = CtDialogs::selnode_selnodeandsub_alltree_dialog(
             *_pCtMainWin, true, &_export_options.include_node_name, nullptr, nullptr, &_export_options.single_file,
-            _pCtMainWin->selected_tree_node_ids().size() > 1u);
+            _pCtMainWin->selected_tree_node_ids().size() > 1u, &_export_options.subfolders,
+            &_export_options.exclude_node_id, &_export_options.include_empty_parents);
     }
     if (export_type == CtExporting::NONESAVE) return;
 

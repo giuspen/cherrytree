@@ -277,6 +277,30 @@ std::string get_node_hierarchical_name(const CtTreeIter tree_iter, const char* s
 
 std::string clean_from_chars_not_for_filename(std::string filename);
 
+// File name usable on all supported platforms (reserved names, trailing dots, control chars, empty names)
+std::string get_portable_filename(const std::string& name);
+
+#if defined(_WIN32)
+// without a longPathAware manifest Windows refuses paths over MAX_PATH; folders need room for an 8.3 name
+constexpr size_t MAX_EXPORT_FILE_PATH_LEN{259};
+constexpr size_t MAX_EXPORT_DIR_PATH_LEN{247};
+#else
+constexpr size_t MAX_EXPORT_FILE_PATH_LEN{4095};
+constexpr size_t MAX_EXPORT_DIR_PATH_LEN{4095};
+#endif
+
+// Pick a name not already in used_keys (case-insensitive), appending " (1)", " (2)"... if needed;
+// both <stem> (as folder) and <stem><extension> (as file) are reserved, and the name is shortened
+// to respect the file name and the path length limits
+std::string get_unique_export_stem(const std::string& name,
+                                   const std::string& parent_dir,
+                                   const std::string& extension,
+                                   const bool also_folder,
+                                   std::set<std::string>& used_keys,
+                                   const bool keep_tail = false,
+                                   const size_t max_file_path_len = MAX_EXPORT_FILE_PATH_LEN,
+                                   const size_t max_dir_path_len = MAX_EXPORT_DIR_PATH_LEN);
+
 Gtk::BuiltinIconSize getIconSize(int size);
 
 void set_widget_margins(Gtk::Widget& widget, int top, int bottom, int left, int right);

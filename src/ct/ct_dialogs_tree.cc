@@ -792,7 +792,10 @@ CtExporting CtDialogs::selnode_selnodeandsub_alltree_dialog(Gtk::Window& parent,
                                                             bool* last_new_node_page,
                                                             bool* last_index_in_page,
                                                             bool* last_single_file,
-                                                            bool multiple_nodes_selected)
+                                                            bool multiple_nodes_selected,
+                                                            bool* last_subfolders,
+                                                            bool* last_exclude_node_id,
+                                                            bool* last_include_empty_parents)
 {
     Gtk::Dialog dialog{_("Involved Nodes"),
                        parent,
@@ -844,6 +847,40 @@ CtExporting CtDialogs::selnode_selnodeandsub_alltree_dialog(Gtk::Window& parent,
         checkbutton_single_file.set_active(*last_single_file);
         content_area->pack_start(checkbutton_single_file);
     }
+    auto separator_item_3 = Gtk::Separator{};
+    auto checkbutton_subfolders = Gtk::CheckButton(_("Subnodes in Subfolders"));
+    auto checkbutton_exclude_node_id = Gtk::CheckButton(_("Exclude Node ID from File Names"));
+    auto checkbutton_include_empty_parents = Gtk::CheckButton(_("Include Empty Parent Nodes"));
+    if (last_subfolders != nullptr) {
+        checkbutton_subfolders.set_active(*last_subfolders);
+        content_area->pack_start(separator_item_3);
+        content_area->pack_start(checkbutton_subfolders);
+    }
+    if (last_exclude_node_id != nullptr) {
+        checkbutton_exclude_node_id.set_active(*last_exclude_node_id);
+        content_area->pack_start(checkbutton_exclude_node_id);
+    }
+    if (last_include_empty_parents != nullptr) {
+        checkbutton_include_empty_parents.set_active(*last_include_empty_parents);
+        content_area->pack_start(checkbutton_include_empty_parents);
+    }
+    // these only apply when multiple nodes are exported into multiple files
+    auto update_files_options_sensitivity = [&]() {
+        const bool multiple_files = (radiobutton_selnodeandsub.get_active() or radiobutton_alltree.get_active()) and
+                                    not (last_single_file != nullptr and checkbutton_single_file.get_active());
+        checkbutton_subfolders.set_sensitive(multiple_files);
+        checkbutton_exclude_node_id.set_sensitive(multiple_files);
+        checkbutton_include_empty_parents.set_sensitive(multiple_files and checkbutton_subfolders.get_active());
+    };
+    if (last_subfolders != nullptr or last_exclude_node_id != nullptr or last_include_empty_parents != nullptr) {
+        radiobutton_selection.signal_toggled().connect(update_files_options_sensitivity);
+        radiobutton_selnode.signal_toggled().connect(update_files_options_sensitivity);
+        radiobutton_selnodeandsub.signal_toggled().connect(update_files_options_sensitivity);
+        radiobutton_alltree.signal_toggled().connect(update_files_options_sensitivity);
+        checkbutton_single_file.signal_toggled().connect(update_files_options_sensitivity);
+        checkbutton_subfolders.signal_toggled().connect(update_files_options_sensitivity);
+        update_files_options_sensitivity();
+    }
     content_area->show_all();
     const int response = dialog.run();
 
@@ -851,6 +888,9 @@ CtExporting CtDialogs::selnode_selnodeandsub_alltree_dialog(Gtk::Window& parent,
     if (last_index_in_page != nullptr) *last_index_in_page = checkbutton_index_in_page.get_active();
     if (last_new_node_page != nullptr) *last_new_node_page = checkbutton_new_node_page.get_active();
     if (last_single_file != nullptr) *last_single_file = checkbutton_single_file.get_active();
+    if (last_subfolders != nullptr) *last_subfolders = checkbutton_subfolders.get_active();
+    if (last_exclude_node_id != nullptr) *last_exclude_node_id = checkbutton_exclude_node_id.get_active();
+    if (last_include_empty_parents != nullptr) *last_include_empty_parents = checkbutton_include_empty_parents.get_active();
 
     if (response != Gtk::RESPONSE_ACCEPT) return CtExporting::NONESAVE;
     if (radiobutton_selnode.get_active()) return CtExporting::CURRENT_NODE;
@@ -865,7 +905,10 @@ CtExporting CtDialogs::selnode_selnodeandsub_alltree_dialog(Gtk::Window& parent,
                                                             bool* last_new_node_page,
                                                             bool* last_index_in_page,
                                                             bool* last_single_file,
-                                                            bool multiple_nodes_selected)
+                                                            bool multiple_nodes_selected,
+                                                            bool* last_subfolders,
+                                                            bool* last_exclude_node_id,
+                                                            bool* last_include_empty_parents)
 {
     Gtk::Dialog dialog{_("Involved Nodes"), parent, true/*modal*/, true/*use_header_bar*/};
     dialog.add_button(_("Cancel"), Gtk::ResponseType::REJECT);
@@ -911,12 +954,49 @@ CtExporting CtDialogs::selnode_selnodeandsub_alltree_dialog(Gtk::Window& parent,
         checkbutton_single_file.set_active(*last_single_file);
         content_area->append(checkbutton_single_file);
     }
+    auto separator_item_3 = Gtk::Separator{};
+    auto checkbutton_subfolders = Gtk::CheckButton(_("Subnodes in Subfolders"));
+    auto checkbutton_exclude_node_id = Gtk::CheckButton(_("Exclude Node ID from File Names"));
+    auto checkbutton_include_empty_parents = Gtk::CheckButton(_("Include Empty Parent Nodes"));
+    if (last_subfolders != nullptr) {
+        checkbutton_subfolders.set_active(*last_subfolders);
+        content_area->append(separator_item_3);
+        content_area->append(checkbutton_subfolders);
+    }
+    if (last_exclude_node_id != nullptr) {
+        checkbutton_exclude_node_id.set_active(*last_exclude_node_id);
+        content_area->append(checkbutton_exclude_node_id);
+    }
+    if (last_include_empty_parents != nullptr) {
+        checkbutton_include_empty_parents.set_active(*last_include_empty_parents);
+        content_area->append(checkbutton_include_empty_parents);
+    }
+    // these only apply when multiple nodes are exported into multiple files
+    auto update_files_options_sensitivity = [&]() {
+        const bool multiple_files = (radiobutton_selnodeandsub.get_active() or radiobutton_alltree.get_active()) and
+                                    not (last_single_file != nullptr and checkbutton_single_file.get_active());
+        checkbutton_subfolders.set_sensitive(multiple_files);
+        checkbutton_exclude_node_id.set_sensitive(multiple_files);
+        checkbutton_include_empty_parents.set_sensitive(multiple_files and checkbutton_subfolders.get_active());
+    };
+    if (last_subfolders != nullptr or last_exclude_node_id != nullptr or last_include_empty_parents != nullptr) {
+        radiobutton_selection.signal_toggled().connect(update_files_options_sensitivity);
+        radiobutton_selnode.signal_toggled().connect(update_files_options_sensitivity);
+        radiobutton_selnodeandsub.signal_toggled().connect(update_files_options_sensitivity);
+        radiobutton_alltree.signal_toggled().connect(update_files_options_sensitivity);
+        checkbutton_single_file.signal_toggled().connect(update_files_options_sensitivity);
+        checkbutton_subfolders.signal_toggled().connect(update_files_options_sensitivity);
+        update_files_options_sensitivity();
+    }
 
     const int response = _run_dialog_blocking(dialog);
     if (last_include_node_name != nullptr) *last_include_node_name = checkbutton_node_name.get_active();
     if (last_index_in_page != nullptr) *last_index_in_page = checkbutton_index_in_page.get_active();
     if (last_new_node_page != nullptr) *last_new_node_page = checkbutton_new_node_page.get_active();
     if (last_single_file != nullptr) *last_single_file = checkbutton_single_file.get_active();
+    if (last_subfolders != nullptr) *last_subfolders = checkbutton_subfolders.get_active();
+    if (last_exclude_node_id != nullptr) *last_exclude_node_id = checkbutton_exclude_node_id.get_active();
+    if (last_include_empty_parents != nullptr) *last_include_empty_parents = checkbutton_include_empty_parents.get_active();
 
     if (response != Gtk::ResponseType::ACCEPT) return CtExporting::NONESAVE;
     if (radiobutton_selnode.get_active()) return CtExporting::CURRENT_NODE;

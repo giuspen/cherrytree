@@ -59,30 +59,64 @@ void CtExport2Txt::nodes_all_export_to_txt(bool all_tree,
                                            const std::vector<CtTreeIter>& selected_roots,
                                            bool include_subnodes)
 {
-    // function to iterate nodes
+    std::vector<std::string> failed_paths;
+    auto write_file = [&failed_paths](const fs::path& filepath, const Glib::ustring& plain_text) {
+        if (not CtMiscUtil::text_file_set_contents_add_cr_on_win(filepath.string(), plain_text)) {
+            failed_paths.push_back(filepath.string());
+        }
+    };
+    // function to iterate nodes; used_names holds the names already taken in the target folder
     Glib::ustring tree_plain_text;
-    std::function<void(CtTreeIter, bool)> f_traverseFunc;
-    f_traverseFunc = [this, &f_traverseFunc, &export_options, &tree_plain_text, &export_dir](CtTreeIter tree_iter,
-                                                                                           bool include_children) {
+    std::function<void(CtTreeIter, bool, const fs::path&, std::set<std::string>&)> f_traverseFunc;
+    f_traverseFunc = [&](CtTreeIter tree_iter, bool include_children, const fs::path& dir, std::set<std::string>& used_names) {
+        const bool has_children = include_children and not tree_iter->children().empty();
+        fs::path children_dir = dir;
         if (export_dir.empty()) {
             tree_plain_text += node_export_to_txt(tree_iter, "", export_options, -1, -1);
         }
+        else if (export_options.subfolders) {
+            const std::string name = export_options.exclude_node_id
+                ? tree_iter.get_node_name().raw()
+                : fmt::format("{}_{}", tree_iter.get_node_name().raw(), tree_iter.get_node_id());
+            // if too long, the start is cut rather than the node id
+            const std::string stem = CtMiscUtil::get_unique_export_stem(name, dir.string(), ".txt", has_children/*also_folder*/,
+                                                                        used_names, not export_options.exclude_node_id/*keep_tail*/);
+            // the folder of an empty node with subnodes is enough, unless asked otherwise
+            if (not has_children or export_options.include_empty_parents or not _is_node_empty(tree_iter)) {
+                write_file(dir / (stem + ".txt"), node_export_to_txt(tree_iter, "", export_options, -1, -1));
+            }
+            if (has_children) {
+                children_dir = dir / stem;
+                if (0 != g_mkdir_with_parents(children_dir.c_str(), 0777)) {
+                    failed_paths.push_back(children_dir.string());
+                }
+            }
+        }
+        else if (export_options.exclude_node_id) {
+            const std::string stem = CtMiscUtil::get_unique_export_stem(CtMiscUtil::get_node_hierarchical_name(tree_iter),
+                                                                        dir.string(), ".txt", false/*also_folder*/,
+                                                                        used_names, true/*keep_tail*/);
+            write_file(dir / (stem + ".txt"), node_export_to_txt(tree_iter, "", export_options, -1, -1));
+        }
         else {
-            fs::path filepath = export_dir / CtMiscUtil::get_node_hierarchical_name(tree_iter, "--"/*separator*/,
+            fs::path filepath = dir / CtMiscUtil::get_node_hierarchical_name(tree_iter, "--"/*separator*/,
                                                 true/*for_filename*/, true/*root_to_leaf*/, true/*trail_node_id*/, ".txt"/*trailer*/);
-            node_export_to_txt(tree_iter, filepath, export_options, -1, -1);
+            write_file(filepath, node_export_to_txt(tree_iter, "", export_options, -1, -1));
         }
         if (include_children) {
+            std::set<std::string> subfolder_used_names;
+            std::set<std::string>& children_used_names = export_options.subfolders ? subfolder_used_names : used_names;
             for (auto child_iter = tree_iter->children().begin(); child_iter != tree_iter->children().end(); ++child_iter) {
-                f_traverseFunc(_pCtMainWin->get_tree_store().to_ct_tree_iter(child_iter), true);
+                f_traverseFunc(_pCtMainWin->get_tree_store().to_ct_tree_iter(child_iter), true, children_dir, children_used_names);
             }
         }
     };
     // start to iterarte nodes
+    std::set<std::string> used_names;
     if (all_tree) {
         CtTreeIter tree_iter = _pCtMainWin->get_tree_store().get_ct_iter_first();
         for (; tree_iter; ++tree_iter) {
-            f_traverseFunc(tree_iter, true);
+            f_traverseFunc(tree_iter, true, export_dir, used_names);
         }
     }
     else {
@@ -90,13 +124,33 @@ void CtExport2Txt::nodes_all_export_to_txt(bool all_tree,
             ? std::vector<CtTreeIter>{_pCtMainWin->curr_tree_iter()}
             : selected_roots;
         for (const CtTreeIter& root : roots) {
-            if (root) f_traverseFunc(root, include_subnodes);
+            if (root) f_traverseFunc(root, include_subnodes, export_dir, used_names);
         }
     }
 
     if (not single_txt_filepath.empty()) {
-        CtMiscUtil::text_file_set_contents_add_cr_on_win(single_txt_filepath.string(), tree_plain_text);
+        write_file(single_txt_filepath, tree_plain_text);
     }
+    if (not failed_paths.empty()) {
+        constexpr size_t max_listed{5u};
+        std::string message;
+        for (size_t i = 0u; i < failed_paths.size() and i < max_listed; ++i) {
+            message += str::format(_("Write to %s Failed"), failed_paths[i]) + CtConst::CHAR_NEWLINE;
+        }
+        if (failed_paths.size() > max_listed) {
+            message += fmt::format("... (+{})", failed_paths.size() - max_listed);
+        }
+        throw std::runtime_error(message);
+    }
+}
+
+bool CtExport2Txt::_is_node_empty(CtTreeIter tree_iter)
+{
+    Glib::RefPtr<Gtk::TextBuffer> pTextBuffer = tree_iter.get_node_text_buffer();
+    // without a buffer the export reports the failure
+    return pTextBuffer and
+           str::trim(pTextBuffer->get_text()).empty() and
+           tree_iter.get_anchored_widgets_fast().empty();
 }
 
 // Export the Buffer To Txt

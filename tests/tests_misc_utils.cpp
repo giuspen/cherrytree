@@ -188,6 +188,67 @@ TEST(MiscUtilsGroup, str__replace)
     }
 }
 
+TEST(MiscUtilsGroup, get_portable_filename)
+{
+    ASSERT_EQ("hugepages.systemd", CtMiscUtil::get_portable_filename("hugepages.systemd"));
+    ASSERT_EQ("a-b-c_d", CtMiscUtil::get_portable_filename(" a/b\\c d "));
+    ASSERT_EQ("ab", CtMiscUtil::get_portable_filename("a\tb\x7f"));
+    ASSERT_EQ("name", CtMiscUtil::get_portable_filename("name.."));
+    ASSERT_EQ("_", CtMiscUtil::get_portable_filename(""));
+    ASSERT_EQ("_", CtMiscUtil::get_portable_filename("  "));
+    ASSERT_EQ("_", CtMiscUtil::get_portable_filename(".."));
+    ASSERT_EQ("_CON", CtMiscUtil::get_portable_filename("CON"));
+    ASSERT_EQ("_con.tar.gz", CtMiscUtil::get_portable_filename("con.tar.gz"));
+    ASSERT_EQ("_Lpt9", CtMiscUtil::get_portable_filename("Lpt9"));
+    ASSERT_EQ("_COM\u00B9", CtMiscUtil::get_portable_filename("COM\u00B9"));
+    ASSERT_EQ("COM10", CtMiscUtil::get_portable_filename("COM10"));
+    ASSERT_EQ("CONSOLE", CtMiscUtil::get_portable_filename("CONSOLE"));
+}
+
+TEST(MiscUtilsGroup, get_unique_export_stem)
+{
+    const std::string dir{"/export"};
+    {
+        std::set<std::string> used;
+        ASSERT_EQ("Foo", CtMiscUtil::get_unique_export_stem("Foo", dir, ".txt", true, used));
+        // case-insensitive file systems
+        ASSERT_EQ("foo (1)", CtMiscUtil::get_unique_export_stem("foo", dir, ".txt", true, used));
+        ASSERT_EQ("Foo (2)", CtMiscUtil::get_unique_export_stem("Foo", dir, ".txt", false, used));
+        // the folder "Foo.txt" would clash with the file of "Foo"
+        ASSERT_EQ("Foo.txt (1)", CtMiscUtil::get_unique_export_stem("Foo.txt", dir, ".txt", true, used));
+        // equivalent unicode compositions
+        ASSERT_EQ("Caf\u00E9", CtMiscUtil::get_unique_export_stem("Caf\u00E9", dir, ".txt", false, used));
+        ASSERT_EQ("Cafe\u0301 (1)", CtMiscUtil::get_unique_export_stem("Cafe\u0301", dir, ".txt", false, used));
+    }
+    {
+        // file name length, cut on a character boundary also with the suffix
+        std::set<std::string> used;
+        std::string long_name;
+        for (int i = 0; i < 100; ++i) long_name += "\u00E8";
+        const std::string first = CtMiscUtil::get_unique_export_stem(long_name, dir, ".txt", false, used);
+        const std::string second = CtMiscUtil::get_unique_export_stem(long_name, dir, ".txt", false, used);
+        ASSERT_LE(first.size() + 4u, (size_t)CtConst::MAX_FILE_NAME_LEN);
+        ASSERT_LE(second.size() + 4u, (size_t)CtConst::MAX_FILE_NAME_LEN);
+        ASSERT_TRUE(g_utf8_validate(first.c_str(), -1, nullptr));
+        ASSERT_TRUE(g_utf8_validate(second.c_str(), -1, nullptr));
+        ASSERT_EQ(" (1)", second.substr(second.size() - 4u));
+        // the node id at the end is kept
+        const std::string with_id = CtMiscUtil::get_unique_export_stem(std::string(200u, 'a') + "_123", dir, ".txt", false, used, true/*keep_tail*/);
+        ASSERT_EQ("_123", with_id.substr(with_id.size() - 4u));
+    }
+    {
+        // path length limits as on Windows: 244 taken by the parent folder and the separator
+        const std::string deep_dir = "C:\\" + std::string(240u, 'd');
+        std::set<std::string> used;
+        ASSERT_EQ("abcdefghijk", CtMiscUtil::get_unique_export_stem("abcdefghijklmnop", deep_dir, ".txt", false, used, false, 259u, 247u));
+        ASSERT_EQ("abc", CtMiscUtil::get_unique_export_stem("abcdefghijklmnop", deep_dir, ".txt", true, used, false, 259u, 247u));
+        // truncated into a reserved name
+        ASSERT_EQ("_CO", CtMiscUtil::get_unique_export_stem("CONSOLE", deep_dir, ".txt", true, used, false, 259u, 247u));
+        // no room left at all still gives a name, the write failure is then reported
+        ASSERT_EQ("x", CtMiscUtil::get_unique_export_stem("xyz", deep_dir + std::string(20u, 'd'), ".txt", true, used, false, 259u, 247u));
+    }
+}
+
 TEST(MiscUtilsGroup, str__trim)
 {
     {

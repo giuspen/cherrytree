@@ -52,6 +52,7 @@ public:
 private:
     Glib::ustring _plain_process_slot(int start_offset, int end_offset, Glib::RefPtr<Gtk::TextBuffer> curr_buffer, bool check_link_target);
     Glib::ustring _tag_link_in_given_iter(Gtk::TextIter iter);
+    static bool   _is_node_empty(CtTreeIter tree_iter);
 
 private:
     CtMainWin* _pCtMainWin;

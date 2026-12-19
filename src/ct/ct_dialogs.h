@@ -112,7 +112,10 @@ CtExporting selnode_selnodeandsub_alltree_dialog(Gtk::Window& parent,
                                                  bool* last_new_node_page,
                                                  bool* last_index_in_page,
                                                  bool* last_single_file,
-                                                 bool multiple_nodes_selected = false);
+                                                 bool multiple_nodes_selected = false,
+                                                 bool* last_subfolders = nullptr,
+                                                 bool* last_exclude_node_id = nullptr,
+                                                 bool* last_include_empty_parents = nullptr);
 
 // Dialog to select a color, featuring a palette
 enum class CtPickDlgState {SELECTED, CANCEL, REMOVE_COLOR, CALL_AGAIN };
