@@ -151,6 +151,7 @@ public:
     CtTreeIter                        tree_cursor_iter();
     // Selected data holders in tree order, with shared nodes returned once.
     std::vector<CtTreeIter>           selected_tree_iters(bool unique_data_holders = true);
+    std::vector<CtTreeIter>           selected_tree_iters_or_cursor(bool unique_data_holders = true);
     std::vector<CtTreeIter>           selected_tree_root_iters();
     std::vector<CtTreeIter>           selected_tree_root_iters_or_cursor();
     std::vector<gint64>               selected_tree_node_ids();

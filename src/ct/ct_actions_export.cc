@@ -1,4 +1,4 @@
-﻿/*
+/*
  * ct_actions_export.cc
  *
  * Copyright 2009-2026
@@ -210,16 +210,17 @@ void CtActions::_export_print(bool save_to_pdf, const fs::path& auto_path, bool 
     try {
         fs::path pdf_filepath;
         if (export_type == CtExporting::CURRENT_NODE) {
-            const CtTreeIter name_node = selected_roots.empty()
+            const std::vector<CtTreeIter> selected_nodes = _pCtMainWin->selected_tree_iters_or_cursor();
+            const CtTreeIter name_node = selected_nodes.empty()
                 ? _pCtMainWin->curr_tree_iter()
-                : selected_roots.front();
+                : selected_nodes.front();
             if (save_to_pdf) {
                 pdf_filepath = CtMiscUtil::get_node_hierarchical_name(name_node);
                 pdf_filepath = _get_pdf_filepath(pdf_filepath);
                 if (pdf_filepath.empty()) return;
             }
-            if (selected_roots.size() > 1u) {
-                CtExport2Pdf{_pCtMainWin}.nodes_export_print(pdf_filepath, selected_roots, false, _export_options);
+            if (selected_nodes.size() > 1u) {
+                CtExport2Pdf{_pCtMainWin}.nodes_export_print(pdf_filepath, selected_nodes, false, _export_options);
             }
             else {
                 CtExport2Pdf{_pCtMainWin}.node_export_print(pdf_filepath, name_node, _export_options, -1, -1);
@@ -295,18 +296,19 @@ void CtActions::_export_to_html(const fs::path& auto_path, bool auto_overwrite)
     fs::path ret_html_path;
     try {
         if (export_type == CtExporting::CURRENT_NODE) {
-            const CtTreeIter name_node = selected_roots.empty()
+            const std::vector<CtTreeIter> selected_nodes = _pCtMainWin->selected_tree_iters_or_cursor();
+            const CtTreeIter name_node = selected_nodes.empty()
                 ? _pCtMainWin->curr_tree_iter()
-                : selected_roots.front();
+                : selected_nodes.front();
             std::string folder_name = CtMiscUtil::get_node_hierarchical_name(name_node);
             if (export2html.prepare_html_folder("", folder_name, false, ret_html_path)) {
-                if (selected_roots.size() > 1u and _export_options.single_file) {
+                if (selected_nodes.size() > 1u and _export_options.single_file) {
                     export2html.nodes_all_export_to_single_html(
-                        false, _export_options, selected_roots, false/*include_subnodes*/);
+                        false, _export_options, selected_nodes, false/*include_subnodes*/);
                 }
-                else if (selected_roots.size() > 1u) {
-                    for (const CtTreeIter& root : selected_roots) {
-                        export2html.node_export_to_html(root, _export_options, "", -1, -1);
+                else if (selected_nodes.size() > 1u) {
+                    for (const CtTreeIter& node : selected_nodes) {
+                        export2html.node_export_to_html(node, _export_options, "", -1, -1);
                     }
                 }
                 else {
@@ -380,22 +382,23 @@ void CtActions::_export_to_txt(const fs::path& auto_path, bool auto_overwrite)
 
     try {
         if (export_type == CtExporting::CURRENT_NODE) {
-            const CtTreeIter name_node = selected_roots.empty()
+            const std::vector<CtTreeIter> selected_nodes = _pCtMainWin->selected_tree_iters_or_cursor();
+            const CtTreeIter name_node = selected_nodes.empty()
                 ? _pCtMainWin->curr_tree_iter()
-                : selected_roots.front();
+                : selected_nodes.front();
             const fs::path proposed_name = CtMiscUtil::get_node_hierarchical_name(name_node);
-            if (selected_roots.size() > 1u and not _export_options.single_file) {
+            if (selected_nodes.size() > 1u and not _export_options.single_file) {
                 const fs::path folder_path = _get_txt_folder("", proposed_name, false);
                 if (folder_path.empty()) return;
                 CtExport2Txt{_pCtMainWin}.nodes_all_export_to_txt(
-                    false, folder_path, "", _export_options, selected_roots, false/*include_subnodes*/);
+                    false, folder_path, "", _export_options, selected_nodes, false/*include_subnodes*/);
                 return;
             }
             const fs::path txt_filepath = _get_txt_filepath("", proposed_name);
             if (txt_filepath.empty()) return;
-            if (selected_roots.size() > 1u) {
+            if (selected_nodes.size() > 1u) {
                 CtExport2Txt{_pCtMainWin}.nodes_all_export_to_txt(
-                    false, "", txt_filepath, _export_options, selected_roots, false);
+                    false, "", txt_filepath, _export_options, selected_nodes, false);
             }
             else {
                 CtExport2Txt{_pCtMainWin}.node_export_to_txt(name_node, txt_filepath, _export_options, -1, -1);

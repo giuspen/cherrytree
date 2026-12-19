@@ -54,6 +54,17 @@ std::vector<CtTreeIter> CtMainWin::selected_tree_iters(bool unique_data_holders)
     return selected;
 }
 
+std::vector<CtTreeIter> CtMainWin::selected_tree_iters_or_cursor(bool unique_data_holders)
+{
+    auto selected = selected_tree_iters(unique_data_holders);
+    if (selected.empty()) {
+        if (CtTreeIter cursor = tree_cursor_iter()) {
+            selected.push_back(cursor);
+        }
+    }
+    return selected;
+}
+
 std::vector<gint64> CtMainWin::selected_tree_node_ids()
 {
     std::vector<gint64> ids;

@@ -21,6 +21,7 @@
 #include "ct_storage_control.h"
 #include "tests_common.h"
 #include <functional>
+#include <sqlite3.h>
 #include <unordered_set>
 
 namespace {
@@ -760,6 +761,87 @@ void assert_multi_node_selected_actions(CtMainWin* pWin,
         EXPECT_EQ(std::string::npos, page.find("batch-action-child-"));
         EXPECT_EQ(std::string::npos, page.find("child a"));
         EXPECT_EQ(std::string::npos, page.find("child b"));
+    }
+
+    // Selecting an ancestor and its descendant together with Selected Nodes Only
+    // must include both nodes across TXT, HTML, and CT storage exports.
+    select_nodes(a, child_a, child_a);
+    {
+        const auto roots = pWin->selected_tree_root_iters_or_cursor();
+        ASSERT_EQ(1u, roots.size());
+        EXPECT_EQ(a, roots[0].get_node_id());
+
+        const auto selected = pWin->selected_tree_iters_or_cursor();
+        ASSERT_EQ(2u, selected.size());
+        EXPECT_EQ(a, selected[0].get_node_id());
+        EXPECT_EQ(child_a, selected[1].get_node_id());
+
+        const fs::path ancestor_child_txt = temp_dir / "ancestor-child.txt";
+        export_options.include_node_name = true;
+        export_options.single_file = true;
+        CtExport2Txt{pWin}.nodes_all_export_to_txt(
+            false, "", ancestor_child_txt, export_options, selected, false/*include_subnodes*/);
+        const Glib::ustring txt = Glib::file_get_contents(ancestor_child_txt.string());
+        EXPECT_NE(std::string::npos, txt.find("batch-action-a"));
+        EXPECT_NE(std::string::npos, txt.find("batch-action-child-a"));
+        EXPECT_EQ(std::string::npos, txt.find("batch-action-b"));
+        EXPECT_EQ(std::string::npos, txt.find("z-child-a"));
+
+        CtExport2Html html{pWin};
+        fs::path output_dir;
+        ASSERT_TRUE(html.prepare_html_folder(temp_dir, "ancestor-child", false, output_dir));
+        html.nodes_all_export_to_single_html(false, export_options, selected, false/*include_subnodes*/);
+        const std::string page = Glib::file_get_contents((output_dir / "index.html").string());
+        const auto first = page.find(">batch-action-a</h1>");
+        const auto second = page.find(">batch-action-child-a</h1>");
+        EXPECT_NE(std::string::npos, first);
+        EXPECT_NE(std::string::npos, second);
+        EXPECT_LT(first, second);
+        EXPECT_EQ(std::string::npos, page.find("batch-action-b"));
+        EXPECT_EQ(std::string::npos, page.find("z-child-a"));
+
+        // Verify XML (.ctd) export of Selected Nodes Only contains both nodes.
+        const fs::path ctd_path = temp_dir / "ancestor-child.ctd";
+        Glib::ustring error;
+        std::unique_ptr<CtStorageControl> ctd_storage{CtStorageControl::save_as(
+            pWin, ctd_path, CtDocType::XML, "", error, CtExporting::CURRENT_NODE, 0, -1)};
+        ASSERT_NE(nullptr, ctd_storage) << error.raw();
+        ctd_storage.reset();
+        const std::string ctd_content = Glib::file_get_contents(ctd_path.string());
+        EXPECT_NE(std::string::npos, ctd_content.find("name=\"batch-action-a\""));
+        EXPECT_NE(std::string::npos, ctd_content.find("name=\"batch-action-child-a\""));
+        EXPECT_EQ(std::string::npos, ctd_content.find("name=\"batch-action-b\""));
+        EXPECT_EQ(std::string::npos, ctd_content.find("name=\"z-child-a\""));
+
+        // Verify SQLite (.ctb) export of Selected Nodes Only contains both nodes.
+        const fs::path ctb_path = temp_dir / "ancestor-child.ctb";
+        std::unique_ptr<CtStorageControl> ctb_storage{CtStorageControl::save_as(
+            pWin, ctb_path, CtDocType::SQLite, "", error, CtExporting::CURRENT_NODE, 0, -1)};
+        ASSERT_NE(nullptr, ctb_storage) << error.raw();
+        ctb_storage.reset();
+        {
+            sqlite3* pDb{nullptr};
+            ASSERT_EQ(SQLITE_OK, sqlite3_open_v2(ctb_path.c_str(), &pDb, SQLITE_OPEN_READONLY, nullptr));
+            auto close_db = scope_guard([&](void*) { if (pDb) sqlite3_close(pDb); });
+            sqlite3_stmt* pStmt{nullptr};
+            ASSERT_EQ(SQLITE_OK, sqlite3_prepare_v2(pDb, "SELECT node_id FROM children ORDER BY sequence", -1, &pStmt, nullptr));
+            auto finalize_stmt = scope_guard([&](void*) { if (pStmt) sqlite3_finalize(pStmt); });
+            std::vector<gint64> exported_ids;
+            while (sqlite3_step(pStmt) == SQLITE_ROW) {
+                exported_ids.push_back(sqlite3_column_int64(pStmt, 0));
+            }
+            EXPECT_EQ((std::vector<gint64>{a, child_a}), exported_ids);
+        }
+
+        // Verify MultiFile export of Selected Nodes Only contains both nodes.
+        const fs::path mf_path = temp_dir / "ancestor-child-mf";
+        std::unique_ptr<CtStorageControl> mf_storage{CtStorageControl::save_as(
+            pWin, mf_path, CtDocType::MultiFile, "", error, CtExporting::CURRENT_NODE, 0, -1)};
+        ASSERT_NE(nullptr, mf_storage) << error.raw();
+        mf_storage.reset();
+        EXPECT_TRUE(fs::is_directory(mf_path / std::to_string(a)));
+        EXPECT_TRUE(fs::is_directory(mf_path / std::to_string(child_a)));
+        EXPECT_FALSE(fs::is_directory(mf_path / std::to_string(b)));
     }
 
     view.set_cursor_safe(store.get_node_from_node_id(a));

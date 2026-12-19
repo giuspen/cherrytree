@@ -97,10 +97,11 @@ bool CtStorageMultiFile::save_treestore(const fs::path& dir_path,
                 }
             }
             else {
-                const auto roots = (CtExporting::CURRENT_NODE == export_type or
-                                    CtExporting::CURRENT_NODE_AND_SUBNODES == export_type)
-                    ? _pCtMainWin->selected_tree_root_iters_or_cursor()
-                    : std::vector<CtTreeIter>{_pCtMainWin->curr_tree_iter()};
+                const auto roots = CtExporting::CURRENT_NODE == export_type
+                    ? _pCtMainWin->selected_tree_iters_or_cursor()
+                    : (CtExporting::CURRENT_NODE_AND_SUBNODES == export_type
+                        ? _pCtMainWin->selected_tree_root_iters_or_cursor()
+                        : std::vector<CtTreeIter>{_pCtMainWin->curr_tree_iter()});
                 for (const CtTreeIter& ct_tree_iter : roots) {
                     const gint64 node_id = ct_tree_iter.get_node_id();
                     subnodes_list.push_back(node_id);
