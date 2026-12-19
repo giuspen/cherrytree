@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cherrytree-0.37.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-19 10:20+0000\n"
 "PO-Revision-Date: 2026-01-11 21:18+0200\n"
 "Last-Translator: delphina <delphina.2009@yahoo.gr>\n"
 "Language-Team: Greek <delphina.2009@yahoo.gr>\n"
@@ -179,6 +179,15 @@ msgstr "Η ρίζα του δένδρου"
 msgid "The Selected Node"
 msgstr "Ο επιλεγμένος κόμβος"
 
+msgid "Automatic"
+msgstr "Αυτόματη"
+
+msgid "Select Text Encoding (applies to all imported files)"
+msgstr "Επιλογή κωδικοποίησης κειμένου (ισχύει για όλα τα εισαγόμενα αρχεία)"
+
+msgid "Encoding"
+msgstr "Κωδικοποίηση"
+
 msgid "Rename"
 msgstr "Μετονομασία"
 
@@ -268,6 +277,9 @@ msgstr "Δεν έχει επιλεγεί πίνακας."
 msgid "No CodeBox is Selected."
 msgstr "Δεν έχει επιλεγεί πλαίσιο κώδικα."
 
+msgid "The Source Tree Node is No Longer Available."
+msgstr "Ο κόμβος του πηγαίου δέντρου δεν είναι πλέον διαθέσιμος."
+
 msgid "New Child Node Properties"
 msgstr "Ιδιότητες νέου υποκόμβου"
 
@@ -288,17 +300,30 @@ msgstr ""
 msgid "Are you sure to <b>Delete the node '%s'?</b>"
 msgstr "Είσαι σίγουρος ότι θέλεις την <b>διαγραφή του κόμβου ; '%s'?</b>"
 
+#, c-format
+msgid "Are you sure to <b>Delete %s selected nodes?</b>"
+msgstr "Είστε βέβαιοι ότι θέλετε να <b>διαγράψετε %s επιλεγμένους κόμβους;</b>"
+
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "Ο κόμβος <b>έχει υποκόμβους, οι οποίοι επίσης θα διαγραφούν!</b>"
+
+msgid "Selected nodes with children will be deleted too."
+msgstr "Οι υποκόμβοι των επιλεγμένων κόμβων θα διαγραφούν επίσης."
 
 msgid "Select the New Parent"
 msgstr "Επιλογή του νέου γονέα"
 
-msgid "The new parent can't be the very node to move!"
-msgstr "Άκυρη μετακίνηση γονέα!"
-
 msgid "The new chosen parent is still the old parent!"
 msgstr "Ο νέος επιλεγμένος γονέας εξακολουθεί να είναι ο παλαιός!"
+
+msgid "The new parent can't be one of the nodes to move."
+msgstr "Ο νέος γονικός κόμβος δεν μπορεί να είναι ένας από τους κόμβους προς μετακίνηση."
+
+msgid "The new parent can't be a descendant of a node to move."
+msgstr "Ο νέος γονικός κόμβος δεν μπορεί να είναι απόγονος ενός κόμβου προς μετακίνηση."
+
+msgid "The new parent can't be the very node to move!"
+msgstr "Άκυρη μετακίνηση γονέα!"
 
 msgid "The new parent can't be one of his children!"
 msgstr "Ο νέος γονέας δεν μπορεί να ανήκει σε υποκόμβους του!"
@@ -306,6 +331,9 @@ msgstr "Ο νέος γονέας δεν μπορεί να ανήκει σε υπ
 #, c-format
 msgid "%s Nodes Properties Changed"
 msgstr "Ιδιότητες κόμβου %s Άλλαξαν"
+
+msgid "Multiple selected nodes must have the same parent."
+msgstr "Οι πολλαπλοί επιλεγμένοι κόμβοι πρέπει να έχουν τον ίδιο γονικό κόμβο."
 
 msgid ""
 "The Number of Last Visited Nodes on Node Name Header is already at the "
@@ -366,6 +394,15 @@ msgstr "Δημιουργία νέου παραθύρου"
 
 msgid "Run in secondary session, independent from main session"
 msgstr "Εκτέλεση σε δευτερεύουσα συνεδρία, ανεξάρτητα από την κύρια συνεδρία"
+
+msgid "Failed to decode clipboard text."
+msgstr "Αποτυχία αποκωδικοποίησης του κειμένου του προχείρου."
+
+msgid "Failed to decode clipboard HTML."
+msgstr "Αποτυχία αποκωδικοποίησης του HTML του προχείρου."
+
+msgid "Failed to decode clipboard links."
+msgstr "Αποτυχία αποκωδικοποίησης των συνδέσμων του προχείρου."
 
 msgid "Execute Code"
 msgstr "Εκτέλεση κώδικα"
@@ -983,6 +1020,15 @@ msgstr "Το πρότυπο '%s' δεν βρέθηκε"
 msgid "Bold"
 msgstr "Έντονα"
 
+msgid "Italic"
+msgstr "Πλάγια"
+
+msgid "Underline"
+msgstr "Υπογράμμιση"
+
+msgid "Strikethrough"
+msgstr "Διακριτή διαγραφή"
+
 msgid "Use Selected Color"
 msgstr "Χρήση επιλεγμένου χρώματος"
 
@@ -1022,11 +1068,11 @@ msgstr "Επιλογή υπάρχουσας ετικέτας"
 msgid "Tag Name"
 msgstr "Ονομασία ετικέτας"
 
-msgid "Select Node Icon"
-msgstr "Επιλογή εικονιδίου του κόμβου"
-
 msgid "Pick a Color"
 msgstr "Επιλογή χρώματος"
+
+msgid "Select Node Icon"
+msgstr "Επιλογή εικονιδίου του κόμβου"
 
 msgid "Involved Nodes"
 msgstr "Εμπλεκόμενοι κόμβοι"
@@ -1034,8 +1080,14 @@ msgstr "Εμπλεκόμενοι κόμβοι"
 msgid "Selected Text Only"
 msgstr "Επιλογή μόνο κειμένου"
 
+msgid "Selected Nodes Only"
+msgstr "Μόνο επιλεγμένοι κόμβοι"
+
 msgid "Selected Node Only"
 msgstr "Επιλογή μόνο κόμβου"
+
+msgid "Selected Nodes and Subnodes"
+msgstr "Επιλεγμένοι κόμβοι και υποκόμβοι"
 
 msgid "Selected Node and Subnodes"
 msgstr "Επιλεγμένοι κόμβοι και υποκόμβοι"
@@ -1054,6 +1106,15 @@ msgstr "Νέος κόμβος σε νέα σελίδα"
 
 msgid "Single File"
 msgstr "Μονό Αρχείο"
+
+msgid "Subnodes in Subfolders"
+msgstr "Υποκόμβοι σε υποφακέλους"
+
+msgid "Exclude Node ID from File Names"
+msgstr "Εξαίρεση του ID κόμβου από τα ονόματα αρχείων"
+
+msgid "Include Empty Parent Nodes"
+msgstr "Να συμπεριληφθούν οι κενοί γονικοί κόμβοι"
 
 msgid "Index"
 msgstr "Ευρετήριο"
@@ -1097,6 +1158,10 @@ msgid "Downloading"
 msgstr "Γίνεται λήψη"
 
 #, c-format
+msgid "Failed to decode the text file '%s'. Try another encoding."
+msgstr "Αποτυχία αποκωδικοποίησης του αρχείου κειμένου '%s'. Δοκιμάστε άλλη κωδικοποίηση."
+
+#, c-format
 msgid "The Path %s does Not Exist"
 msgstr "Η διαδρομή %s δεν υπάρχει"
 
@@ -1136,9 +1201,6 @@ msgid ""
 msgstr ""
 "Δεν έγινε καμία προηγούμενη αντιγραφή κόμβου κατά τη διάρκεια αυτής της "
 "συνεδρίας ή το πηγαίο δέντρο δεν είναι πλέον διαθέσιμο."
-
-msgid "The Source Tree Node is No Longer Available."
-msgstr "Ο κόμβος του πηγαίου δέντρου δεν είναι πλέον διαθέσιμος."
 
 msgid "Show Menubar:"
 msgstr "Εμφάνιση Μπάρας Μενού:"
@@ -1181,6 +1243,16 @@ msgstr "Αδυναμία αποθήκευσης: το \"%s\" είναι μόνο
 
 msgid "The Document was Reloaded After External Update to CT* File."
 msgstr "Το έγγραφο ανανεώθηκε έπειτα από εξωτερική ενημέρωση στο αρχείο CT* ."
+
+msgid "Previous"
+msgstr "Προηγούμενο"
+
+msgid "Next"
+msgstr "Επόμενο"
+
+#, c-format
+msgid "Showing selected nodes %s-%s of %s"
+msgstr "Εμφάνιση επιλεγμένων κόμβων %s-%s από %s"
 
 msgid "Copy Selection or All"
 msgstr "Αντιγραφή επιλογής ή όλων"
@@ -1815,7 +1887,7 @@ msgid "Toggle h_5 Property"
 msgstr "Υ_5. Εναλλαγή ιδιότητας"
 
 msgid "Toggle h5 Property of the Selected Text"
-msgstr "Εναλλαγή της ιδιότητας Υ5 (Ύψος 5) του επιλεγμένου κειμένου"
+msgstr "Εναλλαγή ιδιότητας επικεφαλίδας h5 του επιλεγμένου κειμένου"
 
 msgid "Toggle h_6 Property"
 msgstr "Υ_6. Εναλλαγή ιδιότητας"
@@ -2559,7 +2631,7 @@ msgid "Copy Anchor Link"
 msgstr "Αντιγραφή συνδέσμου άγκυρας"
 
 msgid "Copy Link to the Underlying Anchor to Clipboard"
-msgstr "Αντιγραφή συνδέσμου της υπογεγραμμένης άγκυρας στο Πρόχειρο"
+msgstr "Αντιγραφή συνδέσμου προς την υποκείμενη άγκυρα στο Πρόχειρο"
 
 msgid "C_ut Embedded File"
 msgstr "Αποκοπή ενσωματωμένου αρχείου"
@@ -2980,12 +3052,6 @@ msgstr "Ενεργοποίηση αυτόματης αντικατάστασης
 msgid "Scale"
 msgstr "Κλίμακα"
 
-msgid "Italic"
-msgstr "Πλάγια"
-
-msgid "Underline"
-msgstr "Υπογράμμιση"
-
 msgid "Text Color Foreground"
 msgstr "Χρώμα γραμματοσειράς"
 
@@ -3174,6 +3240,9 @@ msgstr "Μετακίνηση της εστίασης στο κείμενο με 
 
 msgid "Expand Node at Mouse Click"
 msgstr "Ανάπτυξη κόμβου στο κλικ του ποντικιού"
+
+msgid "Show Node Titles in Multi-Node Selection"
+msgstr "Εμφάνιση τίτλων κόμβων στην επιλογή πολλαπλών κόμβων"
 
 #, c-format
 msgid "'%s' is Not a Valid Archive"

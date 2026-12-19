@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CherryTree\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-19 10:20+0000\n"
 "PO-Revision-Date: 2025-02-09 21:45+0500\n"
 "Last-Translator: Viktor Polyanskiy <camilot55@ya.ru>\n"
 "Language-Team: Qazaq (latyn)<camilot55@yandex.ru>\n"
@@ -198,6 +198,15 @@ msgstr "Aǵash"
 msgid "The Selected Node"
 msgstr "Butaq"
 
+msgid "Automatic"
+msgstr "Avtomatty"
+
+msgid "Select Text Encoding (applies to all imported files)"
+msgstr "Mátin kodtaýyn tańdaý (barlıq importtalǵan fajldarǵa qoldanylady)"
+
+msgid "Encoding"
+msgstr "Kodtaý"
+
 msgid "Rename"
 msgstr "Qaıta atalý"
 
@@ -290,13 +299,16 @@ msgid "This Feature is Available Only in Rich Text Nodes."
 msgstr "Formattalǵan mátin úshin túsinikti tek qana mynaý fýnksıa"
 
 msgid "This Feature is Not Available in Automatic Syntax Highlighting Nodes."
-msgstr "Mynaý fýnksıa sıntaksıstiń kómeski jaryǵy úshin jetispedi"
+msgstr "Myna fýnksıa avtomatty sıntaksısti bólektý túıinderinde qol jetimdi emes."
 
 msgid "No Table is Selected."
 msgstr "Mátin erekshelengen emes"
 
 msgid "No CodeBox is Selected."
 msgstr "Tarmaq tańdalmaǵan"
+
+msgid "The Source Tree Node is No Longer Available."
+msgstr "Aǵash butaǵy qol jetimdi emes"
 
 msgid "New Child Node Properties"
 msgstr "Qasıet jańa enshiles taral"
@@ -321,17 +333,30 @@ msgstr ""
 " \n"
 "Siz <b>' %s '</b> butaq ras alystap ketkińiz keledi me?"
 
+#, c-format
+msgid "Are you sure to <b>Delete %s selected nodes?</b>"
+msgstr "<b>Tańdalǵan %s tarmaqty óshirýdi qalaısız ba?</b>"
+
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "<b> Da kelesi enshiles sylyn taral!</b>"
+
+msgid "Selected nodes with children will be deleted too."
+msgstr "Tańdalǵan tarmaqlar jáne olardyń ensiles tarmaqtary da óshiriledi."
 
 msgid "Select the New Parent"
 msgstr "Atany tańdańyz..."
 
-msgid "The new parent can't be the very node to move!"
-msgstr "Jańa ata-ana butaǵy múmkin emes oryn almasady! "
-
 msgid "The new chosen parent is still the old parent!"
-msgstr "Atamen bolyp kórinip qoıdylardy tańdalǵan jańa ata-ana butaǵy!"
+msgstr "Tańdalǵan jańa ata-ana eski ata-anamen birdeı!"
+
+msgid "The new parent can't be one of the nodes to move."
+msgstr "Jańa atalıq tarmaq jyljytylatyn tarmaqtardyń biri bola almaýdy."
+
+msgid "The new parent can't be a descendant of a node to move."
+msgstr "Jańa atalıq tarmaq jyljytylatyn tarmaqtyń urpaǵy bola almaýdy."
+
+msgid "The new parent can't be the very node to move!"
+msgstr "Jańa atalıq tarmaq jyljytylatyn tarmaqtyń ózi bola almaýdy!"
 
 msgid "The new parent can't be one of his children!"
 msgstr "Jańa ata-ana butaǵy enshiles múmkin emes bolady!"
@@ -339,6 +364,9 @@ msgstr "Jańa ata-ana butaǵy enshiles múmkin emes bolady!"
 #, c-format
 msgid "%s Nodes Properties Changed"
 msgstr "%s qasıetteri tazartyldy"
+
+msgid "Multiple selected nodes must have the same parent."
+msgstr "Tańdalǵan birneshe tarmaqtyń atalıq tarmaǵy birdeý bolýy kerek."
 
 msgid ""
 "The Number of Last Visited Nodes on Node Name Header is already at the "
@@ -398,7 +426,16 @@ msgid "Create a new window"
 msgstr "Jańa tereze qurý"
 
 msgid "Run in secondary session, independent from main session"
-msgstr "Ekinshi sesıany bastaý"
+msgstr "Qosalqy seansta negizgi seanstan táýelsiz iske qosý"
+
+msgid "Failed to decode clipboard text."
+msgstr "Aralyq saqtaǵysh mátinin dekodtaý oryndalmaýdy."
+
+msgid "Failed to decode clipboard HTML."
+msgstr "Aralyq saqtaǵysh HTML-kodyn dekodtaý oryndalmaýdy."
+
+msgid "Failed to decode clipboard links."
+msgstr "Aralyq saqtaǵysh siltemelerin dekodtaý oryndalmaýdy."
 
 msgid "Execute Code"
 msgstr "Kodty oryndaý"
@@ -885,7 +922,7 @@ msgid "Node Name and Tags"
 msgstr "Butaq atymen jáne tegter"
 
 msgid "Only Selected Node and Subnodes"
-msgstr "Butaǵy enshiles"
+msgstr "Tek tańdalǵan tarmaq jáne onyń enshilesteri"
 
 msgid "Show Iterated Find/Replace Dialog"
 msgstr "\"Týra kelý ....\" dıalogktik terezeniń kórsetý"
@@ -1018,6 +1055,15 @@ msgstr ""
 msgid "Bold"
 msgstr "Jartylaı semiz"
 
+msgid "Italic"
+msgstr "Kýrsıv"
+
+msgid "Underline"
+msgstr "Syzyp kórsetilgeni"
+
+msgid "Strikethrough"
+msgstr "Syzylyp tastalǵany"
+
 msgid "Use Selected Color"
 msgstr "Taqyryp"
 
@@ -1057,11 +1103,11 @@ msgstr "Tegter"
 msgid "Tag Name"
 msgstr "Teg"
 
-msgid "Select Node Icon"
-msgstr "Belgisheniń aýysymy"
-
 msgid "Pick a Color"
 msgstr "Tústi tańdańyz"
+
+msgid "Select Node Icon"
+msgstr "Belgisheniń aýysymy"
 
 msgid "Involved Nodes"
 msgstr "Tańdaý..."
@@ -1069,8 +1115,14 @@ msgstr "Tańdaý..."
 msgid "Selected Text Only"
 msgstr "Mátin"
 
+msgid "Selected Nodes Only"
+msgstr "Tek tańdalǵan tarmaqlar"
+
 msgid "Selected Node Only"
 msgstr "Butaq"
+
+msgid "Selected Nodes and Subnodes"
+msgstr "Tańdalǵan tarmaqlar jáne ensiles tarmaqlar"
 
 msgid "Selected Node and Subnodes"
 msgstr "Butaq enshiles"
@@ -1089,6 +1141,15 @@ msgstr "Jańa betten jańa butaǵy"
 
 msgid "Single File"
 msgstr "Bir faıl"
+
+msgid "Subnodes in Subfolders"
+msgstr "Qosalqy bumalardaýy ensiles tarmaqlar"
+
+msgid "Exclude Node ID from File Names"
+msgstr "Tarmaq identifikatoryn fajl atalaryndań alyp tastau"
+
+msgid "Include Empty Parent Nodes"
+msgstr "Bos atalıq tarmaqtardy qosý"
 
 msgid "Index"
 msgstr "Ustaý"
@@ -1121,13 +1182,18 @@ msgid "For example, on macOS the packages to install are:"
 msgstr "Mysaly, Mac OS júıesinde ornatýǵa arnalǵan paketter:"
 
 msgid "Could not access the executable 'latex'"
-msgstr "'Latex' oryndalatyn faılyna kirý múmkin bolmady"
+msgstr "'latex' oryndalatyn faılyna kirý múmkin bolmady"
 
 msgid "Could not access the executable 'dvipng'"
 msgstr "'dvipng' oryndalatyn faılyna kirý múmkin bolmady"
 
 msgid "Downloading"
 msgstr "Júkteý"
+
+#, c-format
+#, c-format
+msgid "Failed to decode the text file '%s'. Try another encoding."
+msgstr "'%s' mátinlik fajlyn dekodtaý oryndalmaýdy. Basqa kodtaýyn qoldanyp kórińiz."
 
 #, c-format
 msgid "The Path %s does Not Exist"
@@ -1180,9 +1246,6 @@ msgid ""
 "is No Longer Available."
 msgstr "Siz butaqty kóshirmedińiz nemese aǵash Qol jetimdi emes"
 
-msgid "The Source Tree Node is No Longer Available."
-msgstr "Aǵash butaǵy qol jetimdi emes"
-
 msgid "Show Menubar:"
 msgstr "Mázir jolaǵyn kórsetý:"
 
@@ -1226,6 +1289,16 @@ msgstr "Saqtaý mümkin emes: \"%s\" tek oqýğa arnaldğan"
 
 msgid "The Document was Reloaded After External Update to CT* File."
 msgstr "Qujat basqa baǵdarlama jańartqannan keıin qaıta júkteldi"
+
+msgid "Previous"
+msgstr "Aldyńǵy"
+
+msgid "Next"
+msgstr "Kelesi"
+
+#, c-format
+msgid "Showing selected nodes %s-%s of %s"
+msgstr "Tańdalǵan tarmaqlar: %s-%s, barlıǵy %s"
 
 msgid "Copy Selection or All"
 msgstr "Bólektelgen nemese barlyǵyn kóshirý"
@@ -1542,7 +1615,7 @@ msgstr ""
 "avtomatty túrde jańartylady"
 
 msgid "Insert T_OC and Headers Collapsors..."
-msgstr "Mazmuny..."
+msgstr "T_OC jáne taqyryptaryn jıý basqarý elementterin kiristirý..."
 
 msgid "Insert Table of Contents and Headers Collapsors/Expanders"
 msgstr ""
@@ -1603,10 +1676,7 @@ msgid "_Upper Case of Selection/Word"
 msgstr "Tirkeý qaǵazy"
 
 msgid "Upper the Case of the Selection/the Underlying Word"
-msgstr ""
-"Tirkeý qaǵazy\n"
-"\n"
-"Árip bári túrlendirý erekshelengen mátin Tirkeý qaǵazysy"
+msgstr "Erekshelengen mátin nemese kursor astyndaǵy sózdi bas áripke túrlendirý"
 
 msgid "_Toggle Case of Selection/Word"
 msgstr "ózgertý"
@@ -1668,10 +1738,7 @@ msgid "De_lete Row"
 msgstr "Jol alystap ketý"
 
 msgid "Delete the Current Row/Selected Rows"
-msgstr ""
-"Jol alystap ketý\n"
-"\n"
-"Qujattan mátindik jol alystap ketý"
+msgstr "Aǵymdaǵy joldy/tańdalǵan joldardy joý"
 
 msgid "_Duplicate Row"
 msgstr "Joldy qaıtalaý"
@@ -1915,7 +1982,7 @@ msgstr ""
 "Qasıet CodeBox ózgertý"
 
 msgid "CodeBox _Load From Text File..."
-msgstr "CodeBox júktelý..."
+msgstr "CodeBox-ty _mátindik faıldan júkteý..."
 
 msgid "Load the CodeBox Content From a Text File"
 msgstr ""
@@ -1924,7 +1991,7 @@ msgstr ""
 "CodeBox mátindik faıldan baǵdarlama kodty júktelý"
 
 msgid "CodeBox _Save To Text File..."
-msgstr "Saqtalý CodeBox..."
+msgstr "CodeBox mazmunyn _mátindik faılǵa saqtaý..."
 
 msgid "Save the CodeBox Content To a Text File"
 msgstr ""
@@ -2056,13 +2123,7 @@ msgid "Text C_olor Background"
 msgstr "Fon"
 
 msgid "Change the Color of the Selected Text Background"
-msgstr ""
-"Fon\n"
-"\n"
-"Fonnyń túsin ózgertý.\n"
-"\n"
-"Mátinge qalaıdaı kórinedi sıaqty \n"
-"ony tańbalaýyshty ereksheledi"
+msgstr "Tańdalǵan mátinniń fon túsin ózgertý"
 
 msgid "Toggle _Bold Property"
 msgstr "Jartylaı semiz"
@@ -2458,7 +2519,7 @@ msgstr ""
 "Kóshirilgen tarmaqty Qyzdarmen birge qoıý"
 
 msgid "Insert _Today's Node Under Tree Root"
-msgstr "Butaqty tamyrǵa salyńyz..."
+msgstr "_Búgingi kúnniń butaǵyn aǵash tamyrynyń astyna kiristirý"
 
 msgid ""
 "Insert a Node with Hierarchy Year/Month/Day for Today Under the Tree Root"
@@ -2578,10 +2639,7 @@ msgid "E_xpand All Nodes"
 msgstr "Jazylý..."
 
 msgid "Expand All the Tree Nodes"
-msgstr ""
-"Jazylý...\n"
-"\n"
-"Bári jazyl taral"
+msgstr "Aǵashtyń barlyq butaqtaryn jaıý"
 
 msgid "_Collapse All Nodes"
 msgstr "Oraý..."
@@ -2729,11 +2787,7 @@ msgid "Find _Again"
 msgstr "Kelesi izdelý..."
 
 msgid "Iterate the Last Find Operation"
-msgstr ""
-"Kelesi izdelý...\n"
-"\n"
-"Mátinniń izdestire bersin nemese \n"
-"tótelede basqa ishindegi"
+msgstr "Sońǵy izdeý áreketin qaıtalý"
 
 msgid "Find _Back"
 msgstr "Aldyńǵy izdelý..."
@@ -2806,20 +2860,13 @@ msgid "Show/Hide Te_rminal"
 msgstr "Терминал"
 
 msgid "Toggle Show/Hide Terminal"
-msgstr ""
-"Терминал\n"
-"\n"
-"Termınaldy kórsetý/jasyrý"
+msgstr "Termınaldy kórsetý/jasyrý"
 
 msgid "Toggle Focus Terminal/Te_xt"
 msgstr "Fokýs aýdarý..."
 
 msgid "Toggle Focus Between Terminal and Text"
-msgstr ""
-"Fokýs aýdarý...\n"
-"\n"
-"Aǵashtyń sholýshysynyń aralyǵynda \n"
-"fokýs aýdarsyn jáne Mátindik redaktormen"
+msgstr "Termınal men mátin arasynda fokýsty aýystyrý"
 
 msgid "Show/Hide _Menubar"
 msgstr "Basty mázir"
@@ -2876,7 +2923,7 @@ msgstr ""
 "Kórsetý/Jasyryný taqyryp mátindik redaktorda taral"
 
 msgid "Toggle _Focus Tree/Text"
-msgstr "Fokýs aýdarý..."
+msgstr "_Aǵash/mátin fokýsyn aýystyrý"
 
 msgid "Toggle Focus Between Tree and Text"
 msgstr ""
@@ -3033,7 +3080,7 @@ msgstr ""
 "Faıl Markdown syrtqy derekterin bolyp shyǵý"
 
 msgid "From _Folder of Markdown Files"
-msgstr "Markdown faıldarmen muqabadan"
+msgstr "_Qaltadan Markdown faıldary"
 
 msgid "Add Nodes from a Folder of Markdown Files to the Current Tree"
 msgstr ""
@@ -3105,7 +3152,7 @@ msgstr ""
 "Muqaba Tomboy syrtqy derekterin bolyp shyǵý"
 
 msgid "From T_reepad Lite File"
-msgstr "Treepad"
+msgstr "T_reepad Lite faıly"
 
 msgid "Add Nodes of a Treepad Lite File to the Current Tree"
 msgstr ""
@@ -3707,7 +3754,7 @@ msgid "Remove Selected"
 msgstr "Jıi paıdalanylatyn pármender alystap ketý"
 
 msgid "Command per Node/CodeBox Type"
-msgstr "Kompılátordyń/ınterpretatorynyń pármeni"
+msgstr "Butaq/CodeBox túrine qaraı pármen"
 
 msgid "Terminal Command"
 msgstr "Termınaldyń pármeni"
@@ -3766,12 +3813,6 @@ msgstr "Markdown avtoalmastyrý qosý (Eksperımentaldi)"
 
 msgid "Scale"
 msgstr "Ólshem"
-
-msgid "Italic"
-msgstr "Kýrsıv"
-
-msgid "Underline"
-msgstr "Syzyp kórsetilgeni"
 
 msgid "Text Color Foreground"
 msgstr "Mátin"
@@ -3858,7 +3899,7 @@ msgid "Horizontal Rule"
 msgstr "Gorızontal syzyq"
 
 msgid "Chars to Select at Double Click"
-msgstr "Mátindi eki ret túrtý arqyly bólekteńiz"
+msgstr "Qos shertý arqyly bólekteletin tańbalar"
 
 msgid "Light Background, Dark Text"
 msgstr "Ashyq fondaǵy qarańǵy mátin"
@@ -3961,6 +4002,9 @@ msgstr "Tyshqannyń aıǵaıymen mátinge fokýsti oryn aýystyrý"
 
 msgid "Expand Node at Mouse Click"
 msgstr "Tyshqannyń aıǵaıymen butaqty shashyp tastaý"
+
+msgid "Show Node Titles in Multi-Node Selection"
+msgstr "Birneshe tarmaqty tańdaýda tarmaq atalaryn kórsetý"
 
 #, c-format
 msgid "'%s' is Not a Valid Archive"

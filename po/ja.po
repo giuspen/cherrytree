@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-19 10:20+0000\n"
 "PO-Revision-Date: 2026-05-11 04:20+0900\n"
 "Last-Translator: Giuseppe Penone <giuspen@gmail.com>\n"
 "Language-Team: Japanese\n"
@@ -174,6 +174,15 @@ msgstr "ツリーのルート"
 msgid "The Selected Node"
 msgstr "選択しているノード"
 
+msgid "Automatic"
+msgstr "自動"
+
+msgid "Select Text Encoding (applies to all imported files)"
+msgstr "テキストエンコーディングを選択（インポートするすべてのファイルに適用）"
+
+msgid "Encoding"
+msgstr "エンコーディング"
+
 msgid "Rename"
 msgstr "名前変更"
 
@@ -258,6 +267,9 @@ msgstr "表が選択されていません。"
 msgid "No CodeBox is Selected."
 msgstr "コード ボックスが選択されていません。"
 
+msgid "The Source Tree Node is No Longer Available."
+msgstr "コピー元のツリーノードはもはや存在しません。"
+
 msgid "New Child Node Properties"
 msgstr "新しい子ノードのプロパティ"
 
@@ -278,17 +290,30 @@ msgstr ""
 msgid "Are you sure to <b>Delete the node '%s'?</b>"
 msgstr "<b>'%s' ノードを削除しますか？</b>"
 
+#, c-format
+msgid "Are you sure to <b>Delete %s selected nodes?</b>"
+msgstr "<b>選択した %s 個のノードを削除しますか？</b>"
+
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "<b>子孫ノードもすべて削除されます！</b>"
+
+msgid "Selected nodes with children will be deleted too."
+msgstr "選択したノードとその子ノードも削除されます。"
 
 msgid "Select the New Parent"
 msgstr "新しい親ノードを選択"
 
-msgid "The new parent can't be the very node to move!"
-msgstr "自分自身を親ノードにすることはできません！"
-
 msgid "The new chosen parent is still the old parent!"
 msgstr "現在の親ノードが選択されました、移動しません！"
+
+msgid "The new parent can't be one of the nodes to move."
+msgstr "移動対象のノードを新しい親ノードにすることはできません。"
+
+msgid "The new parent can't be a descendant of a node to move."
+msgstr "移動対象のノードの子孫を新しい親ノードにすることはできません。"
+
+msgid "The new parent can't be the very node to move!"
+msgstr "移動対象のノード自身を新しい親ノードにすることはできません！"
 
 msgid "The new parent can't be one of his children!"
 msgstr "自分の子ノードを親ノードにすることはできません！"
@@ -296,6 +321,9 @@ msgstr "自分の子ノードを親ノードにすることはできません！
 #, c-format
 msgid "%s Nodes Properties Changed"
 msgstr "%s 個のノードのプロパティを変更"
+
+msgid "Multiple selected nodes must have the same parent."
+msgstr "複数選択したノードは同じ親ノードである必要があります。"
 
 msgid ""
 "The Number of Last Visited Nodes on Node Name Header is already at the "
@@ -354,6 +382,15 @@ msgstr "新しいウィンドウを作成"
 
 msgid "Run in secondary session, independent from main session"
 msgstr "メインセッションから独立したセカンダリセッションで実行"
+
+msgid "Failed to decode clipboard text."
+msgstr "クリップボードのテキストをデコードできませんでした。"
+
+msgid "Failed to decode clipboard HTML."
+msgstr "クリップボードの HTML をデコードできませんでした。"
+
+msgid "Failed to decode clipboard links."
+msgstr "クリップボードのリンクをデコードできませんでした。"
 
 msgid "Execute Code"
 msgstr "コードを実行"
@@ -967,6 +1004,15 @@ msgstr "'%s' が見つかりません"
 msgid "Bold"
 msgstr "太字"
 
+msgid "Italic"
+msgstr "斜体"
+
+msgid "Underline"
+msgstr "下線"
+
+msgid "Strikethrough"
+msgstr "取り消し線"
+
 msgid "Use Selected Color"
 msgstr "選択色を使用"
 
@@ -1006,11 +1052,11 @@ msgstr "既存のタグを選択"
 msgid "Tag Name"
 msgstr "タグ名"
 
-msgid "Select Node Icon"
-msgstr "ノード アイコンの選択"
-
 msgid "Pick a Color"
 msgstr "色を選択"
+
+msgid "Select Node Icon"
+msgstr "ノード アイコンの選択"
 
 msgid "Involved Nodes"
 msgstr "関連ノード"
@@ -1018,8 +1064,14 @@ msgstr "関連ノード"
 msgid "Selected Text Only"
 msgstr "選択テキストのみ"
 
+msgid "Selected Nodes Only"
+msgstr "選択ノードのみ"
+
 msgid "Selected Node Only"
 msgstr "選択ノードのみ"
+
+msgid "Selected Nodes and Subnodes"
+msgstr "選択ノードとサブノード"
 
 msgid "Selected Node and Subnodes"
 msgstr "選択ノードとサブノード"
@@ -1038,6 +1090,15 @@ msgstr "ノードごとに改ページ"
 
 msgid "Single File"
 msgstr "単一ファイル"
+
+msgid "Subnodes in Subfolders"
+msgstr "サブフォルダー内のサブノード"
+
+msgid "Exclude Node ID from File Names"
+msgstr "ファイル名からノード ID を除外"
+
+msgid "Include Empty Parent Nodes"
+msgstr "空の親ノードを含める"
 
 msgid "Index"
 msgstr "目次"
@@ -1077,6 +1138,11 @@ msgstr "dvipng の実行ファイルにアクセスできません"
 
 msgid "Downloading"
 msgstr "ダウンロードしています"
+
+#, c-format
+#, c-format
+msgid "Failed to decode the text file '%s'. Try another encoding."
+msgstr "テキストファイル '%s' をデコードできませんでした。別のエンコーディングを試してください。"
 
 #, c-format
 msgid "The Path %s does Not Exist"
@@ -1119,9 +1185,6 @@ msgstr ""
 "このセッションでノードがコピーされていないか、コピー元のツリーがもはや存在し"
 "ません。"
 
-msgid "The Source Tree Node is No Longer Available."
-msgstr "コピー元のツリーノードはもはや存在しません。"
-
 msgid "Show Menubar:"
 msgstr "メニューバーを表示:"
 
@@ -1162,6 +1225,16 @@ msgstr "保存できません: \"%s\" は読み取り専用です"
 
 msgid "The Document was Reloaded After External Update to CT* File."
 msgstr "外部でCT* ファイルが更新されたため、ドキュメントを再読み込みしました。"
+
+msgid "Previous"
+msgstr "前へ"
+
+msgid "Next"
+msgstr "次へ"
+
+#, c-format
+msgid "Showing selected nodes %s-%s of %s"
+msgstr "選択ノード %s-%s / %s 件を表示"
 
 msgid "Copy Selection or All"
 msgstr "選択範囲またはすべてをコピー"
@@ -2944,12 +3017,6 @@ msgstr "Markdown の自動置換を有効にする (実験的)"
 msgid "Scale"
 msgstr "倍率"
 
-msgid "Italic"
-msgstr "斜体"
-
-msgid "Underline"
-msgstr "下線"
-
 msgid "Text Color Foreground"
 msgstr "文字色"
 
@@ -3138,6 +3205,9 @@ msgstr "マウスクリックで、テキストエディタにフォーカスを
 
 msgid "Expand Node at Mouse Click"
 msgstr "マウスクリックでノードのツリーを開く"
+
+msgid "Show Node Titles in Multi-Node Selection"
+msgstr "複数ノード選択でノードタイトルを表示"
 
 #, c-format
 msgid "'%s' is Not a Valid Archive"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-19 10:20+0000\n"
 "PO-Revision-Date: 2025-12-25 19:08+0900\n"
 "Last-Translator: sean.lee <icarusean@gmail.com>\n"
 "Language-Team: Korean\n"
@@ -173,6 +173,15 @@ msgstr "Tree의 루트"
 msgid "The Selected Node"
 msgstr "선택된 노트"
 
+msgid "Automatic"
+msgstr "자동"
+
+msgid "Select Text Encoding (applies to all imported files)"
+msgstr "텍스트 인코딩 선택( 가져온 모든 파일에 적용)"
+
+msgid "Encoding"
+msgstr "인코딩"
+
 msgid "Rename"
 msgstr "이름 변경"
 
@@ -256,6 +265,9 @@ msgstr "텍스트가 선택되어 있지 않습니다."
 msgid "No CodeBox is Selected."
 msgstr "코드 상자가 선택되어 있지 않습니다."
 
+msgid "The Source Tree Node is No Longer Available."
+msgstr "소스 트리 노트를 더 이상 사용할 수 없습니다."
+
 msgid "New Child Node Properties"
 msgstr "새 하위 노트의 속성"
 
@@ -276,17 +288,30 @@ msgstr ""
 msgid "Are you sure to <b>Delete the node '%s'?</b>"
 msgstr "<b> '%s' 노트를 삭제 하시겠습니까? </b>"
 
+#, c-format
+msgid "Are you sure to <b>Delete %s selected nodes?</b>"
+msgstr "<b>선택한 노트 %s개를 삭제하시겠습니까?</b>"
+
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "<b> 하위 노트도 모두 삭제됩니다! </b>"
+
+msgid "Selected nodes with children will be deleted too."
+msgstr "선택한 노트와 하위 노트도 모두 삭제됩니다."
 
 msgid "Select the New Parent"
 msgstr "새로운 부모 노트를 선택"
 
-msgid "The new parent can't be the very node to move!"
-msgstr "자신을 부모 노트가 될 수 없습니다!"
-
 msgid "The new chosen parent is still the old parent!"
 msgstr "현재 부모 노트가 선택되었습니다 이동하지 않습니다!"
+
+msgid "The new parent can't be one of the nodes to move."
+msgstr "새 부모 노트는 이동할 노트 중 하나가 될 수 없습니다."
+
+msgid "The new parent can't be a descendant of a node to move."
+msgstr "새 부모 노트는 이동할 노트의 하위 노트가 될 수 없습니다."
+
+msgid "The new parent can't be the very node to move!"
+msgstr "이동할 노트 자체를 새 부모 노트로 할 수 없습니다!"
 
 msgid "The new parent can't be one of his children!"
 msgstr "자신의 하위 노트를 부모 노트로 할 수 없습니다!"
@@ -294,6 +319,9 @@ msgstr "자신의 하위 노트를 부모 노트로 할 수 없습니다!"
 #, c-format
 msgid "%s Nodes Properties Changed"
 msgstr "%s 노트의 속성이 변경되었습니다"
+
+msgid "Multiple selected nodes must have the same parent."
+msgstr "여러 노트를 선택한 경우 모두 같은 부모 노트여야 합니다."
 
 msgid ""
 "The Number of Last Visited Nodes on Node Name Header is already at the "
@@ -352,6 +380,15 @@ msgstr "새 창을 생성"
 
 msgid "Run in secondary session, independent from main session"
 msgstr "메인 세션과 분리한 보조 세션에서 실행"
+
+msgid "Failed to decode clipboard text."
+msgstr "클립보드 텍스트를 디코딩하지 못했습니다."
+
+msgid "Failed to decode clipboard HTML."
+msgstr "클립보드 HTML을 디코딩하지 못했습니다."
+
+msgid "Failed to decode clipboard links."
+msgstr "클립보드 링크를 디코딩하지 못했습니다."
 
 msgid "Execute Code"
 msgstr "Codebox code 실행"
@@ -495,7 +532,7 @@ msgid "Handle the Bookmarks List"
 msgstr "북마크 관리"
 
 msgid "Move the Selected Bookmark Up"
-msgstr "선택 북마크를 하나에 이동"
+msgstr "선택 북마크를 한 단계 위로 이동"
 
 msgid "Move the Selected Bookmark Down"
 msgstr "선택 북마크를 한 단계 아래로 이동"
@@ -963,6 +1000,15 @@ msgstr "'%s'를 찾을 수 없습니다"
 msgid "Bold"
 msgstr "굵게"
 
+msgid "Italic"
+msgstr "기울임"
+
+msgid "Underline"
+msgstr "밑줄"
+
+msgid "Strikethrough"
+msgstr "취소선"
+
 msgid "Use Selected Color"
 msgstr "선택 색상을 사용"
 
@@ -1002,11 +1048,11 @@ msgstr "기존의 태그를 선택"
 msgid "Tag Name"
 msgstr "태그 이름"
 
-msgid "Select Node Icon"
-msgstr "노트 아이콘 선택"
-
 msgid "Pick a Color"
 msgstr "색상을 선택"
+
+msgid "Select Node Icon"
+msgstr "노트 아이콘 선택"
 
 msgid "Involved Nodes"
 msgstr "관련 노트"
@@ -1014,8 +1060,14 @@ msgstr "관련 노트"
 msgid "Selected Text Only"
 msgstr "선택 텍스트"
 
+msgid "Selected Nodes Only"
+msgstr "선택 노트만"
+
 msgid "Selected Node Only"
 msgstr "선택 노트만"
+
+msgid "Selected Nodes and Subnodes"
+msgstr "선택 노트와 하위 노트"
 
 msgid "Selected Node and Subnodes"
 msgstr "선택 노트와 하위 노트"
@@ -1034,6 +1086,15 @@ msgstr "노트마다 페이지 나누기"
 
 msgid "Single File"
 msgstr "단일 파일"
+
+msgid "Subnodes in Subfolders"
+msgstr "하위 폴더의 하위 노트"
+
+msgid "Exclude Node ID from File Names"
+msgstr "파일 이름에서 노트 ID 제외"
+
+msgid "Include Empty Parent Nodes"
+msgstr "빈 부모 노트 포함"
 
 msgid "Index"
 msgstr "목차"
@@ -1071,6 +1132,11 @@ msgstr "실행파일인 dvipng 에 액세스 할 수 없습니다"
 
 msgid "Downloading"
 msgstr "다운로드합니다"
+
+#, c-format
+#, c-format
+msgid "Failed to decode the text file '%s'. Try another encoding."
+msgstr "텍스트 파일 '%s'을(를) 디코딩하지 못했습니다. 다른 인코딩을 시도하세요."
 
 #, c-format
 msgid "The Path %s does Not Exist"
@@ -1113,9 +1179,6 @@ msgstr ""
 "이 세션에서 이전 노트의 복사가 수행되지 않았거나 소스 트리를 더 이상 사용할 "
 "수 없습니다."
 
-msgid "The Source Tree Node is No Longer Available."
-msgstr "소스 트리를 더 이상 사용할 수 없습니다."
-
 msgid "Show Menubar:"
 msgstr "메뉴바 표시:"
 
@@ -1156,6 +1219,16 @@ msgstr "저장 불가: \"%s\"은(는) 읽기 전용입니다"
 
 msgid "The Document was Reloaded After External Update to CT* File."
 msgstr "CT* 파일이 외부 업데이트된 후 문서를 다시 읽어 왔습니다."
+
+msgid "Previous"
+msgstr "이전"
+
+msgid "Next"
+msgstr "다음"
+
+#, c-format
+msgid "Showing selected nodes %s-%s of %s"
+msgstr "선택한 노트 %s-%s / %s 표시"
 
 msgid "Copy Selection or All"
 msgstr "선택 또는 전체 복사"
@@ -1989,7 +2062,7 @@ msgid "Paste the Copied Node and Subnodes"
 msgstr "복사된 노트와 하위 노트를 붙어넣기"
 
 msgid "Insert _Today's Node Under Tree Root"
-msgstr "오늘의 노트를 삽입(_T)"
+msgstr "오늘의 노트를 트리 루트 아래에 삽입(_T)"
 
 msgid ""
 "Insert a Node with Hierarchy Year/Month/Day for Today Under the Tree Root"
@@ -2062,7 +2135,7 @@ msgid "E_xpand All Nodes"
 msgstr "모든 노트 Tree 열기(_X)"
 
 msgid "Expand All the Tree Nodes"
-msgstr "모든 노트 Tree를 열기"
+msgstr "모든 노트 Tree를 펼치기"
 
 msgid "_Collapse All Nodes"
 msgstr "모든 노트 Tree 닫기(_C)"
@@ -2935,12 +3008,6 @@ msgstr "Markdown의 자동 치환를 적용하기 (실험)"
 msgid "Scale"
 msgstr "배율"
 
-msgid "Italic"
-msgstr "기울임"
-
-msgid "Underline"
-msgstr "밑줄"
-
 msgid "Text Color Foreground"
 msgstr "문자색"
 
@@ -3129,6 +3196,9 @@ msgstr "마우스 클릭으로 텍스트 편집기로 창 이동"
 
 msgid "Expand Node at Mouse Click"
 msgstr "마우스 클릭으로 노트 Tree를 확장"
+
+msgid "Show Node Titles in Multi-Node Selection"
+msgstr "다중 노트 선택에서 노트 제목 표시"
 
 #, c-format
 msgid "'%s' is Not a Valid Archive"

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CherryTree\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-19 10:20+0000\n"
 "PO-Revision-Date: 2025-02-09 21:45+0500\n"
 "Last-Translator: Viktor Polyanskiy <camilot55@ya.ru>\n"
 "Language-Team: Kazakh<camilot55@yandex.ru>\n"
@@ -198,6 +198,15 @@ msgstr "Ағаш"
 msgid "The Selected Node"
 msgstr "Бұтақ"
 
+msgid "Automatic"
+msgstr "Автоматты"
+
+msgid "Select Text Encoding (applies to all imported files)"
+msgstr "Мәтін кодтауын таңдау (барлық импортталған файлдарға қолданылады)"
+
+msgid "Encoding"
+msgstr "Кодтау"
+
 msgid "Rename"
 msgstr "Қайта аталу"
 
@@ -290,13 +299,16 @@ msgid "This Feature is Available Only in Rich Text Nodes."
 msgstr "Форматталған мәтiн үшiн түсiнiктi тек қана мынау функция"
 
 msgid "This Feature is Not Available in Automatic Syntax Highlighting Nodes."
-msgstr "Мынау функция синтаксистiң көмескi жарығы үшiн жетiспедi"
+msgstr "Мына функция автоматты синтаксисті бөлектеу түйіндерінде қол жетімді емес."
 
 msgid "No Table is Selected."
 msgstr "Мәтiн ерекшеленген емес"
 
 msgid "No CodeBox is Selected."
 msgstr "Бұтақ таңдалған емес"
+
+msgid "The Source Tree Node is No Longer Available."
+msgstr "Ағаш бұтағы қол жетімді емес"
 
 msgid "New Child Node Properties"
 msgstr "Қасиет жаңа еншiлес тарал"
@@ -321,17 +333,30 @@ msgstr ""
 " \n"
 "Сiз <b>' %s '</b> бұтақ рас алыстап кеткiңiз келедi ме?"
 
+#, c-format
+msgid "Are you sure to <b>Delete %s selected nodes?</b>"
+msgstr "<b>Таңдалған %s тармақты өшіруді қалайсыз ба?</b>"
+
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "<b> Да келесi еншiлес сылын тарал!</b>"
+
+msgid "Selected nodes with children will be deleted too."
+msgstr "Таңдалған тармақтар және олардың еншілес тармақтары да өшіріледі."
 
 msgid "Select the New Parent"
 msgstr "Атаны таңдаңыз..."
 
-msgid "The new parent can't be the very node to move!"
-msgstr "Жаңа ата-ана бұтағы мүмкiн емес орын алмасады! "
-
 msgid "The new chosen parent is still the old parent!"
-msgstr "Атамен болып көрiнiп қойдыларды таңдалған жаңа ата-ана бұтағы!"
+msgstr "Таңдалған жаңа ата-ана ескі ата-анамен бірдей!"
+
+msgid "The new parent can't be one of the nodes to move."
+msgstr "Жаңа аталық тармақ жылжытылатын тармақтардың бірі бола алмайды."
+
+msgid "The new parent can't be a descendant of a node to move."
+msgstr "Жаңа аталық тармақ жылжытылатын тармақтың ұрпағы бола алмайды."
+
+msgid "The new parent can't be the very node to move!"
+msgstr "Жаңа аталық тармақ жылжытылатын тармақтың өзі бола алмайды!"
 
 msgid "The new parent can't be one of his children!"
 msgstr "Жаңа ата-ана бұтағы еншiлес мүмкiн емес болады!"
@@ -339,6 +364,9 @@ msgstr "Жаңа ата-ана бұтағы еншiлес мүмкiн емес �
 #, c-format
 msgid "%s Nodes Properties Changed"
 msgstr "%s қасиеттері тазартылды"
+
+msgid "Multiple selected nodes must have the same parent."
+msgstr "Таңдалған бірнеше тармақтың аталық тармағы бірдей болуы керек."
 
 msgid ""
 "The Number of Last Visited Nodes on Node Name Header is already at the "
@@ -398,7 +426,16 @@ msgid "Create a new window"
 msgstr "Жаңа терезе құру"
 
 msgid "Run in secondary session, independent from main session"
-msgstr "Екінші сессияны бастау"
+msgstr "Қосалқы сеанста негізгі сеанстан тәуелсіз іске қосу"
+
+msgid "Failed to decode clipboard text."
+msgstr "Аралық сақтағыш мәтінін декодтау орындалмады."
+
+msgid "Failed to decode clipboard HTML."
+msgstr "Аралық сақтағыш HTML-кодын декодтау орындалмады."
+
+msgid "Failed to decode clipboard links."
+msgstr "Аралық сақтағыш сілтемелерін декодтау орындалмады."
 
 msgid "Execute Code"
 msgstr "Кодты орындау"
@@ -884,7 +921,7 @@ msgid "Node Name and Tags"
 msgstr "Бұтақ атымен және тегтер"
 
 msgid "Only Selected Node and Subnodes"
-msgstr "Бұтағы еншілес"
+msgstr "Тек таңдалған тармақ және оның еншілестері"
 
 msgid "Show Iterated Find/Replace Dialog"
 msgstr "\"Тура келу ....\" диалогктiк терезенiң көрсету"
@@ -1017,6 +1054,15 @@ msgstr ""
 msgid "Bold"
 msgstr "Жартылай семiз"
 
+msgid "Italic"
+msgstr "Курсив"
+
+msgid "Underline"
+msgstr "Сызып көрсетiлгенi"
+
+msgid "Strikethrough"
+msgstr "Сызылып тасталғаны"
+
 msgid "Use Selected Color"
 msgstr "Тақырып"
 
@@ -1056,11 +1102,11 @@ msgstr "Тегтер"
 msgid "Tag Name"
 msgstr "Тег"
 
-msgid "Select Node Icon"
-msgstr "Белгiшенiң ауысымы"
-
 msgid "Pick a Color"
 msgstr "Түстi таңдаңыз"
+
+msgid "Select Node Icon"
+msgstr "Белгiшенiң ауысымы"
 
 msgid "Involved Nodes"
 msgstr "Таңдау..."
@@ -1068,8 +1114,14 @@ msgstr "Таңдау..."
 msgid "Selected Text Only"
 msgstr "Мәтiн"
 
+msgid "Selected Nodes Only"
+msgstr "Тек таңдалған тармақтар"
+
 msgid "Selected Node Only"
 msgstr "Бұтақ"
+
+msgid "Selected Nodes and Subnodes"
+msgstr "Таңдалған тармақтар және еншілес тармақтар"
 
 msgid "Selected Node and Subnodes"
 msgstr "Бұтақ еншiлес"
@@ -1088,6 +1140,15 @@ msgstr "Жаңа беттен жаңа бұтағы"
 
 msgid "Single File"
 msgstr "Бiр файл"
+
+msgid "Subnodes in Subfolders"
+msgstr "Қосалқы бумалардағы еншілес тармақтар"
+
+msgid "Exclude Node ID from File Names"
+msgstr "Тармақ идентификаторын файл атауларынан алып тастау"
+
+msgid "Include Empty Parent Nodes"
+msgstr "Бос аталық тармақтарды қосу"
 
 msgid "Index"
 msgstr "Ұстау"
@@ -1119,13 +1180,18 @@ msgid "For example, on macOS the packages to install are:"
 msgstr "Мысалы, Mac OS жүйесінде орнатуға арналған пакеттер:"
 
 msgid "Could not access the executable 'latex'"
-msgstr "'Latex' орындалатын файлына кіру мүмкін болмады"
+msgstr "'latex' орындалатын файлына кіру мүмкін болмады"
 
 msgid "Could not access the executable 'dvipng'"
 msgstr "'dvipng' орындалатын файлына кіру мүмкін болмады"
 
 msgid "Downloading"
 msgstr "Жүктеу"
+
+#, c-format
+#, c-format
+msgid "Failed to decode the text file '%s'. Try another encoding."
+msgstr "'%s' мәтіндік файлын декодтау орындалмады. Басқа кодтауын қолданып көріңіз."
 
 #, c-format
 msgid "The Path %s does Not Exist"
@@ -1178,9 +1244,6 @@ msgid ""
 "is No Longer Available."
 msgstr "Сіз бұтақты көшірмедіңіз немесе ағаш Қол жетімді емес"
 
-msgid "The Source Tree Node is No Longer Available."
-msgstr "Ағаш бұтағы қол жетімді емес"
-
 msgid "Show Menubar:"
 msgstr "Мәзір жолағын көрсету:"
 
@@ -1224,6 +1287,16 @@ msgstr "Сақтау мүмкін емес: \"%s\" тек оқуға арнал�
 
 msgid "The Document was Reloaded After External Update to CT* File."
 msgstr "Құжат басқа бағдарлама жаңартқаннан кейін қайта жүктелді"
+
+msgid "Previous"
+msgstr "Алдыңғы"
+
+msgid "Next"
+msgstr "Келесi"
+
+#, c-format
+msgid "Showing selected nodes %s-%s of %s"
+msgstr "Таңдалған тармақтар: %s-%s, барлығы %s"
 
 msgid "Copy Selection or All"
 msgstr "Бөлектелген немесе барлығын көшіру"
@@ -1540,7 +1613,7 @@ msgstr ""
 "автоматты түрде жаңартылады"
 
 msgid "Insert T_OC and Headers Collapsors..."
-msgstr "Мазмұны..."
+msgstr "T_OC және тақырыптарын жию басқару элементтерін кірістіру..."
 
 msgid "Insert Table of Contents and Headers Collapsors/Expanders"
 msgstr ""
@@ -1601,10 +1674,7 @@ msgid "_Upper Case of Selection/Word"
 msgstr "Тiркеу қағазы"
 
 msgid "Upper the Case of the Selection/the Underlying Word"
-msgstr ""
-"Тiркеу қағазы\n"
-"\n"
-"Әрiп бәрi түрлендiру ерекшеленген мәтiн Тiркеу қағазысы"
+msgstr "Ерекшелеген мәтін немесе курсор астындағы сөзді бас әріпке түрлендіру"
 
 msgid "_Toggle Case of Selection/Word"
 msgstr "өзгерту"
@@ -1666,10 +1736,7 @@ msgid "De_lete Row"
 msgstr "Жол алыстап кету"
 
 msgid "Delete the Current Row/Selected Rows"
-msgstr ""
-"Жол алыстап кету\n"
-"\n"
-"Құжаттан мәтiндiк жол алыстап кету"
+msgstr "Ағымдағы жолды/таңдалған жолдарды жою"
 
 msgid "_Duplicate Row"
 msgstr "Жолды қайталау"
@@ -1913,7 +1980,7 @@ msgstr ""
 "Қасиет CodeBox өзгерту"
 
 msgid "CodeBox _Load From Text File..."
-msgstr "CodeBox жүктелу..."
+msgstr "CodeBox-ты _мәтіндік файлдан жүктеу..."
 
 msgid "Load the CodeBox Content From a Text File"
 msgstr ""
@@ -1922,7 +1989,7 @@ msgstr ""
 "CodeBox мәтiндiк файлдан бағдарлама кодты жүктелу"
 
 msgid "CodeBox _Save To Text File..."
-msgstr "Сақталу CodeBox..."
+msgstr "CodeBox мазмұнын _мәтіндік файлға сақтау..."
 
 msgid "Save the CodeBox Content To a Text File"
 msgstr ""
@@ -2054,13 +2121,7 @@ msgid "Text C_olor Background"
 msgstr "Фон"
 
 msgid "Change the Color of the Selected Text Background"
-msgstr ""
-"Фон\n"
-"\n"
-"Фонның түсiн өзгерту.\n"
-"\n"
-"Мәтiнге қалайдай көрiнедi сияқты \n"
-"оны таңбалауышты ерекшеледi"
+msgstr "Таңдалған мәтіннің фон түсін өзгерту"
 
 msgid "Toggle _Bold Property"
 msgstr "Жартылай семiз"
@@ -2456,7 +2517,7 @@ msgstr ""
 "Көшірілген тармақты Қыздармен бірге қою"
 
 msgid "Insert _Today's Node Under Tree Root"
-msgstr "Бұтақты тамырға салыңыз..."
+msgstr "_Бүгінгі күннің бұтағын ағаш тамырының астына кірістіру"
 
 msgid ""
 "Insert a Node with Hierarchy Year/Month/Day for Today Under the Tree Root"
@@ -2576,10 +2637,7 @@ msgid "E_xpand All Nodes"
 msgstr "Жазылу..."
 
 msgid "Expand All the Tree Nodes"
-msgstr ""
-"Жазылу...\n"
-"\n"
-"Бәрi жазыл тарал"
+msgstr "Ағаштың барлық бұтақтарын жаю"
 
 msgid "_Collapse All Nodes"
 msgstr "Орау..."
@@ -2727,11 +2785,7 @@ msgid "Find _Again"
 msgstr "Келесi iзделу..."
 
 msgid "Iterate the Last Find Operation"
-msgstr ""
-"Келесi iзделу...\n"
-"\n"
-"Мәтiннiң iздестiре берсiн немесе \n"
-"төтеледе басқа iшiндегi"
+msgstr "Соңғы іздеу әрекетін қайталау"
 
 msgid "Find _Back"
 msgstr "Алдыңғы iзделу..."
@@ -2804,20 +2858,13 @@ msgid "Show/Hide Te_rminal"
 msgstr "Терминал"
 
 msgid "Toggle Show/Hide Terminal"
-msgstr ""
-"Терминал\n"
-"\n"
-"Терминалды көрсету/жасыру"
+msgstr "Терминалды көрсету/жасыру"
 
 msgid "Toggle Focus Terminal/Te_xt"
 msgstr "Фокус аудару..."
 
 msgid "Toggle Focus Between Terminal and Text"
-msgstr ""
-"Фокус аудару...\n"
-"\n"
-"Ағаштың шолушысының аралығында \n"
-"фокус аударсын және Мәтiндiк редактормен"
+msgstr "Терминал мен мәтін арасында фокусты ауыстыру"
 
 msgid "Show/Hide _Menubar"
 msgstr "Басты мәзір"
@@ -2874,7 +2921,7 @@ msgstr ""
 "Көрсету/Жасырыну тақырып мәтiндiк редакторда тарал"
 
 msgid "Toggle _Focus Tree/Text"
-msgstr "Фокус аудару..."
+msgstr "_Ағаш/мәтін фокусын ауыстыру"
 
 msgid "Toggle Focus Between Tree and Text"
 msgstr ""
@@ -3031,7 +3078,7 @@ msgstr ""
 "Файл Markdown сыртқы деректерiн болып шығу"
 
 msgid "From _Folder of Markdown Files"
-msgstr "Markdown файлдармен мұқабадан"
+msgstr "_Қалтадан Markdown файлдары"
 
 msgid "Add Nodes from a Folder of Markdown Files to the Current Tree"
 msgstr ""
@@ -3103,7 +3150,7 @@ msgstr ""
 "Мұқаба Tomboy сыртқы деректерiн болып шығу"
 
 msgid "From T_reepad Lite File"
-msgstr "Treepad"
+msgstr "T_reepad Lite файлы"
 
 msgid "Add Nodes of a Treepad Lite File to the Current Tree"
 msgstr ""
@@ -3702,7 +3749,7 @@ msgid "Remove Selected"
 msgstr "Жиi пайдаланылатын пәрмендер алыстап кету"
 
 msgid "Command per Node/CodeBox Type"
-msgstr "Компилятордың/интерпретаторының пәрменi"
+msgstr "Бұтақ/CodeBox түріне қарай пәрмен"
 
 msgid "Terminal Command"
 msgstr "Терминалдың пәрменi"
@@ -3761,12 +3808,6 @@ msgstr "Markdown автоалмастыру қосу (Экспериментал
 
 msgid "Scale"
 msgstr "Өлшем"
-
-msgid "Italic"
-msgstr "Курсив"
-
-msgid "Underline"
-msgstr "Сызып көрсетiлгенi"
 
 msgid "Text Color Foreground"
 msgstr "Мәтiн"
@@ -3853,7 +3894,7 @@ msgid "Horizontal Rule"
 msgstr "Горизонталь сызық"
 
 msgid "Chars to Select at Double Click"
-msgstr "Мәтінді екі рет түрту арқылы бөлектеңіз"
+msgstr "Қос шерту арқылы бөлектелетін таңбалар"
 
 msgid "Light Background, Dark Text"
 msgstr "Ашық фондағы қараңғы мәтiн"
@@ -3956,6 +3997,9 @@ msgstr "Тышқанның айғайымен мәтiнге фокустi оры
 
 msgid "Expand Node at Mouse Click"
 msgstr "Тышқанның айғайымен бұтақты шашып тастау"
+
+msgid "Show Node Titles in Multi-Node Selection"
+msgstr "Бірнеше тармақты таңдағанда тармақ атауларын көрсету"
 
 #, c-format
 msgid "'%s' is Not a Valid Archive"

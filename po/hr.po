@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-19 10:20+0000\n"
 "PO-Revision-Date: 2024-03-05 12:52+0100\n"
 "Last-Translator: Giuseppe Penone <giuspen@gmail.com>\n"
 "Language-Team: Croatian\n"
@@ -177,6 +177,15 @@ msgstr "Korijen stabla"
 msgid "The Selected Node"
 msgstr "Odabrani čvor"
 
+msgid "Automatic"
+msgstr "Automatski"
+
+msgid "Select Text Encoding (applies to all imported files)"
+msgstr "Odaberite kodiranje teksta (primjenjuje se na sve uvezene datoteke)"
+
+msgid "Encoding"
+msgstr "Kodiranje"
+
 msgid "Rename"
 msgstr "Preimenuj"
 
@@ -262,6 +271,9 @@ msgstr "Nije odabrana nikakva tablica."
 msgid "No CodeBox is Selected."
 msgstr "Nije odabran nijedan CodeBox."
 
+msgid "The Source Tree Node is No Longer Available."
+msgstr "Izvorišni čvor stabla nije više dostupan."
+
 msgid "New Child Node Properties"
 msgstr "Svojstva novog child čvora"
 
@@ -282,17 +294,30 @@ msgstr ""
 msgid "Are you sure to <b>Delete the node '%s'?</b>"
 msgstr "Jeste li sigurni da želite <b>izbrisati čvor '%s'? </b>"
 
+#, c-format
+msgid "Are you sure to <b>Delete %s selected nodes?</b>"
+msgstr "Jeste li sigurni da želite <b>izbrisati %s odabranih čvorova?</b>"
+
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "Čvor <b> ima child nodove, i oni će biti izbrisani! </b>"
+
+msgid "Selected nodes with children will be deleted too."
+msgstr "Podčvorovi odabranih čvorova također će biti izbrisani."
 
 msgid "Select the New Parent"
 msgstr "Odaberi novi parent čvor"
 
-msgid "The new parent can't be the very node to move!"
-msgstr "Novi parent ne može biti čvor za kretanje!"
-
 msgid "The new chosen parent is still the old parent!"
 msgstr "Novi odabrani parent je isti kao i stari parent!"
+
+msgid "The new parent can't be one of the nodes to move."
+msgstr "Novi nadređeni čvor ne može biti jedan od čvorova koji se premještaju."
+
+msgid "The new parent can't be a descendant of a node to move."
+msgstr "Novi nadređeni čvor ne može biti potomak čvora koji se premješta."
+
+msgid "The new parent can't be the very node to move!"
+msgstr "Novi parent ne može biti čvor za kretanje!"
 
 msgid "The new parent can't be one of his children!"
 msgstr "Novi parent ne može biti jedan od njegovih childova!"
@@ -300,6 +325,9 @@ msgstr "Novi parent ne može biti jedan od njegovih childova!"
 #, c-format
 msgid "%s Nodes Properties Changed"
 msgstr "%s Svojstva čvora su promijenjena"
+
+msgid "Multiple selected nodes must have the same parent."
+msgstr "Više odabranih čvorova mora imati isti nadređeni čvor."
 
 msgid ""
 "The Number of Last Visited Nodes on Node Name Header is already at the "
@@ -362,6 +390,15 @@ msgstr "Stvori novi prozor"
 
 msgid "Run in secondary session, independent from main session"
 msgstr "Pokretanje u sekundarnoj sesiji, neovisno o glavnoj sesiji"
+
+msgid "Failed to decode clipboard text."
+msgstr "Dekodiranje teksta iz međuspremnika nije uspjelo."
+
+msgid "Failed to decode clipboard HTML."
+msgstr "Dekodiranje HTML-a iz međuspremnika nije uspjelo."
+
+msgid "Failed to decode clipboard links."
+msgstr "Dekodiranje poveznica iz međuspremnika nije uspjelo."
 
 msgid "Execute Code"
 msgstr "Izvrši kod"
@@ -977,6 +1014,15 @@ msgstr "Uzorak '%s' nije pronađen"
 msgid "Bold"
 msgstr "Boldano"
 
+msgid "Italic"
+msgstr "Kurziv"
+
+msgid "Underline"
+msgstr "Podcrtaj"
+
+msgid "Strikethrough"
+msgstr "Precrtano"
+
 msgid "Use Selected Color"
 msgstr "Koristite odabranu boju"
 
@@ -1016,11 +1062,11 @@ msgstr "Odaberite postojeću oznaku"
 msgid "Tag Name"
 msgstr "Naziv oznake"
 
-msgid "Select Node Icon"
-msgstr "Odaberite ikonu čvora"
-
 msgid "Pick a Color"
 msgstr "Odaberite boju"
+
+msgid "Select Node Icon"
+msgstr "Odaberite ikonu čvora"
 
 msgid "Involved Nodes"
 msgstr "Uključeni čvorovi"
@@ -1028,8 +1074,14 @@ msgstr "Uključeni čvorovi"
 msgid "Selected Text Only"
 msgstr "Samo odabrani tekst"
 
+msgid "Selected Nodes Only"
+msgstr "Samo odabrani čvorovi"
+
 msgid "Selected Node Only"
 msgstr "Samo odabrani čvor"
+
+msgid "Selected Nodes and Subnodes"
+msgstr "Odabrani čvorovi i podčvorovi"
 
 msgid "Selected Node and Subnodes"
 msgstr "Odabrani čvor i podčvorovi"
@@ -1048,6 +1100,15 @@ msgstr "Novi čvor na novoj stranici"
 
 msgid "Single File"
 msgstr "Jedna datoteka"
+
+msgid "Subnodes in Subfolders"
+msgstr "Podčvorovi u podmapama"
+
+msgid "Exclude Node ID from File Names"
+msgstr "Isključi ID čvora iz naziva datoteka"
+
+msgid "Include Empty Parent Nodes"
+msgstr "Uključi prazne nadređene čvorove"
 
 msgid "Index"
 msgstr "Indeks"
@@ -1086,6 +1147,10 @@ msgstr "Nije moguće pristupiti izvršnoj datoteci 'dvipng'"
 
 msgid "Downloading"
 msgstr "Preuzimanje"
+
+#, c-format
+msgid "Failed to decode the text file '%s'. Try another encoding."
+msgstr "Dekodiranje tekstne datoteke '%s' nije uspjelo. Pokušajte s drugim kodiranjem."
 
 #, c-format
 msgid "The Path %s does Not Exist"
@@ -1128,9 +1193,6 @@ msgstr ""
 "Tijekom ove sesije nije izvedeno prethodno kopiranje čvorova ili izvorno "
 "stablo više nije dostupno."
 
-msgid "The Source Tree Node is No Longer Available."
-msgstr "Izvorišni čvor stabla nije više dostupan."
-
 msgid "Show Menubar:"
 msgstr "Prikaži/Sakrij izbornu traku:"
 
@@ -1171,6 +1233,16 @@ msgstr "Nije moguće spremiti: \"%s\" je samo za čitanje"
 
 msgid "The Document was Reloaded After External Update to CT* File."
 msgstr "Dokument je ponovo učitan nakon vanjskog ažuriranja u datoteku CT *."
+
+msgid "Previous"
+msgstr "Prethodni"
+
+msgid "Next"
+msgstr "Sljedeći"
+
+#, c-format
+msgid "Showing selected nodes %s-%s of %s"
+msgstr "Prikaz odabranih čvorova %s-%s od %s"
 
 msgid "Copy Selection or All"
 msgstr "Kopiraj odabir ili sve"
@@ -1299,7 +1371,7 @@ msgid "Open Fo_lder..."
 msgstr "Otvori da_toteku..."
 
 msgid "Open a CherryTree Folder"
-msgstr "Otvori CherryTree datoteku"
+msgstr "Otvori CherryTree direktorij"
 
 msgid "_Save"
 msgstr "_Spremi"
@@ -1479,7 +1551,7 @@ msgid "C_ut Row"
 msgstr "Iz_reži redak"
 
 msgid "Cut the Current Row/Selected Rows"
-msgstr "Izreži trenutni redak/odabrani redak"
+msgstr "Izreži trenutni redak/odabrane retke"
 
 msgid "C_opy Row"
 msgstr "K_opiraj redak"
@@ -1908,7 +1980,7 @@ msgid "Enable/Disable _Spell Check"
 msgstr "Omogući/onemogući _provjeru pravopisa"
 
 msgid "Toggle Enable/Disable Spell Check"
-msgstr "Prikaži/Sakrij gumb omogući/onemogući provjeru pravopisa"
+msgstr "Uključi/isključi provjeru pravopisa"
 
 msgid "Enable/Disable _VIM Mode"
 msgstr "Omogući/onemogući _VIM način"
@@ -2269,7 +2341,7 @@ msgid "Toggle Show/Hide Node Name Header"
 msgstr "Prikaži/sakrij gumb za prikaz/sakrivanje zaglavlja s imenom čvora"
 
 msgid "Toggle _Focus Tree/Text"
-msgstr "Prikaži/sakrij gumb za prebacivanje _fokusa između stabla/teksta"
+msgstr "Prebaci _fokus između stabla i teksta"
 
 msgid "Toggle Focus Between Tree and Text"
 msgstr "Prebacivanje fokusa između stabla i teksta"
@@ -2302,7 +2374,7 @@ msgid "Full Screen _On/Off"
 msgstr "_Uključi/isključi prikaz preko cijelog zaslona"
 
 msgid "Toggle Full Screen On/Off"
-msgstr "Prikaži/Sakrij gumb za prikaz preko cijelog zaslona"
+msgstr "Uključi/isključi prikaz preko cijelog zaslona"
 
 msgid "_Always On Top On/Off"
 msgstr "_Uvijek na vrhu Upaljeno/Ugašeno"
@@ -2335,7 +2407,7 @@ msgid "From _CherryTree Folder"
 msgstr "Iz _CherryTree datoteke"
 
 msgid "Add Nodes of a CherryTree Folder to the Current Tree"
-msgstr "Dodajte čvorove iz CherryTree datoteke u trenutno stablo"
+msgstr "Dodajte čvorove iz CherryTree direktorija u trenutno stablo"
 
 msgid "From _Indented List File"
 msgstr "Iz datoteke"
@@ -2660,7 +2732,7 @@ msgid "Copy the Selected Link"
 msgstr "Kopiraj odabrani link"
 
 msgid "Dismiss the Selected Link"
-msgstr "Odbaci odabrani link"
+msgstr "Ukloni oblikovanje odabranog linka"
 
 msgid "_Delete Link"
 msgstr "_Izbriši link"
@@ -2958,12 +3030,6 @@ msgstr "Omogući automatsku zamjenu umanjenja (eksperimentalno)"
 msgid "Scale"
 msgstr "Skala"
 
-msgid "Italic"
-msgstr "Kurziv"
-
-msgid "Underline"
-msgstr "Podcrtaj"
-
 msgid "Text Color Foreground"
 msgstr "Primarna boja teksta"
 
@@ -3049,7 +3115,7 @@ msgid "Horizontal Rule"
 msgstr "Vodoravno pravilo"
 
 msgid "Chars to Select at Double Click"
-msgstr "Oznake za odabir dvostrukim klikom"
+msgstr "Znakovi za odabir dvostrukim klikom"
 
 msgid "Light Background, Dark Text"
 msgstr "Svijetla pozadina, tamni tekst"
@@ -3152,6 +3218,9 @@ msgstr "Stavite tekst u fokus klikom miša"
 
 msgid "Expand Node at Mouse Click"
 msgstr "Proširite čvor klikom miša"
+
+msgid "Show Node Titles in Multi-Node Selection"
+msgstr "Prikaži naslove čvorova u višestrukom odabiru čvorova"
 
 #, c-format
 msgid "'%s' is Not a Valid Archive"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-19 10:20+0000\n"
 "PO-Revision-Date: 2024-03-02 22:35+0300\n"
 "Last-Translator: mil0d1med <milodi500@gmail.com>\n"
 "Language-Team: Arabic\n"
@@ -173,6 +173,15 @@ msgstr "الشجرة الجذر"
 msgid "The Selected Node"
 msgstr "الفرع المحدد"
 
+msgid "Automatic"
+msgstr "تلقائي"
+
+msgid "Select Text Encoding (applies to all imported files)"
+msgstr "اختر ترميز النص (ينطبق على جميع الملفات المستوردة)"
+
+msgid "Encoding"
+msgstr "الترميز"
+
 msgid "Rename"
 msgstr "إعادة التسمية"
 
@@ -256,6 +265,9 @@ msgstr "لم يتم تحديد أي نص."
 msgid "No CodeBox is Selected."
 msgstr "لم يتم تحديد خانة النص البرمجي."
 
+msgid "The Source Tree Node is No Longer Available."
+msgstr "فرع الشجرة المصدر لم يعد متاحًا."
+
 msgid "New Child Node Properties"
 msgstr "خصائص الغصن الجديد"
 
@@ -274,26 +286,42 @@ msgstr ""
 
 #, c-format
 msgid "Are you sure to <b>Delete the node '%s'?</b>"
-msgstr "هل أنت متأكد <b>من حذف الفرع '%s'؟<b>"
+msgstr "هل أنت متأكد من <b>حذف الفرع '%s'؟</b>"
+
+#, c-format
+msgid "Are you sure to <b>Delete %s selected nodes?</b>"
+msgstr "هل أنت متأكد من <b>حذف الفروع المحددة وعددها %s؟</b>"
 
 msgid "The node <b>has Children, they will be Deleted too!</b>"
-msgstr "الفرع <b>ذو أغصان, سيتم حذفهم مع الفرغ!<b>"
+msgstr "الفرع <b>له أغصان، وسيتم حذفها أيضًا!</b>"
+
+msgid "Selected nodes with children will be deleted too."
+msgstr "سيتم أيضًا حذف أغصان الفروع المحددة."
 
 msgid "Select the New Parent"
-msgstr "إختر الشجرة الأم"
-
-msgid "The new parent can't be the very node to move!"
-msgstr "لا يمكن أن تكون الشجرة الأم الجديدة  هو الفرع المراد نقله!"
+msgstr "اختر الفرع الأم الجديد"
 
 msgid "The new chosen parent is still the old parent!"
-msgstr "الشجرة الأم الجديدة المختارة لاتزال هي القديمة!"
+msgstr "الفرع الأم الجديد المختار هو الفرع الأم القديم!"
+
+msgid "The new parent can't be one of the nodes to move."
+msgstr "لا يمكن أن يكون الفرع الأم الجديد أحد الفروع المراد نقلها."
+
+msgid "The new parent can't be a descendant of a node to move."
+msgstr "لا يمكن أن يكون الفرع الأم الجديد منحدرًا من أحد الفروع المراد نقلها."
+
+msgid "The new parent can't be the very node to move!"
+msgstr "لا يمكن أن يكون الفرع الأم الجديد هو الفرع المراد نقله!"
 
 msgid "The new parent can't be one of his children!"
-msgstr "الشجرة الأم الجديدة لا يمكن أن تكون أحد الأغصان!"
+msgstr "لا يمكن أن يكون الفرع الأم الجديد أحد أغصان الفرع المراد نقله!"
 
 #, c-format
 msgid "%s Nodes Properties Changed"
 msgstr "%s خصائص الفرع تم تغييرها"
+
+msgid "Multiple selected nodes must have the same parent."
+msgstr "يجب أن يكون للفروع المحددة الفرع الأم نفسه."
 
 msgid ""
 "The Number of Last Visited Nodes on Node Name Header is already at the "
@@ -352,6 +380,15 @@ msgstr "إنشاء نافذة جديدة"
 
 msgid "Run in secondary session, independent from main session"
 msgstr "تشغيل في جلسة ثانوية، مستقلة عن الجلسة الرئيسية"
+
+msgid "Failed to decode clipboard text."
+msgstr "تعذر فك ترميز نص الحافظة."
+
+msgid "Failed to decode clipboard HTML."
+msgstr "تعذر فك ترميز HTML الحافظة."
+
+msgid "Failed to decode clipboard links."
+msgstr "تعذر فك ترميز روابط الحافظة."
 
 msgid "Execute Code"
 msgstr "تنفيد الكود"
@@ -955,6 +992,15 @@ msgstr "لم يتم إيجاد '%s' النمط"
 msgid "Bold"
 msgstr "عريض"
 
+msgid "Italic"
+msgstr "مائل"
+
+msgid "Underline"
+msgstr "تسطير"
+
+msgid "Strikethrough"
+msgstr "يتوسطه خط"
+
 msgid "Use Selected Color"
 msgstr "إستخدام اللون المحدد"
 
@@ -994,11 +1040,11 @@ msgstr "كلمة دلالية موجودة من قبل"
 msgid "Tag Name"
 msgstr "إسم الكلمة الدلالية"
 
-msgid "Select Node Icon"
-msgstr "إختر أيقونة الفرع"
-
 msgid "Pick a Color"
 msgstr "إختر لون"
+
+msgid "Select Node Icon"
+msgstr "إختر أيقونة الفرع"
 
 msgid "Involved Nodes"
 msgstr "الأفرع ذات صلة"
@@ -1006,8 +1052,14 @@ msgstr "الأفرع ذات صلة"
 msgid "Selected Text Only"
 msgstr "إختيار النص فقط"
 
+msgid "Selected Nodes Only"
+msgstr "الفروع المحددة فقط"
+
 msgid "Selected Node Only"
 msgstr "الفرع المحدد فقط"
+
+msgid "Selected Nodes and Subnodes"
+msgstr "الفروع المحددة وأغصانها"
 
 msgid "Selected Node and Subnodes"
 msgstr "الفرع المحدد وأغصانه"
@@ -1026,6 +1078,15 @@ msgstr "فرع جديد في صفحة جديدة"
 
 msgid "Single File"
 msgstr "ملف واحد"
+
+msgid "Subnodes in Subfolders"
+msgstr "الأغصان في مجلدات فرعية"
+
+msgid "Exclude Node ID from File Names"
+msgstr "استبعاد معرّف الفرع من أسماء الملفات"
+
+msgid "Include Empty Parent Nodes"
+msgstr "تضمين الفروع الأم الفارغة"
 
 msgid "Index"
 msgstr "فهرس"
@@ -1065,6 +1126,10 @@ msgid "Downloading"
 msgstr "يتم التحميل"
 
 #, c-format
+msgid "Failed to decode the text file '%s'. Try another encoding."
+msgstr "تعذر فك ترميز الملف النصي '%s'. جرّب ترميزًا آخر."
+
+#, c-format
 msgid "The Path %s does Not Exist"
 msgstr "المسار %s غير موجود"
 
@@ -1102,9 +1167,6 @@ msgid ""
 "No Previous Node Copy Was Performed During This Session or the Source Tree "
 "is No Longer Available."
 msgstr "لم يتم تنفيذ أي تنسيق نصي سابق أثناء هذه الجلسة."
-
-msgid "The Source Tree Node is No Longer Available."
-msgstr "فرع شجرة المصدر لم تعد متاحة."
 
 msgid "Show Menubar:"
 msgstr "إظهار/إخفاء _شريط الأدوات:"
@@ -1146,6 +1208,16 @@ msgstr "لا يمكن الحفظ: \"%s\" للقراءة فقط"
 
 msgid "The Document was Reloaded After External Update to CT* File."
 msgstr "تم إعادة تحميل المستند بعد التحديث الخارجي لملف *CT."
+
+msgid "Previous"
+msgstr "السابق"
+
+msgid "Next"
+msgstr "التالي"
+
+#, c-format
+msgid "Showing selected nodes %s-%s of %s"
+msgstr "عرض الفروع المحددة من %s إلى %s من أصل %s"
 
 msgid "Copy Selection or All"
 msgstr "نسخ الاختيار أو الكل"
@@ -2628,7 +2700,7 @@ msgid "Copy the Selected Link"
 msgstr "انسخ الرابط المحدد"
 
 msgid "Dismiss the Selected Link"
-msgstr "تجاهل الارتباط المحدد"
+msgstr "إزالة تنسيق الارتباط المحدد"
 
 msgid "_Delete Link"
 msgstr "_حذف الإرتباط"
@@ -2923,12 +2995,6 @@ msgstr "تمكين الاستبدال التلقائي (تجريبي)"
 msgid "Scale"
 msgstr "مقياس"
 
-msgid "Italic"
-msgstr "مائل"
-
-msgid "Underline"
-msgstr "تسطير"
-
 msgid "Text Color Foreground"
 msgstr "لون النص في المقدمة"
 
@@ -3118,6 +3184,9 @@ msgstr "انقل التركيز إلى النص عند النقر بالماوس
 msgid "Expand Node at Mouse Click"
 msgstr "توسيع الفرع عند النقر بالماوس"
 
+msgid "Show Node Titles in Multi-Node Selection"
+msgstr "إظهار عناوين الفروع عند تحديد عدة فروع"
+
 #, c-format
 msgid "'%s' is Not a Valid Archive"
 msgstr "'%s' ليس أرشيفًا صالحًا"
@@ -3162,7 +3231,7 @@ msgstr ""
 "%s فشل في إعادة الفتح - الملف مفقود. أعد توصيل محرك USB أو المورد المشترك."
 
 msgid "CherryTree Hierarchical Note Taking"
-msgstr "برنامح تدوين الملاحظات بشكل هرمي"
+msgstr "برنامج تدوين الملاحظات الهرمية CherryTree"
 
 msgid "_Exit CherryTree"
 msgstr "_إغلاق البرنامج"

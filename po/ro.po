@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-19 10:20+0000\n"
 "PO-Revision-Date: 2026-05-10 03:39+0300\n"
 "Last-Translator: Giuseppe Penone <giuspen@gmail.com>\n"
 "Language-Team: Romanian\n"
@@ -177,6 +177,15 @@ msgstr "Rădăcina copacului"
 msgid "The Selected Node"
 msgstr "Nodul selectat"
 
+msgid "Automatic"
+msgstr "Automat"
+
+msgid "Select Text Encoding (applies to all imported files)"
+msgstr "Selectează codarea textului (se aplică tuturor fișierelor importate)"
+
+msgid "Encoding"
+msgstr "Codare"
+
 msgid "Rename"
 msgstr "Redenumește"
 
@@ -263,6 +272,9 @@ msgstr "Niciun text nu a fost selectat."
 msgid "No CodeBox is Selected."
 msgstr "Niciun CodeBox nu a fost selectat."
 
+msgid "The Source Tree Node is No Longer Available."
+msgstr "Nodul din arborele sursă nu mai este disponibil."
+
 msgid "New Child Node Properties"
 msgstr "Proprietăți nod copil nou"
 
@@ -283,17 +295,30 @@ msgstr ""
 msgid "Are you sure to <b>Delete the node '%s'?</b>"
 msgstr "Ești sigur la <b>Șterge nodul '%s'?<b>"
 
+#, c-format
+msgid "Are you sure to <b>Delete %s selected nodes?</b>"
+msgstr "Sigur doriți să <b>ștergeți %s noduri selectate?</b>"
+
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "Acest nod <b>are copii, se vor șterge de asemenea!</b>"
+
+msgid "Selected nodes with children will be deleted too."
+msgstr "Copiii nodurilor selectate vor fi de asemenea șterși."
 
 msgid "Select the New Parent"
 msgstr "Selectați nou părinte"
 
-msgid "The new parent can't be the very node to move!"
-msgstr "Noul părinte nu poate să fie nodul în curs de mutare!"
-
 msgid "The new chosen parent is still the old parent!"
 msgstr "Noul părinte selectat este în continuare vechiul părinte!"
+
+msgid "The new parent can't be one of the nodes to move."
+msgstr "Noul părinte nu poate fi unul dintre nodurile care urmează să fie mutate."
+
+msgid "The new parent can't be a descendant of a node to move."
+msgstr "Noul părinte nu poate fi descendentul unui nod care urmează să fie mutat."
+
+msgid "The new parent can't be the very node to move!"
+msgstr "Noul părinte nu poate să fie nodul în curs de mutare!"
 
 msgid "The new parent can't be one of his children!"
 msgstr "Noul părinte nu poate să fie unul din copii săi!"
@@ -301,6 +326,9 @@ msgstr "Noul părinte nu poate să fie unul din copii săi!"
 #, c-format
 msgid "%s Nodes Properties Changed"
 msgstr "%s Proprietăți nod schimbate"
+
+msgid "Multiple selected nodes must have the same parent."
+msgstr "Nodurile selectate trebuie să aibă același părinte."
 
 msgid ""
 "The Number of Last Visited Nodes on Node Name Header is already at the "
@@ -367,6 +395,15 @@ msgid "Run in secondary session, independent from main session"
 msgstr ""
 "Inițializează în sesiune secundară, în mod independent față de sesiunea "
 "principală"
+
+msgid "Failed to decode clipboard text."
+msgstr "Nu s-a putut decoda textul din clipboard."
+
+msgid "Failed to decode clipboard HTML."
+msgstr "Nu s-a putut decoda conținutul HTML din clipboard."
+
+msgid "Failed to decode clipboard links."
+msgstr "Nu s-au putut decoda legăturile din clipboard."
 
 msgid "Execute Code"
 msgstr "Execută cod"
@@ -973,6 +1010,15 @@ msgstr "Modelul '%s' nu a fost găsit"
 msgid "Bold"
 msgstr "Îngroașă"
 
+msgid "Italic"
+msgstr "Italic"
+
+msgid "Underline"
+msgstr "Subliniază"
+
+msgid "Strikethrough"
+msgstr "Tăiere"
+
 msgid "Use Selected Color"
 msgstr "Utilizează culoarea selectată"
 
@@ -1012,11 +1058,11 @@ msgstr "Selectează eticheta existentă"
 msgid "Tag Name"
 msgstr "Nume etichetă"
 
-msgid "Select Node Icon"
-msgstr "Selectează pictogramă nod"
-
 msgid "Pick a Color"
 msgstr "Alege o culoare"
+
+msgid "Select Node Icon"
+msgstr "Selectează pictogramă nod"
 
 msgid "Involved Nodes"
 msgstr "Nod implicat"
@@ -1024,8 +1070,14 @@ msgstr "Nod implicat"
 msgid "Selected Text Only"
 msgstr "Doar textul selectat"
 
+msgid "Selected Nodes Only"
+msgstr "Doar nodurile selectate"
+
 msgid "Selected Node Only"
 msgstr "Doar nodul selectat"
+
+msgid "Selected Nodes and Subnodes"
+msgstr "Nodurile selectate și subnodurile"
 
 msgid "Selected Node and Subnodes"
 msgstr "Nodul si subnoduri selectate"
@@ -1044,6 +1096,15 @@ msgstr "Nod nou în pagină nouă"
 
 msgid "Single File"
 msgstr "Fișier singular"
+
+msgid "Subnodes in Subfolders"
+msgstr "Subnoduri în subdosare"
+
+msgid "Exclude Node ID from File Names"
+msgstr "Exclude ID-ul nodului din numele fișierelor"
+
+msgid "Include Empty Parent Nodes"
+msgstr "Include nodurile-părinte goale"
 
 msgid "Index"
 msgstr "Cuprins"
@@ -1087,6 +1148,10 @@ msgid "Downloading"
 msgstr "Se descarcă"
 
 #, c-format
+msgid "Failed to decode the text file '%s'. Try another encoding."
+msgstr "Nu s-a putut decoda fișierul text '%s'. Încercați o altă codare."
+
+#, c-format
 msgid "The Path %s does Not Exist"
 msgstr "Calea %s nu există"
 
@@ -1126,9 +1191,6 @@ msgid ""
 msgstr ""
 "Nicio copiere de nod anterioară nu a fost executată în timpul acestei "
 "sesiuni sau sursa nu mai este disponibilă."
-
-msgid "The Source Tree Node is No Longer Available."
-msgstr "Sursa nodului nu mai este disponibilă."
 
 msgid "Show Menubar:"
 msgstr "Arată bara de status:"
@@ -1171,6 +1233,16 @@ msgstr "Nu se poate salva: „%s” este doar în citire"
 msgid "The Document was Reloaded After External Update to CT* File."
 msgstr ""
 "Documentul a fost reîncărcat după actualizarea externă către fișierul CT*."
+
+msgid "Previous"
+msgstr "Anterior"
+
+msgid "Next"
+msgstr "Următor"
+
+#, c-format
+msgid "Showing selected nodes %s-%s of %s"
+msgstr "Se afișează nodurile selectate %s-%s din %s"
 
 msgid "Copy Selection or All"
 msgstr "Copiază selecția sau totul"
@@ -1749,7 +1821,7 @@ msgid "Text C_olor Background"
 msgstr "Text _culoare fundal"
 
 msgid "Change the Color of the Selected Text Background"
-msgstr "Schimbă culoarea textului selectat din fundal"
+msgstr "Schimbă culoarea de fundal a textului selectat"
 
 msgid "Toggle _Bold Property"
 msgstr "Activează _caracteristică îngroșare"
@@ -1800,16 +1872,16 @@ msgid "Toggle h4 Property of the Selected Text"
 msgstr "Activează caracteristica h4 a textului selectat"
 
 msgid "Toggle h_5 Property"
-msgstr "Activează caracteristica h_4"
+msgstr "Comută proprietatea h_5"
 
 msgid "Toggle h5 Property of the Selected Text"
-msgstr "Activează caracteristica h4 a textului selectat"
+msgstr "Comută proprietatea h5 a textului selectat"
 
 msgid "Toggle h_6 Property"
-msgstr "Activează caracteristica h_4"
+msgstr "Comută proprietatea h_6"
 
 msgid "Toggle h6 Property of the Selected Text"
-msgstr "Activează caracteristica h4 a textului selectat"
+msgstr "Comută proprietatea h6 a textului selectat"
 
 msgid "Toggle _Small Property"
 msgstr "Activează _caracteristică mic"
@@ -2275,7 +2347,7 @@ msgid "Toggle Show/Hide Node Name Header"
 msgstr "Comută arată/ascunde antet nume nod"
 
 msgid "Toggle _Focus Tree/Text"
-msgstr "Comută _Focus Tree/text"
+msgstr "Comută _focalizarea arborelui/textului"
 
 msgid "Toggle Focus Between Tree and Text"
 msgstr "Comută atenție între arbore și text"
@@ -2336,7 +2408,7 @@ msgid "From _CherryTree File"
 msgstr "Din _Fișier CherryTree"
 
 msgid "Add Nodes of a CherryTree File to the Current Tree"
-msgstr "Adaugă noduri pentru un fișier CherryTree arborelui actual"
+msgstr "Adaugă noduri dintr-un fișier CherryTree în arborele actual"
 
 msgid "From _CherryTree Folder"
 msgstr "Din _Director CherryTree"
@@ -2429,7 +2501,7 @@ msgid "Add Nodes of a Tomboy Folder to the Current Tree"
 msgstr "Adaugă noduri ale unui folder Tomboy la arborele curent"
 
 msgid "From T_reepad Lite File"
-msgstr "Din _Fișier Treepad Lite"
+msgstr "Din fișier T_reepad Lite"
 
 msgid "Add Nodes of a Treepad Lite File to the Current Tree"
 msgstr "Adaugă noduri ale unui fișier Treepad Lite la arborele curent"
@@ -2666,7 +2738,7 @@ msgid "Copy the Selected Link"
 msgstr "Copiază linkul selectat"
 
 msgid "Dismiss the Selected Link"
-msgstr "Omite linkul selectat"
+msgstr "Elimină formatarea linkului selectat"
 
 msgid "_Delete Link"
 msgstr "_Șterge link"
@@ -2887,7 +2959,7 @@ msgid "Show White Spaces"
 msgstr "Indică spații albe"
 
 msgid "Highlight Current Line"
-msgstr "Subliniază linia curentă"
+msgstr "Evidențiază linia curentă"
 
 msgid "Text Editor"
 msgstr "Editor text"
@@ -2963,12 +3035,6 @@ msgstr "Activează înlocuire automată Markdown (experimental)"
 
 msgid "Scale"
 msgstr "Scalează"
-
-msgid "Italic"
-msgstr "Italic"
-
-msgid "Underline"
-msgstr "Subliniază"
 
 msgid "Text Color Foreground"
 msgstr "Text _culoare prim-plan"
@@ -3158,6 +3224,9 @@ msgstr "Mută atenția la text printr-un click"
 
 msgid "Expand Node at Mouse Click"
 msgstr "Dezvoltă nod printr-un click"
+
+msgid "Show Node Titles in Multi-Node Selection"
+msgstr "Arată titlurile nodurilor în selecția cu mai multe noduri"
 
 #, c-format
 msgid "'%s' is Not a Valid Archive"

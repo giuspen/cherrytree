@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CherryTree\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-19 10:20+0000\n"
 "PO-Revision-Date: 2025-02-09 21:45+0500\n"
 "Last-Translator: Viktor Polyanskiy <camilot55@ya.ru>\n"
 "Language-Team: Russian <camilot55@yandex.ru>\n"
@@ -199,6 +199,15 @@ msgstr "Дерево"
 msgid "The Selected Node"
 msgstr "Ветвь"
 
+msgid "Automatic"
+msgstr "Автоматически"
+
+msgid "Select Text Encoding (applies to all imported files)"
+msgstr "Выберите кодировку текста (применяется ко всем импортируемым файлам)"
+
+msgid "Encoding"
+msgstr "Кодировка"
+
 msgid "Rename"
 msgstr "Переименовать"
 
@@ -294,10 +303,13 @@ msgid "This Feature is Not Available in Automatic Syntax Highlighting Nodes."
 msgstr "Эта функция не доступна для подсветки синтаксиса"
 
 msgid "No Table is Selected."
-msgstr "Текст не выделен"
+msgstr "Таблица не выбрана."
 
 msgid "No CodeBox is Selected."
-msgstr "Ветвь не выбрана"
+msgstr "CodeBox не выбран."
+
+msgid "The Source Tree Node is No Longer Available."
+msgstr "Исходная ветвь дерева больше недоступна."
 
 msgid "New Child Node Properties"
 msgstr "Свойства новой дочерней ветви"
@@ -322,17 +334,30 @@ msgstr ""
 " \n"
 "Вы действительно хотите удалить ветвь <b>' %s '</b>?"
 
+#, c-format
+msgid "Are you sure to <b>Delete %s selected nodes?</b>"
+msgstr "Вы уверены, что хотите <b>удалить выбранные ветви (%s)?</b>"
+
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "<b> Также будут удалены следующие дочерние ветви!</b>"
+
+msgid "Selected nodes with children will be deleted too."
+msgstr "У выбранных ветвей есть дочерние ветви, которые также будут удалены."
 
 msgid "Select the New Parent"
 msgstr "Выберите родителя..."
 
-msgid "The new parent can't be the very node to move!"
-msgstr "Родительскую ветвь невозможно переместить!"
-
 msgid "The new chosen parent is still the old parent!"
 msgstr "Выбранная родительская ветвь уже является родителем!"
+
+msgid "The new parent can't be one of the nodes to move."
+msgstr "Новая родительская ветвь не может быть одной из перемещаемых ветвей."
+
+msgid "The new parent can't be a descendant of a node to move."
+msgstr "Новая родительская ветвь не может быть дочерней ветвью перемещаемой ветви."
+
+msgid "The new parent can't be the very node to move!"
+msgstr "Родительскую ветвь невозможно переместить!"
 
 msgid "The new parent can't be one of his children!"
 msgstr "Родительская ветвь не может стать дочерней!"
@@ -340,6 +365,9 @@ msgstr "Родительская ветвь не может стать доче�
 #, c-format
 msgid "%s Nodes Properties Changed"
 msgstr "%s свойств очищено"
+
+msgid "Multiple selected nodes must have the same parent."
+msgstr "Несколько выбранных ветвей должны иметь общего родителя."
 
 msgid ""
 "The Number of Last Visited Nodes on Node Name Header is already at the "
@@ -402,6 +430,15 @@ msgstr "Создать новое окно"
 
 msgid "Run in secondary session, independent from main session"
 msgstr "Запустить второй сеанс"
+
+msgid "Failed to decode clipboard text."
+msgstr "Не удалось декодировать текст из буфера обмена."
+
+msgid "Failed to decode clipboard HTML."
+msgstr "Не удалось декодировать HTML из буфера обмена."
+
+msgid "Failed to decode clipboard links."
+msgstr "Не удалось декодировать ссылки из буфера обмена."
 
 msgid "Execute Code"
 msgstr "Выполнить код"
@@ -1023,6 +1060,15 @@ msgstr ""
 msgid "Bold"
 msgstr "Полужирный"
 
+msgid "Italic"
+msgstr "Курсив"
+
+msgid "Underline"
+msgstr "Подчёркнутый"
+
+msgid "Strikethrough"
+msgstr "Зачёркнутый"
+
 msgid "Use Selected Color"
 msgstr "Заголовок"
 
@@ -1062,11 +1108,11 @@ msgstr "Теги"
 msgid "Tag Name"
 msgstr "Тег"
 
-msgid "Select Node Icon"
-msgstr "Смена значка"
-
 msgid "Pick a Color"
 msgstr "Выберите цвет"
+
+msgid "Select Node Icon"
+msgstr "Смена значка"
 
 msgid "Involved Nodes"
 msgstr "Выбрать..."
@@ -1074,8 +1120,14 @@ msgstr "Выбрать..."
 msgid "Selected Text Only"
 msgstr "Текст"
 
+msgid "Selected Nodes Only"
+msgstr "Только выбранные ветви"
+
 msgid "Selected Node Only"
 msgstr "Ветвь"
+
+msgid "Selected Nodes and Subnodes"
+msgstr "Выбранные ветви и подветви"
 
 msgid "Selected Node and Subnodes"
 msgstr "Ветвь с дочерними"
@@ -1094,6 +1146,15 @@ msgstr "Новую ветвь с новой страницы"
 
 msgid "Single File"
 msgstr "Один файл"
+
+msgid "Subnodes in Subfolders"
+msgstr "Подветви во вложенных папках"
+
+msgid "Exclude Node ID from File Names"
+msgstr "Исключить идентификатор ветви из имён файлов"
+
+msgid "Include Empty Parent Nodes"
+msgstr "Включить пустые родительские ветви"
 
 msgid "Index"
 msgstr "Содержание"
@@ -1133,6 +1194,10 @@ msgstr "Не удалось получить доступ к исполняем�
 
 msgid "Downloading"
 msgstr "Загрузка"
+
+#, c-format
+msgid "Failed to decode the text file '%s'. Try another encoding."
+msgstr "Не удалось декодировать текстовый файл '%s'. Попробуйте другую кодировку."
 
 #, c-format
 msgid "The Path %s does Not Exist"
@@ -1187,9 +1252,6 @@ msgstr ""
 "Последнее копирование ветви было выполнено не во время этого сеанса или "
 "исходное дерево более недоступно."
 
-msgid "The Source Tree Node is No Longer Available."
-msgstr "Исходное дерево более недоступно."
-
 msgid "Show Menubar:"
 msgstr "Показать Панель меню:"
 
@@ -1233,6 +1295,16 @@ msgstr "Невозможно сохранить: \"%s\" доступен тол�
 
 msgid "The Document was Reloaded After External Update to CT* File."
 msgstr "Документ был перезагружен после внешнего обновления до файла CT*."
+
+msgid "Previous"
+msgstr "Предыдущий"
+
+msgid "Next"
+msgstr "Следующий"
+
+#, c-format
+msgid "Showing selected nodes %s-%s of %s"
+msgstr "Показаны выбранные ветви %s-%s из %s"
 
 msgid "Copy Selection or All"
 msgstr "Копировать выделенное или всё"
@@ -2474,7 +2546,7 @@ msgstr ""
 "Вставить скопированную ветвь вместе с дочерними"
 
 msgid "Insert _Today's Node Under Tree Root"
-msgstr "Вставить ветвь в корень..."
+msgstr "Вставить _сегодняшнюю ветвь в корень дерева"
 
 msgid ""
 "Insert a Node with Hierarchy Year/Month/Day for Today Under the Tree Root"
@@ -3726,13 +3798,13 @@ msgid "Internal Terminal Shell"
 msgstr "Использовать встроеный терминал"
 
 msgid "Add"
-msgstr "Добавить часто используемые команды"
+msgstr "Добавить"
 
 msgid "Remove Selected"
-msgstr "Удалить часто используемые команды"
+msgstr "Удалить выбранное"
 
 msgid "Command per Node/CodeBox Type"
-msgstr "Команда интерпретатора/компилятора"
+msgstr "Команда для каждого типа ветви/CodeBox"
 
 msgid "Terminal Command"
 msgstr "Команда терминала"
@@ -3790,12 +3862,6 @@ msgstr "Включить автозамену Markdown (Эксперимента
 
 msgid "Scale"
 msgstr "Размер"
-
-msgid "Italic"
-msgstr "Курсив"
-
-msgid "Underline"
-msgstr "Подчёркнутый"
 
 msgid "Text Color Foreground"
 msgstr "Текст"
@@ -3882,7 +3948,7 @@ msgid "Horizontal Rule"
 msgstr "Горизонтальная линия"
 
 msgid "Chars to Select at Double Click"
-msgstr "Выделять текст двойным нажатием мыши до"
+msgstr "Символы для выделения двойным щелчком"
 
 msgid "Light Background, Dark Text"
 msgstr "Тёмный текст на светлом фоне"
@@ -3985,6 +4051,9 @@ msgstr "Перемещать фокус на текст кликом мышки"
 
 msgid "Expand Node at Mouse Click"
 msgstr "Разворачивать ветвь кликом мышки"
+
+msgid "Show Node Titles in Multi-Node Selection"
+msgstr "Показывать названия ветвей при выборе нескольких ветвей"
 
 #, c-format
 msgid "'%s' is Not a Valid Archive"

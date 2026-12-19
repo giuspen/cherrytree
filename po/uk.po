@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CherryTree\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-19 10:20+0000\n"
 "PO-Revision-Date: 2025-12-20 19:43+0000\n"
 "Last-Translator: Giuseppe Penone <giuspen@gmail.com>\n"
 "Language-Team: Ukrainian <kovtunos@yandex.ru>\n"
@@ -177,6 +177,15 @@ msgstr "Дерево"
 msgid "The Selected Node"
 msgstr "Виділена гілка"
 
+msgid "Automatic"
+msgstr "Автоматично"
+
+msgid "Select Text Encoding (applies to all imported files)"
+msgstr "Виберіть кодування тексту (застосовується до всіх імпортованих файлів)"
+
+msgid "Encoding"
+msgstr "Кодування"
+
 msgid "Rename"
 msgstr "Перейменувати"
 
@@ -260,6 +269,9 @@ msgstr "Таблиця не виділена."
 msgid "No CodeBox is Selected."
 msgstr "Блок коду не виділено."
 
+msgid "The Source Tree Node is No Longer Available."
+msgstr "Гілка дерева недоступна."
+
 msgid "New Child Node Properties"
 msgstr "Нові параметри дочірньої гілки"
 
@@ -280,17 +292,29 @@ msgstr ""
 msgid "Are you sure to <b>Delete the node '%s'?</b>"
 msgstr "Ви впевнені, що хочете <b>видалити гілку '%s'?</b>"
 
+msgid "Are you sure to <b>Delete %s selected nodes?</b>"
+msgstr "Ви впевнені, що хочете <b>видалити %s вибраних гілок?</b>"
+
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "Гілка <b>має дочірні гілки, які теж будуть видалені!</b>"
+
+msgid "Selected nodes with children will be deleted too."
+msgstr "Дочірні гілки вибраних гілок також буде видалено."
 
 msgid "Select the New Parent"
 msgstr "Виберіть нову батьківську гілку"
 
-msgid "The new parent can't be the very node to move!"
-msgstr "Нову батьківську гілку неможливо пересунути!"
-
 msgid "The new chosen parent is still the old parent!"
 msgstr "Вибрана нова батьківська гілка є старою!"
+
+msgid "The new parent can't be one of the nodes to move."
+msgstr "Нова батьківська гілка не може бути однією з гілок, що переміщуються."
+
+msgid "The new parent can't be a descendant of a node to move."
+msgstr "Нова батьківська гілка не може бути дочірньою для гілки, що переміщується."
+
+msgid "The new parent can't be the very node to move!"
+msgstr "Нову батьківську гілку неможливо пересунути!"
 
 msgid "The new parent can't be one of his children!"
 msgstr "Нова батьківська гілка не може бути дочірньою!"
@@ -298,6 +322,9 @@ msgstr "Нова батьківська гілка не може бути доч
 #, c-format
 msgid "%s Nodes Properties Changed"
 msgstr "%s параметри гілок змінені"
+
+msgid "Multiple selected nodes must have the same parent."
+msgstr "Кілька вибраних гілок повинні мати спільну батьківську гілку."
 
 msgid ""
 "The Number of Last Visited Nodes on Node Name Header is already at the "
@@ -356,6 +383,15 @@ msgstr "Нове вікно"
 
 msgid "Run in secondary session, independent from main session"
 msgstr "Запустити другий сеанс"
+
+msgid "Failed to decode clipboard text."
+msgstr "Не вдалося декодувати текст із буфера обміну."
+
+msgid "Failed to decode clipboard HTML."
+msgstr "Не вдалося декодувати HTML із буфера обміну."
+
+msgid "Failed to decode clipboard links."
+msgstr "Не вдалося декодувати посилання з буфера обміну."
 
 msgid "Execute Code"
 msgstr "Виконати код"
@@ -973,6 +1009,15 @@ msgstr "Шаблон '%s' не знайдено"
 msgid "Bold"
 msgstr "Напівжирний"
 
+msgid "Italic"
+msgstr "Курсив"
+
+msgid "Underline"
+msgstr "Підкреслювання"
+
+msgid "Strikethrough"
+msgstr "Закреслений"
+
 msgid "Use Selected Color"
 msgstr "Використовувати вибраний колір"
 
@@ -1012,11 +1057,11 @@ msgstr "Виберіть існуючий тег"
 msgid "Tag Name"
 msgstr "Назва тегу"
 
-msgid "Select Node Icon"
-msgstr "Іконка для гілки"
-
 msgid "Pick a Color"
 msgstr "Вибор кольору"
+
+msgid "Select Node Icon"
+msgstr "Іконка для гілки"
 
 msgid "Involved Nodes"
 msgstr "Зв'язані гілки"
@@ -1024,8 +1069,14 @@ msgstr "Зв'язані гілки"
 msgid "Selected Text Only"
 msgstr "Тільки виділений текст"
 
+msgid "Selected Nodes Only"
+msgstr "Лише вибрані гілки"
+
 msgid "Selected Node Only"
 msgstr "Тільки виділена гілка"
+
+msgid "Selected Nodes and Subnodes"
+msgstr "Вибрані гілки та підгілки"
 
 msgid "Selected Node and Subnodes"
 msgstr "Виділена гілка з дочірніми гілками"
@@ -1044,6 +1095,15 @@ msgstr "Новугілку з нової сторінки"
 
 msgid "Single File"
 msgstr "Один файл"
+
+msgid "Subnodes in Subfolders"
+msgstr "Підгілки в підтеках"
+
+msgid "Exclude Node ID from File Names"
+msgstr "Виключити ID гілки з назв файлів"
+
+msgid "Include Empty Parent Nodes"
+msgstr "Включати порожні батьківські гілки"
 
 msgid "Index"
 msgstr "Зміст"
@@ -1085,6 +1145,10 @@ msgid "Downloading"
 msgstr "Завантаження"
 
 #, c-format
+msgid "Failed to decode the text file '%s'. Try another encoding."
+msgstr "Не вдалося декодувати текстовий файл '%s'. Спробуйте інше кодування."
+
+#, c-format
 msgid "The Path %s does Not Exist"
 msgstr "Шлях %s не існує"
 
@@ -1123,9 +1187,6 @@ msgid ""
 "is No Longer Available."
 msgstr "В цій сесії ви не виконували копіювання гілки або дерево недоступне."
 
-msgid "The Source Tree Node is No Longer Available."
-msgstr "Гілка дерева недоступна."
-
 msgid "Show Menubar:"
 msgstr "Показати меню:"
 
@@ -1152,7 +1213,7 @@ msgid "No node named '%s' found."
 msgstr "Гілка з назвою '%s' не знайдено."
 
 msgid "Temporary Files were Created and Opened with External Applications."
-msgstr "Тимчасові файли були створені чи відкриті зовнішньою програмою."
+msgstr "Тимчасові файли були створені й відкриті за допомогою зовнішніх програм."
 
 msgid "Quit the External Applications Before Quit CherryTree."
 msgstr "Завершити зовнішню програму перед виходом з CherryTree."
@@ -1166,6 +1227,16 @@ msgstr "Неможливо зберегти: \"%s\" лише для читанн
 
 msgid "The Document was Reloaded After External Update to CT* File."
 msgstr "Документ було перезавантажено після оновлення файла іншою програмою."
+
+msgid "Previous"
+msgstr "Попередній"
+
+msgid "Next"
+msgstr "Наступний"
+
+#, c-format
+msgid "Showing selected nodes %s-%s of %s"
+msgstr "Показано вибрані гілки %s-%s із %s"
 
 msgid "Copy Selection or All"
 msgstr "Копіювати виділене або все"
@@ -1750,7 +1821,7 @@ msgid "Toggle _Bold Property"
 msgstr "Напівтовсте написання"
 
 msgid "Toggle Bold Property of the Selected Text"
-msgstr "Застосувати напівтовсте написання до тексту"
+msgstr "Увімкнути/вимкнути напівжирне накреслення виділеного тексту"
 
 msgid "Toggle _Italic Property"
 msgstr "Курсивне написання"
@@ -2204,7 +2275,7 @@ msgid "Show All Matches _Dialog..."
 msgstr "Показати останні співпадання..."
 
 msgid "Show Search All Matches Dialog"
-msgstr "Показати діалог останніх співпадань"
+msgstr "Показати діалог усіх знайдених збігів"
 
 msgid "_Clear All Exclusions From Search"
 msgstr "Очистити всі виключення з пошуку"
@@ -2531,7 +2602,7 @@ msgid "Copy Anchor Link"
 msgstr "Копіювати посилання якора"
 
 msgid "Copy Link to the Underlying Anchor to Clipboard"
-msgstr "Редагувати посилання якора в буфер обміну"
+msgstr "Скопіювати посилання на якір у буфер обміну"
 
 msgid "C_ut Embedded File"
 msgstr "Вирізати вбудований файл"
@@ -2654,7 +2725,7 @@ msgid "Copy the Selected Link"
 msgstr "Копіювати виділене посилання"
 
 msgid "Dismiss the Selected Link"
-msgstr "Забути виділене посилання"
+msgstr "Прибрати формат посилання із виділеного посилання"
 
 msgid "_Delete Link"
 msgstr "Видалити посилання"
@@ -2876,7 +2947,7 @@ msgid "Show White Spaces"
 msgstr "Відображувати пробільні символи"
 
 msgid "Highlight Current Line"
-msgstr "Підсвічування пробільні символи"
+msgstr "Підсвічувати поточний рядок"
 
 msgid "Text Editor"
 msgstr "Текстовий редактор"
@@ -2949,12 +3020,6 @@ msgstr "Ввімкнути автозаміну Markdown (Експеремент
 
 msgid "Scale"
 msgstr "Масштабування"
-
-msgid "Italic"
-msgstr "Курсив"
-
-msgid "Underline"
-msgstr "Підкреслювання"
 
 msgid "Text Color Foreground"
 msgstr "Колір тексту"
@@ -3144,6 +3209,9 @@ msgstr "Перенести фокус на текст кліком мишки"
 
 msgid "Expand Node at Mouse Click"
 msgstr "Розгорнути гілку кліком мишки"
+
+msgid "Show Node Titles in Multi-Node Selection"
+msgstr "Показувати назви гілок при виборі кількох гілок"
 
 #, c-format
 msgid "'%s' is Not a Valid Archive"

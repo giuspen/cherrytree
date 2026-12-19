@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: svn_cherrytree 0.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-19 10:20+0000\n"
 "PO-Revision-Date: 2025-12-09 00:14+0100\n"
 "Last-Translator: Mr. Update\n"
 "Language-Team: German\n"
@@ -175,6 +175,15 @@ msgstr "Der Anfang der Baumstruktur"
 msgid "The Selected Node"
 msgstr "Der markierte Knoten"
 
+msgid "Automatic"
+msgstr "Automatisch"
+
+msgid "Select Text Encoding (applies to all imported files)"
+msgstr "Textkodierung auswählen (gilt für alle importierten Dateien)"
+
+msgid "Encoding"
+msgstr "Kodierung"
+
 msgid "Rename"
 msgstr "Umbenennen"
 
@@ -265,6 +274,9 @@ msgstr "Es ist keine Tabelle ausgewählt."
 msgid "No CodeBox is Selected."
 msgstr "Es ist keine CodeBox ausgewählt."
 
+msgid "The Source Tree Node is No Longer Available."
+msgstr "Der Knoten ist in der Quelle nicht mehr verfügbar."
+
 msgid "New Child Node Properties"
 msgstr "Eigenschaften des neuen Unterknotens"
 
@@ -285,17 +297,30 @@ msgstr ""
 msgid "Are you sure to <b>Delete the node '%s'?</b>"
 msgstr "Wollen Sie den <b>Knoten '%s' wirklich löschen?</b>"
 
+#, c-format
+msgid "Are you sure to <b>Delete %s selected nodes?</b>"
+msgstr "Möchten Sie wirklich <b>%s ausgewählte Knoten löschen?</b>"
+
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "Der Knoten hat Unterknoten, <b>diese werden auch gelöscht!</b>"
+
+msgid "Selected nodes with children will be deleted too."
+msgstr "Die Unterknoten der ausgewählten Knoten werden ebenfalls gelöscht."
 
 msgid "Select the New Parent"
 msgstr "Neuen übergeordneten Knoten auswählen"
 
-msgid "The new parent can't be the very node to move!"
-msgstr "Der übergeordnete Knoten kann nicht der eigene Knoten sein!"
-
 msgid "The new chosen parent is still the old parent!"
 msgstr "Der neue übergeordnete Knoten ist unverändert!"
+
+msgid "The new parent can't be one of the nodes to move."
+msgstr "Der neue übergeordnete Knoten darf keiner der zu verschiebenden Knoten sein."
+
+msgid "The new parent can't be a descendant of a node to move."
+msgstr "Der neue übergeordnete Knoten darf kein Nachkomme eines zu verschiebenden Knotens sein."
+
+msgid "The new parent can't be the very node to move!"
+msgstr "Der übergeordnete Knoten kann nicht der eigene Knoten sein!"
 
 msgid "The new parent can't be one of his children!"
 msgstr "Der übergeordnete Knoten kann nicht gleichzeitig untergeordnet sein!"
@@ -303,6 +328,9 @@ msgstr "Der übergeordnete Knoten kann nicht gleichzeitig untergeordnet sein!"
 #, c-format
 msgid "%s Nodes Properties Changed"
 msgstr "%s Knoteneigenschaften geändert"
+
+msgid "Multiple selected nodes must have the same parent."
+msgstr "Mehrere ausgewählte Knoten müssen denselben übergeordneten Knoten haben."
 
 msgid ""
 "The Number of Last Visited Nodes on Node Name Header is already at the "
@@ -365,6 +393,15 @@ msgstr "Neues Fenster erzeugen"
 
 msgid "Run in secondary session, independent from main session"
 msgstr "In zweiter, getrennter Sitzung ausführen"
+
+msgid "Failed to decode clipboard text."
+msgstr "Text aus der Zwischenablage konnte nicht dekodiert werden."
+
+msgid "Failed to decode clipboard HTML."
+msgstr "HTML aus der Zwischenablage konnte nicht dekodiert werden."
+
+msgid "Failed to decode clipboard links."
+msgstr "Links aus der Zwischenablage konnten nicht dekodiert werden."
 
 msgid "Execute Code"
 msgstr "Code ausführen"
@@ -986,6 +1023,15 @@ msgstr "Suchmuster '%s' nicht gefunden"
 msgid "Bold"
 msgstr "Fett"
 
+msgid "Italic"
+msgstr "Kursiv"
+
+msgid "Underline"
+msgstr "Unterstrichen"
+
+msgid "Strikethrough"
+msgstr "_Durchgestrichen"
+
 msgid "Use Selected Color"
 msgstr "Ausgewählte Farbe verwenden"
 
@@ -1025,11 +1071,11 @@ msgstr "Vorhandenen Tag auswählen"
 msgid "Tag Name"
 msgstr "Tag-Name"
 
-msgid "Select Node Icon"
-msgstr "Knotensymbol auswählen"
-
 msgid "Pick a Color"
 msgstr "Farbe auswählen"
+
+msgid "Select Node Icon"
+msgstr "Knotensymbol auswählen"
 
 msgid "Involved Nodes"
 msgstr "Beteiligte Knoten"
@@ -1037,8 +1083,14 @@ msgstr "Beteiligte Knoten"
 msgid "Selected Text Only"
 msgstr "Nur markierter Text"
 
+msgid "Selected Nodes Only"
+msgstr "Nur ausgewählte Knoten"
+
 msgid "Selected Node Only"
 msgstr "Nur markierter Knoten"
+
+msgid "Selected Nodes and Subnodes"
+msgstr "Ausgewählte Knoten und Unterknoten"
 
 msgid "Selected Node and Subnodes"
 msgstr "Markierter Knoten und Unterknoten"
@@ -1057,6 +1109,15 @@ msgstr "Neuer Knoten auf neuer Seite"
 
 msgid "Single File"
 msgstr "Einzelne Datei"
+
+msgid "Subnodes in Subfolders"
+msgstr "Unterknoten in Unterordnern"
+
+msgid "Exclude Node ID from File Names"
+msgstr "Knoten-ID aus Dateinamen ausschließen"
+
+msgid "Include Empty Parent Nodes"
+msgstr "Leere übergeordnete Knoten einschließen"
 
 msgid "Index"
 msgstr "Index"
@@ -1099,6 +1160,10 @@ msgid "Downloading"
 msgstr "Herunterladen"
 
 #, c-format
+msgid "Failed to decode the text file '%s'. Try another encoding."
+msgstr "Die Textdatei '%s' konnte nicht dekodiert werden. Versuchen Sie eine andere Kodierung."
+
+#, c-format
 msgid "The Path %s does Not Exist"
 msgstr "Der Pfad %s existiert nicht"
 
@@ -1138,9 +1203,6 @@ msgid ""
 msgstr ""
 "In dieser Sitzung wurde noch keine Knotenkopie durchgeführt oder der "
 "Quellbaum ist nicht mehr verfügbar."
-
-msgid "The Source Tree Node is No Longer Available."
-msgstr "Der Knoten ist in der Quelle nicht mehr verfügbar."
 
 msgid "Show Menubar:"
 msgstr "Menüleiste anzeigen:"
@@ -1187,6 +1249,16 @@ msgid "The Document was Reloaded After External Update to CT* File."
 msgstr ""
 "Das Dokument wurde nach einer externen Aktualisierung der CT*-Datei neu "
 "geladen."
+
+msgid "Previous"
+msgstr "Vorheriger"
+
+msgid "Next"
+msgstr "Nächster"
+
+#, c-format
+msgid "Showing selected nodes %s-%s of %s"
+msgstr "Ausgewählte Knoten %s-%s von %s"
 
 msgid "Copy Selection or All"
 msgstr "Auswahl oder alles kopieren"
@@ -2982,12 +3054,6 @@ msgstr "Markdown-Autoersetzung (experimentell)"
 msgid "Scale"
 msgstr "Skalieren"
 
-msgid "Italic"
-msgstr "Kursiv"
-
-msgid "Underline"
-msgstr "Unterstrichen"
-
 msgid "Text Color Foreground"
 msgstr "Text-Vordergrundfarbe"
 
@@ -3176,6 +3242,9 @@ msgstr "Bei Mausklick Fokus auf Text setzen"
 
 msgid "Expand Node at Mouse Click"
 msgstr "Bei Mausklick Knoten aufklappen"
+
+msgid "Show Node Titles in Multi-Node Selection"
+msgstr "Knotentitel in der Mehrfachknotenauswahl anzeigen"
 
 #, c-format
 msgid "'%s' is Not a Valid Archive"

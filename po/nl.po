@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cherrytree 0.38-rc2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-19 10:20+0000\n"
 "PO-Revision-Date: 2025-01-26 15:13+0100\n"
 "Last-Translator: Luuk Geurts\n"
 "Language-Team: Nederlands <>\n"
@@ -175,6 +175,15 @@ msgstr "De boomwortel"
 msgid "The Selected Node"
 msgstr "De geselecteerde knoop"
 
+msgid "Automatic"
+msgstr "Automatisch"
+
+msgid "Select Text Encoding (applies to all imported files)"
+msgstr "Tekstcodering selecteren (geldt voor alle geïmporteerde bestanden)"
+
+msgid "Encoding"
+msgstr "Codering"
+
 msgid "Rename"
 msgstr "Hernoemen"
 
@@ -261,6 +270,9 @@ msgstr "Geen tabel geselecteerd."
 msgid "No CodeBox is Selected."
 msgstr "Geen codevak geselecteerd."
 
+msgid "The Source Tree Node is No Longer Available."
+msgstr "The bron boom knoop is niet langer beschikbaar."
+
 msgid "New Child Node Properties"
 msgstr "Nieuwe subknoop eigenschappen"
 
@@ -281,17 +293,30 @@ msgstr ""
 msgid "Are you sure to <b>Delete the node '%s'?</b>"
 msgstr "Weet u zeker dat u <b>de knoop '%s' wilt verwijderen?</b>"
 
+#, c-format
+msgid "Are you sure to <b>Delete %s selected nodes?</b>"
+msgstr "Weet u zeker dat u <b>%s geselecteerde knopen wilt verwijderen?</b>"
+
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "Deze knoop <b>heeft kinderen die ook zullen worden verwijderd!</b>"
+
+msgid "Selected nodes with children will be deleted too."
+msgstr "Ook de onderliggende knopen van de geselecteerde knopen worden verwijderd."
 
 msgid "Select the New Parent"
 msgstr "Selecteer de nieuwe ouder"
 
-msgid "The new parent can't be the very node to move!"
-msgstr "Verplaatsen mislukt: een knoop kan niet zichzelf als ouder hebben!"
-
 msgid "The new chosen parent is still the old parent!"
 msgstr "Geen wijziging: de nieuw gekozen ouder is dezelfde als de oude ouder!"
+
+msgid "The new parent can't be one of the nodes to move."
+msgstr "De nieuwe ouder kan geen van de te verplaatsen knopen zijn."
+
+msgid "The new parent can't be a descendant of a node to move."
+msgstr "De nieuwe ouder kan geen afstammeling zijn van een te verplaatsen knoop."
+
+msgid "The new parent can't be the very node to move!"
+msgstr "Verplaatsen mislukt: een knoop kan niet zichzelf als ouder hebben!"
 
 msgid "The new parent can't be one of his children!"
 msgstr "De nieuwe ouder kan niet een van zijn kinderen zijn!"
@@ -299,6 +324,9 @@ msgstr "De nieuwe ouder kan niet een van zijn kinderen zijn!"
 #, c-format
 msgid "%s Nodes Properties Changed"
 msgstr "%s Knoop eigenschappen aangepast"
+
+msgid "Multiple selected nodes must have the same parent."
+msgstr "Meerdere geselecteerde knopen moeten dezelfde ouder hebben."
 
 msgid ""
 "The Number of Last Visited Nodes on Node Name Header is already at the "
@@ -315,10 +343,10 @@ msgstr ""
 "waarde."
 
 msgid "The Size of the Toolbar Icons is already at the Maximum Value."
-msgstr "De grootte van de knoppenbalk is al op de maximale waarde."
+msgstr "De grootte van de pictogrammen op de knoppenbalk is al maximaal."
 
 msgid "The Size of the Toolbar Icons is already at the Minimum Value."
-msgstr "De grootte van de knoppenbalk is al op de minimale waarde."
+msgstr "De grootte van de pictogrammen op de knoppenbalk is al minimaal."
 
 msgid "Print CherryTree version"
 msgstr "Toon CherryTree versie"
@@ -361,6 +389,15 @@ msgstr "Maak een nieuw venster"
 
 msgid "Run in secondary session, independent from main session"
 msgstr "Uitvoeren in secundaire sessie, onafhankelijk van hoofdsessie"
+
+msgid "Failed to decode clipboard text."
+msgstr "De tekst op het klembord kon niet worden gedecodeerd."
+
+msgid "Failed to decode clipboard HTML."
+msgstr "De HTML op het klembord kon niet worden gedecodeerd."
+
+msgid "Failed to decode clipboard links."
+msgstr "De koppelingen op het klembord konden niet worden gedecodeerd."
 
 msgid "Execute Code"
 msgstr "Code uitvoeren"
@@ -979,6 +1016,15 @@ msgstr "Het patroon '%s' is niet gevonden"
 msgid "Bold"
 msgstr "Vet"
 
+msgid "Italic"
+msgstr "Schuin"
+
+msgid "Underline"
+msgstr "Onderstreept"
+
+msgid "Strikethrough"
+msgstr "Doorhalen"
+
 msgid "Use Selected Color"
 msgstr "Gebruik de geselecteerde kleur"
 
@@ -1018,11 +1064,11 @@ msgstr "Kies bestaand label"
 msgid "Tag Name"
 msgstr "Labelnaam"
 
-msgid "Select Node Icon"
-msgstr "Selecteer het knoop pictogram"
-
 msgid "Pick a Color"
 msgstr "Kies een kleur"
+
+msgid "Select Node Icon"
+msgstr "Selecteer het knoop pictogram"
 
 msgid "Involved Nodes"
 msgstr "Betrokken knopen"
@@ -1030,11 +1076,17 @@ msgstr "Betrokken knopen"
 msgid "Selected Text Only"
 msgstr "Alleen geselecteerde tekst"
 
+msgid "Selected Nodes Only"
+msgstr "Alleen geselecteerde knopen"
+
 msgid "Selected Node Only"
 msgstr "Alleen geselecteerde knoop"
 
+msgid "Selected Nodes and Subnodes"
+msgstr "Geselecteerde knopen en onderliggende knopen"
+
 msgid "Selected Node and Subnodes"
-msgstr "Geselecteerde knopen en subknopen"
+msgstr "Geselecteerde knoop en subknopen"
 
 msgid "All the Tree"
 msgstr "De hele boom"
@@ -1050,6 +1102,15 @@ msgstr "Nieuw knoop in nieuwe pagina"
 
 msgid "Single File"
 msgstr "Enkel bestand"
+
+msgid "Subnodes in Subfolders"
+msgstr "Onderliggende knopen in submappen"
+
+msgid "Exclude Node ID from File Names"
+msgstr "Knoop-ID uitsluiten van bestandsnamen"
+
+msgid "Include Empty Parent Nodes"
+msgstr "Lege ouderknopen opnemen"
 
 msgid "Index"
 msgstr "Index"
@@ -1089,6 +1150,10 @@ msgstr "Kan geen toegang verkrijgen tot het programma 'dvipng'"
 
 msgid "Downloading"
 msgstr "Ophalen"
+
+#, c-format
+msgid "Failed to decode the text file '%s'. Try another encoding."
+msgstr "Het tekstbestand '%s' kon niet worden gedecodeerd. Probeer een andere codering."
 
 #, c-format
 msgid "The Path %s does Not Exist"
@@ -1131,9 +1196,6 @@ msgstr ""
 "Geen vorige knoop kopieer actie is uitgevoerd tijdens deze sessie, of de "
 "bron boom is niet langer beschikbaar."
 
-msgid "The Source Tree Node is No Longer Available."
-msgstr "The bron boom knoop is niet langer beschikbaar."
-
 msgid "Show Menubar:"
 msgstr "Toon menubalk:"
 
@@ -1174,6 +1236,16 @@ msgstr "Kan niet opslaan: \"%s\" is alleen-lezen"
 
 msgid "The Document was Reloaded After External Update to CT* File."
 msgstr "Dit document is herladen na een externe update van CT* bestand."
+
+msgid "Previous"
+msgstr "Vorige"
+
+msgid "Next"
+msgstr "Volgende"
+
+#, c-format
+msgid "Showing selected nodes %s-%s of %s"
+msgstr "Geselecteerde knopen worden getoond: %s-%s van %s"
 
 msgid "Copy Selection or All"
 msgstr "Kopieer selectie of alles"
@@ -1853,7 +1925,7 @@ msgid "Set/Unset the Current Paragraph/Selection as a Numbered List"
 msgstr "De huidige alinea/selectie als genummerde lijst in-/uitschakelen"
 
 msgid "Set/Unset _To-Do List"
-msgstr "Takenlijst"
+msgstr "_Takenlijst in-/uitschakelen"
 
 msgid "Set/Unset the Current Paragraph/Selection as a To-Do List"
 msgstr "De huidige alinea/selectie als takenlijst in-/uitschakelen"
@@ -1868,7 +1940,7 @@ msgid "Justify _Center"
 msgstr "Centreren"
 
 msgid "Justify Center the Current Paragraph"
-msgstr "De huidige alinea volledig uitvullen"
+msgstr "De huidige alinea centreren"
 
 msgid "Justify _Right"
 msgstr "Rechts uitlijnen"
@@ -2009,7 +2081,7 @@ msgid "Paste the Copied Node and Subnodes"
 msgstr "Gekopieerde knopen en subknopen plakken"
 
 msgid "Insert _Today's Node Under Tree Root"
-msgstr "Vandaag knoop invoegen"
+msgstr "Knoop van _vandaag invoegen onder de boomwortel"
 
 msgid ""
 "Insert a Node with Hierarchy Year/Month/Day for Today Under the Tree Root"
@@ -2663,7 +2735,7 @@ msgid "Copy the Selected Link"
 msgstr "Geselecteerde koppeling kopiëren"
 
 msgid "Dismiss the Selected Link"
-msgstr "Geselecteerde afbeelding afwijzen"
+msgstr "De opmaak van de geselecteerde koppeling verwijderen"
 
 msgid "_Delete Link"
 msgstr "Koppeling verwijderen"
@@ -2920,7 +2992,7 @@ msgid "Expand CodeBoxes Automatically"
 msgstr "Vergroot codevak automatisch"
 
 msgid "CodeBoxes Have Toolbar"
-msgstr "CodeBoxes Have Toolbar"
+msgstr "Codevakken hebben een werkbalk"
 
 msgid "Threshold Number of Table Cells for Lightweight Interface"
 msgstr "Grenswaarde aantal tabel cellen van Eenvoudige Interface"
@@ -2957,12 +3029,6 @@ msgstr "Schakel automatische vervanging Markdown in (experimenteel)"
 
 msgid "Scale"
 msgstr "Schaal"
-
-msgid "Italic"
-msgstr "Schuin"
-
-msgid "Underline"
-msgstr "Onderstreept"
 
 # Change English source to: "Text_color"?
 msgid "Text Color Foreground"
@@ -3050,7 +3116,7 @@ msgid "Horizontal Rule"
 msgstr "Horizontale lijn"
 
 msgid "Chars to Select at Double Click"
-msgstr "Geselecteerde karakters bij dubbelklikken"
+msgstr "Tekens om te selecteren bij dubbelklikken"
 
 msgid "Light Background, Dark Text"
 msgstr "Lichte achtergrond, donkere tekst"
@@ -3156,6 +3222,9 @@ msgstr "Verplaats de focus naar de tekst bij muisklik"
 
 msgid "Expand Node at Mouse Click"
 msgstr "Klap knoop uit bij muisklik"
+
+msgid "Show Node Titles in Multi-Node Selection"
+msgstr "Toon knooptitels bij meerknoppenselectie"
 
 #, c-format
 msgid "'%s' is Not a Valid Archive"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-19 10:20+0000\n"
 "PO-Revision-Date: 2022-04-06 16:25+0300\n"
 "Last-Translator: henri k <henrikau@posteo.net>\n"
 "Language-Team: Finnish\n"
@@ -175,6 +175,15 @@ msgstr "Puun juuri"
 msgid "The Selected Node"
 msgstr "Valittu solmu"
 
+msgid "Automatic"
+msgstr "Automaattinen"
+
+msgid "Select Text Encoding (applies to all imported files)"
+msgstr "Valitse tekstin koodaus (koskee kaikkia tuotavia tiedostoja)"
+
+msgid "Encoding"
+msgstr "Merkistökoodaus"
+
 msgid "Rename"
 msgstr "Nimeä uudelleen"
 
@@ -259,6 +268,9 @@ msgstr "Taulukkoa ei ole valittu."
 msgid "No CodeBox is Selected."
 msgstr "Koodilaatikkoa ei ole valittu."
 
+msgid "The Source Tree Node is No Longer Available."
+msgstr "Lähdepuun solmu ei ole enää saatavilla."
+
 msgid "New Child Node Properties"
 msgstr "Uuden jälkeläissolmun ominaisuudet"
 
@@ -279,17 +291,30 @@ msgstr ""
 msgid "Are you sure to <b>Delete the node '%s'?</b>"
 msgstr "Haluatko varmasti <b>Poistaa solmun '%s'?</b>"
 
+#, c-format
+msgid "Are you sure to <b>Delete %s selected nodes?</b>"
+msgstr "Haluatko varmasti <b>poistaa %s valittua solmua?</b>"
+
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "Solmulla <b>on jälkeläisiä, jotka poistetaan myös!</b>"
+
+msgid "Selected nodes with children will be deleted too."
+msgstr "Valittujen solmujen alisolmut poistetaan myös."
 
 msgid "Select the New Parent"
 msgstr "Valitse uusi vanhempi"
 
-msgid "The new parent can't be the very node to move!"
-msgstr "Uusi vanhempi ei voi olla uusin siirrettävä solmu!"
-
 msgid "The new chosen parent is still the old parent!"
 msgstr "Uusi valittu vanhempi on edelleen vanha vanhempi!"
+
+msgid "The new parent can't be one of the nodes to move."
+msgstr "Uusi yläsolmu ei voi olla yksi siirrettävistä solmuista."
+
+msgid "The new parent can't be a descendant of a node to move."
+msgstr "Uusi yläsolmu ei voi olla siirrettävän solmun jälkeläinen."
+
+msgid "The new parent can't be the very node to move!"
+msgstr "Uusi vanhempi ei voi olla uusin siirrettävä solmu!"
 
 msgid "The new parent can't be one of his children!"
 msgstr "Uusi vanhempi ei voi olla yksi sen jälkeläisistä!"
@@ -297,6 +322,9 @@ msgstr "Uusi vanhempi ei voi olla yksi sen jälkeläisistä!"
 #, c-format
 msgid "%s Nodes Properties Changed"
 msgstr "%s solmujen ominaisuuksia muutettu"
+
+msgid "Multiple selected nodes must have the same parent."
+msgstr "Useilla valituilla solmuilla on oltava sama yläsolmu."
 
 msgid ""
 "The Number of Last Visited Nodes on Node Name Header is already at the "
@@ -359,6 +387,15 @@ msgstr "Luo uusi ikkuna"
 
 msgid "Run in secondary session, independent from main session"
 msgstr "Suorita toissijaisessa istunnossa, erillään pääistunnosta"
+
+msgid "Failed to decode clipboard text."
+msgstr "Leikepöydän tekstin dekoodaus epäonnistui."
+
+msgid "Failed to decode clipboard HTML."
+msgstr "Leikepöydän HTML:n dekoodaus epäonnistui."
+
+msgid "Failed to decode clipboard links."
+msgstr "Leikepöydän linkkien dekoodaus epäonnistui."
 
 msgid "Execute Code"
 msgstr "Suorita koodi"
@@ -971,6 +1008,15 @@ msgstr "Merkkijonoa '%s' ei löydetty"
 msgid "Bold"
 msgstr "Lihavoitu"
 
+msgid "Italic"
+msgstr "Kursiivi"
+
+msgid "Underline"
+msgstr "Alleviivaus"
+
+msgid "Strikethrough"
+msgstr "Vaihda _yliviivaus"
+
 msgid "Use Selected Color"
 msgstr "Käytä valittua väriä"
 
@@ -1010,11 +1056,11 @@ msgstr "Valitse olemassa oleva avainsana"
 msgid "Tag Name"
 msgstr "Avainsanan nimi"
 
-msgid "Select Node Icon"
-msgstr "Valitse solmun ikoni"
-
 msgid "Pick a Color"
 msgstr "Valitse väri"
+
+msgid "Select Node Icon"
+msgstr "Valitse solmun ikoni"
 
 msgid "Involved Nodes"
 msgstr "Liittyvät solmut"
@@ -1022,8 +1068,14 @@ msgstr "Liittyvät solmut"
 msgid "Selected Text Only"
 msgstr "Vain valittu teksti"
 
+msgid "Selected Nodes Only"
+msgstr "Vain valitut solmut"
+
 msgid "Selected Node Only"
 msgstr "Vain valittu solmu"
+
+msgid "Selected Nodes and Subnodes"
+msgstr "Valitut solmut ja niiden alisolmut"
 
 msgid "Selected Node and Subnodes"
 msgstr "Valittu solmu ja sen alasolmut"
@@ -1042,6 +1094,15 @@ msgstr "Uusi solmu uudella sivulla"
 
 msgid "Single File"
 msgstr "Yksittäinen tiedosto"
+
+msgid "Subnodes in Subfolders"
+msgstr "Alisolmut alikansioissa"
+
+msgid "Exclude Node ID from File Names"
+msgstr "Älä sisällytä solmutunnusta tiedostonimiin"
+
+msgid "Include Empty Parent Nodes"
+msgstr "Sisällytä tyhjät yläsolmut"
 
 msgid "Index"
 msgstr "Luettelo"
@@ -1084,6 +1145,10 @@ msgid "Downloading"
 msgstr "Ladataan"
 
 #, c-format
+msgid "Failed to decode the text file '%s'. Try another encoding."
+msgstr "Tekstitiedoston '%s' dekoodaus epäonnistui. Kokeile toista merkistökoodausta."
+
+#, c-format
 msgid "The Path %s does Not Exist"
 msgstr "Polkua %s ei ole olemassa"
 
@@ -1123,9 +1188,6 @@ msgid ""
 msgstr ""
 "Edellistä solmun kopiota ei ole tehty tämän istunnon aikana tai lähdepuu ei "
 "ole enää saatavilla."
-
-msgid "The Source Tree Node is No Longer Available."
-msgstr "Lähdepuun solmu ei ole enää saatavilla."
 
 msgid "Show Menubar:"
 msgstr "Näytä valikkopalkki:"
@@ -1168,6 +1230,16 @@ msgstr "Ei voida tallentaa: \"%s\" on vain-luku-tilassa"
 msgid "The Document was Reloaded After External Update to CT* File."
 msgstr ""
 "Asiakirja ladattiin uudelleen ulkoisen CT* -tiedoston päivityksen jälkeen."
+
+msgid "Previous"
+msgstr "Edellinen"
+
+msgid "Next"
+msgstr "Seuraava"
+
+#, c-format
+msgid "Showing selected nodes %s-%s of %s"
+msgstr "Näytetään valitut solmut %s-%s / %s"
 
 msgid "Copy Selection or All"
 msgstr "Kopioi valinta tai kaikki"
@@ -2656,7 +2728,7 @@ msgid "Copy the Selected Link"
 msgstr "Kopioi valittu linkki"
 
 msgid "Dismiss the Selected Link"
-msgstr "Hylkää valittu linkki"
+msgstr "Poista valitun linkin muotoilu"
 
 msgid "_Delete Link"
 msgstr "_Poista linkki"
@@ -2952,12 +3024,6 @@ msgstr "Ota käyttöön automaattinen Markdown-korvaaja (kokeellinen)"
 msgid "Scale"
 msgstr "Asteikko"
 
-msgid "Italic"
-msgstr "Kursiivi"
-
-msgid "Underline"
-msgstr "Alleviivaus"
-
 msgid "Text Color Foreground"
 msgstr "Tekstin väri"
 
@@ -3146,6 +3212,9 @@ msgstr "Siirrä kohdistus tekstiin hiiren klikkauksella"
 
 msgid "Expand Node at Mouse Click"
 msgstr "Laajenna solmu hiiren klikkauksella"
+
+msgid "Show Node Titles in Multi-Node Selection"
+msgstr "Näytä solmujen otsikot usean solmun valinnassa"
 
 #, c-format
 msgid "'%s' is Not a Valid Archive"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: svn_cherrytree 0.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-19 10:20+0000\n"
 "PO-Revision-Date: 2025-09-24 12:56+0200\n"
 "Last-Translator: Francis Gernet <fgernet@concretx.com>\n"
 "Language-Team: French\n"
@@ -177,6 +177,15 @@ msgstr "La racine de l'arborescence"
 msgid "The Selected Node"
 msgstr "Le nœud sélectionné"
 
+msgid "Automatic"
+msgstr "Automatique"
+
+msgid "Select Text Encoding (applies to all imported files)"
+msgstr "Sélectionner l’encodage du texte (appliqué à tous les fichiers importés)"
+
+msgid "Encoding"
+msgstr "Encodage"
+
 msgid "Rename"
 msgstr "Renommer"
 
@@ -265,6 +274,9 @@ msgstr "Aucun tableau n'est sélectionné."
 msgid "No CodeBox is Selected."
 msgstr "Aucune Codebox n'est sélectionnée."
 
+msgid "The Source Tree Node is No Longer Available."
+msgstr "Le nœud de l'arbre source n'est plus disponible."
+
 msgid "New Child Node Properties"
 msgstr "Nouvelles propriétés du nœud fils"
 
@@ -286,17 +298,30 @@ msgstr ""
 msgid "Are you sure to <b>Delete the node '%s'?</b>"
 msgstr "Êtes-vous sûr de vouloir <b>supprimer le nœud '%s' ?</b>"
 
+#, c-format
+msgid "Are you sure to <b>Delete %s selected nodes?</b>"
+msgstr "Voulez-vous vraiment <b>supprimer %s nœuds sélectionnés ?</b>"
+
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "Le nœud <b>a des enfants, qui seront également supprimés !</b>"
+
+msgid "Selected nodes with children will be deleted too."
+msgstr "Les sous-nœuds des nœuds sélectionnés seront également supprimés."
 
 msgid "Select the New Parent"
 msgstr "Choisissez le nouveau parent"
 
-msgid "The new parent can't be the very node to move!"
-msgstr "Le nouveau parent ne peut être le nœud à déplacer !"
-
 msgid "The new chosen parent is still the old parent!"
 msgstr "Le nouveau parent choisi est toujours l'ancien parent !"
+
+msgid "The new parent can't be one of the nodes to move."
+msgstr "Le nouveau nœud parent ne peut pas être l’un des nœuds à déplacer."
+
+msgid "The new parent can't be a descendant of a node to move."
+msgstr "Le nouveau nœud parent ne peut pas être un descendant d’un nœud à déplacer."
+
+msgid "The new parent can't be the very node to move!"
+msgstr "Le nouveau parent ne peut être le nœud à déplacer !"
 
 msgid "The new parent can't be one of his children!"
 msgstr "Le nouveau parent ne peut être l'un de ses enfants !"
@@ -304,6 +329,9 @@ msgstr "Le nouveau parent ne peut être l'un de ses enfants !"
 #, c-format
 msgid "%s Nodes Properties Changed"
 msgstr "Propriétés de %s nœud(s) modifiées"
+
+msgid "Multiple selected nodes must have the same parent."
+msgstr "Plusieurs nœuds sélectionnés doivent avoir le même nœud parent."
 
 # à vérifier à l'usage
 msgid ""
@@ -367,6 +395,15 @@ msgstr "Créer une nouvelle fenêtre"
 msgid "Run in secondary session, independent from main session"
 msgstr ""
 "Exécuter dans une session secondaire, indépendante de la session principale"
+
+msgid "Failed to decode clipboard text."
+msgstr "Impossible de décoder le texte du presse-papiers."
+
+msgid "Failed to decode clipboard HTML."
+msgstr "Impossible de décoder le HTML du presse-papiers."
+
+msgid "Failed to decode clipboard links."
+msgstr "Impossible de décoder les liens du presse-papiers."
 
 # lower c
 msgid "Execute Code"
@@ -659,7 +696,7 @@ msgid "Number of Rich Text Nodes"
 msgstr "Nombre de nœuds en <s>Texte Riche</s>"
 
 msgid "Number of Plain Text Nodes"
-msgstr "Nombre de nœuds en <s>texte brut</s>"
+msgstr "Nombre de nœuds en texte brut"
 
 msgid "Number of Code Nodes"
 msgstr "Nombre de nœuds en coloration syntaxique automatique (code)"
@@ -994,6 +1031,16 @@ msgstr "Le terme '%s' est introuvable"
 msgid "Bold"
 msgstr "Gras"
 
+msgid "Italic"
+msgstr "Italique"
+
+msgid "Underline"
+msgstr "Souligner"
+
+# where to place the underscore?
+msgid "Strikethrough"
+msgstr "Barré"
+
 msgid "Use Selected Color"
 msgstr "Utiliser la couleur sélectionnée"
 
@@ -1033,11 +1080,11 @@ msgstr "Choisir une étiquette existante"
 msgid "Tag Name"
 msgstr "Nom de l'étiquette"
 
-msgid "Select Node Icon"
-msgstr "Choisir l'icône du nœud"
-
 msgid "Pick a Color"
 msgstr "Choisir une couleur"
+
+msgid "Select Node Icon"
+msgstr "Choisir l'icône du nœud"
 
 msgid "Involved Nodes"
 msgstr "Nœuds concernés"
@@ -1045,8 +1092,14 @@ msgstr "Nœuds concernés"
 msgid "Selected Text Only"
 msgstr "Texte sélectionné uniquement"
 
+msgid "Selected Nodes Only"
+msgstr "Nœuds sélectionnés uniquement"
+
 msgid "Selected Node Only"
 msgstr "Nœud sélectionné uniquement"
+
+msgid "Selected Nodes and Subnodes"
+msgstr "Nœuds sélectionnés et leurs sous-nœuds"
 
 msgid "Selected Node and Subnodes"
 msgstr "Nœud sélectionné et ses sous-nœuds"
@@ -1065,6 +1118,15 @@ msgstr "Nouveau nœud dans une nouvelle page"
 
 msgid "Single File"
 msgstr "Fichier unique"
+
+msgid "Subnodes in Subfolders"
+msgstr "Sous-nœuds dans les sous-dossiers"
+
+msgid "Exclude Node ID from File Names"
+msgstr "Exclure l’ID du nœud des noms de fichiers"
+
+msgid "Include Empty Parent Nodes"
+msgstr "Inclure les nœuds parents vides"
 
 msgid "Index"
 msgstr "Index"
@@ -1108,6 +1170,10 @@ msgid "Downloading"
 msgstr "Téléchargement"
 
 #, c-format
+msgid "Failed to decode the text file '%s'. Try another encoding."
+msgstr "Impossible de décoder le fichier texte '%s'. Essayez un autre encodage."
+
+#, c-format
 msgid "The Path %s does Not Exist"
 msgstr "Le chemin %s n'existe pas"
 
@@ -1148,9 +1214,6 @@ msgid ""
 msgstr ""
 "Aucune copie d'un nœud n'avait été faite durant cette session, ou bien "
 "l'arbre source n'est plus disponible."
-
-msgid "The Source Tree Node is No Longer Available."
-msgstr "Le nœud de l'arbre source n'est plus disponible."
 
 msgid "Show Menubar:"
 msgstr "Afficher/Cacher la Barre de Menus :"
@@ -1195,6 +1258,16 @@ msgstr "Impossible d'enregistrer : \"%s\" est en lecture seule"
 msgid "The Document was Reloaded After External Update to CT* File."
 msgstr ""
 "Le document a été rechargé après une modification extérieure du fichier CT."
+
+msgid "Previous"
+msgstr "Précédent"
+
+msgid "Next"
+msgstr "Suivant"
+
+#, c-format
+msgid "Showing selected nodes %s-%s of %s"
+msgstr "Affichage des nœuds sélectionnés %s-%s sur %s"
 
 msgid "Copy Selection or All"
 msgstr "Copie de la sélection ou du tout"
@@ -1492,7 +1565,7 @@ msgid "_Upper Case of Selection/Word"
 msgstr "Mettre en maj_uscules (la sélection/le mot)"
 
 msgid "Upper the Case of the Selection/the Underlying Word"
-msgstr "Mettre en majuscules (la sélection/le mot souligné)"
+msgstr "Mettre en majuscules la sélection ou le mot sous le curseur"
 
 msgid "_Toggle Case of Selection/Word"
 msgstr "In_tervertir la casse (la sélection/le mot)"
@@ -1713,7 +1786,7 @@ msgid "CodeBox _Save To Text File..."
 msgstr "_Sauvegarder la CodeBox dans un fichier texte..."
 
 msgid "Save the CodeBox Content To a Text File"
-msgstr "Sauvegarder le contenu de la CodeBox dans une fichier texte"
+msgstr "Sauvegarder le contenu de la CodeBox dans un fichier texte"
 
 msgid "C_ut CodeBox"
 msgstr "Co_uper la CodeBox"
@@ -2318,7 +2391,7 @@ msgid "Toggle Focus Terminal/Te_xt"
 msgstr "Basculer le focus entre terminal/zone de te_xte"
 
 msgid "Toggle Focus Between Terminal and Text"
-msgstr "Basculer le focus entre l'arborescence et la zone de texte"
+msgstr "Basculer le focus entre le terminal et la zone de texte"
 
 msgid "Show/Hide _Menubar"
 msgstr "Afficher/Cacher la Barre de _Menus"
@@ -2640,7 +2713,7 @@ msgid "Copy Anchor Link"
 msgstr "Copier le lien vers l'ancre"
 
 msgid "Copy Link to the Underlying Anchor to Clipboard"
-msgstr "Copier le lien vers l'ancre soulignée vers le presse-papier"
+msgstr "Copier le lien vers l'ancre sous-jacente dans le presse-papier"
 
 msgid "C_ut Embedded File"
 msgstr "Co_uper le fichier incorporé"
@@ -2766,7 +2839,7 @@ msgid "Copy the Selected Link"
 msgstr "Copier le lien sélectionné"
 
 msgid "Dismiss the Selected Link"
-msgstr "Supprimer le lien sélectionné"
+msgstr "Supprimer le formatage du lien sélectionné"
 
 # where to place the underscore?
 msgid "_Delete Link"
@@ -3006,7 +3079,7 @@ msgid "Remove Selected"
 msgstr "Supprimer la sélection"
 
 msgid "Command per Node/CodeBox Type"
-msgstr "Choix du langage pour code et Codebox"
+msgstr "Commande par type de nœud/CodeBox"
 
 msgid "Terminal Command"
 msgstr "Commande du terminal"
@@ -3067,12 +3140,6 @@ msgstr "Activer le remplacement automatique de Markdown (Expérimental)"
 msgid "Scale"
 msgstr "Échelle"
 
-msgid "Italic"
-msgstr "Italique"
-
-msgid "Underline"
-msgstr "Souligner"
-
 msgid "Text Color Foreground"
 msgstr "Couleur de premier plan du Texte"
 
@@ -3086,13 +3153,13 @@ msgid "Scalable Tags"
 msgstr "Étiquettes variables"
 
 msgid "Chars for Bulleted List"
-msgstr "Police pour les liste à puces"
+msgstr "Caractères pour les listes à puces"
 
 msgid "Chars for Todo List"
-msgstr "Police pour les listes de choses à faire"
+msgstr "Caractères pour les listes de choses à faire"
 
 msgid "Chars for Table Of Content"
-msgstr "Police pour les Tables des Matières"
+msgstr "Caractères pour la table des matières"
 
 msgid "Chars for Smart Double Quotes"
 msgstr "Caractères pour les doubles guillemets intelligents"
@@ -3261,6 +3328,9 @@ msgstr "Le clic de la souris met le focus sur le texte"
 
 msgid "Expand Node at Mouse Click"
 msgstr "Développer un nœud avec un clic de la souris"
+
+msgid "Show Node Titles in Multi-Node Selection"
+msgstr "Afficher les titres des nœuds dans la sélection de plusieurs nœuds"
 
 #, c-format
 msgid "'%s' is Not a Valid Archive"

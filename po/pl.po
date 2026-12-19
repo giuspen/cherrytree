@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 0.30.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-19 10:20+0000\n"
 "PO-Revision-Date: 2026-05-11 01:03+0200\n"
 "Last-Translator: Giuseppe Penone <giuspen@gmail.com>\n"
 "Language-Team: Polish\n"
@@ -173,6 +173,15 @@ msgstr "Główna gałąź drzewa"
 msgid "The Selected Node"
 msgstr "Zaznaczona gałąź"
 
+msgid "Automatic"
+msgstr "Automatyczne"
+
+msgid "Select Text Encoding (applies to all imported files)"
+msgstr "Wybierz kodowanie tekstu (dotyczy wszystkich importowanych plików)"
+
+msgid "Encoding"
+msgstr "Kodowanie"
+
 msgid "Rename"
 msgstr "Zmień nazwę"
 
@@ -255,6 +264,9 @@ msgstr "Nie zaznaczono tabeli."
 msgid "No CodeBox is Selected."
 msgstr "Nie zaznaczono pola kodu."
 
+msgid "The Source Tree Node is No Longer Available."
+msgstr "Gałąź źródłowa nie jest już dostępna."
+
 msgid "New Child Node Properties"
 msgstr "Zmień właściwości nowej podrzędnej gałęzi"
 
@@ -275,17 +287,30 @@ msgstr ""
 msgid "Are you sure to <b>Delete the node '%s'?</b>"
 msgstr "Jesteś pewien, że chcesz <b>Usunąć gałąź '%s'?</b>"
 
+#, c-format
+msgid "Are you sure to <b>Delete %s selected nodes?</b>"
+msgstr "Czy na pewno chcesz <b>usunąć %s zaznaczonych gałęzi?</b>"
+
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "Gałąź <b>posiada gałęzie podrzędne, one także zostaną usunięte!</b>"
+
+msgid "Selected nodes with children will be deleted too."
+msgstr "Podgałęzie zaznaczonych gałęzi także zostaną usunięte."
 
 msgid "Select the New Parent"
 msgstr "Wybierz nową gałąź nadrzędną"
 
-msgid "The new parent can't be the very node to move!"
-msgstr "Nowa gałęź nadrzędna nie może być gałęzią przenoszoną!"
-
 msgid "The new chosen parent is still the old parent!"
 msgstr "Wybrana gałąź jest poprzednią nadrzędną gałęzią!"
+
+msgid "The new parent can't be one of the nodes to move."
+msgstr "Nowa gałąź nadrzędna nie może być jedną z przenoszonych gałęzi."
+
+msgid "The new parent can't be a descendant of a node to move."
+msgstr "Nowa gałąź nadrzędna nie może być potomkiem przenoszonej gałęzi."
+
+msgid "The new parent can't be the very node to move!"
+msgstr "Nowa gałęź nadrzędna nie może być gałęzią przenoszoną!"
 
 msgid "The new parent can't be one of his children!"
 msgstr "Nowa gałąź nadrzędna nie może być jedną z jej gałęzi podrzędnych!"
@@ -293,6 +318,9 @@ msgstr "Nowa gałąź nadrzędna nie może być jedną z jej gałęzi podrzędny
 #, c-format
 msgid "%s Nodes Properties Changed"
 msgstr "Właściwości gałęzi %s zmienione"
+
+msgid "Multiple selected nodes must have the same parent."
+msgstr "Wiele zaznaczonych gałęzi musi mieć tę samą gałąź nadrzędną."
 
 msgid ""
 "The Number of Last Visited Nodes on Node Name Header is already at the "
@@ -355,6 +383,15 @@ msgstr "Stwórz nowe okno"
 
 msgid "Run in secondary session, independent from main session"
 msgstr "Uruchom w sesji dodatkowej, niezależnie od sesji głównej"
+
+msgid "Failed to decode clipboard text."
+msgstr "Nie udało się odkodować tekstu ze schowka."
+
+msgid "Failed to decode clipboard HTML."
+msgstr "Nie udało się odkodować HTML ze schowka."
+
+msgid "Failed to decode clipboard links."
+msgstr "Nie udało się odkodować odnośników ze schowka."
 
 msgid "Execute Code"
 msgstr "Wykonaj kod"
@@ -967,6 +1004,15 @@ msgstr "Wyrażenie '%s' nie zostało znalezione"
 msgid "Bold"
 msgstr "Pogrubienie"
 
+msgid "Italic"
+msgstr "Kursywa"
+
+msgid "Underline"
+msgstr "Podkreślenie"
+
+msgid "Strikethrough"
+msgstr "Przekreślenie"
+
 msgid "Use Selected Color"
 msgstr "Użyj zaznaczonego koloru"
 
@@ -1006,11 +1052,11 @@ msgstr "Wybierz istniejący znacznik"
 msgid "Tag Name"
 msgstr "Nazwa tagu"
 
-msgid "Select Node Icon"
-msgstr "Wybierz ikonę gałęzi"
-
 msgid "Pick a Color"
 msgstr "Wybierz kolor"
+
+msgid "Select Node Icon"
+msgstr "Wybierz ikonę gałęzi"
 
 msgid "Involved Nodes"
 msgstr "Uwzględnione gałęzie"
@@ -1018,8 +1064,14 @@ msgstr "Uwzględnione gałęzie"
 msgid "Selected Text Only"
 msgstr "Tylko zaznaczony tekst"
 
+msgid "Selected Nodes Only"
+msgstr "Tylko zaznaczone gałęzie"
+
 msgid "Selected Node Only"
 msgstr "Tylko zaznaczoną gałąź"
+
+msgid "Selected Nodes and Subnodes"
+msgstr "Zaznaczone gałęzie i podgałęzie"
 
 msgid "Selected Node and Subnodes"
 msgstr "Zaznaczoną gałąź i podgałęzie"
@@ -1038,6 +1090,15 @@ msgstr "Nowa gałąź na nowej stronie"
 
 msgid "Single File"
 msgstr "Pojedynczy Plik"
+
+msgid "Subnodes in Subfolders"
+msgstr "Podgałęzie w podfolderach"
+
+msgid "Exclude Node ID from File Names"
+msgstr "Wyklucz identyfikator gałęzi z nazw plików"
+
+msgid "Include Empty Parent Nodes"
+msgstr "Uwzględnij puste gałęzie nadrzędne"
 
 msgid "Index"
 msgstr "Indeks"
@@ -1077,6 +1138,10 @@ msgstr "Nie znaleziono pliku wykonywalnego 'dvipng'"
 
 msgid "Downloading"
 msgstr "Pobieranie"
+
+#, c-format
+msgid "Failed to decode the text file '%s'. Try another encoding."
+msgstr "Nie udało się odkodować pliku tekstowego '%s'. Wypróbuj inne kodowanie."
 
 #, c-format
 msgid "The Path %s does Not Exist"
@@ -1119,9 +1184,6 @@ msgstr ""
 "W tej sesji nie wykonano żadnej kopii węzła lub drzewo źródłowe nie jest już "
 "dostępne."
 
-msgid "The Source Tree Node is No Longer Available."
-msgstr "Gałąź źródłowa nie jest już dostępna."
-
 msgid "Show Menubar:"
 msgstr "Wyświetl/Ukryj pasek menu:"
 
@@ -1162,6 +1224,16 @@ msgstr "Nie można zapisać: \"%s\" jest tylko do odczytu"
 
 msgid "The Document was Reloaded After External Update to CT* File."
 msgstr "Dokument został przeładowany po zewnętrznej zmiane pliku CT*."
+
+msgid "Previous"
+msgstr "Poprzedni"
+
+msgid "Next"
+msgstr "Następny"
+
+#, c-format
+msgid "Showing selected nodes %s-%s of %s"
+msgstr "Wyświetlanie zaznaczonych gałęzi %s-%s z %s"
 
 msgid "Copy Selection or All"
 msgstr "Skopiuj zaznaczenie lub wszystko"
@@ -1482,7 +1554,7 @@ msgid "De_lete Row"
 msgstr "Usuń wiersz"
 
 msgid "Delete the Current Row/Selected Rows"
-msgstr "Usuń aktualny wiersz/zaznaczone wiersze)"
+msgstr "Usuń aktualny wiersz/zaznaczone wiersze"
 
 msgid "_Duplicate Row"
 msgstr "_Duplikuj Wiersz"
@@ -2644,7 +2716,7 @@ msgid "Copy the Selected Link"
 msgstr "Kopiuj zaznaczony link"
 
 msgid "Dismiss the Selected Link"
-msgstr "Odrzuć zaznaczony link"
+msgstr "Usuń formatowanie zaznaczonego linku"
 
 msgid "_Delete Link"
 msgstr "_Usuń link"
@@ -2939,12 +3011,6 @@ msgstr "Włącz inteligentną zamianę Markdown"
 msgid "Scale"
 msgstr "Skala"
 
-msgid "Italic"
-msgstr "Kursywa"
-
-msgid "Underline"
-msgstr "Podkreślenie"
-
 msgid "Text Color Foreground"
 msgstr "Kolor tekstu"
 
@@ -3069,7 +3135,7 @@ msgid "Cursor"
 msgstr "Kursor"
 
 msgid "Current Line Background"
-msgstr "Tło aktualnej lini"
+msgstr "Tło bieżącej linii"
 
 msgid "Line Numbers Foreground"
 msgstr "Kolor numerów lini"
@@ -3133,6 +3199,9 @@ msgstr "Przenieś aktywność przez kliknięcie myszą"
 
 msgid "Expand Node at Mouse Click"
 msgstr "Rozwiń gałąź przez kliknięcie myszą"
+
+msgid "Show Node Titles in Multi-Node Selection"
+msgstr "Pokaż nazwy gałęzi w zaznaczeniu wielu gałęzi"
 
 #, c-format
 msgid "'%s' is Not a Valid Archive"

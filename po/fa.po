@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-19 10:20+0000\n"
 "PO-Revision-Date: 2025-05-14 11:02+0330\n"
 "Last-Translator: giuspen <giuspen@gmail.com>\n"
 "Language-Team: Persian <translation-team-fa@lists.sourceforge.net>\n"
@@ -174,6 +174,15 @@ msgstr "ریشه درخت"
 msgid "The Selected Node"
 msgstr "گره انتخاب شده"
 
+msgid "Automatic"
+msgstr "خودکار"
+
+msgid "Select Text Encoding (applies to all imported files)"
+msgstr "کدگذاری متن را انتخاب کنید (برای همه فایل‌های واردشده اعمال می‌شود)"
+
+msgid "Encoding"
+msgstr "کدگذاری"
+
 msgid "Rename"
 msgstr "تغییر نام"
 
@@ -258,6 +267,9 @@ msgstr "جدولی انتخاب نشده است."
 msgid "No CodeBox is Selected."
 msgstr "جعبه کدی انتخاب نشده است."
 
+msgid "The Source Tree Node is No Longer Available."
+msgstr "گره درخت منبع دیگر در دسترس نیست."
+
 msgid "New Child Node Properties"
 msgstr "مشخصات گره فرزند جدید"
 
@@ -278,17 +290,30 @@ msgstr ""
 msgid "Are you sure to <b>Delete the node '%s'?</b>"
 msgstr "آیا از حذف گره <b>اطمینان دارید '%s'؟</b>"
 
+#, c-format
+msgid "Are you sure to <b>Delete %s selected nodes?</b>"
+msgstr "آیا مطمئن هستید که می‌خواهید <b>%s گره انتخاب‌شده را حذف کنید؟</b>"
+
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "این گره <b>دارای فرزند می باشد، آنها نیز حذف خواهند شد!</b>"
+
+msgid "Selected nodes with children will be deleted too."
+msgstr "گره‌های انتخاب‌شده همراه با فرزندانشان نیز حذف خواهند شد."
 
 msgid "Select the New Parent"
 msgstr "والد جدید را انتخاب کنید"
 
-msgid "The new parent can't be the very node to move!"
-msgstr "والد جدید نمی تواند جابجا شود!"
-
 msgid "The new chosen parent is still the old parent!"
 msgstr "والد انتخاب شده جدید همچنان والد قدیمی است!"
+
+msgid "The new parent can't be one of the nodes to move."
+msgstr "والد جدید نمی‌تواند یکی از گره‌هایی باشد که جابه‌جا می‌شوند."
+
+msgid "The new parent can't be a descendant of a node to move."
+msgstr "والد جدید نمی‌تواند نوادهٔ یکی از گره‌های قابل جابه‌جایی باشد."
+
+msgid "The new parent can't be the very node to move!"
+msgstr "والد جدید نمی‌تواند خود همان گره‌ای باشد که جابه‌جا می‌شود!"
 
 msgid "The new parent can't be one of his children!"
 msgstr "والد جدید نمی تواند فرزند خود باشد!"
@@ -296,6 +321,9 @@ msgstr "والد جدید نمی تواند فرزند خود باشد!"
 #, c-format
 msgid "%s Nodes Properties Changed"
 msgstr "%s مشخصات گره تغییر نمود"
+
+msgid "Multiple selected nodes must have the same parent."
+msgstr "گره‌های انتخاب‌شده باید والد یکسانی داشته باشند."
 
 msgid ""
 "The Number of Last Visited Nodes on Node Name Header is already at the "
@@ -356,6 +384,13 @@ msgstr "ساخت پنجره جدید"
 
 msgid "Run in secondary session, independent from main session"
 msgstr "اجرا در نشست ثانویه، مستقل از نشست اصلی"
+
+msgid "Failed to decode clipboard text."
+msgstr "رمزگشایی متن کلیپ‌بورد ناموفق بود."
+msgid "Failed to decode clipboard HTML."
+msgstr "رمزگشایی HTML کلیپ‌بورد ناموفق بود."
+msgid "Failed to decode clipboard links."
+msgstr "رمزگشایی پیوندهای کلیپ‌بورد ناموفق بود."
 
 msgid "Execute Code"
 msgstr "اجرای کد"
@@ -964,6 +999,15 @@ msgstr "الگو '%s' پیدا نشد"
 msgid "Bold"
 msgstr "درشت"
 
+msgid "Italic"
+msgstr "مورب"
+
+msgid "Underline"
+msgstr "زیرخط"
+
+msgid "Strikethrough"
+msgstr "خط‌خورده"
+
 msgid "Use Selected Color"
 msgstr "استفاده از رنگ انتخاب شده"
 
@@ -1003,11 +1047,11 @@ msgstr "انتخاب تگ های موجود"
 msgid "Tag Name"
 msgstr "نام تگ"
 
-msgid "Select Node Icon"
-msgstr "انتخاب نماد گره"
-
 msgid "Pick a Color"
 msgstr "رنگی را انتخاب فرمایید"
+
+msgid "Select Node Icon"
+msgstr "انتخاب نماد گره"
 
 msgid "Involved Nodes"
 msgstr "گره های درگیر"
@@ -1015,8 +1059,14 @@ msgstr "گره های درگیر"
 msgid "Selected Text Only"
 msgstr "فقط متن انتخاب شده"
 
+msgid "Selected Nodes Only"
+msgstr "فقط گره‌های انتخاب‌شده"
+
 msgid "Selected Node Only"
 msgstr "فقط گره انتخاب شده"
+
+msgid "Selected Nodes and Subnodes"
+msgstr "گره‌های انتخاب‌شده و زیرگره‌های متعلق به آن‌ها"
 
 msgid "Selected Node and Subnodes"
 msgstr "گره و زیرگره های انتخابی"
@@ -1035,6 +1085,15 @@ msgstr "گره جدید در صفحه جدید"
 
 msgid "Single File"
 msgstr "فایل تک"
+
+msgid "Subnodes in Subfolders"
+msgstr "زیرگره‌ها در زیرپوشه‌ها"
+
+msgid "Exclude Node ID from File Names"
+msgstr "شناسه گره را از نام فایل‌ها حذف کن"
+
+msgid "Include Empty Parent Nodes"
+msgstr "گره‌های والد خالی را شامل شود"
 
 msgid "Index"
 msgstr "اندیس"
@@ -1075,6 +1134,11 @@ msgid "Downloading"
 msgstr "در حال دانلود"
 
 #, c-format
+#, c-format
+msgid "Failed to decode the text file '%s'. Try another encoding."
+msgstr "رمزگشایی فایل متنی «%s» ناموفق بود. کدگذاری دیگری را امتحان کنید."
+
+#, c-format
 msgid "The Path %s does Not Exist"
 msgstr "مسیر  %s موجود نیست"
 
@@ -1112,9 +1176,6 @@ msgid ""
 "No Previous Node Copy Was Performed During This Session or the Source Tree "
 "is No Longer Available."
 msgstr "کپی گره قبلی در نشست فعلی اعمال نشد یا درخت منبع دیگر در دسترس نیست."
-
-msgid "The Source Tree Node is No Longer Available."
-msgstr "گره درخت منبع دیگر در دسترس نیست."
 
 msgid "Show Menubar:"
 msgstr "نمایش نوار منو:"
@@ -1156,6 +1217,16 @@ msgstr "امکان ذخیره وجود ندارد: \"%s\" فقط خواندنی 
 
 msgid "The Document was Reloaded After External Update to CT* File."
 msgstr "بارگذاری مجدد سند بعد از به روز رسانی فایل خارجی *CT."
+
+msgid "Previous"
+msgstr "قبلی"
+
+msgid "Next"
+msgstr "بعدی"
+
+#, c-format
+msgid "Showing selected nodes %s-%s of %s"
+msgstr "نمایش گره‌های انتخاب‌شده %s-%s از %s"
 
 msgid "Copy Selection or All"
 msgstr "کپی همه یا بخش انتخاب شده"
@@ -2934,12 +3005,6 @@ msgstr "فعال سازی تعویض خودکار نشانه گذاری(تجرب
 msgid "Scale"
 msgstr "مقیاس"
 
-msgid "Italic"
-msgstr "مورب"
-
-msgid "Underline"
-msgstr "زیرخط"
-
 msgid "Text Color Foreground"
 msgstr "رنگ پیش زمینه متن"
 
@@ -3128,6 +3193,9 @@ msgstr "ایجاد تمرکز بروی متن هنگام کلیک"
 
 msgid "Expand Node at Mouse Click"
 msgstr "بسط گره با کلیک"
+
+msgid "Show Node Titles in Multi-Node Selection"
+msgstr "عنوان گره‌ها را در انتخاب چندگره‌ای نمایش بده"
 
 #, c-format
 msgid "'%s' is Not a Valid Archive"

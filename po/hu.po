@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-19 10:20+0000\n"
 "PO-Revision-Date: 2026-02-05 20:45+0100\n"
 "Last-Translator: giuspen <giuspen@gmail.com>\n"
 "Language-Team: Hungarian <translation-team-hu@lists.sourceforge.net>\n"
@@ -174,6 +174,15 @@ msgstr "A fa gyökere"
 msgid "The Selected Node"
 msgstr "A kiválasztott csomópont"
 
+msgid "Automatic"
+msgstr "Automatikus"
+
+msgid "Select Text Encoding (applies to all imported files)"
+msgstr "Szövegkódolás kiválasztása (az összes importált fájlra vonatkozik)"
+
+msgid "Encoding"
+msgstr "Kódolás"
+
 msgid "Rename"
 msgstr "Átnevezés"
 
@@ -258,6 +267,9 @@ msgstr "Nincs kijelölt szöveg."
 msgid "No CodeBox is Selected."
 msgstr "Nincs kijelölt CodeBox."
 
+msgid "The Source Tree Node is No Longer Available."
+msgstr "A kimásolt csomópont már nem elérhető!"
+
 msgid "New Child Node Properties"
 msgstr "Új alcsomópont tulajdonságai"
 
@@ -279,17 +291,30 @@ msgstr ""
 msgid "Are you sure to <b>Delete the node '%s'?</b>"
 msgstr "Biztosan <b>törlöd a következőt: \"%s\"?</b>"
 
+#, c-format
+msgid "Are you sure to <b>Delete %s selected nodes?</b>"
+msgstr "Biztosan töröl <b>%s kijelölt csomópontot?</b>"
+
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "A csomópont <b>alcsomópontjai is törlődni fognak!</b>"
+
+msgid "Selected nodes with children will be deleted too."
+msgstr "A kijelölt csomópontok alcsomópontjai is törlődnek!"
 
 msgid "Select the New Parent"
 msgstr "Új szülő választása"
 
-msgid "The new parent can't be the very node to move!"
-msgstr "A csomópont nem rendelhető alá önmagának!"
-
 msgid "The new chosen parent is still the old parent!"
 msgstr "A választott csomópont a régi szülő!"
+
+msgid "The new parent can't be one of the nodes to move."
+msgstr "Az új szülő nem lehet a mozgatni kívánt csomópontok egyike."
+
+msgid "The new parent can't be a descendant of a node to move."
+msgstr "Az új szülő nem lehet a mozgatni kívánt csomópont leszármazottja."
+
+msgid "The new parent can't be the very node to move!"
+msgstr "A csomópont nem rendelhető alá önmagának!"
 
 msgid "The new parent can't be one of his children!"
 msgstr "A csomópontot nem lehet alárendelni a saját alcsomópontjának!"
@@ -297,6 +322,9 @@ msgstr "A csomópontot nem lehet alárendelni a saját alcsomópontjának!"
 #, c-format
 msgid "%s Nodes Properties Changed"
 msgstr "%s csomópont tulajdonságai változtak meg."
+
+msgid "Multiple selected nodes must have the same parent."
+msgstr "A kijelölt csomópontoknak azonos szülővel kell rendelkezniük."
 
 msgid ""
 "The Number of Last Visited Nodes on Node Name Header is already at the "
@@ -355,6 +383,15 @@ msgstr "Megnyitás új ablakban"
 
 msgid "Run in secondary session, independent from main session"
 msgstr "Indítás másodlagos munkamenetben, a jelenlegitől függetlenül"
+
+msgid "Failed to decode clipboard text."
+msgstr "Nem sikerült dekódolni a vágólap szövegét."
+
+msgid "Failed to decode clipboard HTML."
+msgstr "Nem sikerült dekódolni a vágólap HTML-tartalmát."
+
+msgid "Failed to decode clipboard links."
+msgstr "Nem sikerült dekódolni a vágólap hivatkozásait."
 
 msgid "Execute Code"
 msgstr "Kód futtatása"
@@ -968,6 +1005,15 @@ msgstr "A(z) \"%s\" kifejezés nem található."
 msgid "Bold"
 msgstr "Félkövér"
 
+msgid "Italic"
+msgstr "Dőlt"
+
+msgid "Underline"
+msgstr "Aláhúzott"
+
+msgid "Strikethrough"
+msgstr "Áthúzott"
+
 msgid "Use Selected Color"
 msgstr "Kiválasztott szín"
 
@@ -1007,11 +1053,11 @@ msgstr "Létező kulcsszó választása"
 msgid "Tag Name"
 msgstr "Kulcsszó neve"
 
-msgid "Select Node Icon"
-msgstr "Ikon választása"
-
 msgid "Pick a Color"
 msgstr "Válassz színt"
+
+msgid "Select Node Icon"
+msgstr "Ikon választása"
 
 msgid "Involved Nodes"
 msgstr "Tartalom kiválasztása"
@@ -1019,8 +1065,14 @@ msgstr "Tartalom kiválasztása"
 msgid "Selected Text Only"
 msgstr "Kijelölt szöveg"
 
+msgid "Selected Nodes Only"
+msgstr "Csak a kijelölt csomópontok"
+
 msgid "Selected Node Only"
 msgstr "Kijelölt csomópont"
+
+msgid "Selected Nodes and Subnodes"
+msgstr "Kijelölt csomópontok és alcsomópontjaik"
 
 msgid "Selected Node and Subnodes"
 msgstr "Kijelölt csomópont és alcsomópontok"
@@ -1039,6 +1091,15 @@ msgstr "Minden csomópont külön lapon"
 
 msgid "Single File"
 msgstr "Egy fájl"
+
+msgid "Subnodes in Subfolders"
+msgstr "Alcsomópontok alkönyvtárakban"
+
+msgid "Exclude Node ID from File Names"
+msgstr "Csomópontazonosító kihagyása a fájlnevekből"
+
+msgid "Include Empty Parent Nodes"
+msgstr "Üres szülőcsomópontok felvétele"
 
 msgid "Index"
 msgstr "Index"
@@ -1077,6 +1138,10 @@ msgstr "Nem sikerült elérni a 'dvipng' futtatható állományt"
 
 msgid "Downloading"
 msgstr "Letöltés"
+
+#, c-format
+msgid "Failed to decode the text file '%s'. Try another encoding."
+msgstr "Nem sikerült dekódolni a(z) '%s' szövegfájlt. Próbáljon meg másik kódolást."
 
 #, c-format
 msgid "The Path %s does Not Exist"
@@ -1118,9 +1183,6 @@ msgid ""
 msgstr ""
 "Ebben a munkamenetben még nem történt másolás vagy a kimásolt csomópont már "
 "nem elérhető."
-
-msgid "The Source Tree Node is No Longer Available."
-msgstr "A kimásolt csomópont már nem elérhető!"
 
 msgid "Show Menubar:"
 msgstr "_Menüsáv mutatása/elrejtése:"
@@ -1164,6 +1226,16 @@ msgstr "Nem menthető: \"%s\" csak olvasható"
 
 msgid "The Document was Reloaded After External Update to CT* File."
 msgstr "A dokumentum újra lett töltve külső módosítás végett."
+
+msgid "Previous"
+msgstr "Előző"
+
+msgid "Next"
+msgstr "Következő"
+
+#, c-format
+msgid "Showing selected nodes %s-%s of %s"
+msgstr "A kijelölt csomópontok megjelenítése: %s-%s / %s"
 
 msgid "Copy Selection or All"
 msgstr "Kijelölés vagy minden másolása"
@@ -1484,7 +1556,7 @@ msgid "De_lete Row"
 msgstr "Sor _törlése"
 
 msgid "Delete the Current Row/Selected Rows"
-msgstr "Kijelölt sor törlése"
+msgstr "Aktuális sor/kijelölt sorok törlése"
 
 msgid "_Duplicate Row"
 msgstr "Sor _duplikálása"
@@ -1649,7 +1721,7 @@ msgid "CodeBox _Load From Text File..."
 msgstr "CodeBox _betöltése szövegfájlból..."
 
 msgid "Load the CodeBox Content From a Text File"
-msgstr "CodeBox tartalmának feltöltése szöveges fájlból"
+msgstr "CodeBox tartalmának betöltése szöveges fájlból"
 
 msgid "CodeBox _Save To Text File..."
 msgstr "CodeBox _mentése szövegfájlba..."
@@ -2206,7 +2278,7 @@ msgid "Show All Matches _Dialog..."
 msgstr "Találatlista _megjelenítése..."
 
 msgid "Show Search All Matches Dialog"
-msgstr "Iterált párbeszédpanel megjelenítése"
+msgstr "Az összes találatot megjelenítő párbeszédpanel"
 
 msgid "_Clear All Exclusions From Search"
 msgstr "_Keresési kivételek ürítése"
@@ -2954,12 +3026,6 @@ msgstr "Markdown automatikus cseréje (Kísérleti)"
 msgid "Scale"
 msgstr "Méretarány"
 
-msgid "Italic"
-msgstr "Dőlt"
-
-msgid "Underline"
-msgstr "Aláhúzott"
-
 msgid "Text Color Foreground"
 msgstr "Betűszín"
 
@@ -3148,6 +3214,9 @@ msgstr "Csomópontra kattintáskor a fókusz áthelyezése a szövegszerkesztőr
 
 msgid "Expand Node at Mouse Click"
 msgstr "Csomópont kibontása kattintásra"
+
+msgid "Show Node Titles in Multi-Node Selection"
+msgstr "Csomópontnevek megjelenítése többcsomópontos kijelölésben"
 
 #, c-format
 msgid "'%s' is Not a Valid Archive"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-19 10:20+0000\n"
 "PO-Revision-Date: 2026-05-11 00:15+0400\n"
 "Last-Translator: Seda Stamboltsyan <sedastam@yandex.com>\n"
 "Language-Team: Armenian\n"
@@ -174,6 +174,15 @@ msgstr "Ծառարմատը"
 msgid "The Selected Node"
 msgstr "Ընտրված ճյուղը"
 
+msgid "Automatic"
+msgstr "Ավտոմատ"
+
+msgid "Select Text Encoding (applies to all imported files)"
+msgstr "Ընտրել տեքստի կոդավորումը (կիրառվում է բոլոր ներմուծված ֆայլերի վրա)"
+
+msgid "Encoding"
+msgstr "Կոդավորում"
+
 msgid "Rename"
 msgstr "Վերանվանել"
 
@@ -258,6 +267,9 @@ msgstr "Որևէ աղյուսակ չի ընտրված"
 msgid "No CodeBox is Selected."
 msgstr "Որևէ այլագրատուփ չի ընտրված։"
 
+msgid "The Source Tree Node is No Longer Available."
+msgstr "Աղբյուր ճյուղն այլևս հասանելի չէ։"
+
 msgid "New Child Node Properties"
 msgstr "Նոր ենթաճյուղի հատկություններ"
 
@@ -278,17 +290,30 @@ msgstr ""
 msgid "Are you sure to <b>Delete the node '%s'?</b>"
 msgstr "<b>Ջնջե՞լ  «%s» ճյուղը</b>"
 
+#, c-format
+msgid "Are you sure to <b>Delete %s selected nodes?</b>"
+msgstr "<b>Ջնջե՞լ ընտրված %s ճյուղերը</b>"
+
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "Ճյուղն ունի <b>ենթաճյուղեր, որոնք նույնպես կջնջվեն</b>"
+
+msgid "Selected nodes with children will be deleted too."
+msgstr "Ընտրված ճյուղերը կջնջվեն նաև իրենց ենթաճյուղերի հետ միասին։"
 
 msgid "Select the New Parent"
 msgstr "Ընտրել նոր ծնողին"
 
-msgid "The new parent can't be the very node to move!"
-msgstr "Նոր ծնողը չի կարող լինել հենց տեղափոխման ենթակա ճյուղը"
-
 msgid "The new chosen parent is still the old parent!"
 msgstr "Ընտրված նոր ծնողը դարձյալ հինն է"
+
+msgid "The new parent can't be one of the nodes to move."
+msgstr "Նոր ծնողը չի կարող լինել տեղափոխվող ճյուղերից մեկը։"
+
+msgid "The new parent can't be a descendant of a node to move."
+msgstr "Նոր ծնողը չի կարող լինել տեղափոխվող ճյուղի հետնորդ։"
+
+msgid "The new parent can't be the very node to move!"
+msgstr "Նոր ծնողը չի կարող լինել հենց տեղափոխվող ճյուղը։"
 
 msgid "The new parent can't be one of his children!"
 msgstr "Ծնողական նոր ճյուղը չի կարող նույնանալ դուստր ճյուղի հետ"
@@ -296,6 +321,9 @@ msgstr "Ծնողական նոր ճյուղը չի կարող նույնանալ 
 #, c-format
 msgid "%s Nodes Properties Changed"
 msgstr "%s ճյուղերի հատկություններ փոխվել են"
+
+msgid "Multiple selected nodes must have the same parent."
+msgstr "Մի քանի ընտրված ճյուղերը պետք է ունենան նույն ծնողը։"
 
 msgid ""
 "The Number of Last Visited Nodes on Node Name Header is already at the "
@@ -354,6 +382,15 @@ msgstr "Ստեղծել նոր պատուհան"
 
 msgid "Run in secondary session, independent from main session"
 msgstr "Աշխատեցնել երկրորդական գործաժամում՝ հիմնականից անկախ"
+
+msgid "Failed to decode clipboard text."
+msgstr "Չհաջողվեց վերծանել սեղմատախտակի տեքստը։"
+
+msgid "Failed to decode clipboard HTML."
+msgstr "Չհաջողվեց վերծանել սեղմատախտակի HTML-ը։"
+
+msgid "Failed to decode clipboard links."
+msgstr "Չհաջողվեց վերծանել սեղմատախտակի հղումները։"
 
 msgid "Execute Code"
 msgstr "Գործարկել այլագիրը"
@@ -971,6 +1008,15 @@ msgstr "«%s» ձևը չի գտնվել"
 msgid "Bold"
 msgstr "Թավատառ"
 
+msgid "Italic"
+msgstr "Շեղատառ"
+
+msgid "Underline"
+msgstr "Ընդգծված"
+
+msgid "Strikethrough"
+msgstr "Ջնջագծված"
+
 msgid "Use Selected Color"
 msgstr "Ընտրել գույն"
 
@@ -1010,11 +1056,11 @@ msgstr "Ընտրել գոյություն ունեցող պիտակ"
 msgid "Tag Name"
 msgstr "Պիտակի անուն"
 
-msgid "Select Node Icon"
-msgstr "Ընտրել ճյուղի պատկերակ"
-
 msgid "Pick a Color"
 msgstr "Ընտրել գույն"
+
+msgid "Select Node Icon"
+msgstr "Ընտրել ճյուղի պատկերակ"
 
 msgid "Involved Nodes"
 msgstr "Առնչվող ճյուղեր"
@@ -1022,8 +1068,14 @@ msgstr "Առնչվող ճյուղեր"
 msgid "Selected Text Only"
 msgstr "Տեքստի միայն ընտրված մասը"
 
+msgid "Selected Nodes Only"
+msgstr "Միայն ընտրված ճյուղերը"
+
 msgid "Selected Node Only"
 msgstr "Միայն ընտրված ճյուղը"
+
+msgid "Selected Nodes and Subnodes"
+msgstr "Ընտրված ճյուղերն ու դրանց ենթաճյուղերը"
 
 msgid "Selected Node and Subnodes"
 msgstr "Ընտրված ճյուղն ու ենթաճյուղերը"
@@ -1042,6 +1094,15 @@ msgstr "Նոր ճյուղը՝ նոր էջից"
 
 msgid "Single File"
 msgstr "Մեկ նիշքով"
+
+msgid "Subnodes in Subfolders"
+msgstr "Ենթաճյուղերը ենթապանակներում"
+
+msgid "Exclude Node ID from File Names"
+msgstr "Ֆայլերի անուններից բացառել ճյուղի նույնացուցիչը"
+
+msgid "Include Empty Parent Nodes"
+msgstr "Ներառել դատարկ ծնող ճյուղերը"
 
 msgid "Index"
 msgstr "Ցանկ"
@@ -1083,6 +1144,11 @@ msgid "Downloading"
 msgstr "Բեռնում"
 
 #, c-format
+#, c-format
+msgid "Failed to decode the text file '%s'. Try another encoding."
+msgstr "Չհաջողվեց վերծանել «%s» տեքստային ֆայլը։ Փորձեք այլ կոդավորում։"
+
+#, c-format
 msgid "The Path %s does Not Exist"
 msgstr "%s ուղին գոյություն չունի"
 
@@ -1121,9 +1187,6 @@ msgid ""
 "is No Longer Available."
 msgstr ""
 "Այս գործաժամում ճյուղ չի պատճենվել, կամ աղբյուր ծառն այլևս հասանելի չէ։"
-
-msgid "The Source Tree Node is No Longer Available."
-msgstr "Աղբյուր ճյուղն այլևս հասանելի չէ։"
 
 msgid "Show Menubar:"
 msgstr "Ցուցադրել ընտրացանկի գոտին"
@@ -1165,6 +1228,16 @@ msgstr "Պահպանումը հնարավոր չէ․ \"%s\"-ը միայն ըն�
 
 msgid "The Document was Reloaded After External Update to CT* File."
 msgstr "Փաստաթուղթը բեռնվել է արտաքին թարմացումից հետո։"
+
+msgid "Previous"
+msgstr "Նախորդ"
+
+msgid "Next"
+msgstr "Հաջորդ"
+
+#, c-format
+msgid "Showing selected nodes %s-%s of %s"
+msgstr "Ցուցադրվում են ընտրված ճյուղերը՝ %s-%s՝ %s-ից"
 
 msgid "Copy Selection or All"
 msgstr "Պատճենել ընտրվածքը կամ ամբողջը"
@@ -1653,10 +1726,10 @@ msgid "Load the CodeBox Content From a Text File"
 msgstr "Այլագրատուփի պարունակությունը ներմուծել տեքստային նիշքից"
 
 msgid "CodeBox _Save To Text File..."
-msgstr "Այլագրատուփի պարունակությունը՝ ո՟պ տե_քստային նիշք..."
+msgstr "Այլագրատուփի պարունակությունը պա_հպանել որպես տեքստային նիշք..."
 
 msgid "Save the CodeBox Content To a Text File"
-msgstr "Այլագրատուփի պարունակությունը պահպանել ո՟պ տեքստային նիշք"
+msgstr "Այլագրատուփի պարունակությունը պահպանել որպես տեքստային նիշք"
 
 msgid "C_ut CodeBox"
 msgstr "_Կտրել այլագրատուփը"
@@ -2945,12 +3018,6 @@ msgstr "Միացնել Markdown-ի ինքնաշխատ փոխարինում (փո
 msgid "Scale"
 msgstr "Սանդղում"
 
-msgid "Italic"
-msgstr "Շեղատառ"
-
-msgid "Underline"
-msgstr "Ընդգծված"
-
 msgid "Text Color Foreground"
 msgstr "Տեքստի գույն՝ առաջք"
 
@@ -3139,6 +3206,9 @@ msgstr "Մկնիկի մեկ կտտոցով անցնել տեքստի հատվա�
 
 msgid "Expand Node at Mouse Click"
 msgstr "Ընդարձակել ճյուղը մկնիկի մեկ կտտոցով"
+
+msgid "Show Node Titles in Multi-Node Selection"
+msgstr "Ցույց տալ ճյուղերի վերնագրերը բազմակի ընտրության ռեժիմում"
 
 #, c-format
 msgid "'%s' is Not a Valid Archive"

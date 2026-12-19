@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cherrytree 0.26\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-19 10:20+0000\n"
 "PO-Revision-Date: 2026-05-12 10:32+0800\n"
 "Last-Translator: Emer Chen <ldsemerchen@gmail.com>\n"
 "Language-Team: Chinese (traditional)\n"
@@ -167,6 +167,15 @@ msgstr "樹根"
 msgid "The Selected Node"
 msgstr "已選擇的節點"
 
+msgid "Automatic"
+msgstr "自動"
+
+msgid "Select Text Encoding (applies to all imported files)"
+msgstr "選取文字編碼（套用至所有匯入的檔案）"
+
+msgid "Encoding"
+msgstr "編碼"
+
 msgid "Rename"
 msgstr "重命名"
 
@@ -249,6 +258,9 @@ msgstr "沒有文字被選擇."
 msgid "No CodeBox is Selected."
 msgstr "未選中任何代碼框."
 
+msgid "The Source Tree Node is No Longer Available."
+msgstr "來源樹節點已無法使用。"
+
 msgid "New Child Node Properties"
 msgstr "新的子節點屬性"
 
@@ -268,17 +280,29 @@ msgstr ""
 msgid "Are you sure to <b>Delete the node '%s'?</b>"
 msgstr "確實要<b>刪除節點「%s」嗎</b>"
 
+msgid "Are you sure to <b>Delete %s selected nodes?</b>"
+msgstr "確定要<b>刪除選取的 %s 個節點</b>嗎？"
+
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "此節點<b>有子節點，它們也將被刪除</b>"
+
+msgid "Selected nodes with children will be deleted too."
+msgstr "選取節點的子節點也會被刪除。"
 
 msgid "Select the New Parent"
 msgstr "選擇新的父節點"
 
-msgid "The new parent can't be the very node to move!"
-msgstr "新的父節點不能隨意移動！"
-
 msgid "The new chosen parent is still the old parent!"
 msgstr "新選擇的父節點和原先一樣！"
+
+msgid "The new parent can't be one of the nodes to move."
+msgstr "新的父節點不能是要移動的節點之一。"
+
+msgid "The new parent can't be a descendant of a node to move."
+msgstr "新的父節點不能是要移動節點的子節點。"
+
+msgid "The new parent can't be the very node to move!"
+msgstr "新的父節點不能隨意移動！"
 
 msgid "The new parent can't be one of his children!"
 msgstr "父節點不能是其自身的子節點！"
@@ -286,6 +310,9 @@ msgstr "父節點不能是其自身的子節點！"
 #, c-format
 msgid "%s Nodes Properties Changed"
 msgstr "%s節點屬性已變更"
+
+msgid "Multiple selected nodes must have the same parent."
+msgstr "多個選取的節點必須具有相同的父節點。"
 
 msgid ""
 "The Number of Last Visited Nodes on Node Name Header is already at the "
@@ -343,7 +370,16 @@ msgid "Create a new window"
 msgstr "創建一個新視窗"
 
 msgid "Run in secondary session, independent from main session"
-msgstr "在第二個通信期執行，獨立於主通信期"
+msgstr "在次要會話中執行，獨立於主會話"
+
+msgid "Failed to decode clipboard text."
+msgstr "無法解碼剪貼簿文字。"
+
+msgid "Failed to decode clipboard HTML."
+msgstr "無法解碼剪貼簿 HTML。"
+
+msgid "Failed to decode clipboard links."
+msgstr "無法解碼剪貼簿連結。"
 
 msgid "Execute Code"
 msgstr "執行代碼"
@@ -951,6 +987,15 @@ msgstr "符合模式 '%s' 未找到"
 msgid "Bold"
 msgstr "粗體"
 
+msgid "Italic"
+msgstr "斜體"
+
+msgid "Underline"
+msgstr "底線"
+
+msgid "Strikethrough"
+msgstr "刪除線"
+
 msgid "Use Selected Color"
 msgstr "使用所選顏色"
 
@@ -990,11 +1035,11 @@ msgstr "選擇現有的標籤"
 msgid "Tag Name"
 msgstr "標籤名稱"
 
-msgid "Select Node Icon"
-msgstr "選擇節點圖示"
-
 msgid "Pick a Color"
 msgstr "選擇顏色"
+
+msgid "Select Node Icon"
+msgstr "選擇節點圖示"
 
 msgid "Involved Nodes"
 msgstr "涉及到的節點"
@@ -1002,8 +1047,14 @@ msgstr "涉及到的節點"
 msgid "Selected Text Only"
 msgstr "已選擇的文字"
 
+msgid "Selected Nodes Only"
+msgstr "僅選取的節點"
+
 msgid "Selected Node Only"
 msgstr "已選擇的節點"
+
+msgid "Selected Nodes and Subnodes"
+msgstr "選取的節點及其子節點"
 
 msgid "Selected Node and Subnodes"
 msgstr "已選擇的節點和子節點"
@@ -1022,6 +1073,15 @@ msgstr "在新頁面建立新節點"
 
 msgid "Single File"
 msgstr "單獨的檔案"
+
+msgid "Subnodes in Subfolders"
+msgstr "子資料夾中的子節點"
+
+msgid "Exclude Node ID from File Names"
+msgstr "從檔案名稱中排除節點 ID"
+
+msgid "Include Empty Parent Nodes"
+msgstr "包含空的父節點"
 
 msgid "Index"
 msgstr "索引"
@@ -1061,6 +1121,10 @@ msgid "Downloading"
 msgstr "正在下載"
 
 #, c-format
+msgid "Failed to decode the text file '%s'. Try another encoding."
+msgstr "無法解碼文字檔「%s」。請嘗試其他編碼。"
+
+#, c-format
 msgid "The Path %s does Not Exist"
 msgstr "路徑%s不存在"
 
@@ -1098,9 +1162,6 @@ msgid ""
 "No Previous Node Copy Was Performed During This Session or the Source Tree "
 "is No Longer Available."
 msgstr "此通信期未執行先前的節點複製或來源樹不再可用."
-
-msgid "The Source Tree Node is No Longer Available."
-msgstr "來源樹不再可用."
 
 msgid "Show Menubar:"
 msgstr "顯示/隱藏工具欄："
@@ -1142,6 +1203,16 @@ msgstr "無法儲存：「%s」為唯讀文件"
 
 msgid "The Document was Reloaded After External Update to CT* File."
 msgstr "因 CT* 檔案在外部被修改，檔案已重載."
+
+msgid "Previous"
+msgstr "上一個"
+
+msgid "Next"
+msgstr "下一個"
+
+#, c-format
+msgid "Showing selected nodes %s-%s of %s"
+msgstr "正在顯示選取的節點 %s-%s，共 %s 個"
 
 msgid "Copy Selection or All"
 msgstr "複製已選或全部"
@@ -2624,7 +2695,7 @@ msgid "Copy the Selected Link"
 msgstr "複製已選擇連結"
 
 msgid "Dismiss the Selected Link"
-msgstr "取消選中連結"
+msgstr "移除所選連結的格式"
 
 msgid "_Delete Link"
 msgstr "刪除連結(_D)"
@@ -2919,12 +2990,6 @@ msgstr "啟用 Markdown 自動替換（實驗性）"
 msgid "Scale"
 msgstr "規模"
 
-msgid "Italic"
-msgstr "斜體"
-
-msgid "Underline"
-msgstr "底線"
-
 msgid "Text Color Foreground"
 msgstr "文字顏色前景"
 
@@ -2944,7 +3009,7 @@ msgid "Chars for Todo List"
 msgstr "待辦事項列表的字元"
 
 msgid "Chars for Table Of Content"
-msgstr "字元表的內容"
+msgstr "目錄所用字元"
 
 msgid "Chars for Smart Double Quotes"
 msgstr "智能雙引號的字元"
@@ -3010,7 +3075,7 @@ msgid "Horizontal Rule"
 msgstr "定義分割線"
 
 msgid "Chars to Select at Double Click"
-msgstr "雙擊選中圖表"
+msgstr "雙擊選擇的字元"
 
 msgid "Light Background, Dark Text"
 msgstr "淺色背景，深色文字"
@@ -3113,6 +3178,9 @@ msgstr "點擊滑鼠移動焦點至文字"
 
 msgid "Expand Node at Mouse Click"
 msgstr "點擊滑鼠展開節點"
+
+msgid "Show Node Titles in Multi-Node Selection"
+msgstr "在多節點選取中顯示節點標題"
 
 #, c-format
 msgid "'%s' is Not a Valid Archive"

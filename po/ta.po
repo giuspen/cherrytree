@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-19 10:20+0000\n"
 "PO-Revision-Date: 2026-10-08 09:19\n"
 "Last-Translator: தமிழ்நேரம் <TamilNeram247@gmail.com>\n"
 "Language-Team: தமிழ்நேரம் <TamilNeram247@gmail.com>\n"
@@ -130,7 +130,7 @@ msgid "Link Name"
 msgstr "இணைப்பு பெயர்"
 
 msgid "The Cursor is Not into a Paragraph."
-msgstr "குறியீடு ஒரு பத்திக்குள் இல்லை."
+msgstr "சுட்டி ஒரு பத்திக்குள் இல்லை."
 
 msgid "Insert/Edit Link"
 msgstr "இணைப்பைச் செருகு/திருத்து"
@@ -170,6 +170,15 @@ msgstr "மரத்தின் வேர்"
 
 msgid "The Selected Node"
 msgstr "தேர்ந்தெடுக்கப்பட்ட முனை"
+
+msgid "Automatic"
+msgstr "தானியங்கு"
+
+msgid "Select Text Encoding (applies to all imported files)"
+msgstr "உரை குறியாக்கத்தைத் தேர்ந்தெடுக்கவும் (இறக்குமதி செய்யப்பட்ட அனைத்து கோப்புகளுக்கும் பொருந்தும்)"
+
+msgid "Encoding"
+msgstr "குறியாக்கம்"
 
 msgid "Rename"
 msgstr "மறுபெயரிடவும்"
@@ -255,6 +264,9 @@ msgstr "எந்த அட்டவணையும் தேர்ந்தெ�
 msgid "No CodeBox is Selected."
 msgstr "குறியீட்டுப்பெட்டி எதுவும் தேர்ந்தெடுக்கப்படவில்லை."
 
+msgid "The Source Tree Node is No Longer Available."
+msgstr "மூல மர முனை இனி கிடைக்காது."
+
 msgid "New Child Node Properties"
 msgstr "புதிய குழந்தை முனை பண்புகள்"
 
@@ -275,17 +287,30 @@ msgstr ""
 msgid "Are you sure to <b>Delete the node '%s'?</b>"
 msgstr "<b>'%s' முனையை நீக்குவது உறுதி?</b>"
 
+#, c-format
+msgid "Are you sure to <b>Delete %s selected nodes?</b>"
+msgstr "<b>தேர்ந்தெடுக்கப்பட்ட %s முனைகளை நிச்சயமாக நீக்க வேண்டுமா?</b>"
+
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "முனையில் <b>குழந்தைகள் உள்ளனர், அவர்களும் நீக்கப்படுவார்கள்!</b>"
+
+msgid "Selected nodes with children will be deleted too."
+msgstr "தேர்ந்தெடுக்கப்பட்ட முனைகளும் அவற்றின் கீழ் முனைகளும் நீக்கப்படும்."
 
 msgid "Select the New Parent"
 msgstr "புதிய பெற்றோரைத் தேர்ந்தெடுக்கவும்"
 
-msgid "The new parent can't be the very node to move!"
-msgstr "புதிய பெற்றோர் நகரும் முனையாக இருக்க முடியாது!"
-
 msgid "The new chosen parent is still the old parent!"
 msgstr "புதிதாக தேர்ந்தெடுக்கப்பட்ட பெற்றோர் இன்னும் பழைய பெற்றோரே!"
+
+msgid "The new parent can't be one of the nodes to move."
+msgstr "நகர்த்தப்படும் முனைகளில் ஒன்றை புதிய பெற்றோராக அமைக்க முடியாது."
+
+msgid "The new parent can't be a descendant of a node to move."
+msgstr "நகர்த்தப்படும் முனையில் ஒன்றின் கீழ் முனையை புதிய பெற்றோராக அமைக்க முடியாது."
+
+msgid "The new parent can't be the very node to move!"
+msgstr "நகர்த்தப்படும் அதே முனையை புதிய பெற்றோராக அமைக்க முடியாது!"
 
 msgid "The new parent can't be one of his children!"
 msgstr "புதிய பெற்றோர் அவரது குழந்தைகளில் ஒருவராக இருக்க முடியாது!"
@@ -293,6 +318,9 @@ msgstr "புதிய பெற்றோர் அவரது குழந்
 #, c-format
 msgid "%s Nodes Properties Changed"
 msgstr "%s முனைகளின் பண்புகள் மாற்றப்பட்டன"
+
+msgid "Multiple selected nodes must have the same parent."
+msgstr "பல முனைகளைத் தேர்ந்தெடுத்தால் அவை ஒரே பெற்றோரைக் கொண்டிருக்க வேண்டும்."
 
 msgid ""
 "The Number of Last Visited Nodes on Node Name Header is already at the "
@@ -355,6 +383,15 @@ msgstr "புதிய சாளரத்தை உருவாக்கவு�
 
 msgid "Run in secondary session, independent from main session"
 msgstr "முதன்மை அமர்வில் இருந்து சுயாதீனமாக இரண்டாம் நிலை அமர்வில் இயக்கவும்"
+
+msgid "Failed to decode clipboard text."
+msgstr "கிளிப்போர்டு உரையை குறிவிலக்க முடியவில்லை."
+
+msgid "Failed to decode clipboard HTML."
+msgstr "கிளிப்போர்டு HTML-ஐ குறிவிலக்க முடியவில்லை."
+
+msgid "Failed to decode clipboard links."
+msgstr "கிளிப்போர்டு இணைப்புகளை குறிவிலக்க முடியவில்லை."
 
 msgid "Execute Code"
 msgstr "குறியீட்டை இயக்கவும்"
@@ -968,6 +1005,15 @@ msgstr "'%s' பேட்டர்ன் கிடைக்கவில்லை
 msgid "Bold"
 msgstr "தடிமான"
 
+msgid "Italic"
+msgstr "சாய்வெழுத்து"
+
+msgid "Underline"
+msgstr "அடிக்கோடு"
+
+msgid "Strikethrough"
+msgstr "அடித்துக் காட்டுதல்"
+
 msgid "Use Selected Color"
 msgstr "தேர்ந்தெடுக்கப்பட்ட வண்ணத்தைப் பயன்படுத்தவும்"
 
@@ -1007,11 +1053,11 @@ msgstr "ஏற்கனவே உள்ள குறிச்சொல்லை�
 msgid "Tag Name"
 msgstr "குறிச்சொல் பெயர்"
 
-msgid "Select Node Icon"
-msgstr "முனை ஐகானைத் தேர்ந்தெடுக்கவும்"
-
 msgid "Pick a Color"
 msgstr "ஒரு நிறத்தைத் தேர்ந்தெடுங்கள்"
+
+msgid "Select Node Icon"
+msgstr "முனை ஐகானைத் தேர்ந்தெடுக்கவும்"
 
 msgid "Involved Nodes"
 msgstr "சம்பந்தப்பட்ட முனைகள்"
@@ -1019,8 +1065,14 @@ msgstr "சம்பந்தப்பட்ட முனைகள்"
 msgid "Selected Text Only"
 msgstr "தேர்ந்தெடுக்கப்பட்ட உரை மட்டும்"
 
+msgid "Selected Nodes Only"
+msgstr "தேர்ந்தெடுக்கப்பட்ட முனைகள் மட்டும்"
+
 msgid "Selected Node Only"
 msgstr "தேர்ந்தெடுக்கப்பட்ட முனை மட்டும்"
+
+msgid "Selected Nodes and Subnodes"
+msgstr "தேர்ந்தெடுக்கப்பட்ட முனைகளும் அவற்றின் துணைமுனைகளும்"
 
 msgid "Selected Node and Subnodes"
 msgstr "தேர்ந்தெடுக்கப்பட்ட முனை மற்றும் துணை முனைகள்"
@@ -1039,6 +1091,15 @@ msgstr "புதிய பக்கத்தில் புதிய முன
 
 msgid "Single File"
 msgstr "ஒற்றை கோப்பு"
+
+msgid "Subnodes in Subfolders"
+msgstr "துணைக் கோப்புறைகளில் உள்ள துணைமுனைகள்"
+
+msgid "Exclude Node ID from File Names"
+msgstr "கோப்புப் பெயர்களிலிருந்து முனை ID-ஐ விலக்கு"
+
+msgid "Include Empty Parent Nodes"
+msgstr "வெற்று பெற்றோர் முனைகளை உள்ளடக்கு"
 
 msgid "Index"
 msgstr "குறியெண்"
@@ -1070,13 +1131,18 @@ msgid "For example, on macOS the packages to install are:"
 msgstr "எடுத்துக்காட்டாக, macOS இல் நிறுவ வேண்டிய தொகுப்புகள்:"
 
 msgid "Could not access the executable 'latex'"
-msgstr "இயங்கக்கூடிய 'லேடெக்ச்' ஐ அணுக முடியவில்லை"
+msgstr "இயங்கக்கூடிய 'latex' ஐ அணுக முடியவில்லை"
 
 msgid "Could not access the executable 'dvipng'"
 msgstr "இயங்கக்கூடிய 'dvipng' ஐ அணுக முடியவில்லை"
 
 msgid "Downloading"
 msgstr "பதிவிறக்கவும்"
+
+#, c-format
+#, c-format
+msgid "Failed to decode the text file '%s'. Try another encoding."
+msgstr "உரை கோப்பு '%s'-ஐ குறிவிலக்க முடியவில்லை. மற்றொரு குறியாக்கத்தை முயலவும்."
 
 #, c-format
 msgid "The Path %s does Not Exist"
@@ -1119,9 +1185,6 @@ msgstr ""
 "இந்த அமர்வின் போது முந்தைய முனை நகல் எதுவும் செய்யப்படவில்லை அல்லது மூல மரம் இனி "
 "கிடைக்காது."
 
-msgid "The Source Tree Node is No Longer Available."
-msgstr "மூல மர முனை இனி கிடைக்காது."
-
 msgid "Show Menubar:"
 msgstr "பட்டியல்பட்டியைக் காட்டு:"
 
@@ -1162,6 +1225,16 @@ msgstr "சேமிக்க முடியாது: \"%s\" படிக்�
 
 msgid "The Document was Reloaded After External Update to CT* File."
 msgstr "CT* கோப்பிற்கு வெளிப்புறப் புதுப்பித்தலுக்குப் பிறகு ஆவணம் மீண்டும் ஏற்றப்பட்டது."
+
+msgid "Previous"
+msgstr "முந்தையது"
+
+msgid "Next"
+msgstr "அடுத்தது"
+
+#, c-format
+msgid "Showing selected nodes %s-%s of %s"
+msgstr "தேர்ந்தெடுக்கப்பட்ட முனைகள் %s-%s / %s காட்டப்படுகின்றன"
 
 msgid "Copy Selection or All"
 msgstr "நகல் தேர்வு அல்லது அனைத்தும்"
@@ -1764,7 +1837,7 @@ msgid "Toggle Stri_kethrough Property"
 msgstr "Stri_kethrough பண்பை நிலைமாற்று"
 
 msgid "Toggle Strikethrough Property of the Selected Text"
-msgstr "தேர்ந்தெடுக்கப்பட்ட உரையின் பண்பை வேலைநிறுத்தத்தை மாற்றவும்"
+msgstr "தேர்ந்தெடுக்கப்பட்ட உரையின் நடுக்கோடு பண்பை நிலைமாற்று"
 
 msgid "Toggle h_1 Property"
 msgstr "h_1 பண்பை நிலைமாற்று"
@@ -2013,7 +2086,7 @@ msgstr ""
 "முனையைச் செருகவும்"
 
 msgid "Insert T_omorrow's Node Under Tree Root"
-msgstr "மரத்தின் வேரின் கீழ் T_omorrow இன் முனையைச் செருகவும்"
+msgstr "மரத்தின் வேரின் கீழ் _நாளைய முனையைச் செருகவும்"
 
 msgid ""
 "Insert a Node with Hierarchy Year/Month/Day for Tomorrow Under the Tree Root"
@@ -2949,12 +3022,6 @@ msgstr "Markdown தானியங்கி மாற்றீட்டைச�
 msgid "Scale"
 msgstr "அளவு மாற்றம்"
 
-msgid "Italic"
-msgstr "சாய்வெழுத்து"
-
-msgid "Underline"
-msgstr "அடிக்கோடு"
-
 msgid "Text Color Foreground"
 msgstr "உரையின் முன்-நிறம்"
 
@@ -3143,6 +3210,9 @@ msgstr "சுட்டி மூலம் கிளிக் செய்யு
 
 msgid "Expand Node at Mouse Click"
 msgstr "சுட்டி மூலம் கிளிக் செய்யும்போது முனையை விரிவுபடுத்து"
+
+msgid "Show Node Titles in Multi-Node Selection"
+msgstr "பலமுனைத் தேர்வில் முனை தலைப்புகளைக் காட்டு"
 
 #, c-format
 msgid "'%s' is Not a Valid Archive"

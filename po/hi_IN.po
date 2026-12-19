@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-19 10:20+0000\n"
 "PO-Revision-Date: 2022-01-02 09:41+0530\n"
 "Last-Translator: giuspen <giuspen@gmail.com>\n"
 "Language-Team: Hindi <fedora-trans-hi@redhat.com>\n"
@@ -172,6 +172,15 @@ msgstr "ट्री की जड़"
 msgid "The Selected Node"
 msgstr "चयनित नोड"
 
+msgid "Automatic"
+msgstr "स्वचालित"
+
+msgid "Select Text Encoding (applies to all imported files)"
+msgstr "पाठ एन्कोडिंग चुनें (सभी आयातित फ़ाइलों पर लागू)"
+
+msgid "Encoding"
+msgstr "एन्कोडिंग"
+
 msgid "Rename"
 msgstr "नाम बदलें"
 
@@ -254,6 +263,9 @@ msgstr "कोई तालिका चयनित नहीं है।"
 msgid "No CodeBox is Selected."
 msgstr "कोई कोडबॉक्स चयनित नहीं है।"
 
+msgid "The Source Tree Node is No Longer Available."
+msgstr "स्रोत ट्री नोड अब उपलब्ध नहीं है।"
+
 msgid "New Child Node Properties"
 msgstr "न्यू चाइल्ड नोड गुण"
 
@@ -274,17 +286,30 @@ msgstr ""
 msgid "Are you sure to <b>Delete the node '%s'?</b>"
 msgstr "क्या आप निश्चित रूप से <b>नोड '%s' को हटाना चाहते हैं?</b>"
 
+#, c-format
+msgid "Are you sure to <b>Delete %s selected nodes?</b>"
+msgstr "क्या आप वाकई <b>%s चयनित नोड हटाना चाहते हैं?</b>"
+
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "नोड में <b>बच्चे हैं, उन्हें भी हटा दिया जाएगा!</b>"
+
+msgid "Selected nodes with children will be deleted too."
+msgstr "चयनित नोड उनके चाइल्ड नोड सहित हटाए जाएँगे।"
 
 msgid "Select the New Parent"
 msgstr "नए पॆरॆंट का चयन करें"
 
-msgid "The new parent can't be the very node to move!"
-msgstr "नया पॆरॆंट स्थानांतरित करने के लिए बहुत ही नोड नहीं हो सकता है!"
-
 msgid "The new chosen parent is still the old parent!"
 msgstr "नया चुना हुआ पॆरॆंटअभी भी पुराना पॆरॆंट है!"
+
+msgid "The new parent can't be one of the nodes to move."
+msgstr "नया पैरेंट स्थानांतरित किए जाने वाले नोड में से कोई नहीं हो सकता।"
+
+msgid "The new parent can't be a descendant of a node to move."
+msgstr "नया पैरेंट किसी स्थानांतरित किए जाने वाले नोड का वंशज नहीं हो सकता।"
+
+msgid "The new parent can't be the very node to move!"
+msgstr "नया पैरेंट स्थानांतरित किए जाने वाला नोड स्वयं नहीं हो सकता!"
 
 msgid "The new parent can't be one of his children!"
 msgstr "नया पॆरॆंट नोड उसके चाइल्ड  में से एक नहीं हो सकता!"
@@ -292,6 +317,9 @@ msgstr "नया पॆरॆंट नोड उसके चाइल्ड  
 #, c-format
 msgid "%s Nodes Properties Changed"
 msgstr "%s नोड्स गुण परिवर्तित"
+
+msgid "Multiple selected nodes must have the same parent."
+msgstr "एकाधिक चयनित नोडों का पैरेंट एक ही होना चाहिए।"
 
 msgid ""
 "The Number of Last Visited Nodes on Node Name Header is already at the "
@@ -350,6 +378,13 @@ msgstr "एक नई विंडो बनाएं"
 
 msgid "Run in secondary session, independent from main session"
 msgstr "मुख्य सत्र से स्वतंत्र, द्वितीयक सत्र में चलाएं"
+
+msgid "Failed to decode clipboard text."
+msgstr "क्लिपबोर्ड पाठ को डीकोड करने में विफल।"
+msgid "Failed to decode clipboard HTML."
+msgstr "क्लिपबोर्ड HTML को डीकोड करने में विफल।"
+msgid "Failed to decode clipboard links."
+msgstr "क्लिपबोर्ड लिंकों को डीकोड करने में विफल।"
 
 msgid "Execute Code"
 msgstr "निष्पादित कोड"
@@ -964,6 +999,15 @@ msgstr "पैटर्न '%s' नहीं मिला"
 msgid "Bold"
 msgstr "बोल्ड"
 
+msgid "Italic"
+msgstr "तिरछे अक्षर"
+
+msgid "Underline"
+msgstr "रेखांकित"
+
+msgid "Strikethrough"
+msgstr "स्ट्राइकथ्रू"
+
 msgid "Use Selected Color"
 msgstr "चयनित रंग का प्रयोग करें"
 
@@ -1003,11 +1047,11 @@ msgstr "मौजूदा टैग चुनें"
 msgid "Tag Name"
 msgstr "टैग नाम"
 
-msgid "Select Node Icon"
-msgstr "नोड चिह्न का चयन करें"
-
 msgid "Pick a Color"
 msgstr "एक रंग चुनें"
+
+msgid "Select Node Icon"
+msgstr "नोड चिह्न का चयन करें"
 
 msgid "Involved Nodes"
 msgstr "शामिल नोड्स"
@@ -1015,8 +1059,14 @@ msgstr "शामिल नोड्स"
 msgid "Selected Text Only"
 msgstr "केवल चयनित  टेक्स्ट "
 
+msgid "Selected Nodes Only"
+msgstr "केवल चयनित नोड"
+
 msgid "Selected Node Only"
 msgstr "केवल चयनित नोड"
+
+msgid "Selected Nodes and Subnodes"
+msgstr "चयनित नोड और सबनोड"
 
 msgid "Selected Node and Subnodes"
 msgstr "चयनित नोड और सबनोड्स"
@@ -1035,6 +1085,15 @@ msgstr "नए पृष्ठ में नया नोड"
 
 msgid "Single File"
 msgstr "एक दस्तावेज"
+
+msgid "Subnodes in Subfolders"
+msgstr "सबफ़ोल्डर में सबनोड"
+
+msgid "Exclude Node ID from File Names"
+msgstr "फ़ाइल नामों से नोड ID हटाएँ"
+
+msgid "Include Empty Parent Nodes"
+msgstr "खाली पैरेंट नोड शामिल करें"
 
 msgid "Index"
 msgstr "अनुक्रमणिका/सूची"
@@ -1065,13 +1124,18 @@ msgid "For example, on macOS the packages to install are:"
 msgstr "उदाहरण के लिए, macOS पर स्थापित करने वाले पैकेज हैं:"
 
 msgid "Could not access the executable 'latex'"
-msgstr "'लेटेक्स' निष्पादन योग्य फ़ाइल नहीं मिली"
+msgstr "'latex' निष्पादन योग्य फ़ाइल तक पहुँचा नहीं जा सका"
 
 msgid "Could not access the executable 'dvipng'"
-msgstr "'डीवीआईपीएनजी' निष्पादन योग्य फ़ाइल नहीं मिली"
+msgstr "'dvipng' निष्पादन योग्य फ़ाइल तक पहुँचा नहीं जा सका"
 
 msgid "Downloading"
 msgstr "डाउनलोड"
+
+#, c-format
+#, c-format
+msgid "Failed to decode the text file '%s'. Try another encoding."
+msgstr "पाठ फ़ाइल '%s' को डीकोड करने में विफल। दूसरी एन्कोडिंग आज़माएँ।"
 
 #, c-format
 msgid "The Path %s does Not Exist"
@@ -1111,9 +1175,6 @@ msgid ""
 "No Previous Node Copy Was Performed During This Session or the Source Tree "
 "is No Longer Available."
 msgstr "इस सत्र के दौरान कोई नोड कॉपी नहीं की गई या स्रोत ट्री अनुपलब्ध है।"
-
-msgid "The Source Tree Node is No Longer Available."
-msgstr "स्रोत ट्री नोड अब उपलब्ध नहीं है।"
 
 msgid "Show Menubar:"
 msgstr "मेनूबार दिखाएं:"
@@ -1155,6 +1216,16 @@ msgstr "सहेज नहीं सकते: \"%s\" केवल पढ़न
 
 msgid "The Document was Reloaded After External Update to CT* File."
 msgstr "दस्तावेज़ को CT* फ़ाइल में बाहरी अद्यतन के बाद पुनः लोड किया गया था"
+
+msgid "Previous"
+msgstr "पिछला"
+
+msgid "Next"
+msgstr "अगला"
+
+#, c-format
+msgid "Showing selected nodes %s-%s of %s"
+msgstr "चयनित नोड %s-%s / %s दिखाए जा रहे हैं"
 
 msgid "Copy Selection or All"
 msgstr "चयन या सभी कॉपी करें"
@@ -1433,7 +1504,7 @@ msgid "_Upper Case of Selection/Word"
 msgstr "_चयन/शब्द का ऊपरी मामला"
 
 msgid "Upper the Case of the Selection/the Underlying Word"
-msgstr "चयन का ऊपरी मामला/अंतर्निहित शब्द"
+msgstr "चयन या कर्सर के नीचे के शब्द को बड़े अक्षरों में बदलें"
 
 msgid "_Toggle Case of Selection/Word"
 msgstr "_चयन/शब्द का टॉगल केस"
@@ -1463,7 +1534,7 @@ msgid "C_ut Row"
 msgstr "पंक्ति _काटें"
 
 msgid "Cut the Current Row/Selected Rows"
-msgstr "वर्तमान पंक्ति को काटें"
+msgstr "वर्तमान पंक्ति/चयनित पंक्तियों को काटें"
 
 msgid "C_opy Row"
 msgstr "पंक्ति _कॉपी करें"
@@ -1475,7 +1546,7 @@ msgid "De_lete Row"
 msgstr "पंक्ति को हटाएं"
 
 msgid "Delete the Current Row/Selected Rows"
-msgstr "वर्तमान पंक्ति/चयनित पंक्तियों की कॉपी हटाएं"
+msgstr "वर्तमान पंक्ति/चयनित पंक्तियाँ हटाएँ"
 
 msgid "_Duplicate Row"
 msgstr "_डुप्लीकेट पंक्ति"
@@ -1733,7 +1804,7 @@ msgid "Text C_olor Background"
 msgstr "बैकग्राउंड टेक्स्ट  रंग"
 
 msgid "Change the Color of the Selected Text Background"
-msgstr "चयनित टेक्स्ट का रंग बदलें"
+msgstr "चयनित टेक्स्ट की पृष्ठभूमि का रंग बदलें"
 
 msgid "Toggle _Bold Property"
 msgstr "टॉगल _बोल्ड प्रॉपर्टी"
@@ -1847,7 +1918,7 @@ msgid "Justify _Center"
 msgstr "जस्टिफाई_सेंटर"
 
 msgid "Justify Center the Current Paragraph"
-msgstr "जस्टिफाई सेंटर द करंट पैराग्राफ"
+msgstr "वर्तमान अनुच्छेद को मध्य में समायोजित करें"
 
 msgid "Justify _Right"
 msgstr "जस्टिफाई राइट"
@@ -2148,7 +2219,7 @@ msgid "_Find in Node Content..."
 msgstr "_नोड कंटेंट में खोजें..."
 
 msgid "Find into the Selected Node Content"
-msgstr "चयनित नोड कटॆंट में खोजें"
+msgstr "चयनित नोड की सामग्री में खोजें"
 
 msgid "Find _in Multiple Nodes..."
 msgstr "एकाधिक _नोड्स में खोजें..."
@@ -2639,7 +2710,7 @@ msgid "Copy the Selected Link"
 msgstr "चयनित लिंक को कॉपी करें"
 
 msgid "Dismiss the Selected Link"
-msgstr "चयनित लिंक को खारिज करें"
+msgstr "चयनित लिंक की फ़ॉर्मेटिंग हटाएँ"
 
 msgid "_Delete Link"
 msgstr "लिंक हटाएं"
@@ -2934,12 +3005,6 @@ msgstr "मार्कडाउन ऑटो रिप्लेसमेंट 
 msgid "Scale"
 msgstr "स्केल"
 
-msgid "Italic"
-msgstr "तिरछे अक्षर"
-
-msgid "Underline"
-msgstr "रेखांकित"
-
 msgid "Text Color Foreground"
 msgstr "पाठ का रंग अग्रभूमि"
 
@@ -2959,7 +3024,7 @@ msgid "Chars for Todo List"
 msgstr "Todo List के लिए वर्ण"
 
 msgid "Chars for Table Of Content"
-msgstr " कंटैट टेबल के लिए वर्ण"
+msgstr "सामग्री तालिका के लिए वर्ण"
 
 msgid "Chars for Smart Double Quotes"
 msgstr "स्मार्ट डबल कोट्स के लिए वर्ण"
@@ -3128,6 +3193,9 @@ msgstr "माउस क्लिक पर फोकस को टेक्स�
 
 msgid "Expand Node at Mouse Click"
 msgstr "माउस क्लिक पर नोड का विस्तार करें"
+
+msgid "Show Node Titles in Multi-Node Selection"
+msgstr "बहु-नोड चयन में नोड शीर्षक दिखाएँ"
 
 #, c-format
 msgid "'%s' is Not a Valid Archive"

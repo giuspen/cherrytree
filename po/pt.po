@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CherryTree 0.30.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-19 10:20+0000\n"
 "PO-Revision-Date: 2025-09-01 10:16+0100\n"
 "Last-Translator: Rui Santos <eagle75pt@gmail.com>\n"
 "Language-Team: Portuguese\n"
@@ -175,6 +175,15 @@ msgstr "A raiz da árvore"
 msgid "The Selected Node"
 msgstr "O nó selecionado"
 
+msgid "Automatic"
+msgstr "Automático"
+
+msgid "Select Text Encoding (applies to all imported files)"
+msgstr "Selecionar codificação de texto (aplica-se a todos os ficheiros importados)"
+
+msgid "Encoding"
+msgstr "Codificação"
+
 msgid "Rename"
 msgstr "Renomear"
 
@@ -260,6 +269,9 @@ msgstr "Nenhum texto foi selecionado."
 msgid "No CodeBox is Selected."
 msgstr "Nenhuma caixa de código selecionada."
 
+msgid "The Source Tree Node is No Longer Available."
+msgstr "O nó da árvore de origem já não está disponível."
+
 msgid "New Child Node Properties"
 msgstr "Propriedades do novo nó filho"
 
@@ -280,17 +292,30 @@ msgstr ""
 msgid "Are you sure to <b>Delete the node '%s'?</b>"
 msgstr "Tem certeza de que quer <b>Excluir o nó '%s'?</b>"
 
+#, c-format
+msgid "Are you sure to <b>Delete %s selected nodes?</b>"
+msgstr "Tem a certeza de que pretende <b>eliminar %s nós selecionados?</b>"
+
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "O nó <b>possui filhos, eles também serão excluídos!</b>"
+
+msgid "Selected nodes with children will be deleted too."
+msgstr "Os filhos dos nós selecionados também serão eliminados."
 
 msgid "Select the New Parent"
 msgstr "Selecione o novo pai"
 
-msgid "The new parent can't be the very node to move!"
-msgstr "O novo pai não pode ser o mesmo nó a ser movido!"
-
 msgid "The new chosen parent is still the old parent!"
 msgstr "O pai escolhido é o mesmo pai atual!"
+
+msgid "The new parent can't be one of the nodes to move."
+msgstr "O novo pai não pode ser um dos nós a mover."
+
+msgid "The new parent can't be a descendant of a node to move."
+msgstr "O novo pai não pode ser descendente de um nó a mover."
+
+msgid "The new parent can't be the very node to move!"
+msgstr "O novo pai não pode ser o mesmo nó a ser movido!"
 
 msgid "The new parent can't be one of his children!"
 msgstr "O novo pai não pode ser um de seus filhos!"
@@ -298,6 +323,9 @@ msgstr "O novo pai não pode ser um de seus filhos!"
 #, c-format
 msgid "%s Nodes Properties Changed"
 msgstr "%s Propriedades do nó alteradas"
+
+msgid "Multiple selected nodes must have the same parent."
+msgstr "Vários nós selecionados têm de ter o mesmo pai."
 
 msgid ""
 "The Number of Last Visited Nodes on Node Name Header is already at the "
@@ -360,6 +388,15 @@ msgstr "Criar uma nova janela"
 
 msgid "Run in secondary session, independent from main session"
 msgstr "Correr numa sessão secundária, independente desta sessão principal"
+
+msgid "Failed to decode clipboard text."
+msgstr "Não foi possível descodificar o texto da área de transferência."
+
+msgid "Failed to decode clipboard HTML."
+msgstr "Não foi possível descodificar o HTML da área de transferência."
+
+msgid "Failed to decode clipboard links."
+msgstr "Não foi possível descodificar as ligações da área de transferência."
 
 msgid "Execute Code"
 msgstr "Executa o código"
@@ -983,6 +1020,15 @@ msgstr "A sequência '%s' não foi encontrado"
 msgid "Bold"
 msgstr "Negrito"
 
+msgid "Italic"
+msgstr "Itálico"
+
+msgid "Underline"
+msgstr "Sublinhado"
+
+msgid "Strikethrough"
+msgstr "Rasurado"
+
 msgid "Use Selected Color"
 msgstr "Escolher Cor"
 
@@ -1022,11 +1068,11 @@ msgstr "Escolha uma etiqueta existente"
 msgid "Tag Name"
 msgstr "Nome da Etiqueta"
 
-msgid "Select Node Icon"
-msgstr "Selecione um ícone para o nó"
-
 msgid "Pick a Color"
 msgstr "Escolha uma cor"
+
+msgid "Select Node Icon"
+msgstr "Selecione um ícone para o nó"
 
 msgid "Involved Nodes"
 msgstr "Nós envolvidos"
@@ -1034,8 +1080,14 @@ msgstr "Nós envolvidos"
 msgid "Selected Text Only"
 msgstr "Somente texto selecionado"
 
+msgid "Selected Nodes Only"
+msgstr "Só nós selecionados"
+
 msgid "Selected Node Only"
 msgstr "Somente nó selecionado"
+
+msgid "Selected Nodes and Subnodes"
+msgstr "Nós selecionados e subnós"
 
 msgid "Selected Node and Subnodes"
 msgstr "Nó selecionado e subnós"
@@ -1054,6 +1106,15 @@ msgstr "Novo nó em nova página"
 
 msgid "Single File"
 msgstr "Ficheiro único"
+
+msgid "Subnodes in Subfolders"
+msgstr "Subnós em subpastas"
+
+msgid "Exclude Node ID from File Names"
+msgstr "Excluir o ID do nó dos nomes de ficheiro"
+
+msgid "Include Empty Parent Nodes"
+msgstr "Incluir nós-pai vazios"
 
 msgid "Index"
 msgstr "Índice"
@@ -1086,13 +1147,17 @@ msgid "For example, on macOS the packages to install are:"
 msgstr "Por exemplo, no Mac OS os pacotes a instalar são:"
 
 msgid "Could not access the executable 'latex'"
-msgstr "Não foi possível aceder aos executáveis de 'latex'"
+msgstr "Não foi possível aceder ao executável 'latex'"
 
 msgid "Could not access the executable 'dvipng'"
 msgstr "Não foi possível aceder aos executáveis de 'dvipng'"
 
 msgid "Downloading"
 msgstr "A descarregar"
+
+#, c-format
+msgid "Failed to decode the text file '%s'. Try another encoding."
+msgstr "Não foi possível descodificar o ficheiro de texto '%s'. Tente outra codificação."
 
 #, c-format
 msgid "The Path %s does Not Exist"
@@ -1135,9 +1200,6 @@ msgstr ""
 "Não foi copiado nenhum Nó nesta sessão, ou o nó principal da árvore já não "
 "está disponível."
 
-msgid "The Source Tree Node is No Longer Available."
-msgstr "O Nodo principal da arvore já não está disponível."
-
 msgid "Show Menubar:"
 msgstr "Mostrar Barra de Menu:"
 
@@ -1179,6 +1241,16 @@ msgstr "Não é possível guardar: \"%s\" é apenas de leitura"
 msgid "The Document was Reloaded After External Update to CT* File."
 msgstr ""
 "O documento foi recarregado após uma atualização externa do ficheiro CT*."
+
+msgid "Previous"
+msgstr "Anterior"
+
+msgid "Next"
+msgstr "Seguinte"
+
+#, c-format
+msgid "Showing selected nodes %s-%s of %s"
+msgstr "A mostrar nós selecionados %s-%s de %s"
 
 msgid "Copy Selection or All"
 msgstr "Copiar Seleção ou tudo"
@@ -1307,7 +1379,7 @@ msgid "Open Fo_lder..."
 msgstr "_Abrir Pasta..."
 
 msgid "Open a CherryTree Folder"
-msgstr "Abrir um documento do CherryTree"
+msgstr "Abrir uma pasta do CherryTree"
 
 msgid "_Save"
 msgstr "_Guardar"
@@ -1811,13 +1883,13 @@ msgid "Toggle h_5 Property"
 msgstr "Alternar h_5"
 
 msgid "Toggle h5 Property of the Selected Text"
-msgstr "Alterna o estado de h5 do estado selecionado"
+msgstr "Alterna o estado de h5 do texto selecionado"
 
 msgid "Toggle h_6 Property"
 msgstr "Alternar h_6"
 
 msgid "Toggle h6 Property of the Selected Text"
-msgstr "Alterna o estado de h6 do estado selecionado"
+msgstr "Alterna o estado de h6 do texto selecionado"
 
 msgid "Toggle _Small Property"
 msgstr "Alternar Texto _Pequeno"
@@ -2012,7 +2084,7 @@ msgid "Paste the Copied Node and Subnodes"
 msgstr "Cole os Nós e Subnós copiados"
 
 msgid "Insert _Today's Node Under Tree Root"
-msgstr "Inserir nó do dia de _hoje"
+msgstr "Inserir o nó de _hoje sob a raiz da árvore"
 
 msgid ""
 "Insert a Node with Hierarchy Year/Month/Day for Today Under the Tree Root"
@@ -2340,7 +2412,7 @@ msgid "From _CherryTree Folder"
 msgstr "De um Ficheiro _CherryTree"
 
 msgid "Add Nodes of a CherryTree Folder to the Current Tree"
-msgstr "Adiciona nós de um ficheiro CherryTree para a árvore atual"
+msgstr "Adiciona nós de uma pasta CherryTree para a árvore atual"
 
 msgid "From _Indented List File"
 msgstr "De um ficheiro T_reepad Lite"
@@ -2664,7 +2736,7 @@ msgid "Copy the Selected Link"
 msgstr "Copia o link selecionado"
 
 msgid "Dismiss the Selected Link"
-msgstr "Remove o link selecionado"
+msgstr "Remove a formatação do link selecionado"
 
 msgid "_Delete Link"
 msgstr "_Apagar link"
@@ -2786,7 +2858,7 @@ msgid "Colors"
 msgstr "Cores"
 
 msgid "Double Click for Link Action"
-msgstr "Dupli clique para aceder ao link"
+msgstr "Duplo clique para aceder à ligação"
 
 msgid "Underline Links"
 msgstr "Sublinhar Ligações"
@@ -2964,12 +3036,6 @@ msgstr "Habilitar substituição automática de Markdown-HTML (Experimental)"
 msgid "Scale"
 msgstr "Escala"
 
-msgid "Italic"
-msgstr "Itálico"
-
-msgid "Underline"
-msgstr "Sublinhado"
-
 msgid "Text Color Foreground"
 msgstr "Cor do texto"
 
@@ -2998,7 +3064,7 @@ msgid "Chars for Smart Single Quotes"
 msgstr "Caracteres ativados por aspas simples"
 
 msgid "Enable Smart Quotes Auto Replacement"
-msgstr "Habilitar substituição automática de ativação de aspas"
+msgstr "Habilitar substituição automática de aspas tipográficas"
 
 msgid "Enable Symbol Auto Replacement"
 msgstr "Habilitar substituição automática de símbolos"
@@ -3094,7 +3160,7 @@ msgid "Cursor"
 msgstr "Cursor"
 
 msgid "Current Line Background"
-msgstr "Linha de plano de fundo atual"
+msgstr "Fundo da linha atual"
 
 msgid "Line Numbers Foreground"
 msgstr "Números de linhas do primeiro plano"
@@ -3158,6 +3224,9 @@ msgstr "Mover foco ao texto ao clicar com o rato"
 
 msgid "Expand Node at Mouse Click"
 msgstr "Expandir nó ao clicar com o rato"
+
+msgid "Show Node Titles in Multi-Node Selection"
+msgstr "Mostrar títulos dos nós na seleção múltipla"
 
 #, c-format
 msgid "'%s' is Not a Valid Archive"

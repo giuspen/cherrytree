@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-19 10:20+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -166,6 +166,15 @@ msgstr ""
 msgid "The Selected Node"
 msgstr ""
 
+msgid "Automatic"
+msgstr ""
+
+msgid "Select Text Encoding (applies to all imported files)"
+msgstr ""
+
+msgid "Encoding"
+msgstr ""
+
 msgid "Rename"
 msgstr ""
 
@@ -246,6 +255,9 @@ msgstr ""
 msgid "No CodeBox is Selected."
 msgstr ""
 
+msgid "The Source Tree Node is No Longer Available."
+msgstr ""
+
 msgid "New Child Node Properties"
 msgstr ""
 
@@ -264,16 +276,29 @@ msgstr ""
 msgid "Are you sure to <b>Delete the node '%s'?</b>"
 msgstr ""
 
+#, c-format
+msgid "Are you sure to <b>Delete %s selected nodes?</b>"
+msgstr ""
+
 msgid "The node <b>has Children, they will be Deleted too!</b>"
+msgstr ""
+
+msgid "Selected nodes with children will be deleted too."
 msgstr ""
 
 msgid "Select the New Parent"
 msgstr ""
 
-msgid "The new parent can't be the very node to move!"
+msgid "The new chosen parent is still the old parent!"
 msgstr ""
 
-msgid "The new chosen parent is still the old parent!"
+msgid "The new parent can't be one of the nodes to move."
+msgstr ""
+
+msgid "The new parent can't be a descendant of a node to move."
+msgstr ""
+
+msgid "The new parent can't be the very node to move!"
 msgstr ""
 
 msgid "The new parent can't be one of his children!"
@@ -281,6 +306,9 @@ msgstr ""
 
 #, c-format
 msgid "%s Nodes Properties Changed"
+msgstr ""
+
+msgid "Multiple selected nodes must have the same parent."
 msgstr ""
 
 msgid ""
@@ -339,6 +367,15 @@ msgid "Create a new window"
 msgstr ""
 
 msgid "Run in secondary session, independent from main session"
+msgstr ""
+
+msgid "Failed to decode clipboard text."
+msgstr ""
+
+msgid "Failed to decode clipboard HTML."
+msgstr ""
+
+msgid "Failed to decode clipboard links."
 msgstr ""
 
 msgid "Execute Code"
@@ -924,6 +961,15 @@ msgstr ""
 msgid "Bold"
 msgstr ""
 
+msgid "Italic"
+msgstr ""
+
+msgid "Underline"
+msgstr ""
+
+msgid "Strikethrough"
+msgstr ""
+
 msgid "Use Selected Color"
 msgstr ""
 
@@ -963,10 +1009,10 @@ msgstr ""
 msgid "Tag Name"
 msgstr ""
 
-msgid "Select Node Icon"
+msgid "Pick a Color"
 msgstr ""
 
-msgid "Pick a Color"
+msgid "Select Node Icon"
 msgstr ""
 
 msgid "Involved Nodes"
@@ -975,16 +1021,16 @@ msgstr ""
 msgid "Selected Text Only"
 msgstr ""
 
-msgid "Selected Node Only"
-msgstr ""
-
-msgid "Selected Node and Subnodes"
-msgstr ""
-
 msgid "Selected Nodes Only"
 msgstr ""
 
+msgid "Selected Node Only"
+msgstr ""
+
 msgid "Selected Nodes and Subnodes"
+msgstr ""
+
+msgid "Selected Node and Subnodes"
 msgstr ""
 
 msgid "All the Tree"
@@ -1000,6 +1046,15 @@ msgid "New Node in New Page"
 msgstr ""
 
 msgid "Single File"
+msgstr ""
+
+msgid "Subnodes in Subfolders"
+msgstr ""
+
+msgid "Exclude Node ID from File Names"
+msgstr ""
+
+msgid "Include Empty Parent Nodes"
 msgstr ""
 
 msgid "Index"
@@ -1035,6 +1090,10 @@ msgid "Could not access the executable 'dvipng'"
 msgstr ""
 
 msgid "Downloading"
+msgstr ""
+
+#, c-format
+msgid "Failed to decode the text file '%s'. Try another encoding."
 msgstr ""
 
 #, c-format
@@ -1076,9 +1135,6 @@ msgid ""
 "is No Longer Available."
 msgstr ""
 
-msgid "The Source Tree Node is No Longer Available."
-msgstr ""
-
 msgid "Show Menubar:"
 msgstr ""
 
@@ -1116,6 +1172,16 @@ msgid "Cannot Save: \"%s\" is Read-Only"
 msgstr ""
 
 msgid "The Document was Reloaded After External Update to CT* File."
+msgstr ""
+
+msgid "Previous"
+msgstr ""
+
+msgid "Next"
+msgstr ""
+
+#, c-format
+msgid "Showing selected nodes %s-%s of %s"
 msgstr ""
 
 msgid "Copy Selection or All"
@@ -2894,12 +2960,6 @@ msgstr ""
 msgid "Scale"
 msgstr ""
 
-msgid "Italic"
-msgstr ""
-
-msgid "Underline"
-msgstr ""
-
 msgid "Text Color Foreground"
 msgstr ""
 
@@ -3087,6 +3147,9 @@ msgid "Move Focus to Text at Mouse Click"
 msgstr ""
 
 msgid "Expand Node at Mouse Click"
+msgstr ""
+
+msgid "Show Node Titles in Multi-Node Selection"
 msgstr ""
 
 #, c-format

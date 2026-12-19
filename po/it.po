@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cherrytree\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-19 10:20+0000\n"
 "PO-Revision-Date: 2026-06-11 16:09+0100\n"
 "Last-Translator: Vincenzo Reale <smart2128vr@gmail.com>\n"
 "Language-Team: Italian <kde-i18n-it@kde.org>\n"
@@ -171,6 +171,15 @@ msgstr "La radice dell'albero"
 msgid "The Selected Node"
 msgstr "Il nodo selezionato"
 
+msgid "Automatic"
+msgstr "Automatico"
+
+msgid "Select Text Encoding (applies to all imported files)"
+msgstr "Seleziona la codifica del testo (si applica a tutti i file importati)"
+
+msgid "Encoding"
+msgstr "Codifica"
+
 msgid "Rename"
 msgstr "Rinomina"
 
@@ -250,10 +259,13 @@ msgid "This Feature is Not Available in Automatic Syntax Highlighting Nodes."
 msgstr "Non disponibile nei nodi con evidenziazione automatica della sintassi."
 
 msgid "No Table is Selected."
-msgstr "Nessun testo selezionato."
+msgstr "Nessuna tabella selezionata."
 
 msgid "No CodeBox is Selected."
-msgstr "Nessun nodo è selezionato."
+msgstr "Nessun blocco di codice selezionato."
+
+msgid "The Source Tree Node is No Longer Available."
+msgstr "Il nodo dell'albero di origine non è più disponibile."
 
 msgid "New Child Node Properties"
 msgstr "Proprietà del nuovo nodo figlio"
@@ -275,17 +287,30 @@ msgstr ""
 msgid "Are you sure to <b>Delete the node '%s'?</b>"
 msgstr "Sei sicuro di voler <b>eliminare il nodo '%s'?</b>"
 
+#, c-format
+msgid "Are you sure to <b>Delete %s selected nodes?</b>"
+msgstr "Vuoi davvero eliminare <b>%s nodi selezionati?</b>"
+
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "Il nodo <b>ha figli che saranno eliminati!</b>"
+
+msgid "Selected nodes with children will be deleted too."
+msgstr "Anche i figli dei nodi selezionati verranno eliminati."
 
 msgid "Select the New Parent"
 msgstr "Seleziona il nuovo padre"
 
-msgid "The new parent can't be the very node to move!"
-msgstr "Il nuovo padre non può essere lo stesso nodo da spostare!"
-
 msgid "The new chosen parent is still the old parent!"
 msgstr "Il nuovo padre scelto è ancora il vecchio padre!"
+
+msgid "The new parent can't be one of the nodes to move."
+msgstr "Il nuovo padre non può essere uno dei nodi da spostare."
+
+msgid "The new parent can't be a descendant of a node to move."
+msgstr "Il nuovo padre non può essere un discendente di un nodo da spostare."
+
+msgid "The new parent can't be the very node to move!"
+msgstr "Il nuovo padre non può essere lo stesso nodo da spostare!"
 
 msgid "The new parent can't be one of his children!"
 msgstr "Il nuovo padre non può essere uno dei suoi figli!"
@@ -293,6 +318,9 @@ msgstr "Il nuovo padre non può essere uno dei suoi figli!"
 #, c-format
 msgid "%s Nodes Properties Changed"
 msgstr "%s proprietà di nodo cambiate"
+
+msgid "Multiple selected nodes must have the same parent."
+msgstr "I nodi selezionati devono avere lo stesso padre."
 
 msgid ""
 "The Number of Last Visited Nodes on Node Name Header is already at the "
@@ -356,6 +384,15 @@ msgstr "Crea una nuova finestra"
 msgid "Run in secondary session, independent from main session"
 msgstr ""
 "Esegui nella sessione secondaria, indipendente dalla sessione principale"
+
+msgid "Failed to decode clipboard text."
+msgstr "Impossibile decodificare il testo dagli appunti."
+
+msgid "Failed to decode clipboard HTML."
+msgstr "Impossibile decodificare il contenuto HTML dagli appunti."
+
+msgid "Failed to decode clipboard links."
+msgstr "Impossibile decodificare i collegamenti dagli appunti."
 
 msgid "Execute Code"
 msgstr "Esegui codice"
@@ -974,6 +1011,15 @@ msgstr "Il modello '%s' non è stato trovato"
 msgid "Bold"
 msgstr "Grassetto"
 
+msgid "Italic"
+msgstr "Corsivo"
+
+msgid "Underline"
+msgstr "Sottolineato"
+
+msgid "Strikethrough"
+msgstr "Barrato"
+
 msgid "Use Selected Color"
 msgstr "Utilizza il colore selezionato"
 
@@ -1013,11 +1059,11 @@ msgstr "Scegli etichetta esistente"
 msgid "Tag Name"
 msgstr "Nome etichetta"
 
-msgid "Select Node Icon"
-msgstr "Seleziona icona del nodo"
-
 msgid "Pick a Color"
 msgstr "Scegli un colore"
+
+msgid "Select Node Icon"
+msgstr "Seleziona icona del nodo"
 
 msgid "Involved Nodes"
 msgstr "Nodi coinvolti"
@@ -1025,8 +1071,14 @@ msgstr "Nodi coinvolti"
 msgid "Selected Text Only"
 msgstr "Solo il testo selezionato"
 
+msgid "Selected Nodes Only"
+msgstr "Solo nodi selezionati"
+
 msgid "Selected Node Only"
 msgstr "Solo il nodo selezionato"
+
+msgid "Selected Nodes and Subnodes"
+msgstr "Nodi selezionati e sottonodi"
 
 msgid "Selected Node and Subnodes"
 msgstr "Il nodo selezionato e i suoi sottonodi"
@@ -1045,6 +1097,15 @@ msgstr "Nuovo nodo in una nuova pagina"
 
 msgid "Single File"
 msgstr "File singolo"
+
+msgid "Subnodes in Subfolders"
+msgstr "Sottonodi in sottocartelle"
+
+msgid "Exclude Node ID from File Names"
+msgstr "Escludi l'ID del nodo dai nomi dei file"
+
+msgid "Include Empty Parent Nodes"
+msgstr "Includi i nodi padre vuoti"
 
 msgid "Index"
 msgstr "Indice"
@@ -1087,6 +1148,10 @@ msgid "Downloading"
 msgstr "Scaricamento"
 
 #, c-format
+msgid "Failed to decode the text file '%s'. Try another encoding."
+msgstr "Impossibile decodificare il file di testo '%s'. Prova un'altra codifica."
+
+#, c-format
 msgid "The Path %s does Not Exist"
 msgstr "Il percorso %s non esiste"
 
@@ -1126,9 +1191,6 @@ msgid ""
 msgstr ""
 "Nessuna copia del nodo precedente è stata eseguita durante questa sessione o "
 "l'albero di origine non è più disponibile."
-
-msgid "The Source Tree Node is No Longer Available."
-msgstr "Il nodo dell'albero di origine non è più disponibile."
 
 msgid "Show Menubar:"
 msgstr "Mostra la barra dei menu:"
@@ -1171,6 +1233,16 @@ msgstr "Impossibile salvare: \"%s\" è in sola lettura"
 msgid "The Document was Reloaded After External Update to CT* File."
 msgstr ""
 "Il documento è stato ricaricato dopo un aggiornamento esterno al file CT*."
+
+msgid "Previous"
+msgstr "Precedente"
+
+msgid "Next"
+msgstr "Successivo"
+
+#, c-format
+msgid "Showing selected nodes %s-%s of %s"
+msgstr "Visualizzazione dei nodi selezionati %s-%s di %s"
 
 msgid "Copy Selection or All"
 msgstr "Copia selezione o tutto"
@@ -1910,7 +1982,7 @@ msgid "Enable/Disable _Spell Check"
 msgstr "Abilita/Disabilita controllo _ortografico"
 
 msgid "Toggle Enable/Disable Spell Check"
-msgstr "Abilitata/Disabilitata il controllo ortografico"
+msgstr "Attiva/disattiva il controllo ortografico"
 
 msgid "Enable/Disable _VIM Mode"
 msgstr "Abilita/Disabilita modalità _VIM"
@@ -2670,7 +2742,7 @@ msgid "Copy the Selected Link"
 msgstr "Copia il collegamento selezionato"
 
 msgid "Dismiss the Selected Link"
-msgstr "Annulla il collegamento selezionato"
+msgstr "Rimuovi la formattazione del collegamento selezionato"
 
 msgid "_Delete Link"
 msgstr "_Elimina collegamento"
@@ -2972,12 +3044,6 @@ msgstr "Abilita sostituzione automatica Markdown (sperimentale)"
 msgid "Scale"
 msgstr "Scala"
 
-msgid "Italic"
-msgstr "Corsivo"
-
-msgid "Underline"
-msgstr "Sottolineato"
-
 msgid "Text Color Foreground"
 msgstr "Colore del testo"
 
@@ -3167,6 +3233,9 @@ msgstr "Sposta il fuoco sul testo al clic del mouse"
 msgid "Expand Node at Mouse Click"
 msgstr "Espandi nodo al clic del mouse"
 
+msgid "Show Node Titles in Multi-Node Selection"
+msgstr "Mostra i titoli dei nodi nella selezione multinode"
+
 #, c-format
 msgid "'%s' is Not a Valid Archive"
 msgstr "'%s' non è un archivio valido"
@@ -3241,4 +3310,3 @@ msgstr "Documento di Leo"
 
 msgid "Are you sure to Reset to Default?"
 msgstr "Sei sicuro di voler ripristinare i valori predefiniti?"
-

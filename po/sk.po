@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-19 10:20+0000\n"
 "PO-Revision-Date: 2026-05-17 19:20+0200\n"
 "Last-Translator: Michal Fusaty <fusaty@proton.me>\n"
 "Language-Team: Slovak\n"
@@ -176,6 +176,15 @@ msgstr "Koreň stromu"
 msgid "The Selected Node"
 msgstr "Vybraný uzol"
 
+msgid "Automatic"
+msgstr "Automaticky"
+
+msgid "Select Text Encoding (applies to all imported files)"
+msgstr "Vybrať kódovanie textu (platí pre všetky importované súbory)"
+
+msgid "Encoding"
+msgstr "Kódovanie"
+
 msgid "Rename"
 msgstr "Premenovať"
 
@@ -261,6 +270,9 @@ msgstr "Nie je vybraná žiadna tabuľka."
 msgid "No CodeBox is Selected."
 msgstr "Nie je vybrané žiadne pole s kódom."
 
+msgid "The Source Tree Node is No Longer Available."
+msgstr "Uzol zdrojového stromu už nie je k dispozícii."
+
 msgid "New Child Node Properties"
 msgstr "Vlastnosti nového podriadeného uzla"
 
@@ -281,17 +293,29 @@ msgstr ""
 msgid "Are you sure to <b>Delete the node '%s'?</b>"
 msgstr "Určite chcete <b>odstrániť uzol '%s'?</b>"
 
+msgid "Are you sure to <b>Delete %s selected nodes?</b>"
+msgstr "Naozaj chcete <b>odstrániť %s vybraných uzlov?</b>"
+
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "Uzol <b>má podriadené uzly, ktoré budú tiež odstránené!</b>"
+
+msgid "Selected nodes with children will be deleted too."
+msgstr "Podriadené uzly vybraných uzlov budú tiež odstránené."
 
 msgid "Select the New Parent"
 msgstr "Vybrať nový nadradený uzol"
 
-msgid "The new parent can't be the very node to move!"
-msgstr "Nový nadradený uzol nemôže byť ten samotný uzol, ktorý sa má presunúť!"
-
 msgid "The new chosen parent is still the old parent!"
 msgstr "Nový vybraný nadradený uzol je opäť starý nadradený uzol!"
+
+msgid "The new parent can't be one of the nodes to move."
+msgstr "Nový nadradený uzol nemôže byť jedným z presúvaných uzlov."
+
+msgid "The new parent can't be a descendant of a node to move."
+msgstr "Nový nadradený uzol nemôže byť podradeným uzlom presúvaného uzla."
+
+msgid "The new parent can't be the very node to move!"
+msgstr "Nový nadradený uzol nemôže byť ten samotný uzol, ktorý sa má presunúť!"
 
 msgid "The new parent can't be one of his children!"
 msgstr "Nový rodič nemôže byť jedným z jeho detí!"
@@ -299,6 +323,9 @@ msgstr "Nový rodič nemôže byť jedným z jeho detí!"
 #, c-format
 msgid "%s Nodes Properties Changed"
 msgstr "%s Zmenené vlastnosti uzlov"
+
+msgid "Multiple selected nodes must have the same parent."
+msgstr "Všetky vybrané uzly musia mať rovnaký nadradený uzol."
 
 msgid ""
 "The Number of Last Visited Nodes on Node Name Header is already at the "
@@ -361,6 +388,15 @@ msgstr "Vytvoriť nové okno"
 
 msgid "Run in secondary session, independent from main session"
 msgstr "Spustiť v sekundárnej relácii, nezávisle od hlavnej relácie"
+
+msgid "Failed to decode clipboard text."
+msgstr "Nepodarilo sa dekódovať text zo schránky."
+
+msgid "Failed to decode clipboard HTML."
+msgstr "Nepodarilo sa dekódovať HTML zo schránky."
+
+msgid "Failed to decode clipboard links."
+msgstr "Nepodarilo sa dekódovať odkazy zo schránky."
 
 msgid "Execute Code"
 msgstr "Spustiť kód"
@@ -973,6 +1009,15 @@ msgstr "Výraz '%s' nebol nájdený"
 msgid "Bold"
 msgstr "Tučné"
 
+msgid "Italic"
+msgstr "Kurzíva"
+
+msgid "Underline"
+msgstr "Podčiarknutie"
+
+msgid "Strikethrough"
+msgstr "Prečiarknutie"
+
 msgid "Use Selected Color"
 msgstr "Použiť vybranú farbu"
 
@@ -1012,11 +1057,11 @@ msgstr "Vybrať existujúcu značku"
 msgid "Tag Name"
 msgstr "Názov značky"
 
-msgid "Select Node Icon"
-msgstr "Vybrať ikonku uzla"
-
 msgid "Pick a Color"
 msgstr "Vybrať farbu"
+
+msgid "Select Node Icon"
+msgstr "Vybrať ikonku uzla"
 
 msgid "Involved Nodes"
 msgstr "Zapojené uzly"
@@ -1024,8 +1069,14 @@ msgstr "Zapojené uzly"
 msgid "Selected Text Only"
 msgstr "Len vybraný text"
 
+msgid "Selected Nodes Only"
+msgstr "Iba vybrané uzly"
+
 msgid "Selected Node Only"
 msgstr "Len vybraný uzol"
+
+msgid "Selected Nodes and Subnodes"
+msgstr "Vybrané uzly a poduzly"
 
 msgid "Selected Node and Subnodes"
 msgstr "Vybraný uzol a poduzly"
@@ -1044,6 +1095,15 @@ msgstr "Nový uzol na novej stránke"
 
 msgid "Single File"
 msgstr "Jeden súbor"
+
+msgid "Subnodes in Subfolders"
+msgstr "Poduzly v podpriečinkoch"
+
+msgid "Exclude Node ID from File Names"
+msgstr "Vynechať ID uzla z názvov súborov"
+
+msgid "Include Empty Parent Nodes"
+msgstr "Zahrnúť prázdne nadradené uzly"
 
 msgid "Index"
 msgstr "Index"
@@ -1087,6 +1147,10 @@ msgid "Downloading"
 msgstr "Sťahovanie"
 
 #, c-format
+msgid "Failed to decode the text file '%s'. Try another encoding."
+msgstr "Nepodarilo sa dekódovať textový súbor '%s'. Skúste iné kódovanie."
+
+#, c-format
 msgid "The Path %s does Not Exist"
 msgstr "Cesta %s neexistuje"
 
@@ -1126,9 +1190,6 @@ msgid ""
 msgstr ""
 "Počas tejto relácie nebola vykonaná žiadna predchádzajúca kópia uzla alebo "
 "zdrojový strom už nie je k dispozícii."
-
-msgid "The Source Tree Node is No Longer Available."
-msgstr "Uzol zdrojového stromu už nie je k dispozícii."
 
 msgid "Show Menubar:"
 msgstr "Zobraziť panel s ponukami:"
@@ -1170,6 +1231,16 @@ msgstr "Uloženie nie je možné: „%s“ je len na čítanie"
 
 msgid "The Document was Reloaded After External Update to CT* File."
 msgstr "Dokument bol opäť nahraný po externej aktualizácii súboru CT*."
+
+msgid "Previous"
+msgstr "Predchádzajúci"
+
+msgid "Next"
+msgstr "Nasledujúci"
+
+#, c-format
+msgid "Showing selected nodes %s-%s of %s"
+msgstr "Zobrazujú sa vybrané uzly %s-%s z %s"
 
 msgid "Copy Selection or All"
 msgstr "Kopírovať výber, alebo všetko"
@@ -1448,7 +1519,7 @@ msgid "_Upper Case of Selection/Word"
 msgstr "Veľké písmená výberu/slova"
 
 msgid "Upper the Case of the Selection/the Underlying Word"
-msgstr "Zvetšiť veľkosť výberu/podkladového slova"
+msgstr "Previesť výber/podkladové slovo na veľké písmená"
 
 msgid "_Toggle Case of Selection/Word"
 msgstr "Prepnúť veľkosť výberu-slova"
@@ -2654,7 +2725,7 @@ msgid "Copy the Selected Link"
 msgstr "Kopírovať označený odkaz"
 
 msgid "Dismiss the Selected Link"
-msgstr "Odmietnuť vybraný odkaz"
+msgstr "Odstrániť formátovanie vybraného odkazu"
 
 msgid "_Delete Link"
 msgstr "Odstrániť odkaz"
@@ -2951,12 +3022,6 @@ msgstr "Povoliť automatické nahradenie Markdown (experimentálne)"
 msgid "Scale"
 msgstr "Stupnica"
 
-msgid "Italic"
-msgstr "Kurzíva"
-
-msgid "Underline"
-msgstr "Podčiarknutie"
-
 msgid "Text Color Foreground"
 msgstr "Farba písma"
 
@@ -3145,6 +3210,9 @@ msgstr "Presunúť zaostrenie na text pri kliknutí myšou"
 
 msgid "Expand Node at Mouse Click"
 msgstr "Rozbaliť uzol pri kliknutí myšou"
+
+msgid "Show Node Titles in Multi-Node Selection"
+msgstr "Zobraziť názvy uzlov pri výbere viacerých uzlov"
 
 #, c-format
 msgid "'%s' is Not a Valid Archive"

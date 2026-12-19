@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: svn_cherrytree 0.12\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-19 10:20+0000\n"
 "PO-Revision-Date: 2026-08-22 08:45+0200\n"
 "Last-Translator: Pavel Fric <pavelfric@seznam.cz>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
@@ -176,6 +176,15 @@ msgstr "Kořen stromu"
 msgid "The Selected Node"
 msgstr "Vybraný uzel"
 
+msgid "Automatic"
+msgstr "Automaticky"
+
+msgid "Select Text Encoding (applies to all imported files)"
+msgstr "Vybrat kódování textu (platí pro všechny importované soubory)"
+
+msgid "Encoding"
+msgstr "Kódování"
+
 msgid "Rename"
 msgstr "Přejmenovat"
 
@@ -260,6 +269,9 @@ msgstr "Není vybrána žádná tabulka."
 msgid "No CodeBox is Selected."
 msgstr "Není vybráno žádné pole s kódem."
 
+msgid "The Source Tree Node is No Longer Available."
+msgstr "Uzel zdrojového stromu již není dostupný."
+
 msgid "New Child Node Properties"
 msgstr "Vlastnosti nového podřízeného uzlu"
 
@@ -280,17 +292,30 @@ msgstr ""
 msgid "Are you sure to <b>Delete the node '%s'?</b>"
 msgstr "Opravdu chcete <b>smazat uzel '%s'?</b>"
 
+#, c-format
+msgid "Are you sure to <b>Delete %s selected nodes?</b>"
+msgstr "Opravdu chcete <b>smazat %s vybraných uzlů?</b>"
+
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "Uzel má <b>podřízené uzly, které budou rovněž smazány!</b>"
+
+msgid "Selected nodes with children will be deleted too."
+msgstr "Podřízené uzly vybraných uzlů budou také smazány."
 
 msgid "Select the New Parent"
 msgstr "Vybrat nový nadřízený uzel"
 
-msgid "The new parent can't be the very node to move!"
-msgstr "Nový nadřízený uzel nemůže být vlastní uzel k přesunu!"
-
 msgid "The new chosen parent is still the old parent!"
 msgstr "Nový vybraný nadřízený uzel je opět ten starý nadřízený uzel!"
+
+msgid "The new parent can't be one of the nodes to move."
+msgstr "Nový nadřazený uzel nemůže být jedním z uzlů určených k přesunutí."
+
+msgid "The new parent can't be a descendant of a node to move."
+msgstr "Nový nadřazený uzel nemůže být potomkem uzlu určeného k přesunutí."
+
+msgid "The new parent can't be the very node to move!"
+msgstr "Nový nadřízený uzel nemůže být vlastní uzel k přesunu!"
 
 msgid "The new parent can't be one of his children!"
 msgstr "Nový nadřízený uzel nemůže být jedním z podřízených uzlů!"
@@ -298,6 +323,9 @@ msgstr "Nový nadřízený uzel nemůže být jedním z podřízených uzlů!"
 #, c-format
 msgid "%s Nodes Properties Changed"
 msgstr "%s Vlastností uzlu změněno"
+
+msgid "Multiple selected nodes must have the same parent."
+msgstr "Více vybraných uzlů musí mít stejný nadřazený uzel."
 
 msgid ""
 "The Number of Last Visited Nodes on Node Name Header is already at the "
@@ -360,6 +388,15 @@ msgstr "Vytvořit nové okno"
 
 msgid "Run in secondary session, independent from main session"
 msgstr "Spustit v druhotném sezení, nezávisle na hlavním sezení"
+
+msgid "Failed to decode clipboard text."
+msgstr "Text ze schránky se nepodařilo dekódovat."
+
+msgid "Failed to decode clipboard HTML."
+msgstr "HTML ze schránky se nepodařilo dekódovat."
+
+msgid "Failed to decode clipboard links."
+msgstr "Odkazy ze schránky se nepodařilo dekódovat."
 
 msgid "Execute Code"
 msgstr "Provést kód"
@@ -970,6 +1007,15 @@ msgstr "Hledaný pojem '%s' nenalezen"
 msgid "Bold"
 msgstr "Tučné"
 
+msgid "Italic"
+msgstr "Kurzíva"
+
+msgid "Underline"
+msgstr "Podtržení"
+
+msgid "Strikethrough"
+msgstr "Přeškrtnutí"
+
 msgid "Use Selected Color"
 msgstr "Použít vybranou barvu"
 
@@ -1009,11 +1055,11 @@ msgstr "Vybrat stávající značku"
 msgid "Tag Name"
 msgstr "Název značky"
 
-msgid "Select Node Icon"
-msgstr "Vybrat ikonu uzlu"
-
 msgid "Pick a Color"
 msgstr "Vybrat barvu"
+
+msgid "Select Node Icon"
+msgstr "Vybrat ikonu uzlu"
 
 msgid "Involved Nodes"
 msgstr "Související uzly"
@@ -1021,8 +1067,14 @@ msgstr "Související uzly"
 msgid "Selected Text Only"
 msgstr "Pouze vybraný text"
 
+msgid "Selected Nodes Only"
+msgstr "Pouze vybrané uzly"
+
 msgid "Selected Node Only"
 msgstr "Pouze vybraný uzel"
+
+msgid "Selected Nodes and Subnodes"
+msgstr "Vybrané uzly a podřízené uzly"
 
 msgid "Selected Node and Subnodes"
 msgstr "Vybraný uzel a podřízené uzly"
@@ -1041,6 +1093,15 @@ msgstr "Nový uzel na nové straně"
 
 msgid "Single File"
 msgstr "Jeden soubor"
+
+msgid "Subnodes in Subfolders"
+msgstr "Poduzly v podsložkách"
+
+msgid "Exclude Node ID from File Names"
+msgstr "Vyloučit ID uzlu z názvů souborů"
+
+msgid "Include Empty Parent Nodes"
+msgstr "Zahrnout prázdné nadřazené uzly"
 
 msgid "Index"
 msgstr "Rejstřík"
@@ -1083,6 +1144,10 @@ msgid "Downloading"
 msgstr "Stažení"
 
 #, c-format
+msgid "Failed to decode the text file '%s'. Try another encoding."
+msgstr "Textový soubor '%s' se nepodařilo dekódovat. Zkuste jiné kódování."
+
+#, c-format
 msgid "The Path %s does Not Exist"
 msgstr "Cesta %s neexistuje"
 
@@ -1122,9 +1187,6 @@ msgid ""
 msgstr ""
 "Během tohoto sezení nebylo ještě provedeno žádné kopírování předchozího uzlu "
 "nebo již není zdrojový strom dostupný."
-
-msgid "The Source Tree Node is No Longer Available."
-msgstr "Uzel zdrojového stromu již není dostupný."
 
 msgid "Show Menubar:"
 msgstr "Ukázat nabídkový řádek:"
@@ -1166,6 +1228,16 @@ msgstr "Nelze uložit: \"%s\" je pouze pro čtení"
 
 msgid "The Document was Reloaded After External Update to CT* File."
 msgstr "Dokument byl nahrán znovu po vnější aktualizaci na soubor CT*."
+
+msgid "Previous"
+msgstr "Předchozí"
+
+msgid "Next"
+msgstr "Další"
+
+#, c-format
+msgid "Showing selected nodes %s-%s of %s"
+msgstr "Zobrazeno vybraných uzlů %s-%s z %s"
 
 msgid "Copy Selection or All"
 msgstr "Kopírovat výběr nebo vše"
@@ -2655,7 +2727,7 @@ msgid "Copy the Selected Link"
 msgstr "Kopírovat vybraný odkaz"
 
 msgid "Dismiss the Selected Link"
-msgstr "Odmítnout vybraný odkaz"
+msgstr "Odstranit formátování vybraného odkazu, zachovat text"
 
 msgid "_Delete Link"
 msgstr "_Smazat odkaz"
@@ -2952,12 +3024,6 @@ msgstr "Povolit automatické nahrazování Markdown (pokusné)"
 msgid "Scale"
 msgstr "Měřítko"
 
-msgid "Italic"
-msgstr "Kurzíva"
-
-msgid "Underline"
-msgstr "Podtržení"
-
 msgid "Text Color Foreground"
 msgstr "Barva písma"
 
@@ -3146,6 +3212,9 @@ msgstr "Přesunout zaměření na text při klepnutí myší"
 
 msgid "Expand Node at Mouse Click"
 msgstr "Rozbalit uzel při klepnutí myší"
+
+msgid "Show Node Titles in Multi-Node Selection"
+msgstr "Zobrazit názvy uzlů při výběru více uzlů"
 
 #, c-format
 msgid "'%s' is Not a Valid Archive"

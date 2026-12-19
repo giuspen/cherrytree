@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-19 10:20+0000\n"
 "PO-Revision-Date: 2024-09-22 09:09+0300\n"
 "Last-Translator: zygis <zygimantus@gmail.com>\n"
 "Language-Team: Lithuanian\n"
@@ -174,6 +174,15 @@ msgstr "Medžio šaknis"
 msgid "The Selected Node"
 msgstr "Pasirinktas užrašas"
 
+msgid "Automatic"
+msgstr "Automatinis"
+
+msgid "Select Text Encoding (applies to all imported files)"
+msgstr "Pasirinkti teksto koduotę (taikoma visiems importuotiems failams)"
+
+msgid "Encoding"
+msgstr "Koduotė"
+
 msgid "Rename"
 msgstr "Pervadinti"
 
@@ -258,6 +267,9 @@ msgstr "Nepasirinkta lentelė."
 msgid "No CodeBox is Selected."
 msgstr "Nepasirinktas kodo laukelis."
 
+msgid "The Source Tree Node is No Longer Available."
+msgstr "Šaltinio medžio užrašas nebepasiekiamas."
+
 msgid "New Child Node Properties"
 msgstr "Naujo vaiko savybės"
 
@@ -278,17 +290,30 @@ msgstr ""
 msgid "Are you sure to <b>Delete the node '%s'?</b>"
 msgstr "Ar tikrai norite <b>ištrinti užrašą '%s'?</b>"
 
+#, c-format
+msgid "Are you sure to <b>Delete %s selected nodes?</b>"
+msgstr "Ar tikrai norite ištrinti <b>%s pasirinktus užrašus?</b>"
+
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "Užrašas <b> turi vaikų, jie taip pat bus ištrinti!</b>"
+
+msgid "Selected nodes with children will be deleted too."
+msgstr "Pasirinktų užrašų vaikai taip pat bus ištrinti."
 
 msgid "Select the New Parent"
 msgstr "Pasirinkti naują tėvą"
 
-msgid "The new parent can't be the very node to move!"
-msgstr "Naujas tėvas negali būti tas pats užrašas!"
-
 msgid "The new chosen parent is still the old parent!"
 msgstr "Naujas pasirinktas tėvas yra tas pats kaip ir senasis!"
+
+msgid "The new parent can't be one of the nodes to move."
+msgstr "Naujas tėvas negali būti vienas iš perkeliamų užrašų."
+
+msgid "The new parent can't be a descendant of a node to move."
+msgstr "Naujas tėvas negali būti perkeliamo užrašo palikuonis."
+
+msgid "The new parent can't be the very node to move!"
+msgstr "Naujas tėvas negali būti tas pats užrašas!"
 
 msgid "The new parent can't be one of his children!"
 msgstr "Naujas tėvas negali būti vienas iš jo vaikų!"
@@ -296,6 +321,9 @@ msgstr "Naujas tėvas negali būti vienas iš jo vaikų!"
 #, c-format
 msgid "%s Nodes Properties Changed"
 msgstr "Užrašo %s savybės pasikeitė"
+
+msgid "Multiple selected nodes must have the same parent."
+msgstr "Visi pasirinkti užrašai turi turėti vieną tėvą."
 
 msgid ""
 "The Number of Last Visited Nodes on Node Name Header is already at the "
@@ -358,6 +386,15 @@ msgstr "Sukurti naują langą"
 
 msgid "Run in secondary session, independent from main session"
 msgstr "Paleisti antrą sesiją, nepriklausomą nuo pagrindinės sesijos"
+
+msgid "Failed to decode clipboard text."
+msgstr "Nepavyko iškoduoti iškarpinės teksto."
+
+msgid "Failed to decode clipboard HTML."
+msgstr "Nepavyko iškoduoti iškarpinės HTML turinio."
+
+msgid "Failed to decode clipboard links."
+msgstr "Nepavyko iškoduoti iškarpinės nuorodų."
 
 msgid "Execute Code"
 msgstr "Vykdyti kodą"
@@ -963,6 +1000,15 @@ msgstr "Šablonas '%s' nerastas"
 msgid "Bold"
 msgstr "Pastorinti"
 
+msgid "Italic"
+msgstr "Pasvirusiai"
+
+msgid "Underline"
+msgstr "Pabraukti"
+
+msgid "Strikethrough"
+msgstr "Perbrauktas"
+
 msgid "Use Selected Color"
 msgstr "Naudoti pasirinktą spalvą"
 
@@ -1002,11 +1048,11 @@ msgstr "Pasirinkite esamą etiketę"
 msgid "Tag Name"
 msgstr "Etiketės pavadinimas"
 
-msgid "Select Node Icon"
-msgstr "Pasirinkti užrašo ikoną"
-
 msgid "Pick a Color"
 msgstr "Pasirink spalvą"
+
+msgid "Select Node Icon"
+msgstr "Pasirinkti užrašo ikoną"
 
 msgid "Involved Nodes"
 msgstr "Įtraukti užrašai"
@@ -1014,8 +1060,14 @@ msgstr "Įtraukti užrašai"
 msgid "Selected Text Only"
 msgstr "Tik pasirinktas tekstas"
 
+msgid "Selected Nodes Only"
+msgstr "Tik pasirinkti užrašai"
+
 msgid "Selected Node Only"
 msgstr "Tik pasirinktam užrašui"
+
+msgid "Selected Nodes and Subnodes"
+msgstr "Pasirinkti užrašai ir jų vaikai"
 
 msgid "Selected Node and Subnodes"
 msgstr "Pasirinktas užrašas ir jo vaikai"
@@ -1034,6 +1086,15 @@ msgstr "Naujas užrašas naujame lape"
 
 msgid "Single File"
 msgstr "Vienas failas"
+
+msgid "Subnodes in Subfolders"
+msgstr "Vaikai poaplankiuose"
+
+msgid "Exclude Node ID from File Names"
+msgstr "Neįtraukti užrašo ID į failų pavadinimus"
+
+msgid "Include Empty Parent Nodes"
+msgstr "Įtraukti tuščius tėvinius užrašus"
 
 msgid "Index"
 msgstr "Indeksas"
@@ -1073,6 +1134,10 @@ msgstr "Negalima pasiekti 'dvipng' vykdomojo failo"
 
 msgid "Downloading"
 msgstr "Siunčiama"
+
+#, c-format
+msgid "Failed to decode the text file '%s'. Try another encoding."
+msgstr "Nepavyko iškoduoti teksto failo '%s'. Bandykite kitą koduotę."
 
 #, c-format
 msgid "The Path %s does Not Exist"
@@ -1115,9 +1180,6 @@ msgstr ""
 "Joks užrašo kopijavimas nebuvo atliktas per šią sesiją arba šaltinis "
 "nebeegzistuoja."
 
-msgid "The Source Tree Node is No Longer Available."
-msgstr "Šaltinis daugiau nebeegzistuoja."
-
 msgid "Show Menubar:"
 msgstr "Rodyti meniu juostą:"
 
@@ -1158,6 +1220,16 @@ msgstr "Nepavyko išsaugoti: \"%s\" yra tik skaitymas"
 
 msgid "The Document was Reloaded After External Update to CT* File."
 msgstr "Dokumentas buvo perkrautas po išorinio atnaujinimo į CT* failą."
+
+msgid "Previous"
+msgstr "Ankstesnis"
+
+msgid "Next"
+msgstr "Kitas"
+
+#, c-format
+msgid "Showing selected nodes %s-%s of %s"
+msgstr "Rodomi pasirinkti užrašai %s-%s iš %s"
 
 msgid "Copy Selection or All"
 msgstr "Kopijuoti pasirinktą arba viską"
@@ -1736,7 +1808,7 @@ msgid "Text C_olor Background"
 msgstr "Teksto fono spalva"
 
 msgid "Change the Color of the Selected Text Background"
-msgstr "Keisti pažymėto teksto šrifto spalvą"
+msgstr "Keisti pažymėto teksto fono spalvą"
 
 msgid "Toggle _Bold Property"
 msgstr "Keisti paryškinimą"
@@ -2655,7 +2727,7 @@ msgid "Copy the Selected Link"
 msgstr "Kopijuoti pasirinktą nuorodą"
 
 msgid "Dismiss the Selected Link"
-msgstr "Pašalinti pasirinktą nuorodą"
+msgstr "Atšaukti pasirinktą nuorodos formatavimą"
 
 msgid "_Delete Link"
 msgstr "Ištrinti nuorodą"
@@ -2951,12 +3023,6 @@ msgstr "Įgalinti sumaniųjų Markdown pakeitimą (eksperimentalus)"
 msgid "Scale"
 msgstr "Dydis"
 
-msgid "Italic"
-msgstr "Pasvirusiai"
-
-msgid "Underline"
-msgstr "Pabraukti"
-
 msgid "Text Color Foreground"
 msgstr "Teksto spalva"
 
@@ -3145,6 +3211,9 @@ msgstr "Perkelti fokusavimą į tekstą pelės paspaudimu"
 
 msgid "Expand Node at Mouse Click"
 msgstr "Išskleisti užrašą paspaudus pele"
+
+msgid "Show Node Titles in Multi-Node Selection"
+msgstr "Rodyti užrašų pavadinimus kelių užrašų atrankos vaizde"
 
 #, c-format
 msgid "'%s' is Not a Valid Archive"

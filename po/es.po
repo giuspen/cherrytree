@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 0.9.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-19 10:20+0000\n"
 "PO-Revision-Date: 2026-05-12 09:33+1000\n"
 "Last-Translator: User Fav <userfav.post@gmail.com>\n"
 "Language-Team: Spanish <>\n"
@@ -132,7 +132,7 @@ msgid "Link Name"
 msgstr "Nombre del enlace"
 
 msgid "The Cursor is Not into a Paragraph."
-msgstr "El cursor del ratón no está en un párrafo."
+msgstr "El cursor no está dentro de un párrafo."
 
 msgid "Insert/Edit Link"
 msgstr "Insertar/Editar enlace"
@@ -173,6 +173,15 @@ msgstr "La raíz del árbol"
 
 msgid "The Selected Node"
 msgstr "El nodo seleccionado"
+
+msgid "Automatic"
+msgstr "Automático"
+
+msgid "Select Text Encoding (applies to all imported files)"
+msgstr "Seleccionar codificación del texto (se aplica a todos los archivos importados)"
+
+msgid "Encoding"
+msgstr "Codificación"
 
 msgid "Rename"
 msgstr "Renombrar"
@@ -261,6 +270,9 @@ msgstr "No hay texto seleccionado."
 msgid "No CodeBox is Selected."
 msgstr "No hay ninguna caja de código seleccionada."
 
+msgid "The Source Tree Node is No Longer Available."
+msgstr "El nodo del árbol de origen ya no está disponible."
+
 msgid "New Child Node Properties"
 msgstr "Propiedades del nuevo nodo hijo"
 
@@ -281,17 +293,30 @@ msgstr ""
 msgid "Are you sure to <b>Delete the node '%s'?</b>"
 msgstr "¿Seguro que quieres <b>eliminar el nodo '%s'?</b>"
 
+#, c-format
+msgid "Are you sure to <b>Delete %s selected nodes?</b>"
+msgstr "¿Seguro que quieres <b>eliminar %s nodos seleccionados?</b>"
+
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "¡El nodo <b>tiene hijos, estos también serán eliminados!</b>"
+
+msgid "Selected nodes with children will be deleted too."
+msgstr "Los subnodos de los nodos seleccionados también serán eliminados."
 
 msgid "Select the New Parent"
 msgstr "Seleccionar nuevo padre"
 
-msgid "The new parent can't be the very node to move!"
-msgstr "¡El nuevo padre no puede ser el mismo nodo que quieres mover!"
-
 msgid "The new chosen parent is still the old parent!"
 msgstr "¡El nuevo padre es el mismo que el padre anterior!"
+
+msgid "The new parent can't be one of the nodes to move."
+msgstr "El nuevo nodo padre no puede ser uno de los nodos que se van a mover."
+
+msgid "The new parent can't be a descendant of a node to move."
+msgstr "El nuevo nodo padre no puede ser descendiente de un nodo que se va a mover."
+
+msgid "The new parent can't be the very node to move!"
+msgstr "¡El nuevo padre no puede ser el mismo nodo que quieres mover!"
 
 msgid "The new parent can't be one of his children!"
 msgstr "¡El nuevo padre no puede ser uno de sus hijos!"
@@ -299,6 +324,9 @@ msgstr "¡El nuevo padre no puede ser uno de sus hijos!"
 #, c-format
 msgid "%s Nodes Properties Changed"
 msgstr "%s Propiedades de nodo cambiadas"
+
+msgid "Multiple selected nodes must have the same parent."
+msgstr "Varios nodos seleccionados deben tener el mismo nodo padre."
 
 msgid ""
 "The Number of Last Visited Nodes on Node Name Header is already at the "
@@ -362,6 +390,15 @@ msgstr "Crear una nueva ventana"
 
 msgid "Run in secondary session, independent from main session"
 msgstr "Correr en sesión secundaria, independiente de sesión principal"
+
+msgid "Failed to decode clipboard text."
+msgstr "No se pudo decodificar el texto del portapapeles."
+
+msgid "Failed to decode clipboard HTML."
+msgstr "No se pudo decodificar el HTML del portapapeles."
+
+msgid "Failed to decode clipboard links."
+msgstr "No se pudieron decodificar los enlaces del portapapeles."
 
 msgid "Execute Code"
 msgstr "Ejecutar código"
@@ -974,6 +1011,15 @@ msgstr "El patrón de búsqueda '%s' no ha sido hallado"
 msgid "Bold"
 msgstr "Negrita"
 
+msgid "Italic"
+msgstr "Cursiva"
+
+msgid "Underline"
+msgstr "Subrayado"
+
+msgid "Strikethrough"
+msgstr "Activar texto _tachado"
+
 msgid "Use Selected Color"
 msgstr "Usar el color seleccionado"
 
@@ -1013,11 +1059,11 @@ msgstr "Escoge una etiqueta existente"
 msgid "Tag Name"
 msgstr "Nombre de etiqueta"
 
-msgid "Select Node Icon"
-msgstr "Selecciona el ícono para el nodo"
-
 msgid "Pick a Color"
 msgstr "Escoge un color"
+
+msgid "Select Node Icon"
+msgstr "Selecciona el ícono para el nodo"
 
 msgid "Involved Nodes"
 msgstr "Nodos involucrados"
@@ -1025,8 +1071,14 @@ msgstr "Nodos involucrados"
 msgid "Selected Text Only"
 msgstr "Solo texto seleccionado"
 
+msgid "Selected Nodes Only"
+msgstr "Solo los nodos seleccionados"
+
 msgid "Selected Node Only"
 msgstr "Solo nodo seleccionado"
+
+msgid "Selected Nodes and Subnodes"
+msgstr "Nodos seleccionados y subnodos"
 
 msgid "Selected Node and Subnodes"
 msgstr "Solo Nodo y Subnodos Seleccionados"
@@ -1045,6 +1097,15 @@ msgstr "Nodo nuevo en página nueva"
 
 msgid "Single File"
 msgstr "Archivo único"
+
+msgid "Subnodes in Subfolders"
+msgstr "Subnodos en subcarpetas"
+
+msgid "Exclude Node ID from File Names"
+msgstr "Excluir el ID del nodo de los nombres de archivo"
+
+msgid "Include Empty Parent Nodes"
+msgstr "Incluir nodos padre vacíos"
 
 msgid "Index"
 msgstr "Índice"
@@ -1087,6 +1148,10 @@ msgid "Downloading"
 msgstr "Descargando"
 
 #, c-format
+msgid "Failed to decode the text file '%s'. Try another encoding."
+msgstr "No se pudo decodificar el archivo de texto '%s'. Prueba con otra codificación."
+
+#, c-format
 msgid "The Path %s does Not Exist"
 msgstr "El destino %s no Existe"
 
@@ -1126,9 +1191,6 @@ msgid ""
 msgstr ""
 "No hay previa Copia de Nodo durante ésta sesión o el Árbol requerido no está "
 "Disponible."
-
-msgid "The Source Tree Node is No Longer Available."
-msgstr "El Nodo Árbol requerido ya no está Disponible."
 
 msgid "Show Menubar:"
 msgstr "Mostrar barra de Menú:"
@@ -1173,6 +1235,16 @@ msgid "The Document was Reloaded After External Update to CT* File."
 msgstr ""
 "El documento ha sido recargado después de la actualización externa al "
 "archivo CT*."
+
+msgid "Previous"
+msgstr "Anterior"
+
+msgid "Next"
+msgstr "Siguiente"
+
+#, c-format
+msgid "Showing selected nodes %s-%s of %s"
+msgstr "Mostrando los nodos seleccionados %s-%s de %s"
 
 msgid "Copy Selection or All"
 msgstr "Copiar Selección o Todo"
@@ -1301,7 +1373,7 @@ msgid "Open Fo_lder..."
 msgstr "Abrir archivo."
 
 msgid "Open a CherryTree Folder"
-msgstr "Abrir Archivo de CherryTree"
+msgstr "Abrir una carpeta de CherryTree"
 
 msgid "_Save"
 msgstr "_Guardar"
@@ -2677,7 +2749,7 @@ msgid "Copy the Selected Link"
 msgstr "Copiar el enlace seleccionado"
 
 msgid "Dismiss the Selected Link"
-msgstr "Descartar el enlace seleccionad0"
+msgstr "Quitar el formato del enlace seleccionado"
 
 msgid "_Delete Link"
 msgstr "E_liminar enlace"
@@ -2975,12 +3047,6 @@ msgstr "Activar Reemplazo Automático de Markdown (Experimental)"
 msgid "Scale"
 msgstr "Escala"
 
-msgid "Italic"
-msgstr "Cursiva"
-
-msgid "Underline"
-msgstr "Subrayado"
-
 msgid "Text Color Foreground"
 msgstr "Color de primer plano de texto"
 
@@ -3169,6 +3235,9 @@ msgstr "Volver foco al texto al hacer clic"
 
 msgid "Expand Node at Mouse Click"
 msgstr "Expandir el nodo al hacer clic con el ratón"
+
+msgid "Show Node Titles in Multi-Node Selection"
+msgstr "Mostrar títulos de nodos en la selección múltiple"
 
 #, c-format
 msgid "'%s' is Not a Valid Archive"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-19 10:20+0000\n"
 "PO-Revision-Date: 2025-12-09 21:36+0300\n"
 "Last-Translator: Ferhat AYDIN <ferhataydin44@gmail.com>\n"
 "Language-Team: Turkish\n"
@@ -175,6 +175,15 @@ msgstr "Ağacın Kökü"
 msgid "The Selected Node"
 msgstr "Seçili Not"
 
+msgid "Automatic"
+msgstr "Otomatik"
+
+msgid "Select Text Encoding (applies to all imported files)"
+msgstr "Metin Kodlamasını Seç (tüm içe aktarılan dosyalara uygulanır)"
+
+msgid "Encoding"
+msgstr "Kodlama"
+
 msgid "Rename"
 msgstr "Yeniden Adlandır"
 
@@ -259,6 +268,9 @@ msgstr "Seçili Tablo Yok."
 msgid "No CodeBox is Selected."
 msgstr "Seçili Kod Kutusu Yok."
 
+msgid "The Source Tree Node is No Longer Available."
+msgstr "Kaynak Ağaç Düğümü Artık Kullanılamıyor."
+
 msgid "New Child Node Properties"
 msgstr "Yeni Alt Not Özellikleri"
 
@@ -279,17 +291,29 @@ msgstr ""
 msgid "Are you sure to <b>Delete the node '%s'?</b>"
 msgstr "'%s' notunu <b>silmek istediğinizden emin misiniz?</b>"
 
+msgid "Are you sure to <b>Delete %s selected nodes?</b>"
+msgstr "<b>%s seçili düğümü</b> silmek istediğinizden emin misiniz?"
+
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "Bu not, alt not(lar) içeriyor.<b>Tüm alt notlar da silinecek!</b>"
+
+msgid "Selected nodes with children will be deleted too."
+msgstr "Seçili düğümlerin alt düğümleri de silinecek."
 
 msgid "Select the New Parent"
 msgstr "Yeni Üst Notu Seçin"
 
-msgid "The new parent can't be the very node to move!"
-msgstr "Yeni üst not, taşınan çok not olamaz!"
-
 msgid "The new chosen parent is still the old parent!"
 msgstr "Seçilen yeni üst not, zaten halihazırda üst not!"
+
+msgid "The new parent can't be one of the nodes to move."
+msgstr "Yeni üst düğüm, taşınacak düğümlerden biri olamaz."
+
+msgid "The new parent can't be a descendant of a node to move."
+msgstr "Yeni üst düğüm, taşınacak bir düğümün alt düğümü olamaz."
+
+msgid "The new parent can't be the very node to move!"
+msgstr "Yeni üst not, taşınan çok not olamaz!"
 
 msgid "The new parent can't be one of his children!"
 msgstr ""
@@ -299,6 +323,9 @@ msgstr ""
 #, c-format
 msgid "%s Nodes Properties Changed"
 msgstr "%s Notun Özellikleri Değişti"
+
+msgid "Multiple selected nodes must have the same parent."
+msgstr "Birden fazla seçili düğümün aynı üst düğümü olması gerekir."
 
 msgid ""
 "The Number of Last Visited Nodes on Node Name Header is already at the "
@@ -359,6 +386,15 @@ msgstr "Yeni bir pencere oluştur"
 
 msgid "Run in secondary session, independent from main session"
 msgstr "Ana oturumdan bağımsız olarak ikincil oturumda çalıştır"
+
+msgid "Failed to decode clipboard text."
+msgstr "Pano metninin kodu çözülemedi."
+
+msgid "Failed to decode clipboard HTML."
+msgstr "Pano HTML içeriğinin kodu çözülemedi."
+
+msgid "Failed to decode clipboard links."
+msgstr "Pano bağlantılarının kodu çözülemedi."
 
 msgid "Execute Code"
 msgstr "Kodu Çalıştır"
@@ -970,6 +1006,15 @@ msgstr "Şablon '%s' bulunamadı"
 msgid "Bold"
 msgstr "Koyu"
 
+msgid "Italic"
+msgstr "Eğik"
+
+msgid "Underline"
+msgstr "Altı Çizili"
+
+msgid "Strikethrough"
+msgstr "Üstü çizili"
+
 msgid "Use Selected Color"
 msgstr "Seçili Rengi Kullan"
 
@@ -1009,11 +1054,11 @@ msgstr "Var Olan Etiketi Seç"
 msgid "Tag Name"
 msgstr "Etiket İsmi"
 
-msgid "Select Node Icon"
-msgstr "Not Simgesini Seç"
-
 msgid "Pick a Color"
 msgstr "Renk Seçin"
+
+msgid "Select Node Icon"
+msgstr "Not Simgesini Seç"
 
 msgid "Involved Nodes"
 msgstr "İçeren Notlar"
@@ -1021,8 +1066,14 @@ msgstr "İçeren Notlar"
 msgid "Selected Text Only"
 msgstr "Yalnızca Seçili Metin"
 
+msgid "Selected Nodes Only"
+msgstr "Yalnızca Seçili Düğümler"
+
 msgid "Selected Node Only"
 msgstr "Yalnızca Seçili Not"
+
+msgid "Selected Nodes and Subnodes"
+msgstr "Seçili Düğümler ve Alt Düğümleri"
 
 msgid "Selected Node and Subnodes"
 msgstr "Seçili Not ve Alt Notlar"
@@ -1041,6 +1092,15 @@ msgstr "Özel Karakter Ekle"
 
 msgid "Single File"
 msgstr "Tek dosya"
+
+msgid "Subnodes in Subfolders"
+msgstr "Alt Düğümler Alt Klasörlerde"
+
+msgid "Exclude Node ID from File Names"
+msgstr "Düğüm kimliğini dosya adlarına ekleme"
+
+msgid "Include Empty Parent Nodes"
+msgstr "Boş Üst Düğümleri Dahil Et"
 
 msgid "Index"
 msgstr "İçindekiler"
@@ -1071,13 +1131,17 @@ msgid "For example, on macOS the packages to install are:"
 msgstr "Örneğin, MacOS'ta kurulacak paketler şunlardır:"
 
 msgid "Could not access the executable 'latex'"
-msgstr "'lateks' yürütülebilir dosyalarına erişilemedi"
+msgstr "'latex' yürütülebilir dosyasına erişilemedi"
 
 msgid "Could not access the executable 'dvipng'"
-msgstr "'dvipng' yürütülebilir dosyalarına erişilemedi"
+msgstr "'dvipng' yürütülebilir dosyasına erişilemedi"
 
 msgid "Downloading"
 msgstr "İndiriliyor"
+
+#, c-format
+msgid "Failed to decode the text file '%s'. Try another encoding."
+msgstr "'%s' metin dosyasının kodu çözülemedi. Başka bir kodlama deneyin."
 
 #, c-format
 msgid "The Path %s does Not Exist"
@@ -1120,9 +1184,6 @@ msgstr ""
 "Bu Oturumda Önceki Notu Kopyalama İşlemi Gerçekleştirilemedi veya Kaynak Not "
 "Artık Kullanılmıyor."
 
-msgid "The Source Tree Node is No Longer Available."
-msgstr "Kaynak Not Artık Kullanılmıyor."
-
 msgid "Show Menubar:"
 msgstr "Menü Çubuğunu Göster:"
 
@@ -1163,6 +1224,16 @@ msgstr "Kaydedilemiyor: \"%s\" salt okunur"
 
 msgid "The Document was Reloaded After External Update to CT* File."
 msgstr "Belge CT* Dosyasını Güncelledikten Sonra Tekrar Yüklendi."
+
+msgid "Previous"
+msgstr "Önceki"
+
+msgid "Next"
+msgstr "Sonraki"
+
+#, c-format
+msgid "Showing selected nodes %s-%s of %s"
+msgstr "Seçili düğümler gösteriliyor: %s-%s / %s"
 
 msgid "Copy Selection or All"
 msgstr "Seçimi veya Tümünü Kopyala"
@@ -1699,16 +1770,16 @@ msgid "Decrease the Width of the CodeBox"
 msgstr "Kod Kutusunun Genişliğini Azalt"
 
 msgid "Increase CodeBox Height"
-msgstr "Kod Kutusunun Enini Arttır"
+msgstr "Kod Kutusunun Yüksekliğini Arttır"
 
 msgid "Increase the Height of the CodeBox"
-msgstr "Kod Kutusunun Enini Arttır"
+msgstr "Kod Kutusunun Yüksekliğini Arttır"
 
 msgid "Decrease CodeBox Height"
-msgstr "Kod Kutusunun Enini Azalt"
+msgstr "Kod Kutusunun Yüksekliğini Azalt"
 
 msgid "Decrease the Height of the CodeBox"
-msgstr "Kod Kutusunun Enini Azalt"
+msgstr "Kod Kutusunun Yüksekliğini Azalt"
 
 msgid "Format"
 msgstr "Biçim"
@@ -1768,40 +1839,40 @@ msgid "Toggle Strikethrough Property of the Selected Text"
 msgstr "Seçili Metnin Üzeriçizili Ayarını Uyarla"
 
 msgid "Toggle h_1 Property"
-msgstr "Birinci Sütun Ayarı"
+msgstr "h_1 Özelliğini Aç/Kapat"
 
 msgid "Toggle h1 Property of the Selected Text"
-msgstr "Seçili Metnin Birinci Sütun Ayarını Uyarla"
+msgstr "Seçili Metnin h1 Özelliğini Aç/Kapat"
 
 msgid "Toggle h_2 Property"
-msgstr "İkinci Sütun Ayarı"
+msgstr "h_2 Özelliğini Aç/Kapat"
 
 msgid "Toggle h2 Property of the Selected Text"
-msgstr "Seçili Metnin İkinci Sütun Ayarını Uyarla"
+msgstr "Seçili Metnin h2 Özelliğini Aç/Kapat"
 
 msgid "Toggle h_3 Property"
-msgstr "Üçüncü Sütun Ayarı"
+msgstr "h_3 Özelliğini Aç/Kapat"
 
 msgid "Toggle h3 Property of the Selected Text"
-msgstr "Seçili Metnin Üçüncü Sütun Ayarını Uyarla"
+msgstr "Seçili Metnin h3 Özelliğini Aç/Kapat"
 
 msgid "Toggle h_4 Property"
-msgstr "Dördüncü Sütun Ayarı"
+msgstr "h_4 Özelliğini Aç/Kapat"
 
 msgid "Toggle h4 Property of the Selected Text"
-msgstr "Seçili Metnin Dördüncü Sütun Ayarını Uyarla"
+msgstr "Seçili Metnin h4 Özelliğini Aç/Kapat"
 
 msgid "Toggle h_5 Property"
-msgstr "Beşinci Sütun Ayarı"
+msgstr "h_5 Özelliğini Aç/Kapat"
 
 msgid "Toggle h5 Property of the Selected Text"
-msgstr "Seçili Metnin Beşinci Sütun Ayarını Uyarla"
+msgstr "Seçili Metnin h5 Özelliğini Aç/Kapat"
 
 msgid "Toggle h_6 Property"
-msgstr "Altıncı Sütun Ayarı"
+msgstr "h_6 Özelliğini Aç/Kapat"
 
 msgid "Toggle h6 Property of the Selected Text"
-msgstr "Seçili Metnin Altıncı Sütun Ayarını Uyarla"
+msgstr "Seçili Metnin h6 Özelliğini Aç/Kapat"
 
 msgid "Toggle _Small Property"
 msgstr "Dipnot Metni Ayarı"
@@ -2522,7 +2593,7 @@ msgid "Copy Anchor Link"
 msgstr "Çapa Linki Kopyala"
 
 msgid "Copy Link to the Underlying Anchor to Clipboard"
-msgstr "Altı Çizili Çapa Linki Düzenle"
+msgstr "Alttaki Çapaya Olan Bağlantıyı Panoya Kopyala"
 
 msgid "C_ut Embedded File"
 msgstr "Gömülü Dosyayı Kes"
@@ -2940,12 +3011,6 @@ msgstr "Otomatik Değiştirme İşaretlemeyi Etkinleştir (Deneysel)"
 msgid "Scale"
 msgstr "Ölçek"
 
-msgid "Italic"
-msgstr "Eğik"
-
-msgid "Underline"
-msgstr "Altı Çizili"
-
 msgid "Text Color Foreground"
 msgstr "Yazı Rengi"
 
@@ -3134,6 +3199,9 @@ msgstr "Fareyle Tıklandığında Yazı Kutusuna Odaklan"
 
 msgid "Expand Node at Mouse Click"
 msgstr "Fareyle Tıklandığında Notu Genişlet"
+
+msgid "Show Node Titles in Multi-Node Selection"
+msgstr "Çoklu Düğüm Seçiminde Düğüm Başlıklarını Göster"
 
 #, c-format
 msgid "'%s' is Not a Valid Archive"

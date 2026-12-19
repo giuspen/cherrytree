@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cherrytree 0.38.11\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-19 10:20+0000\n"
 "PO-Revision-Date: 2024-09-22 08:35+0200\n"
 "Last-Translator: Åke Engelbrektson <eson@svenskasprakfiler.se>\n"
 "Language-Team: Swedish\n"
@@ -173,6 +173,15 @@ msgstr "Trädroten"
 msgid "The Selected Node"
 msgstr "Markerad post"
 
+msgid "Automatic"
+msgstr "Automatisk"
+
+msgid "Select Text Encoding (applies to all imported files)"
+msgstr "Välj textkodning (tillämpas på alla importerade filer)"
+
+msgid "Encoding"
+msgstr "Kodning"
+
 msgid "Rename"
 msgstr "Byt namn"
 
@@ -259,6 +268,9 @@ msgstr "Ingen tabell markerad."
 msgid "No CodeBox is Selected."
 msgstr "Ingen kodbox vald."
 
+msgid "The Source Tree Node is No Longer Available."
+msgstr "Källträdposten finns inte längre tillgänglig."
+
 msgid "New Child Node Properties"
 msgstr "Nya egenskaper för underordnad post"
 
@@ -279,17 +291,29 @@ msgstr ""
 msgid "Are you sure to <b>Delete the node '%s'?</b>"
 msgstr "Vill du verkligen <b>ta bort posten \"%s\"?</b>"
 
+msgid "Are you sure to <b>Delete %s selected nodes?</b>"
+msgstr "Vill du verkligen <b>ta bort %s markerade poster?</b>"
+
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "Posten har <b>underordnade poster, de kommer också att tas bort!</b>"
+
+msgid "Selected nodes with children will be deleted too."
+msgstr "De markerade posternas underposter kommer också att tas bort."
 
 msgid "Select the New Parent"
 msgstr "Välj ny överordnad"
 
-msgid "The new parent can't be the very node to move!"
-msgstr "Ny överordnad kan inte vara den post som flyttas!"
-
 msgid "The new chosen parent is still the old parent!"
 msgstr "Ny överordnad är fortfarande den gamla!"
+
+msgid "The new parent can't be one of the nodes to move."
+msgstr "Den nya överordnade posten kan inte vara en av posterna som ska flyttas."
+
+msgid "The new parent can't be a descendant of a node to move."
+msgstr "Den nya överordnade posten kan inte vara underordnad en post som ska flyttas."
+
+msgid "The new parent can't be the very node to move!"
+msgstr "Ny överordnad kan inte vara den post som flyttas!"
 
 msgid "The new parent can't be one of his children!"
 msgstr "Den nya överordnade mappen kan inte vara en av dess underordnade!"
@@ -297,6 +321,9 @@ msgstr "Den nya överordnade mappen kan inte vara en av dess underordnade!"
 #, c-format
 msgid "%s Nodes Properties Changed"
 msgstr "%s postegenskaper ändrade"
+
+msgid "Multiple selected nodes must have the same parent."
+msgstr "Flera markerade poster måste ha samma överordnade post."
 
 msgid ""
 "The Number of Last Visited Nodes on Node Name Header is already at the "
@@ -355,6 +382,15 @@ msgstr "Skapa ett nytt fönster"
 
 msgid "Run in secondary session, independent from main session"
 msgstr "Kör i sekundär session, oberoende av huvudsessionen"
+
+msgid "Failed to decode clipboard text."
+msgstr "Det gick inte att avkoda urklippstexten."
+
+msgid "Failed to decode clipboard HTML."
+msgstr "Det gick inte att avkoda urklipps-HTML."
+
+msgid "Failed to decode clipboard links."
+msgstr "Det gick inte att avkoda urklippslänkar."
 
 msgid "Execute Code"
 msgstr "Exekvera kod"
@@ -967,6 +1003,15 @@ msgstr "Mönstret \"%s\" hittades inte"
 msgid "Bold"
 msgstr "Fet"
 
+msgid "Italic"
+msgstr "Kursiv"
+
+msgid "Underline"
+msgstr "Stryk under"
+
+msgid "Strikethrough"
+msgstr "Genomstruken"
+
 msgid "Use Selected Color"
 msgstr "Använd vald färg"
 
@@ -1006,11 +1051,11 @@ msgstr "Välj befintlig tagg"
 msgid "Tag Name"
 msgstr "Taggnamn"
 
-msgid "Select Node Icon"
-msgstr "Välj postikon"
-
 msgid "Pick a Color"
 msgstr "Välj en färg"
+
+msgid "Select Node Icon"
+msgstr "Välj postikon"
 
 msgid "Involved Nodes"
 msgstr "Involverade poster"
@@ -1018,8 +1063,14 @@ msgstr "Involverade poster"
 msgid "Selected Text Only"
 msgstr "Endast markerad text"
 
+msgid "Selected Nodes Only"
+msgstr "Endast markerade poster"
+
 msgid "Selected Node Only"
 msgstr "Endast markerad post"
+
+msgid "Selected Nodes and Subnodes"
+msgstr "Markerade poster och underposter"
 
 msgid "Selected Node and Subnodes"
 msgstr "Markerad post med underposter"
@@ -1038,6 +1089,15 @@ msgstr "Ny post på ny sida"
 
 msgid "Single File"
 msgstr "Enskild fil"
+
+msgid "Subnodes in Subfolders"
+msgstr "Underposter i undermappar"
+
+msgid "Exclude Node ID from File Names"
+msgstr "Uteslut post-ID från filnamn"
+
+msgid "Include Empty Parent Nodes"
+msgstr "Inkludera tomma överordnade poster"
 
 msgid "Index"
 msgstr "Index"
@@ -1075,6 +1135,10 @@ msgstr "Kunde inte komma åt den körbara \"dvipng-filen\""
 
 msgid "Downloading"
 msgstr "Nerladdning"
+
+#, c-format
+msgid "Failed to decode the text file '%s'. Try another encoding."
+msgstr "Det gick inte att avkoda textfilen '%s'. Prova en annan kodning."
 
 #, c-format
 msgid "The Path %s does Not Exist"
@@ -1117,9 +1181,6 @@ msgstr ""
 "Ingen tidigare postkopia utfördes under den här sessionen eller källträdet "
 "är inte längre tillgängligt."
 
-msgid "The Source Tree Node is No Longer Available."
-msgstr "Källträdposten finns inte längre tillgänglig."
-
 msgid "Show Menubar:"
 msgstr "Visa menyfält:"
 
@@ -1160,6 +1221,16 @@ msgstr "Kan inte spara: \"%s\" är skrivskyddad"
 
 msgid "The Document was Reloaded After External Update to CT* File."
 msgstr "Dokumentet lästes in igen, efter extern uppdatering till CT*-fil."
+
+msgid "Previous"
+msgstr "Föregående"
+
+msgid "Next"
+msgstr "Nästa"
+
+#, c-format
+msgid "Showing selected nodes %s-%s of %s"
+msgstr "Visar markerade poster %s-%s av %s"
 
 msgid "Copy Selection or All"
 msgstr "Kopiera markerat eller alla"
@@ -2706,7 +2777,7 @@ msgid "Enable Word Count in Statusbar"
 msgstr "Aktivera ordräknare i statusfältet"
 
 msgid "Show the Document Directory in the Window Title"
-msgstr "Visa dokumenmappen i fönsterrubriken"
+msgstr "Visa dokumentmappen i fönsterrubriken"
 
 msgid "Show the Full Path in the Node Name Header"
 msgstr "Visa fullständig sökväg i postnamnsrubriken"
@@ -2941,12 +3012,6 @@ msgstr "Aktivera automatisk ersättning av Markdown (Experimentellt)"
 msgid "Scale"
 msgstr "Skala"
 
-msgid "Italic"
-msgstr "Kursiv"
-
-msgid "Underline"
-msgstr "Stryk under"
-
 msgid "Text Color Foreground"
 msgstr "Textfärg förgrund"
 
@@ -3135,6 +3200,9 @@ msgstr "Flytta fokus till text vid musklick"
 
 msgid "Expand Node at Mouse Click"
 msgstr "Expandera post vid musklick"
+
+msgid "Show Node Titles in Multi-Node Selection"
+msgstr "Visa posttitlar vid markering av flera poster"
 
 #, c-format
 msgid "'%s' is Not a Valid Archive"

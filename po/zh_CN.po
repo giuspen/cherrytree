@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cherrytree 0.26\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-19 10:20+0000\n"
 "PO-Revision-Date: 2023-07-16 20:44+0100\n"
 "Last-Translator: Wang Yu <krwy0330@gmail.com>\n"
 "Language-Team: Chinese (simplified)\n"
@@ -172,6 +172,15 @@ msgstr "树根"
 msgid "The Selected Node"
 msgstr "已选择的节点"
 
+msgid "Automatic"
+msgstr "自动"
+
+msgid "Select Text Encoding (applies to all imported files)"
+msgstr "选择文本编码（应用于所有导入的文件）"
+
+msgid "Encoding"
+msgstr "编码"
+
 msgid "Rename"
 msgstr "重命名"
 
@@ -254,6 +263,9 @@ msgstr "没有表格被选择"
 msgid "No CodeBox is Selected."
 msgstr "没有代码框被选中"
 
+msgid "The Source Tree Node is No Longer Available."
+msgstr "源树节点不再可用"
+
 msgid "New Child Node Properties"
 msgstr "新的子节点属性"
 
@@ -272,17 +284,29 @@ msgstr "将节点类型更改为自动语法高亮将删除此节点中所有富
 msgid "Are you sure to <b>Delete the node '%s'?</b>"
 msgstr "确实要<b>删除节点“%s”吗</b>"
 
+msgid "Are you sure to <b>Delete %s selected nodes?</b>"
+msgstr "确定要<b>删除选中的 %s 个节点</b>吗？"
+
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "此节点<b>有子节点，它们也将被删除</b>"
+
+msgid "Selected nodes with children will be deleted too."
+msgstr "选中节点的子节点也会被删除。"
 
 msgid "Select the New Parent"
 msgstr "选择新的父节点"
 
-msgid "The new parent can't be the very node to move!"
-msgstr "新的父节点不能随意移动！"
-
 msgid "The new chosen parent is still the old parent!"
 msgstr "新选择的父节点和原先一样！"
+
+msgid "The new parent can't be one of the nodes to move."
+msgstr "新的父节点不能是要移动的节点之一。"
+
+msgid "The new parent can't be a descendant of a node to move."
+msgstr "新的父节点不能是要移动节点的子节点。"
+
+msgid "The new parent can't be the very node to move!"
+msgstr "新的父节点不能随意移动！"
 
 msgid "The new parent can't be one of his children!"
 msgstr "父节点不能是其自身的子节点！"
@@ -290,6 +314,9 @@ msgstr "父节点不能是其自身的子节点！"
 #, c-format
 msgid "%s Nodes Properties Changed"
 msgstr "%s节点属性已改变"
+
+msgid "Multiple selected nodes must have the same parent."
+msgstr "多个选中的节点必须具有相同的父节点。"
 
 msgid ""
 "The Number of Last Visited Nodes on Node Name Header is already at the "
@@ -348,6 +375,15 @@ msgstr "创建一个新窗口"
 
 msgid "Run in secondary session, independent from main session"
 msgstr "在次会话中运行，独立于主会话"
+
+msgid "Failed to decode clipboard text."
+msgstr "无法解码剪贴板文本。"
+
+msgid "Failed to decode clipboard HTML."
+msgstr "无法解码剪贴板 HTML。"
+
+msgid "Failed to decode clipboard links."
+msgstr "无法解码剪贴板链接。"
 
 msgid "Execute Code"
 msgstr "执行代码"
@@ -954,6 +990,15 @@ msgstr "匹配模式 '%s' 未找到"
 msgid "Bold"
 msgstr "粗体"
 
+msgid "Italic"
+msgstr "斜体"
+
+msgid "Underline"
+msgstr "下划线"
+
+msgid "Strikethrough"
+msgstr "删除线"
+
 msgid "Use Selected Color"
 msgstr "使用所选颜色"
 
@@ -993,11 +1038,11 @@ msgstr "选择现有的标签"
 msgid "Tag Name"
 msgstr "变量名称"
 
-msgid "Select Node Icon"
-msgstr "选择节点图标"
-
 msgid "Pick a Color"
 msgstr "选择颜色"
+
+msgid "Select Node Icon"
+msgstr "选择节点图标"
 
 msgid "Involved Nodes"
 msgstr "涉及到的节点"
@@ -1005,8 +1050,14 @@ msgstr "涉及到的节点"
 msgid "Selected Text Only"
 msgstr "已选择的文本"
 
+msgid "Selected Nodes Only"
+msgstr "仅选中的节点"
+
 msgid "Selected Node Only"
 msgstr "已选择的节点"
+
+msgid "Selected Nodes and Subnodes"
+msgstr "选中的节点及其子节点"
 
 msgid "Selected Node and Subnodes"
 msgstr "已选择的节点和子节点"
@@ -1025,6 +1076,15 @@ msgstr "在新页面建立新节点"
 
 msgid "Single File"
 msgstr "单独的文件"
+
+msgid "Subnodes in Subfolders"
+msgstr "子文件夹中的子节点"
+
+msgid "Exclude Node ID from File Names"
+msgstr "从文件名中排除节点 ID"
+
+msgid "Include Empty Parent Nodes"
+msgstr "包含空的父节点"
 
 msgid "Index"
 msgstr "索引"
@@ -1064,6 +1124,10 @@ msgid "Downloading"
 msgstr "正在下载"
 
 #, c-format
+msgid "Failed to decode the text file '%s'. Try another encoding."
+msgstr "无法解码文本文件“%s”。请尝试其他编码。"
+
+#, c-format
 msgid "The Path %s does Not Exist"
 msgstr "路径%s不存在"
 
@@ -1101,9 +1165,6 @@ msgid ""
 "No Previous Node Copy Was Performed During This Session or the Source Tree "
 "is No Longer Available."
 msgstr "在此会话中未执行一个节点复制或源树不再可用"
-
-msgid "The Source Tree Node is No Longer Available."
-msgstr "源树节点不再可用"
 
 msgid "Show Menubar:"
 msgstr "显示菜单栏："
@@ -1145,6 +1206,16 @@ msgstr "无法保存：\"%s\" 是只读的"
 
 msgid "The Document was Reloaded After External Update to CT* File."
 msgstr "因CT*文件在外部被修改，文档已重载"
+
+msgid "Previous"
+msgstr "上一个"
+
+msgid "Next"
+msgstr "下一个"
+
+#, c-format
+msgid "Showing selected nodes %s-%s of %s"
+msgstr "正在显示选中的节点 %s-%s，共 %s 个"
 
 msgid "Copy Selection or All"
 msgstr "复制已选中内容或所有内容"
@@ -2204,7 +2275,7 @@ msgid "Toggle Focus Terminal/Te_xt"
 msgstr "切换树/文本焦点(_x)"
 
 msgid "Toggle Focus Between Terminal and Text"
-msgstr "在树和文本件切换焦点"
+msgstr "在终端和文本之间切换焦点"
 
 msgid "Show/Hide _Menubar"
 msgstr "显示/隐藏菜单栏(_M)"
@@ -2627,7 +2698,7 @@ msgid "Copy the Selected Link"
 msgstr "复制已选择链接"
 
 msgid "Dismiss the Selected Link"
-msgstr "取消选中链接"
+msgstr "移除所选链接的格式"
 
 msgid "_Delete Link"
 msgstr "删除链接(_D)"
@@ -2922,12 +2993,6 @@ msgstr "启用Markdown自动替换（实验性）。"
 msgid "Scale"
 msgstr "规模"
 
-msgid "Italic"
-msgstr "斜体"
-
-msgid "Underline"
-msgstr "下划线"
-
 msgid "Text Color Foreground"
 msgstr "文本颜色前景"
 
@@ -2947,10 +3012,10 @@ msgid "Chars for Todo List"
 msgstr "待办事项列表的字符"
 
 msgid "Chars for Table Of Content"
-msgstr "字符表的内容"
+msgstr "目录所用字符"
 
 msgid "Chars for Smart Double Quotes"
-msgstr "智能双引号的字符数"
+msgstr "智能双引号的字符"
 
 msgid "Chars for Smart Single Quotes"
 msgstr "智能单引号的字符"
@@ -3013,7 +3078,7 @@ msgid "Horizontal Rule"
 msgstr "定义分割线"
 
 msgid "Chars to Select at Double Click"
-msgstr "双击选中图表"
+msgstr "双击选择的字符"
 
 msgid "Light Background, Dark Text"
 msgstr "浅色背景，深色文字"
@@ -3116,6 +3181,9 @@ msgstr "点击鼠标移动焦距至文字"
 
 msgid "Expand Node at Mouse Click"
 msgstr "点击鼠标展开节点"
+
+msgid "Show Node Titles in Multi-Node Selection"
+msgstr "在多节点选择中显示节点标题"
 
 #, c-format
 msgid "'%s' is Not a Valid Archive"
