@@ -81,7 +81,7 @@ msgid ""
 "A folder '%s' already exists in '%s'.\n"
 "<b>Do you want to replace it?</b>"
 msgstr ""
-"'%s' qaltasy '%s ' ishinde burynnan bar.\n"
+"'%s' qaltasy '%s' ishinde burynnan bar.\n"
 "<b>Aýystyrý kerek pe?</b>"
 
 #, c-format
@@ -239,7 +239,7 @@ msgid "No anchor named '%s' found"
 msgstr ""
 "Qujatta izdeý aıaqtaldy.\n"
 "\n"
-"Siz izdegen zákir <b> '%s ' < / b> tabylmady!"
+"Siz izdegen zákir '%s' tabylmady!"
 
 msgid "Edit CodeBox"
 msgstr "CodeBox qasıet"
@@ -249,7 +249,7 @@ msgid ""
 "You must associate a command to '%s'.\n"
 "Do so in the Preferences Dialog."
 msgstr ""
-"Siz tilmen pármenge baılanysýyńyz kerek <b>' %s '</b>.\n"
+"Siz tilmen pármenge baılanysýyńyz kerek <b>'%s'</b>.\n"
 "\n"
 "Bul qoldanba teńshelimderindegi jasaýǵa bolady"
 
@@ -328,7 +328,7 @@ msgstr ""
 msgid "Are you sure to <b>Delete the node '%s'?</b>"
 msgstr ""
 " \n"
-"Siz <b>' %s '</b> butaq ras alystap ketkińiz keledi me?"
+"Siz <b>'%s'</b> butaq ras alystap ketkińiz keledi me?"
 
 #, c-format
 msgid "Are you sure to <b>Delete %s selected nodes?</b>"
@@ -1192,7 +1192,7 @@ msgstr "'%s' mátinlik fajlyn dekodtaý oryndalmaýdy. Basqa kodtaýyn qoldanyp 
 
 #, c-format
 msgid "The Path %s does Not Exist"
-msgstr "<b>' %s '</b> joly joq"
+msgstr "'%s' joly joq"
 
 msgid "Open a Recent CherryTree Document"
 msgstr ""

@@ -45,7 +45,7 @@ msgid "Special Characters"
 msgstr "Posebni znakovi"
 
 msgid "Tabs Replaced"
-msgstr "Zamjeni tabove"
+msgstr "Tabulatori su zamijenjeni"
 
 msgid "Lines Stripped"
 msgstr "Linije očišćene od završnih razmaka"
@@ -163,7 +163,7 @@ msgid "You Are Using a Development Version."
 msgstr "Koristite razvojnu verziju."
 
 msgid "Who is the Parent?"
-msgstr "Tko je parent?"
+msgstr "Tko je nadređeni čvor?"
 
 msgid "Cancel"
 msgstr "Odustani"
@@ -830,7 +830,7 @@ msgid "Accent Insensitive"
 msgstr "Neosjetljivo na dijakritičke znakove"
 
 msgid "Override Exclusions"
-msgstr "Nadjačaj izuzetje"
+msgstr "Nadjačaj izuzeća"
 
 msgid "Whole Word"
 msgstr "Cijela riječ"
@@ -921,7 +921,7 @@ msgid "Line"
 msgstr "Redak"
 
 msgid "Line Content"
-msgstr "Sadržaj redka"
+msgstr "Sadržaj retka"
 
 msgid "Hide"
 msgstr "Sakrij"
@@ -1194,7 +1194,7 @@ msgstr ""
 "stablo više nije dostupno."
 
 msgid "Show Menubar:"
-msgstr "Prikaži/Sakrij izbornu traku:"
+msgstr "Prikaži izbornu traku:"
 
 #, c-format
 msgid "\"%s\" is Not a CherryTree File"
@@ -1275,7 +1275,7 @@ msgid "_Insert"
 msgstr "_Umetni"
 
 msgid "F_ormat"
-msgstr "F_ormat"
+msgstr "_Oblikovanje"
 
 msgid "_Tree"
 msgstr "_Stablo"
@@ -1320,7 +1320,7 @@ msgid "_Recent Documents"
 msgstr "_Nedavni dokumenti"
 
 msgid "C_hange Case"
-msgstr "C _promjeni slučaj"
+msgstr "Promijeni _velika/mala slova"
 
 msgid "L_ist"
 msgstr "L_ista"
@@ -1344,7 +1344,7 @@ msgid "_Replace"
 msgstr "_Zamjeni"
 
 msgid "Ro_w"
-msgstr "Re_d"
+msgstr "_Redak"
 
 msgid "_Table"
 msgstr "_Tablica"
@@ -1512,7 +1512,7 @@ msgid "Insert Horizontal Rule"
 msgstr "Umetni horizontalno pravilo"
 
 msgid "_Lower Case of Selection/Word"
-msgstr "_mala slova za označeno/Riječ"
+msgstr "Pretvori označeno/riječ u _mala slova"
 
 msgid "Lower the Case of the Selection/the Underlying Word"
 msgstr "Pretvori odabrani tekst/riječ ispod pokazivača u mala slova"
@@ -1524,7 +1524,7 @@ msgid "Upper the Case of the Selection/the Underlying Word"
 msgstr "Označeno pretvori u velika slova/temeljnu riječ"
 
 msgid "_Toggle Case of Selection/Word"
-msgstr "_Uključi označeno/Riječ"
+msgstr "Zamijeni _velika i mala slova u odabranom tekstu/riječi"
 
 msgid "Toggle the Case of the Selection/the Underlying Word"
 msgstr "Promijeni velika/mala slova u odabiru/riječi ispod kursora"
@@ -1542,7 +1542,7 @@ msgid "Copy as Plain Text, Discard the Rich Text Formatting"
 msgstr "Kopiraj kao obični tekst, odbacite oblikovanje obogaćenog teksta"
 
 msgid "_Paste as Plain Text"
-msgstr "_ Zalijepi kao običan tekst"
+msgstr "_Zalijepi kao običan tekst"
 
 msgid "Paste as Plain Text, Discard the Rich Text Formatting"
 msgstr "Zalijepi kao obični tekst, odbacite oblikovanje obogaćenog teksta"
@@ -1575,7 +1575,7 @@ msgid "_Move Up Row"
 msgstr "_Pomakni redak gore"
 
 msgid "Move Up the Current Row/Selected Rows"
-msgstr "Pomaknite se gore do trenutnog retka/označenih redaka"
+msgstr "Pomakni trenutačni/označene retke prema gore"
 
 msgid "Mo_ve Down Row"
 msgstr "Po_makni redak dolje"
@@ -1674,7 +1674,7 @@ msgid "Copy a Table Row"
 msgstr "Kopiraj redak tablice"
 
 msgid "_Paste Row"
-msgstr "_Zaljepi redak"
+msgstr "_Zalijepi redak"
 
 msgid "Paste a Table Row"
 msgstr "Zalijepi redak tablice"
@@ -1791,7 +1791,7 @@ msgid "Decrease the Height of the CodeBox"
 msgstr "Smanji visinu CodeBox-a"
 
 msgid "Format"
-msgstr "Format"
+msgstr "Oblikovanje"
 
 msgid "Format Clo_ne"
 msgstr "Kloniraj _format"
@@ -1815,7 +1815,7 @@ msgid "Text _Color Foreground"
 msgstr "Primarna _boja teksta"
 
 msgid "Change the Color of the Selected Text Foreground"
-msgstr "Promijenite primarnu boju odabranog teksta"
+msgstr "Promijenite boju teksta u odabranom tekstu"
 
 msgid "Text C_olor Background"
 msgstr "Pozadinska b_oja teksta"
@@ -1836,7 +1836,7 @@ msgid "Toggle Italic Property of the Selected Text"
 msgstr "Uključi/isključi Italic nad odabranim tekstom"
 
 msgid "Toggle _Underline Property"
-msgstr "Uključi/isključi podcrtavanje"
+msgstr "_Podcrtavanje uključi/isključi"
 
 msgid "Toggle Underline Property of the Selected Text"
 msgstr "Uključi/isključi podcrtavanje odabranog teksta"
@@ -1926,7 +1926,7 @@ msgid "Set/Unset the Current Paragraph/Selection as a To-Do List"
 msgstr "Postavi/Poništi trenutni odlomak/odabrani tekst kao To-Do listu"
 
 msgid "Justify _Left"
-msgstr "Obostrano poravnaj _lijevo"
+msgstr "Poravnaj _lijevo"
 
 msgid "Justify Left the Current Paragraph"
 msgstr "Poravnaj lijevo trenutni odlomak"
@@ -1956,7 +1956,7 @@ msgid "Indent the Current Paragraph"
 msgstr "Uvuci trenutni odlomak"
 
 msgid "_Unindent Paragraph"
-msgstr "_Neuvučeni odlomak"
+msgstr "_Smanji uvlaku odlomka"
 
 msgid "Unindent the Current Paragraph"
 msgstr "Uklonite uvlačenje trenutnog odlomka"
@@ -1989,10 +1989,10 @@ msgid "Toggle Enable/Disable VIM Mode"
 msgstr "Uključi/isključi VIM način"
 
 msgid "Stri_p Trailing Spaces"
-msgstr "Iz_reži vodeće razmake"
+msgstr "Iz_reži završne razmake"
 
 msgid "Strip Trailing Spaces"
-msgstr "Izreži vodeće razmake"
+msgstr "Ukloni završne razmake"
 
 msgid "_Replace Tabs with Spaces"
 msgstr "_Zamijeni tabove sa razmacima"
@@ -2206,7 +2206,7 @@ msgid "Sort the Tree Descending"
 msgstr "Sortiraj stablo silazno"
 
 msgid "Sort Siblings A_scending"
-msgstr "Poredaj child čvorove u_zlazno"
+msgstr "Poredaj čvorove iste razine _uzlazno"
 
 msgid "Sort all the Siblings of the Selected Node Ascending"
 msgstr "Poredaj uzlazno sve čvorove na istoj razini kao odabrani čvor"
@@ -2278,7 +2278,7 @@ msgid "Iterate the Last Replace Operation"
 msgstr "Ponovite postupak posljednje zamjene"
 
 msgid "Show All Matches _Dialog..."
-msgstr "Prikaži sva _podudaranja..."
+msgstr "Prikaži dijalog sa svim _podudaranjima..."
 
 msgid "Show Search All Matches Dialog"
 msgstr "Prikaži sva podudaranja pretrage"
@@ -2287,10 +2287,10 @@ msgid "_Clear All Exclusions From Search"
 msgstr "_Očisti sva isključenja iz pretrage"
 
 msgid "Clear All Tree Nodes Properties of Exclusions From Search"
-msgstr "Obriši sva svojstva čvorova stabla od izuzetaka pretrage"
+msgstr "Ukloni izuzimanje iz pretraživanja sa svih čvorova stabla"
 
 msgid "View"
-msgstr "PRegled"
+msgstr "Pregled"
 
 msgid "Show/Hide _Tree Explorer"
 msgstr "Prikaži/sakrij _preglednik stabla"
@@ -2329,7 +2329,7 @@ msgid "Toggle Show/Hide Statusbar"
 msgstr "Prikaži/sakrij traku stanja"
 
 msgid "Show/Hide _Lines Node Parent to Children"
-msgstr "Prikaži/sakrij _linije čvorova od parenta do childa"
+msgstr "Prikaži/sakrij _veze između nadređenih i podređenih čvorova"
 
 msgid "Toggle Show/Hide Lines Between Node Parent and Children"
 msgstr "Prikaži/sakrij linije između nadređenog čvora i podređenih čvorova"
@@ -2795,10 +2795,10 @@ msgid "Show the Document Directory in the Window Title"
 msgstr "Prikažite direktorij dokumenata u naslovu prozora"
 
 msgid "Show the Full Path in the Node Name Header"
-msgstr "Prikažite cijelu putanju zaglavlju naziva čvora"
+msgstr "Prikažite cijelu putanju u zaglavlju naziva čvora"
 
 msgid "Dedicated Bookmarks Menu in Menubar"
-msgstr "Bookmark meni na traci izbornika"
+msgstr "Namjenski izbornik oznaka na traci izbornika"
 
 msgid "Menubar in Titlebar"
 msgstr "Traka izbornika u naslovnoj traci"
@@ -2847,7 +2847,7 @@ msgid "Enable Custom Folder Link Clicked Action"
 msgstr "Omogući prilagođenu akciju na klik linka direktorija"
 
 msgid "Custom Actions"
-msgstr "Ručne akcije"
+msgstr "Prilagođene radnje"
 
 msgid "Colors"
 msgstr "Boje"
@@ -2960,7 +2960,7 @@ msgid "Text Editor"
 msgstr "Uređivač teksta"
 
 msgid "Internal Terminal Shell"
-msgstr "Koristite interni terminal shell"
+msgstr "Interna ljuska terminala"
 
 msgid "Add"
 msgstr "Dodaj"
@@ -3073,7 +3073,7 @@ msgid "Tab Width"
 msgstr "Širina tabulatora"
 
 msgid "Insert Spaces Instead of Tabs"
-msgstr "Umetnite razmake umjesto kartica"
+msgstr "Umetnite razmake umjesto tabulatora"
 
 msgid "Use Line Wrapping"
 msgstr "Koristi prelamanje redaka"
@@ -3166,7 +3166,7 @@ msgid "Style Scheme Editor"
 msgstr "Uređivač sheme stilova"
 
 msgid "Set Dark Theme Icons"
-msgstr "Postavite tamnu temu"
+msgstr "Postavite ikone tamne teme"
 
 msgid "Set Light Theme Icons"
 msgstr "Postavite ikone za svijetlu temu"
@@ -3190,7 +3190,7 @@ msgid "Hide Auxiliary Icon"
 msgstr "Sakrij pomoćnu ikonu"
 
 msgid "Default Text Nodes Icons"
-msgstr "Defaultne ikone tekstualnih čvorova"
+msgstr "Zadane ikone tekstualnih čvorova"
 
 msgid "Restore Expanded/Collapsed Status"
 msgstr "Vrati prošireni/sažeti status"

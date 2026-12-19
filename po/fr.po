@@ -102,7 +102,7 @@ msgid "Replace in Current Node"
 msgstr "Remplacer dans le nœud courant"
 
 msgid "Search in Current Node"
-msgstr "Rechercher dans le dans le nœud courant"
+msgstr "Rechercher dans le nœud courant"
 
 msgid "Matches"
 msgstr "Correspondances"
@@ -338,14 +338,16 @@ msgid ""
 "The Number of Last Visited Nodes on Node Name Header is already at the "
 "Maximum Value."
 msgstr ""
-"Le nombre de nœuds consultés pour cet en-tête a atteint sa valeur maximale."
+"Le nombre de nœuds récemment consultés dans la barre de nom du nœud a déjà "
+"atteint sa valeur maximale."
 
 # à vérifier à l'usage
 msgid ""
 "The Number of Last Visited Nodes on Node Name Header is already at the "
 "Minimum Value."
 msgstr ""
-"Le nombre de nœuds consultés pour cet en-tête a atteint sa valeur minimale."
+"Le nombre de nœuds récemment consultés dans la barre de nom du nœud a déjà "
+"atteint sa valeur minimale."
 
 msgid "The Size of the Toolbar Icons is already at the Maximum Value."
 msgstr "La taille des icônes de la barre d'outils est au maximum."
@@ -568,7 +570,7 @@ msgid "Choose Storage Type"
 msgstr "Choisir un mode de stockage"
 
 msgid "Single SQLite File"
-msgstr "Fichier SQLite"
+msgstr "Fichier SQLite unique"
 
 msgid "Single SQLite File, 7-zip Encrypted and Password Protected"
 msgstr "Fichier SQLite, 7-zip, encrypté et protégé par un mot de passe"
@@ -881,7 +883,7 @@ msgid "Node Created After"
 msgstr "Noeud créé après"
 
 msgid "Node Created Before"
-msgstr "Noeux créé avant"
+msgstr "Nœud créé avant"
 
 msgid "Node Modified After"
 msgstr "Noeud modifié après"
@@ -965,7 +967,7 @@ msgid "Remove"
 msgstr "Retirer"
 
 msgid "Remove User Colour from Palette"
-msgstr "Retirer le couleur utilisateur de la palette"
+msgstr "Retirer la couleur utilisateur de la palette"
 
 msgid "Colour"
 msgstr "Couleur"
@@ -1180,7 +1182,7 @@ msgstr "Ouvrir un document CherryTree récent"
 
 # where to place the underscore?
 msgid "_Hide"
-msgstr "Fermer l'instance"
+msgstr "_Masquer"
 
 msgid "_Quit"
 msgstr "_Quitter"
@@ -1765,7 +1767,7 @@ msgid "_Table Export..."
 msgstr "Exporter le _tableau..."
 
 msgid "Export Table as CSV File"
-msgstr "Exporter le tableau en fichier CVS"
+msgstr "Exporter le tableau en fichier CSV"
 
 msgid "Change CodeBox _Properties..."
 msgstr "Changer les _Propriétés de la CodeBox..."
@@ -2851,7 +2853,7 @@ msgid "Text and Code"
 msgstr "Texte et Code"
 
 msgid "Plain Text and Code"
-msgstr "Texte brut et coloration syntaxique"
+msgstr "Texte brut et code"
 
 msgid "Tree Explorer"
 msgstr "Explorateur d'arborescence"
@@ -2945,10 +2947,10 @@ msgid "Enable Custom Web Link Clicked Action"
 msgstr "Activer l'ouverture sur les liens Web"
 
 msgid "Enable Custom File Link Clicked Action"
-msgstr "Activer l'ouverture sur les liens de fichier"
+msgstr "Activer l'action personnalisée au clic sur un lien de fichier"
 
 msgid "Enable Custom Folder Link Clicked Action"
-msgstr "Activer l'ouverture sur les liens de dossier"
+msgstr "Activer l'action personnalisée au clic sur un lien de dossier"
 
 msgid "Custom Actions"
 msgstr "Actions personnalisées"
@@ -3125,7 +3127,7 @@ msgid "Auto Link CamelCase Text to Node With Same Name"
 msgstr "Lien automatique du texte en CamelCase vers le nœud du même nom"
 
 msgid "Auto Link URLs"
-msgstr "Suivre automatiquement les liens"
+msgstr "Créer automatiquement des liens pour les URL"
 
 msgid "At Triple Click Select the Whole Paragraph"
 msgstr "Cliquer trois fois pour sélectionner le paragraphe entier"
@@ -3146,7 +3148,7 @@ msgid "Small"
 msgstr "Petit"
 
 msgid "Scalable Tags"
-msgstr "Étiquettes variables"
+msgstr "Balises de texte à échelle variable"
 
 msgid "Chars for Bulleted List"
 msgstr "Caractères pour les listes à puces"
@@ -3230,7 +3232,7 @@ msgid "Dark Background, Light Text"
 msgstr "Arrière plan sombre, texte clair"
 
 msgid "Custom Background"
-msgstr "Personnalisation de l'arrière plan"
+msgstr "Personnalisation de l'arrière-plan"
 
 msgid "Text"
 msgstr "Texte"

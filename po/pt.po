@@ -54,7 +54,7 @@ msgid "No Text is Selected."
 msgstr "Nenhum texto foi selecionado."
 
 msgid "CherryTree File"
-msgstr "Ficheiro _CherryTree"
+msgstr "Ficheiro CherryTree"
 
 msgid ""
 "The file/folder in use cannot be overwritten!\n"
@@ -67,9 +67,7 @@ msgstr ""
 msgid ""
 "A folder '%s' already exists in '%s'.\n"
 "<b>Do you want to replace it?</b>"
-msgstr ""
-"Uma pasta %s já existe em '%s'. \n"
-"<b>Pretende substitui-la?</b>"
+msgstr "Uma pasta '%s' já existe em '%s'.\n<b>Pretende substituí-la?</b>"
 
 #, c-format
 msgid ""
@@ -284,9 +282,7 @@ msgstr "Propriedades do nó"
 msgid ""
 "Changing the node type to Automatic Syntax Highlighting removes all rich "
 "text formatting in this node. Do you want to Continue?"
-msgstr ""
-"Ao sair do modo Texto Formatado Automático perderá todas as formatações "
-"neste nó. Deseja continuar?"
+msgstr "Alterar o tipo de nó para realce automático de sintaxe remove toda a formatação de texto formatado neste nó. Deseja continuar?"
 
 #, c-format
 msgid "Are you sure to <b>Delete the node '%s'?</b>"
@@ -558,7 +554,7 @@ msgid "Choose Storage Type"
 msgstr "Escolha o tipo de armazenamento"
 
 msgid "Single SQLite File"
-msgstr "Ficheiro SQL único"
+msgstr "Ficheiro SQLite único"
 
 msgid "Single SQLite File, 7-zip Encrypted and Password Protected"
 msgstr ""
@@ -698,7 +694,7 @@ msgid "Number of Images"
 msgstr "Número de imagens"
 
 msgid "Number of LatexBoxes"
-msgstr "Número de caixas de código Latex"
+msgstr "Número de caixas LaTeX"
 
 msgid "Number of Embedded Files"
 msgstr "Número de ficheiros embutidos"
@@ -728,7 +724,7 @@ msgid "Reference"
 msgstr "Referência"
 
 msgid "LaTeX Math and Equations Tutorial"
-msgstr "Tutorial LaTeX Math e Equations"
+msgstr "Tutorial de matemática e equações em LaTeX"
 
 msgid "LaTeX Math Symbols Reference"
 msgstr "Referencia de símbolos LaTeX Math"
@@ -954,7 +950,7 @@ msgid "Remove"
 msgstr "Remover"
 
 msgid "Remove User Colour from Palette"
-msgstr "Remover cores de utilizador da palete"
+msgstr "Remover cor de utilizador da palete"
 
 msgid "Colour"
 msgstr "Cor"
@@ -1150,7 +1146,7 @@ msgid "Could not access the executable 'latex'"
 msgstr "Não foi possível aceder ao executável 'latex'"
 
 msgid "Could not access the executable 'dvipng'"
-msgstr "Não foi possível aceder aos executáveis de 'dvipng'"
+msgstr "Não foi possível aceder ao executável 'dvipng'"
 
 msgid "Downloading"
 msgstr "A descarregar"
@@ -1340,7 +1336,7 @@ msgid "Toggle _Font Property"
 msgstr "_Alternar propriedade da fonte"
 
 msgid "_Toggle Heading Property"
-msgstr "_Alternar propriedades do cabeçalho"
+msgstr "_Alternar propriedade de título"
 
 msgid "I_nsert"
 msgstr "I_nserir"
@@ -1358,13 +1354,13 @@ msgid "_Table"
 msgstr "_Tabela"
 
 msgid "_CodeBox"
-msgstr "caixa de código"
+msgstr "_Caixa de código"
 
 msgid "File"
 msgstr "Ficheiro"
 
 msgid "_New Instance..."
-msgstr "Nova _sessão..."
+msgstr "Nova _instância..."
 
 msgid "Start a New Instance of CherryTree"
 msgstr "Iniciar uma nova sessão do CherryTree"
@@ -1391,7 +1387,7 @@ msgid "Save and _Vacuum"
 msgstr "Guardar e _compactar"
 
 msgid "Save File and Vacuum"
-msgstr "Guarda Ficheiro e fecha"
+msgstr "Guarda o ficheiro e compacta-o"
 
 msgid "Save _As..."
 msgstr "Guardar _como..."
@@ -1517,7 +1513,7 @@ msgid "Insert _Horizontal Rule"
 msgstr "Inserir _linha horizontal"
 
 msgid "Insert Horizontal Rule"
-msgstr "Insere uma régua horizontal"
+msgstr "Insere uma linha horizontal"
 
 msgid "_Lower Case of Selection/Word"
 msgstr "_Tornar em Minúsculas Seleção/Palavra"
@@ -1910,7 +1906,7 @@ msgid "Toggle Superscript Property of the Selected Text"
 msgstr "Alterna o estado de sobrescrito no texto selecionado"
 
 msgid "Toggle _Monospace Property"
-msgstr "Alternar _Espaçamento das palavras"
+msgstr "Alternar propriedade _monoespaçada"
 
 msgid "Toggle Monospace Property of the Selected Text"
 msgstr "Alterna a propriedade monoespaçada do texto selecionado"
@@ -2069,7 +2065,7 @@ msgid "_Create Shared Node"
 msgstr "_Criar Nó partilhado"
 
 msgid "Create a New Node Sharing the Same Data of the Selected Node"
-msgstr "Adiciona um novo nó com a mesmo pai do nó selecionado"
+msgstr "Cria um novo nó que partilha os mesmos dados do nó selecionado"
 
 msgid "Copy Node and S_ubnodes"
 msgstr "Copiar nó e s_ubnós"
@@ -2102,10 +2098,10 @@ msgstr "Inserir nó do dia de _amanhã"
 
 msgid ""
 "Insert a Node with Hierarchy Year/Month/Day for Tomorrow Under the Tree Root"
-msgstr "Insere um novo nó com hierarquia Ano/Mês/Dia para amanhã"
+msgstr "Insere um nó com hierarquia Ano/Mês/Dia para amanhã sob a raiz da árvore"
 
 msgid "Insert Tomorro_w's Node Under Selected Node"
-msgstr "Inserir nó do dia de _amanhã"
+msgstr "Inserir nó de _amanhã sob o nó selecionado"
 
 msgid ""
 "Insert a Node with Hierarchy Year/Month/Day for Tomorrow Under the Selected "
@@ -2235,13 +2231,13 @@ msgid "Quick Node Selection"
 msgstr "Seleção rápida de nó"
 
 msgid "Find in _Nodes Names and Tags..."
-msgstr "Localizar nos nomes ou etiquetas dos nós..."
+msgstr "Localizar nos _nomes e etiquetas dos nós..."
 
 msgid "Find in Nodes Names and Tags"
-msgstr "Localizar nos nomes ou etiquetas dos nós"
+msgstr "Localizar nos nomes e etiquetas dos nós"
 
 msgid "_Find in Node Content..."
-msgstr "_Localizar no nó..."
+msgstr "_Localizar no conteúdo do nó..."
 
 msgid "Find into the Selected Node Content"
 msgstr "Pesquisa no conteúdo do nó selecionado"
@@ -2271,7 +2267,7 @@ msgid "Replace into the Selected Node Content"
 msgstr "Substitui no conteúdo do nó selecionado"
 
 msgid "Replace in _Multiple Nodes..."
-msgstr "Substituir em múltiplos nós..."
+msgstr "Substituir em _múltiplos nós..."
 
 msgid "Replace A_gain"
 msgstr "Substituir no_vamente"
@@ -2289,8 +2285,7 @@ msgid "_Clear All Exclusions From Search"
 msgstr "_Limpar todas as exclusões da pesquisa"
 
 msgid "Clear All Tree Nodes Properties of Exclusions From Search"
-msgstr ""
-"Limpar todos as propriedades dos nos das arvores das exclusões da pesquisa"
+msgstr "Limpar as propriedades de exclusão da pesquisa de todos os nós da árvore"
 
 msgid "View"
 msgstr "Exibição"
@@ -2314,7 +2309,7 @@ msgid "Toggle Focus Between Terminal and Text"
 msgstr "Alterna o foco entre Terminal e texto"
 
 msgid "Show/Hide _Menubar"
-msgstr "Mostrar/Esconder Barra de Ferra_mentas"
+msgstr "Mostrar/Esconder Barra de _Menu"
 
 msgid "Toggle Show/Hide Menubar"
 msgstr "Alterna mostrar/ocultar barra de menus"
@@ -2446,7 +2441,7 @@ msgid "From _Markdown File"
 msgstr "De um ficheiro _Markdown"
 
 msgid "Add a node from a Markdown File to the Current Tree"
-msgstr "Adiciona um nó de um ficheiro Markdown(HTML) para a árvore atual"
+msgstr "Adiciona um nó de um ficheiro Markdown à árvore atual"
 
 msgid "From _Folder of Markdown Files"
 msgstr "De uma _pasta de ficheiros Markdown(HTML)"
@@ -2524,7 +2519,7 @@ msgid "Export To HTML"
 msgstr "Exporta para HTML"
 
 msgid "Export to Plain _Text"
-msgstr "Exportar para um ficheiro de texto simples"
+msgstr "Exportar para _texto simples"
 
 msgid "Export to Plain Text"
 msgstr "Exporta para um ficheiro de texto simples"
@@ -2656,7 +2651,7 @@ msgid "C_ut LatexBox"
 msgstr "_Cortar caixa LaTeX"
 
 msgid "Cut the Selected LatexBox"
-msgstr "Corta a caixa de código selecionada"
+msgstr "Corta a caixa LaTeX selecionada"
 
 msgid "_Copy LatexBox"
 msgstr "_Copiar caixa de código Latex"
@@ -2888,10 +2883,10 @@ msgid "No Keyboard Shortcut"
 msgstr "Sem atalho de teclado"
 
 msgid "Autosave on Quit"
-msgstr "Salvar automaticamente ao sair"
+msgstr "Guardar automaticamente ao sair"
 
 msgid "Create a Backup Copy Before Saving"
-msgstr "Criar uma cópia de segurança antes de salvar"
+msgstr "Criar uma cópia de segurança antes de guardar"
 
 msgid "Number of Backups to Keep"
 msgstr "Número de cópias de segurança para manter"
@@ -2976,7 +2971,7 @@ msgid "Command per Node/CodeBox Type"
 msgstr "Comandos para o nó/Tipo da caixa de código"
 
 msgid "Terminal Command"
-msgstr "Terminal de comandos"
+msgstr "Comando do terminal"
 
 msgid "Code Execution"
 msgstr "Execução de Código"
@@ -3003,7 +2998,7 @@ msgid "Embedded File Icon Size"
 msgstr "Tamanho do ícone do ficheiro inserido"
 
 msgid "Embedded File Size Limit (MB)"
-msgstr "Tamanho máximo do ficheiro inserido."
+msgstr "Tamanho máximo do ficheiro inserido (MB)"
 
 msgid "Show File Name on Top of Embedded File Icon"
 msgstr "Exibir nome do ficheiro em cima do ícone do ficheiro inserido"
@@ -3023,7 +3018,7 @@ msgid "Auto Link CamelCase Text to Node With Same Name"
 msgstr "Ligar automaticamente o texto do CamelCase ao nó com o mesmo nome"
 
 msgid "Auto Link URLs"
-msgstr "Links automáticos"
+msgstr "Criar ligações automaticamente para URLs"
 
 msgid "At Triple Click Select the Whole Paragraph"
 msgstr "Clique três vezes para selecionar todo o parágrafo"
@@ -3056,7 +3051,7 @@ msgid "Chars for Table Of Content"
 msgstr "Caracteres para a tabela de conteúdo"
 
 msgid "Chars for Smart Double Quotes"
-msgstr "Caracteres ativados por aspas duplas"
+msgstr "Caracteres para aspas duplas tipográficas"
 
 msgid "Chars for Smart Single Quotes"
 msgstr "Caracteres para aspas simples tipográficas"
@@ -3288,7 +3283,7 @@ msgid "HTML Document"
 msgstr "Documento HTML"
 
 msgid "Markdown Document"
-msgstr "Documento Markdown(HTML)"
+msgstr "Documento Markdown"
 
 msgid "Mempad Document"
 msgstr "Documento Mempad"

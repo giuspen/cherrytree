@@ -22,7 +22,7 @@ msgid "Image Format Not Recognized"
 msgstr "نوعية الصورة غير معروفة"
 
 msgid "Insert Table"
-msgstr "إدراج  جذول"
+msgstr "إدراج جدول"
 
 msgid "CSV File"
 msgstr "ملف CSV"
@@ -101,7 +101,7 @@ msgid "Replace in Current Node"
 msgstr "استبدال في الفرع الحالي"
 
 msgid "Search in Current Node"
-msgstr "بحث في المجلد الحالي"
+msgstr "بحث في الفرع الحالي"
 
 msgid "Matches"
 msgstr "مطابقة"
@@ -159,7 +159,7 @@ msgid "You Are Using a Development Version."
 msgstr "أنت تستخدم إصدارًا قيد التطوير من البرنامج."
 
 msgid "Who is the Parent?"
-msgstr "من هي الشجرة الأم؟"
+msgstr "ما هو الفرع الأم؟"
 
 msgid "Cancel"
 msgstr "إلغاء"
@@ -281,8 +281,8 @@ msgid ""
 "Changing the node type to Automatic Syntax Highlighting removes all rich "
 "text formatting in this node. Do you want to Continue?"
 msgstr ""
-"تغيير نوع الفرع إلى التنسيق التلقائي سيحذف كل تنسيقات النص المنسق في هذا "
-"الفرع. هل تريد المتابعة؟"
+"تغيير نوع الفرع إلى تسليط الضوء التلقائي على بناء الجملة سيحذف كل "
+"تنسيقات النص المنسق في هذا الفرع. هل تريد المتابعة؟"
 
 #, c-format
 msgid "Are you sure to <b>Delete the node '%s'?</b>"
@@ -326,12 +326,12 @@ msgstr "يجب أن يكون للفروع المحددة الفرع الأم ن�
 msgid ""
 "The Number of Last Visited Nodes on Node Name Header is already at the "
 "Maximum Value."
-msgstr "عدد الفروع الأخيرة المزورة على رأس اسم الفرع بلغ الحد الأقصى بالفعل."
+msgstr "بلغ عدد الفروع التي تمت زيارتها مؤخرًا في رأس اسم الفرع الحد الأقصى بالفعل."
 
 msgid ""
 "The Number of Last Visited Nodes on Node Name Header is already at the "
 "Minimum Value."
-msgstr "عدد الفروع الأخيرة المزورة على رأس اسم الفرع بلغ الحد الأدنى بالفعل."
+msgstr "بلغ عدد الفروع التي تمت زيارتها مؤخرًا في رأس اسم الفرع الحد الأدنى بالفعل."
 
 msgid "The Size of the Toolbar Icons is already at the Maximum Value."
 msgstr "يبلغ حجم رموز شريط الأدوات القيمة القصوى بالفعل."
@@ -529,7 +529,7 @@ msgid "Open Selected"
 msgstr "فتح المحدد"
 
 msgid "Handle the Bookmarks List"
-msgstr "مقبض قائمة الإشارات المرجعية"
+msgstr "إدارة قائمة الإشارات المرجعية"
 
 msgid "Move the Selected Bookmark Up"
 msgstr "نقل الإشارة المرجعية المحددة للأعلى"
@@ -658,7 +658,7 @@ msgid "About CherryTree"
 msgstr "عن البرنامج"
 
 msgid "Tree Summary Information"
-msgstr "ملخص معلومات الشجرة الأم"
+msgstr "ملخص معلومات الشجرة"
 
 msgid "Number of Rich Text Nodes"
 msgstr "عدد أفرع النص المنسق"
@@ -673,7 +673,7 @@ msgid "Number of Images"
 msgstr "عدد الصور"
 
 msgid "Number of LatexBoxes"
-msgstr "عدد خانات النصوص البرمجية"
+msgstr "عدد صناديق LaTeX"
 
 msgid "Number of Embedded Files"
 msgstr "عدد الملفات المضمنة"
@@ -1023,7 +1023,7 @@ msgid "This Node"
 msgstr "هذا الفرع"
 
 msgid "The Subnodes"
-msgstr "الفرع المضمن"
+msgstr "الفروع الفرعية"
 
 msgid "Read Only"
 msgstr "محمي ضد الكتابة"
@@ -1169,7 +1169,7 @@ msgid ""
 msgstr "لم يتم نسخ أي فرع سابق خلال هذه الجلسة أو لم تعد الشجرة المصدر متاحة."
 
 msgid "Show Menubar:"
-msgstr "إظهار/إخفاء _شريط الأدوات:"
+msgstr "إظهار _شريط القوائم:"
 
 #, c-format
 msgid "\"%s\" is Not a CherryTree File"
@@ -1295,7 +1295,7 @@ msgid "_Recent Documents"
 msgstr "_الملفات الأخيرة"
 
 msgid "C_hange Case"
-msgstr "تغيير الحالة"
+msgstr "ت_غيير حالة الأحرف"
 
 msgid "L_ist"
 msgstr "قا_ئمة"
@@ -1307,7 +1307,7 @@ msgid "Toggle _Font Property"
 msgstr "تبديل خاصية _الخط"
 
 msgid "_Toggle Heading Property"
-msgstr "تبديل خاصية العنوان"
+msgstr "_تبديل خاصية العنوان"
 
 msgid "I_nsert"
 msgstr "إ_دراج"
@@ -1331,7 +1331,7 @@ msgid "File"
 msgstr "ملف"
 
 msgid "_New Instance..."
-msgstr "_نافدة جديدة..."
+msgstr "_نافذة جديدة..."
 
 msgid "Start a New Instance of CherryTree"
 msgstr "بدء مثيل جديد من CherryTree"
@@ -1415,7 +1415,7 @@ msgid "_Undo"
 msgstr "_عودة للخلف"
 
 msgid "Undo Last Operation"
-msgstr "عودة من أخر"
+msgstr "التراجع عن آخر عملية"
 
 msgid "_Redo"
 msgstr "عودة للأمام"
@@ -1487,7 +1487,7 @@ msgid "Insert Horizontal Rule"
 msgstr "إدراج سطر أفقي"
 
 msgid "_Lower Case of Selection/Word"
-msgstr "خفض حالة التحديد/للكلمة"
+msgstr "_تحويل التحديد/الكلمة إلى أحرف صغيرة"
 
 msgid "Lower the Case of the Selection/the Underlying Word"
 msgstr "تحويل الأحرف المحددة/الكلمة الموجودة أسفل المؤشر إلى أحرف صغيرة"
@@ -1499,7 +1499,7 @@ msgid "Upper the Case of the Selection/the Underlying Word"
 msgstr "العلوي حالة التحديد/ الكلمة الأساسية"
 
 msgid "_Toggle Case of Selection/Word"
-msgstr "تبديل حالة التحديد/الكلمة"
+msgstr "_تبديل حالة التحديد/الكلمة"
 
 msgid "Toggle the Case of the Selection/the Underlying Word"
 msgstr "تبديل حالة التحديد/الكلمة الأساسية"
@@ -1517,7 +1517,7 @@ msgid "Copy as Plain Text, Discard the Rich Text Formatting"
 msgstr "انسخ كنص عادي، تجاهل تنسيق النص"
 
 msgid "_Paste as Plain Text"
-msgstr "لصق كنص عادي"
+msgstr "_لصق كنص عادي"
 
 msgid "Paste as Plain Text, Discard the Rich Text Formatting"
 msgstr "لصق كنص عادي، تجاهل تنسيق النص"
@@ -1553,7 +1553,7 @@ msgid "Move Up the Current Row/Selected Rows"
 msgstr "نقل الصف الحالي للأعلى/الصفوف المحددة"
 
 msgid "Mo_ve Down Row"
-msgstr "نقل الصف للأسفل"
+msgstr "نقل الصف ل_لأسفل"
 
 msgid "Move Down the Current Row/Selected Rows"
 msgstr "نقل الصف الحالي للأسفل/الصفوف المحددة"
@@ -1604,7 +1604,7 @@ msgid "De_lete Column"
 msgstr "حذ_ف العمود"
 
 msgid "Delete the Selected Table Column"
-msgstr "حذف جدول العمود المحدد"
+msgstr "حذف العمود المحدد من الجدول"
 
 msgid "Move Column _Left"
 msgstr "نقل العمود _لليسار"
@@ -1841,7 +1841,7 @@ msgid "Toggle h3 Property of the Selected Text"
 msgstr "تبديل النص المحدد إلى عنوان رقم 3"
 
 msgid "Toggle h_4 Property"
-msgstr "تبديل إلى العنوان ر_4"
+msgstr "تبديل خاصية عنوان الفقرة رقم _4"
 
 msgid "Toggle h4 Property of the Selected Text"
 msgstr "تبديل النص المحدد إلى عنوان رقم 4"
@@ -1877,7 +1877,7 @@ msgid "Toggle Superscript Property of the Selected Text"
 msgstr "تبديل وضع النص المحدد إلى نص مرتفع"
 
 msgid "Toggle _Monospace Property"
-msgstr "_تبديل خاصية الخط"
+msgstr "_تبديل خاصية الخط أحادي المسافة"
 
 msgid "Toggle Monospace Property of the Selected Text"
 msgstr "تبديل خاصية المسافة الأحادية للنص المحدد"
@@ -1886,7 +1886,7 @@ msgid "Set/Unset _Bulleted List"
 msgstr "تفعيل/إلغاء _القائمة النقطية"
 
 msgid "Set/Unset the Current Paragraph/Selection as a Bulleted List"
-msgstr "تعيين/ إلغاء تحديد الفقرة الحالية/التحديد كقائمة نقطية"
+msgstr "تفعيل/إلغاء القائمة النقطية للفقرة الحالية/التحديد"
 
 msgid "Set/Unset _Numbered List"
 msgstr "تفعيل/إلغاء _القائمة المرقمة"
@@ -1928,7 +1928,7 @@ msgid "_Indent Paragraph"
 msgstr "_بدأ الفقرة"
 
 msgid "Indent the Current Paragraph"
-msgstr "بدأ الفقرة الحالية"
+msgstr "إضافة مسافة بادئة للفقرة الحالية"
 
 msgid "_Unindent Paragraph"
 msgstr "_إلغاء بادئة الفقرة"
@@ -1964,10 +1964,10 @@ msgid "Toggle Enable/Disable VIM Mode"
 msgstr "تمكين/تعطيل وضع VIM"
 
 msgid "Stri_p Trailing Spaces"
-msgstr "زيادة مساحة ال_شريط"
+msgstr "إ_زالة المسافات في نهاية السطر"
 
 msgid "Strip Trailing Spaces"
-msgstr "زيادة مساحة الشريط"
+msgstr "إزالة المسافات في نهاية السطر"
 
 msgid "_Replace Tabs with Spaces"
 msgstr "_استبدال علامات الجدولة بمسافات"
@@ -1979,7 +1979,7 @@ msgid "_Command Palette..."
 msgstr "_لوحة الأوامر..."
 
 msgid "Command Palette"
-msgstr "لوحة القيادة"
+msgstr "لوحة الأوامر"
 
 msgid "_Execute Code All"
 msgstr "_تنفيذ كل الكود"
@@ -2072,7 +2072,7 @@ msgid ""
 msgstr "إدراج فرع بالتسلسل الهرمي سنة/شهر/يوم للغد تحت جذر الشجرة"
 
 msgid "Insert Tomorro_w's Node Under Selected Node"
-msgstr "إدراج عقدة الغد تحت الفرع المختار"
+msgstr "إدراج عقدة الغد _تحت الفرع المختار"
 
 msgid ""
 "Insert a Node with Hierarchy Year/Month/Day for Tomorrow Under the Selected "
@@ -2160,7 +2160,7 @@ msgid "Node Change _Parent..."
 msgstr "تغيير الشجرة الأم _للفرع..."
 
 msgid "Change the Selected Node's Parent"
-msgstr "تغيير الشجرة الأم للفرع المحدد"
+msgstr "تغيير الفرع الأم للفرع المحدد"
 
 msgid "Sort Tree _Ascending"
 msgstr "فرز الأشجار _تصاعدي"
@@ -2175,7 +2175,7 @@ msgid "Sort the Tree Descending"
 msgstr "فرز الشجرة تنازلي"
 
 msgid "Sort Siblings A_scending"
-msgstr "فرز الأشقاء تصاعديا"
+msgstr "فرز الأشقاء ت_صاعديًا"
 
 msgid "Sort all the Siblings of the Selected Node Ascending"
 msgstr "قم بفرز جميع أشقاء الفرع المحدد تصاعديًا"
@@ -2247,7 +2247,7 @@ msgid "Iterate the Last Replace Operation"
 msgstr "كرر عملية الاستبدال الأخيرة"
 
 msgid "Show All Matches _Dialog..."
-msgstr "عرض كل _الحوار المتطابق..."
+msgstr "عرض _مربع حوار جميع التطابقات..."
 
 msgid "Show Search All Matches Dialog"
 msgstr "إظهار مربع حوار البحث عن جميع المطابقات"
@@ -2280,13 +2280,13 @@ msgid "Toggle Focus Between Terminal and Text"
 msgstr "تبديل التركيز بين المحطه والنص"
 
 msgid "Show/Hide _Menubar"
-msgstr "إظهار/إخفاء _شريط الأدوات"
+msgstr "إظهار/إخفاء _شريط القوائم"
 
 msgid "Toggle Show/Hide Menubar"
 msgstr "إظهار/إخفاء شريط القوائم"
 
 msgid "Show/Hide Tool_bar"
-msgstr "إظهار/إخفاء شريط الأدوات"
+msgstr "إظهار/إخفاء شريط الأ_دوات"
 
 msgid "Toggle Show/Hide Toolbar"
 msgstr "تبديل إظهار/إخفاء شريط الأدوات"
@@ -2298,7 +2298,7 @@ msgid "Toggle Show/Hide Statusbar"
 msgstr "تبديل إظهار/إخفاء شريط الحالة"
 
 msgid "Show/Hide _Lines Node Parent to Children"
-msgstr "إظهار/إخفاء أسطر الفرع في الغصن"
+msgstr "إظهار/إخفاء _الخطوط الواصلة بين الفرع الأب والفروع التابعة"
 
 msgid "Toggle Show/Hide Lines Between Node Parent and Children"
 msgstr "تبديل إظهار/إخفاء الخطوط بين الفرع الأب والفروع التابعة له"
@@ -2352,7 +2352,7 @@ msgid "Always On Top On/Off"
 msgstr "دائمًا في الأعلى تفعيل/إيقاف"
 
 msgid "Disable Menubar i_n Titlebar"
-msgstr "إيقاف شريط القائمة في_ شريط العنوان"
+msgstr "إيقاف شريط القائمة _في شريط العنوان"
 
 msgid "Do Not Place the Menubar in the Titlebar"
 msgstr "عدم وضع شريط القوائم في شريط العنوان"
@@ -2445,7 +2445,7 @@ msgid "Add Nodes of a Mempad File to the Current Tree"
 msgstr "أضف فروع ملف Mempad إلى الشجرة الحالية"
 
 msgid "From _NoteCase HTML File"
-msgstr "من ملف NoteCase_ HTML"
+msgstr "من ملف _NoteCase HTML"
 
 msgid "Add Nodes of a NoteCase HTML File to the Current Tree"
 msgstr "إضافة فروع ملف NoteCase HTML إلى الشجرة الحالية"
@@ -2610,7 +2610,7 @@ msgid "_Save LatexBox as PNG..."
 msgstr "_حفظ بصيغة PNG..."
 
 msgid "Save the Selected LatexBox as a PNG file"
-msgstr "حفظ الصورة المحددة بصيغة PNG"
+msgstr "حفظ صندوق LaTeX المحدد كملف PNG"
 
 msgid "_Edit LatexBox..."
 msgstr "_تعديل خانة LaTeX..."
@@ -2622,7 +2622,7 @@ msgid "C_ut LatexBox"
 msgstr "ق_ص مربع LaTeX"
 
 msgid "Cut the Selected LatexBox"
-msgstr "قص خانة النص البرمجي"
+msgstr "قص صندوق LaTeX المحدد"
 
 msgid "_Copy LatexBox"
 msgstr "_نسخ خانة النص البرمجي"
@@ -2670,7 +2670,7 @@ msgid "Edit _Link..."
 msgstr "تعديل _الرابط..."
 
 msgid "Edit the Link Associated to the Image"
-msgstr "تعديل الر ابط المرتبط بالصورة"
+msgstr "تعديل الرابط المرتبط بالصورة"
 
 msgid "D_ismiss Link"
 msgstr "ت_جاهل الرابط"
@@ -2808,13 +2808,13 @@ msgid "Enable Custom Web Link Clicked Action"
 msgstr "تفعيل رابط ويب خاص برابط نقر مزدوج"
 
 msgid "Enable Custom File Link Clicked Action"
-msgstr "تفعيل ملف خاص برابط نقر مزدوج"
+msgstr "تفعيل الإجراء المخصص عند النقر على رابط ملف"
 
 msgid "Enable Custom Folder Link Clicked Action"
-msgstr "تفعيل مجلد خاص برابط نقر مزدوج"
+msgstr "تفعيل الإجراء المخصص عند النقر على رابط مجلد"
 
 msgid "Custom Actions"
-msgstr "حركة خاصة"
+msgstr "إجراءات مخصصة"
 
 msgid "Colors"
 msgstr "اللون"
@@ -2882,7 +2882,7 @@ msgid "Show Start Dialog When No Document Is Loaded"
 msgstr "إظهار مربع حوار البداية عند عدم تحميل أي مستند"
 
 msgid "Reload After External Update to CT* File"
-msgstr "إعادة التحميل بعد التحديث الخارجي لملف *CT"
+msgstr "إعادة التحميل بعد التحديث الخارجي لملف CT*"
 
 msgid "Enable Debug Log"
 msgstr "تفعيل سجل التصحيح"
@@ -2927,7 +2927,7 @@ msgid "Text Editor"
 msgstr "محرر النصوص"
 
 msgid "Internal Terminal Shell"
-msgstr "غلاف المحطه الداخلي"
+msgstr "مفسر أوامر الطرفية الداخلية"
 
 msgid "Add"
 msgstr "إضافة"
@@ -2939,7 +2939,7 @@ msgid "Command per Node/CodeBox Type"
 msgstr "أمر لكل فرع/نوع خانة النص البرمجي"
 
 msgid "Terminal Command"
-msgstr "امر المحطه"
+msgstr "أمر الطرفية"
 
 msgid "Code Execution"
 msgstr "تنفيذ الكود"
@@ -2987,7 +2987,7 @@ msgid "Auto Link URLs"
 msgstr "ربط عناوين URL تلقائيًا"
 
 msgid "At Triple Click Select the Whole Paragraph"
-msgstr "عند النقر 3 مرات, حدد الفقرة ب أكملها"
+msgstr "عند النقر ثلاث مرات، حدد الفقرة بأكملها"
 
 msgid "Enable Markdown Auto Replacement (Experimental)"
 msgstr "تمكين الاستبدال التلقائي (تجريبي)"
@@ -3038,7 +3038,7 @@ msgid "Tab Width"
 msgstr "عرض علامة التبويب"
 
 msgid "Insert Spaces Instead of Tabs"
-msgstr "إدراج مساحة بدل علامات التبويب"
+msgstr "إدراج مسافات بدل علامات التبويب"
 
 msgid "Use Line Wrapping"
 msgstr "استخدام التفاف الأسطر"
@@ -3047,7 +3047,7 @@ msgid "Line Wrapping Indentation"
 msgstr "المسافة البادئة للالتفاف على الخط"
 
 msgid "Enable Automatic Indentation"
-msgstr "تفعيل الحجز التلقائي للمسافة"
+msgstr "تفعيل المسافة البادئة التلقائية"
 
 msgid "Scroll Beyond Last Line"
 msgstr "انتقل إلى ما بعد السطر الأخير"

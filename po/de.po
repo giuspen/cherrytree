@@ -769,7 +769,7 @@ msgid "Automatic Syntax Highlighting"
 msgstr "Automatische Syntaxhervorhebung"
 
 msgid "Type"
-msgstr "Knotentyp"
+msgstr "Typ"
 
 msgid "pixels"
 msgstr "Pixel"
@@ -2117,8 +2117,8 @@ msgstr "Knoten für _morgen am Anfang der Baumstruktur einfügen"
 msgid ""
 "Insert a Node with Hierarchy Year/Month/Day for Tomorrow Under the Tree Root"
 msgstr ""
-"Knoten mit der Hierarchie Jahr/Monat/Tag für morgen am Anfang der "
-"Baumstruktur einfügen"
+"Knoten mit der Hierarchie Jahr/Monat/Tag für morgen "
+"unter dem Wurzelknoten einfügen"
 
 msgid "Insert Tomorro_w's Node Under Selected Node"
 msgstr "Knoten für mo_rgen unter dem markierten Knoten einfügen"
@@ -2634,7 +2634,7 @@ msgid "Copy Link to the Underlying Anchor to Clipboard"
 msgstr "Verknüpfung auf Anker in Zwischenablage kopieren"
 
 msgid "C_ut Embedded File"
-msgstr "Eingebettete Datei ausschneiden"
+msgstr "Eingebettete Datei a_usschneiden"
 
 msgid "Cut the Selected Embedded File"
 msgstr "Ausgewählte eingebettete Datei ausschneiden"
@@ -2769,7 +2769,7 @@ msgid "Text and Code"
 msgstr "Text und Code"
 
 msgid "Plain Text and Code"
-msgstr "Text und Code"
+msgstr "Klartext und Code"
 
 msgid "Tree Explorer"
 msgstr "Baumstruktur-Explorer"
@@ -2832,7 +2832,7 @@ msgid "Last Visited Nodes on Node Name Header"
 msgstr "Namen zuletzt besuchter Knoten in der Kopfzeile"
 
 msgid "Scrollbar Slider Minimum Size (0 = System Default)"
-msgstr "Minimale Breite für Scrollbalken (0 = Systemstandard)"
+msgstr "Mindestgröße des Scrollbalken-Schiebers (0 = Systemstandard)"
 
 msgid "Scrollbar Overlays Text Editor"
 msgstr "Scrollbalken überlappt Texteditor"
@@ -2862,10 +2862,10 @@ msgid "Enable Custom Web Link Clicked Action"
 msgstr "Eigene Anwendung für Web-Verknüpfungen"
 
 msgid "Enable Custom File Link Clicked Action"
-msgstr "Eigene Anwendung für Datei-Verknüpfungen"
+msgstr "Benutzerdefinierte Aktion beim Anklicken von Datei-Links aktivieren"
 
 msgid "Enable Custom Folder Link Clicked Action"
-msgstr "Eigene Anwendung für Ordner-Verknüpfungen"
+msgstr "Benutzerdefinierte Aktion beim Anklicken von Ordner-Links aktivieren"
 
 msgid "Custom Actions"
 msgstr "Benutzerdefinierte Aktionen"

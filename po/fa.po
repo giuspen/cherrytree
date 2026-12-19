@@ -67,8 +67,8 @@ msgid ""
 "A folder '%s' already exists in '%s'.\n"
 "<b>Do you want to replace it?</b>"
 msgstr ""
-"پوشه  '%s' در این آدرس موجود است '%s'.\n"
-"<b>آیا از حذف این مورد اطمینان دارید؟</b>"
+"پوشه '%s' از قبل در '%s' وجود دارد.\n"
+"<b>آیا می‌خواهید آن را جایگزین کنید؟</b>"
 
 #, c-format
 msgid ""
@@ -221,15 +221,14 @@ msgid ""
 "You must associate a command to '%s'.\n"
 "Do so in the Preferences Dialog."
 msgstr ""
-"یاد دستوری را به '%s'تخصیص دهید.\n"
-"این کار را در صفحه تنظبمات انجام دهید."
+"باید دستوری را به '%s' تخصیص دهید.\n"
+"این کار را در پنجرهٔ تنظیمات انجام دهید."
 
 msgid ""
 "Install the package 'xterm' or configure a different terminal in the "
 "Preferences Dialog."
 msgstr ""
-"پکیج 'xterm' را نصب کنید با ترمینال دیگری را از طریق صفحه تنظیمات پیاده سازی "
-"کنید."
+"بستهٔ 'xterm' را نصب کنید یا ترمینال دیگری را در پنجرهٔ تنظیمات پیکربندی کنید."
 
 msgid "Edit Table Properties"
 msgstr "ویرایش مشخصات جدول"
@@ -288,7 +287,7 @@ msgstr ""
 
 #, c-format
 msgid "Are you sure to <b>Delete the node '%s'?</b>"
-msgstr "آیا از حذف گره <b>اطمینان دارید '%s'؟</b>"
+msgstr "آیا مطمئن هستید که <b>گره '%s' را حذف کنید؟</b>"
 
 #, c-format
 msgid "Are you sure to <b>Delete %s selected nodes?</b>"
@@ -744,7 +743,7 @@ msgid "Plain Text"
 msgstr "متن ساده"
 
 msgid "Automatic Syntax Highlighting"
-msgstr "رنگ آمیختگی خودکار نوشتار"
+msgstr "برجسته‌سازی نحوی خودکار"
 
 msgid "Type"
 msgstr "نوع"
@@ -1304,7 +1303,7 @@ msgid "_Recent Documents"
 msgstr "اسناد اخیر"
 
 msgid "C_hange Case"
-msgstr "تغییر مورد"
+msgstr "_تغییر بزرگی/کوچکی حروف"
 
 msgid "L_ist"
 msgstr "لیست"
@@ -1799,7 +1798,7 @@ msgid "Text _Color Foreground"
 msgstr "رنگ پیش‌زمینهٔ متن"
 
 msgid "Change the Color of the Selected Text Foreground"
-msgstr "تغییر رنگ زمینه متن انتخابی"
+msgstr "تغییر رنگ پیش‌زمینه متن انتخاب‌شده"
 
 msgid "Text C_olor Background"
 msgstr "رنگ _پس‌زمینهٔ متن"
@@ -1886,7 +1885,7 @@ msgid "Toggle Superscript Property of the Selected Text"
 msgstr "تغییر وضعیت مشخصه بالانویس برای متن انتخاب شده"
 
 msgid "Toggle _Monospace Property"
-msgstr "تغییر وضعیت مشخصه تک فضا"
+msgstr "_تغییر وضعیت ویژگی تک‌عرض"
 
 msgid "Toggle Monospace Property of the Selected Text"
 msgstr "تغییر وضعیت مشخصه تک فضا برای متن انتخاب شده"
@@ -1973,10 +1972,10 @@ msgid "Toggle Enable/Disable VIM Mode"
 msgstr "تغییر وضعیت فعال/غیرفعال حالت VIM"
 
 msgid "Stri_p Trailing Spaces"
-msgstr "فضاهای دنباله دار نواری"
+msgstr "_حذف فاصله‌های انتهایی"
 
 msgid "Strip Trailing Spaces"
-msgstr "فضاهای دنباله دار نواری"
+msgstr "حذف فاصله‌های انتهایی"
 
 msgid "_Replace Tabs with Spaces"
 msgstr "_جایگزینی تب‌ها با فاصله‌ها"
@@ -2045,7 +2044,7 @@ msgid "_Create Shared Node"
 msgstr "ساخت گره مشترک"
 
 msgid "Create a New Node Sharing the Same Data of the Selected Node"
-msgstr "اضافه کردن گره جدید دارای والد یکسان با گره فعلی"
+msgstr "ایجاد گره جدیدی که داده‌های گره انتخاب‌شده را به اشتراک می‌گذارد"
 
 msgid "Copy Node and S_ubnodes"
 msgstr "کپی گره و زیرگره ها"
@@ -2200,7 +2199,7 @@ msgid "De_lete Node"
 msgstr "حذف گره"
 
 msgid "Delete the Selected Node"
-msgstr "حذذف گره انتخاب شده"
+msgstr "حذف گره انتخاب‌شده"
 
 msgid "Find/Replace"
 msgstr "یافتن/جاگزینی"
@@ -2776,7 +2775,7 @@ msgid "Show the Full Path in the Node Name Header"
 msgstr "نمایش مسیر کامل در نام سر صفحه گره"
 
 msgid "Dedicated Bookmarks Menu in Menubar"
-msgstr "منو نشان ها مجزا از نوار منو"
+msgstr "منوی جداگانهٔ نشانک‌ها در نوار منو"
 
 msgid "Menubar in Titlebar"
 msgstr "نوار منو در نوار عنوان"
@@ -2892,7 +2891,7 @@ msgid "Show Start Dialog When No Document Is Loaded"
 msgstr "نمایش صفحه شروع هنگامی که هیچ سندی بارگذاری نشده است"
 
 msgid "Reload After External Update to CT* File"
-msgstr "باگذاری مجدد بعد از به روز رسانی خارجی در فایل *CT"
+msgstr "بارگذاری مجدد پس از به‌روزرسانی خارجی فایل CT*"
 
 msgid "Enable Debug Log"
 msgstr "فعال سازی تاریخچه رفع خطا"
@@ -2937,7 +2936,7 @@ msgid "Text Editor"
 msgstr "ویرایشگر متن"
 
 msgid "Internal Terminal Shell"
-msgstr "پوسته ترمینالی اینترنت"
+msgstr "پوستهٔ ترمینال داخلی"
 
 msgid "Add"
 msgstr "اضافه"
@@ -2949,7 +2948,7 @@ msgid "Command per Node/CodeBox Type"
 msgstr "دستور به ازای نوع جعبه کد/گره"
 
 msgid "Terminal Command"
-msgstr "دستو ترمینال"
+msgstr "دستور ترمینال"
 
 msgid "Code Execution"
 msgstr "اجرای کد"
@@ -3165,7 +3164,7 @@ msgid "Hide Auxiliary Icon"
 msgstr "مخفی کردن نماد کمکی"
 
 msgid "Default Text Nodes Icons"
-msgstr "متن پیشفرض نمادهای گره ها"
+msgstr "نمادهای پیش‌فرض گره‌های متنی"
 
 msgid "Restore Expanded/Collapsed Status"
 msgstr "بازگردانی وضعیت بسط شده/جمع شده"
@@ -3206,7 +3205,7 @@ msgstr "در حال نوشتن به روی دیسک..."
 
 #, c-format
 msgid "You Have No Write Access to %s"
-msgstr "شما دستسی نوشتن در  %s را ندارید"
+msgstr "شما دسترسی نوشتن در %s را ندارید"
 
 #, c-format
 msgid "Enter Password for %s"

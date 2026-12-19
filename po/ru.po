@@ -667,7 +667,7 @@ msgid "Ask Confirmation Before Executing the Code"
 msgstr "Запрашивать подтверждение перед выполнением кода"
 
 msgid "Use Internal Terminal"
-msgstr "Использовать встроеный терминал"
+msgstr "Использовать встроенный терминал"
 
 msgid ""
 "A Hierarchical Note Taking Application, featuring Rich Text and Syntax "
@@ -830,7 +830,7 @@ msgid "Table Size"
 msgstr "Размер таблицы"
 
 msgid "Column Properties"
-msgstr "Ширина столбца"
+msgstr "Свойства столбца"
 
 msgid "Lightweight Interface (much faster for large tables)"
 msgstr "Облегчённый интерфейс (намного быстрее для больших таблиц)"
@@ -1209,7 +1209,7 @@ msgstr ""
 "открытые документы CherryTree"
 
 msgid "_Hide"
-msgstr "Свернуть..."
+msgstr "Скрыть"
 
 msgid "_Quit"
 msgstr "Выход"
@@ -1390,7 +1390,7 @@ msgid "Toggle _Font Property"
 msgstr "Изменить шрифт"
 
 msgid "_Toggle Heading Property"
-msgstr "Изменить размер"
+msgstr "Переключить стиль заголовка"
 
 msgid "I_nsert"
 msgstr "Вставить"
@@ -1686,7 +1686,7 @@ msgstr ""
 "выделенного текста в ПРОПИСНЫЕ "
 
 msgid "_Toggle Case of Selection/Word"
-msgstr "иЗМЕНИТЬ"
+msgstr "_Переключить регистр"
 
 msgid "Toggle the Case of the Selection/the Underlying Word"
 msgstr ""
@@ -1716,7 +1716,7 @@ msgstr ""
 "без форматирования в буфер обмена"
 
 msgid "_Paste as Plain Text"
-msgstr "Вставить текст"
+msgstr "_Вставить как обычный текст"
 
 msgid "Paste as Plain Text, Discard the Rich Text Formatting"
 msgstr ""
@@ -2271,7 +2271,7 @@ msgstr ""
 "Надстрочный знак\n"
 "\n"
 "Создать маленькие знаки \n"
-"выше опорной линии теста"
+"выше опорной линии текста"
 
 msgid "Toggle _Monospace Property"
 msgstr "Моношрифт"
@@ -2584,7 +2584,7 @@ msgstr ""
 "ветвь не добавляется, а становится активной"
 
 msgid "Insert Tomorro_w's Node Under Selected Node"
-msgstr "Вставить завтрашнюю ветвь после..."
+msgstr "Вставить завтрашнюю ветвь под выбранную ветвь"
 
 msgid ""
 "Insert a Node with Hierarchy Year/Month/Day for Tomorrow Under the Selected "
@@ -3788,7 +3788,7 @@ msgid "Text Editor"
 msgstr "Текстовый редактор"
 
 msgid "Internal Terminal Shell"
-msgstr "Использовать встроеный терминал"
+msgstr "Командная оболочка внутреннего терминала"
 
 msgid "Add"
 msgstr "Добавить"
@@ -3806,7 +3806,7 @@ msgid "Code Execution"
 msgstr "Выполнение кода"
 
 msgid "Select Element to Add"
-msgstr "Часто используемые команды"
+msgstr "Выберите элемент для добавления"
 
 msgid "Enable Spell Check"
 msgstr "Проверка орфографии"
@@ -4050,7 +4050,7 @@ msgstr "Показывать названия ветвей при выборе �
 
 #, c-format
 msgid "'%s' is Not a Valid Archive"
-msgstr "'%s' не допустимый архив"
+msgstr "'%s' не является допустимым архивом"
 
 msgid "Writing to Disk..."
 msgstr "Запись на диск..."

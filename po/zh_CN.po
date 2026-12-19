@@ -820,7 +820,7 @@ msgid "More Words, Exact Match"
 msgstr "更多词语，精确匹配"
 
 msgid "More Words, Disregard Order"
-msgstr "更多词语，忽略顺序"
+msgstr "多个词语，忽略顺序"
 
 msgid "More Words, Match Any"
 msgstr "更多词语，匹配任意"
@@ -898,7 +898,7 @@ msgid "Line"
 msgstr "行"
 
 msgid "Line Content"
-msgstr "首行内容"
+msgstr "行内容"
 
 msgid "Hide"
 msgstr "隐藏"
@@ -1113,7 +1113,7 @@ msgid "For example, on Ubuntu the packages to install are:"
 msgstr "例如，在Ubuntu上安装软件包："
 
 msgid "For example, on macOS the packages to install are:"
-msgstr "例如，在Mac OS安装软件包："
+msgstr "例如，在 macOS 上需要安装的软件包："
 
 msgid "Could not access the executable 'latex'"
 msgstr "无法访问可执行文件“latex”"
@@ -1330,7 +1330,7 @@ msgid "File"
 msgstr "文件"
 
 msgid "_New Instance..."
-msgstr "新建实例(_N)"
+msgstr "新建实例(_N)..."
 
 msgid "Start a New Instance of CherryTree"
 msgstr "开始一个新的CherryTree实例"
@@ -1423,7 +1423,7 @@ msgid "Redo Previously Discarded Operation"
 msgstr "重复上次已撤销的操作"
 
 msgid "Insert I_mage..."
-msgstr "插入图片(_M)"
+msgstr "插入图片(_M)..."
 
 msgid "Insert an Image"
 msgstr "插入一张图片"
@@ -1441,7 +1441,7 @@ msgid "Insert a Table"
 msgstr "插入一个表格"
 
 msgid "Insert _CodeBox..."
-msgstr "插入代码框(_C)"
+msgstr "插入代码框(_C)..."
 
 msgid "Insert _File..."
 msgstr "插入文件(_F)..."
@@ -1456,7 +1456,7 @@ msgid "Insert a Link/Edit the Underlying Link"
 msgstr "插入/编辑链接"
 
 msgid "Insert _Anchor..."
-msgstr "插入锚点(_A)"
+msgstr "插入锚点(_A)..."
 
 msgid "Insert an Anchor"
 msgstr "插入一个锚点"
@@ -1474,7 +1474,7 @@ msgid "Insert Timestamp"
 msgstr "插入时间戳"
 
 msgid "Insert _Special Character..."
-msgstr "插入特殊字符(_S)"
+msgstr "插入特殊字符(_S)..."
 
 msgid "Insert a Special Character"
 msgstr "插入一个特殊字符"
@@ -1486,7 +1486,7 @@ msgid "Insert Horizontal Rule"
 msgstr "插入分割线"
 
 msgid "_Lower Case of Selection/Word"
-msgstr "选中文字转换为小写(_L)"
+msgstr "将选中文本/单词转换为小写(_L)"
 
 msgid "Lower the Case of the Selection/the Underlying Word"
 msgstr "选中文字转换为小写"
@@ -1498,7 +1498,7 @@ msgid "Upper the Case of the Selection/the Underlying Word"
 msgstr "将选中内容或光标所在单词转换为大写"
 
 msgid "_Toggle Case of Selection/Word"
-msgstr "切换已选中文字的大小写(_T)"
+msgstr "切换选中文本/单词的大小写(_T)"
 
 msgid "Toggle the Case of the Selection/the Underlying Word"
 msgstr "切换选中内容或光标所在单词的大小写"
@@ -1603,7 +1603,7 @@ msgid "De_lete Column"
 msgstr "删除列(_L)"
 
 msgid "Delete the Selected Table Column"
-msgstr "删除选定的列表"
+msgstr "删除选定的表格列"
 
 msgid "Move Column _Left"
 msgstr "向左移动列(_L)"
@@ -1885,7 +1885,7 @@ msgid "Set/Unset _Bulleted List"
 msgstr "设置/取消符号列表(_B)"
 
 msgid "Set/Unset the Current Paragraph/Selection as a Bulleted List"
-msgstr "设置/取消符号列表"
+msgstr "将当前段落/选中内容设为或取消符号列表"
 
 msgid "Set/Unset _Numbered List"
 msgstr "设置/取消数字列表(_N)"
@@ -1903,7 +1903,7 @@ msgid "Justify _Left"
 msgstr "左对齐(_L)"
 
 msgid "Justify Left the Current Paragraph"
-msgstr "前端段落左对齐"
+msgstr "当前段落左对齐"
 
 msgid "Justify _Center"
 msgstr "居中对齐(_C)"
@@ -2071,7 +2071,7 @@ msgid ""
 msgstr "在根节点下插入明日的年/月/日层级节点"
 
 msgid "Insert Tomorro_w's Node Under Selected Node"
-msgstr "在选中节点后插入明日节点(_W)"
+msgstr "在选中节点下插入明日节点(_W)"
 
 msgid ""
 "Insert a Node with Hierarchy Year/Month/Day for Tomorrow Under the Selected "
@@ -2171,7 +2171,7 @@ msgid "Sort Tree _Descending"
 msgstr "降序排序树(_D)"
 
 msgid "Sort the Tree Descending"
-msgstr "降序排序所有树"
+msgstr "降序排序树"
 
 msgid "Sort Siblings A_scending"
 msgstr "升序排序同级(_S)"
@@ -2201,13 +2201,13 @@ msgid "Quick Node Selection"
 msgstr "快速节点选择"
 
 msgid "Find in _Nodes Names and Tags..."
-msgstr "在节点名和标签中搜索(_N)"
+msgstr "在节点名和标签中搜索(_N)..."
 
 msgid "Find in Nodes Names and Tags"
 msgstr "在节点名和标签中搜索"
 
 msgid "_Find in Node Content..."
-msgstr "在节点内容中搜索(_F)"
+msgstr "在节点内容中搜索(_F)..."
 
 msgid "Find into the Selected Node Content"
 msgstr "在已选节点内容中搜索"
@@ -2246,7 +2246,7 @@ msgid "Iterate the Last Replace Operation"
 msgstr "重复上次替换操作"
 
 msgid "Show All Matches _Dialog..."
-msgstr "显示所有已匹配的对话框(_D)"
+msgstr "显示所有匹配结果对话框(_D)..."
 
 msgid "Show Search All Matches Dialog"
 msgstr "显示所有已匹配的搜索对话框"
@@ -2255,7 +2255,7 @@ msgid "_Clear All Exclusions From Search"
 msgstr "清除搜索中的所有排除项(_C)"
 
 msgid "Clear All Tree Nodes Properties of Exclusions From Search"
-msgstr "从搜索中清除排除的所有树节点属性"
+msgstr "清除所有树节点的搜索排除属性"
 
 msgid "View"
 msgstr "视图"
@@ -2351,7 +2351,7 @@ msgid "Always On Top On/Off"
 msgstr "开启/关闭始终置顶"
 
 msgid "Disable Menubar i_n Titlebar"
-msgstr "取消将菜单栏放置在标题栏中"
+msgstr "取消将菜单栏放置在标题栏中(_N)"
 
 msgid "Do Not Place the Menubar in the Titlebar"
 msgstr "不将菜单栏放置在标题栏中"
@@ -2444,7 +2444,7 @@ msgid "Add Nodes of a Mempad File to the Current Tree"
 msgstr "从Mempad文件添加节点到当前树"
 
 msgid "From _NoteCase HTML File"
-msgstr "来自备注案例HTML文件(_N)"
+msgstr "从 NoteCase HTML 文件导入(_N)"
 
 msgid "Add Nodes of a NoteCase HTML File to the Current Tree"
 msgstr "将NoteCase HTML文件的节点添加到当前树"
@@ -2498,7 +2498,7 @@ msgid "_Export To CherryTree"
 msgstr "导出到CherryTree文档(_E)"
 
 msgid "Export To CherryTree File or Folder"
-msgstr "导出到CherryTree文件夹"
+msgstr "导出到 CherryTree 文件或文件夹"
 
 msgid "Help"
 msgstr "帮助"
@@ -2546,7 +2546,7 @@ msgid "_Open Preferences Directory"
 msgstr "打开偏好目录(_O)"
 
 msgid "Open the Directory with Preferences Files"
-msgstr "通过偏好文件打开目录"
+msgstr "打开包含首选项文件的目录"
 
 msgid "C_ut Anchor"
 msgstr "剪切锚点(_U)"
@@ -2711,7 +2711,7 @@ msgid "English"
 msgstr "英语"
 
 msgid "Text and Code"
-msgstr "纯文本和代码"
+msgstr "文本和代码"
 
 msgid "Plain Text and Code"
 msgstr "纯文本和代码"
@@ -2765,7 +2765,7 @@ msgid "Show the Full Path in the Node Name Header"
 msgstr "在节点名称栏中显示完整路径"
 
 msgid "Dedicated Bookmarks Menu in Menubar"
-msgstr "在菜单栏中显示书签"
+msgstr "在菜单栏中显示专用书签菜单"
 
 msgid "Menubar in Titlebar"
 msgstr "标题栏中的菜单栏"
@@ -2881,7 +2881,7 @@ msgid "Show Start Dialog When No Document Is Loaded"
 msgstr "未加载文档时显示开始对话框"
 
 msgid "Reload After External Update to CT* File"
-msgstr "将重载，因CT*文件在外部被修改"
+msgstr "CT* 文件被外部更新后重新加载"
 
 msgid "Enable Debug Log"
 msgstr "开启调试日志"
@@ -2926,7 +2926,7 @@ msgid "Text Editor"
 msgstr "文本编辑器"
 
 msgid "Internal Terminal Shell"
-msgstr "使用内部终端"
+msgstr "内部终端 Shell"
 
 msgid "Add"
 msgstr "添加"
@@ -3195,7 +3195,7 @@ msgstr "正在写入到磁盘..."
 
 #, c-format
 msgid "You Have No Write Access to %s"
-msgstr "您没有%s文件的写入权限"
+msgstr "您没有对 %s 的写入权限"
 
 #, c-format
 msgid "Enter Password for %s"

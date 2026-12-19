@@ -67,7 +67,7 @@ msgid ""
 "A folder '%s' already exists in '%s'.\n"
 "<b>Do you want to replace it?</b>"
 msgstr ""
-"'%s' में '%s' नाम का फ़ोल्डर पहले से मौजूद है।\n"
+"फ़ोल्डर '%s' पहले से '%s' में मौजूद है।\n"
 "<b>क्या आप इसे बदलना चाहते हैं?</b>"
 
 #, c-format
@@ -158,7 +158,7 @@ msgid "You Are Using a Development Version."
 msgstr "आप एक विकास संस्करण का उपयोग कर रहे हैं।"
 
 msgid "Who is the Parent?"
-msgstr "पॆरॆंट कौन है ?"
+msgstr "किसके अंतर्गत जोड़ें?"
 
 msgid "Cancel"
 msgstr "रद्द करें"
@@ -665,7 +665,7 @@ msgid "About CherryTree"
 msgstr "चेरी ट्री के बारे में"
 
 msgid "Tree Summary Information"
-msgstr "ट्री के बारे मैं सारांश जानकारी"
+msgstr "ट्री की सारांश जानकारी"
 
 msgid "Number of Rich Text Nodes"
 msgstr "रिच टेक्स्ट नोड्स की संख्या"
@@ -738,7 +738,7 @@ msgid "Width"
 msgstr "चौड़ाई"
 
 msgid "Height"
-msgstr "कद"
+msgstr "ऊँचाई"
 
 msgid "Plain Text"
 msgstr "सादा टेक्स्ट"
@@ -906,7 +906,7 @@ msgid "Line"
 msgstr "लाइन"
 
 msgid "Line Content"
-msgstr "लाइन कंटैट"
+msgstr "पंक्ति की सामग्री"
 
 msgid "Hide"
 msgstr "छुपाएं"
@@ -1084,7 +1084,7 @@ msgid "New Node in New Page"
 msgstr "नए पृष्ठ में नया नोड"
 
 msgid "Single File"
-msgstr "एक दस्तावेज"
+msgstr "एकल फ़ाइल"
 
 msgid "Subnodes in Subfolders"
 msgstr "सबफ़ोल्डर में सबनोड"
@@ -1154,7 +1154,7 @@ msgid "Hide the Window"
 msgstr "विंडो छुपाएँ"
 
 msgid "Quit the Application"
-msgstr "एप्लीकेशन से बाहर आये"
+msgstr "एप्लिकेशन बंद करें"
 
 msgid "Spell Check"
 msgstr "वर्तनी की जाँच"
@@ -1300,10 +1300,10 @@ msgid "_Preferences"
 msgstr "पसंद"
 
 msgid "_Recent Documents"
-msgstr "हाल का दस्तावेज़"
+msgstr "_हाल के दस्तावेज़"
 
 msgid "C_hange Case"
-msgstr "C_हैंग केस"
+msgstr "अक्षर केस _बदलें"
 
 msgid "L_ist"
 msgstr "स_ूची"
@@ -1321,7 +1321,7 @@ msgid "I_nsert"
 msgstr "_सम्मिलित करें"
 
 msgid "_Find"
-msgstr "ढूंढो"
+msgstr "_ढूँढें"
 
 msgid "_Replace"
 msgstr "_प्रतिस्थापित करें"
@@ -1432,7 +1432,7 @@ msgid "Redo Previously Discarded Operation"
 msgstr "पूर्व में छोड़े गए ऑपरेशन को फिर से करें"
 
 msgid "Insert I_mage..."
-msgstr "_Image डालें..."
+msgstr "_चित्र डालें..."
 
 msgid "Insert an Image"
 msgstr "एक चित्र डालें"
@@ -1495,7 +1495,7 @@ msgid "Insert Horizontal Rule"
 msgstr "क्षैतिज नियम डालें"
 
 msgid "_Lower Case of Selection/Word"
-msgstr "चयन/शब्द का निचला मामला"
+msgstr "_चयन/शब्द को लोअरकेस करें"
 
 msgid "Lower the Case of the Selection/the Underlying Word"
 msgstr "चयनित टेक्स्ट/कर्सर के नीचे के शब्द को लोअरकेस में बदलें"
@@ -1507,7 +1507,7 @@ msgid "Upper the Case of the Selection/the Underlying Word"
 msgstr "चयन या कर्सर के नीचे के शब्द को बड़े अक्षरों में बदलें"
 
 msgid "_Toggle Case of Selection/Word"
-msgstr "_चयन/शब्द का टॉगल केस"
+msgstr "_चयन/शब्द का केस बदलें"
 
 msgid "Toggle the Case of the Selection/the Underlying Word"
 msgstr "चयन/कर्सर के नीचे के शब्द के अक्षरों का रूप बदलें"
@@ -1525,10 +1525,10 @@ msgid "Copy as Plain Text, Discard the Rich Text Formatting"
 msgstr "Plain Text के रूप में  कॉपी  , Rich text को त्यागें"
 
 msgid "_Paste as Plain Text"
-msgstr "Plain Text के रूप मे पेस्ट करें"
+msgstr "_सादा टेक्स्ट के रूप में पेस्ट करें"
 
 msgid "Paste as Plain Text, Discard the Rich Text Formatting"
-msgstr "Plain Text के रूप मे पेस्ट करें,Rich text को त्यागें"
+msgstr "सादा टेक्स्ट के रूप में पेस्ट करें, रिच टेक्स्ट स्वरूपण छोड़ें"
 
 msgid "C_ut Row"
 msgstr "पंक्ति _काटें"
@@ -1645,7 +1645,7 @@ msgid "Add a Table Row"
 msgstr "एक तालिका पंक्ति जोड़ें"
 
 msgid "Cu_t Row"
-msgstr "कट रो"
+msgstr "पंक्ति _काटें"
 
 msgid "Cut a Table Row"
 msgstr "एक टेबल पंक्ति काटें"
@@ -1657,7 +1657,7 @@ msgid "Copy a Table Row"
 msgstr "तालिका पंक्ति की प्रतिलिपि बनाएँ"
 
 msgid "_Paste Row"
-msgstr "पंक्ति चिपकाएँ"
+msgstr "_पंक्ति चिपकाएँ"
 
 msgid "Paste a Table Row"
 msgstr "तालिका पंक्ति चिपकाएँ"
@@ -1699,7 +1699,7 @@ msgid "_Table Export..."
 msgstr "_टेबल निर्यात..."
 
 msgid "Export Table as CSV File"
-msgstr "CSV फ़ाइल के रूप में निर्यात तालिका"
+msgstr "तालिका को CSV फ़ाइल के रूप में निर्यात करें"
 
 msgid "Change CodeBox _Properties..."
 msgstr "कोडबॉक्स _गुण बदलें..."
@@ -1909,10 +1909,10 @@ msgid "Set/Unset the Current Paragraph/Selection as a To-Do List"
 msgstr "वर्तमान अनुच्छेद/चयन को टू-डू सूची के रूप में सेट/अनसेट करें"
 
 msgid "Justify _Left"
-msgstr "औचित्य _बाएं"
+msgstr "_बाएँ संरेखित करें"
 
 msgid "Justify Left the Current Paragraph"
-msgstr "लेफ्ट पैराग्राफ को जस्टिफाई कीजिये"
+msgstr "वर्तमान अनुच्छेद को बाएँ संरेखित करें"
 
 msgid "Justify _Center"
 msgstr "बीच में _संरेखित करें"
@@ -1930,7 +1930,7 @@ msgid "Justify _Fill"
 msgstr "दोनों ओर _संरेखण"
 
 msgid "Justify Fill the Current Paragraph"
-msgstr "वर्तमान पैराग्राफ को भरने का औचित्य सिद्ध करें"
+msgstr "वर्तमान अनुच्छेद को दोनों किनारों से संरेखित करें"
 
 msgid "_Indent Paragraph"
 msgstr "_इंडेंट पैराग्राफ"
@@ -1939,7 +1939,7 @@ msgid "Indent the Current Paragraph"
 msgstr "वर्तमान पैराग्राफ को इंडेंट करें"
 
 msgid "_Unindent Paragraph"
-msgstr "_अनइंडेंट पैराग्राफ"
+msgstr "_अनुच्छेद का इंडेंटेशन हटाएँ"
 
 msgid "Unindent the Current Paragraph"
 msgstr "वर्तमान पैराग्राफ को अनइंडेंट करें"
@@ -1972,10 +1972,10 @@ msgid "Toggle Enable/Disable VIM Mode"
 msgstr "VIM मोड सक्षम/अक्षम करें टॉगल करें"
 
 msgid "Stri_p Trailing Spaces"
-msgstr "स्ट्रिप ट्रेलिंग स्पेस"
+msgstr "_पंक्ति के अंत के रिक्त स्थान हटाएँ"
 
 msgid "Strip Trailing Spaces"
-msgstr "स्ट्रिप ट्रेलिंग स्पेस"
+msgstr "पंक्ति के अंत के रिक्त स्थान हटाएँ"
 
 msgid "_Replace Tabs with Spaces"
 msgstr "टैब को _रिक्त स्थान से बदलें"
@@ -2168,7 +2168,7 @@ msgid "Node Change _Parent..."
 msgstr "नोड _पेरेंट बदलें..."
 
 msgid "Change the Selected Node's Parent"
-msgstr "चयनित नोड के पॆरॆंट को बदलें"
+msgstr "चयनित नोड का पैरेंट बदलें"
 
 msgid "Sort Tree _Ascending"
 msgstr "ट्री को आरोही क्रमबद्ध करें"
@@ -2183,7 +2183,7 @@ msgid "Sort the Tree Descending"
 msgstr "ट्री के अवरोही क्रम को छाँटें"
 
 msgid "Sort Siblings A_scending"
-msgstr "Siblings को आरोही क्रम में लगाएं"
+msgstr "सहोदर नोड्स को _आरोही क्रम में क्रमबद्ध करें"
 
 msgid "Sort all the Siblings of the Selected Node Ascending"
 msgstr "चयनित नोड के सभी सहोदर नोड्स को आरोही क्रम में क्रमबद्ध करें"
@@ -2255,7 +2255,7 @@ msgid "Iterate the Last Replace Operation"
 msgstr "अंतिम प्रतिस्थापन ऑपरेशन को पुनरावृत्त करें"
 
 msgid "Show All Matches _Dialog..."
-msgstr "सभी मिलान _संवाद दिखाएं..."
+msgstr "सभी मिलान _संवाद में दिखाएँ..."
 
 msgid "Show Search All Matches Dialog"
 msgstr "खोज सभी मिलान संवाद दिखाएं"
@@ -2294,7 +2294,7 @@ msgid "Toggle Show/Hide Menubar"
 msgstr "मेनूबार दिखाएँ/छुपाएँ टॉगल करें"
 
 msgid "Show/Hide Tool_bar"
-msgstr "टूलबार दिखाएँ/छुपाएँ"
+msgstr "_टूलबार दिखाएँ/छुपाएँ"
 
 msgid "Toggle Show/Hide Toolbar"
 msgstr "टूलबार दिखाएँ/छुपाएँ टॉगल करें"
@@ -2306,7 +2306,7 @@ msgid "Toggle Show/Hide Statusbar"
 msgstr "स्टेटस बार दिखाएँ/छुपाएँ"
 
 msgid "Show/Hide _Lines Node Parent to Children"
-msgstr "दिखाएँ/छुपाएँ _लाइन्स नोड पेरेंट टु चाइल्ड"
+msgstr "नोड के जनक और संतानों के बीच की _रेखाएँ दिखाएँ/छिपाएँ"
 
 msgid "Toggle Show/Hide Lines Between Node Parent and Children"
 msgstr "नोड के पेरेंट और उसके चाइल्ड नोड्स के बीच की रेखाएँ दिखाएँ/छिपाएँ"
@@ -2441,7 +2441,7 @@ msgid "Add Nodes of a KeepNote Folder to the Current Tree"
 msgstr "एक KeepNote फ़ोल्डर के नोड्स को वर्तमान ट्री में जोड़ें"
 
 msgid "From _Leo File"
-msgstr "_Leo फ़ाइल . से"
+msgstr "_Leo फ़ाइल से"
 
 msgid "Add Nodes of a Leo File to the Current Tree"
 msgstr "_Leo फ़ाइल के नोड्स को वर्तमान ट्री में जोड़ें"
@@ -2498,7 +2498,7 @@ msgid "Export To HTML"
 msgstr "HTML में निर्यात करें"
 
 msgid "Export to Plain _Text"
-msgstr "Plain Text  में निर्यात करें"
+msgstr "सादे _पाठ में निर्यात करें"
 
 msgid "Export to Plain Text"
 msgstr "सादे टेक्स्ट में निर्यात करें"
@@ -2588,7 +2588,7 @@ msgid "Copy Link to the Underlying Anchor to Clipboard"
 msgstr "अंतर्निहित एंकर को क्लिपबोर्ड पर लिंक कॉपी करें"
 
 msgid "C_ut Embedded File"
-msgstr "एंबेडेड फ़ाइल काटें"
+msgstr "एंबेडेड फ़ाइल _काटें"
 
 msgid "Cut the Selected Embedded File"
 msgstr "चयनित एंबेडेड फ़ाइल को काटें"
@@ -2654,7 +2654,7 @@ msgid "_Edit Image..."
 msgstr "छवि _संपादित करें..."
 
 msgid "Edit the Selected Image"
-msgstr "चयनित Image संपादित करें"
+msgstr "चयनित छवि संपादित करें"
 
 msgid "C_ut Image"
 msgstr "छवि _काटें"
@@ -2702,7 +2702,7 @@ msgid "Cut the Selected Link"
 msgstr "चयनित लिंक को काटें"
 
 msgid "_Copy Link"
-msgstr "_प्रतिरूप जोड़ना"
+msgstr "_लिंक कॉपी करें"
 
 msgid "Copy the Selected Link"
 msgstr "चयनित लिंक को कॉपी करें"
@@ -2860,7 +2860,7 @@ msgid "No Keyboard Shortcut"
 msgstr "कोई कीबोर्ड शॉर्टकट नहीं"
 
 msgid "Autosave on Quit"
-msgstr "ऑटोसॆव छोड़ना"
+msgstr "बंद करते समय स्वतः सहेजें"
 
 msgid "Create a Backup Copy Before Saving"
 msgstr "सेव करने से पहले एक बैकअप कॉपी बनाएं"
@@ -3163,7 +3163,7 @@ msgid "Hide Auxiliary Icon"
 msgstr "सहायक आइकन छिपाएँ"
 
 msgid "Default Text Nodes Icons"
-msgstr "डिफ़ॉल्ट टेक्स्ट नोड्स प्रतीक"
+msgstr "टेक्स्ट नोड्स के डिफ़ॉल्ट आइकन"
 
 msgid "Restore Expanded/Collapsed Status"
 msgstr "विस्तारित/संक्षिप्त स्थिति पुनर्स्थापित करें"
@@ -3204,7 +3204,7 @@ msgstr "डिस्क पर लिखा जा रहा है..."
 
 #, c-format
 msgid "You Have No Write Access to %s"
-msgstr "आपके पास मैं %s  लिखाई का एक्सेस नहीं हैं "
+msgstr "आपके पास %s पर लिखने की अनुमति नहीं है"
 
 #, c-format
 msgid "Enter Password for %s"

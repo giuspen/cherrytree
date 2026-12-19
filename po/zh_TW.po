@@ -62,8 +62,8 @@ msgid ""
 "A folder '%s' already exists in '%s'.\n"
 "<b>Do you want to replace it?</b>"
 msgstr ""
-"'%s' 目錄已經存在 '%s'.\n"
-"<b>你想要替換它？</b>"
+"名為 '%s' 的目錄已經存在於 '%s'。\n"
+"<b>你想要替換它嗎？</b>"
 
 #, c-format
 msgid ""
@@ -111,7 +111,7 @@ msgid "Search in Multiple Nodes"
 msgstr "在多個節點中搜尋"
 
 msgid "No Previous Search Was Performed During This Session."
-msgstr "當前通信期沒有歷史搜尋."
+msgstr "本次工作階段尚未執行搜尋。"
 
 msgid "Tags"
 msgstr "標籤"
@@ -817,7 +817,7 @@ msgid "More Words, Exact Match"
 msgstr "更多文字，精確匹配"
 
 msgid "More Words, Disregard Order"
-msgstr "更多文字，不照順序"
+msgstr "多個詞語，不照順序"
 
 msgid "More Words, Match Any"
 msgstr "更多文字，符合任一"
@@ -895,7 +895,7 @@ msgid "Line"
 msgstr "行"
 
 msgid "Line Content"
-msgstr "首行內容"
+msgstr "行內容"
 
 msgid "Hide"
 msgstr "隱藏"
@@ -1110,7 +1110,7 @@ msgid "For example, on Ubuntu the packages to install are:"
 msgstr "例如，在 Ubuntu 上需要安裝的套件如下："
 
 msgid "For example, on macOS the packages to install are:"
-msgstr "舉例，在 Mac OS 中安裝套件使用："
+msgstr "例如，在 macOS 上需要安裝的套件："
 
 msgid "Could not access the executable 'latex'"
 msgstr "無法存取可執行的'latex'"
@@ -1165,7 +1165,7 @@ msgid ""
 msgstr "此通信期未執行先前的節點複製或來源樹不再可用."
 
 msgid "Show Menubar:"
-msgstr "顯示/隱藏工具欄："
+msgstr "顯示選單欄："
 
 #, c-format
 msgid "\"%s\" is Not a CherryTree File"
@@ -1321,7 +1321,7 @@ msgid "_Table"
 msgstr "表格(_T)"
 
 msgid "_CodeBox"
-msgstr "剪切代碼框(_C)"
+msgstr "代碼框(_C)"
 
 msgid "File"
 msgstr "檔案"
@@ -1483,7 +1483,7 @@ msgid "Insert Horizontal Rule"
 msgstr "插入分割線"
 
 msgid "_Lower Case of Selection/Word"
-msgstr "選中文字轉換為小寫(_L)"
+msgstr "將選取的文字/單字轉換為小寫(_L)"
 
 msgid "Lower the Case of the Selection/the Underlying Word"
 msgstr "選中文字轉換為小寫"
@@ -1495,7 +1495,7 @@ msgid "Upper the Case of the Selection/the Underlying Word"
 msgstr "將選取內容或游標所在單字轉換為大寫"
 
 msgid "_Toggle Case of Selection/Word"
-msgstr "切換已選中文字的大小寫(_T)"
+msgstr "切換選取的文字/單字的大小寫(_T)"
 
 msgid "Toggle the Case of the Selection/the Underlying Word"
 msgstr "切換選取內容或游標所在單字的大小寫"
@@ -1882,7 +1882,7 @@ msgid "Set/Unset _Bulleted List"
 msgstr "設置/取消符號列表(_B)"
 
 msgid "Set/Unset the Current Paragraph/Selection as a Bulleted List"
-msgstr "設置/取消符號列表"
+msgstr "將目前段落/選取內容設為或取消符號列表"
 
 msgid "Set/Unset _Numbered List"
 msgstr "設置/取消數字列表(_N)"
@@ -1900,7 +1900,7 @@ msgid "Justify _Left"
 msgstr "左對齊(_L)"
 
 msgid "Justify Left the Current Paragraph"
-msgstr "前端段落左對齊"
+msgstr "目前段落左對齊"
 
 msgid "Justify _Center"
 msgstr "居中對齊(_C)"
@@ -2168,7 +2168,7 @@ msgid "Sort Tree _Descending"
 msgstr "降冪排序樹(_D)"
 
 msgid "Sort the Tree Descending"
-msgstr "降冪排序所有樹"
+msgstr "降序排序樹"
 
 msgid "Sort Siblings A_scending"
 msgstr "升冪排序同級(_S)"
@@ -2243,7 +2243,7 @@ msgid "Iterate the Last Replace Operation"
 msgstr "重複上次替換操作"
 
 msgid "Show All Matches _Dialog..."
-msgstr "顯示所有已符合的對話框(_D)..."
+msgstr "顯示所有符合結果的對話框(_D)..."
 
 msgid "Show Search All Matches Dialog"
 msgstr "顯示所有已符合的搜尋對話框"
@@ -2252,7 +2252,7 @@ msgid "_Clear All Exclusions From Search"
 msgstr "從搜尋中清除所有排除項(_C)"
 
 msgid "Clear All Tree Nodes Properties of Exclusions From Search"
-msgstr "從搜尋中清除排除項的所有樹節點屬性"
+msgstr "清除所有樹節點的搜尋排除屬性"
 
 msgid "View"
 msgstr "檢視"
@@ -2294,7 +2294,7 @@ msgid "Toggle Show/Hide Statusbar"
 msgstr "切換顯示/隱藏狀態列"
 
 msgid "Show/Hide _Lines Node Parent to Children"
-msgstr "顯示/隱藏"
+msgstr "顯示/隱藏父子節點之間的連線(_L)"
 
 msgid "Toggle Show/Hide Lines Between Node Parent and Children"
 msgstr "切換顯示/隱藏父節點與子節點間的連線"
@@ -2348,7 +2348,7 @@ msgid "Always On Top On/Off"
 msgstr "置頂開關"
 
 msgid "Disable Menubar i_n Titlebar"
-msgstr "停用_選單欄在標題欄(_N)"
+msgstr "停用標題欄中的選單欄(_N)"
 
 msgid "Do Not Place the Menubar in the Titlebar"
 msgstr "不要將選單欄放在標題欄中"
@@ -2543,7 +2543,7 @@ msgid "_Open Preferences Directory"
 msgstr "打開偏好目錄(_O)"
 
 msgid "Open the Directory with Preferences Files"
-msgstr "通過偏好檔案打開目錄"
+msgstr "開啟包含偏好設定檔案的目錄"
 
 msgid "C_ut Anchor"
 msgstr "剪切錨點(_U)"
@@ -2708,7 +2708,7 @@ msgid "English"
 msgstr "英語"
 
 msgid "Text and Code"
-msgstr "純文字和代碼"
+msgstr "文字和代碼"
 
 msgid "Plain Text and Code"
 msgstr "純文字和代碼"
@@ -2872,13 +2872,13 @@ msgid "Automatically Check for Newer Version"
 msgstr "自動檢查新版本"
 
 msgid "Reload Document From Last Session"
-msgstr "重載上一次通信期中的檔案"
+msgstr "重新載入上一次工作階段中的檔案"
 
 msgid "Show Start Dialog When No Document Is Loaded"
 msgstr "未載入文件時顯示開始對話框"
 
 msgid "Reload After External Update to CT* File"
-msgstr "將重載，因 CT* 檔案在外部被修改"
+msgstr "CT* 檔案在外部更新後重新載入"
 
 msgid "Enable Debug Log"
 msgstr "開啟除錯日誌"
@@ -3192,7 +3192,7 @@ msgstr "正在寫入到磁碟..."
 
 #, c-format
 msgid "You Have No Write Access to %s"
-msgstr "您沒有%s檔案的寫入權限"
+msgstr "您沒有對 %s 的寫入權限"
 
 #, c-format
 msgid "Enter Password for %s"

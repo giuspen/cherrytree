@@ -138,7 +138,7 @@ msgid "Insert/Edit Link"
 msgstr "Dodaj/Zmień Link"
 
 msgid "Pick a Foreground Color"
-msgstr "Wybierz kolor podstawowy"
+msgstr "Wybierz kolor tekstu"
 
 msgid "Pick a Background Color"
 msgstr "Wybierz kolor tła"
@@ -740,7 +740,7 @@ msgid "Flip Vertically"
 msgstr "Odwróć pionowo"
 
 msgid "Width"
-msgstr "Długość"
+msgstr "Szerokość"
 
 msgid "Height"
 msgstr "Wysokość"
@@ -821,7 +821,7 @@ msgid "Accent Insensitive"
 msgstr "Niewrażliwy na akcent"
 
 msgid "Override Exclusions"
-msgstr "Zastąp wykluczenia"
+msgstr "Ignoruj wykluczenia"
 
 msgid "Whole Word"
 msgstr "Całe słowo"
@@ -1134,7 +1134,7 @@ msgid "Could not access the executable 'latex'"
 msgstr "Nie znaleziono pliku wykonywalnego 'latex'"
 
 msgid "Could not access the executable 'dvipng'"
-msgstr "Nie znaleziono pliku wykonywalnego 'dvipng'"
+msgstr "Nie można uzyskać dostępu do pliku wykonywalnego 'dvipng'"
 
 msgid "Downloading"
 msgstr "Pobieranie"
@@ -1185,7 +1185,7 @@ msgstr ""
 "dostępne."
 
 msgid "Show Menubar:"
-msgstr "Wyświetl/Ukryj pasek menu:"
+msgstr "Wyświetl pasek menu:"
 
 #, c-format
 msgid "\"%s\" is Not a CherryTree File"
@@ -1371,10 +1371,10 @@ msgid "Save File"
 msgstr "Zapisz plik"
 
 msgid "Save and _Vacuum"
-msgstr "Zapisz i oczyść"
+msgstr "Zapisz i _skompaktuj bazę danych"
 
 msgid "Save File and Vacuum"
-msgstr "Zapisz plik i oczyść"
+msgstr "Zapisz plik i skompaktuj bazę danych"
 
 msgid "Save _As..."
 msgstr "Zapisz _jako..."
@@ -1503,7 +1503,7 @@ msgid "Insert Horizontal Rule"
 msgstr "Dodaj poziomą linię"
 
 msgid "_Lower Case of Selection/Word"
-msgstr "Małe znaki zaznaczenia/słowa"
+msgstr "Zmień zaznaczenie/słowo na _małe litery"
 
 msgid "Lower the Case of the Selection/the Underlying Word"
 msgstr "Zamień zaznaczony tekst lub słowo pod kursorem na małe litery"
@@ -1515,7 +1515,7 @@ msgid "Upper the Case of the Selection/the Underlying Word"
 msgstr "Zmień zaznaczenie/słowo na wielkie znaki"
 
 msgid "_Toggle Case of Selection/Word"
-msgstr "Przełącz wielkość zaznaczenia/słowa"
+msgstr "_Przełącz wielkość liter w zaznaczeniu/słowie"
 
 msgid "Toggle the Case of the Selection/the Underlying Word"
 msgstr "Przełącz wielkość zaznaczenia/słowa"
@@ -1944,7 +1944,7 @@ msgid "_Indent Paragraph"
 msgstr "Zwiększ wcięcie paragrafu"
 
 msgid "Indent the Current Paragraph"
-msgstr "Zwiększ wcięcie do aktualnego paragrafu"
+msgstr "Zwiększ wcięcie aktualnego paragrafu"
 
 msgid "_Unindent Paragraph"
 msgstr "Zmniejsz wcięcie paragrafu"
@@ -1980,10 +1980,10 @@ msgid "Toggle Enable/Disable VIM Mode"
 msgstr "Przełącz tryb VIM"
 
 msgid "Stri_p Trailing Spaces"
-msgstr "Usuń _nadmiarowe spacje"
+msgstr "Usuń spacje na końcu _wierszy"
 
 msgid "Strip Trailing Spaces"
-msgstr "Usuń nadmiarowe spacje"
+msgstr "Usuń spacje na końcu wierszy"
 
 msgid "_Replace Tabs with Spaces"
 msgstr "_Zamień tabulatory na spacje"
@@ -2191,7 +2191,7 @@ msgid "Sort the Tree Descending"
 msgstr "Posortuj drzewo malejąco"
 
 msgid "Sort Siblings A_scending"
-msgstr "Posortuj gałęzie potomne rosnąco"
+msgstr "Posortuj równorzędne gałęzie _rosnąco"
 
 msgid "Sort all the Siblings of the Selected Node Ascending"
 msgstr "Posortuj wszystkie gałęzie na tym samym poziomie co zaznaczona rosnąco"
@@ -2794,7 +2794,7 @@ msgid "Last Visited Nodes on Node Name Header"
 msgstr "Ostatnio wyświetlana gałąź na nagłówku gałęzi"
 
 msgid "Scrollbar Slider Minimum Size (0 = System Default)"
-msgstr "Rozmiar suwaka (0 = domyślnie dla systemu)"
+msgstr "Minimalny rozmiar suwaka paska przewijania (0 = domyślnie dla systemu)"
 
 msgid "Scrollbar Overlays Text Editor"
 msgstr "Suwak nachodzi na edytor tekstu"
@@ -2898,7 +2898,7 @@ msgid "Show Start Dialog When No Document Is Loaded"
 msgstr "Pokazuj okienko startowe gdy nie ma załadowanego dokumentu"
 
 msgid "Reload After External Update to CT* File"
-msgstr "Przeładuj zewnętrzne zmiany w pliku CT"
+msgstr "Wczytaj ponownie po zewnętrznej aktualizacji pliku CT*"
 
 msgid "Enable Debug Log"
 msgstr "Włącz logi debugowania"
@@ -3000,7 +3000,7 @@ msgid "Auto Link CamelCase Text to Node With Same Name"
 msgstr "Automatycznie linkuj tekst CamelCase do gałęzi o takiej samej nazwie"
 
 msgid "Auto Link URLs"
-msgstr "Automatycznie konwertuj linki"
+msgstr "Automatycznie zamieniaj adresy URL na linki"
 
 msgid "At Triple Click Select the Whole Paragraph"
 msgstr "Przy potrójnym kliknięciu zaznacz cały paragraf"
@@ -3033,7 +3033,7 @@ msgid "Chars for Table Of Content"
 msgstr "Znaki dla spisu treści"
 
 msgid "Chars for Smart Double Quotes"
-msgstr "Znaki dla inteligentnych podwójnych cudzysłowiów"
+msgstr "Znaki dla inteligentnych podwójnych cudzysłowów"
 
 msgid "Chars for Smart Single Quotes"
 msgstr "Znaki dla inteligentnych pojedynczych cudzysłowiów"
@@ -3171,7 +3171,7 @@ msgid "Hide Auxiliary Icon"
 msgstr "Ukryj ikonę pomocniczą"
 
 msgid "Default Text Nodes Icons"
-msgstr "Domyślna ikona gałęzi tekstowej"
+msgstr "Domyślne ikony gałęzi tekstowych"
 
 msgid "Restore Expanded/Collapsed Status"
 msgstr "Przywróć stan Zwiniętych/Rozwiniętych"

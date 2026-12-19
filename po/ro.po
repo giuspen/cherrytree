@@ -45,7 +45,7 @@ msgid "Special Characters"
 msgstr "Caractere speciale"
 
 msgid "Tabs Replaced"
-msgstr "File înlocuite"
+msgstr "Tabulatoare înlocuite"
 
 msgid "Lines Stripped"
 msgstr "Linii din care s-au eliminat spațiile finale"
@@ -83,7 +83,7 @@ msgid "PDF File"
 msgstr "Fișier PDF"
 
 msgid "Plain Text Document"
-msgstr "Document Plain Text"
+msgstr "Document text simplu"
 
 msgid "Preferences File"
 msgstr "Fișier Preferințe"
@@ -287,13 +287,11 @@ msgstr "Proprietăți nod"
 msgid ""
 "Changing the node type to Automatic Syntax Highlighting removes all rich "
 "text formatting in this node. Do you want to Continue?"
-msgstr ""
-"Schimbarea tipului de not la Subliniere Sintaxă Automată elimină formatarea "
-"RTF din acest nod în întregime. Dorești să continui?"
+msgstr "Schimbarea tipului de nod la Subliniere Sintaxă Automată elimină toată formatarea textului bogat din acest nod. Dorești să continui?"
 
 #, c-format
 msgid "Are you sure to <b>Delete the node '%s'?</b>"
-msgstr "Ești sigur la <b>Șterge nodul '%s'?<b>"
+msgstr "Ești sigur că vrei să <b>ștergi nodul '%s'?</b>"
 
 #, c-format
 msgid "Are you sure to <b>Delete %s selected nodes?</b>"
@@ -738,10 +736,10 @@ msgstr ""
 "OK"
 
 msgid "Flip Horizontally"
-msgstr "Mută pe orizontală"
+msgstr "Oglindește pe orizontală"
 
 msgid "Flip Vertically"
-msgstr "Rotește pe verticală"
+msgstr "Oglindește pe verticală"
 
 msgid "Width"
 msgstr "Lățime"
@@ -1064,7 +1062,7 @@ msgid "Select Node Icon"
 msgstr "Selectează pictogramă nod"
 
 msgid "Involved Nodes"
-msgstr "Nod implicat"
+msgstr "Noduri implicate"
 
 msgid "Selected Text Only"
 msgstr "Doar textul selectat"
@@ -1190,7 +1188,7 @@ msgstr ""
 "sesiuni sau sursa nu mai este disponibilă."
 
 msgid "Show Menubar:"
-msgstr "Arată bara de status:"
+msgstr "Arată bara de meniu:"
 
 #, c-format
 msgid "\"%s\" is Not a CherryTree File"
@@ -1299,7 +1297,7 @@ msgid "Node _Move"
 msgstr "_Mutarea nodului"
 
 msgid "Nod_es Sort"
-msgstr "Sor_teaza Noduri"
+msgstr "Sor_tează nodurile"
 
 msgid "B_ookmarks"
 msgstr "M_arcaje"
@@ -1317,7 +1315,7 @@ msgid "_Recent Documents"
 msgstr "_Documente recente"
 
 msgid "C_hange Case"
-msgstr "_Potrivește caz"
+msgstr "_Schimbă majuscule/minuscule"
 
 msgid "L_ist"
 msgstr "L_istă"
@@ -1329,7 +1327,7 @@ msgid "Toggle _Font Property"
 msgstr "Activează _caracteristică font"
 
 msgid "_Toggle Heading Property"
-msgstr "Activează _caracteristică titlu"
+msgstr "Comută proprietatea de _titlu"
 
 msgid "I_nsert"
 msgstr "_Inserează"
@@ -1341,7 +1339,7 @@ msgid "_Replace"
 msgstr "_Înlocuiește"
 
 msgid "Ro_w"
-msgstr "Ro_w"
+msgstr "_Rând"
 
 msgid "_Table"
 msgstr "_Tabel"
@@ -1380,7 +1378,7 @@ msgid "Save and _Vacuum"
 msgstr "Salvează și _compactează"
 
 msgid "Save File and Vacuum"
-msgstr "Salvează fișier și aspiră"
+msgstr "Salvează și compactează fișierul"
 
 msgid "Save _As..."
 msgstr "Salvează _ca..."
@@ -1437,7 +1435,7 @@ msgid "_Undo"
 msgstr "_Anulează"
 
 msgid "Undo Last Operation"
-msgstr "Revino la ultima comandă"
+msgstr "Anulează ultima operațiune"
 
 msgid "_Redo"
 msgstr "_Refă"
@@ -1506,7 +1504,7 @@ msgid "Insert _Horizontal Rule"
 msgstr "Inserează _linie orizontală"
 
 msgid "Insert Horizontal Rule"
-msgstr "Inserează regulă orizontală"
+msgstr "Inserează o linie orizontală"
 
 msgid "_Lower Case of Selection/Word"
 msgstr "_Minusculă a selecției/cuvântului"
@@ -1521,7 +1519,7 @@ msgid "Upper the Case of the Selection/the Underlying Word"
 msgstr "Aplică majusculă pentru selecție/cuvântul din substrat"
 
 msgid "_Toggle Case of Selection/Word"
-msgstr "_Comută caz pentru selecție/cuvânt"
+msgstr "_Comută majuscule/minuscule pentru selecție/cuvânt"
 
 msgid "Toggle the Case of the Selection/the Underlying Word"
 msgstr "Comută majusculele/minusculele selecției sau ale cuvântului de sub cursor"
@@ -1659,7 +1657,7 @@ msgid "Add a Table Row"
 msgstr "Adaugă rând tabel"
 
 msgid "Cu_t Row"
-msgstr "Taie_rândul"
+msgstr "Ta_ie rândul"
 
 msgid "Cut a Table Row"
 msgstr "Taie rând tabel"
@@ -1833,7 +1831,7 @@ msgid "Toggle Italic Property of the Selected Text"
 msgstr "Activează caracteristică italic a textului selectat"
 
 msgid "Toggle _Underline Property"
-msgstr "Activează _caracteristică subliniere"
+msgstr "Comută proprietatea de _subliniere"
 
 msgid "Toggle Underline Property of the Selected Text"
 msgstr "Activează caracteristică subliniere a textului selectat"
@@ -1860,10 +1858,10 @@ msgid "Toggle h_3 Property"
 msgstr "Comută caracteristica h_3"
 
 msgid "Toggle h3 Property of the Selected Text"
-msgstr "Activează caracteristica h3 a textului selectat"
+msgstr "Comută proprietatea h3 a textului selectat"
 
 msgid "Toggle h_4 Property"
-msgstr "Activează caracteristica h_4"
+msgstr "Comută proprietatea h_4"
 
 msgid "Toggle h4 Property of the Selected Text"
 msgstr "Comută proprietatea h4 a textului selectat"
@@ -1899,7 +1897,7 @@ msgid "Toggle Superscript Property of the Selected Text"
 msgstr "Comută proprietatea superscript a textului selectat"
 
 msgid "Toggle _Monospace Property"
-msgstr "Activează _caracteristică monospațiu"
+msgstr "Comută proprietatea _monospațiu"
 
 msgid "Toggle Monospace Property of the Selected Text"
 msgstr "Activează caracteristică monospațiu pentru textul selectat"
@@ -1947,7 +1945,7 @@ msgid "Justify _Fill"
 msgstr "Justifică _complet"
 
 msgid "Justify Fill the Current Paragraph"
-msgstr "Justificați umplere paragraf curent"
+msgstr "Justifică paragraful curent"
 
 msgid "_Indent Paragraph"
 msgstr "_Indentează paragraful"
@@ -1989,10 +1987,10 @@ msgid "Toggle Enable/Disable VIM Mode"
 msgstr "Comută activ/inactiv modul VIM"
 
 msgid "Stri_p Trailing Spaces"
-msgstr "Spații _Strip Trailing"
+msgstr "Elimină s_pațiile de la sfârșitul rândurilor"
 
 msgid "Strip Trailing Spaces"
-msgstr "Spații Strip Trailing"
+msgstr "Elimină spațiile de la sfârșitul rândurilor"
 
 msgid "_Replace Tabs with Spaces"
 msgstr "_Înlocuiește taburile cu spații"
@@ -2269,7 +2267,7 @@ msgid "Replace into the Selected Node Content"
 msgstr "Înlocuiește în conținutul nodului selectat"
 
 msgid "Replace in _Multiple Nodes..."
-msgstr "Înlocuiește în mai multe noduri..."
+msgstr "Înlocuiește în mai _multe noduri..."
 
 msgid "Replace A_gain"
 msgstr "Înlocuiește d_in nou"
@@ -2278,7 +2276,7 @@ msgid "Iterate the Last Replace Operation"
 msgstr "Iterează ultima operațiune de înlocuire"
 
 msgid "Show All Matches _Dialog..."
-msgstr "Afișează _Mesajul tuturor potrivirilor..."
+msgstr "Afișează _dialogul tuturor potrivirilor..."
 
 msgid "Show Search All Matches Dialog"
 msgstr "Afișează mesajul tuturor potrivirilor"
@@ -2313,13 +2311,13 @@ msgid "Toggle Focus Between Terminal and Text"
 msgstr "Comută atenție între terminal și text"
 
 msgid "Show/Hide _Menubar"
-msgstr "Arată/ascunde bara de status"
+msgstr "Arată/ascunde bara de _meniu"
 
 msgid "Toggle Show/Hide Menubar"
 msgstr "Comută afișarea/ascunderea barei de meniu"
 
 msgid "Show/Hide Tool_bar"
-msgstr "Arată/ascunde bara de instrumente"
+msgstr "Arată/ascunde bara de _instrumente"
 
 msgid "Toggle Show/Hide Toolbar"
 msgstr "Comută arată/ascunde bara de instrumente"
@@ -2331,7 +2329,7 @@ msgid "Toggle Show/Hide Statusbar"
 msgstr "Comută afișarea/ascunderea barei de stare"
 
 msgid "Show/Hide _Lines Node Parent to Children"
-msgstr "Arată/ascunde _Nodul rândurilor părinte către copil"
+msgstr "Arată/ascunde _liniile de la nodul părinte la copii"
 
 msgid "Toggle Show/Hide Lines Between Node Parent and Children"
 msgstr "Comută afișarea liniilor dintre nodul părinte și copii"
@@ -2386,7 +2384,7 @@ msgid "Always On Top On/Off"
 msgstr "Mereu la suprafață Pornit/Oprit"
 
 msgid "Disable Menubar i_n Titlebar"
-msgstr "Dezactivează Bara de meniu i_n bara de titlu"
+msgstr "Dezactivează bara de meniu î_n bara de titlu"
 
 msgid "Do Not Place the Menubar in the Titlebar"
 msgstr "Nu poziționa bara de meniu în bara de titlu"
@@ -2812,7 +2810,7 @@ msgid "Last Visited Nodes on Node Name Header"
 msgstr "Ultimele noduri vizitate în antetul numelui nodului"
 
 msgid "Scrollbar Slider Minimum Size (0 = System Default)"
-msgstr "Mărime minimă slider scrollbar (0 = Valoare implicită)"
+msgstr "Dimensiunea minimă a cursorului barei de derulare (0 = valoarea implicită a sistemului)"
 
 msgid "Scrollbar Overlays Text Editor"
 msgstr "Bara de derulare se suprapune peste editorul de text"
@@ -2961,7 +2959,7 @@ msgid "Text Editor"
 msgstr "Editor text"
 
 msgid "Internal Terminal Shell"
-msgstr "Suprafață Terminal Intern"
+msgstr "Shell-ul terminalului intern"
 
 msgid "Add"
 msgstr "Adaugă"
@@ -3021,10 +3019,10 @@ msgid "Auto Link CamelCase Text to Node With Same Name"
 msgstr "Conectați automat textul CamelCase la nodul cu același nume"
 
 msgid "Auto Link URLs"
-msgstr "URL-uri Auto Link"
+msgstr "Creează automat linkuri pentru URL-uri"
 
 msgid "At Triple Click Select the Whole Paragraph"
-msgstr "La triplu click selectează întreg apragraful"
+msgstr "La triplu clic selectează întreg paragraful"
 
 msgid "Enable Markdown Auto Replacement (Experimental)"
 msgstr "Activează înlocuire automată Markdown (experimental)"
@@ -3054,7 +3052,7 @@ msgid "Chars for Table Of Content"
 msgstr "Caractere pentru cuprins"
 
 msgid "Chars for Smart Double Quotes"
-msgstr "Caractere pentru citate duble inteligente"
+msgstr "Caractere pentru ghilimele duble inteligente"
 
 msgid "Chars for Smart Single Quotes"
 msgstr "Caractere pentru ghilimele simple inteligente"
@@ -3075,7 +3073,7 @@ msgid "Tab Width"
 msgstr "Lățimea tabulatorului"
 
 msgid "Insert Spaces Instead of Tabs"
-msgstr "Inserează spații în loc de file"
+msgstr "Inserează spații în loc de tabulatoare"
 
 msgid "Use Line Wrapping"
 msgstr "Utilizează încadrarea liniilor"

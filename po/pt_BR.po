@@ -45,7 +45,7 @@ msgid "Special Characters"
 msgstr "Caracteres especiais"
 
 msgid "Tabs Replaced"
-msgstr "Substituir Tabulações"
+msgstr "Tabulações substituídas"
 
 msgid "Lines Stripped"
 msgstr "Linhas com espaços finais removidos"
@@ -69,7 +69,7 @@ msgid ""
 "<b>Do you want to replace it?</b>"
 msgstr ""
 "A pasta '%s' já existe em '%s'.\n"
-"<b>Deseja substitui-la?</b>"
+"<b>Deseja substituí-la?</b>"
 
 #, c-format
 msgid ""
@@ -381,7 +381,7 @@ msgid "Export to a single file (for HTML or TXT)"
 msgstr "Exportar para um único arquivo (para HTML ou TXT)"
 
 msgid "Password to open document"
-msgstr "Palavra passe para abrir o documento"
+msgstr "Senha para abrir o documento"
 
 msgid "Create a new window"
 msgstr "Criar uma nova janela"
@@ -558,7 +558,7 @@ msgid "Choose Storage Type"
 msgstr "Escolha o tipo de armazenamento"
 
 msgid "Single SQLite File"
-msgstr "Arquivo SQLLite único"
+msgstr "Arquivo SQLite único"
 
 msgid "Single SQLite File, 7-zip Encrypted and Password Protected"
 msgstr ""
@@ -727,7 +727,7 @@ msgid "Reference"
 msgstr "Referência"
 
 msgid "LaTeX Math and Equations Tutorial"
-msgstr "Tutorial LaTeX Math and Equatios"
+msgstr "Tutorial de matemática e equações em LaTeX"
 
 msgid "LaTeX Math Symbols Reference"
 msgstr "Referência de Símbolos Matemáticos LaTeX"
@@ -1148,7 +1148,7 @@ msgid "Could not access the executable 'latex'"
 msgstr "Não foi possível acessar o executável 'latex'"
 
 msgid "Could not access the executable 'dvipng'"
-msgstr "Não foi possível acessar os executáveis 'dvipng'"
+msgstr "Não foi possível acessar o executável 'dvipng'"
 
 msgid "Downloading"
 msgstr "Baixando"
@@ -1165,7 +1165,7 @@ msgid "Open a Recent CherryTree Document"
 msgstr "Abrir um documento recente do CherryTree"
 
 msgid "_Hide"
-msgstr "Ocultar"
+msgstr "_Ocultar"
 
 msgid "_Quit"
 msgstr "_Sair"
@@ -1326,7 +1326,7 @@ msgid "_Recent Documents"
 msgstr "Documentos _Recentes"
 
 msgid "C_hange Case"
-msgstr "Alterar Maiúsculo/Minúsculo"
+msgstr "_Alterar Maiúsculo/Minúsculo"
 
 msgid "L_ist"
 msgstr "L_ista"
@@ -1338,19 +1338,19 @@ msgid "Toggle _Font Property"
 msgstr "Alternar propriedade da _Fonte"
 
 msgid "_Toggle Heading Property"
-msgstr "Alternar propriedades do cabeçalho"
+msgstr "_Alternar propriedade de título"
 
 msgid "I_nsert"
 msgstr "I_nserir"
 
 msgid "_Find"
-msgstr "Buscar"
+msgstr "_Buscar"
 
 msgid "_Replace"
 msgstr "_Substituição"
 
 msgid "Ro_w"
-msgstr "Linha"
+msgstr "_Linha"
 
 msgid "_Table"
 msgstr "_Tabela"
@@ -1362,7 +1362,7 @@ msgid "File"
 msgstr "Arquivo"
 
 msgid "_New Instance..."
-msgstr "_Nova sessão..."
+msgstr "_Nova instância..."
 
 msgid "Start a New Instance of CherryTree"
 msgstr "Iniciar uma nova sessão do CherryTree"
@@ -1389,7 +1389,7 @@ msgid "Save and _Vacuum"
 msgstr "Salvar e _compactar"
 
 msgid "Save File and Vacuum"
-msgstr "Salva arquivo e fecha"
+msgstr "Salva o arquivo e o compacta"
 
 msgid "Save _As..."
 msgstr "Salvar _como..."
@@ -1488,7 +1488,7 @@ msgid "Insert a Link/Edit the Underlying Link"
 msgstr "Insere um link/edita o link subjacente"
 
 msgid "Insert _Anchor..."
-msgstr "Inserir _Ancora..."
+msgstr "Inserir _Âncora..."
 
 msgid "Insert an Anchor"
 msgstr "Inserir uma âncora"
@@ -1506,7 +1506,7 @@ msgid "Insert Timestamp"
 msgstr "Insere marcação de tempo"
 
 msgid "Insert _Special Character..."
-msgstr "Inserir Caractere Especial..."
+msgstr "Inserir Caractere _Especial..."
 
 msgid "Insert a Special Character"
 msgstr "Insere um caractere especial"
@@ -1515,10 +1515,10 @@ msgid "Insert _Horizontal Rule"
 msgstr "Inserir _linha horizontal"
 
 msgid "Insert Horizontal Rule"
-msgstr "Insere uma régua horizontal"
+msgstr "Insere uma linha horizontal"
 
 msgid "_Lower Case of Selection/Word"
-msgstr "Tornar Minúscula Seleção/Palavra"
+msgstr "_Tornar Minúscula Seleção/Palavra"
 
 msgid "Lower the Case of the Selection/the Underlying Word"
 msgstr "Converte para minúsculas a seleção/a palavra subjacente"
@@ -1530,7 +1530,7 @@ msgid "Upper the Case of the Selection/the Underlying Word"
 msgstr "Torna maiúscula a região selecionada"
 
 msgid "_Toggle Case of Selection/Word"
-msgstr "Alternar Maiúsculo/Minúsculo da Seleção/Palavra"
+msgstr "_Alternar Maiúsculo/Minúsculo da Seleção/Palavra"
 
 msgid "Toggle the Case of the Selection/the Underlying Word"
 msgstr "Alterna o estado de capitalização da Seleção"
@@ -1554,7 +1554,7 @@ msgid "Paste as Plain Text, Discard the Rich Text Formatting"
 msgstr "Cola como texto puro, descarta a formatação de texto rico"
 
 msgid "C_ut Row"
-msgstr "Recortar linha"
+msgstr "Recor_tar linha"
 
 msgid "Cut the Current Row/Selected Rows"
 msgstr "Recorta as linhas selecionadas/linha atual"
@@ -1680,7 +1680,7 @@ msgid "Copy a Table Row"
 msgstr "Copia uma linha da tabela"
 
 msgid "_Paste Row"
-msgstr "Colar linha"
+msgstr "_Colar linha"
 
 msgid "Paste a Table Row"
 msgstr "Cola uma linha da tabela"
@@ -1842,7 +1842,7 @@ msgid "Toggle Italic Property of the Selected Text"
 msgstr "Alterna o estado de itálico do texto selecionado"
 
 msgid "Toggle _Underline Property"
-msgstr "Sublinhado"
+msgstr "_Sublinhado"
 
 msgid "Toggle Underline Property of the Selected Text"
 msgstr "Alterna o estado de sublinhado do texto selecionado"
@@ -1908,7 +1908,7 @@ msgid "Toggle Superscript Property of the Selected Text"
 msgstr "Alterna o estado de sobrescrito do texto selecionado"
 
 msgid "Toggle _Monospace Property"
-msgstr "Alternar Espaçamento das palavras"
+msgstr "Alternar propriedade _monoespaçada"
 
 msgid "Toggle Monospace Property of the Selected Text"
 msgstr "Alterna a propriedade monoespaçada do texto selecionado"
@@ -1933,7 +1933,7 @@ msgid "Set/Unset the Current Paragraph/Selection as a To-Do List"
 msgstr "Ativa ou desativa uma lista de tarefas no parágrafo ou seleção atual"
 
 msgid "Justify _Left"
-msgstr "Justificar à Esquerda"
+msgstr "Justificar à _Esquerda"
 
 msgid "Justify Left the Current Paragraph"
 msgstr "Justifica à esquerda o parágrafo atual"
@@ -1963,7 +1963,7 @@ msgid "Indent the Current Paragraph"
 msgstr "Aumenta o recuo do parágrafo atual"
 
 msgid "_Unindent Paragraph"
-msgstr "Diminuir recuo do Parágrafo"
+msgstr "_Diminuir recuo do Parágrafo"
 
 msgid "Unindent the Current Paragraph"
 msgstr "Diminui o recuo do parágrafo atual"
@@ -1996,7 +1996,7 @@ msgid "Toggle Enable/Disable VIM Mode"
 msgstr "Alternar entre ativar/desativar o modo VIM"
 
 msgid "Stri_p Trailing Spaces"
-msgstr "Remover Espaços no Final"
+msgstr "Remover Espaços no _Final"
 
 msgid "Strip Trailing Spaces"
 msgstr "Remove Espaços no Final"
@@ -2101,10 +2101,10 @@ msgstr "Inserir nó do dia de _amanhã"
 
 msgid ""
 "Insert a Node with Hierarchy Year/Month/Day for Tomorrow Under the Tree Root"
-msgstr "Insere um novo nó com hierarquia Ano/Mês/Dia para amanhã"
+msgstr "Insere um nó com hierarquia Ano/Mês/Dia para amanhã sob a raiz da árvore"
 
 msgid "Insert Tomorro_w's Node Under Selected Node"
-msgstr "Inserir nó do dia de _amanhã"
+msgstr "Inserir nó de _amanhã sob o nó selecionado"
 
 msgid ""
 "Insert a Node with Hierarchy Year/Month/Day for Tomorrow Under the Selected "
@@ -2149,7 +2149,7 @@ msgid "Add the Current Node to the Bookmarks List"
 msgstr "Adiciona o nó atual à lista de favoritos"
 
 msgid "Remove from Boo_kmarks"
-msgstr "Remover dos favoritos"
+msgstr "Remover dos _favoritos"
 
 msgid "Remove the Current Node from the Bookmarks List"
 msgstr "Remove o nó atual da lista de favoritos"
@@ -2209,7 +2209,7 @@ msgid "Sort the Tree Descending"
 msgstr "Ordena a árvore de forma descendente"
 
 msgid "Sort Siblings A_scending"
-msgstr "Ordenar Irmãos A_scendendo"
+msgstr "Ordenar Irmãos em Ordem Cre_scente"
 
 msgid "Sort all the Siblings of the Selected Node Ascending"
 msgstr "Ordena todos os irmãos do nó selecionado de forma ascendente"
@@ -2236,13 +2236,13 @@ msgid "Quick Node Selection"
 msgstr "Seleção rápida de nós"
 
 msgid "Find in _Nodes Names and Tags..."
-msgstr "Localizar nos nomes ou etiquetas dos nós..."
+msgstr "Localizar nos _nomes e etiquetas dos nós..."
 
 msgid "Find in Nodes Names and Tags"
-msgstr "Localizar nos nomes ou etiquetas dos nós"
+msgstr "Localizar nos nomes e etiquetas dos nós"
 
 msgid "_Find in Node Content..."
-msgstr "Localizar no nó..."
+msgstr "_Localizar no conteúdo do nó..."
 
 msgid "Find into the Selected Node Content"
 msgstr "Pesquisa no conteúdo do nó selecionado"
@@ -2272,7 +2272,7 @@ msgid "Replace into the Selected Node Content"
 msgstr "Substitui no conteúdo do nó selecionado"
 
 msgid "Replace in _Multiple Nodes..."
-msgstr "Substituir em Múltiplos nós..."
+msgstr "Substituir em _Múltiplos nós..."
 
 msgid "Replace A_gain"
 msgstr "Substituir _novamente"
@@ -2281,7 +2281,7 @@ msgid "Iterate the Last Replace Operation"
 msgstr "Itera a última operação de substituição"
 
 msgid "Show All Matches _Dialog..."
-msgstr "Mostrar Janela Todos os Resultados..."
+msgstr "Mostrar Janela _Todos os Resultados..."
 
 msgid "Show Search All Matches Dialog"
 msgstr "Mostra janela de todos os resultados"
@@ -2290,8 +2290,7 @@ msgid "_Clear All Exclusions From Search"
 msgstr "Limpar todas as exclusões da pesquisa"
 
 msgid "Clear All Tree Nodes Properties of Exclusions From Search"
-msgstr ""
-"Limpar todos as propriedades dos nos das arvores das exclusões da pesquisa"
+msgstr "Limpar as propriedades de exclusão da pesquisa de todos os nós da árvore"
 
 msgid "View"
 msgstr "Visualizar"
@@ -2315,13 +2314,13 @@ msgid "Toggle Focus Between Terminal and Text"
 msgstr "Alterna o foco entre Terminal e texto"
 
 msgid "Show/Hide _Menubar"
-msgstr "Exibir/Ocultar Barra de Ferramentas"
+msgstr "Exibir/Ocultar Barra de _Menu"
 
 msgid "Toggle Show/Hide Menubar"
 msgstr "Alterna exibir/ocultar barra de menus"
 
 msgid "Show/Hide Tool_bar"
-msgstr "Exibir/ocultar Barra de Ferramentas"
+msgstr "Exibir/ocultar Barra de _Ferramentas"
 
 msgid "Toggle Show/Hide Toolbar"
 msgstr "Alterna Mostrar/Esconder Barra de ferramentas"
@@ -2333,7 +2332,7 @@ msgid "Toggle Show/Hide Statusbar"
 msgstr "Alterna mostrar/esconder barra de status"
 
 msgid "Show/Hide _Lines Node Parent to Children"
-msgstr "Mostrar/Esconder o nome do nó no cabeçalho"
+msgstr "Exibir/Ocultar _Linhas do Nó Pai aos Filhos"
 
 msgid "Toggle Show/Hide Lines Between Node Parent and Children"
 msgstr "Alterna entre Mostrar/Esconder o nome do nó no cabeçalho"
@@ -2387,7 +2386,7 @@ msgid "Always On Top On/Off"
 msgstr "Sempre no topo (Ligado/Desligado)"
 
 msgid "Disable Menubar i_n Titlebar"
-msgstr "Desabilitar Barra de Menu na TitleBar"
+msgstr "Desabilitar Barra de Menu na Barra de _Título"
 
 msgid "Do Not Place the Menubar in the Titlebar"
 msgstr "Não colocar a barra de menus na barra de título"
@@ -2447,7 +2446,7 @@ msgid "From _Markdown File"
 msgstr "De um arquivo _Markdown"
 
 msgid "Add a node from a Markdown File to the Current Tree"
-msgstr "Adiciona um nó de um arquivo Markdown(HTML) para a árvore atual"
+msgstr "Adiciona um nó de um arquivo Markdown à árvore atual"
 
 msgid "From _Folder of Markdown Files"
 msgstr "De uma _pasta de arquivos Markdown(HTML)"
@@ -2534,7 +2533,7 @@ msgid "_Export To CherryTree"
 msgstr "_Exportar para CherryTree"
 
 msgid "Export To CherryTree File or Folder"
-msgstr "Exporta Arquivo ou Pasta para o CherryTree"
+msgstr "Exporta para arquivo ou pasta CherryTree"
 
 msgid "Help"
 msgstr "Ajuda"
@@ -2615,7 +2614,7 @@ msgid "Copy Link to the Underlying Anchor to Clipboard"
 msgstr "Copia o Link da âncora principal para a área de transferência"
 
 msgid "C_ut Embedded File"
-msgstr "Cortar Arquivo inserido"
+msgstr "_Cortar Arquivo inserido"
 
 msgid "Cut the Selected Embedded File"
 msgstr "Corta o arquivo inserido selecionado"
@@ -2645,7 +2644,7 @@ msgid "_Save LatexBox as PNG..."
 msgstr "_Salvar caixa LaTeX como PNG..."
 
 msgid "Save the Selected LatexBox as a PNG file"
-msgstr "Salva a caixa de código Latex selecionada como um arquivo PNG"
+msgstr "Salva a caixa LaTeX selecionada como um arquivo PNG"
 
 msgid "_Edit LatexBox..."
 msgstr "_Editar a caixa de LaTeX..."
@@ -2657,7 +2656,7 @@ msgid "C_ut LatexBox"
 msgstr "_Cortar caixa LaTeX"
 
 msgid "Cut the Selected LatexBox"
-msgstr "Recorta a caixa de código Latex selecionada"
+msgstr "Recorta a caixa LaTeX selecionada"
 
 msgid "_Copy LatexBox"
 msgstr "_Copiar a caixa de código Latex"
@@ -2978,7 +2977,7 @@ msgid "Command per Node/CodeBox Type"
 msgstr "Comandos para o nó/Tipo da caixa de código"
 
 msgid "Terminal Command"
-msgstr "Terminal de comandos"
+msgstr "Comando do terminal"
 
 msgid "Code Execution"
 msgstr "Execução de Código"
@@ -3058,7 +3057,7 @@ msgid "Chars for Table Of Content"
 msgstr "Caracteres para a tabela de conteúdo"
 
 msgid "Chars for Smart Double Quotes"
-msgstr "Caracteres ativados por aspas duplas"
+msgstr "Caracteres para aspas duplas inteligentes"
 
 msgid "Chars for Smart Single Quotes"
 msgstr "Caracteres para aspas simples inteligentes"
@@ -3286,7 +3285,7 @@ msgid "HTML Document"
 msgstr "Documento HTML"
 
 msgid "Markdown Document"
-msgstr "Documento Markdown(HTML)"
+msgstr "Documento Markdown"
 
 msgid "Mempad Document"
 msgstr "Documento Mempad"

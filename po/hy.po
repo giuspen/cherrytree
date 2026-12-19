@@ -137,7 +137,7 @@ msgid "Insert/Edit Link"
 msgstr "Դնել/խմբագրել հղում"
 
 msgid "Pick a Foreground Color"
-msgstr "Ընտրել խորքի գույն"
+msgstr "Ընտրել տեքստի գույնը"
 
 msgid "Pick a Background Color"
 msgstr "Ընտրել խորքի գույն"
@@ -351,7 +351,7 @@ msgid "Duplicate the selected node"
 msgstr "Կրկնօրինակել ընտրված հանգույցը"
 
 msgid "Name of duplicated node (optional)"
-msgstr "Կրկնօրինակված հանգույցի անունը (ըստ ցանկության)"
+msgstr "Կրկնօրինակված ճյուղի անունը (ըստ ցանկության)"
 
 msgid "Node name to select"
 msgstr "Ընտրվող հանգույցի անունը"
@@ -824,7 +824,7 @@ msgid "Accent Insensitive"
 msgstr "Շեշտի անտեսում"
 
 msgid "Override Exclusions"
-msgstr "Վերագրել բացառությունները"
+msgstr "Անտեսել բացառությունները"
 
 msgid "Whole Word"
 msgstr "Միայն ամբողջական բառ"
@@ -942,7 +942,7 @@ msgid "Remove"
 msgstr "Հեռացնել"
 
 msgid "Remove User Colour from Palette"
-msgstr "Հեռացնել գույնը գունապնակից"
+msgstr "Հեռացնել օգտվողի գույնը գունապնակից"
 
 msgid "Colour"
 msgstr "Գույն"
@@ -1090,7 +1090,7 @@ msgid "Links Tree in Every Page"
 msgstr "Հղումների ծառը՝ ամեն էջին"
 
 msgid "New Node in New Page"
-msgstr "Նոր ճյուղը՝ նոր էջից"
+msgstr "Նոր ճյուղը՝ նոր էջում"
 
 msgid "Single File"
 msgstr "Մեկ նիշքով"
@@ -1312,10 +1312,10 @@ msgid "_Preferences"
 msgstr "_Ընտրանքներ"
 
 msgid "_Recent Documents"
-msgstr "Վերջին փաստաթղթեր"
+msgstr "_Վերջին փաստաթղթեր"
 
 msgid "C_hange Case"
-msgstr "Փոխել տառաշարը"
+msgstr "Փո_խել տառաշարը"
 
 msgid "L_ist"
 msgstr "_Ցանկ"
@@ -1519,7 +1519,7 @@ msgid "Upper the Case of the Selection/the Underlying Word"
 msgstr "Ընտրված մասը/բառը մեծատառ դարձնել"
 
 msgid "_Toggle Case of Selection/Word"
-msgstr "Փոխել ընտրված մասի/բառի տառաշարը"
+msgstr "_Փոխել ընտրված մասի/բառի տառաշարը"
 
 msgid "Toggle the Case of the Selection/the Underlying Word"
 msgstr "Փոխել ընտրված մասի/բառի տառաշարը"
@@ -1669,7 +1669,7 @@ msgid "Copy a Table Row"
 msgstr "Պատճենել աղյուսակի տողը"
 
 msgid "_Paste Row"
-msgstr "Փակցնել տողը"
+msgstr "_Փակցնել տողը"
 
 msgid "Paste a Table Row"
 msgstr "Փակցնել աղյուսակի տողը"
@@ -1801,7 +1801,7 @@ msgid "Repeat Latest Text Format Type"
 msgstr "Կրկնել տեքստի վերջին ձևաչափի տեսակը"
 
 msgid "_Remove Formatting"
-msgstr "Վերացնել ձևաչափումը"
+msgstr "_Վերացնել ձևաչափումը"
 
 msgid "Remove the Formatting from the Selected Text"
 msgstr "Վերացնել ընտրված մասի ձևաչափումը"
@@ -1831,7 +1831,7 @@ msgid "Toggle Italic Property of the Selected Text"
 msgstr "Ընտրված մասը շեղատառ դարձնել"
 
 msgid "Toggle _Underline Property"
-msgstr "Ընդգծված"
+msgstr "_Ընդգծված"
 
 msgid "Toggle Underline Property of the Selected Text"
 msgstr "Ընտրված մասն ընդգծել"
@@ -1897,7 +1897,7 @@ msgid "Toggle Superscript Property of the Selected Text"
 msgstr "Ընտրված մասը վերտողագրով ներկայացնել"
 
 msgid "Toggle _Monospace Property"
-msgstr "Նույնալայնք տառատեսակ"
+msgstr "_Նույնալայնք տառատեսակ"
 
 msgid "Toggle Monospace Property of the Selected Text"
 msgstr "Ընտրված տեքստում նույնալայնք տառատեսակ գործածել"
@@ -2420,7 +2420,7 @@ msgid "Add Nodes from a Folder of Plain Text Files to the Current Tree"
 msgstr "Հասարակ տեքստային նիշքերով պանակից ճյուղեր ավելացնել ծառին"
 
 msgid "From _HTML File"
-msgstr "HTML նիշքից"
+msgstr "HTML _նիշքից"
 
 msgid "Add Node from an HTML File to the Current Tree"
 msgstr "HTML նիշքից ճյուղ ավելացնել ծառին"
@@ -2456,7 +2456,7 @@ msgid "Add Nodes of a KeepNote Folder to the Current Tree"
 msgstr "KeepNote-ի պանակից ճյուղեր ավելացնել ծառին"
 
 msgid "From _Leo File"
-msgstr "Leo նիշքից"
+msgstr "Leo _նիշքից"
 
 msgid "Add Nodes of a Leo File to the Current Tree"
 msgstr "Leo նիշքից ճյուղեր ավելացնել ծառին"
@@ -2831,13 +2831,13 @@ msgid "Enable Custom Web Link Clicked Action"
 msgstr "Դեպի կայք հղման համար գործածել հետևյալը"
 
 msgid "Enable Custom File Link Clicked Action"
-msgstr "Դեպի նիշք հղման համար գործածել հետևյալը"
+msgstr "Միացնել հատուկ գործողությունը նիշքի հղման վրա կտտացնելիս"
 
 msgid "Enable Custom Folder Link Clicked Action"
-msgstr "Դեպի պանակ հղման համար գործածել հետևյալը"
+msgstr "Միացնել հատուկ գործողությունը պանակի հղման վրա կտտացնելիս"
 
 msgid "Custom Actions"
-msgstr "Այլ գործողություններ"
+msgstr "Հատուկ գործողություններ"
 
 msgid "Colors"
 msgstr "Գույներ"
@@ -2968,7 +2968,7 @@ msgid "Code Execution"
 msgstr "Այլագրի գործարկում"
 
 msgid "Select Element to Add"
-msgstr "Ընտրեք ցանկից՝ ավելացնելու համար'"
+msgstr "Ընտրեք ցանկից՝ ավելացնելու համար"
 
 msgid "Enable Spell Check"
 msgstr "Կատարել ուղղագրության ստուգում"
@@ -3112,7 +3112,7 @@ msgid "Dark Background, Light Text"
 msgstr "Մուգ խորք, բաց գույնի տեքստ"
 
 msgid "Custom Background"
-msgstr "Այլ գույնի խորք"
+msgstr "Հարմարեցված խորք"
 
 msgid "Text"
 msgstr "Տեքստ"

@@ -81,7 +81,7 @@ msgid ""
 "A folder '%s' already exists in '%s'.\n"
 "<b>Do you want to replace it?</b>"
 msgstr ""
-"'%s' қалтасы '%s ' ішінде бұрыннан бар.\n"
+"'%s' қалтасы '%s' ішінде бұрыннан бар.\n"
 "<b>Ауыстыру керек пе?</b>"
 
 #, c-format
@@ -239,7 +239,7 @@ msgid "No anchor named '%s' found"
 msgstr ""
 "Құжатта іздеу аяқталды.\n"
 "\n"
-"Сіз іздеген зәкір <b> '%s ' < / b> табылмады!"
+"Сіз іздеген зәкір '%s' табылмады!"
 
 msgid "Edit CodeBox"
 msgstr "CodeBox қасиет"
@@ -249,7 +249,7 @@ msgid ""
 "You must associate a command to '%s'.\n"
 "Do so in the Preferences Dialog."
 msgstr ""
-"Сiз тiлмен пәрменге байланысуыңыз керек <b>' %s '</b>.\n"
+"Сiз тiлмен пәрменге байланысуыңыз керек <b>'%s'</b>.\n"
 "\n"
 "Бұл қолданба теңшелiмдерiндегi жасауға болады"
 
@@ -328,7 +328,7 @@ msgstr ""
 msgid "Are you sure to <b>Delete the node '%s'?</b>"
 msgstr ""
 " \n"
-"Сiз <b>' %s '</b> бұтақ рас алыстап кеткiңiз келедi ме?"
+"Сiз <b>'%s'</b> бұтақ рас алыстап кеткiңiз келедi ме?"
 
 #, c-format
 msgid "Are you sure to <b>Delete %s selected nodes?</b>"
@@ -1190,7 +1190,7 @@ msgstr "'%s' мәтіндік файлын декодтау орындалмад
 
 #, c-format
 msgid "The Path %s does Not Exist"
-msgstr "<b>' %s '</b> жолы жоқ"
+msgstr "'%s' жолы жоқ"
 
 msgid "Open a Recent CherryTree Document"
 msgstr ""

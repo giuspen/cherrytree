@@ -70,7 +70,7 @@ msgid ""
 "<b>Do you want to replace it?</b>"
 msgstr ""
 "Map '%s' bestaat al in '%s'.\n"
-"<b>Verwijderen?</b>"
+"<b>Wilt u deze vervangen?</b>"
 
 #, c-format
 msgid ""
@@ -745,10 +745,10 @@ msgstr ""
 "dan op OK."
 
 msgid "Flip Horizontally"
-msgstr "Horizontale lijn"
+msgstr "Horizontaal spiegelen"
 
 msgid "Flip Vertically"
-msgstr "Keer om Vertikaal"
+msgstr "Verticaal spiegelen"
 
 msgid "Width"
 msgstr "Breedte"
@@ -1098,7 +1098,7 @@ msgid "Links Tree in Every Page"
 msgstr "Navigatieboom op elke pagina"
 
 msgid "New Node in New Page"
-msgstr "Nieuw knoop in nieuwe pagina"
+msgstr "Nieuwe knoop op een nieuwe pagina"
 
 msgid "Single File"
 msgstr "Enkel bestand"
@@ -1335,7 +1335,7 @@ msgid "Toggle _Font Property"
 msgstr "Omzetten _fonteigenschap"
 
 msgid "_Toggle Heading Property"
-msgstr "Omzetten kop-eigenschap"
+msgstr "_Kop-eigenschap aan/uitzetten"
 
 msgid "I_nsert"
 msgstr "I_nvoegen"
@@ -1752,7 +1752,7 @@ msgid "Copy the Selected CodeBox"
 msgstr "Kopieer het geselecteerde codevak"
 
 msgid "_Copy CodeBox Content"
-msgstr "_Copy CodeBox Content"
+msgstr "_Kopieer de inhoud van het codevak"
 
 msgid "Copy the Content of the Selected CodeBox"
 msgstr "Kopieer de inhoud van het geselecteerde codevak"
@@ -1871,7 +1871,7 @@ msgid "Toggle h3 Property of the Selected Text"
 msgstr "Zet de h3 eigenschap van de geselecteerde tekst aan/uit"
 
 msgid "Toggle h_4 Property"
-msgstr "Kop _4"
+msgstr "Schakel kop _4 in/uit"
 
 msgid "Toggle h4 Property of the Selected Text"
 msgstr "Zet de h4 eigenschap van de geselecteerde tekst aan/uit"
@@ -2099,10 +2099,10 @@ msgstr "_Morgen knoop invoegen"
 
 msgid ""
 "Insert a Node with Hierarchy Year/Month/Day for Tomorrow Under the Tree Root"
-msgstr "Knoop met hiërarchie Jaar/Maand/Dag voor morgen toevoegen"
+msgstr "Voeg onder de wortel van de boom een knoop toe met de hiërarchie jaar/maand/dag voor morgen"
 
 msgid "Insert Tomorro_w's Node Under Selected Node"
-msgstr "_Morgen knoop invoegen"
+msgstr "Voeg de knoop van _morgen in onder de geselecteerde knoop"
 
 msgid ""
 "Insert a Node with Hierarchy Year/Month/Day for Tomorrow Under the Selected "
@@ -2207,7 +2207,7 @@ msgid "Sort the Tree Descending"
 msgstr "Sorteert de boom aflopend"
 
 msgid "Sort Siblings A_scending"
-msgstr "Sorteer tak oplopend"
+msgstr "Sorteer knopen op hetzelfde niveau oplopend"
 
 msgid "Sort all the Siblings of the Selected Node Ascending"
 msgstr "Alle kind knopen van de geselecteerde knoop oplopend sorteren"
@@ -2234,7 +2234,7 @@ msgid "Quick Node Selection"
 msgstr "Snelle knoop selectie"
 
 msgid "Find in _Nodes Names and Tags..."
-msgstr "Zoek in knoop_namen en labels."
+msgstr "Zoek in knoop_namen en labels..."
 
 msgid "Find in Nodes Names and Tags"
 msgstr "Zoek in knoopnamen en labels"
@@ -2330,7 +2330,7 @@ msgid "Toggle Show/Hide Statusbar"
 msgstr "Wisselen tussen statusbalk weergeven en verbergen"
 
 msgid "Show/Hide _Lines Node Parent to Children"
-msgstr "Toon/verberg regels knoopouder voor kinderen"
+msgstr "Toon/verberg de _lijnen tussen ouderknopen en kinderen"
 
 msgid "Toggle Show/Hide Lines Between Node Parent and Children"
 msgstr "Wisselen tussen regels knoopouder en kinderen weergeven en verbergen"
@@ -2801,7 +2801,7 @@ msgid "Show the Full Path in the Node Name Header"
 msgstr "Toon het volledige pad in de knoopnaam kop"
 
 msgid "Dedicated Bookmarks Menu in Menubar"
-msgstr "Aangepast bladwijzers menu in menubalk"
+msgstr "Apart bladwijzermenu in de menubalk"
 
 msgid "Menubar in Titlebar"
 msgstr "Menubalk in de titelbalk"
@@ -2962,7 +2962,7 @@ msgid "Text Editor"
 msgstr "Tekstverwerker"
 
 msgid "Internal Terminal Shell"
-msgstr "Interne Terminal Shell"
+msgstr "Shell van de interne terminal"
 
 msgid "Add"
 msgstr "Toevoegen"
@@ -3228,7 +3228,7 @@ msgstr "Toon knooptitels bij meerknoppenselectie"
 
 #, c-format
 msgid "'%s' is Not a Valid Archive"
-msgstr "'%s ' is geen geldig archief"
+msgstr "'%s' is geen geldig archief"
 
 msgid "Writing to Disk..."
 msgstr "Naar schijf wegschrijven..."

@@ -45,7 +45,7 @@ msgid "Special Characters"
 msgstr "Špeciálne znaky"
 
 msgid "Tabs Replaced"
-msgstr "Karty"
+msgstr "Tabulátory boli nahradené"
 
 msgid "Lines Stripped"
 msgstr "riadkov s odstránenými koncovými medzerami"
@@ -69,7 +69,7 @@ msgid ""
 "<b>Do you want to replace it?</b>"
 msgstr ""
 "Priečinok '%s' už existuje v '%s'.\n"
-"<b>Chcete ho odstrániť?</b>"
+"<b>Chcete ho nahradiť?</b>"
 
 #, c-format
 msgid ""
@@ -1382,7 +1382,7 @@ msgid "Save and _Vacuum"
 msgstr "Uložiť a _zhutniť databázu"
 
 msgid "Save File and Vacuum"
-msgstr "Uložiť súbor a vysať"
+msgstr "Uložiť súbor a zhutniť databázu"
 
 msgid "Save _As..."
 msgstr "Uložiť ako..."
@@ -1445,7 +1445,7 @@ msgid "_Redo"
 msgstr "Zopakovať"
 
 msgid "Redo Previously Discarded Operation"
-msgstr "Zopakovať predtým zamietnutú operáciu"
+msgstr "Zopakovať predtým zrušenú operáciu"
 
 msgid "Insert I_mage..."
 msgstr "Vložiť obrázok..."
@@ -2174,7 +2174,7 @@ msgid "Node _Left"
 msgstr "Posunúť uzol vľ_avo"
 
 msgid "Move the Selected Node Left"
-msgstr "Pozunúť vybraný uzol vľavo"
+msgstr "Posunúť vybraný uzol vľavo"
 
 msgid "Node _Right"
 msgstr "Posunúť uzol vpravo"

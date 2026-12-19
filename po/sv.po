@@ -1266,7 +1266,7 @@ msgid "_Insert"
 msgstr "_Infoga"
 
 msgid "F_ormat"
-msgstr "Formatera"
+msgstr "_Formatera"
 
 msgid "_Tree"
 msgstr "_Träd"
@@ -1371,10 +1371,10 @@ msgid "Save File"
 msgstr "Spara fil"
 
 msgid "Save and _Vacuum"
-msgstr "Spara och _dammsug"
+msgstr "Spara och _komprimera databasen"
 
 msgid "Save File and Vacuum"
-msgstr "Spara fil och dammsug"
+msgstr "Spara fil och komprimera databasen"
 
 msgid "Save _As..."
 msgstr "S_para som..."
@@ -1827,7 +1827,7 @@ msgid "Toggle Italic Property of the Selected Text"
 msgstr "Kursiv stil på/av för markerad text"
 
 msgid "Toggle _Underline Property"
-msgstr "Understruken stil på/av"
+msgstr "Växla _understrykning"
 
 msgid "Toggle Underline Property of the Selected Text"
 msgstr "Understruken stil på/av för markerad text"

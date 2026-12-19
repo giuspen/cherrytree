@@ -285,7 +285,7 @@ msgid ""
 "Changing the node type to Automatic Syntax Highlighting removes all rich "
 "text formatting in this node. Do you want to Continue?"
 msgstr ""
-"Změna typu uzlu na Automatické zvýraznění skladby odstraní veškeré "
+"Změna typu uzlu na Automatické zvýrazňování syntaxe odstraní veškeré "
 "formátování textu v tomto uzlu. Chcete pokračovat?"
 
 #, c-format
@@ -438,7 +438,7 @@ msgid "French"
 msgstr "Překlad do francouzštiny"
 
 msgid "German"
-msgstr "Překlad do němčiny"
+msgstr "Němčina"
 
 msgid "Greek"
 msgstr "Řečtina"
@@ -468,7 +468,7 @@ msgid "Lithuanian"
 msgstr "Překlad do litevštiny"
 
 msgid "Persian"
-msgstr "Překlad do perštiny"
+msgstr "Perština"
 
 msgid "Polish"
 msgstr "Překlad do polštiny"
@@ -486,16 +486,16 @@ msgid "Russian"
 msgstr "Ruština"
 
 msgid "Slovak"
-msgstr "Překlad do slovenštiny"
+msgstr "Slovenština"
 
 msgid "Slovenian"
 msgstr "Překlad do slovinštiny"
 
 msgid "Spanish"
-msgstr "Překlad do španělštiny"
+msgstr "Španělština"
 
 msgid "Swedish"
-msgstr "Překlad do švédštiny"
+msgstr "Švédština"
 
 msgid "Tamil"
 msgstr "Tamilština"
@@ -671,7 +671,7 @@ msgid "About CherryTree"
 msgstr "O CherryTree"
 
 msgid "Tree Summary Information"
-msgstr "Přehled o stavbě stromu"
+msgstr "Souhrnné informace o stromu"
 
 msgid "Number of Rich Text Nodes"
 msgstr "Počet uzlů formátovaného textu"
@@ -750,7 +750,7 @@ msgid "Plain Text"
 msgstr "Prostý text"
 
 msgid "Automatic Syntax Highlighting"
-msgstr "Automatické zvýrazňování skladby"
+msgstr "Automatické zvýrazňování syntaxe"
 
 msgid "Type"
 msgstr "Typ"
@@ -1377,7 +1377,7 @@ msgid "Save and _Vacuum"
 msgstr "Uložit a _vysát"
 
 msgid "Save File and Vacuum"
-msgstr "Uložit soubor a vysát"
+msgstr "Uložit soubor a optimalizovat databázi"
 
 msgid "Save _As..."
 msgstr "Uložit _jako..."
@@ -1434,7 +1434,7 @@ msgid "_Undo"
 msgstr "_Zpět"
 
 msgid "Undo Last Operation"
-msgstr "Vrátit poslední změny"
+msgstr "Vrátit poslední operaci"
 
 msgid "_Redo"
 msgstr "Znov_u"
@@ -1446,7 +1446,7 @@ msgid "Insert I_mage..."
 msgstr "Vložit _obrázek..."
 
 msgid "Insert an Image"
-msgstr "Vložit jeden obrázek"
+msgstr "Vložit obrázek"
 
 msgid "Insert Late_x..."
 msgstr "Vložit LaTe_X..."
@@ -1541,7 +1541,7 @@ msgid "_Paste as Plain Text"
 msgstr "_Vložit jako prostý text"
 
 msgid "Paste as Plain Text, Discard the Rich Text Formatting"
-msgstr "Vložit jako prostý text, odložit formátování formátovaného textu (RTF)"
+msgstr "Vložit jako prostý text a zahodit formátování"
 
 msgid "C_ut Row"
 msgstr "V_yjmout řádek"
@@ -1988,10 +1988,10 @@ msgid "Toggle Enable/Disable VIM Mode"
 msgstr "Přepnout Povolit/Zakázat režim VIM"
 
 msgid "Stri_p Trailing Spaces"
-msgstr "Z_bavit mezer na konci"
+msgstr "Odstranit mezery na konci _řádků"
 
 msgid "Strip Trailing Spaces"
-msgstr "Zbavit mezer na konci"
+msgstr "Odstranit mezery na konci řádků"
 
 msgid "_Replace Tabs with Spaces"
 msgstr "_Nahradit zarážky mezerami"
@@ -2273,7 +2273,7 @@ msgid "Iterate the Last Replace Operation"
 msgstr "Zopakovat poslední nahrazení"
 
 msgid "Show All Matches _Dialog..."
-msgstr "Ukázat dialog všechny sho_dy..."
+msgstr "Zobrazit dialogové okno se všemi _shodami..."
 
 msgid "Show Search All Matches Dialog"
 msgstr "Ukázat dialog pro vyhledání všech shod"
@@ -2378,7 +2378,7 @@ msgid "Always On Top On/Off"
 msgstr "Vždy nahoře zapnuto/vypnuto"
 
 msgid "Disable Menubar i_n Titlebar"
-msgstr "Zakázat  řádek s hlavní _nabídkou v titulkovém pruhu"
+msgstr "Zakázat řádek s hlavní _nabídkou v titulkovém pruhu"
 
 msgid "Do Not Place the Menubar in the Titlebar"
 msgstr "Neumísťovat nabídkový řádek v titulkovém pruhu"
@@ -2735,7 +2735,7 @@ msgid "Delete the Selected Link"
 msgstr "Smazat vybraný odkaz"
 
 msgid "English"
-msgstr "Překlad do angličtiny"
+msgstr "Angličtina"
 
 msgid "Text and Code"
 msgstr "Text a kód"
@@ -3066,7 +3066,7 @@ msgid "Tab Width"
 msgstr "Šířka zarážky"
 
 msgid "Insert Spaces Instead of Tabs"
-msgstr "Vložit mezery místo zarážek"
+msgstr "Vložit mezery místo tabulátorů"
 
 msgid "Use Line Wrapping"
 msgstr "Použít zalamování řádků"

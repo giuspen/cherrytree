@@ -281,7 +281,7 @@ msgid ""
 "Changing the node type to Automatic Syntax Highlighting removes all rich "
 "text formatting in this node. Do you want to Continue?"
 msgstr ""
-"노트를 자동 구문 강조으로 변경하면 이 노트의 모든 형식 있는 텍스트 양식이 제"
+"노트를 자동 구문 강조로 변경하면 이 노트의 모든 형식 있는 텍스트 양식이 제"
 "거됩니다. 계속 하시겠습니까?"
 
 #, c-format
@@ -816,7 +816,7 @@ msgid "Accent Insensitive"
 msgstr "액센트 구별 안함"
 
 msgid "Override Exclusions"
-msgstr "검색 제외"
+msgstr "검색 제외 항목 무시"
 
 msgid "Whole Word"
 msgstr "단어와 일치"
@@ -1317,7 +1317,7 @@ msgid "Toggle _Font Property"
 msgstr "글꼴 속성 설정/해제(_F)"
 
 msgid "_Toggle Heading Property"
-msgstr "제목 태크 설정/해제(_T)"
+msgstr "제목 태그 설정/해제(_T)"
 
 msgid "I_nsert"
 msgstr "삽입(_N)"
@@ -1335,13 +1335,13 @@ msgid "_Table"
 msgstr "표(_T)"
 
 msgid "_CodeBox"
-msgstr "코드 상자를 잘라내기(_C)"
+msgstr "코드 상자(_C)"
 
 msgid "File"
 msgstr "파일"
 
 msgid "_New Instance..."
-msgstr "새 저장소만들기(_N)"
+msgstr "새 인스턴스(_N)..."
 
 msgid "Start a New Instance of CherryTree"
 msgstr "새 CherryTree 인스턴스 시작"
@@ -2310,7 +2310,7 @@ msgid "Toggle Show/Hide Statusbar"
 msgstr "상태표시줄 표시/숨기기"
 
 msgid "Show/Hide _Lines Node Parent to Children"
-msgstr "Tree 탐색기 표시/숨기기(_L)"
+msgstr "부모-자식 노드 연결선 표시/숨기기(_L)"
 
 msgid "Toggle Show/Hide Lines Between Node Parent and Children"
 msgstr "Tree 표시/숨기기"
@@ -2409,7 +2409,7 @@ msgid "Add Nodes from a Folder of Plain Text Files to the Current Tree"
 msgstr "현재 Tree에 폴더 내부 모든 텍스트파일을 불러와 노트로 추가하기"
 
 msgid "From _HTML File"
-msgstr "HTML 파일 불어오기(_H)"
+msgstr "HTML 파일 불러오기(_H)"
 
 msgid "Add Node from an HTML File to the Current Tree"
 msgstr "현재 Tree에 HTML파일을 불러와 노트로 추가하기"
@@ -2721,13 +2721,13 @@ msgid "Delete the Selected Link"
 msgstr "선택 링크 삭제"
 
 msgid "English"
-msgstr "English"
+msgstr "영어"
 
 msgid "Text and Code"
 msgstr "텍스트와 코드"
 
 msgid "Plain Text and Code"
-msgstr "형식이 있는 텍스트와 코드"
+msgstr "일반 텍스트와 코드"
 
 msgid "Tree Explorer"
 msgstr "Tree 탐색기"
@@ -2996,7 +2996,7 @@ msgid "Auto Link CamelCase Text to Node With Same Name"
 msgstr "CamelCase 텍스트를 같은 이름의 노드에 자동 링크"
 
 msgid "Auto Link URLs"
-msgstr "자동 링크 UR"
+msgstr "자동 링크 URL"
 
 msgid "At Triple Click Select the Whole Paragraph"
 msgstr "트리플 클릭시 전체 단락을 선택함"
@@ -3017,7 +3017,7 @@ msgid "Small"
 msgstr "작은글꼴"
 
 msgid "Scalable Tags"
-msgstr "제목 태그 설정"
+msgstr "크기 조절 가능한 태그"
 
 msgid "Chars for Bulleted List"
 msgstr "순서없는 목록 문자"
@@ -3208,7 +3208,7 @@ msgstr "디스크에 기록하고 있습니다 ..."
 
 #, c-format
 msgid "You Have No Write Access to %s"
-msgstr "%s 에 쓰기 권한이 없습니다"
+msgstr "%s에 쓰기 권한이 없습니다"
 
 #, c-format
 msgid "Enter Password for %s"

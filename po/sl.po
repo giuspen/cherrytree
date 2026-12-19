@@ -721,7 +721,7 @@ msgid "Reference"
 msgstr "Referenca"
 
 msgid "LaTeX Math and Equations Tutorial"
-msgstr "LaTeX matematika in vodič enačb"
+msgstr "Vodič po matematiki in enačbah LaTeX"
 
 msgid "LaTeX Math Symbols Reference"
 msgstr "LaTeX referenca matematičnih simbolov"
@@ -833,7 +833,7 @@ msgid "Whole Word"
 msgstr "Cela beseda"
 
 msgid "Start Word"
-msgstr "Začetna beseda"
+msgstr "Začetek besede"
 
 msgid "More Words, Exact Match"
 msgstr "Več besed, natančno ujemanje"
@@ -1169,7 +1169,7 @@ msgid "Hide the Window"
 msgstr "Skrij okno"
 
 msgid "Quit the Application"
-msgstr "Izhod iz aplikacijo"
+msgstr "Izhod iz aplikacije"
 
 msgid "Spell Check"
 msgstr "Preverjanje črkovanja"
@@ -1320,7 +1320,7 @@ msgid "_Recent Documents"
 msgstr "N_edavni dokumenti"
 
 msgid "C_hange Case"
-msgstr "_Spremeni pisavo"
+msgstr "_Spremeni velikost črk"
 
 msgid "L_ist"
 msgstr "S_eznam"
@@ -1383,7 +1383,7 @@ msgid "Save and _Vacuum"
 msgstr "Shrani in _počisti"
 
 msgid "Save File and Vacuum"
-msgstr "Shrani datoteko kot in počisti"
+msgstr "Shrani datoteko in počisti"
 
 msgid "Save _As..."
 msgstr "Shrani _kot..."
@@ -1716,7 +1716,7 @@ msgid "_Table Export..."
 msgstr "Izvozi _tabelo..."
 
 msgid "Export Table as CSV File"
-msgstr "Izvozi zabelo kot CSV datoteko"
+msgstr "Izvozi tabelo kot CSV datoteko"
 
 msgid "Change CodeBox _Properties..."
 msgstr "Spremeni _lastnosti kodnega polja..."
@@ -1863,7 +1863,7 @@ msgid "Toggle h_3 Property"
 msgstr "Preklopi slog h_3"
 
 msgid "Toggle h3 Property of the Selected Text"
-msgstr "Preklopi h3 pisavo izbranega besedila"
+msgstr "Preklopi slog h3 za izbrano besedilo"
 
 msgid "Toggle h_4 Property"
 msgstr "Preklopi h_4 pisavo"
@@ -2097,7 +2097,7 @@ msgstr "Vstavi vozlišče _jutrišnjega dneva pod temeljem drevesa"
 msgid ""
 "Insert a Node with Hierarchy Year/Month/Day for Tomorrow Under the Tree Root"
 msgstr ""
-"Dodaj vozlišče s hierarhijo Leto/Mesec/Dan za jutri pod temeljem drevesa"
+"Dodaj vozlišče s hierarhijo Leto/Mesec/Dan za jutri pod korenom drevesa"
 
 msgid "Insert Tomorro_w's Node Under Selected Node"
 msgstr "Vstavi vozlišče _jutrišnjega dneva pod izbranim vozliščem"
@@ -2329,7 +2329,7 @@ msgid "Toggle Show/Hide Statusbar"
 msgstr "Preklopi prikaži/skrij vrstico stanja"
 
 msgid "Show/Hide _Lines Node Parent to Children"
-msgstr "Prikaži/Skrij vrstico _razsikovalca drevesne strukture"
+msgstr "Prikaži/Skrij _črte med nadrejenim in podrejenimi vozlišči"
 
 msgid "Toggle Show/Hide Lines Between Node Parent and Children"
 msgstr "Preklopi prikaz/skritje črt med nadrejenim in podrejenimi vozlišči"
@@ -2702,7 +2702,7 @@ msgid "Edit _Link..."
 msgstr "Uredi _povezavo..."
 
 msgid "Edit the Link Associated to the Image"
-msgstr "Uredi povezavo o sliki"
+msgstr "Uredi povezavo, povezano s sliko"
 
 msgid "D_ismiss Link"
 msgstr "Z_avrzi povezavo"
@@ -2795,7 +2795,7 @@ msgid "Show the Document Directory in the Window Title"
 msgstr "Prikaži mapo dokumenta v naslovnem oknu"
 
 msgid "Show the Full Path in the Node Name Header"
-msgstr "Prikaži polno ime v glavi vozlišča"
+msgstr "Prikaži celotno pot v glavi vozlišča"
 
 msgid "Dedicated Bookmarks Menu in Menubar"
 msgstr "Namenski meni z zaznamki v vrstici menija"

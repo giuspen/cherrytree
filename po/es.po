@@ -68,8 +68,8 @@ msgid ""
 "A folder '%s' already exists in '%s'.\n"
 "<b>Do you want to replace it?</b>"
 msgstr ""
-"La carpeta '%s' existe en '%s'.\n"
-"<b>Desea Reemplazarla?</b>"
+"La carpeta '%s' ya existe en '%s'.\n"
+"<b>¿Desea reemplazarla?</b>"
 
 #, c-format
 msgid ""
@@ -138,7 +138,7 @@ msgid "Insert/Edit Link"
 msgstr "Insertar/Editar enlace"
 
 msgid "Pick a Foreground Color"
-msgstr "Escoja un color para el frente"
+msgstr "Seleccione un color de primer plano"
 
 msgid "Pick a Background Color"
 msgstr "Escoge un color de fondo"
@@ -222,7 +222,7 @@ msgid ""
 "Do so in the Preferences Dialog."
 msgstr ""
 "Debes asociar un comando a '%s'.\n"
-"Lo puedes hacer en el dialogo de preferencias."
+"Puedes hacerlo en el diálogo de preferencias."
 
 msgid ""
 "Install the package 'xterm' or configure a different terminal in the "
@@ -407,7 +407,7 @@ msgid "Copy Code"
 msgstr "_Copiar Código"
 
 msgid "Change CodeBox Properties"
-msgstr "Cambiar pr_opiedades de la Caja de Código"
+msgstr "Cambiar propiedades de la caja de código"
 
 msgid "Arabic"
 msgstr "Árabe"
@@ -518,7 +518,7 @@ msgid "Open File"
 msgstr "Ab_rir archivo"
 
 msgid "Open Folder"
-msgstr "Abrir archivo"
+msgstr "Abrir carpeta"
 
 msgid "Create a new document or open an existing one."
 msgstr "Crear un nuevo documento o abrir uno existente."
@@ -530,7 +530,7 @@ msgid "Recent Documents"
 msgstr "Documentos _recientes"
 
 msgid "Name"
-msgstr "Nombre de etiqueta"
+msgstr "Nombre"
 
 msgid "Path"
 msgstr "Ruta"
@@ -560,7 +560,7 @@ msgid "Choose Storage Type"
 msgstr "Elige tipo de almacenamiento"
 
 msgid "Single SQLite File"
-msgstr "Archivo de SQLite"
+msgstr "Un único archivo SQLite"
 
 msgid "Single SQLite File, 7-zip Encrypted and Password Protected"
 msgstr "Archivo SQLite único, cifrado con 7-Zip y protegido con contraseña"
@@ -630,7 +630,7 @@ msgid "Ask Confirmation Before Executing the Code"
 msgstr "Pedir Confirmación Antes de Ejecutar Código"
 
 msgid "Use Internal Terminal"
-msgstr "Use Terminal Interno"
+msgstr "Usar el terminal interno"
 
 msgid ""
 "A Hierarchical Note Taking Application, featuring Rich Text and Syntax "
@@ -690,10 +690,10 @@ msgid "Number of Images"
 msgstr "Cantidad de imágenes"
 
 msgid "Number of LatexBoxes"
-msgstr "Cantidad de CódigoLaTex"
+msgstr "Cantidad de cajas LaTeX"
 
 msgid "Number of Embedded Files"
-msgstr "Cantidad de archivos insertados"
+msgstr "Cantidad de archivos incrustados"
 
 msgid "Number of Tables"
 msgstr "Cantidad de tablas"
@@ -720,7 +720,7 @@ msgid "Reference"
 msgstr "Referencia"
 
 msgid "LaTeX Math and Equations Tutorial"
-msgstr "Tutorial de LateX para Matemáticas y Ecuaciones"
+msgstr "Tutorial de LaTeX para matemáticas y ecuaciones"
 
 msgid "LaTeX Math Symbols Reference"
 msgstr "Referencias de LaTeX para Símbolos Matemáticos"
@@ -741,10 +741,10 @@ msgstr ""
 "en Aceptar"
 
 msgid "Flip Horizontally"
-msgstr "Invertír horizontalmente"
+msgstr "Invertir horizontalmente"
 
 msgid "Flip Vertically"
-msgstr "Invertír Verticalmente"
+msgstr "Invertir verticalmente"
 
 msgid "Width"
 msgstr "Ancho"
@@ -919,7 +919,7 @@ msgid "Line"
 msgstr "Línea"
 
 msgid "Line Content"
-msgstr "Contenido de linea"
+msgstr "Contenido de línea"
 
 msgid "Hide"
 msgstr "Ocultar"
@@ -1143,7 +1143,7 @@ msgid "Could not access the executable 'latex'"
 msgstr "No se pudo accesar los ejecutables 'latex'"
 
 msgid "Could not access the executable 'dvipng'"
-msgstr "No se pudo accesar los ejecutables 'dvipng'"
+msgstr "No se pudo acceder al ejecutable 'dvipng'"
 
 msgid "Downloading"
 msgstr "Descargando"
@@ -1154,13 +1154,13 @@ msgstr "No se pudo decodificar el archivo de texto '%s'. Prueba con otra codific
 
 #, c-format
 msgid "The Path %s does Not Exist"
-msgstr "El destino %s no Existe"
+msgstr "La ruta %s no existe"
 
 msgid "Open a Recent CherryTree Document"
 msgstr "Abrir Reciente documento de CherryTree"
 
 msgid "_Hide"
-msgstr "Ocultar"
+msgstr "_Ocultar"
 
 msgid "_Quit"
 msgstr "_Salir"
@@ -1335,13 +1335,13 @@ msgid "Toggle _Font Property"
 msgstr "Activar propiedades de _Tipos"
 
 msgid "_Toggle Heading Property"
-msgstr "Activar Propiedad de Encabezado"
+msgstr "_Alternar propiedad de encabezado"
 
 msgid "I_nsert"
 msgstr "_Insertar"
 
 msgid "_Find"
-msgstr "Buscar"
+msgstr "_Buscar"
 
 msgid "_Replace"
 msgstr "_Reemplazar"
@@ -1353,13 +1353,13 @@ msgid "_Table"
 msgstr "Tab_la"
 
 msgid "_CodeBox"
-msgstr "Caja de Código"
+msgstr "_Caja de código"
 
 msgid "File"
 msgstr "Archivo"
 
 msgid "_New Instance..."
-msgstr "Nueva _instancia."
+msgstr "Nueva _instancia..."
 
 msgid "Start a New Instance of CherryTree"
 msgstr "Abrir una nueva instancia de CherryTree"
@@ -1452,7 +1452,7 @@ msgid "Redo Previously Discarded Operation"
 msgstr "Rehacer la última acción descartada"
 
 msgid "Insert I_mage..."
-msgstr "Insertar _imagen."
+msgstr "Insertar _imagen..."
 
 msgid "Insert an Image"
 msgstr "Inserta una imagen"
@@ -1470,7 +1470,7 @@ msgid "Insert a Table"
 msgstr "Inserta una tabla"
 
 msgid "Insert _CodeBox..."
-msgstr "Insertar _Caja de Código."
+msgstr "Insertar _caja de código..."
 
 msgid "Insert _File..."
 msgstr "Insertar _archivo."
@@ -1485,7 +1485,7 @@ msgid "Insert a Link/Edit the Underlying Link"
 msgstr "Insertar enlace/Editar enlace subyacente"
 
 msgid "Insert _Anchor..."
-msgstr "Insertar _ancla."
+msgstr "Insertar _ancla..."
 
 msgid "Insert an Anchor"
 msgstr "Insertar ancla"
@@ -1503,7 +1503,7 @@ msgid "Insert Timestamp"
 msgstr "Insertar Fecha/Hora"
 
 msgid "Insert _Special Character..."
-msgstr "Insertar carácter e_special."
+msgstr "Insertar carácter _especial..."
 
 msgid "Insert a Special Character"
 msgstr "Insertar carácter especial"
@@ -1578,7 +1578,7 @@ msgid "_Move Up Row"
 msgstr "Mover fila a_rriba"
 
 msgid "Move Up the Current Row/Selected Rows"
-msgstr "Mover fila(s) seleccionada(s) arriba"
+msgstr "Mover la fila actual o las filas seleccionadas hacia arriba"
 
 msgid "Mo_ve Down Row"
 msgstr "Mover fila a_bajo"
@@ -1967,7 +1967,7 @@ msgid "Indent the Current Paragraph"
 msgstr "Indentar el párrafo actual"
 
 msgid "_Unindent Paragraph"
-msgstr "Des-indentar Párrafo"
+msgstr "_Quitar sangría del párrafo"
 
 msgid "Unindent the Current Paragraph"
 msgstr "Des-indentar el párrafo actual"
@@ -2111,7 +2111,7 @@ msgstr ""
 "Insertar un nodo con jerarquía Año/Mes/Día para mañana bajo la Raíz del Árbol"
 
 msgid "Insert Tomorro_w's Node Under Selected Node"
-msgstr "Insertar nodo 'Mañana' bajo el Nodo Seleccionado"
+msgstr "Insertar nodo de _mañana bajo el nodo seleccionado"
 
 msgid ""
 "Insert a Node with Hierarchy Year/Month/Day for Tomorrow Under the Selected "
@@ -2158,7 +2158,7 @@ msgid "Add the Current Node to the Bookmarks List"
 msgstr "Añadir actual nodo a la lista de marcadores"
 
 msgid "Remove from Boo_kmarks"
-msgstr "Eliminar de Marcadores"
+msgstr "Eliminar de _marcadores"
 
 msgid "Remove the Current Node from the Bookmarks List"
 msgstr "Eliminar actual nodo de la lista de marcadores"
@@ -2245,13 +2245,13 @@ msgid "Quick Node Selection"
 msgstr "Rápida selección de Nodo"
 
 msgid "Find in _Nodes Names and Tags..."
-msgstr "Buscar en los nombres y etiquetas de los nodo_s."
+msgstr "Buscar en los nombres y etiquetas de los nodo_s..."
 
 msgid "Find in Nodes Names and Tags"
 msgstr "Buscar en los nombres y etiquetas de los nodo_s"
 
 msgid "_Find in Node Content..."
-msgstr "_Buscar en el contenido del nodo."
+msgstr "_Buscar en el contenido del nodo..."
 
 msgid "Find into the Selected Node Content"
 msgstr "Buscar dentro del contenido del nodo seleccionado"
@@ -2281,7 +2281,7 @@ msgid "Replace into the Selected Node Content"
 msgstr "Reemplazar en el contenido del nodo seleccionado"
 
 msgid "Replace in _Multiple Nodes..."
-msgstr "Reemplazar en Múltiples nodos."
+msgstr "Reemplazar en _múltiples nodos..."
 
 msgid "Replace A_gain"
 msgstr "Reemplazar otr_a vez"
@@ -2290,7 +2290,7 @@ msgid "Iterate the Last Replace Operation"
 msgstr "Repetir la última operación de reemplazar"
 
 msgid "Show All Matches _Dialog..."
-msgstr "Mostrar diálogo de Todas l_as coincidencias."
+msgstr "Mostrar diálogo de todas l_as coincidencias..."
 
 msgid "Show Search All Matches Dialog"
 msgstr "Mostrar diálogo de Buscar todas las coincidencias"
@@ -2343,7 +2343,7 @@ msgid "Toggle Show/Hide Statusbar"
 msgstr "Mostrar/Ocultar barra de estado"
 
 msgid "Show/Hide _Lines Node Parent to Children"
-msgstr "Mostrar/Ocultar líneas entre nodos y subnodos"
+msgstr "Mostrar/Ocultar _líneas entre nodos y subnodos"
 
 msgid "Toggle Show/Hide Lines Between Node Parent and Children"
 msgstr "Mostrar/Ocultar las líneas entre nodos y subnodos"
@@ -2630,7 +2630,7 @@ msgid "Copy Link to the Underlying Anchor to Clipboard"
 msgstr "Copiar enlace del ancla subyacente al portapapeles"
 
 msgid "C_ut Embedded File"
-msgstr "Cortar archivo insertado"
+msgstr "Cortar archivo _incrustado"
 
 msgid "Cut the Selected Embedded File"
 msgstr "Cortar el archivo insertado seleccionado"
@@ -2828,7 +2828,7 @@ msgid "Last Visited Nodes on Node Name Header"
 msgstr "Últimos nodos visitados en la cabecera del nombre del nodo"
 
 msgid "Scrollbar Slider Minimum Size (0 = System Default)"
-msgstr "Tamaño Mínimo de Barra de Desplazamiento (0 = De Facto)"
+msgstr "Tamaño mínimo del control deslizante de la barra de desplazamiento (0 = valor predeterminado del sistema)"
 
 msgid "Scrollbar Overlays Text Editor"
 msgstr "Sobrepone Barra de Desplazamiento al Editor de Texto"
@@ -2928,7 +2928,7 @@ msgid "Automatically Check for Newer Version"
 msgstr "Comprobar por nueva versión de forma automática"
 
 msgid "Reload Document From Last Session"
-msgstr "Cargar documento de la última sesión"
+msgstr "Recargar documento de la última sesión"
 
 msgid "Show Start Dialog When No Document Is Loaded"
 msgstr "Mostrar diálogo de inicio cuando no hay ningún documento cargado"
@@ -2979,7 +2979,7 @@ msgid "Text Editor"
 msgstr "Editor de texto"
 
 msgid "Internal Terminal Shell"
-msgstr "Use Terminal Interno"
+msgstr "Shell del terminal interno"
 
 msgid "Add"
 msgstr "Agregar"
@@ -3070,7 +3070,7 @@ msgid "Chars for Table Of Content"
 msgstr "Caracteres para Tabla de Contenidos"
 
 msgid "Chars for Smart Double Quotes"
-msgstr "Caracteres para Comillas Dobles inteligentes"
+msgstr "Caracteres para comillas dobles inteligentes"
 
 msgid "Chars for Smart Single Quotes"
 msgstr "Caracteres para Comillas Simples inteligentes"
@@ -3121,7 +3121,7 @@ msgid "Right"
 msgstr "Derecha"
 
 msgid "Vertical Space Around Lines"
-msgstr "Espacio vertical alrededor de la líneas"
+msgstr "Espacio vertical alrededor de las líneas"
 
 msgid "Vertical Space in Wrapped Lines"
 msgstr "Espacio Vertical en Líneas Ajustadas"

@@ -1317,7 +1317,7 @@ msgid "_Preferences"
 msgstr "Pre_ferenze"
 
 msgid "_Recent Documents"
-msgstr "Documento _recente"
+msgstr "Documenti _recenti"
 
 msgid "C_hange Case"
 msgstr "Mai_uscole/minuscole"
@@ -1928,7 +1928,7 @@ msgid "Set/Unset the Current Paragraph/Selection as a To-Do List"
 msgstr "Imposta/Rimuovi il paragrafo/selezione corrente come lista Da-fare"
 
 msgid "Justify _Left"
-msgstr "Allinea a sinistra"
+msgstr "Allinea a _sinistra"
 
 msgid "Justify Left the Current Paragraph"
 msgstr "Allinea a sinistra il paragrafo corrente"
@@ -2637,7 +2637,7 @@ msgid "_Delete Embedded File"
 msgstr "Elimina _file incorporato"
 
 msgid "Delete the Selected Embedded File"
-msgstr "Elimina i file incorporati selezionati"
+msgstr "Elimina il file incorporato selezionato"
 
 msgid "Open Embedded File"
 msgstr "Apri file incorporato"
@@ -2990,7 +2990,7 @@ msgid "Code Execution"
 msgstr "Esecuzione codice"
 
 msgid "Select Element to Add"
-msgstr "Seleziona elementi da aggiungere"
+msgstr "Seleziona l'elemento da aggiungere"
 
 msgid "Enable Spell Check"
 msgstr "Abilita controllo ortografico"
@@ -3033,7 +3033,7 @@ msgstr ""
 "nodo con lo stesso nome"
 
 msgid "Auto Link URLs"
-msgstr "URL dei collegamenti automatici"
+msgstr "Collegamento automatico degli URL"
 
 msgid "At Triple Click Select the Whole Paragraph"
 msgstr "Un triplo clic seleziona l'intero paragrafo"
@@ -3054,7 +3054,7 @@ msgid "Small"
 msgstr "Piccolo"
 
 msgid "Scalable Tags"
-msgstr "Formati scalabili"
+msgstr "Etichette scalabili"
 
 msgid "Chars for Bulleted List"
 msgstr "Caratteri per l'elenco puntato"

@@ -45,7 +45,7 @@ msgid "Special Characters"
 msgstr "Speciális karakterek"
 
 msgid "Tabs Replaced"
-msgstr "tabulátor lecserélve."
+msgstr "Tabulátorok lecserélve."
 
 msgid "Lines Stripped"
 msgstr "Sorvégi szóközök eltávolításával megtisztított sor"
@@ -160,7 +160,7 @@ msgid "You Are Using a Development Version."
 msgstr "Ez egy fejlesztői verzió."
 
 msgid "Who is the Parent?"
-msgstr "Importálás helye"
+msgstr "Ki a szülő?"
 
 msgid "Cancel"
 msgstr "Mégse"
@@ -590,7 +590,7 @@ msgid "Autosave Every"
 msgstr "Automatikus mentés időköze"
 
 msgid "Minutes"
-msgstr "percenként"
+msgstr "Perc"
 
 msgid "The Password Fields Must be Filled."
 msgstr "A jelszó mezők nem maradhatnak üresek!"
@@ -669,7 +669,7 @@ msgid "About CherryTree"
 msgstr "CherryTree névjegye"
 
 msgid "Tree Summary Information"
-msgstr "Jegyzetfájl tartalma"
+msgstr "A fa összefoglaló adatai"
 
 msgid "Number of Rich Text Nodes"
 msgstr "Rich Text csomópontok száma"
@@ -1060,7 +1060,7 @@ msgid "Select Node Icon"
 msgstr "Ikon választása"
 
 msgid "Involved Nodes"
-msgstr "Tartalom kiválasztása"
+msgstr "Érintett csomópontok"
 
 msgid "Selected Text Only"
 msgstr "Kijelölt szöveg"
@@ -1087,7 +1087,7 @@ msgid "Links Tree in Every Page"
 msgstr "Hivatkozások fája minden oldalon"
 
 msgid "New Node in New Page"
-msgstr "Minden csomópont külön lapon"
+msgstr "Új csomópont új oldalon"
 
 msgid "Single File"
 msgstr "Egy fájl"
@@ -1185,7 +1185,7 @@ msgstr ""
 "nem érhető el."
 
 msgid "Show Menubar:"
-msgstr "_Menüsáv mutatása/elrejtése:"
+msgstr "Menüsáv megjelenítése:"
 
 #, c-format
 msgid "\"%s\" is Not a CherryTree File"
@@ -1313,7 +1313,7 @@ msgid "_Recent Documents"
 msgstr "_Legutóbbi dokumentumok"
 
 msgid "C_hange Case"
-msgstr "Kis_betű - nagybetű"
+msgstr "Kis-/nagybetű _váltása"
 
 msgid "L_ist"
 msgstr "_Lista"
@@ -1325,7 +1325,7 @@ msgid "Toggle _Font Property"
 msgstr "_Karakterformázás"
 
 msgid "_Toggle Heading Property"
-msgstr "_Bekezdésformázás"
+msgstr "_Címsor tulajdonságának be/ki kapcsolása"
 
 msgid "I_nsert"
 msgstr "_Beszúrás"
@@ -1343,13 +1343,13 @@ msgid "_Table"
 msgstr "_Táblázat"
 
 msgid "_CodeBox"
-msgstr "CodeBox _kivágása"
+msgstr "_CodeBox"
 
 msgid "File"
 msgstr "Fájl"
 
 msgid "_New Instance..."
-msgstr "_Új..."
+msgstr "_Új példány..."
 
 msgid "Start a New Instance of CherryTree"
 msgstr "Új CherryTree példány indítása"
@@ -1622,7 +1622,7 @@ msgid "De_lete Column"
 msgstr "Oszlop _törlése"
 
 msgid "Delete the Selected Table Column"
-msgstr "Kijelölt sor törlése a táblából"
+msgstr "Kijelölt oszlop törlése a táblázatból"
 
 msgid "Move Column _Left"
 msgstr "Oszlop _balra tolása"
@@ -1997,7 +1997,7 @@ msgid "_Command Palette..."
 msgstr "_Utasítások..."
 
 msgid "Command Palette"
-msgstr "Összes utasítás böngészhető nézetben"
+msgstr "Parancspaletta"
 
 msgid "_Execute Code All"
 msgstr "_Összes kód futtatása"
@@ -2142,7 +2142,7 @@ msgid "Add the Current Node to the Bookmarks List"
 msgstr "Jelenlegi csomópont hozzáadása a könyvjelzőkhöz"
 
 msgid "Remove from Boo_kmarks"
-msgstr "Könyvjelző _törlése"
+msgstr "Eltávolítás a könyvjelzők _közül"
 
 msgid "Remove the Current Node from the Bookmarks List"
 msgstr "Jelenlegi csomópont törlése a könyvjelzőkből"
@@ -2202,7 +2202,7 @@ msgid "Sort the Tree Descending"
 msgstr "Fa rendezése csökkenő sorrendbe"
 
 msgid "Sort Siblings A_scending"
-msgstr "Szomszédok rendezése _növekvő sorrendbe"
+msgstr "Testvércsomópontok rendezése _növekvő sorrendbe"
 
 msgid "Sort all the Siblings of the Selected Node Ascending"
 msgstr "A kijelölt csomópont testvércsomópontjainak rendezése növekvő sorrendben"
@@ -2236,7 +2236,7 @@ msgstr ""
 "Keresés az összes (keresésből nem kizárt) csomópontban és azok kulcsszavaiban"
 
 msgid "_Find in Node Content..."
-msgstr "Keresés _csomópontban..."
+msgstr "Keresés a csomópont _tartalmában..."
 
 msgid "Find into the Selected Node Content"
 msgstr "Keresés a kijelölt csomópont tartalmában"
@@ -2266,7 +2266,7 @@ msgid "Replace into the Selected Node Content"
 msgstr "Csere a kijelölt csomópont tartalmában"
 
 msgid "Replace in _Multiple Nodes..."
-msgstr "Csere az összes (keresésből nem kizárt) csomópontban..."
+msgstr "Csere az _összes (keresésből nem kizárt) csomópontban..."
 
 msgid "Replace A_gain"
 msgstr "Csere _újra"
@@ -2275,7 +2275,7 @@ msgid "Iterate the Last Replace Operation"
 msgstr "A legutóbbi csere iterálása"
 
 msgid "Show All Matches _Dialog..."
-msgstr "Találatlista _megjelenítése..."
+msgstr "Minden találatot tartalmazó _párbeszédablak megjelenítése..."
 
 msgid "Show Search All Matches Dialog"
 msgstr "Az összes találatot megjelenítő párbeszédpanel"
@@ -2442,7 +2442,7 @@ msgid "From _Markdown File"
 msgstr "_Markdown fájlból"
 
 msgid "Add a node from a Markdown File to the Current Tree"
-msgstr "Csomópontok hozzáadása Markdown fájlból"
+msgstr "Csomópont hozzáadása Markdown-fájlból az aktuális fához"
 
 msgid "From _Folder of Markdown Files"
 msgstr "_Markdown mappából"
@@ -2793,10 +2793,10 @@ msgid "Show the Document Directory in the Window Title"
 msgstr "Elérési út megjelenítése a címsávban"
 
 msgid "Show the Full Path in the Node Name Header"
-msgstr "Teljes elérési út mutatása a navigációs sávban"
+msgstr "Teljes elérési út megjelenítése a csomópont nevének fejlécében"
 
 msgid "Dedicated Bookmarks Menu in Menubar"
-msgstr "Dedikált Könyvjelzők fül a menüsávban"
+msgstr "Külön Könyvjelzők menü a menüsávban"
 
 msgid "Menubar in Titlebar"
 msgstr "Menüsáv a címsávban"
@@ -2838,10 +2838,10 @@ msgid "Enable Custom Web Link Clicked Action"
 msgstr "Hivatkozás megnyitása"
 
 msgid "Enable Custom File Link Clicked Action"
-msgstr "Fájl megnyitása"
+msgstr "Egyéni fájlhivatkozás-művelet engedélyezése"
 
 msgid "Enable Custom Folder Link Clicked Action"
-msgstr "Mappa megnyitása"
+msgstr "Egyéni mappahivatkozás-művelet engedélyezése"
 
 msgid "Custom Actions"
 msgstr "Egyedi parancsok"
@@ -2975,7 +2975,7 @@ msgid "Code Execution"
 msgstr "Kód futtatása"
 
 msgid "Select Element to Add"
-msgstr "Elem hozzáadása"
+msgstr "Hozzáadandó elem kiválasztása"
 
 msgid "Enable Spell Check"
 msgstr "Helyesírás-ellenőrzés engedélyezése"
@@ -3036,7 +3036,7 @@ msgid "Small"
 msgstr "Apró"
 
 msgid "Scalable Tags"
-msgstr "Méretezhető bekezdések"
+msgstr "Méretezhető címkék"
 
 msgid "Chars for Bulleted List"
 msgstr "Felsorolás karakterei"
@@ -3048,7 +3048,7 @@ msgid "Chars for Table Of Content"
 msgstr "Tartalomjegyzék karakterei"
 
 msgid "Chars for Smart Double Quotes"
-msgstr "Idézőjel karakterei"
+msgstr "Intelligens idézőjelekhez használt karakterek"
 
 msgid "Chars for Smart Single Quotes"
 msgstr "Aposztróf karakterei"
@@ -3186,7 +3186,7 @@ msgid "Hide Auxiliary Icon"
 msgstr "Kiegészítő ikon elrejtése"
 
 msgid "Default Text Nodes Icons"
-msgstr "Csomópontok alapértelmezett ikonja"
+msgstr "Szöveges csomópontok alapértelmezett ikonjai"
 
 msgid "Restore Expanded/Collapsed Status"
 msgstr "Kibontott/összecsukott állapot helyreállítása"

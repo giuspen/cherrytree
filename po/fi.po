@@ -542,13 +542,13 @@ msgid "Move the Selected Bookmark Up"
 msgstr "Siirrä valittu kirjainmerkki ylöspäin"
 
 msgid "Move the Selected Bookmark Down"
-msgstr "Siirrä valittu kirjainmerkki alaspäin"
+msgstr "Siirrä valittu kirjanmerkki alaspäin"
 
 msgid "Remove the Selected Bookmark"
 msgstr "Poista valittu kirjanmerkki"
 
 msgid "Sort the Bookmarks Descending"
-msgstr "Järjestä kirjainmerkit laskevasti"
+msgstr "Järjestä kirjanmerkit laskevasti"
 
 msgid "Sort the Bookmarks Ascending"
 msgstr "Järjestä kirjainmerkit nousevasti"
@@ -860,7 +860,7 @@ msgid "Node Created After"
 msgstr "Solmu luotu ennen"
 
 msgid "Node Created Before"
-msgstr "Solmu luotu jälkeen"
+msgstr "Solmu luotu ennen"
 
 msgid "Node Modified After"
 msgstr "Solmu muutettu jälkeen"
@@ -1299,7 +1299,7 @@ msgid "Node _Move"
 msgstr "_Siirrä solmua"
 
 msgid "Nod_es Sort"
-msgstr "Solmut _Järjestä"
+msgstr "Solmujen _lajittelu"
 
 msgid "B_ookmarks"
 msgstr "_Kirjanmerkit"
@@ -1944,7 +1944,7 @@ msgid "Justify _Fill"
 msgstr "Ta_saa täyttäen"
 
 msgid "Justify Fill the Current Paragraph"
-msgstr "Tasaa nykyinen kappaletäyttäen"
+msgstr "Tasaa nykyinen kappale täyttäen"
 
 msgid "_Indent Paragraph"
 msgstr "_Sisennä kappale"
@@ -2284,7 +2284,7 @@ msgid "_Clear All Exclusions From Search"
 msgstr "Tyhjennä kaikki poissulkemiset hausta"
 
 msgid "Clear All Tree Nodes Properties of Exclusions From Search"
-msgstr "Tyhjennä kaikki solmun puun omaisuuksien poissulkemiset hausta"
+msgstr "Poista haun poissulkemiset kaikilta puun solmuilta"
 
 msgid "View"
 msgstr "Näkymä"
@@ -2737,7 +2737,7 @@ msgid "Delete the Selected Link"
 msgstr "Poista valittu linkki"
 
 msgid "English"
-msgstr "Englantilainen"
+msgstr "Englanti"
 
 msgid "Text and Code"
 msgstr "Teksti ja koodi"
@@ -3034,7 +3034,7 @@ msgid "Small"
 msgstr "Pieni"
 
 msgid "Scalable Tags"
-msgstr "Skaalautuva merkki"
+msgstr "Skaalautuvat tunnisteet"
 
 msgid "Chars for Bulleted List"
 msgstr "Merkit luetteloon"

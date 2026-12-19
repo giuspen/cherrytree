@@ -83,7 +83,7 @@ msgid "PDF File"
 msgstr "PDF ファイル"
 
 msgid "Plain Text Document"
-msgstr "テキスト形式 （拡張子指定）"
+msgstr "プレーンテキスト文書"
 
 msgid "Preferences File"
 msgstr "設定ファイル"
@@ -552,7 +552,7 @@ msgid "Choose Storage Type"
 msgstr "記憶域の種類を選択"
 
 msgid "Single SQLite File"
-msgstr "単一SQLファイル"
+msgstr "単一のSQLiteファイル"
 
 msgid "Single SQLite File, 7-zip Encrypted and Password Protected"
 msgstr "単一のSQLiteファイル（7-Zipで暗号化、パスワード保護）"
@@ -2257,7 +2257,7 @@ msgid "Replace into the Selected Node Content"
 msgstr "選択ノードの内容を置換"
 
 msgid "Replace in _Multiple Nodes..."
-msgstr "複数のノードを置換(M)..."
+msgstr "複数のノード内で置換(_M)..."
 
 msgid "Replace A_gain"
 msgstr "最後の置換を繰り返し(_G)"
