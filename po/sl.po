@@ -61,8 +61,8 @@ msgid ""
 "The file/folder in use cannot be overwritten!\n"
 "Please use a different name or location."
 msgstr ""
-"Datoteka/Mapa v uporabi ne mora biti prepisana!\n"
-"Prosim uporabi drugo ime ali lokacijo."
+"Datoteke/mape v uporabi ni mogoče prepisati!\n"
+"Uporabite drugo ime ali lokacijo."
 
 #, c-format
 msgid ""
@@ -78,7 +78,7 @@ msgid ""
 "<b>Do you want to replace it?</b>"
 msgstr ""
 "Datoteka '%s' že obstaja v '%s'.\n"
-"<b> Ali jo želite prepisati?</b>"
+"<b>Ali jo želite prepisati?</b>"
 
 msgid "PDF File"
 msgstr "PDF datoteka"
@@ -90,10 +90,10 @@ msgid "Preferences File"
 msgstr "Datoteka z nastavitvami"
 
 msgid "Has the System Tray appeared on the panel?"
-msgstr "Ali se je orodna vrstica prikazala na panelu?"
+msgstr "Ali se je sistemska vrstica prikazala na panelu?"
 
 msgid "Your system does not support the System Tray"
-msgstr "Vaš operacijski sistem ne podpira orodne vrstice"
+msgstr "Vaš operacijski sistem ne podpira sistemske vrstice"
 
 msgid "This Change will have Effect Only After Restarting CherryTree."
 msgstr "Sprememba se bo uveljavila šele po ponovnem zagonu CherryTree."
@@ -109,7 +109,7 @@ msgstr "Ustreza"
 
 #, c-format
 msgid "<b>The pattern '%s' was not found</b>"
-msgstr "<b>Iskani vzorec '%s' ni bil najden<b>"
+msgstr "<b>Iskani vzorec '%s' ni bil najden</b>"
 
 msgid "Replace in Multiple Nodes"
 msgstr "Zamenjaj v več vozliščih"
@@ -148,7 +148,9 @@ msgid "Checking for Newer Version..."
 msgstr "Preveri za posodobitve..."
 
 msgid "Failed to Retrieve Latest Version Information - Try Again Later."
-msgstr "Ni bilo mogoče pridobiti zadnjo različico - poskusite znova kasneje."
+msgstr ""
+"Ni bilo mogoče pridobiti podatkov o najnovejši različici - poskusite znova "
+"kasneje."
 
 msgid "A Newer Version Is Available!"
 msgstr "Posodobitev je na voljo!"
@@ -262,7 +264,7 @@ msgid "This Feature is Not Available in Automatic Syntax Highlighting Nodes."
 msgstr "Ta možnost ni na voljo v vozliščih s samodejnim poudarjanjem sintakse."
 
 msgid "No Table is Selected."
-msgstr "Ni izbranega besedila."
+msgstr "Nobena tabela ni izbrana."
 
 msgid "No CodeBox is Selected."
 msgstr "Ni izbranega kodnega polja."
@@ -290,6 +292,7 @@ msgstr ""
 msgid "Are you sure to <b>Delete the node '%s'?</b>"
 msgstr "Ali ste prepričani, da <b>želite izbrisati vozlišče '%s'?</b>"
 
+#, c-format
 msgid "Are you sure to <b>Delete %s selected nodes?</b>"
 msgstr "Ali ste prepričani, da želite <b>izbrisati %s izbranih vozlišč?</b>"
 
@@ -309,7 +312,8 @@ msgid "The new parent can't be one of the nodes to move."
 msgstr "Novo nadrejeno vozlišče ne more biti eno od vozlišč, ki jih premikate."
 
 msgid "The new parent can't be a descendant of a node to move."
-msgstr "Novo nadrejeno vozlišče ne more biti podrejeno vozlišču, ki ga premikate."
+msgstr ""
+"Novo nadrejeno vozlišče ne more biti podrejeno vozlišču, ki ga premikate."
 
 msgid "The new parent can't be the very node to move!"
 msgstr "Novi nadrejeni ne mora biti vozlišče, ki se bo premaknilo!"
@@ -763,7 +767,7 @@ msgid "Size"
 msgstr "Velikost"
 
 msgid "Show Line Numbers"
-msgstr "Prikaži številko vrstice"
+msgstr "Prikaži številke vrstic"
 
 msgid "Highlight Matching Brackets"
 msgstr "Obarvaj pripadajoče oklepaje"
@@ -808,10 +812,10 @@ msgid "Replace in Link Targets"
 msgstr "Zamenjaj v ciljih povezav"
 
 msgid "Replace options"
-msgstr "Zamenjaj možnosti"
+msgstr "Možnosti zamenjave"
 
 msgid "Match Case"
-msgstr "Ujemanje velikosti pisave"
+msgstr "Razlikovanje velikih in malih črk"
 
 msgid "Regular Expression"
 msgstr "Regularni izraz"
@@ -820,7 +824,7 @@ msgid "Online Manual"
 msgstr "Spletna navodila"
 
 msgid "Accent Insensitive"
-msgstr "Neobčutljivost na poudarke"
+msgstr "Brez upoštevanja diakritičnih znakov"
 
 msgid "Override Exclusions"
 msgstr "Preglasi izključitve"
@@ -853,7 +857,7 @@ msgid "First From Selection"
 msgstr "Prvi iz izbora"
 
 msgid "First in All Range"
-msgstr "Prvi v vsem območju"
+msgstr "Prvi v celotnem območju"
 
 msgid "Node Created After"
 msgstr "Vozlišče ustvarjeno po"
@@ -1144,7 +1148,9 @@ msgstr "Prenašanje"
 
 #, c-format
 msgid "Failed to decode the text file '%s'. Try another encoding."
-msgstr "Besedilne datoteke '%s' ni bilo mogoče dekodirati. Poskusite z drugim kodiranjem."
+msgstr ""
+"Besedilne datoteke '%s' ni bilo mogoče dekodirati. Poskusite z drugim "
+"kodiranjem."
 
 #, c-format
 msgid "The Path %s does Not Exist"
@@ -1216,10 +1222,10 @@ msgid "Temporary Files were Created and Opened with External Applications."
 msgstr "Začasne datoteke so bile ustvarjene in odprte z zunanjo aplikacijo."
 
 msgid "Quit the External Applications Before Quit CherryTree."
-msgstr "Zaprite zunanjo aplikacijo pred zaprtjem CherryTree."
+msgstr "Zaprite zunanje aplikacije pred zaprtjem CherryTree."
 
 msgid "Did you Quit the External Applications?"
-msgstr "Ali ste zaprli zunanjo aplikacijo?"
+msgstr "Ali ste zaprli zunanje aplikacije?"
 
 #, c-format
 msgid "Cannot Save: \"%s\" is Read-Only"
@@ -1416,10 +1422,10 @@ msgid "Tree In_fo"
 msgstr "_Informacije o drevesu"
 
 msgid "_Document Path to Clipboard"
-msgstr "Pot _dokumenta v beležko"
+msgstr "Pot _dokumenta v odložišče"
 
 msgid "Copy Document Path to Clipboard"
-msgstr "Kopiraj pot do dokumenta v beležko"
+msgstr "Kopiraj pot do dokumenta v odložišče"
 
 msgid "E_xit CherryTree"
 msgstr "_Zapri CherryTree"
@@ -1509,7 +1515,7 @@ msgid "_Lower Case of Selection/Word"
 msgstr "_Mala pisava izbora/besede"
 
 msgid "Lower the Case of the Selection/the Underlying Word"
-msgstr "Mala pisava izbora/spodnje besede"
+msgstr "Pretvori izbrano besedilo/besedo pod kazalcem v male črke"
 
 msgid "_Upper Case of Selection/Word"
 msgstr "_Velika pisava izbora/besede"
@@ -2061,7 +2067,7 @@ msgid "Copy Node and S_ubnodes"
 msgstr "Kopiraj _vozlišče in podrejena vozlišča"
 
 msgid "Copy the Selected Node and the Subnodes"
-msgstr "Kopiraj izbrana vozlišča in podrejena vozlišča"
+msgstr "Kopiraj izbrano vozlišče in podrejena vozlišča"
 
 msgid "_Paste Node and Subnodes"
 msgstr "_Prilepi vozlišče in podrejena vozlišča"
@@ -2287,7 +2293,7 @@ msgid "View"
 msgstr "Pogled"
 
 msgid "Show/Hide _Tree Explorer"
-msgstr "Prikaži/Skrij _razsikovalca drevesne strukture"
+msgstr "Prikaži/Skrij _raziskovalca drevesne strukture"
 
 msgid "Toggle Show/Hide Tree"
 msgstr "Preklopi prikaži/skrij drevo"
@@ -2872,10 +2878,10 @@ msgid "Do you want to steal the shortcut?"
 msgstr "Ali želite prevzeti bližnjico?"
 
 msgid "Edit Keyboard Shortcut"
-msgstr "Uredi tipko kot bližnjica"
+msgstr "Uredi bližnjico na tipkovnici"
 
 msgid "No Keyboard Shortcut"
-msgstr "Brez tipke za bližnjico"
+msgstr "Brez bližnjice na tipkovnici"
 
 msgid "Autosave on Quit"
 msgstr "Samodejno shrani ob izhodu"
@@ -3132,7 +3138,7 @@ msgid "Code"
 msgstr "Koda"
 
 msgid "Style Schemes"
-msgstr "Slog sheme"
+msgstr "Sheme slogov"
 
 msgid "Text Foreground"
 msgstr "Ospredje besedila"
@@ -3156,7 +3162,7 @@ msgid "Line Numbers Background"
 msgstr "Ozadje oštevilčenja vrstice"
 
 msgid "Style Scheme Editor"
-msgstr "Urejevalni sloga sheme"
+msgstr "Urejevalnik shem slogov"
 
 msgid "Set Dark Theme Icons"
 msgstr "Nastavi ikone za temno temo"
@@ -3168,7 +3174,7 @@ msgid "Set Default Icons"
 msgstr "Nastavi privzete ikone"
 
 msgid "Icon Theme"
-msgstr "Tema ikone"
+msgstr "Tema ikon"
 
 msgid "Split Toolbar"
 msgstr "Razdeli orodno vrstico"

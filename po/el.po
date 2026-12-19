@@ -76,8 +76,8 @@ msgid ""
 "A file '%s' already exists in '%s'.\n"
 "<b>Do you want to replace it?</b>"
 msgstr ""
-"Υπάρχει ήδη ένας φάκελος '%s' στο '%s'.\n"
-"<b> Θέλετε να αντικατασταθεί;<b>"
+"Το αρχείο '%s' υπάρχει ήδη στο '%s'.\n"
+"<b>Θέλετε να αντικατασταθεί;</b>"
 
 msgid "PDF File"
 msgstr "Αρχείο PDF"
@@ -86,7 +86,7 @@ msgid "Plain Text Document"
 msgstr "Έγγραφο TEXT"
 
 msgid "Preferences File"
-msgstr "Ιδιότητες"
+msgstr "Αρχείο ιδιοτήτων"
 
 msgid "Has the System Tray appeared on the panel?"
 msgstr "Έχει εμφανιστεί ο Δίσκος Συστήματος στο πάνελ;"
@@ -779,7 +779,7 @@ msgid "Show Line Numbers"
 msgstr "Εμφάνιση αρίθμησης γραμμών"
 
 msgid "Highlight Matching Brackets"
-msgstr "Επισήμανση αντιπαραβαλλόμενων αγκυλών"
+msgstr "Επισήμανση ζευγών αγκυλών"
 
 msgid "Options"
 msgstr "Επιλογές"
@@ -824,16 +824,16 @@ msgid "Replace options"
 msgstr "Επιλογές αντικατάστασης"
 
 msgid "Match Case"
-msgstr "Πανομοιότυπα"
+msgstr "Διάκριση πεζών και κεφαλαίων"
 
 msgid "Regular Expression"
-msgstr "Κοινή έκφραση"
+msgstr "Κανονική έκφραση"
 
 msgid "Online Manual"
 msgstr "Διαδικτυακό εγχειρίδιο"
 
 msgid "Accent Insensitive"
-msgstr "Προφορά χωρίς ευαισθησία"
+msgstr "Χωρίς διάκριση τόνων"
 
 msgid "Override Exclusions"
 msgstr "Παράκαμψη αποκλεισμών"
@@ -860,7 +860,7 @@ msgid "Backward"
 msgstr "Προς τα πίσω"
 
 msgid "All, List Matches"
-msgstr "Όλα! Λίστα ομοίων"
+msgstr "Όλα, λίστα αντιστοιχιών"
 
 msgid "First From Selection"
 msgstr "Πρώτο από την επιλογή"
@@ -869,7 +869,7 @@ msgid "First in All Range"
 msgstr "Πρώτο σε ολόκληρη την περιοχή"
 
 msgid "Node Created After"
-msgstr "Ύστερος κόμβος"
+msgstr "Κόμβος που δημιουργήθηκε μετά"
 
 msgid "Node Created Before"
 msgstr "Πρότερος κόμβος"
@@ -1008,10 +1008,10 @@ msgid "There are No Anchors in the Selected Node."
 msgstr "Δεν υπάρχουν άγκυρες στον επιλεγμένο κόμβο."
 
 msgid "Choose Existing Anchor"
-msgstr "Επιλογή υπάρχων κόμβου"
+msgstr "Επιλογή υπάρχουσας άγκυρας"
 
 msgid "Anchor Name"
-msgstr "Ονομασία κόμβου"
+msgstr "Ονομασία άγκυρας"
 
 #, c-format
 msgid "The pattern '%s' was not found"
@@ -1033,7 +1033,7 @@ msgid "Use Selected Color"
 msgstr "Χρήση επιλεγμένου χρώματος"
 
 msgid "Use Selected Icon"
-msgstr "Χρήση της επιλεγμένης εικόνας"
+msgstr "Χρήση του επιλεγμένου εικονιδίου"
 
 msgid "Rich Text"
 msgstr "Μορφοποιημένο κείμενο"
@@ -1232,7 +1232,7 @@ msgstr ""
 "Δημιουργήθηκαν προσωρινά αρχεία και ανοίχτηκαν με εξωτερικές εφαρμογές."
 
 msgid "Quit the External Applications Before Quit CherryTree."
-msgstr "Εγκαταλείψτε την εξωτερική εφαρμογή πριν εγκαταλείψετε το CherryTree."
+msgstr "Κλείστε τις εξωτερικές εφαρμογές πριν κλείσετε το CherryTree."
 
 msgid "Did you Quit the External Applications?"
 msgstr "Εγκαταλείψατε τις εξωτερικές εφαρμογές;"
@@ -1339,7 +1339,7 @@ msgid "_Justify"
 msgstr "Στοίχιση"
 
 msgid "Toggle _Font Property"
-msgstr "Εναλλαγή ιδιότητας Εντόνων"
+msgstr "Εναλλαγή ιδιότητας _γραμματοσειράς"
 
 msgid "_Toggle Heading Property"
 msgstr "Εναλλαγή ιδιότητας Πλαγίων"
@@ -1474,7 +1474,7 @@ msgid "Insert _Table..."
 msgstr "Εισαγωγή πίνακα..."
 
 msgid "Insert a Table"
-msgstr "Εισάγεται έναν πίνακα"
+msgstr "Εισαγωγή πίνακα"
 
 msgid "Insert _CodeBox..."
 msgstr "Εισαγωγή Πλαισίου Κώδικα..."
@@ -1525,7 +1525,7 @@ msgid "_Lower Case of Selection/Word"
 msgstr "Πεζά γράμματα της επιλογής/λέξεως"
 
 msgid "Lower the Case of the Selection/the Underlying Word"
-msgstr "Πεζά γράμματα της επιλογής/της υπογεγραμμένης λέξης"
+msgstr "Πεζά γράμματα της επιλογής/της λέξης κάτω από τον δρομέα"
 
 msgid "_Upper Case of Selection/Word"
 msgstr "Κεφαλαία γράμματα της επιλογής/λέξεως"
@@ -1806,7 +1806,7 @@ msgid "Format"
 msgstr "Μορφοποίηση"
 
 msgid "Format Clo_ne"
-msgstr "Μορφοποίηση τελευταίου"
+msgstr "_Κλωνοποίηση μορφοποίησης"
 
 msgid "Clone the Text Format Type at Cursor"
 msgstr "Κλωνοποίηση του τύπου μορφοποίησης κειμένου στον κέρσορα"
@@ -1836,7 +1836,7 @@ msgid "Change the Color of the Selected Text Background"
 msgstr "Αλλαγή χρώματος του παρασκηνίου του επιλεγμένου κειμένου."
 
 msgid "Toggle _Bold Property"
-msgstr "Έντονα. Εναλλαγή ιδιότητας"
+msgstr "Εναλλαγή _έντονης γραφής"
 
 msgid "Toggle Bold Property of the Selected Text"
 msgstr "Εναλλαγή των εντόνων γραμμάτων του επιλεγμένου κειμένου"
@@ -1863,7 +1863,7 @@ msgid "Toggle h_1 Property"
 msgstr "Υ_1. Εναλλαγή ιδιότητας"
 
 msgid "Toggle h1 Property of the Selected Text"
-msgstr "Εναλλαγή της ιδιότητας Υ1 (Ύψος 1) του επιλεγμένου κειμένου"
+msgstr "Εναλλαγή ιδιότητας επικεφαλίδας h1 του επιλεγμένου κειμένου"
 
 msgid "Toggle h_2 Property"
 msgstr "Υ_2. Εναλλαγή ιδιότητας"
@@ -1902,7 +1902,7 @@ msgid "Toggle Small Property of the Selected Text"
 msgstr "Εναλλαγή μικρών γραμμάτων του επιλεγμένου κειμένου"
 
 msgid "Toggle Su_bscript Property"
-msgstr "Δείκτης. Εναλλαγή ιδιότητας"
+msgstr "Εναλλαγή ιδιότητας _δείκτη"
 
 msgid "Toggle Subscript Property of the Selected Text"
 msgstr "Εναλλαγή δείκτη στο επιλεγμένο κείμενο"
@@ -2013,7 +2013,7 @@ msgid "Strip Trailing Spaces"
 msgstr "Αφαίρεση διαστημάτων σε ακολουθία"
 
 msgid "_Replace Tabs with Spaces"
-msgstr "Αντικατάσταση καρτελών με"
+msgstr "_Αντικατάσταση καρτελών με κενά"
 
 msgid "Replace Tabs with Spaces"
 msgstr "Αντικατάσταση καρτελών με κενά"
@@ -2358,7 +2358,7 @@ msgid "Toggle Show/Hide Lines Between Node Parent and Children"
 msgstr "Εναλλαγή εμφάνισης/απόκρυψης μεταξύ κόμβου γονέα και παιδιού"
 
 msgid "Show/Hide Node Name _Header"
-msgstr "Εμφάνιση/Απόκρυψη Επικεφαλίδας"
+msgstr "Εμφάνιση/Απόκρυψη _επικεφαλίδας ονόματος κόμβου"
 
 msgid "Toggle Show/Hide Node Name Header"
 msgstr "Εμφάνιση/απόκρυψη της επικεφαλίδας του κόμβου"
@@ -2418,7 +2418,7 @@ msgid "Place the Menubar in the Titlebar"
 msgstr "Τοποθέτηση της Μπάρας Μενού στην Μπάρα Τίτλου"
 
 msgid "Import"
-msgstr "Εισαγωγή Ιδιοτήτων"
+msgstr "Εισαγωγή"
 
 msgid "From _CherryTree File"
 msgstr "Από αρχείο CherryTree"
@@ -2445,7 +2445,7 @@ msgid "Add Node from a Plain Text File to the Current Tree"
 msgstr "Εισαγωγή κόμβων από αρχείο TEXT στο τρέχων δένδρο"
 
 msgid "From _Folder of Plain Text Files"
-msgstr "Από φάκελο με αρχεία TEXT"
+msgstr "Από _φάκελο αρχείων απλού κειμένου"
 
 msgid "Add Nodes from a Folder of Plain Text Files to the Current Tree"
 msgstr "Εισαγωγή κόμβων από φάκελο με αρχεία TEXT στο τρέχων δένδρο"
@@ -2505,10 +2505,10 @@ msgid "Add Nodes of a NoteCase HTML File to the Current Tree"
 msgstr "Εισαγωγή κόμβων από αρχείο NoteCase HTML στο τρέχων δένδρο"
 
 msgid "From _RedNotebook HTML File"
-msgstr "Από φάκελο RedNotebook HTML"
+msgstr "Από αρχείο RedNotebook HTML"
 
 msgid "Add Nodes of a RedNotebook HTML file to the Current Tree"
-msgstr "Εισαγωγή κόμβων από φάκελο RedNotebook HTML στο τρέχων δένδρο"
+msgstr "Εισαγωγή κόμβων από αρχείο RedNotebook HTML στο τρέχον δέντρο"
 
 msgid "From T_omboy Folder"
 msgstr "Από φάκελο Tomboy"
@@ -3047,7 +3047,7 @@ msgid "At Triple Click Select the Whole Paragraph"
 msgstr "Επιλογή όλης της παραγράφου με τριπλό κλικ"
 
 msgid "Enable Markdown Auto Replacement (Experimental)"
-msgstr "Ενεργοποίηση αυτόματης αντικατάστασης εισαγωγικών (Πειραματικό)"
+msgstr "Ενεργοποίηση αυτόματης αντικατάστασης Markdown (Πειραματικό)"
 
 msgid "Scale"
 msgstr "Κλίμακα"
@@ -3077,7 +3077,7 @@ msgid "Chars for Smart Double Quotes"
 msgstr "Χαρακτήρες για την επιλογή \"\""
 
 msgid "Chars for Smart Single Quotes"
-msgstr "Χαρακτήρες για την επιλογή ''"
+msgstr "Χαρακτήρες για έξυπνα μονά εισαγωγικά"
 
 msgid "Enable Smart Quotes Auto Replacement"
 msgstr "Ενεργοποίηση αυτόματης αντικατάστασης έξυπνων εισαγωγικών"
@@ -3161,10 +3161,10 @@ msgid "Code"
 msgstr "Κώδικας"
 
 msgid "Style Schemes"
-msgstr "Σχέδιο Στυλ"
+msgstr "Σχήματα στυλ"
 
 msgid "Text Foreground"
-msgstr "Κείμενο γραμματοσειράς"
+msgstr "Χρώμα κειμένου"
 
 msgid "Text Background"
 msgstr "Κείμενο φόντου"
@@ -3206,7 +3206,7 @@ msgid "Use Different Cherries per Level"
 msgstr "Χρήση διαφορετικών κερασιών ανά επίπεδο"
 
 msgid "No Icon"
-msgstr "Καμία εικόνα"
+msgstr "Χωρίς εικονίδιο"
 
 msgid "Hide Auxiliary Icon"
 msgstr "Απόκρυψη βοηθητικού εικονιδίου"

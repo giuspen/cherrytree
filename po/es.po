@@ -39,7 +39,7 @@ msgstr "¿Desea continuar?"
 
 #, c-format
 msgid "Failed to retrieve the content of the node '%s'"
-msgstr "Fallo al retraer el contenido del nodo '%s'"
+msgstr "No se pudo obtener el contenido del nodo '%s'"
 
 msgid "Special Characters"
 msgstr "Caracteres especiales"
@@ -265,7 +265,7 @@ msgstr ""
 "sintaxis."
 
 msgid "No Table is Selected."
-msgstr "No hay texto seleccionado."
+msgstr "No hay ninguna tabla seleccionada."
 
 msgid "No CodeBox is Selected."
 msgstr "No hay ninguna caja de código seleccionada."
@@ -737,7 +737,8 @@ msgstr "Rotar a la derecha"
 msgid ""
 "In order to crop the image, select the area with the mouse before clicking OK"
 msgstr ""
-"Para recortar la imagen, seleccione el area usando el mouse y presione OK"
+"Para recortar la imagen, seleccione el área con el ratón antes de hacer clic "
+"en Aceptar"
 
 msgid "Flip Horizontally"
 msgstr "Invertír horizontalmente"
@@ -767,7 +768,7 @@ msgid "Size"
 msgstr "Tamaño"
 
 msgid "Show Line Numbers"
-msgstr "Insertar espacios, no tabuladores"
+msgstr "Mostrar números de línea"
 
 msgid "Highlight Matching Brackets"
 msgstr "Resaltar pareja de llaves"
@@ -824,7 +825,7 @@ msgid "Online Manual"
 msgstr "_Manual en línea"
 
 msgid "Accent Insensitive"
-msgstr "Acentos no Considerados"
+msgstr "No distinguir acentos"
 
 msgid "Override Exclusions"
 msgstr "Ignore Exclusiones"
@@ -987,7 +988,7 @@ msgid "To File"
 msgstr "Enlace a archivo"
 
 msgid "To Folder"
-msgstr "Enlace a archivo"
+msgstr "Enlace a carpeta"
 
 msgid "To Node"
 msgstr "Enlace a nodo"
@@ -1189,8 +1190,8 @@ msgid ""
 "No Previous Node Copy Was Performed During This Session or the Source Tree "
 "is No Longer Available."
 msgstr ""
-"No hay previa Copia de Nodo durante ésta sesión o el Árbol requerido no está "
-"Disponible."
+"No se realizó ninguna copia de nodos durante esta sesión o el árbol de "
+"origen ya no está disponible."
 
 msgid "Show Menubar:"
 msgstr "Mostrar barra de Menú:"
@@ -1204,7 +1205,7 @@ msgid ""
 "Error Parsing the CherryTree Path:\n"
 "\"%s\""
 msgstr ""
-"Error analizando el archivo de CherryTree:\n"
+"Error al analizar la ruta de CherryTree:\n"
 "\"%s\""
 
 msgid "Do you want to Open the Last Backup?"
@@ -1610,10 +1611,10 @@ msgid "Add a Table Column"
 msgstr "Añadir una columna a tabla"
 
 msgid "Cu_t Column"
-msgstr "Eliminar Columna"
+msgstr "Cor_tar columna"
 
 msgid "Cut a Table Column"
-msgstr "Eliminar Columna de tabla"
+msgstr "Cortar una columna de tabla"
 
 msgid "_Copy Column"
 msgstr "_Copiar columna"
@@ -1826,7 +1827,7 @@ msgid "Change the Color of the Selected Text Background"
 msgstr "Cambiar el color de fondo del texto seleccionado"
 
 msgid "Toggle _Bold Property"
-msgstr "Activar _negrita"
+msgstr "Activar/desactivar _negrita"
 
 msgid "Toggle Bold Property of the Selected Text"
 msgstr "Activar negrita para el texto seleccionado"
@@ -2020,7 +2021,7 @@ msgid "_Execute Code All"
 msgstr "_Ejecutar Todo el Código"
 
 msgid "Execute All Code in CodeBox or Node"
-msgstr "Ejecutar Código de la Caja de Código"
+msgstr "Ejecutar todo el código de la caja de código o del nodo"
 
 msgid "E_xecute Code Line or Selection"
 msgstr "Ejecutar Linea de Código o Selección"
@@ -2080,10 +2081,10 @@ msgid "Copy the Selected Node and the Subnodes"
 msgstr "Copiar el Nodo Seleccionado y Sub-Nodos"
 
 msgid "_Paste Node and Subnodes"
-msgstr "_Duplicar Nodo y Subnodos"
+msgstr "_Pegar nodo y subnodos"
 
 msgid "Paste the Copied Node and Subnodes"
-msgstr "Duplicar Nodo seleccionado y Subnodos"
+msgstr "Pegar el nodo copiado y sus subnodos"
 
 msgid "Insert _Today's Node Under Tree Root"
 msgstr "Insertar Nodo 'Hoy' bajo Raíz del Árbol"
@@ -2138,7 +2139,7 @@ msgid "Copy Link to the Selected Node to Clipboard"
 msgstr "Copiar Enlace al Nodo Seleccionado al Portapapeles"
 
 msgid "Children _Inherit Syntax"
-msgstr "Heredar _sintaxis al Hijo"
+msgstr "Heredar _sintaxis a los hijos"
 
 msgid ""
 "Change the Selected Node's Children Syntax Highlighting to the Parent's "
@@ -2193,10 +2194,10 @@ msgid "Move the Selected Node Left"
 msgstr "Mover nodo seleccionado a la izquierda"
 
 msgid "Node _Right"
-msgstr "Nodo izquie_rdo"
+msgstr "Mover nodo a la dere_cha"
 
 msgid "Move the Selected Node Right"
-msgstr "Mover nodo seleccionado a la izquierda"
+msgstr "Mover nodo seleccionado a la derecha"
 
 msgid "Node Change _Parent..."
 msgstr "Cambiar _padre del nodo."
@@ -2271,7 +2272,7 @@ msgid "Find _Back"
 msgstr "Buscar hacia a_trás"
 
 msgid "Iterate the Last Find Operation in Opposite Direction"
-msgstr "Repetir la última operación de búsqueda hacia arriba"
+msgstr "Repetir la última búsqueda en la dirección opuesta"
 
 msgid "_Replace in Node Content..."
 msgstr "_Reemplazar en contenido del nodo."
@@ -2327,7 +2328,7 @@ msgid "Show/Hide _Menubar"
 msgstr "Mostrar/Ocultar _Menu"
 
 msgid "Toggle Show/Hide Menubar"
-msgstr "Mostrar/Ocultar _Menu"
+msgstr "Mostrar/ocultar barra de menús"
 
 msgid "Show/Hide Tool_bar"
 msgstr "Mostrar/Ocultar _barra de herramientas"
@@ -2348,7 +2349,7 @@ msgid "Toggle Show/Hide Lines Between Node Parent and Children"
 msgstr "Mostrar/Ocultar las líneas entre nodos y subnodos"
 
 msgid "Show/Hide Node Name _Header"
-msgstr "Mostrar/Ocultar _cabecera con el nombre del nodo"
+msgstr "Mostrar/ocultar _cabecera con el nombre del nodo"
 
 msgid "Toggle Show/Hide Node Name Header"
 msgstr "Mostrar/Ocultar nombre del nodo en la cabecera"
@@ -2476,10 +2477,10 @@ msgid "Add Nodes of a Gnote Folder to the Current Tree"
 msgstr "Añadir nodos de una carpeta de Gnote al árbol actual"
 
 msgid "From _KeepNote Folder"
-msgstr "Desde archivo de _KeepNote"
+msgstr "Desde la carpeta de _KeepNote"
 
 msgid "Add Nodes of a KeepNote Folder to the Current Tree"
-msgstr "Añadir nodos de un archivo de KeepNote al árbol actual"
+msgstr "Añadir nodos de una carpeta de KeepNote al árbol actual"
 
 msgid "From _Leo File"
 msgstr "Desde archivo de _Leo"
@@ -2521,7 +2522,7 @@ msgid "From _Zim Folder"
 msgstr "Desde carpeta de _Zim"
 
 msgid "Add Nodes of a Zim Folder to the Current Tree"
-msgstr "Añadir nodos de de una carpeta de Zim al árbol actual"
+msgstr "Añadir nodos de una carpeta de Zim al árbol actual"
 
 msgid "Export"
 msgstr "Exportar"
@@ -2848,7 +2849,7 @@ msgid "Menus"
 msgstr "Menus"
 
 msgid "Max Search Results per Page"
-msgstr "Resultados de Búsqueda Máximo por Página"
+msgstr "Máximo de resultados de búsqueda por página"
 
 msgid "Save Search/Replace History Between Sessions"
 msgstr "Guardar historial de búsqueda/reemplazo entre sesiones"
@@ -3156,10 +3157,10 @@ msgid "Code"
 msgstr "Código"
 
 msgid "Style Schemes"
-msgstr "Esquema de estilo"
+msgstr "Esquemas de estilo"
 
 msgid "Text Foreground"
-msgstr "Primer plano de texto"
+msgstr "Color de primer plano del texto"
 
 msgid "Text Background"
 msgstr "Fondo de texto"

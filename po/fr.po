@@ -693,7 +693,7 @@ msgid "Tree Summary Information"
 msgstr "Résumé des Informations de l'arborescence"
 
 msgid "Number of Rich Text Nodes"
-msgstr "Nombre de nœuds en <s>Texte Riche</s>"
+msgstr "Nombre de nœuds en texte enrichi"
 
 msgid "Number of Plain Text Nodes"
 msgstr "Nombre de nœuds en texte brut"
@@ -754,7 +754,7 @@ msgstr "Tourner à droite"
 msgid ""
 "In order to crop the image, select the area with the mouse before clicking OK"
 msgstr ""
-"Pour détourer l'image, sélectionner la zone avec la souris avant de cliquer "
+"Pour recadrer l'image, sélectionner la zone avec la souris avant de cliquer "
 "sur OK"
 
 msgid "Flip Horizontally"
@@ -1111,7 +1111,7 @@ msgid "Include Node Name"
 msgstr "Inclure le nom des nœuds"
 
 msgid "Links Tree in Every Page"
-msgstr "Liens de l'arborescence sur chaque page"
+msgstr "Arborescence des liens sur chaque page"
 
 msgid "New Node in New Page"
 msgstr "Nouveau nœud dans une nouvelle page"
@@ -1339,7 +1339,7 @@ msgstr "Tri_er les nœuds"
 
 # where to place the underscore?
 msgid "B_ookmarks"
-msgstr "Signets"
+msgstr "_Signets"
 
 msgid "_Import"
 msgstr "_Importer"
@@ -1559,7 +1559,7 @@ msgid "_Lower Case of Selection/Word"
 msgstr "Mettre en minuscules (la sélection_/le mot)"
 
 msgid "Lower the Case of the Selection/the Underlying Word"
-msgstr "Mettre en minuscules (la sélection/le mot souligné)"
+msgstr "Mettre en minuscules la sélection ou le mot sous le curseur"
 
 msgid "_Upper Case of Selection/Word"
 msgstr "Mettre en maj_uscules (la sélection/le mot)"
@@ -1657,13 +1657,13 @@ msgstr "Ajouter une colonne au tableau"
 
 # where to place the underscore?
 msgid "Cu_t Column"
-msgstr "Couper la colonne"
+msgstr "Co_uper la colonne"
 
 msgid "Cut a Table Column"
 msgstr "Couper la colonne du tableau"
 
 msgid "_Copy Column"
-msgstr "_Copier la  colonne"
+msgstr "_Copier la colonne"
 
 msgid "Copy a Table Column"
 msgstr "Copier la colonne du tableau"
@@ -1877,7 +1877,7 @@ msgstr "Changer la couleur de fond du texte sélectionné"
 
 # where to place the underscore?
 msgid "Toggle _Bold Property"
-msgstr "Mettre/Enlever le gras"
+msgstr "Activer/désactiver le _gras"
 
 msgid "Toggle Bold Property of the Selected Text"
 msgstr "Mettre le texte sélectionné en gras"
@@ -1946,7 +1946,7 @@ msgstr "Mettre/Enlever le texte sélectionné en petite taille"
 
 # where to place the underscore?
 msgid "Toggle Su_bscript Property"
-msgstr "Mettre/Enlever indice"
+msgstr "Activer/désactiver l'_indice"
 
 msgid "Toggle Subscript Property of the Selected Text"
 msgstr "Mettre/Enlever le texte sélectionné en indice"
@@ -1965,7 +1965,7 @@ msgstr "Mettre/Enlever le texte sélectionné en fonte monospace"
 
 # where to place the underscore?
 msgid "Set/Unset _Bulleted List"
-msgstr "(Dés)Activer la liste à puces"
+msgstr "(Dés)activer la liste à _puces"
 
 msgid "Set/Unset the Current Paragraph/Selection as a Bulleted List"
 msgstr "(Dés)Afficher le paragraphe courant/la sélection en liste à puces"
@@ -2029,7 +2029,7 @@ msgstr "Déployer la table des matières"
 
 # where to place the underscore?
 msgid "_Collapse TOC Headers"
-msgstr "Replier la table des matières"
+msgstr "_Replier les titres de la table des matières"
 
 msgid "Collapse TOC Headers"
 msgstr "Replier la table des matières"
@@ -2038,7 +2038,7 @@ msgid "Tools"
 msgstr "Outils"
 
 msgid "Enable/Disable _Spell Check"
-msgstr "Activer/Désactiver la vérification orthographique"
+msgstr "Activer/désactiver la vérification _orthographique"
 
 msgid "Toggle Enable/Disable Spell Check"
 msgstr "Activer/Désactiver la vérification orthographique"
@@ -2071,7 +2071,7 @@ msgid "_Execute Code All"
 msgstr "_Exécuter tout le code"
 
 msgid "Execute All Code in CodeBox or Node"
-msgstr "Exécuter le code de la CodeBox ou du  nœud"
+msgstr "Exécuter tout le code de la CodeBox ou du nœud"
 
 msgid "E_xecute Code Line or Selection"
 msgstr "Exécuter la ligne de code ou la sélection"
@@ -2134,7 +2134,7 @@ msgstr "Copier le nœud selectionné et ses sous-nœuds"
 
 # where to place the underscore?
 msgid "_Paste Node and Subnodes"
-msgstr "Coller le nœud et ses sous-nœuds"
+msgstr "Co_ller le nœud et ses sous-nœuds"
 
 msgid "Paste the Copied Node and Subnodes"
 msgstr "Coller le nœud copié et ses sous-nœuds"
@@ -2149,7 +2149,7 @@ msgstr ""
 "l'arborescence principale"
 
 msgid "Insert Toda_y's Node Under Selected Node"
-msgstr "Insérer le nœud du jour sous le nœud sélectionné"
+msgstr "Insérer le nœud du _jour sous le nœud sélectionné"
 
 msgid ""
 "Insert a Node with Hierarchy Year/Month/Day for Today Under the Selected Node"
@@ -2209,7 +2209,7 @@ msgstr "Gérer les signets..."
 
 # where to place the underscore?
 msgid "Add to Boo_kmarks"
-msgstr "Ajouter aux signets"
+msgstr "Ajouter aux _signets"
 
 msgid "Add the Current Node to the Bookmarks List"
 msgstr "Ajouter le nœud actuel à la liste des signets"
@@ -2237,7 +2237,7 @@ msgstr "Replier tous les nœuds de l'arborescence"
 
 # where to place the underscore?
 msgid "Node _Up"
-msgstr "Nœud vers le haut"
+msgstr "Nœud vers le _haut"
 
 msgid "Move the Selected Node Up"
 msgstr "Déplacer le nœud sélectionné vers le haut"
@@ -2251,14 +2251,14 @@ msgstr "Déplacer le nœud sélectionné vers le bas"
 
 # where to place the underscore?
 msgid "Node _Left"
-msgstr "Nœud vers la gauche"
+msgstr "Nœud vers la _gauche"
 
 msgid "Move the Selected Node Left"
 msgstr "Déplacer le nœud sélectionné vers la gauche"
 
 # move node to the right ?
 msgid "Node _Right"
-msgstr "Nœud vers la droite"
+msgstr "Nœud vers la _droite"
 
 msgid "Move the Selected Node Right"
 msgstr "Déplacer le nœud sélectionné vers la droite"
@@ -2282,16 +2282,16 @@ msgid "Sort the Tree Descending"
 msgstr "Trier l'arborescence par ordre décroissant"
 
 msgid "Sort Siblings A_scending"
-msgstr "Trier les _sous-nœuds par ordre croissant"
+msgstr "_Trier les nœuds frères par ordre croissant"
 
 msgid "Sort all the Siblings of the Selected Node Ascending"
-msgstr "Trier les sous-nœuds par ordre croissant"
+msgstr "Trier tous les nœuds frères du nœud sélectionné par ordre croissant"
 
 msgid "Sort Siblings D_escending"
-msgstr "Trier les sous-nœuds par ordre _décroissant"
+msgstr "Trier les nœuds _frères par ordre décroissant"
 
 msgid "Sort all the Siblings of the Selected Node Descending"
-msgstr "Trier les sous-nœuds par ordre décroissant"
+msgstr "Trier tous les nœuds frères du nœud sélectionné par ordre décroissant"
 
 msgid "De_lete Node"
 msgstr "Supprimer _le nœud"
@@ -2325,7 +2325,7 @@ msgstr "Chercher dans le contenu du nœud sélectionné"
 
 # where to place the underscore?
 msgid "Find _in Multiple Nodes..."
-msgstr "Chercher dans plusieurs nœuds..."
+msgstr "Chercher dans _plusieurs nœuds..."
 
 msgid "Find in Multiple Nodes"
 msgstr "Chercher dans plusieurs nœuds"
@@ -2420,7 +2420,7 @@ msgstr "Afficher/Cacher les lignes entre le nœud parent et ses enfants"
 
 # where to place the underscore?
 msgid "Show/Hide Node Name _Header"
-msgstr "Afficher/Masquer la barre de nom de nœud"
+msgstr "Afficher/masquer la barre de nom de _nœud"
 
 msgid "Toggle Show/Hide Node Name Header"
 msgstr "Afficher/Masquer la barre de nom du nœud"
@@ -2455,7 +2455,7 @@ msgstr "Augmenter le nombre de nœuds consultés dans la barre de nom de nœud"
 # à vérifier à l'usage
 # Où placer _ ?
 msgid "L_ess Last Visited Nodes on Node Name Header"
-msgstr "Moins de derniers nœuds consultés dans dans la barre de nom de nœud"
+msgstr "Moins de nœuds récemment consultés dans la barre de nom de nœ_ud"
 
 # à vérifier à l'usage
 msgid "Decrease the Number of Last Visited Nodes on Node Name Header"
@@ -2729,7 +2729,7 @@ msgstr "Copier le fichier Incorporé sélectionné"
 
 # where to place the underscore?
 msgid "_Delete Embedded File"
-msgstr "Supprimer le fichier Incorporé"
+msgstr "_Supprimer le fichier incorporé"
 
 msgid "Delete the Selected Embedded File"
 msgstr "Supprimer le fichier Incorporé sélectionné"
@@ -2800,7 +2800,7 @@ msgstr "Copier l'image sélectionnée"
 
 # where to place the underscore?
 msgid "_Delete Image"
-msgstr "Supprimer l'image"
+msgstr "_Supprimer l'image"
 
 msgid "Delete the Selected Image"
 msgstr "Supprimer l'image sélectionnée"
@@ -2812,7 +2812,7 @@ msgid "Edit the Link Associated to the Image"
 msgstr "Éditer le lien associé à l'image"
 
 msgid "D_ismiss Link"
-msgstr "Suppr_imer le lien"
+msgstr "Ret_irer le lien"
 
 msgid "Dismiss the Link Associated to the Image"
 msgstr "Supprimer le lien associé à l'image"
@@ -2843,7 +2843,7 @@ msgstr "Supprimer le formatage du lien sélectionné"
 
 # where to place the underscore?
 msgid "_Delete Link"
-msgstr "Supprimer le lien"
+msgstr "_Supprimer le lien et son texte"
 
 msgid "Delete the Selected Link"
 msgstr "Supprimer le lien sélectionné"
@@ -3009,10 +3009,10 @@ msgstr "Choisir un dossier..."
 
 # À vérifier à l'usage
 msgid "Multiple Files Storage, Use Embedded File Name On Disk"
-msgstr "Stockage dans plusieurs fichiers, utilisez un nom de fichier global"
+msgstr "Stockage dans plusieurs fichiers : utiliser le nom du fichier incorporé sur le disque"
 
 msgid "Saving"
-msgstr "Enregistrer"
+msgstr "Enregistrement"
 
 msgid "Automatically Check for Newer Version"
 msgstr "Vérifier les mises-à-jour automatiquement"
@@ -3210,13 +3210,13 @@ msgid "Text Margin: Left"
 msgstr "Marge gauche du Texte"
 
 msgid "Right"
-msgstr "Droite"
+msgstr "Marge droite"
 
 msgid "Vertical Space Around Lines"
 msgstr "Espace vertical autour des lignes"
 
 msgid "Vertical Space in Wrapped Lines"
-msgstr "Espace vertical dans les lignes repliées"
+msgstr "Espace vertical entre les lignes renvoyées à la ligne"
 
 msgid "Timestamp Format"
 msgstr "Format de l'horodatage"
@@ -3273,7 +3273,7 @@ msgid "Line Numbers Background"
 msgstr "Fond pour les numéros de ligne"
 
 msgid "Style Scheme Editor"
-msgstr "Éditer les modèles de style"
+msgstr "Éditeur de modèles de style"
 
 msgid "Set Dark Theme Icons"
 msgstr "Définir les icônes pour le thème sombre"
@@ -3282,7 +3282,7 @@ msgid "Set Light Theme Icons"
 msgstr "Définir les icônes par defaut"
 
 msgid "Set Default Icons"
-msgstr "Valeur par défaut des icônes"
+msgstr "Définir les icônes par défaut"
 
 msgid "Icon Theme"
 msgstr "Thème des icônes"
@@ -3318,7 +3318,7 @@ msgid "Nodes Status at Startup"
 msgstr "État des nœuds au démarrage"
 
 msgid "Tree Nodes Names Wrapping Width"
-msgstr "Largeur de repliement des noms des nœuds"
+msgstr "Largeur de retour à la ligne des noms des nœuds de l'arborescence"
 
 msgid "Display Tree on the Right Side"
 msgstr "Afficher l'arborescence à Droite"

@@ -1267,7 +1267,7 @@ msgid "_Edit"
 msgstr "_Խմբագրում"
 
 msgid "_Insert"
-msgstr "Ներ_մուծել"
+msgstr "_Տեղադրում"
 
 msgid "F_ormat"
 msgstr "_Ձևաչափում"
@@ -2660,10 +2660,10 @@ msgid "Delete the Selected LatexBox"
 msgstr "Ջնջել Latex-ի ընտրված տուփը"
 
 msgid "_Save Image as PNG..."
-msgstr "Նկարը պահպանել ո՟պ PNG..."
+msgstr "Նկարը պահպանել PNG նիշքի ձևաչափով..."
 
 msgid "Save the Selected Image as a PNG file"
-msgstr "Ընտրված նկարը պահպանել ո՟պ PNG նիշք"
+msgstr "Ընտրված նկարը պահպանել PNG նիշքի ձևաչափով"
 
 msgid "_Edit Image..."
 msgstr "_Խմբագրել նկարը..."
@@ -2881,7 +2881,7 @@ msgid "Create a Backup Copy Before Saving"
 msgstr "Նախքան պահպանումը պահուստային օրինակ ստեղծել"
 
 msgid "Number of Backups to Keep"
-msgstr "Պահուստային նիշքերի քանակը"
+msgstr "Պահպանվող պահուստային նիշքերի քանակը"
 
 msgid "Custom Backup Directory"
 msgstr "Պահուստի այլ պանակ"
@@ -3043,7 +3043,7 @@ msgid "Chars for Smart Double Quotes"
 msgstr "Կրկնակի չակերտների նշաններ"
 
 msgid "Chars for Smart Single Quotes"
-msgstr "Կրկնակի չակերտների նշաններ"
+msgstr "Միակի չակերտների նշաններ"
 
 msgid "Enable Smart Quotes Auto Replacement"
 msgstr "Չակերտների ինքնաշխատ փոփոխում"
@@ -3223,7 +3223,7 @@ msgstr "%s նիշքին գրանցումը հասանելի չէ"
 
 #, c-format
 msgid "Enter Password for %s"
-msgstr "Մուտքագրեք %s օգտվողի գաղտնաբառը"
+msgstr "Մուտքագրեք %s-ի գաղտնաբառը"
 
 msgid "Failed integrity check of the saved document. Try File-->Save As"
 msgstr ""

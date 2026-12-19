@@ -110,10 +110,10 @@ msgstr "Podudaranja"
 
 #, c-format
 msgid "<b>The pattern '%s' was not found</b>"
-msgstr "Uzorak '%s' nije pronađen"
+msgstr "<b>Uzorak '%s' nije pronađen</b>"
 
 msgid "Replace in Multiple Nodes"
-msgstr "Zamijeni u svim čvorovima"
+msgstr "Zamijeni u više čvorova"
 
 msgid "Search in Multiple Nodes"
 msgstr "Pretraži u višestrukim čvorovima"
@@ -299,7 +299,7 @@ msgid "Are you sure to <b>Delete %s selected nodes?</b>"
 msgstr "Jeste li sigurni da želite <b>izbrisati %s odabranih čvorova?</b>"
 
 msgid "The node <b>has Children, they will be Deleted too!</b>"
-msgstr "Čvor <b> ima child nodove, i oni će biti izbrisani! </b>"
+msgstr "Čvor <b>ima podčvorove, i oni će također biti izbrisani!</b>"
 
 msgid "Selected nodes with children will be deleted too."
 msgstr "Podčvorovi odabranih čvorova također će biti izbrisani."
@@ -422,7 +422,7 @@ msgid "Chinese Simplified"
 msgstr "Kineski pojednostavljeni"
 
 msgid "Chinese Traditional"
-msgstr "Kineski (Tradicionlni)"
+msgstr "Kineski (Tradicionalni)"
 
 msgid "Croatian"
 msgstr "Hrvatski"
@@ -458,7 +458,7 @@ msgid "Japanese"
 msgstr "Japanski"
 
 msgid "Kazakh"
-msgstr "Kazastanski"
+msgstr "Kazahstanski"
 
 msgid "Kazakh (Latin)"
 msgstr "Kazastanski (Latinica)"
@@ -818,7 +818,7 @@ msgid "Replace options"
 msgstr "Opcije zamjene"
 
 msgid "Match Case"
-msgstr "Podudaranje"
+msgstr "Razlikuj velika i mala slova"
 
 msgid "Regular Expression"
 msgstr "Regularni izraz"
@@ -827,7 +827,7 @@ msgid "Online Manual"
 msgstr "Internetski priručnik"
 
 msgid "Accent Insensitive"
-msgstr "Neosjetljivo na naglasak"
+msgstr "Neosjetljivo na dijakritičke znakove"
 
 msgid "Override Exclusions"
 msgstr "Nadjačaj izuzetje"
@@ -939,7 +939,7 @@ msgid "Find Next"
 msgstr "Traži sljedeće"
 
 msgid "Replace"
-msgstr "Zamjeni"
+msgstr "Zamijeni"
 
 msgid "Undo"
 msgstr "Poništi"
@@ -1093,7 +1093,7 @@ msgid "Include Node Name"
 msgstr "Uključi naziv čvora"
 
 msgid "Links Tree in Every Page"
-msgstr "Poveži stabla na svakoj stranici"
+msgstr "Stablo poveznica na svakoj stranici"
 
 msgid "New Node in New Page"
 msgstr "Novi čvor na novoj stranici"
@@ -1205,7 +1205,7 @@ msgid ""
 "Error Parsing the CherryTree Path:\n"
 "\"%s\""
 msgstr ""
-"Pogreška prilikom parsiranja datoteke CherryTree:\n"
+"Pogreška prilikom obrade putanje CherryTree:\n"
 "\"%s\""
 
 msgid "Do you want to Open the Last Backup?"
@@ -1311,7 +1311,7 @@ msgid "_Import"
 msgstr "_Import"
 
 msgid "_Export"
-msgstr "_Export"
+msgstr "_Izvoz"
 
 msgid "_Preferences"
 msgstr "_Postavke"
@@ -1515,7 +1515,7 @@ msgid "_Lower Case of Selection/Word"
 msgstr "_mala slova za označeno/Riječ"
 
 msgid "Lower the Case of the Selection/the Underlying Word"
-msgstr "Označeno pretvori u mala slova/temeljnu riječ"
+msgstr "Pretvori odabrani tekst/riječ ispod pokazivača u mala slova"
 
 msgid "_Upper Case of Selection/Word"
 msgstr "_velika slova za označeno/Riječ"
@@ -1794,7 +1794,7 @@ msgid "Format"
 msgstr "Format"
 
 msgid "Format Clo_ne"
-msgstr "Formatiraj k_lon"
+msgstr "Kloniraj _format"
 
 msgid "Clone the Text Format Type at Cursor"
 msgstr "Klonirajte tip oblikovanja teksta na pokazivaču"
@@ -1824,7 +1824,7 @@ msgid "Change the Color of the Selected Text Background"
 msgstr "Promijenite boju pozadine odabranog teksta"
 
 msgid "Toggle _Bold Property"
-msgstr "Uključi/isključi _Bold"
+msgstr "Uključi/isključi _podebljanje"
 
 msgid "Toggle Bold Property of the Selected Text"
 msgstr "Uključi/isključi boldanje odabranog teksta"
@@ -1908,13 +1908,13 @@ msgid "Toggle Monospace Property of the Selected Text"
 msgstr "Uključi/isključi monospace svojstvo nad odabranim tekstom"
 
 msgid "Set/Unset _Bulleted List"
-msgstr "Postavi/Poništi _Bulleted listu"
+msgstr "Uključi/isključi _popis s grafičkim oznakama"
 
 msgid "Set/Unset the Current Paragraph/Selection as a Bulleted List"
 msgstr "Postavi/Poništi trenutni odlomak/odabrani tekst kao bullet listu"
 
 msgid "Set/Unset _Numbered List"
-msgstr "Postavi/Poništi numerirani popis"
+msgstr "Uključi/isključi _numerirani popis"
 
 msgid "Set/Unset the Current Paragraph/Selection as a Numbered List"
 msgstr "Postavi/Poništi trenutni odlomak/odabrani tekst kao numerirani popis"
@@ -1938,7 +1938,7 @@ msgid "Justify Center the Current Paragraph"
 msgstr "Poravnaj u sredinu trenutni odlomak"
 
 msgid "Justify _Right"
-msgstr "Obostrano poravnaj_Desno"
+msgstr "Poravnaj _desno"
 
 msgid "Justify Right the Current Paragraph"
 msgstr "Poravnaj desno trenutni odlomak"
@@ -2043,7 +2043,7 @@ msgid "Add _Subnode..."
 msgstr "Dodaj _podčvor..."
 
 msgid "Add a Child Node to the Selected Node"
-msgstr "Dodajte child čvor u odabrani čvor"
+msgstr "Dodajte podređeni čvor u odabrani čvor"
 
 msgid "_Duplicate Node"
 msgstr "_Dupliciraj čvor"
@@ -2084,7 +2084,7 @@ msgstr ""
 "Umetnite čvor s hijerarhijom Godina/Mjesec/Dan za danas u korijen stabla"
 
 msgid "Insert Toda_y's Node Under Selected Node"
-msgstr "Umetnite današnj_i čvor u odabrani čvor"
+msgstr "Umetnite današnj_i čvor ispod odabranog čvora"
 
 msgid ""
 "Insert a Node with Hierarchy Year/Month/Day for Today Under the Selected Node"
@@ -2188,7 +2188,7 @@ msgid "Move the Selected Node Right"
 msgstr "Pomaknite odabrani čvor desno"
 
 msgid "Node Change _Parent..."
-msgstr "Promjena čvora _Parent..."
+msgstr "Promijeni _nadređeni čvor..."
 
 msgid "Change the Selected Node's Parent"
 msgstr "Promijenite parenta odabranog čvora"
@@ -2209,10 +2209,10 @@ msgid "Sort Siblings A_scending"
 msgstr "Poredaj child čvorove u_zlazno"
 
 msgid "Sort all the Siblings of the Selected Node Ascending"
-msgstr "Poredaj sve childove odabranog čvora uzlazno"
+msgstr "Poredaj uzlazno sve čvorove na istoj razini kao odabrani čvor"
 
 msgid "Sort Siblings D_escending"
-msgstr "Poredaj childove silazno"
+msgstr "Poredaj srodne čvorove _silazno"
 
 msgid "Sort all the Siblings of the Selected Node Descending"
 msgstr "Poredaj sve childove odabranog čvora silazno"
@@ -2293,7 +2293,7 @@ msgid "View"
 msgstr "PRegled"
 
 msgid "Show/Hide _Tree Explorer"
-msgstr "Prikaži/sakrij _Pretraživač stabla"
+msgstr "Prikaži/sakrij _preglednik stabla"
 
 msgid "Toggle Show/Hide Tree"
 msgstr "Prikaži/sakrij gumb za prikaz/sakrivanje stabla"
@@ -2320,7 +2320,7 @@ msgid "Show/Hide Tool_bar"
 msgstr "Prikaži/Sakrij _alatnu traku"
 
 msgid "Toggle Show/Hide Toolbar"
-msgstr "Prikaži/sakrij gumb za prikaz/sakrivanje alatne trake"
+msgstr "Prikaži/sakrij alatnu traku"
 
 msgid "Show/Hide _Statusbar"
 msgstr "Prikaži/Sakrij _alatnu traku"
@@ -2410,7 +2410,7 @@ msgid "Add Nodes of a CherryTree Folder to the Current Tree"
 msgstr "Dodajte čvorove iz CherryTree direktorija u trenutno stablo"
 
 msgid "From _Indented List File"
-msgstr "Iz datoteke"
+msgstr "Iz datoteke s _uvučenom listom"
 
 msgid "Add Nodes from an Indented List File to the Current Tree"
 msgstr "Dodajte čvorove iz datoteke u trenutno stablo"
@@ -2720,7 +2720,7 @@ msgid "Edit the Underlying Link"
 msgstr "Uredi temeljni link"
 
 msgid "C_ut Link"
-msgstr "I_zreži link"
+msgstr "Izreži _poveznicu"
 
 msgid "Cut the Selected Link"
 msgstr "Izreži odabrani link"
@@ -2918,7 +2918,7 @@ msgid "Reload After External Update to CT* File"
 msgstr "Ponovo učitajte nakon vanjskog ažuriranja u datoteku CT *"
 
 msgid "Enable Debug Log"
-msgstr "Omogući Debug Log"
+msgstr "Omogući zapisnik za otklanjanje pogrešaka"
 
 msgid "Debug Log Directory"
 msgstr "Direktorij Debug Loga"
@@ -3025,7 +3025,7 @@ msgid "At Triple Click Select the Whole Paragraph"
 msgstr "Na trostruki klik odaberite cijeli odlomak"
 
 msgid "Enable Markdown Auto Replacement (Experimental)"
-msgstr "Omogući automatsku zamjenu umanjenja (eksperimentalno)"
+msgstr "Omogući automatsku zamjenu u Markdownu (eksperimentalno)"
 
 msgid "Scale"
 msgstr "Skala"
@@ -3055,7 +3055,7 @@ msgid "Chars for Smart Double Quotes"
 msgstr "Znakovi za dvostruke navodnike"
 
 msgid "Chars for Smart Single Quotes"
-msgstr "Znakovi za jednostruke navodnike"
+msgstr "Znakovi za pametne jednostruke navodnike"
 
 msgid "Enable Smart Quotes Auto Replacement"
 msgstr "Omogućite automatsku zamjenu navodnika"
@@ -3067,7 +3067,7 @@ msgid "Supported Symbols Auto Replacements"
 msgstr "Automatska zamjena podržanih simbola"
 
 msgid "Only at the Start of the Line"
-msgstr "Samo na početku linije"
+msgstr "Samo na početku retka"
 
 msgid "Tab Width"
 msgstr "Širina kartice"
@@ -3076,7 +3076,7 @@ msgid "Insert Spaces Instead of Tabs"
 msgstr "Umetnite razmake umjesto kartica"
 
 msgid "Use Line Wrapping"
-msgstr "Koristite Line Wrapping"
+msgstr "Koristi prelamanje redaka"
 
 msgid "Line Wrapping Indentation"
 msgstr "Line Wrapping uvlačenje"
@@ -3100,7 +3100,7 @@ msgid "Text Margin: Left"
 msgstr "Text Margina: Lijevo"
 
 msgid "Right"
-msgstr "Desno"
+msgstr "Desna margina"
 
 msgid "Vertical Space Around Lines"
 msgstr "Okomiti prostor oko linija"
@@ -3142,7 +3142,7 @@ msgid "Style Schemes"
 msgstr "Sheme stilova"
 
 msgid "Text Foreground"
-msgstr "Primarni tekst"
+msgstr "Boja teksta"
 
 msgid "Text Background"
 msgstr "Pozadinski tekst"
@@ -3172,7 +3172,7 @@ msgid "Set Light Theme Icons"
 msgstr "Postavite svijetlu temu"
 
 msgid "Set Default Icons"
-msgstr "Vrati defaultne ikone"
+msgstr "Postavi zadane ikone"
 
 msgid "Icon Theme"
 msgstr "Tema ikona"

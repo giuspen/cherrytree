@@ -102,7 +102,7 @@ msgstr "已符合"
 
 #, c-format
 msgid "<b>The pattern '%s' was not found</b>"
-msgstr "<b>符合模式 '%s' 未找到<b>"
+msgstr "<b>符合模式 '%s' 未找到</b>"
 
 msgid "Replace in Multiple Nodes"
 msgstr "在多個節點中替換"
@@ -253,7 +253,7 @@ msgid "This Feature is Not Available in Automatic Syntax Highlighting Nodes."
 msgstr "此功能在代碼自動醒目提示的節點中無效."
 
 msgid "No Table is Selected."
-msgstr "沒有文字被選擇."
+msgstr "未選取任何表格。"
 
 msgid "No CodeBox is Selected."
 msgstr "未選中任何代碼框."
@@ -280,6 +280,7 @@ msgstr ""
 msgid "Are you sure to <b>Delete the node '%s'?</b>"
 msgstr "確實要<b>刪除節點「%s」嗎</b>"
 
+#, c-format
 msgid "Are you sure to <b>Delete %s selected nodes?</b>"
 msgstr "確定要<b>刪除選取的 %s 個節點</b>嗎？"
 
@@ -801,7 +802,7 @@ msgid "Online Manual"
 msgstr "線上手冊"
 
 msgid "Accent Insensitive"
-msgstr "口音不敏感"
+msgstr "不區分變音符號"
 
 msgid "Override Exclusions"
 msgstr "覆蓋排除"
@@ -933,10 +934,10 @@ msgid "Less"
 msgstr "更少"
 
 msgid "Question"
-msgstr "詢問"
+msgstr "問題"
 
 msgid "Info"
-msgstr "訊息"
+msgstr "資訊"
 
 msgid "Error"
 msgstr "錯誤"
@@ -1060,7 +1061,7 @@ msgid "Selected Node and Subnodes"
 msgstr "已選擇的節點和子節點"
 
 msgid "All the Tree"
-msgstr "所有的樹"
+msgstr "整棵樹"
 
 msgid "Include Node Name"
 msgstr "包含節點名稱"
@@ -1106,7 +1107,7 @@ msgid "Could not access the executables 'latex' and 'dvipng'"
 msgstr "無法存取可執行的'latex'及'dvipng'"
 
 msgid "For example, on Ubuntu the packages to install are:"
-msgstr "舉例，在 Ubuntu 中安裝套件使用："
+msgstr "例如，在 Ubuntu 上需要安裝的套件如下："
 
 msgid "For example, on macOS the packages to install are:"
 msgstr "舉例，在 Mac OS 中安裝套件使用："
@@ -1195,7 +1196,7 @@ msgid "Quit the External Applications Before Quit CherryTree."
 msgstr "退出 CherryTree 前先退出外部程式。"
 
 msgid "Did you Quit the External Applications?"
-msgstr "要退出外部程式嗎？"
+msgstr "您是否已退出外部程式？"
 
 #, c-format
 msgid "Cannot Save: \"%s\" is Read-Only"
@@ -1578,10 +1579,10 @@ msgid "Add a Table Column"
 msgstr "新增一個表格欄"
 
 msgid "Cu_t Column"
-msgstr "切下欄(_t)"
+msgstr "剪下欄(_t)"
 
 msgid "Cut a Table Column"
-msgstr "切下一個表格欄"
+msgstr "剪下一個表格欄"
 
 msgid "_Copy Column"
 msgstr "複製欄(_C)"
@@ -1965,7 +1966,7 @@ msgid "Strip Trailing Spaces"
 msgstr "刪除行尾空格"
 
 msgid "_Replace Tabs with Spaces"
-msgstr "替換為(_R)"
+msgstr "將定位字元替換為空格(_R)"
 
 msgid "Replace Tabs with Spaces"
 msgstr "TAB替換為空白"
@@ -2053,7 +2054,7 @@ msgid ""
 msgstr "插入一個今日的 年/月/日 層級節點在樹根之下"
 
 msgid "Insert Toda_y's Node Under Selected Node"
-msgstr "插入今日節點(_y)在選擇節點之下"
+msgstr "在選取的節點下插入今日節點(_y)"
 
 msgid ""
 "Insert a Node with Hierarchy Year/Month/Day for Today Under the Selected Node"
@@ -2113,7 +2114,7 @@ msgid "Remove from Boo_kmarks"
 msgstr "從書籤中移除(_K)"
 
 msgid "Remove the Current Node from the Bookmarks List"
-msgstr "從當前節點到書籤列表中刪除"
+msgstr "從書籤列表中移除當前節點"
 
 msgid "E_xpand All Nodes"
 msgstr "展開所有節點(_X)"
@@ -2275,10 +2276,10 @@ msgid "Toggle Focus Between Terminal and Text"
 msgstr "在終端機和文字間切換焦點"
 
 msgid "Show/Hide _Menubar"
-msgstr "顯示/隱藏工具欄(_M)"
+msgstr "顯示/隱藏選單欄(_M)"
 
 msgid "Toggle Show/Hide Menubar"
-msgstr "切換工具欄的顯示"
+msgstr "切換選單欄的顯示/隱藏"
 
 msgid "Show/Hide Tool_bar"
 msgstr "顯示/隱藏工具欄(_B)"
@@ -2308,7 +2309,7 @@ msgid "Toggle _Focus Tree/Text"
 msgstr "切換樹/文字焦點(_F)"
 
 msgid "Toggle Focus Between Tree and Text"
-msgstr "在樹和文字件切換焦點"
+msgstr "在樹和文字之間切換焦點"
 
 msgid "_Increase Toolbar Icons Size"
 msgstr "增加工具欄圖示大小(_I)"
@@ -2329,7 +2330,7 @@ msgid "Increase the Number of Last Visited Nodes on Node Name Header"
 msgstr "增加節點標題頭上次訪問的節點"
 
 msgid "L_ess Last Visited Nodes on Node Name Header"
-msgstr "減少節點標題頭上次訪問的節點(_E)"
+msgstr "在節點名稱標題中顯示較少的最近訪問節點(_E)"
 
 msgid "Decrease the Number of Last Visited Nodes on Node Name Header"
 msgstr "減少節點標題頭上次訪問的節點"
@@ -2461,7 +2462,7 @@ msgid "From T_reepad Lite File"
 msgstr "來自 Treepad 檔案(_R)"
 
 msgid "Add Nodes of a Treepad Lite File to the Current Tree"
-msgstr "將 Treepad 檔案新增節點到當前樹"
+msgstr "將 Treepad Lite 檔案中的節點新增到當前樹"
 
 msgid "From _Zim Folder"
 msgstr "來自 Zim 目錄(_Z)"
@@ -2988,7 +2989,7 @@ msgid "Enable Markdown Auto Replacement (Experimental)"
 msgstr "啟用 Markdown 自動替換（實驗性）"
 
 msgid "Scale"
-msgstr "規模"
+msgstr "尺寸"
 
 msgid "Text Color Foreground"
 msgstr "文字顏色前景"

@@ -38,7 +38,7 @@ msgstr "آیا مایل به ادامه هستید؟"
 
 #, c-format
 msgid "Failed to retrieve the content of the node '%s'"
-msgstr "فراخوانی محتوا با مشکل مواجه شد\"%s\""
+msgstr "بازیابی محتوای گره «%s» ناموفق بود"
 
 msgid "Special Characters"
 msgstr "کاراکتر های خاص"
@@ -75,8 +75,8 @@ msgid ""
 "A file '%s' already exists in '%s'.\n"
 "<b>Do you want to replace it?</b>"
 msgstr ""
-"فایلی '%s' در این آدرس موجود است '%s'.\n"
-"<b>آیا از حذف این مورد اطمینان دارید؟</b>"
+"فایلی با نام «%s» در «%s» وجود دارد.\n"
+"<b>آیا می‌خواهید آن را جایگزین کنید؟</b>"
 
 msgid "PDF File"
 msgstr "فایلPDF"
@@ -107,7 +107,7 @@ msgstr "تطبیق یافته ها"
 
 #, c-format
 msgid "<b>The pattern '%s' was not found</b>"
-msgstr "<b>یافت نشد '%s'  الگوی </b>"
+msgstr "<b>الگوی «%s» پیدا نشد</b>"
 
 msgid "Replace in Multiple Nodes"
 msgstr "جایگزینی در چند گره"
@@ -157,7 +157,7 @@ msgid "You Are Using the Latest Version Available."
 msgstr "شما در حال حاضر از جدیدترین نسخه نرم افزار استفاده می فرمایید."
 
 msgid "You Are Using a Development Version."
-msgstr "شما از  از نسخه توسعه دهنده استفاده می کنید."
+msgstr "شما از نسخهٔ توسعه‌ای استفاده می‌کنید."
 
 msgid "Who is the Parent?"
 msgstr "والد کدام است؟"
@@ -187,7 +187,7 @@ msgid "Rename"
 msgstr "تغییر نام"
 
 msgid "PNG Image"
-msgstr "تصویرPNG"
+msgstr "تصویر PNG"
 
 #, c-format
 msgid "Write to %s Failed"
@@ -438,7 +438,7 @@ msgid "Greek"
 msgstr "یونانی"
 
 msgid "Hindi India"
-msgstr "هندی"
+msgstr "هندی (هند)"
 
 msgid "Hungarian"
 msgstr "مجارستانی"
@@ -628,7 +628,7 @@ msgid ""
 "A Hierarchical Note Taking Application, featuring Rich Text and Syntax "
 "Highlighting"
 msgstr ""
-"نرم افزار یادداشت برداری سلسله مراتبی ، شامل متن غنی و رنگ آمیختگی نوشتاری"
+"نرم‌افزار یادداشت‌برداری سلسله‌مراتبی با متن غنی و برجسته‌سازی نحوی"
 
 msgid ""
 "\n"
@@ -726,7 +726,7 @@ msgstr "چرخاندن به راست"
 
 msgid ""
 "In order to crop the image, select the area with the mouse before clicking OK"
-msgstr "قبل از برش تصویر لطفا قابل از تایید ناحیه ای را انتخاب کنید"
+msgstr "برای برش تصویر، پیش از زدن «تأیید»، ناحیهٔ موردنظر را با ماوس انتخاب کنید."
 
 msgid "Flip Horizontally"
 msgstr "چرخاندن افقی"
@@ -756,7 +756,7 @@ msgid "Size"
 msgstr "اندازه"
 
 msgid "Show Line Numbers"
-msgstr "نمایش اعداد خط"
+msgstr "نمایش شمارهٔ خطوط"
 
 msgid "Highlight Matching Brackets"
 msgstr "علامت گذاری براکت ها منطبق"
@@ -804,16 +804,16 @@ msgid "Replace options"
 msgstr "گزینه های جایگزینی"
 
 msgid "Match Case"
-msgstr "تطبیق مورد"
+msgstr "تطبیق بزرگی و کوچکی حروف"
 
 msgid "Regular Expression"
-msgstr "عبارات منظم(Regex)"
+msgstr "عبارت منظم (Regex)"
 
 msgid "Online Manual"
 msgstr "کتابچه راهنمای آنلاین"
 
 msgid "Accent Insensitive"
-msgstr "لهجه غیر حساس"
+msgstr "نادیده گرفتن اعراب"
 
 msgid "Override Exclusions"
 msgstr "لغو استثناها"
@@ -849,7 +849,7 @@ msgid "First in All Range"
 msgstr "اولین در تمام بازه"
 
 msgid "Node Created After"
-msgstr "گره ساخت شده بعد از"
+msgstr "گره ایجادشده پس از"
 
 msgid "Node Created Before"
 msgstr "گره ساخته شده قبل از"
@@ -1143,7 +1143,7 @@ msgid "The Path %s does Not Exist"
 msgstr "مسیر  %s موجود نیست"
 
 msgid "Open a Recent CherryTree Document"
-msgstr "باز کردن یک سند  اخیرا استفاده شده 'درخت گیلاس'"
+msgstr "بازکردن سند اخیرِ «درخت گیلاس»"
 
 msgid "_Hide"
 msgstr "مخفی"
@@ -1253,7 +1253,7 @@ msgid "_File"
 msgstr "فایل"
 
 msgid "_Edit"
-msgstr "ویرایش"
+msgstr "_ویرایش"
 
 msgid "_Insert"
 msgstr "درج"
@@ -1262,7 +1262,7 @@ msgid "F_ormat"
 msgstr "قالب"
 
 msgid "_Tree"
-msgstr "درخت"
+msgstr "_درخت"
 
 msgid "Too_ls"
 msgstr "ابزارها"
@@ -1289,7 +1289,7 @@ msgid "Nod_es Sort"
 msgstr "مرتب سازی گره ها"
 
 msgid "B_ookmarks"
-msgstr "نشان ها"
+msgstr "_نشانک‌ها"
 
 msgid "_Import"
 msgstr "ورودی"
@@ -1313,7 +1313,7 @@ msgid "_Justify"
 msgstr "تراز کردن"
 
 msgid "Toggle _Font Property"
-msgstr "تغییر وضعیت مشخصات فونت"
+msgstr "تغییر وضعیت _ویژگی قلم"
 
 msgid "_Toggle Heading Property"
 msgstr "تغییر وضعیت مشخصات هدر"
@@ -1376,7 +1376,7 @@ msgid "Save File As"
 msgstr "ذخیره فایل به عنوان"
 
 msgid "Pa_ge Setup..."
-msgstr "تنظیمات صفحه..."
+msgstr "تنظیم _صفحه..."
 
 msgid "Set up the Page for Printing"
 msgstr "تنظیمات صفحه برای چاپ کردن"
@@ -1397,7 +1397,7 @@ msgid "Import Preferences"
 msgstr "ورودی تنظیمات"
 
 msgid "_Export Preferences..."
-msgstr "خروجی تنظیمات..."
+msgstr "_خروجی تنظیمات..."
 
 msgid "Export Preferences"
 msgstr "خروجی تنظیمات"
@@ -1406,7 +1406,7 @@ msgid "Tree In_fo"
 msgstr "اطلاعات درخت"
 
 msgid "_Document Path to Clipboard"
-msgstr "مسیر سند به کلیپ بورد"
+msgstr "_مسیر سند به کلیپ‌بورد"
 
 msgid "Copy Document Path to Clipboard"
 msgstr "کپی مسیر سند در کلیپ بورد"
@@ -1499,7 +1499,7 @@ msgid "_Lower Case of Selection/Word"
 msgstr "حروف کوچک از کلمه/انتخابی"
 
 msgid "Lower the Case of the Selection/the Underlying Word"
-msgstr "حروف زیرکلمه/انتخابی رو کوچک کنید"
+msgstr "کوچک‌کردن حروف متن انتخاب‌شده یا واژهٔ زیر آن"
 
 msgid "_Upper Case of Selection/Word"
 msgstr "حروف بزرگ از کلمه/انتخابی"
@@ -1574,7 +1574,7 @@ msgid "Cut the Selected Table"
 msgstr "برش جدول انتخاب شده"
 
 msgid "_Copy Table"
-msgstr "کپی جدول"
+msgstr "_کپی جدول"
 
 msgid "Copy the Selected Table"
 msgstr "کپی جدول انتخاب شده"
@@ -1592,13 +1592,13 @@ msgid "Add a Table Column"
 msgstr "اضافه کردن ستون جدول"
 
 msgid "Cu_t Column"
-msgstr "برش ستون"
+msgstr "_برش ستون"
 
 msgid "Cut a Table Column"
 msgstr "برش یک ستون جدول"
 
 msgid "_Copy Column"
-msgstr "کپی ستون"
+msgstr "_کپی ستون"
 
 msgid "Copy a Table Column"
 msgstr "کپی یک ستون جدول"
@@ -1610,7 +1610,7 @@ msgid "Paste a Table Column"
 msgstr "جای گذاری یک ستون جدول"
 
 msgid "De_lete Column"
-msgstr "حذف ستون"
+msgstr "_حذف ستون"
 
 msgid "Delete the Selected Table Column"
 msgstr "حذف ستون جدول انتخاب شده"
@@ -1640,7 +1640,7 @@ msgid "Decrease the Width of the Column"
 msgstr "کاهش عرض ستون"
 
 msgid "_Add Row"
-msgstr "اضافه کردن ردیف"
+msgstr "_افزودن ردیف"
 
 msgid "Add a Table Row"
 msgstr "اضافه کردن ردیف جدول"
@@ -1679,7 +1679,7 @@ msgid "Move the Selected Row Down"
 msgstr "جابجایی ردیف انتخاب شده به پایین"
 
 msgid "Sort Rows De_scending"
-msgstr "مرتب سازی نزولی ردیف"
+msgstr "مرتب‌سازی ردیف‌ها به‌صورت _نزولی"
 
 msgid "Sort all the Rows Descending"
 msgstr "مرتب سازی نزولی تمام ردیف ها"
@@ -1739,7 +1739,7 @@ msgid "Copy the Content of the Selected CodeBox"
 msgstr "کپی محتوا جعبه کد انتخاب شده"
 
 msgid "_Delete CodeBox"
-msgstr "حذف جعبه کد"
+msgstr "_حذف جعبهٔ کد"
 
 msgid "Delete the Selected CodeBox"
 msgstr "حذف جعبه کد انتخاب شده"
@@ -1778,7 +1778,7 @@ msgid "Format"
 msgstr "قالب بندی"
 
 msgid "Format Clo_ne"
-msgstr "قالب بندی مشابه"
+msgstr "_تکثیر قالب‌بندی"
 
 msgid "Clone the Text Format Type at Cursor"
 msgstr "مشابه سازی قالب بندی متن در محل نشانگر"
@@ -1802,13 +1802,13 @@ msgid "Change the Color of the Selected Text Foreground"
 msgstr "تغییر رنگ زمینه متن انتخابی"
 
 msgid "Text C_olor Background"
-msgstr "رنگ پس زمینه متن"
+msgstr "رنگ _پس‌زمینهٔ متن"
 
 msgid "Change the Color of the Selected Text Background"
 msgstr "تغییر رنگ پس زمینه متن انتخابی"
 
 msgid "Toggle _Bold Property"
-msgstr "تغییر وضعیت مشخصه درشت نمایی"
+msgstr "تغییر وضعیت _پررنگ‌نویسی"
 
 msgid "Toggle Bold Property of the Selected Text"
 msgstr "تغییر وضعیت مشخصه درشت نمایی برای متن انتخاب شده"
@@ -1832,7 +1832,7 @@ msgid "Toggle Strikethrough Property of the Selected Text"
 msgstr "تغییر وضعیت مشخصه ضربه برای متن انتخاب شده"
 
 msgid "Toggle h_1 Property"
-msgstr "تغییر وضعیت مشخصه h1"
+msgstr "تغییر وضعیت مشخصه h_1"
 
 msgid "Toggle h1 Property of the Selected Text"
 msgstr "تغییر وضعیت مشخصه h1 برای متن انتخاب شده"
@@ -1862,7 +1862,7 @@ msgid "Toggle h5 Property of the Selected Text"
 msgstr "تغییر وضعیت مشخصه h5 برای متن انتخاب شده"
 
 msgid "Toggle h_6 Property"
-msgstr "تغییر وضعیت مشخصه h6"
+msgstr "تغییر وضعیت مشخصه h_6"
 
 msgid "Toggle h6 Property of the Selected Text"
 msgstr "تغییر وضعیت مشخصه h6 برای متن انتخاب شده"
@@ -1874,7 +1874,7 @@ msgid "Toggle Small Property of the Selected Text"
 msgstr "تغییر وضعیت مشخصه کوچک سازی برای متن انتخاب شده"
 
 msgid "Toggle Su_bscript Property"
-msgstr "تغییر وضعیت مشخصه زیرنویس"
+msgstr "تغییر وضعیت _زیرنویس"
 
 msgid "Toggle Subscript Property of the Selected Text"
 msgstr "تغییر وضعیت مشخصه زیرنویس برای متن انتخاب شده"
@@ -1922,7 +1922,7 @@ msgid "Justify Center the Current Paragraph"
 msgstr "تراز وسط پاراگراف فعلی"
 
 msgid "Justify _Right"
-msgstr "تراز راست"
+msgstr "تراز _راست"
 
 msgid "Justify Right the Current Paragraph"
 msgstr "تراز راست پاراگراف فعلی"
@@ -1934,7 +1934,7 @@ msgid "Justify Fill the Current Paragraph"
 msgstr "تراز کامل پاراگراف فعلی"
 
 msgid "_Indent Paragraph"
-msgstr "تو رفتگی خط اول پاراگراف"
+msgstr "_تورفتگی پاراگراف"
 
 msgid "Indent the Current Paragraph"
 msgstr "تو رفتگی خط اول پاراگراف فعلی"
@@ -1952,7 +1952,7 @@ msgid "Expand TOC Headers"
 msgstr "بسط دادن سربرگ های TOC"
 
 msgid "_Collapse TOC Headers"
-msgstr "جمع کردن سربرگ های TOC"
+msgstr "_جمع‌کردن سرعنوان‌های فهرست مطالب"
 
 msgid "Collapse TOC Headers"
 msgstr "جمع کردن سربرگ های TOC"
@@ -1961,13 +1961,13 @@ msgid "Tools"
 msgstr "ابزار ها"
 
 msgid "Enable/Disable _Spell Check"
-msgstr "فعال/غیرفعال بررسی غلط املایی"
+msgstr "فعال/غیرفعال‌کردن _بررسی املا"
 
 msgid "Toggle Enable/Disable Spell Check"
 msgstr "تغییر وضعیت فعال/غیرفعال بررسی غلط املایی"
 
 msgid "Enable/Disable _VIM Mode"
-msgstr "فعال/غیرفعال نمودن حالت VIM"
+msgstr "فعال/غیرفعال‌کردن حالت _VIM"
 
 msgid "Toggle Enable/Disable VIM Mode"
 msgstr "تغییر وضعیت فعال/غیرفعال حالت VIM"
@@ -1979,7 +1979,7 @@ msgid "Strip Trailing Spaces"
 msgstr "فضاهای دنباله دار نواری"
 
 msgid "_Replace Tabs with Spaces"
-msgstr "جایگزینی تب ها با فضای خالی"
+msgstr "_جایگزینی تب‌ها با فاصله‌ها"
 
 msgid "Replace Tabs with Spaces"
 msgstr "جایگزینی تب ها با فضای خالی"
@@ -2024,7 +2024,7 @@ msgid "Add a Node having the same Parent of the Selected Node"
 msgstr "اضافه کردن گره جدید دارای والد یکسان با گره فعلی"
 
 msgid "Add _Subnode..."
-msgstr "اضافه کردن زیر گره..."
+msgstr "افزودن _زیرگره..."
 
 msgid "Add a Child Node to the Selected Node"
 msgstr "اضافه کردن گره فرزند به گره فعلی"
@@ -2033,7 +2033,7 @@ msgid "_Duplicate Node"
 msgstr "تکرار گره"
 
 msgid "Duplicate the Selected Node"
-msgstr "تکرار کره انتخاب شده"
+msgstr "تکثیر گرهٔ انتخاب‌شده"
 
 msgid "Duplicate Node _and Subnodes"
 msgstr "تکرار گره و زیر گره"
@@ -2054,7 +2054,7 @@ msgid "Copy the Selected Node and the Subnodes"
 msgstr "کپی گره و زیر گره های انتخاب شده"
 
 msgid "_Paste Node and Subnodes"
-msgstr "جایگذاری گره و زیرگره ها"
+msgstr "_جای‌گذاری گره و زیرگره‌ها"
 
 msgid "Paste the Copied Node and Subnodes"
 msgstr "جایگذاری گره و زیر گره های کپی شده"
@@ -2067,7 +2067,7 @@ msgid ""
 msgstr "درج گره سلسله مراتبی سال/ماه/روز برای امروز در زیر ریشه درخت"
 
 msgid "Insert Toda_y's Node Under Selected Node"
-msgstr "درج گره امروز در زیر گره انتخاب شده"
+msgstr "درج گره _امروز زیر گره انتخاب‌شده"
 
 msgid ""
 "Insert a Node with Hierarchy Year/Month/Day for Today Under the Selected Node"
@@ -2107,7 +2107,7 @@ msgid "Copy Link to the Selected Node to Clipboard"
 msgstr "کپی پیوند در گره انتخاب شده به کلیپ بورد"
 
 msgid "Children _Inherit Syntax"
-msgstr "نوشتار وراثتی فرزندان"
+msgstr "فرزندان _نحو را به ارث می‌برند"
 
 msgid ""
 "Change the Selected Node's Children Syntax Highlighting to the Parent's "
@@ -2128,7 +2128,7 @@ msgid "Remove from Boo_kmarks"
 msgstr "حذف از نشان ها"
 
 msgid "Remove the Current Node from the Bookmarks List"
-msgstr "حذف گره فعلی از لیسنت نشان ها"
+msgstr "حذف گرهٔ فعلی از فهرست نشانک‌ها"
 
 msgid "E_xpand All Nodes"
 msgstr "بسط دادن تمام گره ها"
@@ -2161,7 +2161,7 @@ msgid "Move the Selected Node Left"
 msgstr "جابجایی گره انتخابی به چپ"
 
 msgid "Node _Right"
-msgstr "گره به راست"
+msgstr "گره به _راست"
 
 msgid "Move the Selected Node Right"
 msgstr "جابجایی گره انتخابی به راست"
@@ -2188,10 +2188,10 @@ msgid "Sort Siblings A_scending"
 msgstr "مرتب سازی صعودی خویشاوندان"
 
 msgid "Sort all the Siblings of the Selected Node Ascending"
-msgstr "مرتب سازی صعودی تمام خویشاوندان انتخابی"
+msgstr "مرتب‌سازی صعودی همهٔ گره‌های هم‌والدِ گره انتخاب‌شده"
 
 msgid "Sort Siblings D_escending"
-msgstr "مرتب سازی نزولی خویشاوندان"
+msgstr "مرتب‌سازی _نزولی گره‌های هم‌والد"
 
 msgid "Sort all the Siblings of the Selected Node Descending"
 msgstr "مرتب سازی نزولی تمام خویشاوندان انتخابی"
@@ -2224,7 +2224,7 @@ msgid "Find into the Selected Node Content"
 msgstr "یافتن در محتوا گره انتخاب شده"
 
 msgid "Find _in Multiple Nodes..."
-msgstr "یافتن در چند گره..."
+msgstr "یافتن _در چند گره..."
 
 msgid "Find in Multiple Nodes"
 msgstr "یافتن در چند گره"
@@ -2239,13 +2239,13 @@ msgid "Find _Back"
 msgstr "یافتن به عقب"
 
 msgid "Iterate the Last Find Operation in Opposite Direction"
-msgstr "تکرار عملیات یافتن قبلی در حهت مخالف"
+msgstr "تکرار آخرین عملیات جست‌وجو در جهت مخالف"
 
 msgid "_Replace in Node Content..."
-msgstr "جایگزینی در محتوا گزه..."
+msgstr "_جایگزینی در محتوای گره..."
 
 msgid "Replace into the Selected Node Content"
-msgstr "جایگزینی در محتوا گره انتخاب شده"
+msgstr "جایگزینی در محتوای گرهٔ انتخاب‌شده"
 
 msgid "Replace in _Multiple Nodes..."
 msgstr "جایگزینی در چند گره..."
@@ -2314,7 +2314,7 @@ msgid "Toggle Show/Hide Lines Between Node Parent and Children"
 msgstr "تغییر وضعیت نمایش/مخفی بین گره خطوط والد و فرزند"
 
 msgid "Show/Hide Node Name _Header"
-msgstr "نمایش/مخفی نام گره سرصفحه"
+msgstr "نمایش/مخفی‌کردن _سرعنوان نام گره"
 
 msgid "Toggle Show/Hide Node Name Header"
 msgstr "تغییر وضعیت نمایش/مخفی نام گره سرصفحه"
@@ -2326,7 +2326,7 @@ msgid "Toggle Focus Between Tree and Text"
 msgstr "تغییر وضعیت بین درخت و متن"
 
 msgid "_Increase Toolbar Icons Size"
-msgstr "افزایش سایز نمادهای نوار ابزار"
+msgstr "_افزایش اندازهٔ نمادهای نوار ابزار"
 
 msgid "Increase the Size of the Toolbar Icons"
 msgstr "افزایش سایز نمادهای نوار ابزار"
@@ -2344,7 +2344,7 @@ msgid "Increase the Number of Last Visited Nodes on Node Name Header"
 msgstr "افزایش تعداد آخرین گره های بازدید شده در سرصفحه نام گره"
 
 msgid "L_ess Last Visited Nodes on Node Name Header"
-msgstr "گره های کمتر آخرین بازدید در سرصفحه نام گره"
+msgstr "_نمایش تعداد کمتری از گره‌های اخیراً بازدیدشده در سرعنوان نام گره"
 
 msgid "Decrease the Number of Last Visited Nodes on Node Name Header"
 msgstr "کاهش تعداد آخرین گره های بازدید شده در سرصفحه نام گره"
@@ -2356,10 +2356,10 @@ msgid "Toggle Full Screen On/Off"
 msgstr "تغییر وضعیت تمام صفحه خاموش/روشن"
 
 msgid "_Always On Top On/Off"
-msgstr "همیشه روی صفحه خاموش/روشن"
+msgstr "_همیشه بالای پنجره: روشن/خاموش"
 
 msgid "Always On Top On/Off"
-msgstr "همیشه روی صفحه خاموش/روشن"
+msgstr "همیشه بالای پنجره: روشن/خاموش"
 
 msgid "Disable Menubar i_n Titlebar"
 msgstr "غیر فعال کردن نوار منو در نوار عنوان"
@@ -2374,7 +2374,7 @@ msgid "Place the Menubar in the Titlebar"
 msgstr "قرار دادن نوار منو در نوار عنوان"
 
 msgid "Import"
-msgstr "ورودی"
+msgstr "وارد کردن"
 
 msgid "From _CherryTree File"
 msgstr "از فایل 'درخت گیلاس'"
@@ -2389,7 +2389,7 @@ msgid "Add Nodes of a CherryTree Folder to the Current Tree"
 msgstr "اضافه کردن گره های پوشه 'درخت گیلاس' به درخت فعلی"
 
 msgid "From _Indented List File"
-msgstr "از لیست فایل تو رفته"
+msgstr "از فایل فهرست _تورفته"
 
 msgid "Add Nodes from an Indented List File to the Current Tree"
 msgstr "اصافه کردن گره ها از لیست فایل تو رفته به درخت فعلی"
@@ -2419,7 +2419,7 @@ msgid "Add Nodes from a Folder of HTML Files to the Current Tree"
 msgstr "اضافه کردن گره ها از پوشه فایل های HTML به درخت فعلی"
 
 msgid "From _Markdown File"
-msgstr "از فایل نشانگذازی"
+msgstr "از فایل _Markdown"
 
 msgid "Add a node from a Markdown File to the Current Tree"
 msgstr "اضافه کردن گره از فایل نشانگذاری به درخت فعلی"
@@ -2467,7 +2467,7 @@ msgid "Add Nodes of a RedNotebook HTML file to the Current Tree"
 msgstr "اضافه کردن گره ها از فایل RedNotebook HTML به درخت فعلی"
 
 msgid "From T_omboy Folder"
-msgstr "از پوشه Tomboy"
+msgstr "از پوشه _Tomboy"
 
 msgid "Add Nodes of a Tomboy Folder to the Current Tree"
 msgstr "اضافه کردن گره ها از پوشه  Tomboy به درخت فعلی"
@@ -2494,7 +2494,7 @@ msgid "Export To PDF"
 msgstr "خروجی به عنوان PDF"
 
 msgid "Export To _HTML"
-msgstr "خروجی به عنوان HTML"
+msgstr "خروجی به _HTML"
 
 msgid "Export To HTML"
 msgstr "خروجی به عنوان HTML"
@@ -2521,7 +2521,7 @@ msgid "Check for a Newer Version Available Online"
 msgstr "بررسی برای ورژن جدیدتر"
 
 msgid "_Website"
-msgstr "وبسایت"
+msgstr "_وب‌سایت"
 
 msgid "Visit CherryTree's Website"
 msgstr "چاپ ورژن 'درخت گیلاس'"
@@ -2539,7 +2539,7 @@ msgid "Report a Bug in CherryTree"
 msgstr "خروجی به عنوان 'درخت گیلاس'"
 
 msgid "_Donate"
-msgstr "کمک مالی"
+msgstr "_کمک مالی"
 
 msgid "Donate to Support CherryTree"
 msgstr "کمک مالی برای پشتیبانی از 'درخت گیلاس'"
@@ -2566,7 +2566,7 @@ msgid "Cut the Selected Anchor"
 msgstr "برش لنگر انتخابی"
 
 msgid "_Copy Anchor"
-msgstr "کپی لنگر"
+msgstr "_کپی لنگر"
 
 msgid "Copy the Selected Anchor"
 msgstr "کپی لنگر انتخابی"
@@ -2578,7 +2578,7 @@ msgid "Delete the Selected Anchor"
 msgstr "حذف لنگر انتخابی"
 
 msgid "Edit _Anchor..."
-msgstr "ویرایش لنگر..."
+msgstr "ویرایش _لنگر..."
 
 msgid "Edit the Underlying Anchor"
 msgstr "ویرایش لنگر زیرین"
@@ -2599,7 +2599,7 @@ msgid "_Copy Embedded File"
 msgstr "کپی فایل تعبیه شده"
 
 msgid "Copy the Selected Embedded File"
-msgstr "کپی فایل تعبیه شده انتخابی"
+msgstr "کپی فایل تعبیه‌شدهٔ انتخاب‌شده"
 
 msgid "_Delete Embedded File"
 msgstr "حذف فایل تعبیه شده"
@@ -2611,7 +2611,7 @@ msgid "Open Embedded File"
 msgstr "باز کردن فایل تعبیه شده"
 
 msgid "_Rename"
-msgstr "تغییر نام"
+msgstr "_تغییر نام"
 
 msgid "Rename Embedded File"
 msgstr "تغییر نام فایل تعبیه شده"
@@ -2647,7 +2647,7 @@ msgid "Delete the Selected LatexBox"
 msgstr "حذف جعبه لاتکس انتخاب شده"
 
 msgid "_Save Image as PNG..."
-msgstr "دخیره تصویر به عنوان PNG..."
+msgstr "_ذخیرهٔ تصویر به‌صورت PNG..."
 
 msgid "Save the Selected Image as a PNG file"
 msgstr "ذخیره تصویر انتخاب شده به عنوان فایل PNG"
@@ -2659,7 +2659,7 @@ msgid "Edit the Selected Image"
 msgstr "ویرایش تصویر انتخاب شده"
 
 msgid "C_ut Image"
-msgstr "برش تصویر"
+msgstr "_برش تصویر"
 
 msgid "Cut the Selected Image"
 msgstr "برش تصویر انتخاب شده"
@@ -2683,7 +2683,7 @@ msgid "Edit the Link Associated to the Image"
 msgstr "ویرایش پیوند مرتبط با تصویر"
 
 msgid "D_ismiss Link"
-msgstr "رد کردن پیوند"
+msgstr "_حذف پیوند"
 
 msgid "Dismiss the Link Associated to the Image"
 msgstr "رد کردن پیوند مرتبط با تصویر"
@@ -2713,7 +2713,7 @@ msgid "Dismiss the Selected Link"
 msgstr "رد کردن پیوند انتخاب شده"
 
 msgid "_Delete Link"
-msgstr "حذف پیوند"
+msgstr "_حذف پیوند"
 
 msgid "Delete the Selected Link"
 msgstr "حذف پیوند انتخاب شده"
@@ -2749,7 +2749,7 @@ msgid "Miscellaneous"
 msgstr "متفرقه"
 
 msgid "Monospace"
-msgstr "فضای یکنواخت"
+msgstr "فونت تک‌عرض"
 
 msgid "Code Font"
 msgstr "قلم کد"
@@ -3000,7 +3000,7 @@ msgid "At Triple Click Select the Whole Paragraph"
 msgstr "انتخاب همه پاراگراف با کلیک سه گانه"
 
 msgid "Enable Markdown Auto Replacement (Experimental)"
-msgstr "فعال سازی تعویض خودکار نشانه گذاری(تجربی)"
+msgstr "فعال‌سازی جایگزینی خودکار Markdown (آزمایشی)"
 
 msgid "Scale"
 msgstr "مقیاس"
@@ -3030,7 +3030,7 @@ msgid "Chars for Smart Double Quotes"
 msgstr "کاراکتر ها برای نقل قول های دوگانه هوشمند"
 
 msgid "Chars for Smart Single Quotes"
-msgstr "کاراکتر ها برای"
+msgstr "نویسه‌ها برای نقل‌قول‌های تکِ هوشمند"
 
 msgid "Enable Smart Quotes Auto Replacement"
 msgstr "فعالسازی  جایگزینی خودکار نقل قول های هوشمند"
@@ -3051,7 +3051,7 @@ msgid "Insert Spaces Instead of Tabs"
 msgstr "درج فضای خالی معمولی بجای تب"
 
 msgid "Use Line Wrapping"
-msgstr "استفاده از دسته بندی خط"
+msgstr "استفاده از شکستن خودکار سطرها"
 
 msgid "Line Wrapping Indentation"
 msgstr "تو رفتگی دسته بندی خط"
@@ -3066,7 +3066,7 @@ msgid "Cursor Blinking"
 msgstr "نشانگر چشمک زن"
 
 msgid "On"
-msgstr "خاموش"
+msgstr "روشن"
 
 msgid "Off"
 msgstr "روشن"
@@ -3114,10 +3114,10 @@ msgid "Code"
 msgstr "کد"
 
 msgid "Style Schemes"
-msgstr "حالت طرح ها"
+msgstr "طرح‌های سبک"
 
 msgid "Text Foreground"
-msgstr "پیش زمینه متن"
+msgstr "رنگ پیش‌زمینهٔ متن"
 
 msgid "Text Background"
 msgstr "پس زمینه متن"
@@ -3183,7 +3183,7 @@ msgid "Nodes Status at Startup"
 msgstr "وضعیت گره ها هنگام شروع"
 
 msgid "Tree Nodes Names Wrapping Width"
-msgstr "عرض نام دسته بندی درخت"
+msgstr "عرض شکستن سطر نام گره‌های درخت"
 
 msgid "Display Tree on the Right Side"
 msgstr "نمایش درخت در سمت راست"
@@ -3210,7 +3210,7 @@ msgstr "شما دستسی نوشتن در  %s را ندارید"
 
 #, c-format
 msgid "Enter Password for %s"
-msgstr "رمز عبور برای %s را واررد بفرمایید"
+msgstr "رمز عبور %s را وارد کنید"
 
 msgid "Failed integrity check of the saved document. Try File-->Save As"
 msgstr ""
@@ -3251,7 +3251,7 @@ msgid "CherryTree Hierarchical Note Taking"
 msgstr "یادداشت برداری سلسله مراتبی 'درخت گیلاس'"
 
 msgid "_Exit CherryTree"
-msgstr "خروج از  'درخت گیلاس'"
+msgstr "_خروج از «درخت گیلاس»"
 
 msgid "HTML Document"
 msgstr "سند HTML"

@@ -72,7 +72,7 @@ msgid ""
 "A file '%s' already exists in '%s'.\n"
 "<b>Do you want to replace it?</b>"
 msgstr ""
-"Una file '%s' esiste già in '%s'.\n"
+"Un file '%s' esiste già in '%s'.\n"
 "<b>Vuoi sostituirlo?</b>"
 
 msgid "PDF File"
@@ -2155,7 +2155,7 @@ msgid "Remove from Boo_kmarks"
 msgstr "Rimuovi dai segnali_bri"
 
 msgid "Remove the Current Node from the Bookmarks List"
-msgstr "Rimuovi il nodo corrente all'elenco dei segnalibri"
+msgstr "Rimuovi il nodo corrente dall'elenco dei segnalibri"
 
 msgid "E_xpand All Nodes"
 msgstr "Es_pandi tutti i nodi"
@@ -2442,7 +2442,7 @@ msgid "From _HTML File"
 msgstr "Da file _HTML"
 
 msgid "Add Node from an HTML File to the Current Tree"
-msgstr "Aggiungi i nodi da un file HTML all'albero corrente"
+msgstr "Aggiungi un nodo da un file HTML all'albero corrente"
 
 msgid "From _Folder of HTML Files"
 msgstr "Da _cartella di file HTML"
@@ -2496,7 +2496,7 @@ msgid "From _RedNotebook HTML File"
 msgstr "Da file HTML di _RedNotebook"
 
 msgid "Add Nodes of a RedNotebook HTML file to the Current Tree"
-msgstr "Aggiungi i nodi di una file HTML di RedNotebook all'albero corrente"
+msgstr "Aggiungi i nodi di un file HTML di RedNotebook all'albero corrente"
 
 msgid "From T_omboy Folder"
 msgstr "Da cartella di T_omboy"

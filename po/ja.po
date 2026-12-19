@@ -295,7 +295,7 @@ msgid "Are you sure to <b>Delete %s selected nodes?</b>"
 msgstr "<b>選択した %s 個のノードを削除しますか？</b>"
 
 msgid "The node <b>has Children, they will be Deleted too!</b>"
-msgstr "<b>子孫ノードもすべて削除されます！</b>"
+msgstr "<b>子ノードも削除されます！</b>"
 
 msgid "Selected nodes with children will be deleted too."
 msgstr "選択したノードとその子ノードも削除されます。"
@@ -629,8 +629,7 @@ msgid ""
 "A Hierarchical Note Taking Application, featuring Rich Text and Syntax "
 "Highlighting"
 msgstr ""
-"A Hierarchical Note Taking Application, featuring Rich Text and Syntax "
-"Highlighting"
+"リッチテキストと構文強調表示に対応した階層型ノートアプリケーション"
 
 msgid ""
 "\n"
@@ -1606,7 +1605,7 @@ msgid "Cut a Table Column"
 msgstr "表の列を削除"
 
 msgid "_Copy Column"
-msgstr "列をコピー追加(_C)"
+msgstr "列をコピー(_C)"
 
 msgid "Copy a Table Column"
 msgstr "表の列をコピー"
@@ -1957,7 +1956,7 @@ msgid "_Expand TOC Headers"
 msgstr "見出しを展開(_E)"
 
 msgid "Expand TOC Headers"
-msgstr "見出しを展開"
+msgstr "目次の見出しを展開"
 
 msgid "_Collapse TOC Headers"
 msgstr "見出しを折りたたむ(_C)"

@@ -240,7 +240,7 @@ msgid "Edit Anchor"
 msgstr "Keisti inkarą"
 
 msgid "Cannot Edit Embedded File in Read Only Node."
-msgstr "Negalima keisti įterpto failo tik skaitymo rėžime."
+msgstr "Negalima keisti įterpto failo tik skaitymo režime."
 
 msgid "Embedded File Automatically Updated:"
 msgstr "Įterptas failas automatiškai atnaujintas:"
@@ -478,7 +478,7 @@ msgid "Portuguese Brazil"
 msgstr "Brazilų Portugalų"
 
 msgid "Romanian"
-msgstr "Romunų"
+msgstr "Rumunų"
 
 msgid "Russian"
 msgstr "Rusų"
@@ -580,11 +580,11 @@ msgid ""
 "from the temporary directory. Note that in the case of application or system "
 "crash, the unencrypted document will remain in the temporary folder."
 msgstr ""
-"CT saugo dokumentą užšifruotame 7zip archyve. Kai dokumentas žiūrimas ar "
-"keičiamas, CT išspaudžia užšifruotą archyvą į laikinų failų aplanko ir dirba "
-"su neužšifruota kopija. Kai uždaroma, neužšifruota kopija yra ištrinama iš "
-"laikinų failų aplanko. Atkreiptina, kad programos ar sistemos lūžimo atveju, "
-"neužšifruotas dokumentas liks laikinųjų failų aplanke."
+"CT saugo dokumentą užšifruotame 7zip archyve. Peržiūrint ar redaguojant "
+"dokumentą, CT išpakuoja užšifruotą archyvą į laikinąjį aplanką ir dirba su "
+"neužšifruota kopija. Uždarius dokumentą, neužšifruota kopija iš laikinojo "
+"aplanko ištrinama. Atkreipkite dėmesį, kad programai ar sistemai užstrigus, "
+"neužšifruotas dokumentas liks laikinajame aplanke."
 
 msgid "Enter the New Password Twice"
 msgstr "Įveskite slaptažodį du kartus"
@@ -632,7 +632,7 @@ msgid ""
 "A Hierarchical Note Taking Application, featuring Rich Text and Syntax "
 "Highlighting"
 msgstr ""
-"Hierarchinė užrašų programa, turinti raiškųjį tekstą ir sintaksės pažymėjimą"
+"Hierarchinė užrašų programa su raiškiuoju tekstu ir sintaksės paryškinimu"
 
 msgid ""
 "\n"
@@ -807,13 +807,13 @@ msgid "Match Case"
 msgstr "Tikrinti raidžių dydį"
 
 msgid "Regular Expression"
-msgstr "RegExp paieška"
+msgstr "Reguliarioji išraiška"
 
 msgid "Online Manual"
 msgstr "Vadovas internete"
 
 msgid "Accent Insensitive"
-msgstr "Nejautri akcentui"
+msgstr "Nejautri diakritiniams ženklams"
 
 msgid "Override Exclusions"
 msgstr "Nepaisyti neieškojimo savybės"
@@ -988,7 +988,7 @@ msgid "There are No Anchors in the Selected Node."
 msgstr "Nėra jokių inkarų pasirinktame užraše."
 
 msgid "Choose Existing Anchor"
-msgstr "Pasirinkt esamą inkarą"
+msgstr "Pasirinkti esamą inkarą"
 
 msgid "Anchor Name"
 msgstr "Inkaro pavadinimas"
@@ -1079,7 +1079,7 @@ msgid "Include Node Name"
 msgstr "Įtraukti užrašo pavadinimą"
 
 msgid "Links Tree in Every Page"
-msgstr "Jungti medį kiekviename lape"
+msgstr "Nuorodų medis kiekviename puslapyje"
 
 msgid "New Node in New Page"
 msgstr "Naujas užrašas naujame lape"
@@ -1490,7 +1490,7 @@ msgid "Insert _Special Character..."
 msgstr "Įtraukti specialųjį simbolį..."
 
 msgid "Insert a Special Character"
-msgstr "Įtraukti specialųjį simbolį"
+msgstr "Įterpti specialųjį simbolį"
 
 msgid "Insert _Horizontal Rule"
 msgstr "Įterpti horizontalią liniuotę"
@@ -1502,7 +1502,7 @@ msgid "_Lower Case of Selection/Word"
 msgstr "Paversti į mažąsias raides"
 
 msgid "Lower the Case of the Selection/the Underlying Word"
-msgstr "Sumažinti pažymėto teksto arba žodžio po kursoriumi raides"
+msgstr "Paversti pažymėtą tekstą arba žodį po žymekliu mažosiomis raidėmis"
 
 msgid "_Upper Case of Selection/Word"
 msgstr "Paversti didžiosiomis raidėmis"
@@ -1877,7 +1877,7 @@ msgid "Toggle Small Property of the Selected Text"
 msgstr "Įjungti/išjungti pažymėto teksto mažo teksto savybę"
 
 msgid "Toggle Su_bscript Property"
-msgstr "Perjungti apatinio indeksą"
+msgstr "Perjungti apatinio indekso savybę"
 
 msgid "Toggle Subscript Property of the Selected Text"
 msgstr "Įjungti/išjungti pažymėto teksto apatinio indekso savybę"
@@ -1987,10 +1987,10 @@ msgid "Strip Trailing Spaces"
 msgstr "Šalinti galinius tarpus"
 
 msgid "_Replace Tabs with Spaces"
-msgstr "Pakeisti tabuliacija tarpais"
+msgstr "Pakeisti tabuliacijos ženklus tarpais"
 
 msgid "Replace Tabs with Spaces"
-msgstr "Pakeisti tabuliacija tarpais"
+msgstr "Pakeisti tabuliacijos ženklus tarpais"
 
 msgid "_Command Palette..."
 msgstr "Komandų paletė..."
@@ -2078,7 +2078,7 @@ msgstr ""
 "pagrindiniame medyje"
 
 msgid "Insert Toda_y's Node Under Selected Node"
-msgstr "Įterpti šios dienos užrašą pažymėtam užrašui"
+msgstr "Įterpti šios dienos užrašą po pažymėtu užrašu"
 
 msgid ""
 "Insert a Node with Hierarchy Year/Month/Day for Today Under the Selected Node"
@@ -2427,7 +2427,7 @@ msgid "From _HTML File"
 msgstr "Iš HTML failo"
 
 msgid "Add Node from an HTML File to the Current Tree"
-msgstr "Pridėti užrašus iš HTML failo į dabartinį medį"
+msgstr "Pridėti užrašą iš HTML failo į dabartinį medį"
 
 msgid "From _Folder of HTML Files"
 msgstr "Iš HTML failų aplanko"
@@ -2481,7 +2481,7 @@ msgid "From _RedNotebook HTML File"
 msgstr "Iš RedNotebook HTML failo"
 
 msgid "Add Nodes of a RedNotebook HTML file to the Current Tree"
-msgstr "Pridėti užrašus is RedNotebook HTML failo į dabartinį medį"
+msgstr "Pridėti užrašus iš RedNotebook HTML failo į dabartinį medį"
 
 msgid "From T_omboy Folder"
 msgstr "Iš Tomboy aplanko"
@@ -2766,7 +2766,7 @@ msgid "Miscellaneous"
 msgstr "Kita"
 
 msgid "Monospace"
-msgstr "Monospace"
+msgstr "Lygiaplotis"
 
 msgid "Code Font"
 msgstr "Kodo šriftas"
@@ -2918,7 +2918,7 @@ msgid "Debug Log Directory"
 msgstr "Debug žurnalo aplankas"
 
 msgid "Enable System Tray Docking"
-msgstr "Įjungti sistemos juostelės palaikymą"
+msgstr "Įjungti dokavimą sistemos juostelėje"
 
 msgid "Start Minimized in the System Tray"
 msgstr "Paleisti sumažinus sistemos juostelėje"
@@ -3018,7 +3018,7 @@ msgid "At Triple Click Select the Whole Paragraph"
 msgstr "Trigubas paspaudimas pažymės visą paragrafą"
 
 msgid "Enable Markdown Auto Replacement (Experimental)"
-msgstr "Įgalinti sumaniųjų Markdown pakeitimą (eksperimentalus)"
+msgstr "Įjungti automatinį Markdown pakeitimą (eksperimentinė funkcija)"
 
 msgid "Scale"
 msgstr "Dydis"
@@ -3069,7 +3069,7 @@ msgid "Insert Spaces Instead of Tabs"
 msgstr "Įterpti tarpus vietoje tabuliatorių"
 
 msgid "Use Line Wrapping"
-msgstr "Naudoti linijų perkėlimą"
+msgstr "Naudoti eilučių laužymą"
 
 msgid "Line Wrapping Indentation"
 msgstr "Linijų perkėlimo indentacija"
@@ -3081,7 +3081,7 @@ msgid "Scroll Beyond Last Line"
 msgstr "Slinkti žemiau paskutinės linijos"
 
 msgid "Cursor Blinking"
-msgstr "Mirksinti kursorius"
+msgstr "Mirksintis kursorius"
 
 msgid "On"
 msgstr "Įjungta"
@@ -3093,7 +3093,7 @@ msgid "Text Margin: Left"
 msgstr "Paraštė: kairė"
 
 msgid "Right"
-msgstr "Dešinė"
+msgstr "Paraštė: dešinė"
 
 msgid "Vertical Space Around Lines"
 msgstr "Vertikalūs tarpai aplinkui linijas"
@@ -3132,7 +3132,7 @@ msgid "Code"
 msgstr "Kodas"
 
 msgid "Style Schemes"
-msgstr "Stiliaus schema"
+msgstr "Stilių schemos"
 
 msgid "Text Foreground"
 msgstr "Teksto spalva"
@@ -3198,7 +3198,7 @@ msgid "Nodes in Bookmarks Always Visible"
 msgstr "Užrašai žymėse visada yra matomi"
 
 msgid "Nodes Status at Startup"
-msgstr "Užrašo būsena paleidimo metu"
+msgstr "Užrašų būsena paleidimo metu"
 
 msgid "Tree Nodes Names Wrapping Width"
 msgstr "Medžio užrašų pavadinimų perkėlimo plotis"

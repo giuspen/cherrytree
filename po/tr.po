@@ -60,8 +60,8 @@ msgid ""
 "The file/folder in use cannot be overwritten!\n"
 "Please use a different name or location."
 msgstr ""
-"Kullanılan klasör/dosya için yazma izni yok!\n"
-"Lütfen farklı bir konuma veya farklı bir isimle kayıt yapın."
+"Kullanımdaki dosya/klasörün üzerine yazılamaz!\n"
+"Lütfen farklı bir ad veya konum kullanın."
 
 #, c-format
 msgid ""
@@ -291,6 +291,7 @@ msgstr ""
 msgid "Are you sure to <b>Delete the node '%s'?</b>"
 msgstr "'%s' notunu <b>silmek istediğinizden emin misiniz?</b>"
 
+#, c-format
 msgid "Are you sure to <b>Delete %s selected nodes?</b>"
 msgstr "<b>%s seçili düğümü</b> silmek istediğinizden emin misiniz?"
 
@@ -442,7 +443,7 @@ msgid "Greek"
 msgstr "Yunanca"
 
 msgid "Hindi India"
-msgstr "Geleneksel Hintçe"
+msgstr "Hintçe (Hindistan)"
 
 msgid "Hungarian"
 msgstr "Macarca"
@@ -478,7 +479,7 @@ msgid "Portuguese Brazil"
 msgstr "Brezilya Portekizcesi"
 
 msgid "Romanian"
-msgstr "Romanca"
+msgstr "Romence"
 
 msgid "Russian"
 msgstr "Rusça"
@@ -487,7 +488,7 @@ msgid "Slovak"
 msgstr "Slovakça"
 
 msgid "Slovenian"
-msgstr "Slovakça"
+msgstr "Slovence"
 
 msgid "Spanish"
 msgstr "İspanyolca"
@@ -766,7 +767,7 @@ msgid "Show Line Numbers"
 msgstr "Satır Numaralarını Göster"
 
 msgid "Highlight Matching Brackets"
-msgstr "Köşeli Ayraçların Eşleştirmesini Vurgula"
+msgstr "Eşleşen Ayraçları Vurgula"
 
 msgid "Options"
 msgstr "Seçenekler"
@@ -988,7 +989,7 @@ msgid "To Node"
 msgstr "Nota"
 
 msgid "Anchor Name (optional)"
-msgstr "Çapa İsmine (İsteğe Bağlı)"
+msgstr "Çapa Adı (İsteğe Bağlı)"
 
 msgid "There are No Anchors in the Selected Node."
 msgstr "Seçili Not İçinde Hiç Çapa Yok."
@@ -1181,8 +1182,8 @@ msgid ""
 "No Previous Node Copy Was Performed During This Session or the Source Tree "
 "is No Longer Available."
 msgstr ""
-"Bu Oturumda Önceki Notu Kopyalama İşlemi Gerçekleştirilemedi veya Kaynak Not "
-"Artık Kullanılmıyor."
+"Bu oturumda daha önce hiçbir not kopyalanmadı veya kaynak ağaç artık "
+"kullanılamıyor."
 
 msgid "Show Menubar:"
 msgstr "Menü Çubuğunu Göster:"
@@ -1216,7 +1217,7 @@ msgid "Quit the External Applications Before Quit CherryTree."
 msgstr "CherryTree Uygulamasından Çıkmadan Önce Dış Uygulamaları Kapatın."
 
 msgid "Did you Quit the External Applications?"
-msgstr "Dış Uygulamalardan Çıkmak İstediğinizden Emin misiniz?"
+msgstr "Dış Uygulamalardan Çıktınız mı?"
 
 #, c-format
 msgid "Cannot Save: \"%s\" is Read-Only"
@@ -1386,7 +1387,7 @@ msgid "Pa_ge Setup..."
 msgstr "Say_fa Ayarı..."
 
 msgid "Set up the Page for Printing"
-msgstr "Sayfa Yazdırma Ayarları"
+msgstr "Yazdırma İçin Sayfayı Ayarla"
 
 msgid "P_rint..."
 msgstr "Yazdır..."
@@ -1809,7 +1810,7 @@ msgid "Change the Color of the Selected Text Foreground"
 msgstr "Seçili Metnin Yazı Rengini Değiştir"
 
 msgid "Text C_olor Background"
-msgstr "Zemin Rengi"
+msgstr "Metin Arka Plan Rengi"
 
 msgid "Change the Color of the Selected Text Background"
 msgstr "Seçili Metnin Zemin Rengini Değiştir"
@@ -1878,10 +1879,10 @@ msgid "Toggle _Small Property"
 msgstr "Dipnot Metni Ayarı"
 
 msgid "Toggle Small Property of the Selected Text"
-msgstr "Seçili Metnin Dipnot Metni Ayarını Uyarla"
+msgstr "Seçili Metnin Küçük Boyut Özelliğini Aç/Kapat"
 
 msgid "Toggle Su_bscript Property"
-msgstr "Subscript Ayarı"
+msgstr "Alt Simge Ayarını Aç/Kapat"
 
 msgid "Toggle Subscript Property of the Selected Text"
 msgstr "Seçili Metnin Subscript Ayarını Uyarla"
@@ -1941,7 +1942,7 @@ msgid "Justify Fill the Current Paragraph"
 msgstr "Geçerli Paragrafa Hizala"
 
 msgid "_Indent Paragraph"
-msgstr "Girintili Paragraf"
+msgstr "Paragrafı _Girintile"
 
 msgid "Indent the Current Paragraph"
 msgstr "Geçerli Paragrafı Girintile"
@@ -2001,7 +2002,7 @@ msgid "_Execute Code All"
 msgstr "Kodun Tümünü Çalıştır"
 
 msgid "Execute All Code in CodeBox or Node"
-msgstr "Kod Kutusundaki Kodu veya Notu Çalıştır"
+msgstr "Kod Kutusunda veya Notta Bulunan Tüm Kodu Çalıştır"
 
 msgid "E_xecute Code Line or Selection"
 msgstr "Kod Satırını veya Seçimi Çalıştır"
@@ -2105,7 +2106,7 @@ msgid "Toggle _Read Only"
 msgstr "Yalnız Okunabilir Yap"
 
 msgid "Toggle the Read Only Property of the Selected Node"
-msgstr "Seçili Notun Yalnız Okunabilir Olarak Belirle"
+msgstr "Seçili Notun Salt Okunur Özelliğini Aç/Kapat"
 
 msgid "Cop_y Link to Node"
 msgstr "Nota Linki Kopyala"
@@ -2134,7 +2135,7 @@ msgid "Remove from Boo_kmarks"
 msgstr "Ye_r İmlerinden Sil"
 
 msgid "Remove the Current Node from the Bookmarks List"
-msgstr "Seçili Notu Yer İmlerine Listesinden Sil"
+msgstr "Geçerli Notu Yer İmleri Listesinden Kaldır"
 
 msgid "E_xpand All Nodes"
 msgstr "Tüm Notları Genişlet"
@@ -2299,7 +2300,7 @@ msgid "Show/Hide _Menubar"
 msgstr "Menü Çubuğunu Göster/Gizle"
 
 msgid "Toggle Show/Hide Menubar"
-msgstr "Menü Çubuğunun Göster/Gizle Ayarını Belirle"
+msgstr "Menü Çubuğunu Göster/Gizle"
 
 msgid "Show/Hide Tool_bar"
 msgstr "Araç Çubuğunu Göster/Gizle"
@@ -2350,7 +2351,7 @@ msgid "Increase the Number of Last Visited Nodes on Node Name Header"
 msgstr "Not Adı Başlığında Son Ziyaret Edilen Notların Sayısını Artırın"
 
 msgid "L_ess Last Visited Nodes on Node Name Header"
-msgstr "Not Adı Başlığındaki Son Ziyaret Edilen Notlar"
+msgstr "Not Adı Başlığındaki Son Ziyaret Edilen Not Sayısını _Azalt"
 
 msgid "Decrease the Number of Last Visited Nodes on Node Name Header"
 msgstr "Not Adı Başlığında Son Ziyaret Edilen Notların Sayısını Azaltın"
@@ -2470,7 +2471,7 @@ msgid "From _RedNotebook HTML File"
 msgstr "RedNotebook HTML Dosyasından"
 
 msgid "Add Nodes of a RedNotebook HTML file to the Current Tree"
-msgstr "RedNotebook HTML  Dosyasından Aktif Ağaca Bir Not Ekle"
+msgstr "RedNotebook HTML Dosyasından Etkin Ağaca Notları Ekle"
 
 msgid "From T_omboy Folder"
 msgstr "Tomboy  Yazılımının Klasöründen Not Ekle"
@@ -2482,7 +2483,7 @@ msgid "From T_reepad Lite File"
 msgstr "Treepad Lite  Yazılımının Dosyasından Not Ekle"
 
 msgid "Add Nodes of a Treepad Lite File to the Current Tree"
-msgstr "Treepad Lite  Yazılımının Dosyasından Aktif Ağaca Not Ekle"
+msgstr "Treepad Lite Dosyasından Etkin Ağaca Notları Ekle"
 
 msgid "From _Zim Folder"
 msgstr "Zim  Yazılımının Klasöründen Not Ekle"
@@ -2856,13 +2857,13 @@ msgstr "'%s' Klavye Kısayolu Zaten Kullanımda."
 
 #, c-format
 msgid "The current associated action is '%s'"
-msgstr "Aktif '%s' ilişkilendirildi"
+msgstr "Şu an ilişkilendirilmiş eylem '%s'"
 
 msgid "Do you want to steal the shortcut?"
-msgstr "Kısayolu değiştirmek (çalmak:) ) istediğinizden emin misiniz?"
+msgstr "Kısayolu çalmak istiyor musunuz?"
 
 msgid "Edit Keyboard Shortcut"
-msgstr "Klavye Kısayollarını Düzenle"
+msgstr "Klavye Kısayolunu Düzenle"
 
 msgid "No Keyboard Shortcut"
 msgstr "Klavye Kısayolu Yok"
@@ -2874,7 +2875,7 @@ msgid "Create a Backup Copy Before Saving"
 msgstr "Kaydetmeden Önce Yedek Kopyası Oluştur"
 
 msgid "Number of Backups to Keep"
-msgstr "Saklamak İçin Yedekleri Numaralandır"
+msgstr "Saklanacak Yedek Sayısı"
 
 msgid "Custom Backup Directory"
 msgstr "Özel Yedek Klasörü"
@@ -2907,7 +2908,7 @@ msgid "Debug Log Directory"
 msgstr "Hata Kaydı Klasörü"
 
 msgid "Enable System Tray Docking"
-msgstr "Sistem Çekmecesi Bağlantısını Etkinleştir"
+msgstr "Sistem Tepsisine Sabitlemeyi Etkinleştir"
 
 msgid "Start Minimized in the System Tray"
 msgstr "Başlangıçta Sistem Çekmecesinde Başlat"
@@ -2934,7 +2935,7 @@ msgid "Proxy"
 msgstr "Proksi"
 
 msgid "Show White Spaces"
-msgstr "Beyaz Boşlukları Göster"
+msgstr "Boşluk Karakterlerini Göster"
 
 msgid "Highlight Current Line"
 msgstr "Aktif Satırı Vurgula"
@@ -3012,7 +3013,7 @@ msgid "Scale"
 msgstr "Ölçek"
 
 msgid "Text Color Foreground"
-msgstr "Yazı Rengi"
+msgstr "Metin Ön Plan Rengi"
 
 msgid "Text Color Background"
 msgstr "Yazı Zemin Rengi"
@@ -3057,7 +3058,7 @@ msgid "Insert Spaces Instead of Tabs"
 msgstr "Sekmelerin Yerine Boşluk Ekle"
 
 msgid "Use Line Wrapping"
-msgstr "Satır Girintisi Kullan"
+msgstr "Satır Kaydırmayı Kullan"
 
 msgid "Line Wrapping Indentation"
 msgstr "Satır Girintisi"
@@ -3087,7 +3088,7 @@ msgid "Vertical Space Around Lines"
 msgstr "Çizgiler Etrafında Düşey Boşluk"
 
 msgid "Vertical Space in Wrapped Lines"
-msgstr "Girintili Satırlarda Düşey Boşluk"
+msgstr "Satır Kaydırmada Dikey Boşluk"
 
 msgid "Timestamp Format"
 msgstr "Zaman Bilgisi Biçimi"
@@ -3189,7 +3190,7 @@ msgid "Nodes Status at Startup"
 msgstr "Başlangıçta Notların Durumu"
 
 msgid "Tree Nodes Names Wrapping Width"
-msgstr "Ağaç Not İsimleri Girintileme Genişliği"
+msgstr "Ağaç Not Adları İçin Satır Kaydırma Genişliği"
 
 msgid "Display Tree on the Right Side"
 msgstr "Ağacı Sağ Tarafta Göster"

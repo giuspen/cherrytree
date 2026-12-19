@@ -443,7 +443,7 @@ msgid "Greek"
 msgstr "Kreikka"
 
 msgid "Hindi India"
-msgstr "Hinti Intia"
+msgstr "Hindi (Intia)"
 
 msgid "Hungarian"
 msgstr "Unkari"
@@ -581,11 +581,11 @@ msgid ""
 "from the temporary directory. Note that in the case of application or system "
 "crash, the unencrypted document will remain in the temporary folder."
 msgstr ""
-"CT tallentaa asiakirjan suojattuun 7zip -pakettiin. Asiakirjaa "
-"tarkasteltaessa tai muokatessa CT purkaa suojatun paketin väliaikaiskansioon "
-"ja käyttää suojaamatonta kopiota. Suljettaessa suojaamaton kopio poistetaan "
-"väliaikaiskansiosta. Huomaa, että sovelluksen tai järjestelmän kaatuessa "
-"suojaamaton asiakirja jää väliaikaiskansioon."
+"CT tallentaa asiakirjan salattuun 7zip-arkistoon. Asiakirjaa tarkasteltaessa "
+"tai muokatessa CT purkaa salatun arkiston väliaikaiseen kansioon ja käyttää "
+"salaamatonta kopiota. Suljettaessa salaamaton kopio poistetaan väliaikaisesta "
+"kansiosta. Huomaa, että sovelluksen tai järjestelmän kaatuessa salaamaton "
+"asiakirja jää väliaikaiseen kansioon."
 
 msgid "Enter the New Password Twice"
 msgstr "Syötä uusi salasana kahdesti"
@@ -1153,7 +1153,7 @@ msgid "The Path %s does Not Exist"
 msgstr "Polkua %s ei ole olemassa"
 
 msgid "Open a Recent CherryTree Document"
-msgstr "Avaa viimeisimmät asiakirjat"
+msgstr "Avaa viimeisin CherryTree-asiakirja"
 
 msgid "_Hide"
 msgstr "_Piilota"
@@ -1218,7 +1218,7 @@ msgid "Temporary Files were Created and Opened with External Applications."
 msgstr "Väliaikaistiedostot luotiin ja avattiin ulkoisilla sovelluksilla."
 
 msgid "Quit the External Applications Before Quit CherryTree."
-msgstr "Lopeta ulkoinen sovellus ennen CherryTree:n lopettamista."
+msgstr "Sulje ulkoiset sovellukset ennen CherryTree-sovelluksen sulkemista."
 
 msgid "Did you Quit the External Applications?"
 msgstr "Lopetitko ulkoisen sovelluksen?"
@@ -1752,7 +1752,7 @@ msgid "Copy the Content of the Selected CodeBox"
 msgstr "Kopioi valitun koodilaatikon sisältö"
 
 msgid "_Delete CodeBox"
-msgstr "Poista koodilaatikko"
+msgstr "_Poista koodilaatikko"
 
 msgid "Delete the Selected CodeBox"
 msgstr "Poista koodilaatikko"
@@ -2037,7 +2037,7 @@ msgid "Add a Node having the same Parent of the Selected Node"
 msgstr "Lisää solmu, jolla on sama vanhempi kuin valitulla solmulla"
 
 msgid "Add _Subnode..."
-msgstr "Lisää ala_solmu"
+msgstr "Lisää ala_solmu..."
 
 msgid "Add a Child Node to the Selected Node"
 msgstr "Lisää jälkeläissolmu valittuun solmuun"
@@ -2124,7 +2124,7 @@ msgid "Copy Link to the Selected Node to Clipboard"
 msgstr "Kopioi linkki valittuun solmuun leikepöydälle"
 
 msgid "Children _Inherit Syntax"
-msgstr "Perilliset _perivät syntaksin"
+msgstr "Lapsisolmut _perivät syntaksin"
 
 msgid ""
 "Change the Selected Node's Children Syntax Highlighting to the Parent's "
@@ -2203,13 +2203,13 @@ msgid "Sort the Tree Descending"
 msgstr "Järjestä puu laskevasti"
 
 msgid "Sort Siblings A_scending"
-msgstr "Järjestä jälkeläiset no_usevasti"
+msgstr "Järjestä sisarussolmut _nousevasti"
 
 msgid "Sort all the Siblings of the Selected Node Ascending"
-msgstr "Järjestä kaikki valitun solmun jälkeläiset nousevasti"
+msgstr "Järjestä kaikki valitun solmun sisarussolmut nousevaan järjestykseen"
 
 msgid "Sort Siblings D_escending"
-msgstr "Järjestä jälkeläiset laskevasti"
+msgstr "Järjestä sisarussolmut _laskevasti"
 
 msgid "Sort all the Siblings of the Selected Node Descending"
 msgstr "Järjestä kaikki valitun solmun jälkeläiset laskevasti"
@@ -2263,7 +2263,7 @@ msgid "_Replace in Node Content..."
 msgstr "K_orvaa solmun sisällöstä"
 
 msgid "Replace into the Selected Node Content"
-msgstr "Korvaa valitun solmun sisältöön"
+msgstr "Korvaa valitun solmun sisällössä"
 
 msgid "Replace in _Multiple Nodes..."
 msgstr "Korvaa _useissa solmuissa"
@@ -2362,7 +2362,7 @@ msgid "Increase the Number of Last Visited Nodes on Node Name Header"
 msgstr "Lisää viimeksi vierailtujen solmujen lukumäärää solmun nimiotsikossa"
 
 msgid "L_ess Last Visited Nodes on Node Name Header"
-msgstr "Vähemmän viimeksi vi_erailtuita solmuja solmun nimiotsikossa"
+msgstr "_Näytä solmun nimiotsikossa vähemmän viimeksi vierailtuja solmuja"
 
 msgid "Decrease the Number of Last Visited Nodes on Node Name Header"
 msgstr "Vähennä viimeksi vierailtujen solmujen lukumäärää solmun nimiotsikossa"
@@ -2482,7 +2482,7 @@ msgid "From _RedNotebook HTML File"
 msgstr "_RedNotebook HTML -tiedostosta"
 
 msgid "Add Nodes of a RedNotebook HTML file to the Current Tree"
-msgstr "Lisää solmut RedNotebook HTML -kansiosta nykyiseen puuhun"
+msgstr "Lisää solmut RedNotebookin HTML-tiedostosta nykyiseen puuhun"
 
 msgid "From T_omboy Folder"
 msgstr "T_omboy -kansiosta"
@@ -2767,7 +2767,7 @@ msgid "Miscellaneous"
 msgstr "Sekalaiset"
 
 msgid "Monospace"
-msgstr "Tasavälinen"
+msgstr "Tasalevyinen"
 
 msgid "Code Font"
 msgstr "Koodin kirjasin"
@@ -2871,7 +2871,7 @@ msgid "The current associated action is '%s'"
 msgstr "Nykyinen liitetty toiminto on '%s'"
 
 msgid "Do you want to steal the shortcut?"
-msgstr "Haluatko vaihtaa pikanäppäintä?"
+msgstr "Haluatko ottaa pikanäppäimen käyttöön tässä?"
 
 msgid "Edit Keyboard Shortcut"
 msgstr "Muokkaa pikanäppäimiä"
@@ -3022,7 +3022,7 @@ msgid "Enable Markdown Auto Replacement (Experimental)"
 msgstr "Ota käyttöön automaattinen Markdown-korvaaja (kokeellinen)"
 
 msgid "Scale"
-msgstr "Asteikko"
+msgstr "Skaalaus"
 
 msgid "Text Color Foreground"
 msgstr "Tekstin väri"
@@ -3133,10 +3133,10 @@ msgid "Code"
 msgstr "Koodi"
 
 msgid "Style Schemes"
-msgstr "Tyyli luonnos"
+msgstr "Tyyliteemat"
 
 msgid "Text Foreground"
-msgstr "Teksti"
+msgstr "Tekstin etualan väri"
 
 msgid "Text Background"
 msgstr "Tekstin _tausta"
@@ -3157,7 +3157,7 @@ msgid "Line Numbers Background"
 msgstr "Rivinumeroiden tausta"
 
 msgid "Style Scheme Editor"
-msgstr "Tyyliluonnos-editori"
+msgstr "Tyyliteemaeditori"
 
 msgid "Set Dark Theme Icons"
 msgstr "Aseta tumman teeman ikonit"

@@ -89,8 +89,8 @@ msgid ""
 "A file '%s' already exists in '%s'.\n"
 "<b>Do you want to replace it?</b>"
 msgstr ""
-"'%s' фаил '%s ' ішінде бұрыннан бар.\n"
-"<b>Ауыстыру керек пе?</b>"
+"'%s' файлы '%s' ішінде бұрыннан бар.\n"
+"<b>Оны ауыстырғыңыз келе ме?</b>"
 
 msgid "PDF File"
 msgstr "PDF құжат "
@@ -113,7 +113,7 @@ msgid "This Change will have Effect Only After Restarting CherryTree."
 msgstr "Cherrytree қайта іске қосылғаннан кейін өзгерістер күшіне енеді."
 
 msgid "Replace in Current Node"
-msgstr "Алмастырыл тарал..."
+msgstr "Ағымдағы тармақта ауыстыру"
 
 msgid "Search in Current Node"
 msgstr "Табыл тарал..."
@@ -123,10 +123,7 @@ msgstr " сәйкестiктер"
 
 #, c-format
 msgid "<b>The pattern '%s' was not found</b>"
-msgstr ""
-"Құжатта іздеу аяқталды.\n"
-"\n"
-"Қажетті элемент <b>' %s '</b > табылмады"
+msgstr "<b>'%s' үлгісі табылмады</b>"
 
 msgid "Replace in Multiple Nodes"
 msgstr ""
@@ -151,7 +148,7 @@ msgid ": "
 msgstr ": "
 
 msgid "No Previous Text Format Was Performed During This Session."
-msgstr "Әлi де сiз мәтiннiң қалыптауы жүргiзiлдiңiз"
+msgstr "Бұл сеанс ішінде мәтін пішімі қолданылған жоқ."
 
 msgid "Link Name"
 msgstr "Сiлтеме үстемелену"
@@ -172,7 +169,7 @@ msgid "Checking for Newer Version..."
 msgstr "Жаңа болжамның қол жетiмдiлiгiн тексерiс..."
 
 msgid "Failed to Retrieve Latest Version Information - Try Again Later."
-msgstr "Серверге жауап бермейдi. Соңырақ көрiңiз."
+msgstr "Соңғы нұсқа туралы ақпаратты алу мүмкін болмады. Кейінірек қайталап көріңіз."
 
 msgid "A Newer Version Is Available!"
 msgstr "Жаңа болжам қол жететiн!"
@@ -270,10 +267,10 @@ msgid "Insert Anchor"
 msgstr "Зәкiр үстемелену"
 
 msgid "Edit Anchor"
-msgstr "Зәкiрдiң қасиетi"
+msgstr "Зәкірді өңдеу"
 
 msgid "Cannot Edit Embedded File in Read Only Node."
-msgstr "<b>\"Оқу ғана!\"</b> файлды мүмкiн емес редакциялау"
+msgstr "Тек оқуға арналған тармақтағы ендірілген файлды өңдеу мүмкін емес."
 
 msgid "Embedded File Automatically Updated:"
 msgstr "Файл автоматты түрде жаңартылған:"
@@ -302,10 +299,10 @@ msgid "This Feature is Not Available in Automatic Syntax Highlighting Nodes."
 msgstr "Мына функция автоматты синтаксисті бөлектеу түйіндерінде қол жетімді емес."
 
 msgid "No Table is Selected."
-msgstr "Мәтiн ерекшеленген емес"
+msgstr "Кесте таңдалмаған."
 
 msgid "No CodeBox is Selected."
-msgstr "Бұтақ таңдалған емес"
+msgstr "CodeBox таңдалмаған."
 
 msgid "The Source Tree Node is No Longer Available."
 msgstr "Ағаш бұтағы қол жетімді емес"
@@ -471,7 +468,7 @@ msgid "Dutch"
 msgstr "Голландиялық"
 
 msgid "Finnish"
-msgstr "Фин"
+msgstr "Фин тілі"
 
 msgid "French"
 msgstr "Француз"
@@ -673,9 +670,7 @@ msgstr "Кірістірілген терминалды пайдаланыңыз
 msgid ""
 "A Hierarchical Note Taking Application, featuring Rich Text and Syntax "
 "Highlighting"
-msgstr ""
-"Мәтiннiң қалыптауының мүмкiндiгiмен қойын кiтапша иерархиялық ағашқа ұқсас "
-"құрылым және синтаксистiң көмескi жарығымен"
+msgstr "Иерархиялық жазбаларға арналған, пішімделген мәтін мен синтаксисті ерекшелеу мүмкіндіктері бар қолданба"
 
 msgid ""
 "\n"
@@ -754,7 +749,7 @@ msgid "Image Size dpi"
 msgstr "Dpi сурет өлшемі"
 
 msgid "Tutorial"
-msgstr "Басшылық"
+msgstr "Оқулық"
 
 msgid "Reference"
 msgstr "Анықтама"
@@ -769,7 +764,7 @@ msgid "Image Properties"
 msgstr "Бейненiң қасиетi"
 
 msgid "Rotate Left"
-msgstr "Солға бұрылыңыз"
+msgstr "Солға бұру"
 
 msgid "Rotate Right"
 msgstr "Оңға бұрылыңыз"
@@ -858,13 +853,13 @@ msgid "Match Case"
 msgstr "Регистрдi ескерiлу"
 
 msgid "Regular Expression"
-msgstr "Жүйелi айтылу"
+msgstr "Тұрақты өрнек"
 
 msgid "Online Manual"
 msgstr "Ғаламторда мәлiмет"
 
 msgid "Accent Insensitive"
-msgstr "Жоюға сезімталдық"
+msgstr "Диакритикалық таңбаларды елемеу"
 
 msgid "Override Exclusions"
 msgstr "Ерекшеліктерді жою"
@@ -949,7 +944,7 @@ msgstr ""
 
 #, c-format
 msgid "Hide (Restore with '%s')"
-msgstr "Орау/Қалпына келу ('%s')"
+msgstr "Жасыру ('%s' пернесімен қалпына келтіру)"
 
 msgid "Node Name"
 msgstr "Есiм"
@@ -1006,7 +1001,7 @@ msgid "Error"
 msgstr "Қате"
 
 msgid "Select File"
-msgstr "Ашылу..."
+msgstr "Файлды таңдау..."
 
 msgid "Open"
 msgstr "Ашу"
@@ -1064,7 +1059,7 @@ msgid "Strikethrough"
 msgstr "Сызылып тасталғаны"
 
 msgid "Use Selected Color"
-msgstr "Тақырып"
+msgstr "Таңдалған түсті пайдалану"
 
 msgid "Use Selected Icon"
 msgstr "Белгiше тарал"
@@ -1094,7 +1089,7 @@ msgid "Unique Id"
 msgstr "Бірегей ID"
 
 msgid "Shared Nodes Group"
-msgstr "Бұтақтарды топтастыру"
+msgstr "Ортақ тармақтар тобы"
 
 msgid "Choose Existing Tag"
 msgstr "Тегтер"
@@ -1133,7 +1128,7 @@ msgid "Include Node Name"
 msgstr "Есiм бас тарал"
 
 msgid "Links Tree in Every Page"
-msgstr "Әр бетте сiлтемелердi ағаш"
+msgstr "Әр бетке сілтемелер ағашын қосу"
 
 msgid "New Node in New Page"
 msgstr "Жаңа беттен жаңа бұтағы"
@@ -1151,7 +1146,7 @@ msgid "Include Empty Parent Nodes"
 msgstr "Бос аталық тармақтарды қосу"
 
 msgid "Index"
-msgstr "Ұстау"
+msgstr "Индекс"
 
 msgid "Warning: One or More Images Were Reduced to Enter the Page!"
 msgstr "Ескерту: бiр немесе болған iстiң бiрнеше бейнелерi азайған"
@@ -1213,10 +1208,7 @@ msgid "_Quit"
 msgstr "Шығу"
 
 msgid "Hide the Window"
-msgstr ""
-"Орау...\n"
-"\n"
-"CherryTree мәлiмдемелердiң төңiректерiдегiн орау"
+msgstr "Терезені жасыру"
 
 msgid "Quit the Application"
 msgstr ""
@@ -1242,7 +1234,7 @@ msgstr "Ішкі тармақтар"
 msgid ""
 "No Previous Node Copy Was Performed During This Session or the Source Tree "
 "is No Longer Available."
-msgstr "Сіз бұтақты көшірмедіңіз немесе ағаш Қол жетімді емес"
+msgstr "Бұл сеанс ішінде тармақты көшіру орындалмады немесе бастапқы ағаш қолжетімді емес."
 
 msgid "Show Menubar:"
 msgstr "Мәзір жолағын көрсету:"
@@ -1267,10 +1259,7 @@ msgstr "Сақтық көшірмеден деректерді жүктеу мү
 
 #, c-format
 msgid "No node named '%s' found."
-msgstr ""
-"Құжатта іздеу аяқталды.\n"
-"\n"
-"Қажетті тармақ <b> '%s ' < / b> табылмады!"
+msgstr "'%s' атаулы тармақ табылмады."
 
 msgid "Temporary Files were Created and Opened with External Applications."
 msgstr "Жаратылған басқа қолданба ашылған уақытша файлдары қай."
@@ -1326,7 +1315,7 @@ msgid "_Edit"
 msgstr "Түзету"
 
 msgid "_Insert"
-msgstr "Қыстырма"
+msgstr "_Кірістіру"
 
 msgid "F_ormat"
 msgstr "Пiшiм"
@@ -1490,7 +1479,7 @@ msgid "Preferences"
 msgstr "Бағдарлама параметрлері"
 
 msgid "_Import Preferences..."
-msgstr "Теңшелiм қалпына келу..."
+msgstr "_Теңшелімдерді импорттау..."
 
 msgid "Import Preferences"
 msgstr "Резеретiк көшiрмеден теңшелiм СherryТree қалпына келу"
@@ -1696,7 +1685,7 @@ msgstr ""
 "алмасу буферiне қалыптаусыз"
 
 msgid "_Copy as Plain Text"
-msgstr "Мәтiндi көшiрiп алу"
+msgstr "_Пішімделмеген мәтін ретінде көшіру"
 
 msgid "Copy as Plain Text, Discard the Rich Text Formatting"
 msgstr ""
@@ -1830,7 +1819,7 @@ msgstr ""
 "Бағанды алмасу буферінен кестеге салыңыз"
 
 msgid "De_lete Column"
-msgstr "Бағана алыстап кету"
+msgstr "Бағанды жою"
 
 msgid "Delete the Selected Table Column"
 msgstr ""
@@ -2046,7 +2035,7 @@ msgstr ""
 "ұсталатын мәтiн құжатқа қыстырылады"
 
 msgid "Increase CodeBox Width"
-msgstr "Ендi үлкейту"
+msgstr "CodeBox енін үлкейту"
 
 msgid "Increase the Width of the CodeBox"
 msgstr ""
@@ -2058,10 +2047,7 @@ msgid "Decrease CodeBox Width"
 msgstr "Ендi азаю"
 
 msgid "Decrease the Width of the CodeBox"
-msgstr ""
-"Ендi азаю\n"
-"\n"
-"CodeBox ендi азаю"
+msgstr "CodeBox енін азайту"
 
 msgid "Increase CodeBox Height"
 msgstr "Биiктiктi үлкейту"
@@ -2466,10 +2452,7 @@ msgid "Add _Subnode..."
 msgstr "Жаңа еншiлес бұтақ"
 
 msgid "Add a Child Node to the Selected Node"
-msgstr ""
-"Жаңа еншiлес бұтақ\n"
-"\n"
-"Ата-анаға жаңа еншiлес бұтақ қосыл тарал"
+msgstr "Таңдалған тармаққа еншілес тармақ қосу"
 
 msgid "_Duplicate Node"
 msgstr "Бұтақты қайталау"
@@ -2616,7 +2599,7 @@ msgid "_Handle Bookmarks..."
 msgstr "Бетбелгiлермен басқару"
 
 msgid "Add to Boo_kmarks"
-msgstr "Бетбелгiде қосылу"
+msgstr "Бетбелгілерге _қосу"
 
 msgid "Add the Current Node to the Bookmarks List"
 msgstr ""
@@ -2716,10 +2699,7 @@ msgid "Sort Siblings A_scending"
 msgstr "Өсу бойымен тарал"
 
 msgid "Sort all the Siblings of the Selected Node Ascending"
-msgstr ""
-"Өсу бойымен тарал\n"
-"\n"
-"Өсуi бойымен таңдалған сұрыпталу тарал"
+msgstr "Таңдалған тармақтың барлық бауырлас тармақтарын өсу ретімен сұрыптау"
 
 msgid "Sort Siblings D_escending"
 msgstr "Кему бойымен тарал"
@@ -2746,10 +2726,7 @@ msgid "_Quick Node Selection..."
 msgstr "Жылдам іздеу..."
 
 msgid "Quick Node Selection"
-msgstr ""
-"Жылдам іздеу...\n"
-"\n"
-"Тармақтардағы мәтінді немесе басқа мазмұнды жылдам іздеу"
+msgstr "Түйінді жылдам таңдау"
 
 msgid "Find in _Nodes Names and Tags..."
 msgstr "Бұтақ атымен және тегтер"
@@ -2782,7 +2759,7 @@ msgstr ""
 "немесе басқа мазмұнды іздеу"
 
 msgid "Find _Again"
-msgstr "Келесi iзделу..."
+msgstr "_Қайта іздеу"
 
 msgid "Iterate the Last Find Operation"
 msgstr "Соңғы іздеу әрекетін қайталау"
@@ -2879,18 +2856,7 @@ msgid "Show/Hide Tool_bar"
 msgstr "Құрал-саймандар панелi"
 
 msgid "Toggle Show/Hide Toolbar"
-msgstr ""
-"Құрал-саймандар панелi\n"
-"\n"
-"Көрсету/Жасырыну құрал-саймандар панелi.\n"
-"\n"
-"Құралдар тақтасы жедел мүмкіндік береді\n"
-"мәзір пәрмендерін шақыру, нысандарын кірістіру\n"
-"мәтінді пішімдеңіз, ағашты өңдеңіз.\n"
-"Егер сіз тінтуір меңзерін қысқа уақытқа кешіктірсеңіз\n"
-"кез-келген батырманың үстінде сипаттама пайда болады.\n"
-"\n"
-"Сіз панелін оңай баптай аласыз құралдар, қолданба параметрлерінде"
+msgstr "Құралдар тақтасын көрсету/жасыру"
 
 msgid "Show/Hide _Statusbar"
 msgstr "Күй жолағы"
@@ -2943,19 +2909,13 @@ msgid "_Decrease Toolbar Icons Size"
 msgstr "Белгiшенi азаю..."
 
 msgid "Decrease the Size of the Toolbar Icons"
-msgstr ""
-"Белгiшенi азаю...\n"
-"\n"
-"Құрал - өлшемдi азаю белгiшелерiн панелiнiң саймандар"
+msgstr "Құралдар тақтасындағы белгішелер өлшемін кішірейту"
 
 msgid "More Last _Visited Nodes on Node Name Header"
 msgstr "Тақырыпқа қосу"
 
 msgid "Increase the Number of Last Visited Nodes on Node Name Header"
-msgstr ""
-"Тақырыпқа қосу\n"
-"\n"
-"Тақырыпқа соңғы кірген филиалдың аты бар батырманы қосыңыз"
+msgstr "Түйін атауының тақырыбында соңғы қаралған тармақтар санын көбейту"
 
 msgid "L_ess Last Visited Nodes on Node Name Header"
 msgstr "Тақырыптан жою"
@@ -2967,7 +2927,7 @@ msgstr ""
 "Тақырыпта соңғы кірген филиалдың аты бар түймені жойыңыз"
 
 msgid "Full Screen _On/Off"
-msgstr "Экран тарт"
+msgstr "_Толық экран режимін қосу/өшіру"
 
 msgid "Toggle Full Screen On/Off"
 msgstr ""
@@ -2976,13 +2936,10 @@ msgstr ""
 "Толық экранды қарау"
 
 msgid "_Always On Top On/Off"
-msgstr "Әрқашан жоғарыдан"
+msgstr "_Әрқашан үстінде болу: қосу/өшіру"
 
 msgid "Always On Top On/Off"
-msgstr ""
-"Әрқашан жоғарыдан\n"
-"\n"
-"CherryTree терезесін басқалардың үстіне бекітіңіз"
+msgstr "Әрқашан үстінде болу: қосу/өшіру"
 
 msgid "Disable Menubar i_n Titlebar"
 msgstr "Басты мәзір..."
@@ -3042,7 +2999,7 @@ msgstr ""
 "Мәтiндiк файлдан сыртқы деректерiн болып шығу"
 
 msgid "From _Folder of Plain Text Files"
-msgstr "Мәтiндiк файлдармен мұқабадан"
+msgstr "_Қарапайым мәтін файлдары бар бумадан"
 
 msgid "Add Nodes from a Folder of Plain Text Files to the Current Tree"
 msgstr ""
@@ -3087,7 +3044,7 @@ msgstr ""
 "Markdown мұқабадан сыртқы деректерi файлдармен болып шығу"
 
 msgid "From _Gnote Folder"
-msgstr "Gnote"
+msgstr "Gnote бумасынан"
 
 msgid "Add Nodes of a Gnote Folder to the Current Tree"
 msgstr ""
@@ -3096,7 +3053,7 @@ msgstr ""
 "Мұқаба Gnote сыртқы деректерiн болып шығу"
 
 msgid "From _KeepNote Folder"
-msgstr "KeepNote"
+msgstr "KeepNote бумасынан"
 
 msgid "Add Nodes of a KeepNote Folder to the Current Tree"
 msgstr ""
@@ -3162,10 +3119,7 @@ msgid "From _Zim Folder"
 msgstr "Zim"
 
 msgid "Add Nodes of a Zim Folder to the Current Tree"
-msgstr ""
-"Zim деректерiн импорт\n"
-"\n"
-"Мұқаба Zim сыртқы деректерiн болып шығу"
+msgstr "Zim бумасынан тармақтарды ағымдағы ағашқа қосу"
 
 msgid "Export"
 msgstr "Экспорт"
@@ -3253,7 +3207,7 @@ msgid "Donate to Support CherryTree"
 msgstr "CherryTree қолдауына қайырымдылық жасаңыз"
 
 msgid "Online _Manual"
-msgstr "Ғаламторда мәлiмет"
+msgstr "_Желідегі нұсқаулық"
 
 msgid "CherryTree's Online Manual"
 msgstr ""
@@ -3340,7 +3294,7 @@ msgstr ""
 "Алмасу буферiне файлды көшiрiп алу"
 
 msgid "_Delete Embedded File"
-msgstr "Файл алыстап кету"
+msgstr "_Ендірілген файлды жою"
 
 msgid "Delete the Selected Embedded File"
 msgstr ""
@@ -3445,7 +3399,7 @@ msgstr ""
 "Алмасу буферiне бейненi көшiрiп алу"
 
 msgid "_Delete Image"
-msgstr "Бейне алыстап кету"
+msgstr "_Суретті жою"
 
 msgid "Delete the Selected Image"
 msgstr ""
@@ -3647,13 +3601,11 @@ msgstr "Пернелер комбинациясын өзгерту"
 
 #, c-format
 msgid "The Keyboard Shortcut '%s' is already in use."
-msgstr ""
-" \n"
-"'%s' пайдаланып қойдылар пернелер комбинациясы!"
+msgstr "Пернелер тіркесімі '%s' әлдеқашан пайдаланылуда."
 
 #, c-format
 msgid "The current associated action is '%s'"
-msgstr "Осы тiркесiм <b>' %s '</b> iс-әрекеттi орындайды"
+msgstr "Ағымдағы байланысты әрекет: «%s»"
 
 msgid "Do you want to steal the shortcut?"
 msgstr "Пернелер комбинациясын қайта анықтайды ма?"
@@ -3671,10 +3623,10 @@ msgid "Create a Backup Copy Before Saving"
 msgstr "Резеретiк көшiрме құру"
 
 msgid "Number of Backups to Keep"
-msgstr "Резеретiк көшiрмелердiң саны"
+msgstr "Сақталатын резервтік көшірмелер саны"
 
 msgid "Custom Backup Directory"
-msgstr "Резеретiк көшiрмелер үшiн мұқаба"
+msgstr "Резервтік көшірмелер қалтасы"
 
 msgid "Select Folder..."
 msgstr "Қалтаны таңдау..."
@@ -3698,7 +3650,7 @@ msgid "Reload After External Update to CT* File"
 msgstr "Құжат өзгерiстен кейiн қайта жүктелу"
 
 msgid "Enable Debug Log"
-msgstr "Сайды пайдалансын-файл"
+msgstr "Жөндеу журналын қосу"
 
 msgid "Debug Log Directory"
 msgstr "Таңдау... "
@@ -3810,7 +3762,7 @@ msgid "Scale"
 msgstr "Өлшем"
 
 msgid "Text Color Foreground"
-msgstr "Мәтiн"
+msgstr "Мәтін түсі"
 
 msgid "Text Color Background"
 msgstr "Фон"
@@ -3855,7 +3807,7 @@ msgid "Insert Spaces Instead of Tabs"
 msgstr "Табуляция орынына бос орындар"
 
 msgid "Use Line Wrapping"
-msgstr "Жол ауыстырылу"
+msgstr "Жолдарды тасымалдауды қосу"
 
 msgid "Line Wrapping Indentation"
 msgstr "Жолдарды шегiнiс"
@@ -3918,7 +3870,7 @@ msgid "Code"
 msgstr "Код"
 
 msgid "Style Schemes"
-msgstr "Мәтiндiк редактор"
+msgstr "Стиль схемалары"
 
 msgid "Text Foreground"
 msgstr "Мәтiн"
@@ -3951,7 +3903,7 @@ msgid "Set Light Theme Icons"
 msgstr "Жарық белгішелері"
 
 msgid "Set Default Icons"
-msgstr "Әдетті белгішелер"
+msgstr "Әдепкі белгішелерді орнату"
 
 msgid "Icon Theme"
 msgstr "Тақырыбы"
@@ -3993,7 +3945,7 @@ msgid "Display Tree on the Right Side"
 msgstr "Ағаштың шолушысы оң жақтан"
 
 msgid "Move Focus to Text at Mouse Click"
-msgstr "Тышқанның айғайымен мәтiнге фокустi орын ауыстыру"
+msgstr "Тінтуірді шерткенде фокусты мәтінге ауыстыру"
 
 msgid "Expand Node at Mouse Click"
 msgstr "Тышқанның айғайымен бұтақты шашып тастау"

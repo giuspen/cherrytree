@@ -77,7 +77,7 @@ msgid ""
 "<b>Do you want to replace it?</b>"
 msgstr ""
 "Súbor '%s' už existuje v '%s'.\n"
-"<b>Chcete ho odstrániť?</b>"
+"<b>Chcete ho nahradiť?</b>"
 
 msgid "PDF File"
 msgstr "PDF súbor"
@@ -293,6 +293,7 @@ msgstr ""
 msgid "Are you sure to <b>Delete the node '%s'?</b>"
 msgstr "Určite chcete <b>odstrániť uzol '%s'?</b>"
 
+#, c-format
 msgid "Are you sure to <b>Delete %s selected nodes?</b>"
 msgstr "Naozaj chcete <b>odstrániť %s vybraných uzlov?</b>"
 
@@ -1264,13 +1265,13 @@ msgid "No bookmarks"
 msgstr "Žiadne záložky"
 
 msgid "_File"
-msgstr "Súbor"
+msgstr "_Súbor"
 
 msgid "_Edit"
 msgstr "Úpravy"
 
 msgid "_Insert"
-msgstr "Vložiť"
+msgstr "_Vložiť"
 
 msgid "F_ormat"
 msgstr "Formátovanie"
@@ -1309,7 +1310,7 @@ msgid "_Import"
 msgstr "Importovať"
 
 msgid "_Export"
-msgstr "Exportovať"
+msgstr "_Exportovať"
 
 msgid "_Preferences"
 msgstr "Preferencie"
@@ -1339,7 +1340,7 @@ msgid "_Find"
 msgstr "Nájsť"
 
 msgid "_Replace"
-msgstr "Nahradiť"
+msgstr "_Nahradiť"
 
 msgid "Ro_w"
 msgstr "Riadok"
@@ -1405,7 +1406,7 @@ msgid "Preferences"
 msgstr "Nastavenia"
 
 msgid "_Import Preferences..."
-msgstr "Importovať nastavenia..."
+msgstr "_Importovať nastavenia..."
 
 msgid "Import Preferences"
 msgstr "Importovať nastavenia"
@@ -1435,7 +1436,7 @@ msgid "Edit/Insert"
 msgstr "Upraviť/Vložiť"
 
 msgid "_Undo"
-msgstr "Späť"
+msgstr "_Späť"
 
 msgid "Undo Last Operation"
 msgstr "Zrušiť poslednú operáciu"
@@ -1534,7 +1535,7 @@ msgid "Cut as Plain Text, Discard the Rich Text Formatting"
 msgstr "Vystrihnúť ako obyčajný text, zrušiť formátovanie"
 
 msgid "_Copy as Plain Text"
-msgstr "Kopírovať ako obyčajný text"
+msgstr "_Kopírovať ako obyčajný text"
 
 msgid "Copy as Plain Text, Discard the Rich Text Formatting"
 msgstr "Kopírovať ako obyčajný text, zrušiť formátovanie"
@@ -1552,7 +1553,7 @@ msgid "Cut the Current Row/Selected Rows"
 msgstr "Vystrihnúť aktuálny riadok/vybrané riadky"
 
 msgid "C_opy Row"
-msgstr "Kopírovať riadok"
+msgstr "_Kopírovať riadok"
 
 msgid "Copy the Current Row/Selected Rows"
 msgstr "Kopírovať súčasný riadok/vybrané riadky"
@@ -1681,7 +1682,7 @@ msgid "Delete the Selected Table Row"
 msgstr "Vymazať vybraný riadok tabuľky"
 
 msgid "Move Row _Up"
-msgstr "Posunúť riadok nahor"
+msgstr "Posunúť riadok na_hor"
 
 msgid "Move the Selected Row Up"
 msgstr "Posunúť vybraný riadok nahor"
@@ -1822,7 +1823,7 @@ msgid "Change the Color of the Selected Text Background"
 msgstr "Zmeniť farbu pozadia vybraného textu"
 
 msgid "Toggle _Bold Property"
-msgstr "Tučné"
+msgstr "_Tučné"
 
 msgid "Toggle Bold Property of the Selected Text"
 msgstr "Formátovať vybraný text na \"tučné písmo\""
@@ -1906,13 +1907,13 @@ msgid "Toggle Monospace Property of the Selected Text"
 msgstr "Formátovať vybraný text na \"Monospace\""
 
 msgid "Set/Unset _Bulleted List"
-msgstr "Nastaviť/zrušiť zoznam s odrážkami"
+msgstr "Nastaviť/zrušiť zoznam s _odrážkami"
 
 msgid "Set/Unset the Current Paragraph/Selection as a Bulleted List"
 msgstr "Nastaviť/zrušiť súčasný odsek/výber ako zoznam s odrážkami"
 
 msgid "Set/Unset _Numbered List"
-msgstr "Nastaviť/zrušiť číslovaný zoznam"
+msgstr "Nastaviť/zrušiť čí_slovaný zoznam"
 
 msgid "Set/Unset the Current Paragraph/Selection as a Numbered List"
 msgstr "Nastaviť/zrušiť súčasný odsek/výber ako číslovaný zoznam"
@@ -2008,7 +2009,7 @@ msgid "_Execute Code All"
 msgstr "Spustiť všetok kód"
 
 msgid "Execute All Code in CodeBox or Node"
-msgstr "Spustiť všetok kód v kódovom poli, alebo uzly"
+msgstr "Spustiť všetok kód v kódovom poli alebo uzle"
 
 msgid "E_xecute Code Line or Selection"
 msgstr "Spustiť riadok kódu, alebo výber"
@@ -2134,7 +2135,7 @@ msgid "_Handle Bookmarks..."
 msgstr "Pracovať so záložkami..."
 
 msgid "Add to Boo_kmarks"
-msgstr "Pridať do záložiek"
+msgstr "Pridať do _záložiek"
 
 msgid "Add the Current Node to the Bookmarks List"
 msgstr "Pridať súčasný uzol do zoznamu záložiek"
@@ -2158,7 +2159,7 @@ msgid "Collapse All the Tree Nodes"
 msgstr "Zložiť všetky uzly stromu"
 
 msgid "Node _Up"
-msgstr "Posunúť uzol nahor"
+msgstr "Posunúť uzol na_hor"
 
 msgid "Move the Selected Node Up"
 msgstr "Posunúť vybraný uzol nahor"
@@ -2170,19 +2171,19 @@ msgid "Move the Selected Node Down"
 msgstr "Posunúť vybraný uzol nadol"
 
 msgid "Node _Left"
-msgstr "Pozunúť uzol vľavo"
+msgstr "Posunúť uzol vľ_avo"
 
 msgid "Move the Selected Node Left"
 msgstr "Pozunúť vybraný uzol vľavo"
 
 msgid "Node _Right"
-msgstr "Pozunúť uzol vpravo"
+msgstr "Posunúť uzol vpravo"
 
 msgid "Move the Selected Node Right"
 msgstr "Pozunúť vybraný uzol vpravo"
 
 msgid "Node Change _Parent..."
-msgstr "Zmeniť nadradený uzol..."
+msgstr "Zmeniť _nadradený uzol..."
 
 msgid "Change the Selected Node's Parent"
 msgstr "Zmeniť nadradený uzol vybraného uzla"
@@ -2245,7 +2246,7 @@ msgid "Find in Multiple Nodes"
 msgstr "Nájsť vo viacerých uzloch"
 
 msgid "Find _Again"
-msgstr "Znovu nájsť"
+msgstr "Znovu _nájsť"
 
 msgid "Iterate the Last Find Operation"
 msgstr "Iterácia operácie posledného vyhľadávania"
@@ -2287,7 +2288,7 @@ msgid "View"
 msgstr "Zobraziť"
 
 msgid "Show/Hide _Tree Explorer"
-msgstr "Ukázať/Skryť stromového priezkumníka"
+msgstr "Ukázať/Skryť _stromového priezkumníka"
 
 msgid "Toggle Show/Hide Tree"
 msgstr "Ukázať/Skryť strom"
@@ -2347,10 +2348,10 @@ msgid "Increase the Size of the Toolbar Icons"
 msgstr "Zväčšiť veľkosť ikon na paneli nástrojov"
 
 msgid "_Decrease Toolbar Icons Size"
-msgstr "Zmänšiť veľkosť ikon na paneli nástrojov"
+msgstr "Zmenšiť veľkosť ikon na paneli nástrojov"
 
 msgid "Decrease the Size of the Toolbar Icons"
-msgstr "Zmänšiť veľkosť ikon na paneli nástrojov"
+msgstr "Zmenšiť veľkosť ikon na paneli nástrojov"
 
 msgid "More Last _Visited Nodes on Node Name Header"
 msgstr "Viac naposledy navštívených uzlov v hlavičke názvu uzla"
@@ -2365,13 +2366,13 @@ msgid "Decrease the Number of Last Visited Nodes on Node Name Header"
 msgstr "Znížiť počet nedávno navštívených uzlov v hlavičke názvu uzla"
 
 msgid "Full Screen _On/Off"
-msgstr "Zapnúť/Vypnúť zobrazenie na celú obrazovku"
+msgstr "Zapnúť/Vypnúť zobrazenie na celú _obrazovku"
 
 msgid "Toggle Full Screen On/Off"
 msgstr "Prepnúť zapnutie/vypnutie zobrazenia na celú obrazovku"
 
 msgid "_Always On Top On/Off"
-msgstr "Zapnúť/Vypnúť \"Vždy na vrchu\""
+msgstr "Zapnúť/Vypnúť \"Vždy na _vrchu\""
 
 msgid "Always On Top On/Off"
 msgstr "Zapnúť/Vypnúť \"Vždy na vrchu\""
@@ -2416,7 +2417,7 @@ msgid "Add Node from a Plain Text File to the Current Tree"
 msgstr "Pridať uzly z textového súboru Indented List do aktuálneho stromu"
 
 msgid "From _Folder of Plain Text Files"
-msgstr "Z priečinka s textovými súbormi"
+msgstr "Z priečinka s _textovými súbormi"
 
 msgid "Add Nodes from a Folder of Plain Text Files to the Current Tree"
 msgstr "Pridať uzly z priečinka s textovými súbormi do aktuálneho stromu"
@@ -2428,7 +2429,7 @@ msgid "Add Node from an HTML File to the Current Tree"
 msgstr "Pridať uzly z HTML súboru do aktuálneho stromu"
 
 msgid "From _Folder of HTML Files"
-msgstr "Z priečinka s HTML súbormi"
+msgstr "Z priečinka s _HTML súbormi"
 
 msgid "Add Nodes from a Folder of HTML Files to the Current Tree"
 msgstr "Pridať uzly z priečinka s HTML súbormi do aktuálneho stromu"
@@ -2446,13 +2447,13 @@ msgid "Add Nodes from a Folder of Markdown Files to the Current Tree"
 msgstr "Pridať uzly z priečinka s Markdown súbormi do aktuálneho stromu"
 
 msgid "From _Gnote Folder"
-msgstr "Z Gnote priečinka"
+msgstr "Z _Gnote priečinka"
 
 msgid "Add Nodes of a Gnote Folder to the Current Tree"
 msgstr "Pridať uzly z priečinka Gnote do aktuálneho stromu"
 
 msgid "From _KeepNote Folder"
-msgstr "Z KeepNote priečinka"
+msgstr "Z _KeepNote priečinka"
 
 msgid "Add Nodes of a KeepNote Folder to the Current Tree"
 msgstr "Pridať uzly z priečinka KeepNote do aktuálneho stromu"
@@ -2560,7 +2561,7 @@ msgid "Donate to Support CherryTree"
 msgstr "Prispejte na podporu CherryTree"
 
 msgid "Online _Manual"
-msgstr "Online manuál"
+msgstr "Online _manuál"
 
 msgid "CherryTree's Online Manual"
 msgstr "CherryTree online manuál"
@@ -2611,13 +2612,13 @@ msgid "Cut the Selected Embedded File"
 msgstr "Vystrihnúť označený vložený súbor"
 
 msgid "_Copy Embedded File"
-msgstr "Kopírovať vložený súbor"
+msgstr "_Kopírovať vložený súbor"
 
 msgid "Copy the Selected Embedded File"
 msgstr "Kopírovať označený vložený súbor"
 
 msgid "_Delete Embedded File"
-msgstr "Odstrániť vložený súbor"
+msgstr "_Odstrániť vložený súbor"
 
 msgid "Delete the Selected Embedded File"
 msgstr "Odstrániť vybraný vložený súbor"
@@ -2650,7 +2651,7 @@ msgid "Cut the Selected LatexBox"
 msgstr "Vystrihnúť vybrané pole s kódom LaTeX"
 
 msgid "_Copy LatexBox"
-msgstr "Kopírovať pole s LaTeX-om"
+msgstr "_Kopírovať pole s LaTeX-om"
 
 msgid "Copy the Selected LatexBox"
 msgstr "Kopírovať vybrané pole s kódom LaTeX"
@@ -2686,7 +2687,7 @@ msgid "Copy the Selected Image"
 msgstr "Kopírovať vybraný obrázok"
 
 msgid "_Delete Image"
-msgstr "Odstrániť obrázok"
+msgstr "_Odstrániť obrázok"
 
 msgid "Delete the Selected Image"
 msgstr "Odstrániť vybraný obrázok"
@@ -2713,7 +2714,7 @@ msgid "Edit the Underlying Link"
 msgstr "Upraviť označený odkaz"
 
 msgid "C_ut Link"
-msgstr "Vystrihnúť odkaz"
+msgstr "_Vystrihnúť odkaz"
 
 msgid "Cut the Selected Link"
 msgstr "Vystrihnúť označený odkaz"
@@ -2755,7 +2756,7 @@ msgid "Links"
 msgstr "Odkazy"
 
 msgid "Toolbar"
-msgstr "Panej nástrojov"
+msgstr "Panel nástrojov"
 
 msgid "Keyboard Shortcuts"
 msgstr "Klávesové skratky"
@@ -2910,7 +2911,7 @@ msgid "Reload After External Update to CT* File"
 msgstr "Opätovne načítať po externej aktualizácii súboru CT*"
 
 msgid "Enable Debug Log"
-msgstr "Povoliť Debug záznam"
+msgstr "Povoliť záznam ladenia"
 
 msgid "Debug Log Directory"
 msgstr "Adresár Debug záznamov"
@@ -3020,7 +3021,7 @@ msgid "Enable Markdown Auto Replacement (Experimental)"
 msgstr "Povoliť automatické nahradenie Markdown (experimentálne)"
 
 msgid "Scale"
-msgstr "Stupnica"
+msgstr "Mierka"
 
 msgid "Text Color Foreground"
 msgstr "Farba písma"
@@ -3047,7 +3048,7 @@ msgid "Chars for Smart Double Quotes"
 msgstr "Znaky pre inteligentné dvojité úvodzovky"
 
 msgid "Chars for Smart Single Quotes"
-msgstr "Chars pre inteligentné jednoduché úvodzovky"
+msgstr "Znaky pre inteligentné jednoduché úvodzovky"
 
 msgid "Enable Smart Quotes Auto Replacement"
 msgstr "Povoliť automatickú výmenu inteligentných úvodzoviek"
@@ -3200,7 +3201,7 @@ msgid "Nodes Status at Startup"
 msgstr "Stav uzlov pri spustení"
 
 msgid "Tree Nodes Names Wrapping Width"
-msgstr "Najväčšia šírka názvu uzla pred zabelením"
+msgstr "Najväčšia šírka názvu uzla pred zalomením"
 
 msgid "Display Tree on the Right Side"
 msgstr "Zobraziť strom na pravej strane"

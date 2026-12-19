@@ -95,7 +95,7 @@ msgid "Your system does not support the System Tray"
 msgstr "Ditt system stödjer inte systemfältet"
 
 msgid "This Change will have Effect Only After Restarting CherryTree."
-msgstr "Denna ändring blir tillgängligt först efter omstart av CherryTree."
+msgstr "Denna ändring träder i kraft först efter omstart av CherryTree."
 
 msgid "Replace in Current Node"
 msgstr "Ersätt i aktuell post"
@@ -291,6 +291,7 @@ msgstr ""
 msgid "Are you sure to <b>Delete the node '%s'?</b>"
 msgstr "Vill du verkligen <b>ta bort posten \"%s\"?</b>"
 
+#, c-format
 msgid "Are you sure to <b>Delete %s selected nodes?</b>"
 msgstr "Vill du verkligen <b>ta bort %s markerade poster?</b>"
 
@@ -307,10 +308,12 @@ msgid "The new chosen parent is still the old parent!"
 msgstr "Ny överordnad är fortfarande den gamla!"
 
 msgid "The new parent can't be one of the nodes to move."
-msgstr "Den nya överordnade posten kan inte vara en av posterna som ska flyttas."
+msgstr ""
+"Den nya överordnade posten kan inte vara en av posterna som ska flyttas."
 
 msgid "The new parent can't be a descendant of a node to move."
-msgstr "Den nya överordnade posten kan inte vara underordnad en post som ska flyttas."
+msgstr ""
+"Den nya överordnade posten kan inte vara underordnad en post som ska flyttas."
 
 msgid "The new parent can't be the very node to move!"
 msgstr "Ny överordnad kan inte vara den post som flyttas!"
@@ -426,7 +429,7 @@ msgid "Dutch"
 msgstr "Nederländska"
 
 msgid "Finnish"
-msgstr "Slutför"
+msgstr "Finska"
 
 msgid "French"
 msgstr "Franska"
@@ -810,7 +813,7 @@ msgid "Match Case"
 msgstr "Skiftläge"
 
 msgid "Regular Expression"
-msgstr "Regular Expression"
+msgstr "Reguljärt uttryck"
 
 msgid "Online Manual"
 msgstr "Online-manual"
@@ -2112,7 +2115,7 @@ msgid "Copy Link to the Selected Node to Clipboard"
 msgstr "Kopiera länk markerad post, till urklipp"
 
 msgid "Children _Inherit Syntax"
-msgstr "_Ärv syntax"
+msgstr "Underposter _ärver syntax"
 
 msgid ""
 "Change the Selected Node's Children Syntax Highlighting to the Parent's "
@@ -2191,16 +2194,16 @@ msgid "Sort the Tree Descending"
 msgstr "Sortera trädet sjunkande"
 
 msgid "Sort Siblings A_scending"
-msgstr "Sortera underposter s_tigande"
+msgstr "Sortera poster med samma överordnade s_tigande"
 
 msgid "Sort all the Siblings of the Selected Node Ascending"
-msgstr "Sortera alla underposter till markerad post stigande"
+msgstr "Sortera alla poster med samma överordnade som den markerade posten stigande"
 
 msgid "Sort Siblings D_escending"
-msgstr "Sortera underposter s_junkande"
+msgstr "Sortera poster med samma överordnade s_junkande"
 
 msgid "Sort all the Siblings of the Selected Node Descending"
-msgstr "Sortera alla underposter till markerad post sjunkande"
+msgstr "Sortera alla poster med samma överordnade som den markerade posten sjunkande"
 
 msgid "De_lete Node"
 msgstr "T_a bort post"
@@ -2356,7 +2359,7 @@ msgid "Decrease the Number of Last Visited Nodes on Node Name Header"
 msgstr "Minska antalet senast besökta poster i postnamnhuvudet"
 
 msgid "Full Screen _On/Off"
-msgstr "Helskärmsläge på/av"
+msgstr "_Helskärmsläge på/av"
 
 msgid "Toggle Full Screen On/Off"
 msgstr "Helskärmsläge på/av"
@@ -2395,7 +2398,7 @@ msgid "Add Nodes of a CherryTree Folder to the Current Tree"
 msgstr "Lägg till poster från en CherryTree-mapp till aktuellt träd"
 
 msgid "From _Indented List File"
-msgstr "Från i_ndragen listfil-fil"
+msgstr "Från i_ndragen listfil"
 
 msgid "Add Nodes from an Indented List File to the Current Tree"
 msgstr "Lägg till poster från en indragen listfil till aktuellt träd"
@@ -2407,7 +2410,7 @@ msgid "Add Node from a Plain Text File to the Current Tree"
 msgstr "Lägg till en post från en oformaterad textfil till aktuellt träd"
 
 msgid "From _Folder of Plain Text Files"
-msgstr "Från _mapp med Plain Text-filer"
+msgstr "Från _mapp med oformaterade textfiler"
 
 msgid "Add Nodes from a Folder of Plain Text Files to the Current Tree"
 msgstr ""
@@ -2816,7 +2819,7 @@ msgid "Menus"
 msgstr "Menyer"
 
 msgid "Max Search Results per Page"
-msgstr "Max anta sökträffar per sida"
+msgstr "Max antal sökträffar per sida"
 
 msgid "Save Search/Replace History Between Sessions"
 msgstr "Spara sök/ersätt-historik mellan sessioner"
@@ -2853,7 +2856,7 @@ msgstr "Ändra markerat"
 
 #, c-format
 msgid "The Keyboard Shortcut '%s' is already in use."
-msgstr "Tangenbordsgenvägen \"%s\" används redan."
+msgstr "Tangentbordsgenvägen \"%s\" används redan."
 
 #, c-format
 msgid "The current associated action is '%s'"

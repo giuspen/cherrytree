@@ -1102,7 +1102,7 @@ msgid "Include Node Name"
 msgstr "Knotennamen einschließen"
 
 msgid "Links Tree in Every Page"
-msgstr "Baumstruktur auf jeder Seite verknüpfen"
+msgstr "Verknüpfungsbaum auf jeder Seite"
 
 msgid "New Node in New Page"
 msgstr "Neuer Knoten auf neuer Seite"
@@ -1438,10 +1438,10 @@ msgid "Tree In_fo"
 msgstr "Baum-_Info"
 
 msgid "_Document Path to Clipboard"
-msgstr "_Verknüpfung zum ausgewählten Knoten in die Zwischenablage"
+msgstr "_Dokumentenpfad in die Zwischenablage"
 
 msgid "Copy Document Path to Clipboard"
-msgstr "Verknüpfung zum ausgewählten Knoten in die Zwischenablage kopieren"
+msgstr "Dokumentenpfad in die Zwischenablage kopieren"
 
 msgid "E_xit CherryTree"
 msgstr "CherryTree _beenden"
@@ -2640,13 +2640,13 @@ msgid "Cut the Selected Embedded File"
 msgstr "Ausgewählte eingebettete Datei ausschneiden"
 
 msgid "_Copy Embedded File"
-msgstr "Eingebettete Datei kopieren"
+msgstr "Eingebettete Datei _kopieren"
 
 msgid "Copy the Selected Embedded File"
 msgstr "Ausgewählte eingebettete Datei kopieren"
 
 msgid "_Delete Embedded File"
-msgstr "Eingebettete Datei löschen"
+msgstr "Eingebettete Datei _löschen"
 
 msgid "Delete the Selected Embedded File"
 msgstr "Ausgewählte eingebettete Datei löschen"
@@ -2715,7 +2715,7 @@ msgid "Copy the Selected Image"
 msgstr "Ausgewähltes Bild kopieren"
 
 msgid "_Delete Image"
-msgstr "Bild löschen"
+msgstr "Bild _löschen"
 
 msgid "Delete the Selected Image"
 msgstr "Ausgewähltes Bild löschen"
@@ -3052,7 +3052,7 @@ msgid "Enable Markdown Auto Replacement (Experimental)"
 msgstr "Markdown-Autoersetzung (experimentell)"
 
 msgid "Scale"
-msgstr "Skalieren"
+msgstr "Größe"
 
 msgid "Text Color Foreground"
 msgstr "Text-Vordergrundfarbe"
@@ -3124,7 +3124,7 @@ msgid "Text Margin: Left"
 msgstr "Textrand links"
 
 msgid "Right"
-msgstr "Rechts"
+msgstr "Rechter Rand"
 
 msgid "Vertical Space Around Lines"
 msgstr "Zeilenabstand"

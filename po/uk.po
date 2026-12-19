@@ -292,6 +292,7 @@ msgstr ""
 msgid "Are you sure to <b>Delete the node '%s'?</b>"
 msgstr "Ви впевнені, що хочете <b>видалити гілку '%s'?</b>"
 
+#, c-format
 msgid "Are you sure to <b>Delete %s selected nodes?</b>"
 msgstr "Ви впевнені, що хочете <b>видалити %s вибраних гілок?</b>"
 
@@ -311,7 +312,8 @@ msgid "The new parent can't be one of the nodes to move."
 msgstr "Нова батьківська гілка не може бути однією з гілок, що переміщуються."
 
 msgid "The new parent can't be a descendant of a node to move."
-msgstr "Нова батьківська гілка не може бути дочірньою для гілки, що переміщується."
+msgstr ""
+"Нова батьківська гілка не може бути дочірньою для гілки, що переміщується."
 
 msgid "The new parent can't be the very node to move!"
 msgstr "Нову батьківську гілку неможливо пересунути!"
@@ -373,7 +375,7 @@ msgid "Overwrite if export path already exists"
 msgstr "Перезаписати, якщо файл існує"
 
 msgid "Export to a single file (for HTML or TXT)"
-msgstr "Экспорт в файл (HTML або TXT)"
+msgstr "Експорт до одного файлу (для HTML або TXT)"
 
 msgid "Password to open document"
 msgstr "Пароль від документа"
@@ -703,7 +705,7 @@ msgid "Number of Anchors"
 msgstr "Кількість якорів"
 
 msgid "Number of Shared Nodes / Groups"
-msgstr "Кількість спільних гілок / групи"
+msgstr "Кількість спільних гілок / груп"
 
 msgid "Latex Text"
 msgstr "LaTeX текст"
@@ -780,7 +782,7 @@ msgid "Columns"
 msgstr "Стовпці"
 
 msgid "Default Width"
-msgstr "Ширина по-замовчуванню"
+msgstr "Ширина за замовчуванням"
 
 msgid "Table Size"
 msgstr "Розмір таблиці"
@@ -964,7 +966,7 @@ msgid "Error"
 msgstr "Помилка"
 
 msgid "Select File"
-msgstr "Зберегти файл"
+msgstr "Вибрати файл"
 
 msgid "Open"
 msgstr "Відкрити"
@@ -991,7 +993,7 @@ msgid "To Node"
 msgstr "Гілка"
 
 msgid "Anchor Name (optional)"
-msgstr "Назва якоря (по бажанню)"
+msgstr "Назва якоря (за бажанням)"
 
 msgid "There are No Anchors in the Selected Node."
 msgstr "В виділеній гілці немає якорів."
@@ -1127,7 +1129,7 @@ msgstr ""
 "\\input/\\include"
 
 msgid "Could not access the executables 'latex' and 'dvipng'"
-msgstr "Не вдалося отримати доступ до виконувані файли 'latex' і 'dvipng'"
+msgstr "Не вдалося отримати доступ до виконуваних файлів 'latex' і 'dvipng'"
 
 msgid "For example, on Ubuntu the packages to install are:"
 msgstr "Наприклад, в Ubuntu пакети для встановлення:"
@@ -1199,7 +1201,7 @@ msgid ""
 "Error Parsing the CherryTree Path:\n"
 "\"%s\""
 msgstr ""
-"Помилка відкриття шляху CherryTree:\n"
+"Помилка розбору шляху CherryTree:\n"
 "\"%s\""
 
 msgid "Do you want to Open the Last Backup?"
@@ -1210,16 +1212,17 @@ msgstr "Не вдалося завантажити дані з резервно�
 
 #, c-format
 msgid "No node named '%s' found."
-msgstr "Гілка з назвою '%s' не знайдено."
+msgstr "Не знайдено гілку з назвою '%s'."
 
 msgid "Temporary Files were Created and Opened with External Applications."
-msgstr "Тимчасові файли були створені й відкриті за допомогою зовнішніх програм."
+msgstr ""
+"Тимчасові файли були створені й відкриті за допомогою зовнішніх програм."
 
 msgid "Quit the External Applications Before Quit CherryTree."
-msgstr "Завершити зовнішню програму перед виходом з CherryTree."
+msgstr "Завершити зовнішні програми перед виходом з CherryTree."
 
 msgid "Did you Quit the External Applications?"
-msgstr "Ви завершили зовнішню програму?"
+msgstr "Ви завершили роботу зовнішніх програм?"
 
 #, c-format
 msgid "Cannot Save: \"%s\" is Read-Only"
@@ -1599,7 +1602,7 @@ msgid "_Add Column"
 msgstr "Додати стовпець"
 
 msgid "Add a Table Column"
-msgstr "Додати рядок таблиці"
+msgstr "Додати стовпець таблиці"
 
 msgid "Cu_t Column"
 msgstr "Вирізати стовпець"
@@ -1968,7 +1971,7 @@ msgid "Collapse TOC Headers"
 msgstr "Згорнути таблицю змісту заголовку"
 
 msgid "Tools"
-msgstr "Панель інструментів"
+msgstr "Інструменти"
 
 msgid "Enable/Disable _Spell Check"
 msgstr "Ввімкнути/Вимкнути перевірку орфографії"
@@ -2203,7 +2206,7 @@ msgid "Sort Siblings A_scending"
 msgstr "Елементи в порядку зростання"
 
 msgid "Sort all the Siblings of the Selected Node Ascending"
-msgstr "Сортувати елементи в порядку зростання"
+msgstr "Сортувати всі гілки на одному рівні з вибраною за зростанням"
 
 msgid "Sort Siblings D_escending"
 msgstr "Елементи в порядку спадання"
@@ -2221,10 +2224,10 @@ msgid "Find/Replace"
 msgstr "Пошук/Заміна"
 
 msgid "_Quick Node Selection..."
-msgstr "Швидкий вибір гілку..."
+msgstr "Швидкий вибір гілки..."
 
 msgid "Quick Node Selection"
-msgstr "Швидкий вибір гілку"
+msgstr "Швидкий вибір гілки"
 
 msgid "Find in _Nodes Names and Tags..."
 msgstr "Пошук по всіх гілках та тегах..."
@@ -2314,7 +2317,7 @@ msgid "Show/Hide Tool_bar"
 msgstr "Показати / Сховати дерево панель інструментів"
 
 msgid "Toggle Show/Hide Toolbar"
-msgstr "Показати / Сховати дерево панель інструментів"
+msgstr "Показати / Сховати панель інструментів"
 
 msgid "Show/Hide _Statusbar"
 msgstr "Показати / Сховати панель інструментів"
@@ -2356,10 +2359,10 @@ msgid "More Last _Visited Nodes on Node Name Header"
 msgstr "Більше останніх відвіданих гілок у гілки заголовку"
 
 msgid "Increase the Number of Last Visited Nodes on Node Name Header"
-msgstr "Збільшити кількість останніх відвіданих гілок у гілки заголовку"
+msgstr "Збільшити кількість останніх відвіданих гілок у заголовку назви гілки"
 
 msgid "L_ess Last Visited Nodes on Node Name Header"
-msgstr "Менше останніх відвіданих гілок у гілки заголовку"
+msgstr "М_енше останніх відвіданих гілок у заголовку назви гілки"
 
 msgid "Decrease the Number of Last Visited Nodes on Node Name Header"
 msgstr "Зменшити кількість останніх відвіданих гілок у гілки заголовку"
@@ -2491,7 +2494,7 @@ msgid "From T_reepad Lite File"
 msgstr "З T_reepad"
 
 msgid "Add Nodes of a Treepad Lite File to the Current Tree"
-msgstr "Імпортувати з файлу Treepad в існуюче дерево"
+msgstr "Додати гілки з файлу Treepad Lite до поточного дерева"
 
 msgid "From _Zim Folder"
 msgstr "З Zim"
@@ -2599,7 +2602,7 @@ msgid "Edit the Underlying Anchor"
 msgstr "Редагувати якір"
 
 msgid "Copy Anchor Link"
-msgstr "Копіювати посилання якора"
+msgstr "Копіювати посилання якоря"
 
 msgid "Copy Link to the Underlying Anchor to Clipboard"
 msgstr "Скопіювати посилання на якір у буфер обміну"
@@ -2871,10 +2874,10 @@ msgid "Do you want to steal the shortcut?"
 msgstr "Ви хочете перепризначити клавішу?"
 
 msgid "Edit Keyboard Shortcut"
-msgstr "Редагувати клавіші"
+msgstr "Редагувати комбінацію клавіш"
 
 msgid "No Keyboard Shortcut"
-msgstr "Немає клавіші"
+msgstr "Комбінацію клавіш не призначено"
 
 msgid "Autosave on Quit"
 msgstr "Збереження при закритті"
@@ -3016,10 +3019,10 @@ msgid "At Triple Click Select the Whole Paragraph"
 msgstr "Потрійне натискання виділяє параграф"
 
 msgid "Enable Markdown Auto Replacement (Experimental)"
-msgstr "Ввімкнути автозаміну Markdown (Експерементально)"
+msgstr "Ввімкнути автозаміну Markdown (Експериментально)"
 
 msgid "Scale"
-msgstr "Масштабування"
+msgstr "Розмір"
 
 msgid "Text Color Foreground"
 msgstr "Колір тексту"
@@ -3091,7 +3094,7 @@ msgid "Text Margin: Left"
 msgstr "Текстове поле: Вліво"
 
 msgid "Right"
-msgstr "Вправо"
+msgstr "Праворуч"
 
 msgid "Vertical Space Around Lines"
 msgstr "Вертикальний відступ"
@@ -3154,7 +3157,7 @@ msgid "Line Numbers Background"
 msgstr "Колір фону нумерації рядків"
 
 msgid "Style Scheme Editor"
-msgstr "Редактор схема кольорів"
+msgstr "Редактор схеми кольорів"
 
 msgid "Set Dark Theme Icons"
 msgstr "Темна тема іконок"

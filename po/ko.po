@@ -126,7 +126,7 @@ msgid ": "
 msgstr ": "
 
 msgid "No Previous Text Format Was Performed During This Session."
-msgstr "아직이 세션에서 실행 된 서식은 없습니다."
+msgstr "이 세션에서는 아직 텍스트 서식이 적용되지 않았습니다."
 
 msgid "Link Name"
 msgstr "링크 이름"
@@ -260,7 +260,7 @@ msgid "This Feature is Not Available in Automatic Syntax Highlighting Nodes."
 msgstr "이 기능은 자동 구문 강조 노트에서는 사용할 수 없습니다."
 
 msgid "No Table is Selected."
-msgstr "텍스트가 선택되어 있지 않습니다."
+msgstr "표가 선택되어 있지 않습니다."
 
 msgid "No CodeBox is Selected."
 msgstr "코드 상자가 선택되어 있지 않습니다."
@@ -626,8 +626,7 @@ msgid ""
 "A Hierarchical Note Taking Application, featuring Rich Text and Syntax "
 "Highlighting"
 msgstr ""
-"A Hierarchical Note Taking Application, featuring Rich Text and Syntax "
-"Highlighting"
+"서식 있는 텍스트와 구문 강조를 지원하는 계층형 노트 작성 애플리케이션"
 
 msgid ""
 "\n"
@@ -2189,7 +2188,7 @@ msgid "Sort Siblings A_scending"
 msgstr "노트 오름차순으로 정렬(_S)"
 
 msgid "Sort all the Siblings of the Selected Node Ascending"
-msgstr "선텍된 노트와 같은 라인의 노트들을 오름차순으로 정렬"
+msgstr "선택한 노트의 모든 형제 노트를 오름차순으로 정렬"
 
 msgid "Sort Siblings D_escending"
 msgstr "노트 내림차순으로 정렬(_E)"

@@ -59,7 +59,7 @@ msgid ""
 "The file/folder in use cannot be overwritten!\n"
 "Please use a different name or location."
 msgstr ""
-"Файл/Папка в употреба не може  да се презаписва! \n"
+"Файл/Папка в употреба не може да се презаписва!\n"
 "Моля, използвайте различно име или място."
 
 #, c-format
@@ -85,7 +85,7 @@ msgid "Plain Text Document"
 msgstr "Текстов документ"
 
 msgid "Preferences File"
-msgstr "Файлови настроики"
+msgstr "Файл с настройки"
 
 msgid "Has the System Tray appeared on the panel?"
 msgstr "Появи ли се системният панел?"
@@ -107,7 +107,7 @@ msgstr "Съвпадения"
 
 #, c-format
 msgid "<b>The pattern '%s' was not found</b>"
-msgstr "Шаблонът  '%s ' не е намерен"
+msgstr "<b>Шаблонът '%s' не е намерен</b>"
 
 msgid "Replace in Multiple Nodes"
 msgstr "Замяна във множество клони"
@@ -426,7 +426,7 @@ msgid "Dutch"
 msgstr "Холандски"
 
 msgid "Finnish"
-msgstr "Финландски"
+msgstr "Фински"
 
 msgid "French"
 msgstr "Френски"
@@ -576,11 +576,11 @@ msgid ""
 "from the temporary directory. Note that in the case of application or system "
 "crash, the unencrypted document will remain in the temporary folder."
 msgstr ""
-"CT съхранява документа в шифрован  7zip-архив. По време на отваряне или "
-"редактиране CT извлича от шифрования архив във временна папка и работи с "
-"него като с обикновен архви. След затваряне на файла, нешифрованото копие на "
-"документа се изтрива от временната папка. Забележете, че в случай на  "
-"системен срив нешифрования документ може да остане във временната папка."
+"CT съхранява документа в шифрован 7zip архив. При преглед или редактиране CT "
+"извлича съдържанието на шифрования архив във временна папка и работи с "
+"нешифрованото копие. При затваряне нешифрованото копие се изтрива от "
+"временната папка. Имайте предвид, че при срив на приложението или системата "
+"нешифрованият документ ще остане във временната папка."
 
 msgid "Enter the New Password Twice"
 msgstr "Въведете паролата си два пъти"
@@ -628,8 +628,7 @@ msgid ""
 "A Hierarchical Note Taking Application, featuring Rich Text and Syntax "
 "Highlighting"
 msgstr ""
-"Бележник с йерархична структура с възможност за формат на текста и "
-"осветяване на синтаксиса"
+"Йерархичен бележник с форматиран текст и осветяване на синтаксиса"
 
 msgid ""
 "\n"
@@ -741,7 +740,7 @@ msgstr "Завъртане надясно"
 msgid ""
 "In order to crop the image, select the area with the mouse before clicking OK"
 msgstr ""
-"За да изрежете изображението, изберете област с мишката преди дащракнете ОК"
+"За да изрежете изображението, изберете област с мишката, преди да щракнете ОК"
 
 msgid "Flip Horizontally"
 msgstr "Хоризонтално обръщане"
@@ -828,7 +827,7 @@ msgid "Online Manual"
 msgstr "Онлайн ръководство"
 
 msgid "Accent Insensitive"
-msgstr "Нечувствителен към акцента"
+msgstr "Без чувствителност към диакритичните знаци"
 
 msgid "Override Exclusions"
 msgstr "Замяна на изключенията"
@@ -1209,7 +1208,7 @@ msgid ""
 "Error Parsing the CherryTree Path:\n"
 "\"%s\""
 msgstr ""
-"Грешка при анализ на CherryTree файл:\n"
+"Грешка при анализиране на пътя на CherryTree:\n"
 "\"%s\""
 
 msgid "Do you want to Open the Last Backup?"
@@ -1226,10 +1225,10 @@ msgid "Temporary Files were Created and Opened with External Applications."
 msgstr "Временни файлове бяха създадени и отворени с външни приложения."
 
 msgid "Quit the External Applications Before Quit CherryTree."
-msgstr "Затворете външно приложение, преди да излезете от CherryTree."
+msgstr "Затворете външните приложения, преди да излезете от CherryTree."
 
 msgid "Did you Quit the External Applications?"
-msgstr "Затворихте ли външното приложение?"
+msgstr "Затворихте ли външните приложения?"
 
 #, c-format
 msgid "Cannot Save: \"%s\" is Read-Only"
@@ -1270,19 +1269,19 @@ msgid "No bookmarks"
 msgstr "Няма отметки"
 
 msgid "_File"
-msgstr "Файл"
+msgstr "_Файл"
 
 msgid "_Edit"
-msgstr "Редактиране"
+msgstr "_Редактиране"
 
 msgid "_Insert"
-msgstr "Вмъкване"
+msgstr "_Вмъкване"
 
 msgid "F_ormat"
 msgstr "Форматиране"
 
 msgid "_Tree"
-msgstr "Дърво"
+msgstr "_Дърво"
 
 msgid "Too_ls"
 msgstr "Инструменти"
@@ -1315,7 +1314,7 @@ msgid "_Import"
 msgstr "Импорт"
 
 msgid "_Export"
-msgstr "Експорт"
+msgstr "_Експорт"
 
 msgid "_Preferences"
 msgstr "Предпочитания(настройки)"
@@ -1345,7 +1344,7 @@ msgid "_Find"
 msgstr "Намери"
 
 msgid "_Replace"
-msgstr "Заместване"
+msgstr "_Заместване"
 
 msgid "Ro_w"
 msgstr "Редове"
@@ -1441,7 +1440,7 @@ msgid "Edit/Insert"
 msgstr "Редакция/Вмъкване"
 
 msgid "_Undo"
-msgstr "Отмяна"
+msgstr "_Отмяна"
 
 msgid "Undo Last Operation"
 msgstr "Отмяна на последното действие"
@@ -1519,7 +1518,7 @@ msgid "_Lower Case of Selection/Word"
 msgstr "малки букви на селекция/дума"
 
 msgid "Lower the Case of the Selection/the Underlying Word"
-msgstr "Избран текст с малки букви"
+msgstr "Преобразуване в малки букви на избрания текст/думата под курсора"
 
 msgid "_Upper Case of Selection/Word"
 msgstr "Главни букви на селекция/дума"
@@ -1540,7 +1539,7 @@ msgid "Cut as Plain Text, Discard the Rich Text Formatting"
 msgstr "Изрязване като текст, игнорирайки форматирането"
 
 msgid "_Copy as Plain Text"
-msgstr "Копирай като обикновен текст"
+msgstr "Копирай като _обикновен текст"
 
 msgid "Copy as Plain Text, Discard the Rich Text Formatting"
 msgstr "Копирай като текст, игнорирай форматирането"
@@ -1558,10 +1557,10 @@ msgid "Cut the Current Row/Selected Rows"
 msgstr "Изрязване на текущия ред/избраните редове"
 
 msgid "C_opy Row"
-msgstr "Копиране на ред"
+msgstr "Копиране на _ред"
 
 msgid "Copy the Current Row/Selected Rows"
-msgstr "Копиране на избран/и ред/ове"
+msgstr "Копиране на текущия ред/избраните редове"
 
 msgid "De_lete Row"
 msgstr "Изтриване на реда"
@@ -1660,7 +1659,7 @@ msgid "Decrease the Width of the Column"
 msgstr "Намали ширината на колоната"
 
 msgid "_Add Row"
-msgstr "Добави ред"
+msgstr "_Добави ред"
 
 msgid "Add a Table Row"
 msgstr "Добави табличен ред"
@@ -1681,13 +1680,13 @@ msgid "_Paste Row"
 msgstr "_Постави ред"
 
 msgid "Paste a Table Row"
-msgstr "Вмъкване на ред"
+msgstr "Поставяне на ред от таблица"
 
 msgid "Delete the Selected Table Row"
 msgstr "Изтриване на избрания ред"
 
 msgid "Move Row _Up"
-msgstr "Преместване на реда нагоре"
+msgstr "Преместване на реда _нагоре"
 
 msgid "Move the Selected Row Up"
 msgstr "Преместване на избрания ред нагоре"
@@ -1699,7 +1698,7 @@ msgid "Move the Selected Row Down"
 msgstr "Преместване на избрания ред надолу"
 
 msgid "Sort Rows De_scending"
-msgstr "Сортиране на редовете по низходящ ред"
+msgstr "Сортиране на редовете в низходящ _ред"
 
 msgid "Sort all the Rows Descending"
 msgstr "Сортирай всички редове по низходящ ред"
@@ -1828,7 +1827,7 @@ msgid "Change the Color of the Selected Text Background"
 msgstr "Прмяна на цвета на фона на избрания текст"
 
 msgid "Toggle _Bold Property"
-msgstr "Удебелен"
+msgstr "_Удебелен"
 
 msgid "Toggle Bold Property of the Selected Text"
 msgstr "Удебели избрания текст"
@@ -1909,16 +1908,16 @@ msgid "Toggle _Monospace Property"
 msgstr "Шрифт Monospace"
 
 msgid "Toggle Monospace Property of the Selected Text"
-msgstr "Приложи Monospace шрифт към избрания текст"
+msgstr "Превключване на равноширинния шрифт на избрания текст"
 
 msgid "Set/Unset _Bulleted List"
-msgstr "Списък с водещи символи"
+msgstr "_Списък с водещи символи"
 
 msgid "Set/Unset the Current Paragraph/Selection as a Bulleted List"
 msgstr "Влючване / Изключване на списъка с водещи символи"
 
 msgid "Set/Unset _Numbered List"
-msgstr "Номериран списък"
+msgstr "_Номериран списък"
 
 msgid "Set/Unset the Current Paragraph/Selection as a Numbered List"
 msgstr "Влючване / Изключване на номерирания списък"
@@ -1978,7 +1977,7 @@ msgid "Collapse TOC Headers"
 msgstr "Свий  заглавките на съдържанието"
 
 msgid "Tools"
-msgstr "Панел с инструменти"
+msgstr "Инструменти"
 
 msgid "Enable/Disable _Spell Check"
 msgstr "Включване / изключване на проверката на правописа"
@@ -1987,7 +1986,7 @@ msgid "Toggle Enable/Disable Spell Check"
 msgstr "Включване/Изключване проверка на правописа"
 
 msgid "Enable/Disable _VIM Mode"
-msgstr "Включване / изключване на  _VIM  режим"
+msgstr "Включване/изключване на режим _VIM"
 
 msgid "Toggle Enable/Disable VIM Mode"
 msgstr "Превключване Вкл/Изкл VIM режим"
@@ -1999,7 +1998,7 @@ msgid "Strip Trailing Spaces"
 msgstr "Махни интервалите в края на редовете"
 
 msgid "_Replace Tabs with Spaces"
-msgstr "Замени табулации с интервали"
+msgstr "Замени _табулациите с интервали"
 
 msgid "Replace Tabs with Spaces"
 msgstr "Замени табулации с интервали"
@@ -2044,7 +2043,7 @@ msgid "Add a Node having the same Parent of the Selected Node"
 msgstr "Добави клон имащ същия родител на избрания клон"
 
 msgid "Add _Subnode..."
-msgstr "Добави дъщерен клон..."
+msgstr "Добави _дъщерен клон..."
 
 msgid "Add a Child Node to the Selected Node"
 msgstr "Добави дъщерен клон към избрания клон"
@@ -2071,7 +2070,7 @@ msgid "Copy Node and S_ubnodes"
 msgstr "Дублирай клона, заедно с дъщерните клони"
 
 msgid "Copy the Selected Node and the Subnodes"
-msgstr "Дублирай избрания клон, заедно с дъщерните клони"
+msgstr "Копиране на избрания клон и дъщерните клони"
 
 msgid "_Paste Node and Subnodes"
 msgstr "Постави клона, заедно с дъщерните клони"
@@ -2129,7 +2128,7 @@ msgid "Copy Link to the Selected Node to Clipboard"
 msgstr "Копирай връзка към избрания клон в клипборда"
 
 msgid "Children _Inherit Syntax"
-msgstr "Наследи синтаксис"
+msgstr "Дъщерните клони _наследяват синтаксиса"
 
 msgid ""
 "Change the Selected Node's Children Syntax Highlighting to the Parent's "
@@ -2142,7 +2141,7 @@ msgid "_Handle Bookmarks..."
 msgstr "Управление на отметки..."
 
 msgid "Add to Boo_kmarks"
-msgstr "Добави в отметки"
+msgstr "Добави в _отметки"
 
 msgid "Add the Current Node to the Bookmarks List"
 msgstr "Добави текущия клон към списъка с отметки"
@@ -2166,7 +2165,7 @@ msgid "Collapse All the Tree Nodes"
 msgstr "Свий всички клони на дървото"
 
 msgid "Node _Up"
-msgstr "Преместване на клона нагоре"
+msgstr "Преместване на клона _нагоре"
 
 msgid "Move the Selected Node Up"
 msgstr "Преместване на избрания клон нагоре"
@@ -2178,7 +2177,7 @@ msgid "Move the Selected Node Down"
 msgstr "Преместване на избрания клон надолу"
 
 msgid "Node _Left"
-msgstr "Преместване на клон наляво"
+msgstr "Преместване на клон _наляво"
 
 msgid "Move the Selected Node Left"
 msgstr "Преместване на избрания клон наляво"
@@ -2190,7 +2189,7 @@ msgid "Move the Selected Node Right"
 msgstr "Преместване на избрания клон надясно"
 
 msgid "Node Change _Parent..."
-msgstr "Промяна на родителския клон..."
+msgstr "Промяна на _родителския клон..."
 
 msgid "Change the Selected Node's Parent"
 msgstr "Промяна на избрания родителски клон"
@@ -2211,10 +2210,10 @@ msgid "Sort Siblings A_scending"
 msgstr "Елементи в нарастващ ред"
 
 msgid "Sort all the Siblings of the Selected Node Ascending"
-msgstr "Сортирай елементи в нарастващ ред"
+msgstr "Сортирай всички възли на същото ниво като избрания клон във възходящ ред"
 
 msgid "Sort Siblings D_escending"
-msgstr "Елементи в намаляващ ред"
+msgstr "Сортиране на възлите на същото ниво в низходящ _ред"
 
 msgid "Sort all the Siblings of the Selected Node Descending"
 msgstr "Сортирай елементи в намаляващ ред"
@@ -2253,7 +2252,7 @@ msgid "Find in Multiple Nodes"
 msgstr "Претърсване на съдържанието на всички клони"
 
 msgid "Find _Again"
-msgstr "Потърси отново"
+msgstr "_Потърси отново"
 
 msgid "Iterate the Last Find Operation"
 msgstr "Повторете последното търсене"
@@ -2265,7 +2264,7 @@ msgid "Iterate the Last Find Operation in Opposite Direction"
 msgstr "Повторете последното търсене в обратната посока"
 
 msgid "_Replace in Node Content..."
-msgstr "Заместване в съдържанието на клон..."
+msgstr "_Замяна в съдържанието на клона..."
 
 msgid "Replace into the Selected Node Content"
 msgstr "Замяна в избраното съдържание на клон"
@@ -2295,7 +2294,7 @@ msgid "View"
 msgstr "Изглед"
 
 msgid "Show/Hide _Tree Explorer"
-msgstr "Покажи / Скрий дървото"
+msgstr "_Покажи / Скрий дървото"
 
 msgid "Toggle Show/Hide Tree"
 msgstr "Покажи / Скрий дървото"
@@ -2337,7 +2336,7 @@ msgid "Toggle Show/Hide Lines Between Node Parent and Children"
 msgstr "Покажи / Скрий  редовете между родителските и детските възли"
 
 msgid "Show/Hide Node Name _Header"
-msgstr "Покажи / Скрий заглавки"
+msgstr "Покажи/скрий _заглавката с името на клона"
 
 msgid "Toggle Show/Hide Node Name Header"
 msgstr "Покажи / Скрий името на заглавката на клона"
@@ -2364,16 +2363,16 @@ msgid "More Last _Visited Nodes on Node Name Header"
 msgstr "Повече последно посетени клони в заглавката"
 
 msgid "Increase the Number of Last Visited Nodes on Node Name Header"
-msgstr "Увеличи броя на последно посетени клони в заглавката"
+msgstr "Увеличи броя на последно посетените клони в заглавката с името на клона"
 
 msgid "L_ess Last Visited Nodes on Node Name Header"
-msgstr "По-малко последно посетени клони в заглавката"
+msgstr "_Намали броя на последно посетените клони в заглавката с името на клона"
 
 msgid "Decrease the Number of Last Visited Nodes on Node Name Header"
 msgstr "Намали броя на последно посетени клони в заглавката"
 
 msgid "Full Screen _On/Off"
-msgstr "Пълноекранен режим вкл./изкл"
+msgstr "_Пълноекранен режим вкл./изкл"
 
 msgid "Toggle Full Screen On/Off"
 msgstr "Пълноекранен режим вкл./изкл"
@@ -2412,7 +2411,7 @@ msgid "Add Nodes of a CherryTree Folder to the Current Tree"
 msgstr "Добави клони от CherryTree папка в текущото дърво"
 
 msgid "From _Indented List File"
-msgstr "От списъчен  файл с отстъпи"
+msgstr "От _списъчен файл с отстъпи"
 
 msgid "Add Nodes from an Indented List File to the Current Tree"
 msgstr "Добавяне на клони от списъчен файл с отстъпи към текущото дърво"
@@ -2424,7 +2423,7 @@ msgid "Add Node from a Plain Text File to the Current Tree"
 msgstr "Импортиране от текстов файл в текущото дърво"
 
 msgid "From _Folder of Plain Text Files"
-msgstr "От папка с обикновени текстови файлове"
+msgstr "От _папка с обикновени текстови файлове"
 
 msgid "Add Nodes from a Folder of Plain Text Files to the Current Tree"
 msgstr "Импорт от папка с текстови файлове в текущото дърво"
@@ -2436,13 +2435,13 @@ msgid "Add Node from an HTML File to the Current Tree"
 msgstr "Импорт от HTML файл  в текущото дърво"
 
 msgid "From _Folder of HTML Files"
-msgstr "От папка с HTML файлове"
+msgstr "От _папка с HTML файлове"
 
 msgid "Add Nodes from a Folder of HTML Files to the Current Tree"
 msgstr "Импорт от папка с HTML файлове  в текущото дърво"
 
 msgid "From _Markdown File"
-msgstr "От Markdown File"
+msgstr "От _Markdown файл"
 
 msgid "Add a node from a Markdown File to the Current Tree"
 msgstr "Добавете клон от Markdown файл  към текущото дърво"
@@ -2454,13 +2453,13 @@ msgid "Add Nodes from a Folder of Markdown Files to the Current Tree"
 msgstr "Добавете клони от папка с Markdown файлове към текущото дърво"
 
 msgid "From _Gnote Folder"
-msgstr "От Gnote папка"
+msgstr "От папка _Gnote"
 
 msgid "Add Nodes of a Gnote Folder to the Current Tree"
 msgstr "Импорт от папка Gnote в текущото дърво"
 
 msgid "From _KeepNote Folder"
-msgstr "От KeepNote папка"
+msgstr "От папка _KeepNote"
 
 msgid "Add Nodes of a KeepNote Folder to the Current Tree"
 msgstr "Импорт от папка KeepNote в текущото дърво"
@@ -2499,7 +2498,7 @@ msgid "From T_reepad Lite File"
 msgstr "От T_reepad Lite файл"
 
 msgid "Add Nodes of a Treepad Lite File to the Current Tree"
-msgstr "Импорт от Treepad файл в текущото дърво"
+msgstr "Добавяне на клони от файл Treepad Lite в текущото дърво"
 
 msgid "From _Zim Folder"
 msgstr "От Zim папка"
@@ -2568,7 +2567,7 @@ msgid "Donate to Support CherryTree"
 msgstr "Дарете за поддръжка на CherryTree"
 
 msgid "Online _Manual"
-msgstr "Онлайн помощ"
+msgstr "_Онлайн помощ"
 
 msgid "CherryTree's Online Manual"
 msgstr "Онлайн ръководство"
@@ -2619,19 +2618,19 @@ msgid "Cut the Selected Embedded File"
 msgstr "Изрязване на избрания файл"
 
 msgid "_Copy Embedded File"
-msgstr "Копиране на файл"
+msgstr "_Копиране на вградения файл"
 
 msgid "Copy the Selected Embedded File"
 msgstr "Копиране на избрания файл"
 
 msgid "_Delete Embedded File"
-msgstr "Изтриване на файл"
+msgstr "_Изтриване на вградения файл"
 
 msgid "Delete the Selected Embedded File"
 msgstr "Изтриване на избрания файл"
 
 msgid "Open Embedded File"
-msgstr "Отвори файл"
+msgstr "Отвори вградения файл"
 
 msgid "_Rename"
 msgstr "Преименуване"
@@ -2658,7 +2657,7 @@ msgid "Cut the Selected LatexBox"
 msgstr "Изрязване на избрания Latex блок"
 
 msgid "_Copy LatexBox"
-msgstr "Копиране на Latex блока"
+msgstr "_Копиране на Latex блока"
 
 msgid "Copy the Selected LatexBox"
 msgstr "Копиране на избрания Latex блок"
@@ -2670,7 +2669,7 @@ msgid "Delete the Selected LatexBox"
 msgstr "Изтриване на избрания Latex блок"
 
 msgid "_Save Image as PNG..."
-msgstr "Съхрани изображението PNG в формат..."
+msgstr "_Запазване на изображението като PNG..."
 
 msgid "Save the Selected Image as a PNG file"
 msgstr "Съхрани избраното изображение в PNG формат"
@@ -2694,7 +2693,7 @@ msgid "Copy the Selected Image"
 msgstr "Копиране на избраното изображение"
 
 msgid "_Delete Image"
-msgstr "Изтриване на изображение"
+msgstr "_Изтриване на изображение"
 
 msgid "Delete the Selected Image"
 msgstr "Изтриване на избраното изображение"
@@ -2706,7 +2705,7 @@ msgid "Edit the Link Associated to the Image"
 msgstr "Редактиране на връзката, свързана с изображение"
 
 msgid "D_ismiss Link"
-msgstr "Отхвърляне на връзката"
+msgstr "_Отхвърляне на връзката"
 
 msgid "Dismiss the Link Associated to the Image"
 msgstr "Отхвърляне на връзката, свързана с изображението"
@@ -2721,7 +2720,7 @@ msgid "Edit the Underlying Link"
 msgstr "Редактиране на основната връзка"
 
 msgid "C_ut Link"
-msgstr "Изрежи линк"
+msgstr "_Изрежи линк"
 
 msgid "Cut the Selected Link"
 msgstr "Изрязване на избраната връзка"
@@ -2772,7 +2771,7 @@ msgid "Miscellaneous"
 msgstr "Разни"
 
 msgid "Monospace"
-msgstr "Цвят на фона на шрифт Monospace"
+msgstr "Равноширинен шрифт"
 
 msgid "Code Font"
 msgstr "Шрифт на кода"
@@ -2873,7 +2872,7 @@ msgstr "Тази клавишна комбинация '%s' вече се изп
 
 #, c-format
 msgid "The current associated action is '%s'"
-msgstr "Текущо асоциирано действие е '%s '"
+msgstr "Текущото свързано действие е '%s'"
 
 msgid "Do you want to steal the shortcut?"
 msgstr "Искате ли да откраднете тази клавишна комбинация?"
@@ -2894,13 +2893,13 @@ msgid "Number of Backups to Keep"
 msgstr "Брой архиви"
 
 msgid "Custom Backup Directory"
-msgstr "Друг цвят на фона"
+msgstr "Персонализирана папка за резервни копия"
 
 msgid "Select Folder..."
 msgstr "Изберете папка..."
 
 msgid "Multiple Files Storage, Use Embedded File Name On Disk"
-msgstr "Склад за множествофайлове, Използвайте вложеното файлово име на диска"
+msgstr "Съхранение в множество файлове, използване на името на вградения файл на диска"
 
 msgid "Saving"
 msgstr "Записвам"
@@ -3026,7 +3025,7 @@ msgid "Enable Markdown Auto Replacement (Experimental)"
 msgstr "Активиране на замяна на текст Markdown(експериментално)"
 
 msgid "Scale"
-msgstr "Мащаб"
+msgstr "Размер"
 
 msgid "Text Color Foreground"
 msgstr "Цвят на текста"
@@ -3098,7 +3097,7 @@ msgid "Text Margin: Left"
 msgstr "Текстово поле: отляво"
 
 msgid "Right"
-msgstr "Дясно"
+msgstr "Дясно поле"
 
 msgid "Vertical Space Around Lines"
 msgstr "Вертикален отстъп"

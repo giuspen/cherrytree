@@ -60,7 +60,7 @@ msgid ""
 "The file/folder in use cannot be overwritten!\n"
 "Please use a different name or location."
 msgstr ""
-"A fájl/mappa nem írható!\n"
+"A használatban lévő fájl/mappa nem írható felül!\n"
 "Kérlek adj meg egy másik nevet vagy elérési utat."
 
 #, c-format
@@ -98,17 +98,17 @@ msgid "This Change will have Effect Only After Restarting CherryTree."
 msgstr "Ez a változtatás a CherryTree újraindításakor lép érvénybe."
 
 msgid "Replace in Current Node"
-msgstr "Csere a csomópontban..."
+msgstr "Csere az aktuális csomópontban"
 
 msgid "Search in Current Node"
 msgstr "Keresés a csomópontban..."
 
 msgid "Matches"
-msgstr "találat"
+msgstr "Találatok"
 
 #, c-format
 msgid "<b>The pattern '%s' was not found</b>"
-msgstr "A(z) \"%s\" kifejezés <b>nem található!</b>"
+msgstr "<b>A(z) \"%s\" kifejezés nem található</b>"
 
 msgid "Replace in Multiple Nodes"
 msgstr "Csere az összes (keresésből nem kizárt) csomópontban"
@@ -199,7 +199,7 @@ msgstr "A hivatkozás \"%s\" nem létező mappára mutat."
 
 #, c-format
 msgid "The File Link '%s' is Not Valid."
-msgstr "A hivatkozás \"%s\" nem létező fájlra mutat."
+msgstr "A(z) \"%s\" fájlra mutató hivatkozás érvénytelen."
 
 #, c-format
 msgid "The Folder Link '%s' is Not Valid"
@@ -262,7 +262,7 @@ msgid "This Feature is Not Available in Automatic Syntax Highlighting Nodes."
 msgstr "Ez a funkció nem elérhető szintaxiskiemelt csomópontokon."
 
 msgid "No Table is Selected."
-msgstr "Nincs kijelölt szöveg."
+msgstr "Nincs kijelölt táblázat."
 
 msgid "No CodeBox is Selected."
 msgstr "Nincs kijelölt CodeBox."
@@ -960,7 +960,7 @@ msgid "Error"
 msgstr "Hiba"
 
 msgid "Select File"
-msgstr "Fájl megnyitása"
+msgstr "Fájl kiválasztása"
 
 msgid "Open"
 msgstr "Megnyitás"
@@ -1018,7 +1018,7 @@ msgid "Use Selected Color"
 msgstr "Kiválasztott szín"
 
 msgid "Use Selected Icon"
-msgstr "Kiválasztott ikon"
+msgstr "Kiválasztott ikon használata"
 
 msgid "Rich Text"
 msgstr "Rich Text"
@@ -1045,7 +1045,7 @@ msgid "Unique Id"
 msgstr "Egyedi azonosító"
 
 msgid "Shared Nodes Group"
-msgstr "Megosztott csomópontok"
+msgstr "Megosztott csomópontok csoportja"
 
 msgid "Choose Existing Tag"
 msgstr "Létező kulcsszó választása"
@@ -1078,13 +1078,13 @@ msgid "Selected Node and Subnodes"
 msgstr "Kijelölt csomópont és alcsomópontok"
 
 msgid "All the Tree"
-msgstr "Minden"
+msgstr "Az egész fa"
 
 msgid "Include Node Name"
 msgstr "Csomópontok nevei"
 
 msgid "Links Tree in Every Page"
-msgstr "Tartalomjegyzék minden oldalon"
+msgstr "Hivatkozások fája minden oldalon"
 
 msgid "New Node in New Page"
 msgstr "Minden csomópont külön lapon"
@@ -1181,8 +1181,8 @@ msgid ""
 "No Previous Node Copy Was Performed During This Session or the Source Tree "
 "is No Longer Available."
 msgstr ""
-"Ebben a munkamenetben még nem történt másolás vagy a kimásolt csomópont már "
-"nem elérhető."
+"Ebben a munkamenetben még nem történt csomópontmásolás, vagy a forrásfa már "
+"nem érhető el."
 
 msgid "Show Menubar:"
 msgstr "_Menüsáv mutatása/elrejtése:"
@@ -1196,7 +1196,7 @@ msgid ""
 "Error Parsing the CherryTree Path:\n"
 "\"%s\""
 msgstr ""
-"Hiba a CherryTree fájl megnyitásakor:\n"
+"Hiba a CherryTree elérési útjának feldolgozásakor:\n"
 "\"%s\""
 
 msgid "Do you want to Open the Last Backup?"
@@ -1508,7 +1508,7 @@ msgid "_Lower Case of Selection/Word"
 msgstr "_Kisbetűs"
 
 msgid "Lower the Case of the Selection/the Underlying Word"
-msgstr "Kijelölés kisbetűssé alakítása"
+msgstr "A kijelölt szöveg vagy a kurzor alatti szó kisbetűssé alakítása"
 
 msgid "_Upper Case of Selection/Word"
 msgstr "_Nagybetűs"
@@ -1550,7 +1550,7 @@ msgid "C_opy Row"
 msgstr "Sor _másolása"
 
 msgid "Copy the Current Row/Selected Rows"
-msgstr "Kijelölt sor másolása"
+msgstr "Jelenlegi sor/kijelölt sorok másolása"
 
 msgid "De_lete Row"
 msgstr "Sor _törlése"
@@ -1664,13 +1664,13 @@ msgid "_Copy Row"
 msgstr "Sor _másolása"
 
 msgid "Copy a Table Row"
-msgstr "Kijelölt sor másolása"
+msgstr "Táblázatsor másolása"
 
 msgid "_Paste Row"
 msgstr "Sor _beillesztése"
 
 msgid "Paste a Table Row"
-msgstr "Kijelölt sor beillesztése"
+msgstr "Táblázatsor beillesztése"
 
 msgid "Delete the Selected Table Row"
 msgstr "A táblázat kijelölt sorának törlése"
@@ -1901,13 +1901,13 @@ msgid "Toggle Monospace Property of the Selected Text"
 msgstr "Kijelölés Monospace stílusának változtatása"
 
 msgid "Set/Unset _Bulleted List"
-msgstr "_Felsorolás"
+msgstr "_Felsorolás be-/kikapcsolása"
 
 msgid "Set/Unset the Current Paragraph/Selection as a Bulleted List"
 msgstr "Felsorolás ki/be kapcsolása"
 
 msgid "Set/Unset _Numbered List"
-msgstr "_Számozás"
+msgstr "_Számozott lista be-/kikapcsolása"
 
 msgid "Set/Unset the Current Paragraph/Selection as a Numbered List"
 msgstr "Számozott lista ki/be kapcsolása"
@@ -2009,7 +2009,7 @@ msgid "E_xecute Code Line or Selection"
 msgstr "K_ijelölt kód futtatása"
 
 msgid "Execute Code from Current Line or Selected Text"
-msgstr "Az aktív vagy a kijelölt sorokban lévő kód futtatása"
+msgstr "Kód futtatása az aktuális sorból vagy a kijelölt szövegből"
 
 msgid "Tree"
 msgstr "Fa"
@@ -2205,7 +2205,7 @@ msgid "Sort Siblings A_scending"
 msgstr "Szomszédok rendezése _növekvő sorrendbe"
 
 msgid "Sort all the Siblings of the Selected Node Ascending"
-msgstr "Kijelölt csomópont szomszédjainak rendezése növekvő sorrendbe"
+msgstr "A kijelölt csomópont testvércsomópontjainak rendezése növekvő sorrendben"
 
 msgid "Sort Siblings D_escending"
 msgstr "Szomszédok rendezése _csökkenő sorrendbe"
@@ -2242,7 +2242,7 @@ msgid "Find into the Selected Node Content"
 msgstr "Keresés a kijelölt csomópont tartalmában"
 
 msgid "Find _in Multiple Nodes..."
-msgstr "Keresés az összes (keresésből nem kizárt) csomópontban..."
+msgstr "_Keresés több csomópontban..."
 
 msgid "Find in Multiple Nodes"
 msgstr "Keresés az összes (keresésből nem kizárt) csomópontban"
@@ -2370,13 +2370,13 @@ msgstr ""
 "A navigációs sávban megjelenített csomópont előzmények számának csökkentése"
 
 msgid "Full Screen _On/Off"
-msgstr "Teljes képernyő ki/be"
+msgstr "_Teljes képernyő ki/be"
 
 msgid "Toggle Full Screen On/Off"
 msgstr "Teljes képernyő ki/be kapcsolása"
 
 msgid "_Always On Top On/Off"
-msgstr "Mindig _felül Be/Ki"
+msgstr "_Mindig felül Be/Ki"
 
 msgid "Always On Top On/Off"
 msgstr "Mindig felül Be/Ki"
@@ -2421,7 +2421,7 @@ msgid "Add Node from a Plain Text File to the Current Tree"
 msgstr "Csomópontok hozzáadása egyszerű szöveges fájlból"
 
 msgid "From _Folder of Plain Text Files"
-msgstr "_Egyszerű szöveges mappából"
+msgstr "Egyszerű szövegfájlok _mappájából"
 
 msgid "Add Nodes from a Folder of Plain Text Files to the Current Tree"
 msgstr "Csomópontok hozzáadása egyszerű szöveges fájlokat tartalmazó mappából"
@@ -2430,10 +2430,10 @@ msgid "From _HTML File"
 msgstr "_HTML fájlból"
 
 msgid "Add Node from an HTML File to the Current Tree"
-msgstr "Csomópontok hozzáadása HTML fájlból"
+msgstr "Csomópont hozzáadása HTML fájlból az aktuális fához"
 
 msgid "From _Folder of HTML Files"
-msgstr "_HTML mappából"
+msgstr "HTML-fájlok _mappájából"
 
 msgid "Add Nodes from a Folder of HTML Files to the Current Tree"
 msgstr "Csomópontok hozzáadása HTML fájlokat tartalmazó mappából"
@@ -2496,13 +2496,13 @@ msgid "From T_reepad Lite File"
 msgstr "_Treepad Lite fájlból"
 
 msgid "Add Nodes of a Treepad Lite File to the Current Tree"
-msgstr "Csomópontok hozzáadása Treepad Lite fájlból"
+msgstr "Csomópontok hozzáadása Treepad Lite-fájlból az aktuális fához"
 
 msgid "From _Zim Folder"
 msgstr "_Zim mappából"
 
 msgid "Add Nodes of a Zim Folder to the Current Tree"
-msgstr "Csomópontok hozzáadása Zim mappából"
+msgstr "Csomópontok hozzáadása a Zim mappából a jelenlegi fához"
 
 msgid "Export"
 msgstr "Exportálás"
@@ -2829,7 +2829,7 @@ msgid "Menus"
 msgstr "Menüpontok"
 
 msgid "Max Search Results per Page"
-msgstr "Keresési találatok megjelenítése oldalanként"
+msgstr "Keresési találatok maximális száma oldalanként"
 
 msgid "Save Search/Replace History Between Sessions"
 msgstr "Keresési/csere előzmények mentése munkamenetek között"
@@ -2870,10 +2870,10 @@ msgstr "A billentyűparancs \"%s\" már használatban van."
 
 #, c-format
 msgid "The current associated action is '%s'"
-msgstr "A következő paranccsal ütközik: \"%s\"."
+msgstr "A jelenleg hozzárendelt művelet: \"%s\""
 
 msgid "Do you want to steal the shortcut?"
-msgstr "Szeretnéd felülírni?"
+msgstr "Szeretnéd átvenni a billentyűparancsot?"
 
 msgid "Edit Keyboard Shortcut"
 msgstr "Billentyűparancs szerkesztése"
@@ -2891,7 +2891,7 @@ msgid "Number of Backups to Keep"
 msgstr "Megtartandó másolatok száma"
 
 msgid "Custom Backup Directory"
-msgstr "Másolatok mentése ide"
+msgstr "Egyéni biztonsági mentési könyvtár"
 
 msgid "Select Folder..."
 msgstr "Mappa kiválasztása..."
@@ -3024,7 +3024,7 @@ msgid "Enable Markdown Auto Replacement (Experimental)"
 msgstr "Markdown automatikus cseréje (Kísérleti)"
 
 msgid "Scale"
-msgstr "Méretarány"
+msgstr "Szövegméret"
 
 msgid "Text Color Foreground"
 msgstr "Betűszín"
@@ -3063,7 +3063,7 @@ msgid "Supported Symbols Auto Replacements"
 msgstr "Támogatott szimbólumpárok"
 
 msgid "Only at the Start of the Line"
-msgstr "Sor eleji szimbólumok"
+msgstr "Csak a sor elején"
 
 msgid "Tab Width"
 msgstr "Tabulátor szélessége"
@@ -3096,7 +3096,7 @@ msgid "Text Margin: Left"
 msgstr "Szöveg margó: Bal"
 
 msgid "Right"
-msgstr "Jobb"
+msgstr "Jobb margó"
 
 msgid "Vertical Space Around Lines"
 msgstr "Sorköz"
@@ -3138,7 +3138,7 @@ msgid "Style Schemes"
 msgstr "Stílusvázlatok"
 
 msgid "Text Foreground"
-msgstr "Szöveg színe"
+msgstr "Szöveg előtérszíne"
 
 msgid "Text Background"
 msgstr "Szöveg háttere"
@@ -3159,7 +3159,7 @@ msgid "Line Numbers Background"
 msgstr "Sorszámozás háttere"
 
 msgid "Style Scheme Editor"
-msgstr "Stílus szerkesztése"
+msgstr "Stílusséma-szerkesztő"
 
 msgid "Set Dark Theme Icons"
 msgstr "Sötét témájú (fehér) ikonok"
@@ -3168,7 +3168,7 @@ msgid "Set Light Theme Icons"
 msgstr "Világos témájú (fekete) ikonok"
 
 msgid "Set Default Icons"
-msgstr "Alapértelmezett ikonok"
+msgstr "Alapértelmezett ikonok beállítása"
 
 msgid "Icon Theme"
 msgstr "Ikonok témája"

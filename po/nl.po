@@ -78,7 +78,7 @@ msgid ""
 "<b>Do you want to replace it?</b>"
 msgstr ""
 "Een bestand '%s' bestaat al in '%s'.\n"
-"<b>Verwijderen?</b>"
+"<b>Wil je het vervangen?</b>"
 
 msgid "PDF File"
 msgstr "PDF bestand"
@@ -106,7 +106,7 @@ msgid "Search in Current Node"
 msgstr "Zoek in huidige knoop"
 
 msgid "Matches"
-msgstr "Overeenkomsten"
+msgstr "Treffers"
 
 #, c-format
 msgid "<b>The pattern '%s' was not found</b>"
@@ -200,7 +200,7 @@ msgstr "De mapkoppeling '%s' is ongeldig."
 
 #, c-format
 msgid "The File Link '%s' is Not Valid."
-msgstr "Het bestandskoppeling '%s' is ongeldig."
+msgstr "De bestandskoppeling '%s' is ongeldig."
 
 #, c-format
 msgid "The Folder Link '%s' is Not Valid"
@@ -637,8 +637,8 @@ msgid ""
 "A Hierarchical Note Taking Application, featuring Rich Text and Syntax "
 "Highlighting"
 msgstr ""
-"Een hiërarchisch notitie programma, gekenmerkt door Rich Text en syntax "
-"markering"
+"Een hiërarchisch notitieprogramma met ondersteuning voor Rich Text en "
+"syntaxismarkering"
 
 msgid ""
 "\n"
@@ -733,7 +733,7 @@ msgid "Image Properties"
 msgstr "Afbeelding eigenschappen"
 
 msgid "Rotate Left"
-msgstr "Knoop links"
+msgstr "Linksom draaien"
 
 msgid "Rotate Right"
 msgstr "Knoop _rechts"
@@ -741,8 +741,8 @@ msgstr "Knoop _rechts"
 msgid ""
 "In order to crop the image, select the area with the mouse before clicking OK"
 msgstr ""
-"Om de afbeelding bij te snijden, selecteert het gebied met de muis en klik "
-"dan OK"
+"Om de afbeelding bij te snijden, selecteer het gebied met de muis en klik "
+"dan op OK."
 
 msgid "Flip Horizontally"
 msgstr "Horizontale lijn"
@@ -1095,7 +1095,7 @@ msgid "Include Node Name"
 msgstr "Insluiten knoopnaam"
 
 msgid "Links Tree in Every Page"
-msgstr "Boom koppelen in elke pagina"
+msgstr "Navigatieboom op elke pagina"
 
 msgid "New Node in New Page"
 msgstr "Nieuw knoop in nieuwe pagina"
@@ -1134,7 +1134,7 @@ msgstr ""
 "\\input/\\include-paden"
 
 msgid "Could not access the executables 'latex' and 'dvipng'"
-msgstr "Kan geen toegang verkrijgen tot de programma's 'latex' en 'dvips'"
+msgstr "Kan geen toegang verkrijgen tot de programma's 'latex' en 'dvipng'"
 
 msgid "For example, on Ubuntu the packages to install are:"
 msgstr "Bijvoorbeeld, in Ubuntu zijn de pakketten om te installeren:"
@@ -1193,8 +1193,8 @@ msgid ""
 "No Previous Node Copy Was Performed During This Session or the Source Tree "
 "is No Longer Available."
 msgstr ""
-"Geen vorige knoop kopieer actie is uitgevoerd tijdens deze sessie, of de "
-"bron boom is niet langer beschikbaar."
+"Er is tijdens deze sessie geen eerdere knoopkopie gemaakt, of de bronboom is "
+"niet langer beschikbaar."
 
 msgid "Show Menubar:"
 msgstr "Toon menubalk:"
@@ -1219,7 +1219,7 @@ msgstr "Backup data kon niet worden geladen"
 
 #, c-format
 msgid "No node named '%s' found."
-msgstr "Geen anker met naam '%s' gevonden."
+msgstr "Geen knoop met de naam '%s' gevonden."
 
 msgid "Temporary Files were Created and Opened with External Applications."
 msgstr "Tijdelijke bestanden zijn gemaakt en geopend met externe applicaties."
@@ -1257,7 +1257,7 @@ msgid "Menu"
 msgstr "Menu"
 
 msgid "Remove from list"
-msgstr "Verwijderen uit _Bladwijzers"
+msgstr "Verwijderen uit lijst"
 
 msgid "No recent documents"
 msgstr "Geen recente documenten"
@@ -1611,16 +1611,16 @@ msgid "Add a Table Column"
 msgstr "Tabel kolom toevoegen"
 
 msgid "Cu_t Column"
-msgstr "Kolom toevoegen"
+msgstr "Kolom _knippen"
 
 msgid "Cut a Table Column"
-msgstr "Tabel kolom toevoegen"
+msgstr "Tabelkolom knippen"
 
 msgid "_Copy Column"
-msgstr "Kolom toevoegen"
+msgstr "Kolom _kopiëren"
 
 msgid "Copy a Table Column"
-msgstr "Tabel kolom toevoegen"
+msgstr "Tabelkolom kopiëren"
 
 msgid "_Paste Column"
 msgstr "Ko_lom verwijderen"
@@ -1797,7 +1797,7 @@ msgid "Format"
 msgstr "Opmaak"
 
 msgid "Format Clo_ne"
-msgstr "Maak kopie op"
+msgstr "Opmaak klo_neren"
 
 msgid "Clone the Text Format Type at Cursor"
 msgstr "Kopieer de opmaakstijl van de cursorpositie"
@@ -1895,7 +1895,7 @@ msgid "Toggle Small Property of the Selected Text"
 msgstr "Klein eigenschap van de geselecteerde tekst aan-/uitzetten"
 
 msgid "Toggle Su_bscript Property"
-msgstr "Su_bscript"
+msgstr "Su_bscript-eigenschap aan-/uitzetten"
 
 msgid "Toggle Subscript Property of the Selected Text"
 msgstr "Subscript eigenschap van de geselecteerde tekst aan-/uitzetten"
@@ -2000,10 +2000,10 @@ msgid "Strip Trailing Spaces"
 msgstr "Naloopspaties trimmen"
 
 msgid "_Replace Tabs with Spaces"
-msgstr "Ve_rvangen met"
+msgstr "_Vervang tabs door spaties"
 
 msgid "Replace Tabs with Spaces"
-msgstr "Vervang tabs met spaties"
+msgstr "Vervang tabs door spaties"
 
 msgid "_Command Palette..."
 msgstr "_Commando overzicht..."
@@ -2015,13 +2015,13 @@ msgid "_Execute Code All"
 msgstr "Cod_e uitvoeren"
 
 msgid "Execute All Code in CodeBox or Node"
-msgstr "Voer de code in de codebox uit"
+msgstr "Voer alle code uit in de codebox of knoop"
 
 msgid "E_xecute Code Line or Selection"
 msgstr "Voer code regel of selectie uit"
 
 msgid "Execute Code from Current Line or Selected Text"
-msgstr "Voer code uit regel of selectie uit"
+msgstr "Voer code uit vanaf de huidige regel of de selectie"
 
 msgid "Tree"
 msgstr "Boom"
@@ -2088,7 +2088,7 @@ msgid ""
 msgstr "Knoop met hiërarchie Jaar/Maand/Dag voor vandaag toevoegen"
 
 msgid "Insert Toda_y's Node Under Selected Node"
-msgstr "Vandaag knoop invoegen"
+msgstr "Voeg de knoop van vandaag in onder de geselecteerde knoop"
 
 msgid ""
 "Insert a Node with Hierarchy Year/Month/Day for Today Under the Selected Node"
@@ -2150,7 +2150,7 @@ msgid "Remove from Boo_kmarks"
 msgstr "Verwijderen uit _Bladwijzers"
 
 msgid "Remove the Current Node from the Bookmarks List"
-msgstr "Verwijder het huidige knoop uit de bladwijzerlijst"
+msgstr "Verwijder de huidige knoop uit de bladwijzerlijst"
 
 msgid "E_xpand All Nodes"
 msgstr "Alle knopen _uitklappen"
@@ -2624,7 +2624,7 @@ msgid "_Copy Embedded File"
 msgstr "Kopieer ingevoegde bestand"
 
 msgid "Copy the Selected Embedded File"
-msgstr "Kopieer het ingevoegde bestand"
+msgstr "Kopieer het geselecteerde ingevoegde bestand"
 
 msgid "_Delete Embedded File"
 msgstr "Verwijder ingevoegde bestand"
@@ -2708,7 +2708,7 @@ msgid "Edit the Link Associated to the Image"
 msgstr "Wijzig de koppeling geassocieerd met de afbeelding"
 
 msgid "D_ismiss Link"
-msgstr "Koppeling afwijzen"
+msgstr "Koppeling _opheffen"
 
 msgid "Dismiss the Link Associated to the Image"
 msgstr "De koppeling geassocieerd met afbeelding verwijderen"
@@ -2804,7 +2804,7 @@ msgid "Dedicated Bookmarks Menu in Menubar"
 msgstr "Aangepast bladwijzers menu in menubalk"
 
 msgid "Menubar in Titlebar"
-msgstr "Menubalk in in de titelbalk"
+msgstr "Menubalk in de titelbalk"
 
 msgid "Toolbar Icons Size"
 msgstr "Grootte van knoppenbalk pictogrammen"
@@ -2834,7 +2834,7 @@ msgid "Menus"
 msgstr "Menus"
 
 msgid "Max Search Results per Page"
-msgstr "Max Zoek resultaten per Bladzij"
+msgstr "Maximaal aantal zoekresultaten per pagina"
 
 msgid "Save Search/Replace History Between Sessions"
 msgstr "Zoek-/vervanggeschiedenis opslaan tussen sessies"
@@ -2926,7 +2926,7 @@ msgid "Debug Log Directory"
 msgstr "Debug log map"
 
 msgid "Enable System Tray Docking"
-msgstr "In systeemvak verbergen inschakelen"
+msgstr "Docken in het systeemvak inschakelen"
 
 msgid "Start Minimized in the System Tray"
 msgstr "Geminimaliseerd in systeemvak opstarten"

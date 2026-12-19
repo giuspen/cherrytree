@@ -432,7 +432,7 @@ msgid "Dutch"
 msgstr "Překlad do holandštiny"
 
 msgid "Finnish"
-msgstr "Překlad do finštiny"
+msgstr "Finština"
 
 msgid "French"
 msgstr "Překlad do francouzštiny"
@@ -634,8 +634,7 @@ msgid ""
 "A Hierarchical Note Taking Application, featuring Rich Text and Syntax "
 "Highlighting"
 msgstr ""
-"Program ke stupňovitě rozvrstvenému vedení poznámek, s vlastnostmi "
-"formátovaného text (RTF) a se zvýrazňováním skladby"
+"Hierarchický zápisník s formátovaným textem a zvýrazňováním syntaxe"
 
 msgid ""
 "\n"
@@ -790,7 +789,7 @@ msgid "Lightweight Interface (much faster for large tables)"
 msgstr "Odlehčené rozhraní (mnohem rychlejší pro velké tabulky)"
 
 msgid "Import from CSV File"
-msgstr "Zavést ze souboru CSV"
+msgstr "Importovat ze souboru CSV"
 
 msgid "Clear"
 msgstr "Vyprázdnit"
@@ -1459,7 +1458,7 @@ msgid "Insert _Table..."
 msgstr "Vložit _tabulku..."
 
 msgid "Insert a Table"
-msgstr "Vložit jednu tabulku"
+msgstr "Vložit tabulku"
 
 msgid "Insert _CodeBox..."
 msgstr "Vložit _pole s kódem..."
@@ -1510,7 +1509,7 @@ msgid "_Lower Case of Selection/Word"
 msgstr "M_alá písmena výběru/slova"
 
 msgid "Lower the Case of the Selection/the Underlying Word"
-msgstr "Zmenšit velikost písmen výběru/spodního slova"
+msgstr "Převést výběr/slovo pod kurzorem na malá písmena"
 
 msgid "_Upper Case of Selection/Word"
 msgstr "_Velká písmena výběru/slova"
@@ -1983,7 +1982,7 @@ msgid "Toggle Enable/Disable Spell Check"
 msgstr "Přepnout Povolit/Zakázat ověřování pravopisu"
 
 msgid "Enable/Disable _VIM Mode"
-msgstr "Povolit/Zakázat režim VIM"
+msgstr "Povolit/Zakázat režim _VIM"
 
 msgid "Toggle Enable/Disable VIM Mode"
 msgstr "Přepnout Povolit/Zakázat režim VIM"
@@ -3022,7 +3021,7 @@ msgid "Enable Markdown Auto Replacement (Experimental)"
 msgstr "Povolit automatické nahrazování Markdown (pokusné)"
 
 msgid "Scale"
-msgstr "Měřítko"
+msgstr "Velikost"
 
 msgid "Text Color Foreground"
 msgstr "Barva písma"
@@ -3094,7 +3093,7 @@ msgid "Text Margin: Left"
 msgstr "Textový okraj: Vlevo"
 
 msgid "Right"
-msgstr "Vpravo"
+msgstr "Pravý okraj"
 
 msgid "Vertical Space Around Lines"
 msgstr "Svislá mezera okolo řádků"

@@ -292,7 +292,7 @@ msgid "Are you sure to <b>Delete %s selected nodes?</b>"
 msgstr "<b>தேர்ந்தெடுக்கப்பட்ட %s முனைகளை நிச்சயமாக நீக்க வேண்டுமா?</b>"
 
 msgid "The node <b>has Children, they will be Deleted too!</b>"
-msgstr "முனையில் <b>குழந்தைகள் உள்ளனர், அவர்களும் நீக்கப்படுவார்கள்!</b>"
+msgstr "முனையில் <b>துணை முனைகள் உள்ளன, அவையும் நீக்கப்படும்!</b>"
 
 msgid "Selected nodes with children will be deleted too."
 msgstr "தேர்ந்தெடுக்கப்பட்ட முனைகளும் அவற்றின் கீழ் முனைகளும் நீக்கப்படும்."
@@ -427,7 +427,7 @@ msgid "Dutch"
 msgstr "டச்சு"
 
 msgid "Finnish"
-msgstr "பின்னிச்"
+msgstr "பின்னிஷ்"
 
 msgid "French"
 msgstr "பிரஞ்சு"
@@ -439,7 +439,7 @@ msgid "Greek"
 msgstr "கிரேக்கம்"
 
 msgid "Hindi India"
-msgstr "இந்தியா அல்ல"
+msgstr "இந்தி (இந்தியா)"
 
 msgid "Hungarian"
 msgstr "அங்கேரியன்"
@@ -629,8 +629,8 @@ msgid ""
 "A Hierarchical Note Taking Application, featuring Rich Text and Syntax "
 "Highlighting"
 msgstr ""
-"ஒரு படிநிலை குறிப்பு எடுத்து விண்ணப்பம், பணக்கார உரை மற்றும் தொடரியல் சிறப்பம்சங்கள் "
-"இடம்பெறும்"
+"ஒரு படிநிலை குறிப்பு எடுக்கும் பயன்பாடு; பணக்கார உரை மற்றும் தொடரியல் சிறப்பித்தல் "
+"அம்சங்களைக் கொண்டது"
 
 msgid ""
 "\n"
@@ -696,7 +696,7 @@ msgid "Number of CodeBoxes"
 msgstr "குறியீடு பெட்டிகளின் எண்ணிக்கை"
 
 msgid "Number of Anchors"
-msgstr "அறிவிப்பாளர்களின் எண்ணிக்கை"
+msgstr "நங்கூரங்களின் எண்ணிக்கை"
 
 msgid "Number of Shared Nodes / Groups"
 msgstr "பகிரப்பட்ட முனைகள் / குழுக்களின் எண்ணிக்கை"
@@ -987,7 +987,7 @@ msgid "To Node"
 msgstr "முனைக்கு"
 
 msgid "Anchor Name (optional)"
-msgstr "ஆங்கர் பெயர் (விரும்பினால்)"
+msgstr "நங்கூரப் பெயர் (விரும்பினால்)"
 
 msgid "There are No Anchors in the Selected Node."
 msgstr "தேர்ந்தெடுக்கப்பட்ட முனையில் ஆங்கர்கள் இல்லை."
@@ -1078,7 +1078,7 @@ msgid "Selected Node and Subnodes"
 msgstr "தேர்ந்தெடுக்கப்பட்ட முனை மற்றும் துணை முனைகள்"
 
 msgid "All the Tree"
-msgstr "அனைத்து மரம்"
+msgstr "முழு மரமும்"
 
 msgid "Include Node Name"
 msgstr "முனை பெயரைச் சேர்க்கவும்"
@@ -1122,7 +1122,7 @@ msgstr ""
 "கட்டளைகளை அகற்று"
 
 msgid "Could not access the executables 'latex' and 'dvipng'"
-msgstr "இயங்கக்கூடிய 'லேடெக்ச்' மற்றும் 'dvipng' ஐ அணுக முடியவில்லை"
+msgstr "இயங்கக்கூடிய நிரல்களான 'latex' மற்றும் 'dvipng' ஐ அணுக முடியவில்லை"
 
 msgid "For example, on Ubuntu the packages to install are:"
 msgstr "எடுத்துக்காட்டாக, உபுண்டுவில் நிறுவ வேண்டிய தொகுப்புகள்:"
@@ -1137,7 +1137,7 @@ msgid "Could not access the executable 'dvipng'"
 msgstr "இயங்கக்கூடிய 'dvipng' ஐ அணுக முடியவில்லை"
 
 msgid "Downloading"
-msgstr "பதிவிறக்கவும்"
+msgstr "பதிவிறக்கம் நடைபெறுகிறது"
 
 #, c-format
 #, c-format
@@ -2032,7 +2032,7 @@ msgid "Add a Node having the same Parent of the Selected Node"
 msgstr "தேர்ந்தெடுக்கப்பட்ட முனையின் அதே பெற்றோரைக் கொண்ட ஒரு முனையைச் சேர்க்கவும்"
 
 msgid "Add _Subnode..."
-msgstr "_சப்நோடைச் சேர்..."
+msgstr "_துணை முனையைச் சேர்..."
 
 msgid "Add a Child Node to the Selected Node"
 msgstr "தேர்ந்தெடுக்கப்பட்ட முனையில் ஒரு குழந்தை முனையைச் சேர்க்கவும்"
@@ -2077,7 +2077,7 @@ msgstr ""
 "செருகவும்"
 
 msgid "Insert Toda_y's Node Under Selected Node"
-msgstr "தேர்ந்தெடுக்கப்பட்ட முனையின் கீழ் Toda_y இன் முனையைச் செருகவும்"
+msgstr "தேர்ந்தெடுக்கப்பட்ட முனையின் கீழ் _இன்றைய முனையைச் செருகவும்"
 
 msgid ""
 "Insert a Node with Hierarchy Year/Month/Day for Today Under the Selected Node"
@@ -2207,7 +2207,7 @@ msgid "Sort all the Siblings of the Selected Node Ascending"
 msgstr "தேர்ந்தெடுக்கப்பட்ட முனையின் அனைத்து உடன்பிறப்புகளையும் ஏறுவரிசைப்படுத்தவும்"
 
 msgid "Sort Siblings D_escending"
-msgstr "உடன்பிறப்புகளை வரிசைப்படுத்துங்கள்"
+msgstr "உடன்பிறப்புகளை _இறங்கு வரிசையில் வரிசைப்படுத்து"
 
 msgid "Sort all the Siblings of the Selected Node Descending"
 msgstr "தேர்ந்தெடுக்கப்பட்ட முனையின் அனைத்து உடன்பிறப்புகளையும் வரிசைப்படுத்தவும்"
@@ -2342,7 +2342,7 @@ msgid "Toggle Focus Between Tree and Text"
 msgstr "மரத்திற்கும் உரைக்கும் இடையில் கவனம் செலுத்துவதை மாற்றவும்"
 
 msgid "_Increase Toolbar Icons Size"
-msgstr "_ கருவிப்பட்டி ஐகான்களின் அளவை அதிகரிக்கவும்"
+msgstr "கருவிப்பட்டி ஐகான்களின் அளவை _அதிகரிக்கவும்"
 
 msgid "Increase the Size of the Toolbar Icons"
 msgstr "கருவிப்பட்டி ஐகான்களின் அளவை அதிகரிக்கவும்"
@@ -2361,7 +2361,7 @@ msgstr ""
 "முனையின் பெயர் தலைப்பில் கடைசியாகப் பார்வையிட்ட முனைகளின் எண்ணிக்கையை அதிகரிக்கவும்"
 
 msgid "L_ess Last Visited Nodes on Node Name Header"
-msgstr "L_ess முனையின் பெயர் தலைப்பில் கடைசியாகப் பார்வையிட்ட முனைகள்"
+msgstr "முனையின் பெயர் தலைப்பில் கடைசியாகப் பார்வையிட்ட முனைகளின் எண்ணிக்கையைக் _குறைக்கவும்"
 
 msgid "Decrease the Number of Last Visited Nodes on Node Name Header"
 msgstr "முனையின் பெயர் தலைப்பில் கடைசியாகப் பார்வையிட்ட முனைகளின் எண்ணிக்கையைக் குறைக்கவும்"
@@ -2382,7 +2382,7 @@ msgid "Disable Menubar i_n Titlebar"
 msgstr "தலைப்பு பட்டியில் பட்டியல் பட்டியை முடக்கவும்"
 
 msgid "Do Not Place the Menubar in the Titlebar"
-msgstr "தலைப்பு பட்டியில் பட்டியல் பட்டியை வைக்க வேண்டாம்"
+msgstr "தலைப்புப் பட்டியில் மெனுப் பட்டியை வைக்க வேண்டாம்"
 
 msgid "Enable Menubar i_n Titlebar"
 msgstr "தலைப்பு பட்டியில் பட்டியல் பட்டியை இயக்கவும்"
@@ -2436,7 +2436,7 @@ msgid "Add Nodes from a Folder of HTML Files to the Current Tree"
 msgstr "HTML கோப்புகளின் கோப்புறையிலிருந்து தற்போதைய மரத்தில் முனைகளைச் சேர்க்கவும்"
 
 msgid "From _Markdown File"
-msgstr "ஒரு குறைகுறி கோப்பிலிருந்து"
+msgstr "_Markdown கோப்பிலிருந்து"
 
 msgid "Add a node from a Markdown File to the Current Tree"
 msgstr "தற்போதைய மரத்தில் குறைகுறி கோப்பிலிருந்து ஒரு முனையைச் சேர்க்கவும்"
@@ -2601,7 +2601,7 @@ msgid "Edit the Underlying Anchor"
 msgstr "அடிப்படையான நங்கூரத்தைத் திருத்து"
 
 msgid "Copy Anchor Link"
-msgstr "இணைப்பை நகலெடு"
+msgstr "நங்கூரத்திற்கான இணைப்பை நகலெடு"
 
 msgid "Copy Link to the Underlying Anchor to Clipboard"
 msgstr "அடிப்படை ஆங்கருக்கான இணைப்பை கிளிப்போர்டுக்கு நகலெடு"
@@ -2796,7 +2796,7 @@ msgid "Dedicated Bookmarks Menu in Menubar"
 msgstr "பட்டிப்பட்டியில் தனிப்பட்ட புத்தக்குறி பட்டி"
 
 msgid "Menubar in Titlebar"
-msgstr "தலைப்புப்பட்டியில் பட்டிப்பட்டி"
+msgstr "தலைப்புப் பட்டியில் மெனுப் பட்டி"
 
 msgid "Toolbar Icons Size"
 msgstr "கருவிப்பட்டை சின்னங்களின் அளவு"
@@ -3020,7 +3020,7 @@ msgid "Enable Markdown Auto Replacement (Experimental)"
 msgstr "Markdown தானியங்கி மாற்றீட்டைச் செயல்படுத்து (சோதனை முறை)"
 
 msgid "Scale"
-msgstr "அளவு மாற்றம்"
+msgstr "அளவு"
 
 msgid "Text Color Foreground"
 msgstr "உரையின் முன்-நிறம்"

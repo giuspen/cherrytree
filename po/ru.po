@@ -88,7 +88,7 @@ msgid ""
 "A file '%s' already exists in '%s'.\n"
 "<b>Do you want to replace it?</b>"
 msgstr ""
-"Фаил '%s' уже существует в '%s'.\n"
+"Файл '%s' уже существует в '%s'.\n"
 "<b>Заменить?</b>"
 
 msgid "PDF File"
@@ -111,7 +111,7 @@ msgstr ""
 msgid "This Change will have Effect Only After Restarting CherryTree."
 msgstr ""
 "Изменения вступят в силу,\n"
-"после перезапука CherryTree."
+"после перезапуска CherryTree."
 
 msgid "Replace in Current Node"
 msgstr "Заменить в ветви..."
@@ -124,10 +124,7 @@ msgstr " совпадений"
 
 #, c-format
 msgid "<b>The pattern '%s' was not found</b>"
-msgstr ""
-"Поиск в документе завершён.\n"
-"\n"
-"Искомый элемент <b>' %s '</b> не найден"
+msgstr "<b>Шаблон '%s' не найден</b>"
 
 msgid "Replace in Multiple Nodes"
 msgstr ""
@@ -152,7 +149,7 @@ msgid ": "
 msgstr ": "
 
 msgid "No Previous Text Format Was Performed During This Session."
-msgstr "Вы ещё не проводили форматирование текста."
+msgstr "В этом сеансе вы ещё не форматировали текст."
 
 msgid "Link Name"
 msgstr "Вставить ссылку"
@@ -194,7 +191,7 @@ msgid "OK"
 msgstr "ОК"
 
 msgid "The Tree Root"
-msgstr "Дерево"
+msgstr "Корень дерева"
 
 msgid "The Selected Node"
 msgstr "Ветвь"
@@ -626,7 +623,7 @@ msgid ""
 msgstr ""
 "CherryTree сохраняет документ в зашифрованном 7zip-архиве. Во время открытия "
 "или редактирования документа CherryTree извлекает его из зашифрованного "
-"архива во временную папку и работает с ним как с обычным архивом. После "
+"архива во временную папку и работает с незашифрованной копией. После "
 "закрытия файла незашифрованная копия документа удаляется из временной папки. "
 "Во время краха системы или программы незашифрованный документ может остаться "
 "во временной папке."
@@ -828,7 +825,7 @@ msgid "Columns"
 msgstr "Число столбцов:"
 
 msgid "Default Width"
-msgstr "Значение:"
+msgstr "Ширина по умолчанию"
 
 msgid "Table Size"
 msgstr "Размер таблицы"
@@ -870,7 +867,7 @@ msgid "Online Manual"
 msgstr "Справка в интернете"
 
 msgid "Accent Insensitive"
-msgstr "Нечувствительность к ударению"
+msgstr "Без учёта диакритических знаков"
 
 msgid "Override Exclusions"
 msgstr "Отменить исключения"
@@ -1070,7 +1067,7 @@ msgid "Strikethrough"
 msgstr "Зачёркнутый"
 
 msgid "Use Selected Color"
-msgstr "Заголовок"
+msgstr "Использовать выбранный цвет"
 
 msgid "Use Selected Icon"
 msgstr "Значок ветви"
@@ -1100,7 +1097,7 @@ msgid "Unique Id"
 msgstr "Уникальный ID"
 
 msgid "Shared Nodes Group"
-msgstr "Сгруппировать ветви"
+msgstr "Группа общих ветвей"
 
 msgid "Choose Existing Tag"
 msgstr "Теги"
@@ -1139,7 +1136,7 @@ msgid "Include Node Name"
 msgstr "Печатать имя ветви"
 
 msgid "Links Tree in Every Page"
-msgstr "Дерево ссылок на каждой страницe"
+msgstr "Дерево ссылок на каждой странице"
 
 msgid "New Node in New Page"
 msgstr "Новую ветвь с новой страницы"
@@ -1264,7 +1261,7 @@ msgid ""
 "Error Parsing the CherryTree Path:\n"
 "\"%s\""
 msgstr ""
-"Ошибка открытия файла CherryTree:\n"
+"Ошибка при разборе пути CherryTree:\n"
 "\"%s\""
 
 msgid "Do you want to Open the Last Backup?"
@@ -1284,10 +1281,10 @@ msgid "Temporary Files were Created and Opened with External Applications."
 msgstr "Созданы временные файлы, которые открыты в другом приложении."
 
 msgid "Quit the External Applications Before Quit CherryTree."
-msgstr "Закройте внешнее приложение перед выходом из CherryTree."
+msgstr "Закройте внешние приложения перед выходом из CherryTree."
 
 msgid "Did you Quit the External Applications?"
-msgstr "Вы закрыли внешнее приложение?"
+msgstr "Вы закрыли внешние приложения?"
 
 #, c-format
 msgid "Cannot Save: \"%s\" is Read-Only"
@@ -1328,13 +1325,13 @@ msgid "No bookmarks"
 msgstr "Нет закладок"
 
 msgid "_File"
-msgstr "Файл"
+msgstr "_Файл"
 
 msgid "_Edit"
 msgstr "Правка"
 
 msgid "_Insert"
-msgstr "Вставка"
+msgstr "_Вставка"
 
 msgid "F_ormat"
 msgstr "Формат"
@@ -1358,7 +1355,7 @@ msgid "_Help"
 msgstr "Справка"
 
 msgid "Insert _Date Node"
-msgstr "Вставить ветвь с датой"
+msgstr "Вставить ветвь с _датой"
 
 msgid "Node _Move"
 msgstr "Переместить..."
@@ -1373,7 +1370,7 @@ msgid "_Import"
 msgstr "Импорт..."
 
 msgid "_Export"
-msgstr "Экспорт..."
+msgstr "_Экспорт..."
 
 msgid "_Preferences"
 msgstr "Настройки..."
@@ -1403,7 +1400,7 @@ msgid "_Find"
 msgstr "Найти..."
 
 msgid "_Replace"
-msgstr "Заменить..."
+msgstr "_Заменить..."
 
 msgid "Ro_w"
 msgstr "Строка"
@@ -1498,13 +1495,13 @@ msgid "Preferences"
 msgstr "Настройки программы"
 
 msgid "_Import Preferences..."
-msgstr "Восстановить настройки..."
+msgstr "_Импортировать настройки..."
 
 msgid "Import Preferences"
 msgstr "Восстановить настройки СherryТree из резервной копии"
 
 msgid "_Export Preferences..."
-msgstr "Сохранить настройки..."
+msgstr "_Экспорт настроек..."
 
 msgid "Export Preferences"
 msgstr "Сохранить резервную копию настроек СherryТree"
@@ -1534,7 +1531,7 @@ msgid "Edit/Insert"
 msgstr "Правка/Вставка"
 
 msgid "_Undo"
-msgstr "Отменить"
+msgstr "_Отменить"
 
 msgid "Undo Last Operation"
 msgstr ""
@@ -1710,7 +1707,7 @@ msgstr ""
 "без форматирования в буфер обмена"
 
 msgid "_Copy as Plain Text"
-msgstr "Копировать текст"
+msgstr "_Копировать как обычный текст"
 
 msgid "Copy as Plain Text, Discard the Rich Text Formatting"
 msgstr ""
@@ -1738,7 +1735,7 @@ msgstr ""
 "Вырезать текстовую строку в буфер обмена"
 
 msgid "C_opy Row"
-msgstr "Копировать строку"
+msgstr "_Копировать строку"
 
 msgid "Copy the Current Row/Selected Rows"
 msgstr ""
@@ -1934,7 +1931,7 @@ msgstr ""
 "Удалить строку из таблицы"
 
 msgid "Move Row _Up"
-msgstr "Строку вверх"
+msgstr "Строку в_верх"
 
 msgid "Move the Selected Row Up"
 msgstr ""
@@ -2149,7 +2146,7 @@ msgstr ""
 "будто его выделили маркером"
 
 msgid "Toggle _Bold Property"
-msgstr "Полужирный"
+msgstr "_Полужирный"
 
 msgid "Toggle Bold Property of the Selected Text"
 msgstr ""
@@ -2255,7 +2252,7 @@ msgstr ""
 "Уменьшить размер\n"
 "\n"
 "Уменьшить размер шрифта \n"
-"выделенного фрагмента теста"
+"выделенного фрагмента текста"
 
 msgid "Toggle Su_bscript Property"
 msgstr "Подстрочный знак"
@@ -2288,7 +2285,7 @@ msgstr ""
 "все знаки имеют одинаковую ширину"
 
 msgid "Set/Unset _Bulleted List"
-msgstr "Маркированный список"
+msgstr "_Маркированный список"
 
 msgid "Set/Unset the Current Paragraph/Selection as a Bulleted List"
 msgstr ""
@@ -2297,7 +2294,7 @@ msgstr ""
 "Начало маркированного списка"
 
 msgid "Set/Unset _Numbered List"
-msgstr "Нумерованный список"
+msgstr "_Нумерованный список"
 
 msgid "Set/Unset the Current Paragraph/Selection as a Numbered List"
 msgstr ""
@@ -2402,7 +2399,7 @@ msgid "Tools"
 msgstr "Инструменты"
 
 msgid "Enable/Disable _Spell Check"
-msgstr "Орфография"
+msgstr "_Включить/отключить проверку орфографии"
 
 msgid "Toggle Enable/Disable Spell Check"
 msgstr "Включить/Выключить проверку орфографии"
@@ -2423,7 +2420,7 @@ msgstr ""
 "Удалить лишние пробелы в конце строк"
 
 msgid "_Replace Tabs with Spaces"
-msgstr "Заменить табуляцию"
+msgstr "_Заменить табуляцию пробелами"
 
 msgid "Replace Tabs with Spaces"
 msgstr ""
@@ -2560,7 +2557,7 @@ msgstr ""
 "ветвь не добавляется, а становится активной"
 
 msgid "Insert Toda_y's Node Under Selected Node"
-msgstr "Вставить ветвь после..."
+msgstr "_Вставить сегодняшнюю ветвь под выбранной ветвью"
 
 msgid ""
 "Insert a Node with Hierarchy Year/Month/Day for Today Under the Selected Node"
@@ -2644,7 +2641,7 @@ msgid "_Handle Bookmarks..."
 msgstr "Управление закладками"
 
 msgid "Add to Boo_kmarks"
-msgstr "Добавить в закладки"
+msgstr "Добавить в _закладки"
 
 msgid "Add the Current Node to the Bookmarks List"
 msgstr ""
@@ -2680,7 +2677,7 @@ msgstr ""
 "Свернуть все ветви"
 
 msgid "Node _Up"
-msgstr "Ветвь вверх"
+msgstr "Ветвь в_верх"
 
 msgid "Move the Selected Node Up"
 msgstr ""
@@ -2698,7 +2695,7 @@ msgstr ""
 "Переместить ветвь вниз на один уровень"
 
 msgid "Node _Left"
-msgstr "Ветвь влево"
+msgstr "Ветвь в_лево"
 
 msgid "Move the Selected Node Left"
 msgstr ""
@@ -2716,7 +2713,7 @@ msgstr ""
 "Переместить ветвь вправо на один уровень"
 
 msgid "Node Change _Parent..."
-msgstr "Сменить родителя"
+msgstr "Сменить _родителя..."
 
 msgid "Change the Selected Node's Parent"
 msgstr ""
@@ -2751,9 +2748,7 @@ msgstr "Ветви по возрастанию"
 
 msgid "Sort all the Siblings of the Selected Node Ascending"
 msgstr ""
-"Ветви по возрастанию\n"
-"\n"
-"Сортировать ветви по возрастанию в выбранной ветви"
+"Сортировать все ветви одного уровня с выбранной по возрастанию"
 
 msgid "Sort Siblings D_escending"
 msgstr "Ветви по убыванию"
@@ -2816,7 +2811,7 @@ msgstr ""
 "содержимого в содержании ветвей"
 
 msgid "Find _Again"
-msgstr "Искать следующее..."
+msgstr "Искать _следующее..."
 
 msgid "Iterate the Last Find Operation"
 msgstr ""
@@ -2879,7 +2874,7 @@ msgid "View"
 msgstr "Вид"
 
 msgid "Show/Hide _Tree Explorer"
-msgstr "Обозреватель дерева"
+msgstr "Показать/скрыть _дерево"
 
 msgid "Toggle Show/Hide Tree"
 msgstr ""
@@ -3008,7 +3003,7 @@ msgstr ""
 "Удалить кнопку с именем последней посещённой ветви в заголовке"
 
 msgid "Full Screen _On/Off"
-msgstr "На весь экран"
+msgstr "На весь _экран"
 
 msgid "Toggle Full Screen On/Off"
 msgstr ""
@@ -3017,7 +3012,7 @@ msgstr ""
 "Полноэкранный просмотр"
 
 msgid "_Always On Top On/Off"
-msgstr "Всегда сверху"
+msgstr "Всегда _сверху"
 
 msgid "Always On Top On/Off"
 msgstr ""
@@ -3032,7 +3027,7 @@ msgid "Do Not Place the Menubar in the Titlebar"
 msgstr ""
 "Главное меню...\n"
 "\n"
-"Переместить строку гланого меню под заголовок окна"
+"Переместить строку главного меню под заголовок окна"
 
 msgid "Enable Menubar i_n Titlebar"
 msgstr "Гланое меню..."
@@ -3083,7 +3078,7 @@ msgstr ""
 "Получить внешние данные из текстового файла"
 
 msgid "From _Folder of Plain Text Files"
-msgstr "Из папки с текстовыми файлами"
+msgstr "Из папки с _текстовыми файлами"
 
 msgid "Add Nodes from a Folder of Plain Text Files to the Current Tree"
 msgstr ""
@@ -3101,7 +3096,7 @@ msgstr ""
 "Получить внешние данные из файла HTML"
 
 msgid "From _Folder of HTML Files"
-msgstr "Из папки с файлами HTML"
+msgstr "Из _папки с файлами HTML"
 
 msgid "Add Nodes from a Folder of HTML Files to the Current Tree"
 msgstr ""
@@ -3128,7 +3123,7 @@ msgstr ""
 "Получить внешние данные из папки с файлами Markdown"
 
 msgid "From _Gnote Folder"
-msgstr "Из Gnote"
+msgstr "Из _Gnote"
 
 msgid "Add Nodes of a Gnote Folder to the Current Tree"
 msgstr ""
@@ -3137,7 +3132,7 @@ msgstr ""
 "Получить внешние данные из папки Gnote"
 
 msgid "From _KeepNote Folder"
-msgstr "Из KeepNote"
+msgstr "Из _KeepNote"
 
 msgid "Add Nodes of a KeepNote Folder to the Current Tree"
 msgstr ""
@@ -3305,7 +3300,7 @@ msgid "Donate to Support CherryTree"
 msgstr "Поддержать CherryTree пожертвованием"
 
 msgid "Online _Manual"
-msgstr "Справка в интернете"
+msgstr "Справка в _интернете"
 
 msgid "CherryTree's Online Manual"
 msgstr ""
@@ -3383,7 +3378,7 @@ msgstr ""
 "Вырезать файл в буфер обмена"
 
 msgid "_Copy Embedded File"
-msgstr "Копировать файл"
+msgstr "_Копировать вложенный файл"
 
 msgid "Copy the Selected Embedded File"
 msgstr ""
@@ -3392,7 +3387,7 @@ msgstr ""
 "Копировать файл в буфер обмена"
 
 msgid "_Delete Embedded File"
-msgstr "Удалить файл"
+msgstr "_Удалить вложенный файл"
 
 msgid "Delete the Selected Embedded File"
 msgstr ""
@@ -3444,7 +3439,7 @@ msgstr ""
 "Вырезать выбранный блок LaTeX в буфер обмена"
 
 msgid "_Copy LatexBox"
-msgstr "Копировать LaTeX"
+msgstr "_Копировать блок LaTeX"
 
 msgid "Copy the Selected LatexBox"
 msgstr ""
@@ -3499,7 +3494,7 @@ msgstr ""
 "Копировать изображение в буфер обмена"
 
 msgid "_Delete Image"
-msgstr "Удалить изображение"
+msgstr "_Удалить изображение"
 
 msgid "Delete the Selected Image"
 msgstr ""
@@ -3541,7 +3536,7 @@ msgstr ""
 "Изменить свойства ссылки"
 
 msgid "C_ut Link"
-msgstr "Вырезать ссылку"
+msgstr "_Вырезать ссылку"
 
 msgid "Cut the Selected Link"
 msgstr ""
@@ -3634,7 +3629,7 @@ msgid "Dedicated Bookmarks Menu in Menubar"
 msgstr "Показать закладки в главном меню"
 
 msgid "Menubar in Titlebar"
-msgstr "Гланое меню в строке заголовка"
+msgstr "Главное меню в строке заголовка"
 
 msgid "Toolbar Icons Size"
 msgstr "Размер значков на панели инструментов"
@@ -3702,8 +3697,7 @@ msgstr "Изменить комбинацию клавиш"
 #, c-format
 msgid "The Keyboard Shortcut '%s' is already in use."
 msgstr ""
-" \n"
-"Комбинация клавиш ' %s ' уже используется!"
+"_Комбинация клавиш '%s' уже используется!"
 
 #, c-format
 msgid "The current associated action is '%s'"
@@ -3753,7 +3747,7 @@ msgid "Reload After External Update to CT* File"
 msgstr "Повторно загрузить документ после изменения"
 
 msgid "Enable Debug Log"
-msgstr "Использовать лог-файл"
+msgstr "Включить журнал отладки"
 
 msgid "Debug Log Directory"
 msgstr "Выбрать..."
@@ -3879,7 +3873,7 @@ msgid "Chars for Bulleted List"
 msgstr "Маркированный список"
 
 msgid "Chars for Todo List"
-msgstr "Список задач                    "
+msgstr "Символы списка задач"
 
 msgid "Chars for Table Of Content"
 msgstr "Оглавление                       "
@@ -3888,7 +3882,7 @@ msgid "Chars for Smart Double Quotes"
 msgstr "Для автозамены двойных кавычек"
 
 msgid "Chars for Smart Single Quotes"
-msgstr "Для автозамены кавычек                 "
+msgstr "Символы для типографских одинарных кавычек"
 
 msgid "Enable Smart Quotes Auto Replacement"
 msgstr "Автозамена кавычек"
@@ -3972,7 +3966,7 @@ msgid "Code"
 msgstr "Код"
 
 msgid "Style Schemes"
-msgstr "Текстовый редактор"
+msgstr "Схемы оформления"
 
 msgid "Text Foreground"
 msgstr "Текст"
@@ -3996,7 +3990,7 @@ msgid "Line Numbers Background"
 msgstr "Фон нумерации строк"
 
 msgid "Style Scheme Editor"
-msgstr "Настраиваемая тема"
+msgstr "Редактор схем оформления"
 
 msgid "Set Dark Theme Icons"
 msgstr "Тёмные значки"
@@ -4008,7 +4002,7 @@ msgid "Set Default Icons"
 msgstr "Значки по умолчанию"
 
 msgid "Icon Theme"
-msgstr "Тема"
+msgstr "Тема значков"
 
 msgid "Split Toolbar"
 msgstr "Разделитель"

@@ -284,6 +284,7 @@ msgstr "将节点类型更改为自动语法高亮将删除此节点中所有富
 msgid "Are you sure to <b>Delete the node '%s'?</b>"
 msgstr "确实要<b>删除节点“%s”吗</b>"
 
+#, c-format
 msgid "Are you sure to <b>Delete %s selected nodes?</b>"
 msgstr "确定要<b>删除选中的 %s 个节点</b>吗？"
 
@@ -804,7 +805,7 @@ msgid "Online Manual"
 msgstr "在线手册"
 
 msgid "Accent Insensitive"
-msgstr "不区分重音"
+msgstr "不区分变音符号"
 
 msgid "Override Exclusions"
 msgstr "覆盖排除项"
@@ -936,10 +937,10 @@ msgid "Less"
 msgstr "更少"
 
 msgid "Question"
-msgstr "询问"
+msgstr "问题"
 
 msgid "Info"
-msgstr "消息"
+msgstr "信息"
 
 msgid "Error"
 msgstr "错误"
@@ -1063,7 +1064,7 @@ msgid "Selected Node and Subnodes"
 msgstr "已选择的节点和子节点"
 
 msgid "All the Tree"
-msgstr "所有的树"
+msgstr "整棵树"
 
 msgid "Include Node Name"
 msgstr "包含节点名称"
@@ -1106,7 +1107,7 @@ msgstr ""
 "路径等命令"
 
 msgid "Could not access the executables 'latex' and 'dvipng'"
-msgstr "无法访问可以执行文件“latex”和“dvipng”"
+msgstr "无法访问可执行文件“latex”和“dvipng”"
 
 msgid "For example, on Ubuntu the packages to install are:"
 msgstr "例如，在Ubuntu上安装软件包："
@@ -1198,7 +1199,7 @@ msgid "Quit the External Applications Before Quit CherryTree."
 msgstr "退出CherryTree前先退出外部程序。"
 
 msgid "Did you Quit the External Applications?"
-msgstr "要退出外部程序吗？"
+msgstr "您是否已退出外部程序？"
 
 #, c-format
 msgid "Cannot Save: \"%s\" is Read-Only"
@@ -1578,7 +1579,7 @@ msgid "_Add Column"
 msgstr "添加列(_A)"
 
 msgid "Add a Table Column"
-msgstr "添加列表"
+msgstr "添加表格列"
 
 msgid "Cu_t Column"
 msgstr "剪切列(_t)"
@@ -1767,7 +1768,7 @@ msgid "Format"
 msgstr "格式化"
 
 msgid "Format Clo_ne"
-msgstr "单独格式化(_n)"
+msgstr "复制格式(_n)"
 
 msgid "Clone the Text Format Type at Cursor"
 msgstr "在光标处克隆文本格式类型"
@@ -2056,7 +2057,7 @@ msgid ""
 msgstr "在根节点下插入今日的年/月/日层级节点"
 
 msgid "Insert Toda_y's Node Under Selected Node"
-msgstr "在选中节点后插入今日节点(_Y)"
+msgstr "在选中节点下插入今日节点(_Y)"
 
 msgid ""
 "Insert a Node with Hierarchy Year/Month/Day for Today Under the Selected Node"
@@ -2116,7 +2117,7 @@ msgid "Remove from Boo_kmarks"
 msgstr "从书签中移除(_k)"
 
 msgid "Remove the Current Node from the Bookmarks List"
-msgstr "从当前节点到书签列表中删除"
+msgstr "从书签列表中移除当前节点"
 
 msgid "E_xpand All Nodes"
 msgstr "展开所有节点(_X)"
@@ -2311,7 +2312,7 @@ msgid "Toggle _Focus Tree/Text"
 msgstr "切换树/文本焦点(_F)"
 
 msgid "Toggle Focus Between Tree and Text"
-msgstr "在树和文本件切换焦点"
+msgstr "在树和文本之间切换焦点"
 
 msgid "_Increase Toolbar Icons Size"
 msgstr "增加工具栏图标大小(_I)"
@@ -2464,7 +2465,7 @@ msgid "From T_reepad Lite File"
 msgstr "来自Treepad文件(_R)"
 
 msgid "Add Nodes of a Treepad Lite File to the Current Tree"
-msgstr "将Treepad文件添加节点到当前树"
+msgstr "将Treepad Lite文件中的节点添加到当前树"
 
 msgid "From _Zim Folder"
 msgstr "来自Zim文件夹(_Z)"
@@ -2991,7 +2992,7 @@ msgid "Enable Markdown Auto Replacement (Experimental)"
 msgstr "启用Markdown自动替换（实验性）。"
 
 msgid "Scale"
-msgstr "规模"
+msgstr "尺寸"
 
 msgid "Text Color Foreground"
 msgstr "文本颜色前景"

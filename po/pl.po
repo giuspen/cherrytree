@@ -95,7 +95,7 @@ msgid "Your system does not support the System Tray"
 msgstr "Twój system nie wspiera zasobnika systemowego"
 
 msgid "This Change will have Effect Only After Restarting CherryTree."
-msgstr "Ta zmiana zostanie zatwierdzona po ponownym uruchomieniu CherryTree."
+msgstr "Ta zmiana zacznie obowiązywać dopiero po ponownym uruchomieniu CherryTree."
 
 msgid "Replace in Current Node"
 msgstr "Zamień w aktualnej gałęzi"
@@ -147,7 +147,7 @@ msgid "Checking for Newer Version..."
 msgstr "Sprawdzanie czy jest nowa wersja..."
 
 msgid "Failed to Retrieve Latest Version Information - Try Again Later."
-msgstr "Nie udało się pobrać informacji o nowej wersji - spróbuj pózniej."
+msgstr "Nie udało się pobrać informacji o najnowszej wersji - spróbuj później."
 
 msgid "A Newer Version Is Available!"
 msgstr "Nowa wersja jest dostępna!"
@@ -578,10 +578,11 @@ msgid ""
 "crash, the unencrypted document will remain in the temporary folder."
 msgstr ""
 "CT zapisuje dokument w zaszyfrowanym archiwum 7zip. Gdy dokument jest "
-"przeglądany lub edytowany, CT wypakowuje go do katalogu tymczasowego, i "
-"pracuje na niezaszyfrowanej wersji dokumentu. Gdy aplikacja jest zamykana "
-"plik jest usuwany. Gdy aplikacja lub system się zawiesi plik pozostaje w "
-"katalogu tymczasowym."
+"przeglądany lub edytowany, CT wypakowuje zaszyfrowane archiwum do katalogu "
+"tymczasowego i pracuje na jego niezaszyfrowanej kopii. Po zamknięciu dokumentu "
+"niezaszyfrowana kopia jest usuwana z katalogu tymczasowego. Pamiętaj, że w razie "
+"awarii aplikacji lub systemu niezaszyfrowany dokument pozostanie w katalogu "
+"tymczasowym."
 
 msgid "Enter the New Password Twice"
 msgstr "Wprowadź nowe hasło dwa razy"
@@ -628,7 +629,7 @@ msgstr "Użyj wbudowanego terminala"
 msgid ""
 "A Hierarchical Note Taking Application, featuring Rich Text and Syntax "
 "Highlighting"
-msgstr "Strukturalny Notes. Cechy: WYSIWYG edytor oraz kolorowanie składni"
+msgstr "Hierarchiczna aplikacja do notatek z formatowanym tekstem i podświetlaniem składni"
 
 msgid ""
 "\n"
@@ -808,7 +809,7 @@ msgid "Replace options"
 msgstr "Opcje zamieniania"
 
 msgid "Match Case"
-msgstr "Pasująca wielkość"
+msgstr "Dopasuj wielkość liter"
 
 msgid "Regular Expression"
 msgstr "Wyrażenie regularne"
@@ -992,7 +993,7 @@ msgid "There are No Anchors in the Selected Node."
 msgstr "Brak kotwic w aktualnej gałęzi."
 
 msgid "Choose Existing Anchor"
-msgstr "Wybierz istniejącą kotwice"
+msgstr "Wybierz istniejącą kotwicę"
 
 msgid "Anchor Name"
 msgstr "Nazwa kotwicy"
@@ -1083,7 +1084,7 @@ msgid "Include Node Name"
 msgstr "Dołącz nazwę gałęzi"
 
 msgid "Links Tree in Every Page"
-msgstr "Łącz drzewo na każdej stronie"
+msgstr "Drzewo linków na każdej stronie"
 
 msgid "New Node in New Page"
 msgstr "Nowa gałąź na nowej stronie"
@@ -1263,7 +1264,7 @@ msgid "_Edit"
 msgstr "Edyc_ja"
 
 msgid "_Insert"
-msgstr "Dodaj"
+msgstr "Wst_aw"
 
 msgid "F_ormat"
 msgstr "For_mat"
@@ -1320,7 +1321,7 @@ msgid "_Justify"
 msgstr "Wyjustuj"
 
 msgid "Toggle _Font Property"
-msgstr "Przełącz właściwości tekstu"
+msgstr "Przełącz właściwość czcionki"
 
 msgid "_Toggle Heading Property"
 msgstr "Przełącz właściwości nagłówka"
@@ -1428,7 +1429,7 @@ msgid "Edit/Insert"
 msgstr "Edytuj/Wstaw"
 
 msgid "_Undo"
-msgstr "Cofnij"
+msgstr "_Cofnij"
 
 msgid "Undo Last Operation"
 msgstr "Cofnij ostatnią operację"
@@ -1506,7 +1507,7 @@ msgid "_Lower Case of Selection/Word"
 msgstr "Małe znaki zaznaczenia/słowa"
 
 msgid "Lower the Case of the Selection/the Underlying Word"
-msgstr "Zmień zaznaczenie/słowo na małe znaki"
+msgstr "Zamień zaznaczony tekst lub słowo pod kursorem na małe litery"
 
 msgid "_Upper Case of Selection/Word"
 msgstr "Duże znaki zaznaczenia/słowa"
@@ -1527,7 +1528,7 @@ msgid "Cut as Plain Text, Discard the Rich Text Formatting"
 msgstr "Wytnij jako tekst surowy, odrzucając formatowanie"
 
 msgid "_Copy as Plain Text"
-msgstr "Kopiuj jako surowy tekst"
+msgstr "_Kopiuj jako surowy tekst"
 
 msgid "Copy as Plain Text, Discard the Rich Text Formatting"
 msgstr "Kopiuj jako surowy tekst, odrzucając formatowanie"
@@ -1545,7 +1546,7 @@ msgid "Cut the Current Row/Selected Rows"
 msgstr "Wytnij aktualny wiersz/zaznaczone wiersze"
 
 msgid "C_opy Row"
-msgstr "Kopiuj wiersz"
+msgstr "_Kopiuj wiersz"
 
 msgid "Copy the Current Row/Selected Rows"
 msgstr "Kopiuj aktualny wiersz/zaznaczone wiersze"
@@ -1674,7 +1675,7 @@ msgid "Delete the Selected Table Row"
 msgstr "Usuń zaznaczony wiersz w tabeli"
 
 msgid "Move Row _Up"
-msgstr "Przenieś wiersz wyżej"
+msgstr "Przenieś wiersz w _górę"
 
 msgid "Move the Selected Row Up"
 msgstr "Przenieś zaznaczony wiersz wyżej"
@@ -1815,7 +1816,7 @@ msgid "Change the Color of the Selected Text Background"
 msgstr "Zmień kolor tła zaznaczonego tekstu"
 
 msgid "Toggle _Bold Property"
-msgstr "Przełącz pogrubienie"
+msgstr "Przełącz _pogrubienie"
 
 msgid "Toggle Bold Property of the Selected Text"
 msgstr "Przełącz pogrubienie dla zaznaczonego tekstu"
@@ -1899,13 +1900,13 @@ msgid "Toggle Monospace Property of the Selected Text"
 msgstr "Przełącz Monospace dla zaznaczonego tekstu"
 
 msgid "Set/Unset _Bulleted List"
-msgstr "Przełącz wypunktowaną listę"
+msgstr "Przełącz _wypunktowaną listę"
 
 msgid "Set/Unset the Current Paragraph/Selection as a Bulleted List"
 msgstr "Przełącz aktualny paragraf/zaznaczenie jako lista wypunktowana"
 
 msgid "Set/Unset _Numbered List"
-msgstr "Przełącz numerowaną listę"
+msgstr "Przełącz _numerowaną listę"
 
 msgid "Set/Unset the Current Paragraph/Selection as a Numbered List"
 msgstr "Przełącz aktualny paragraf/zaznaczenie jako listę numerowaną"
@@ -1986,10 +1987,10 @@ msgid "Strip Trailing Spaces"
 msgstr "Usuń nadmiarowe spacje"
 
 msgid "_Replace Tabs with Spaces"
-msgstr "_Zamień TABy na spacje"
+msgstr "_Zamień tabulatory na spacje"
 
 msgid "Replace Tabs with Spaces"
-msgstr "Zamień z TABy na spacje"
+msgstr "Zamień tabulatory na spacje"
 
 msgid "_Command Palette..."
 msgstr "Paleta _poleceń..."
@@ -2105,7 +2106,7 @@ msgid "Toggle _Read Only"
 msgstr "Przełącz tylko do odczytu"
 
 msgid "Toggle the Read Only Property of the Selected Node"
-msgstr "Przełącz 'tylko do odczytu' dla zaznaczonego tekstu"
+msgstr "Przełącz właściwość „tylko do odczytu” dla zaznaczonej gałęzi"
 
 msgid "Cop_y Link to Node"
 msgstr "Kopiuj link do gałęzi"
@@ -2149,7 +2150,7 @@ msgid "Collapse All the Tree Nodes"
 msgstr "Zwiń wszystkie gałęzie"
 
 msgid "Node _Up"
-msgstr "Gałąź do góry"
+msgstr "Gałąź do _góry"
 
 msgid "Move the Selected Node Up"
 msgstr "Przenieś gałąź wyżej"
@@ -2161,7 +2162,7 @@ msgid "Move the Selected Node Down"
 msgstr "Przenieś gałąź niżej"
 
 msgid "Node _Left"
-msgstr "Gałąź w lewo"
+msgstr "Gałąź w _lewo"
 
 msgid "Move the Selected Node Left"
 msgstr "Przenieś gałąź w lewo"
@@ -2194,7 +2195,7 @@ msgid "Sort Siblings A_scending"
 msgstr "Posortuj gałęzie potomne rosnąco"
 
 msgid "Sort all the Siblings of the Selected Node Ascending"
-msgstr "Posortuj wszystkie potomne gałęzie rosnąco"
+msgstr "Posortuj wszystkie gałęzie na tym samym poziomie co zaznaczona rosnąco"
 
 msgid "Sort Siblings D_escending"
 msgstr "Posortuj gałęzie potomne malejąco"
@@ -2278,7 +2279,7 @@ msgid "View"
 msgstr "Widok"
 
 msgid "Show/Hide _Tree Explorer"
-msgstr "Wyświetl/Ukryj Drzewo Gałęzi"
+msgstr "Wyświetl/ukryj _drzewo gałęzi"
 
 msgid "Toggle Show/Hide Tree"
 msgstr "Przełącz wyświetlanie Drzewa"
@@ -2356,7 +2357,7 @@ msgid "Decrease the Number of Last Visited Nodes on Node Name Header"
 msgstr "Zmniejsz liczbę ostatnio odwiedzonych gałęzi w nagłówku nazwy gałęzi"
 
 msgid "Full Screen _On/Off"
-msgstr "Pełny ekran Włącz/Wyłącz"
+msgstr "Pełny ekran _włącz/wyłącz"
 
 msgid "Toggle Full Screen On/Off"
 msgstr "Przełącz pełny ekran"
@@ -2407,7 +2408,7 @@ msgid "Add Node from a Plain Text File to the Current Tree"
 msgstr "Dodaj gałąź z pliku tekstowego do aktualnego drzewa"
 
 msgid "From _Folder of Plain Text Files"
-msgstr "Z katalogu z plikami tekstowymi"
+msgstr "Z _katalogu z plikami tekstowymi"
 
 msgid "Add Nodes from a Folder of Plain Text Files to the Current Tree"
 msgstr "Dodaj gałęzie z katalogu z plikami tekstowymi do aktualnego drzewa"
@@ -2419,7 +2420,7 @@ msgid "Add Node from an HTML File to the Current Tree"
 msgstr "Dodaj gałąź z pliku HTML do aktualnego drzewa"
 
 msgid "From _Folder of HTML Files"
-msgstr "Z katalogu z plikami HTML"
+msgstr "Z _katalogu z plikami HTML"
 
 msgid "Add Nodes from a Folder of HTML Files to the Current Tree"
 msgstr "Dodaj gałęzie z katalogu z plikami HTML do aktualnego drzewa"
@@ -2602,13 +2603,13 @@ msgid "Cut the Selected Embedded File"
 msgstr "Wytnij zaznaczony plik"
 
 msgid "_Copy Embedded File"
-msgstr "Kopiuj załączony plik"
+msgstr "_Kopiuj załączony plik"
 
 msgid "Copy the Selected Embedded File"
 msgstr "Kopiuj zaznaczony plik"
 
 msgid "_Delete Embedded File"
-msgstr "Usuń załączony plik"
+msgstr "_Usuń załączony plik"
 
 msgid "Delete the Selected Embedded File"
 msgstr "Usuń zaznaczony plik"
@@ -2641,7 +2642,7 @@ msgid "Cut the Selected LatexBox"
 msgstr "Wytnij zaznaczone pole Latex"
 
 msgid "_Copy LatexBox"
-msgstr "Kopiuj pole Latex"
+msgstr "_Kopiuj pole Latex"
 
 msgid "Copy the Selected LatexBox"
 msgstr "Kopiuj zaznaczone pole Latex"
@@ -2689,7 +2690,7 @@ msgid "Edit the Link Associated to the Image"
 msgstr "Zmień link przypisany do obrazu"
 
 msgid "D_ismiss Link"
-msgstr "Odrzuć link"
+msgstr "O_dłącz link"
 
 msgid "Dismiss the Link Associated to the Image"
 msgstr "Odrzuć link przypisany do obrazu"
@@ -2704,7 +2705,7 @@ msgid "Edit the Underlying Link"
 msgstr "Zmień link"
 
 msgid "C_ut Link"
-msgstr "Wytnij link"
+msgstr "_Wytnij link"
 
 msgid "Cut the Selected Link"
 msgstr "Wytnij zaznaczony link"
@@ -2815,7 +2816,7 @@ msgid "Menus"
 msgstr "Menu"
 
 msgid "Max Search Results per Page"
-msgstr "Liczba wyników wyszukiwania na stronę"
+msgstr "Maksymalna liczba wyników wyszukiwania na stronę"
 
 msgid "Save Search/Replace History Between Sessions"
 msgstr "Zapisuj historię Znajdź/Zamień pomiędzy sesjami"
@@ -2907,7 +2908,7 @@ msgid "Debug Log Directory"
 msgstr "Katalog logów debugowania"
 
 msgid "Enable System Tray Docking"
-msgstr "Włącz dokowanie w ikonie"
+msgstr "Włącz dokowanie w zasobniku systemowym"
 
 msgid "Start Minimized in the System Tray"
 msgstr "Na starcie uruchom w zasobniku"
@@ -3006,7 +3007,7 @@ msgid "At Triple Click Select the Whole Paragraph"
 msgstr "Przy potrójnym kliknięciu zaznacz cały paragraf"
 
 msgid "Enable Markdown Auto Replacement (Experimental)"
-msgstr "Włącz inteligentną zamianę Markdown"
+msgstr "Włącz automatyczną zamianę Markdown (eksperymentalne)"
 
 msgid "Scale"
 msgstr "Skala"
@@ -3153,7 +3154,7 @@ msgid "Set Light Theme Icons"
 msgstr "Jasny motyw ikon"
 
 msgid "Set Default Icons"
-msgstr "Domyślne ikony"
+msgstr "Ustaw domyślne ikony"
 
 msgid "Icon Theme"
 msgstr "Motyw ikon"

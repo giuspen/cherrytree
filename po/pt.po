@@ -60,8 +60,8 @@ msgid ""
 "The file/folder in use cannot be overwritten!\n"
 "Please use a different name or location."
 msgstr ""
-"O ficheiro/Pasta em uso não pode ser sobrescrito|\n"
-"Por favor use um nome ou pasta diferente."
+"O ficheiro/pasta em uso não pode ser sobrescrito!\n"
+"Por favor, utilize um nome ou localização diferente."
 
 #, c-format
 msgid ""
@@ -76,8 +76,8 @@ msgid ""
 "A file '%s' already exists in '%s'.\n"
 "<b>Do you want to replace it?</b>"
 msgstr ""
-"Uma ficheiro%s já existe em '%s'. \n"
-"<b>Pretende substitui-lo?</b>"
+"Um ficheiro '%s' já existe em '%s'.\n"
+"<b>Pretende substituí-lo?</b>"
 
 msgid "PDF File"
 msgstr "Ficheiro PDF"
@@ -108,7 +108,7 @@ msgstr "Resultados"
 
 #, c-format
 msgid "<b>The pattern '%s' was not found</b>"
-msgstr "A sequência '%s' não foi encontrado"
+msgstr "<b>A sequência '%s' não foi encontrada</b>"
 
 msgid "Replace in Multiple Nodes"
 msgstr "Substituir em Múltiplos nós"
@@ -126,7 +126,7 @@ msgid ": "
 msgstr ": "
 
 msgid "No Previous Text Format Was Performed During This Session."
-msgstr "Nenhuma formatação de texto predefinida foi feita nesta sessão."
+msgstr "Nenhuma formatação de texto foi feita anteriormente nesta sessão."
 
 msgid "Link Name"
 msgstr "Nome da ligação"
@@ -264,7 +264,7 @@ msgstr ""
 "Este recurso não está disponível em nós com realce automático de sintaxe."
 
 msgid "No Table is Selected."
-msgstr "Nenhum texto foi selecionado."
+msgstr "Nenhuma tabela foi selecionada."
 
 msgid "No CodeBox is Selected."
 msgstr "Nenhuma caixa de código selecionada."
@@ -345,7 +345,7 @@ msgid "The Size of the Toolbar Icons is already at the Maximum Value."
 msgstr "O tamanho dos ícones da barra de ferramentas já está no valor máximo."
 
 msgid "The Size of the Toolbar Icons is already at the Minimum Value."
-msgstr "O tamanho dos ícones da barra de ferramentos já está no valor mínimo."
+msgstr "O tamanho dos ícones da barra de ferramentas já está no valor mínimo."
 
 msgid "Print CherryTree version"
 msgstr "Mostrar versão CherryTree"
@@ -574,7 +574,7 @@ msgstr ""
 "passe"
 
 msgid "Multiple Files in Hierarchical Folder Structure"
-msgstr "Múltiplos ficheiros numa estrutura de pastas hierarquica"
+msgstr "Múltiplos ficheiros numa estrutura de pastas hierárquica"
 
 msgid "Storage Type"
 msgstr "Tipo de Armazenamento"
@@ -737,7 +737,7 @@ msgid "Image Properties"
 msgstr "Propriedades da imagem"
 
 msgid "Rotate Left"
-msgstr "Rodas para a _esquerda"
+msgstr "Rodar para a _esquerda"
 
 msgid "Rotate Right"
 msgstr "Rodar para a _direita"
@@ -832,7 +832,7 @@ msgid "Online Manual"
 msgstr "Manual Online"
 
 msgid "Accent Insensitive"
-msgstr "Independente do contexto"
+msgstr "Ignorar acentos"
 
 msgid "Override Exclusions"
 msgstr "Anular Exclusões"
@@ -868,10 +868,10 @@ msgid "First in All Range"
 msgstr "Primeiro em todo o alcance"
 
 msgid "Node Created After"
-msgstr "Criar nó depois"
+msgstr "Nó criado depois"
 
 msgid "Node Created Before"
-msgstr "Criar nó antes"
+msgstr "Nó criado antes"
 
 msgid "Node Modified After"
 msgstr "Modificar nó depois"
@@ -1030,10 +1030,10 @@ msgid "Strikethrough"
 msgstr "Rasurado"
 
 msgid "Use Selected Color"
-msgstr "Escolher Cor"
+msgstr "Usar a cor selecionada"
 
 msgid "Use Selected Icon"
-msgstr "Escolher Ícone"
+msgstr "Usar o ícone selecionado"
 
 msgid "Rich Text"
 msgstr "Texto Formatado"
@@ -1099,7 +1099,7 @@ msgid "Include Node Name"
 msgstr "Incluir nome do nó"
 
 msgid "Links Tree in Every Page"
-msgstr "Ligação à Árvore em cada página"
+msgstr "Árvore de ligações em cada página"
 
 msgid "New Node in New Page"
 msgstr "Novo nó em nova página"
@@ -1182,7 +1182,7 @@ msgid "Spell Check"
 msgstr "Verificação Ortográfica"
 
 msgid "Word Count"
-msgstr "Contar palavras"
+msgstr "Contagem de palavras"
 
 msgid "Date Created"
 msgstr "Data de criação"
@@ -1197,8 +1197,8 @@ msgid ""
 "No Previous Node Copy Was Performed During This Session or the Source Tree "
 "is No Longer Available."
 msgstr ""
-"Não foi copiado nenhum Nó nesta sessão, ou o nó principal da árvore já não "
-"está disponível."
+"Não foi copiado nenhum nó nesta sessão ou a árvore de origem já não está "
+"disponível."
 
 msgid "Show Menubar:"
 msgstr "Mostrar Barra de Menu:"
@@ -1223,7 +1223,7 @@ msgstr "Falha a ler dados da Cópia de Segurança"
 
 #, c-format
 msgid "No node named '%s' found."
-msgstr "Nenhum nome de nó '%s' encontrado."
+msgstr "Nenhum nó chamado '%s' encontrado."
 
 msgid "Temporary Files were Created and Opened with External Applications."
 msgstr "Ficheiros temporários foram criados e abertos por aplicações externas."
@@ -1232,7 +1232,7 @@ msgid "Quit the External Applications Before Quit CherryTree."
 msgstr "Saia das aplicações externas antes de sair do CherryTree."
 
 msgid "Did you Quit the External Applications?"
-msgstr "Você saiu das aplicações externas?"
+msgstr "Saiu das aplicações externas?"
 
 #, c-format
 msgid "Cannot Save: \"%s\" is Read-Only"
@@ -1445,7 +1445,7 @@ msgid "Edit/Insert"
 msgstr "Editar/Inserir"
 
 msgid "_Undo"
-msgstr "_Reverter"
+msgstr "_Desfazer"
 
 msgid "Undo Last Operation"
 msgstr "Reverte última operação"
@@ -1523,7 +1523,7 @@ msgid "_Lower Case of Selection/Word"
 msgstr "_Tornar em Minúsculas Seleção/Palavra"
 
 msgid "Lower the Case of the Selection/the Underlying Word"
-msgstr "Torna dm minúsculas a região selecionada"
+msgstr "Torna minúsculas a seleção/a palavra subjacente"
 
 msgid "_Upper Case of Selection/Word"
 msgstr "_Tornar em Maiúsculas Seleção/Palavra"
@@ -1598,7 +1598,7 @@ msgid "Cut the Selected Table"
 msgstr "Recorta a tabela selecionada"
 
 msgid "_Copy Table"
-msgstr "_Cortar tabela"
+msgstr "_Copiar tabela"
 
 msgid "Copy the Selected Table"
 msgstr "Copia a tabela selecionada"
@@ -1616,7 +1616,7 @@ msgid "Add a Table Column"
 msgstr "Adiciona uma coluna à tabela"
 
 msgid "Cu_t Column"
-msgstr "Cortar coluna"
+msgstr "C_ortar coluna"
 
 msgid "Cut a Table Column"
 msgstr "Cortar uma coluna da tabela"
@@ -1631,13 +1631,13 @@ msgid "_Paste Column"
 msgstr "Co_lar uma coluna"
 
 msgid "Paste a Table Column"
-msgstr "Colar uma linha da tabela"
+msgstr "Colar uma coluna da tabela"
 
 msgid "De_lete Column"
-msgstr "Excluir coluna"
+msgstr "E_liminar coluna"
 
 msgid "Delete the Selected Table Column"
-msgstr "Excluir a coluna selecionada"
+msgstr "Eliminar a coluna selecionada"
 
 msgid "Move Column _Left"
 msgstr "Mover coluna para a esquerda"
@@ -1703,7 +1703,7 @@ msgid "Move the Selected Row Down"
 msgstr "Move para baixo a linha selecionada"
 
 msgid "Sort Rows De_scending"
-msgstr "Ordenar Linhas Decre_scendo"
+msgstr "Ordenar linhas por ordem de_screscente"
 
 msgid "Sort all the Rows Descending"
 msgstr "Ordena todas as linhas de forma descendente"
@@ -1859,7 +1859,7 @@ msgid "Toggle h_1 Property"
 msgstr "Alternar h_1"
 
 msgid "Toggle h1 Property of the Selected Text"
-msgstr "Alterna o estado de h1 do estado selecionado"
+msgstr "Alterna a propriedade h1 do texto selecionado"
 
 msgid "Toggle h_2 Property"
 msgstr "Alternar h_2"
@@ -1913,10 +1913,10 @@ msgid "Toggle _Monospace Property"
 msgstr "Alternar _Espaçamento das palavras"
 
 msgid "Toggle Monospace Property of the Selected Text"
-msgstr "Alterna o estado de espaçamento no texto selecionado"
+msgstr "Alterna a propriedade monoespaçada do texto selecionado"
 
 msgid "Set/Unset _Bulleted List"
-msgstr "Ativar/desativa Lista de _Marcadores"
+msgstr "Ativar/desativar lista de _marcadores"
 
 msgid "Set/Unset the Current Paragraph/Selection as a Bulleted List"
 msgstr "Ativa/Desativa uma lista de marcadores no parágrafo ou seleção atual"
@@ -1976,7 +1976,7 @@ msgid "Expand TOC Headers"
 msgstr "Expandir cabeçalhos tabela índice"
 
 msgid "_Collapse TOC Headers"
-msgstr "_Condensar cabeçalhos tabela índice"
+msgstr "_Recolher cabeçalhos do índice"
 
 msgid "Collapse TOC Headers"
 msgstr "Condensar cabeçalhos tabela índice"
@@ -2018,7 +2018,7 @@ msgid "_Execute Code All"
 msgstr "_Executar todo o código"
 
 msgid "Execute All Code in CodeBox or Node"
-msgstr "_Executa o código da caixa de código ou da Seleção"
+msgstr "Executa todo o código na caixa de código ou no nó"
 
 msgid "E_xecute Code Line or Selection"
 msgstr "E_xecuta linha de Código ou Seleção"
@@ -2075,10 +2075,10 @@ msgid "Copy Node and S_ubnodes"
 msgstr "Copiar Nós e S_ubnós"
 
 msgid "Copy the Selected Node and the Subnodes"
-msgstr "Copiar os Nós Selecionados e os Subnós"
+msgstr "Copiar o nó selecionado e os subnós"
 
 msgid "_Paste Node and Subnodes"
-msgstr "_Colar os Nós e Subnos"
+msgstr "_Colar o nó e os subnós"
 
 msgid "Paste the Copied Node and Subnodes"
 msgstr "Cole os Nós e Subnós copiados"
@@ -2091,7 +2091,7 @@ msgid ""
 msgstr "Insere um novo nó com hierarquia Ano/Mês/Dia para hoje"
 
 msgid "Insert Toda_y's Node Under Selected Node"
-msgstr "Inserir nó do dia de _hoje"
+msgstr "Inserir o nó de _hoje sob o nó selecionado"
 
 msgid ""
 "Insert a Node with Hierarchy Year/Month/Day for Today Under the Selected Node"
@@ -2131,7 +2131,7 @@ msgid "Copy Link to the Selected Node to Clipboard"
 msgstr "Copia o link do nó selecionado para a área de transferência"
 
 msgid "Children _Inherit Syntax"
-msgstr "_Herdar sintaxe"
+msgstr "Subnós _herdam a sintaxe"
 
 msgid ""
 "Change the Selected Node's Children Syntax Highlighting to the Parent's "
@@ -2216,7 +2216,7 @@ msgid "Sort all the Siblings of the Selected Node Ascending"
 msgstr "Ordena todos os irmãos do nó selecionado por ordem crescente"
 
 msgid "Sort Siblings D_escending"
-msgstr "Ordenar Irmãos Ordem D_ecrescente"
+msgstr "Ordenar irmãos por ordem D_ecrescente"
 
 msgid "Sort all the Siblings of the Selected Node Descending"
 msgstr "Ordena todos os irmãos do nó selecionado por ordem decrescente"
@@ -2267,7 +2267,7 @@ msgid "Iterate the Last Find Operation in Opposite Direction"
 msgstr "Itera a última operação de Encontrar na direção oposta"
 
 msgid "_Replace in Node Content..."
-msgstr "_Substituir no nó..."
+msgstr "_Substituir no conteúdo do nó..."
 
 msgid "Replace into the Selected Node Content"
 msgstr "Substitui no conteúdo do nó selecionado"
@@ -2319,7 +2319,7 @@ msgid "Show/Hide _Menubar"
 msgstr "Mostrar/Esconder Barra de Ferra_mentas"
 
 msgid "Toggle Show/Hide Menubar"
-msgstr "Alterna Mostrar/Esconder Barra de ferramentas"
+msgstr "Alterna mostrar/ocultar barra de menus"
 
 msgid "Show/Hide Tool_bar"
 msgstr "Mostrar/Esconder Barra de Ferra_mentas"
@@ -2391,7 +2391,7 @@ msgid "Disable Menubar i_n Titlebar"
 msgstr "_Desabilitar Barra de Menu na barra de Titulo"
 
 msgid "Do Not Place the Menubar in the Titlebar"
-msgstr "Não colocar a Barra de Menu na Barra de Titulo"
+msgstr "Não colocar a barra de menu na barra de título"
 
 msgid "Enable Menubar i_n Titlebar"
 msgstr "Ativar a _Barra de Menu na barra de titulo"
@@ -2415,7 +2415,7 @@ msgid "Add Nodes of a CherryTree Folder to the Current Tree"
 msgstr "Adiciona nós de uma pasta CherryTree para a árvore atual"
 
 msgid "From _Indented List File"
-msgstr "De um ficheiro T_reepad Lite"
+msgstr "De um ficheiro de lista _indentada"
 
 msgid "Add Nodes from an Indented List File to the Current Tree"
 msgstr "Adiciona nós de um ficheiro TreePad lite para a árvore atual"
@@ -2445,7 +2445,7 @@ msgid "Add Nodes from a Folder of HTML Files to the Current Tree"
 msgstr "Adiciona nós de uma pasta de ficheiros HTML à árvore atual"
 
 msgid "From _Markdown File"
-msgstr "De um ficheiro _Markdown(HTML)"
+msgstr "De um ficheiro _Markdown"
 
 msgid "Add a node from a Markdown File to the Current Tree"
 msgstr "Adiciona um nó de um ficheiro Markdown(HTML) para a árvore atual"
@@ -2478,7 +2478,7 @@ msgid "From _Mempad File"
 msgstr "De um ficheiro _Mempad"
 
 msgid "Add Nodes of a Mempad File to the Current Tree"
-msgstr "Adiciona nós de um ficheiro Mempada para a árvore atual"
+msgstr "Adiciona nós de um ficheiro Mempad à árvore atual"
 
 msgid "From _NoteCase HTML File"
 msgstr "De um ficheiro _NoteCase HTML"
@@ -2490,7 +2490,7 @@ msgid "From _RedNotebook HTML File"
 msgstr "De um ficheiro HTML do _RedNotebook"
 
 msgid "Add Nodes of a RedNotebook HTML file to the Current Tree"
-msgstr "Adiciona nós de uma pasta do RedNotebook HTML para a árvore atual"
+msgstr "Adiciona nós de um ficheiro HTML do RedNotebook à árvore atual"
 
 msgid "From T_omboy Folder"
 msgstr "De uma pasta T_omboy"
@@ -2502,7 +2502,7 @@ msgid "From T_reepad Lite File"
 msgstr "De um ficheiro T_reepad Lite"
 
 msgid "Add Nodes of a Treepad Lite File to the Current Tree"
-msgstr "Adiciona nós de um ficheiro TreePad lite para a árvore atual"
+msgstr "Adiciona nós de um ficheiro TreePad Lite para a árvore atual"
 
 msgid "From _Zim Folder"
 msgstr "De uma pasta do _Zim"
@@ -2547,7 +2547,7 @@ msgid "Check for a Newer Version Available Online"
 msgstr "Verifica se há uma versão mais recente"
 
 msgid "_Website"
-msgstr "-Website"
+msgstr "_Site"
 
 msgid "Visit CherryTree's Website"
 msgstr "Mostrar versão CherryTree"
@@ -2637,7 +2637,7 @@ msgid "Open Embedded File"
 msgstr "Abrir ficheiro Inserido"
 
 msgid "_Rename"
-msgstr "Renomear"
+msgstr "_Renomear"
 
 msgid "Rename Embedded File"
 msgstr "Renomear ficheiro Inserido"
@@ -2673,7 +2673,7 @@ msgid "Delete the Selected LatexBox"
 msgstr "Exclui a caixa de código Latex selecionada"
 
 msgid "_Save Image as PNG..."
-msgstr "_Salvar imagem como PNG..."
+msgstr "_Guardar imagem selecionada como PNG..."
 
 msgid "Save the Selected Image as a PNG file"
 msgstr "Salva a imagem selecionada como um ficheiro PNG"
@@ -2685,7 +2685,7 @@ msgid "Edit the Selected Image"
 msgstr "Edita a imagem selecionada"
 
 msgid "C_ut Image"
-msgstr "Re_cortar imagem"
+msgstr "_Cortar imagem"
 
 msgid "Cut the Selected Image"
 msgstr "Recorta a imagem selecionada"
@@ -2775,7 +2775,7 @@ msgid "Miscellaneous"
 msgstr "Diversos"
 
 msgid "Monospace"
-msgstr "Espaçamento simples"
+msgstr "Largura fixa"
 
 msgid "Code Font"
 msgstr "Fonte de código"
@@ -2805,7 +2805,7 @@ msgid "Dedicated Bookmarks Menu in Menubar"
 msgstr "Menu favoritos na barra de menu principal"
 
 msgid "Menubar in Titlebar"
-msgstr "Barra de Menu na barra de titulo"
+msgstr "Barra de menu na barra de título"
 
 msgid "Toolbar Icons Size"
 msgstr "Tamanho dos ícones da barra de ferramentas"
@@ -2881,13 +2881,13 @@ msgid "The current associated action is '%s'"
 msgstr "A acção associada atualmente é '%s'"
 
 msgid "Do you want to steal the shortcut?"
-msgstr "Você quer mover este atalho?"
+msgstr "Deseja assumir este atalho?"
 
 msgid "Edit Keyboard Shortcut"
 msgstr "Escolher atalho de teclado"
 
 msgid "No Keyboard Shortcut"
-msgstr "Não definir atalho"
+msgstr "Sem atalho de teclado"
 
 msgid "Autosave on Quit"
 msgstr "Salvar automaticamente ao sair"
@@ -2899,7 +2899,7 @@ msgid "Number of Backups to Keep"
 msgstr "Número de cópias de segurança para manter"
 
 msgid "Custom Backup Directory"
-msgstr "Configurar Diretório do Backup"
+msgstr "Diretório personalizado para cópias de segurança"
 
 msgid "Select Folder..."
 msgstr "Selecionar pasta..."
@@ -3031,13 +3031,13 @@ msgid "At Triple Click Select the Whole Paragraph"
 msgstr "Clique três vezes para selecionar todo o parágrafo"
 
 msgid "Enable Markdown Auto Replacement (Experimental)"
-msgstr "Habilitar substituição automática de Markdown-HTML (Experimental)"
+msgstr "Ativar substituição automática de Markdown (experimental)"
 
 msgid "Scale"
 msgstr "Escala"
 
 msgid "Text Color Foreground"
-msgstr "Cor do texto"
+msgstr "Cor de primeiro plano do texto"
 
 msgid "Text Color Background"
 msgstr "Cor de fundo do texto"
@@ -3061,7 +3061,7 @@ msgid "Chars for Smart Double Quotes"
 msgstr "Caracteres ativados por aspas duplas"
 
 msgid "Chars for Smart Single Quotes"
-msgstr "Caracteres ativados por aspas simples"
+msgstr "Caracteres para aspas simples tipográficas"
 
 msgid "Enable Smart Quotes Auto Replacement"
 msgstr "Habilitar substituição automática de aspas tipográficas"
@@ -3148,7 +3148,7 @@ msgid "Style Schemes"
 msgstr "Esquema de Estilo"
 
 msgid "Text Foreground"
-msgstr "Face do texto"
+msgstr "Cor de primeiro plano do texto"
 
 msgid "Text Background"
 msgstr "Fubndo do texto"
@@ -3181,7 +3181,7 @@ msgid "Set Default Icons"
 msgstr "Repor Ícones por defeito"
 
 msgid "Icon Theme"
-msgstr "Ícone do Tema"
+msgstr "Tema dos ícones"
 
 msgid "Split Toolbar"
 msgstr "Dividir Barra de Ferramentas"
@@ -3190,7 +3190,7 @@ msgid "Use Different Cherries per Level"
 msgstr "Cerejas de cores distintas por nível"
 
 msgid "No Icon"
-msgstr "Sem ícones"
+msgstr "Sem ícone"
 
 msgid "Hide Auxiliary Icon"
 msgstr "Ocultar o ícone auxiliar"
@@ -3214,7 +3214,7 @@ msgid "Nodes Status at Startup"
 msgstr "Estado dos Nós na Inicialização"
 
 msgid "Tree Nodes Names Wrapping Width"
-msgstr "Largura do nome dos nós para quebra linha"
+msgstr "Largura do nome dos nós para a quebra de linha"
 
 msgid "Display Tree on the Right Side"
 msgstr "Mostrar árvore no lado direito"

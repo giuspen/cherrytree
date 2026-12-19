@@ -92,7 +92,7 @@ msgid "Has the System Tray appeared on the panel?"
 msgstr "A apărut tava de sistem pe panou?"
 
 msgid "Your system does not support the System Tray"
-msgstr "Sistemul tău nu este compatibil cu System Tray"
+msgstr "Sistemul tău nu acceptă tava de sistem"
 
 msgid "This Change will have Effect Only After Restarting CherryTree."
 msgstr "Această modificare va avea efect doar după reinițializarea CherryTree."
@@ -151,7 +151,7 @@ msgstr "Se caută versiuni mai noi..."
 
 msgid "Failed to Retrieve Latest Version Information - Try Again Later."
 msgstr ""
-"Căutaera de informații pentru versiuni recente a eșuat - Încearcă mai târziu."
+"Nu s-au putut obține informații despre ultima versiune - încearcă mai târziu."
 
 msgid "A Newer Version Is Available!"
 msgstr "O versiune mai nouă este disponibilă!"
@@ -172,7 +172,7 @@ msgid "OK"
 msgstr "OK"
 
 msgid "The Tree Root"
-msgstr "Rădăcina copacului"
+msgstr "Rădăcina arborelui"
 
 msgid "The Selected Node"
 msgstr "Nodul selectat"
@@ -202,7 +202,7 @@ msgstr "Linkul dosarului '%s' nu este valid."
 
 #, c-format
 msgid "The File Link '%s' is Not Valid."
-msgstr "Linkul fișierului '%s' nu este  valid."
+msgstr "Linkul fișierului '%s' nu este valid."
 
 #, c-format
 msgid "The Folder Link '%s' is Not Valid"
@@ -253,7 +253,7 @@ msgid "No Node is Selected"
 msgstr "Niciun nod nu este selectat"
 
 msgid "The Tree is Empty!"
-msgstr "Copacul este gol!"
+msgstr "Arborele este gol!"
 
 msgid "The Selected Node is Read Only."
 msgstr "Nodul selectat este în modul doar citire."
@@ -267,7 +267,7 @@ msgstr ""
 "sintaxei automata."
 
 msgid "No Table is Selected."
-msgstr "Niciun text nu a fost selectat."
+msgstr "Niciun tabel nu este selectat."
 
 msgid "No CodeBox is Selected."
 msgstr "Niciun CodeBox nu a fost selectat."
@@ -349,8 +349,7 @@ msgstr ""
 "Dimensiunea pictogramelor barei de instrumente este deja la valoarea maximă."
 
 msgid "The Size of the Toolbar Icons is already at the Minimum Value."
-msgstr ""
-"Dimensiunea pictogramelor barei de instrumente este deja la valoarea minima."
+msgstr "Dimensiunea pictogramelor barei de instrumente este deja la valoarea minimă."
 
 msgid "Print CherryTree version"
 msgstr "Printează versiune CherryTree"
@@ -469,7 +468,7 @@ msgid "Kazakh (Latin)"
 msgstr "Kazahă (alfabet latin)"
 
 msgid "Korean"
-msgstr "Coreană"
+msgstr "Coreeană"
 
 msgid "Lithuanian"
 msgstr "Lituaniană"
@@ -766,10 +765,10 @@ msgid "Size"
 msgstr "Mărime"
 
 msgid "Show Line Numbers"
-msgstr "Afișează număr rând"
+msgstr "Afișează numerele rândurilor"
 
 msgid "Highlight Matching Brackets"
-msgstr "Subliniază paranteze identice"
+msgstr "Evidențiază parantezele corespunzătoare"
 
 msgid "Options"
 msgstr "Opțiuni"
@@ -781,7 +780,7 @@ msgid "Columns"
 msgstr "Coloane"
 
 msgid "Default Width"
-msgstr "Lățime de bază"
+msgstr "Lățime implicită"
 
 msgid "Table Size"
 msgstr "Mărime tabel"
@@ -814,7 +813,7 @@ msgid "Replace options"
 msgstr "Opțiuni înlocuire"
 
 msgid "Match Case"
-msgstr "Potrivește caz"
+msgstr "Distinge între majuscule și minuscule"
 
 msgid "Regular Expression"
 msgstr "Expresie obișnuită"
@@ -823,7 +822,7 @@ msgid "Online Manual"
 msgstr "Manual online"
 
 msgid "Accent Insensitive"
-msgstr "Accent insensibil"
+msgstr "Ignoră diacriticele"
 
 msgid "Override Exclusions"
 msgstr "Treci peste omiteri"
@@ -850,7 +849,7 @@ msgid "Backward"
 msgstr "Înapoi"
 
 msgid "All, List Matches"
-msgstr "Toate, Potriviri listă"
+msgstr "Toate, listează potrivirile"
 
 msgid "First From Selection"
 msgstr "Prima din selecție"
@@ -1089,7 +1088,7 @@ msgid "Include Node Name"
 msgstr "Include numele nodului"
 
 msgid "Links Tree in Every Page"
-msgstr "Asociază arborele în fiecare pagină"
+msgstr "Arbore de linkuri pe fiecare pagină"
 
 msgid "New Node in New Page"
 msgstr "Nod nou în pagină nouă"
@@ -1177,7 +1176,7 @@ msgid "Word Count"
 msgstr "Numărare cuvinte"
 
 msgid "Date Created"
-msgstr "Creat în data"
+msgstr "Data creării"
 
 msgid "Date Modified"
 msgstr "Dată modificare"
@@ -1437,7 +1436,7 @@ msgid "Edit/Insert"
 msgstr "Editează/Inserează"
 
 msgid "_Undo"
-msgstr "_Revino"
+msgstr "_Anulează"
 
 msgid "Undo Last Operation"
 msgstr "Revino la ultima comandă"
@@ -1515,7 +1514,7 @@ msgid "_Lower Case of Selection/Word"
 msgstr "_Minusculă a selecției/cuvântului"
 
 msgid "Lower the Case of the Selection/the Underlying Word"
-msgstr "Aplică minusculă pentru selecție/cuvântul din substrat"
+msgstr "Transformă în litere mici selecția/cuvântul subiacent"
 
 msgid "_Upper Case of Selection/Word"
 msgstr "_Majusculă a selecției/cuvântului"
@@ -1695,7 +1694,7 @@ msgid "Move the Selected Row Down"
 msgstr "Mișcă rândul selectat în jos"
 
 msgid "Sort Rows De_scending"
-msgstr "Sortează rânduri _descrescător"
+msgstr "Sortează rândurile _descrescător"
 
 msgid "Sort all the Rows Descending"
 msgstr "Sortează toate rândurile descrescător"
@@ -1794,7 +1793,7 @@ msgid "Format"
 msgstr "Formatează"
 
 msgid "Format Clo_ne"
-msgstr "Formatează clo_nează"
+msgstr "Clonează _formatarea"
 
 msgid "Clone the Text Format Type at Cursor"
 msgstr "Clonează tipul de formatarea al textului la cursor"
@@ -1818,13 +1817,13 @@ msgid "Change the Color of the Selected Text Foreground"
 msgstr "Schimbă culoarea textului selectat din prim plan"
 
 msgid "Text C_olor Background"
-msgstr "Text _culoare fundal"
+msgstr "Culoarea de _fundal a textului"
 
 msgid "Change the Color of the Selected Text Background"
 msgstr "Schimbă culoarea de fundal a textului selectat"
 
 msgid "Toggle _Bold Property"
-msgstr "Activează _caracteristică îngroșare"
+msgstr "Comută proprietatea de _îngroșare"
 
 msgid "Toggle Bold Property of the Selected Text"
 msgstr "Activează caracteristică îngroșare a textului selectat"
@@ -1890,7 +1889,7 @@ msgid "Toggle Small Property of the Selected Text"
 msgstr "Activează caracteristică mic pentru textul selectat"
 
 msgid "Toggle Su_bscript Property"
-msgstr "Comută proprietatea subscript"
+msgstr "_Comută proprietatea de indice inferior"
 
 msgid "Toggle Subscript Property of the Selected Text"
 msgstr "Comută proprietatea subscript a textului selectat"
@@ -1942,7 +1941,7 @@ msgid "Justify Center the Current Paragraph"
 msgstr "Aliniază central paragraful actual"
 
 msgid "Justify _Right"
-msgstr "Aliniază dreapta"
+msgstr "Aliniază la _dreapta"
 
 msgid "Justify Right the Current Paragraph"
 msgstr "Aliniază dreapta paragraful actual"
@@ -1954,7 +1953,7 @@ msgid "Justify Fill the Current Paragraph"
 msgstr "Justificați umplere paragraf curent"
 
 msgid "_Indent Paragraph"
-msgstr "_Aliniat paragraf"
+msgstr "_Indentează paragraful"
 
 msgid "Indent the Current Paragraph"
 msgstr "Pune aliniat paragrafului actual"
@@ -1969,10 +1968,10 @@ msgid "_Expand TOC Headers"
 msgstr "_Dezvoltă capetele TOC"
 
 msgid "Expand TOC Headers"
-msgstr "Dezvoltă capetele TOC"
+msgstr "Extinde antetele cuprinsului"
 
 msgid "_Collapse TOC Headers"
-msgstr "_Restrânge capetele TOC"
+msgstr "_Restrânge antetele cuprinsului"
 
 msgid "Collapse TOC Headers"
 msgstr "Restrânge capetele TOC"
@@ -1999,7 +1998,7 @@ msgid "Strip Trailing Spaces"
 msgstr "Spații Strip Trailing"
 
 msgid "_Replace Tabs with Spaces"
-msgstr "_Înlocuiește file cu spații"
+msgstr "_Înlocuiește taburile cu spații"
 
 msgid "Replace Tabs with Spaces"
 msgstr "Înlocuiește file cu spații"
@@ -2014,13 +2013,13 @@ msgid "_Execute Code All"
 msgstr "_Lansează cod tot"
 
 msgid "Execute All Code in CodeBox or Node"
-msgstr "Lansează tot codul în CodeBox sau Nod"
+msgstr "Execută tot codul din CodeBox sau nod"
 
 msgid "E_xecute Code Line or Selection"
 msgstr "L_ansează linia de cod sau selecția"
 
 msgid "Execute Code from Current Line or Selected Text"
-msgstr "Lansează cod din linia curentă sau textul selectat"
+msgstr "Execută codul din linia curentă sau textul selectat"
 
 msgid "Tree"
 msgstr "Arbore"
@@ -2074,7 +2073,7 @@ msgid "Copy the Selected Node and the Subnodes"
 msgstr "Copiază nodul selectat și subnoduri"
 
 msgid "_Paste Node and Subnodes"
-msgstr "_Lipește nodul și subdonurile"
+msgstr "_Lipește nodul și subnodurile"
 
 msgid "Paste the Copied Node and Subnodes"
 msgstr "Lipește nodul copiat si subnodurile"
@@ -2131,7 +2130,7 @@ msgid "Copy Link to the Selected Node to Clipboard"
 msgstr "Copiază link către nod selectat"
 
 msgid "Children _Inherit Syntax"
-msgstr "_Moștenește sintaxa dependentă"
+msgstr "Nodurile copil _moștenesc sintaxa"
 
 msgid ""
 "Change the Selected Node's Children Syntax Highlighting to the Parent's "
@@ -2186,7 +2185,7 @@ msgid "Move the Selected Node Left"
 msgstr "Mută nodul selectat la stânga"
 
 msgid "Node _Right"
-msgstr "Nod _Dreapta"
+msgstr "Nod la _dreapta"
 
 msgid "Move the Selected Node Right"
 msgstr "Mută nodul selectat la dreapta"
@@ -2213,10 +2212,10 @@ msgid "Sort Siblings A_scending"
 msgstr "Sortează frații _Crescător"
 
 msgid "Sort all the Siblings of the Selected Node Ascending"
-msgstr "Sortează toți frații ai nodului selectat în mod crescător"
+msgstr "Sortează toți frații nodului selectat în ordine crescătoare"
 
 msgid "Sort Siblings D_escending"
-msgstr "Sortează frații descrescător"
+msgstr "Sortează frații _descrescător"
 
 msgid "Sort all the Siblings of the Selected Node Descending"
 msgstr "Sortează toți frații nodului selectat în mod descrescător"
@@ -2267,7 +2266,7 @@ msgid "Iterate the Last Find Operation in Opposite Direction"
 msgstr "Iterează ultima operațiune de căutare în sens opus"
 
 msgid "_Replace in Node Content..."
-msgstr "_Înlocuiește în conținut nod..."
+msgstr "_Înlocuiește în conținutul nodului..."
 
 msgid "Replace into the Selected Node Content"
 msgstr "Înlocuiește în conținutul nodului selectat"
@@ -2320,7 +2319,7 @@ msgid "Show/Hide _Menubar"
 msgstr "Arată/ascunde bara de status"
 
 msgid "Toggle Show/Hide Menubar"
-msgstr "Comută arată/ascunde bara de status"
+msgstr "Comută afișarea/ascunderea barei de meniu"
 
 msgid "Show/Hide Tool_bar"
 msgstr "Arată/ascunde bara de instrumente"
@@ -2350,7 +2349,7 @@ msgid "Toggle _Focus Tree/Text"
 msgstr "Comută _focalizarea arborelui/textului"
 
 msgid "Toggle Focus Between Tree and Text"
-msgstr "Comută atenție între arbore și text"
+msgstr "Comută focalizarea între arbore și text"
 
 msgid "_Increase Toolbar Icons Size"
 msgstr "_Crește mărimea pictogramelor din bara de unelte"
@@ -2393,7 +2392,7 @@ msgid "Disable Menubar i_n Titlebar"
 msgstr "Dezactivează Bara de meniu i_n bara de titlu"
 
 msgid "Do Not Place the Menubar in the Titlebar"
-msgstr "Nu poziționa bara de meniu in bara de titlu"
+msgstr "Nu poziționa bara de meniu în bara de titlu"
 
 msgid "Enable Menubar i_n Titlebar"
 msgstr "Activează Bara de meniu i_n bara de titlu"
@@ -2417,7 +2416,7 @@ msgid "Add Nodes of a CherryTree Folder to the Current Tree"
 msgstr "Adaugă noduri dintr-un director CherryTree în arborele actual"
 
 msgid "From _Indented List File"
-msgstr "Din _Listă fișier cu alineat"
+msgstr "Din fișier cu listă _indentată"
 
 msgid "Add Nodes from an Indented List File to the Current Tree"
 msgstr "Adaugă noduri ale unui fișier cu alineat la arborele curent"
@@ -2504,7 +2503,7 @@ msgid "From T_reepad Lite File"
 msgstr "Din fișier T_reepad Lite"
 
 msgid "Add Nodes of a Treepad Lite File to the Current Tree"
-msgstr "Adaugă noduri ale unui fișier Treepad Lite la arborele curent"
+msgstr "Adaugă noduri dintr-un fișier TreePad Lite la arborele curent"
 
 msgid "From _Zim Folder"
 msgstr "Din _Director Zim"
@@ -2549,7 +2548,7 @@ msgid "Check for a Newer Version Available Online"
 msgstr "Verifică pentru o versiune mai nouă online"
 
 msgid "_Website"
-msgstr "_Website"
+msgstr "_Site web"
 
 msgid "Visit CherryTree's Website"
 msgstr "Vizitează website CherryTree"
@@ -2807,7 +2806,7 @@ msgid "Dedicated Bookmarks Menu in Menubar"
 msgstr "Meniu marcaje dedicate în bara de meniu"
 
 msgid "Menubar in Titlebar"
-msgstr "Bara de meniu in bara de titlu"
+msgstr "Bara de meniu în bara de titlu"
 
 msgid "Toolbar Icons Size"
 msgstr "Mărimea pictogramelor din bara de unelte"
@@ -2908,7 +2907,7 @@ msgid "Multiple Files Storage, Use Embedded File Name On Disk"
 msgstr "Locație stocare multiplă, Utilizează numele integrat de pe disk"
 
 msgid "Saving"
-msgstr "Salvează"
+msgstr "Salvare"
 
 msgid "Automatically Check for Newer Version"
 msgstr "Verifică pentru versiuni mai noi în mod automat"
@@ -3034,10 +3033,10 @@ msgid "Enable Markdown Auto Replacement (Experimental)"
 msgstr "Activează înlocuire automată Markdown (experimental)"
 
 msgid "Scale"
-msgstr "Scalează"
+msgstr "Scală"
 
 msgid "Text Color Foreground"
-msgstr "Text _culoare prim-plan"
+msgstr "Culoarea de prim-plan a textului"
 
 msgid "Text Color Background"
 msgstr "Text _culoare fundal"
@@ -3052,7 +3051,7 @@ msgid "Chars for Bulleted List"
 msgstr "Caractere pentru lista cu marcatori"
 
 msgid "Chars for Todo List"
-msgstr "Caractere pentru lista cu priorități"
+msgstr "Caractere pentru lista de sarcini"
 
 msgid "Chars for Table Of Content"
 msgstr "Caractere pentru cuprins"
@@ -3061,7 +3060,7 @@ msgid "Chars for Smart Double Quotes"
 msgstr "Caractere pentru citate duble inteligente"
 
 msgid "Chars for Smart Single Quotes"
-msgstr "Caractere pentru citate singulare inteligente"
+msgstr "Caractere pentru ghilimele simple inteligente"
 
 msgid "Enable Smart Quotes Auto Replacement"
 msgstr "Activează înlocuire automată citate inteligente"
@@ -3082,7 +3081,7 @@ msgid "Insert Spaces Instead of Tabs"
 msgstr "Inserează spații în loc de file"
 
 msgid "Use Line Wrapping"
-msgstr "Utilizează înfășurarea rândurilor"
+msgstr "Utilizează încadrarea liniilor"
 
 msgid "Line Wrapping Indentation"
 msgstr "Alineat la rânduri înfășurate"
@@ -3148,7 +3147,7 @@ msgid "Style Schemes"
 msgstr "Scheme stil"
 
 msgid "Text Foreground"
-msgstr "Suprafață text"
+msgstr "Culoarea de prim-plan a textului"
 
 msgid "Text Background"
 msgstr "Fundal text"
@@ -3214,13 +3213,13 @@ msgid "Nodes Status at Startup"
 msgstr "Status noduri la pornire"
 
 msgid "Tree Nodes Names Wrapping Width"
-msgstr "Lățime înfășurare nume noduri arbore"
+msgstr "Lățimea de încadrare a numelor nodurilor din arbore"
 
 msgid "Display Tree on the Right Side"
 msgstr "Afișează arbore pe partea dreaptă"
 
 msgid "Move Focus to Text at Mouse Click"
-msgstr "Mută atenția la text printr-un click"
+msgstr "Mută focalizarea la text printr-un clic"
 
 msgid "Expand Node at Mouse Click"
 msgstr "Dezvoltă nod printr-un click"
@@ -3233,7 +3232,7 @@ msgid "'%s' is Not a Valid Archive"
 msgstr "'%s' nu este o arhivă validă"
 
 msgid "Writing to Disk..."
-msgstr "Se scrie pe disk..."
+msgstr "Se scrie pe disc..."
 
 #, c-format
 msgid "You Have No Write Access to %s"
