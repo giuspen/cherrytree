@@ -161,7 +161,8 @@ void CtExport2Html::node_export_to_html(CtTreeIter tree_iter,
 
 void CtExport2Html::nodes_all_export_to_multiple_html(bool all_tree,
                                                       const CtExportOptions& options,
-                                                      const std::vector<CtTreeIter>& selected_roots)
+                                                      const std::vector<CtTreeIter>& selected_roots,
+                                                      bool include_subnodes)
 {
     fs::path home_svg = fs::get_cherrytree_datadir() / fs::path("icons") / "ct_home.svg";
     fs::copy_file(home_svg, _images_dir / "home.svg");
@@ -186,8 +187,15 @@ void CtExport2Html::nodes_all_export_to_multiple_html(bool all_tree,
     else if (CtTreeIter iter = _pCtMainWin->curr_tree_iter()) {
         roots.push_back(iter);
     }
+    CtSelectedHierarchy hierarchy;
+    const CtSelectedHierarchy* pHierarchy{nullptr};
+    if (not all_tree and not include_subnodes) {
+        hierarchy = CtSelectedHierarchy::build(roots);
+        roots = hierarchy.roots;
+        pHierarchy = &hierarchy;
+    }
     for (const CtTreeIter& root : roots) {
-        _tree_links_text_iter(root, tree_links_text, 1, options.index_in_page);
+        _tree_links_text_iter(root, tree_links_text, 1, options.index_in_page, pHierarchy);
     }
     tree_links_text += "</ul>\n";
     tree_links_text += "</div>\n";
@@ -212,10 +220,17 @@ void CtExport2Html::nodes_all_export_to_multiple_html(bool all_tree,
     // create html pages
     // function to iterate nodes
     std::function<void(CtTreeIter)> f_traverseFunc;
-    f_traverseFunc = [this, &f_traverseFunc, &options, &tree_links_text](CtTreeIter tree_iter) {
+    f_traverseFunc = [this, &f_traverseFunc, &options, &tree_links_text, pHierarchy](CtTreeIter tree_iter) {
         node_export_to_html(tree_iter, options, tree_links_text, -1, -1);
-        for (auto child_iter = tree_iter->children().begin(); child_iter != tree_iter->children().end(); ++child_iter) {
-            f_traverseFunc(_pCtMainWin->get_tree_store().to_ct_tree_iter(child_iter));
+        if (pHierarchy) {
+            for (const CtTreeIter& child_iter : pHierarchy->children_of(tree_iter.get_node_id())) {
+                f_traverseFunc(child_iter);
+            }
+        }
+        else {
+            for (auto child_iter = tree_iter->children().begin(); child_iter != tree_iter->children().end(); ++child_iter) {
+                f_traverseFunc(_pCtMainWin->get_tree_store().to_ct_tree_iter(child_iter));
+            }
         }
     };
     // start to iterarte nodes
@@ -236,8 +251,10 @@ void CtExport2Html::nodes_all_export_to_single_html(bool all_tree,
     // create html pages
     // function to iterate nodes
     Glib::ustring tree_links_text;
+    CtSelectedHierarchy hierarchy;
+    const CtSelectedHierarchy* pHierarchy{nullptr};
     std::function<void(CtTreeIter, int)> f_traverseFunc;
-    f_traverseFunc = [this, &f_traverseFunc, &options, rFileStream, include_subnodes](CtTreeIter tree_iter, int node_level) {
+    f_traverseFunc = [this, &f_traverseFunc, &options, rFileStream, include_subnodes, &pHierarchy](CtTreeIter tree_iter, int node_level) {
         Glib::ustring html_text = "<div class='page'>";
         html_text += "<a name=\"" + _get_html_filename(tree_iter) + "\"></a>";
         if (options.include_node_name) {
@@ -294,6 +311,12 @@ void CtExport2Html::nodes_all_export_to_single_html(bool all_tree,
         rFileStream->write(html_text.c_str(), html_text.bytes());
         html_text.clear();
 
+        if (pHierarchy) {
+            for (const CtTreeIter& child_iter : pHierarchy->children_of(tree_iter.get_node_id())) {
+                f_traverseFunc(child_iter, node_level + 1);
+            }
+            return;
+        }
         if (not include_subnodes) return;
         for (auto child_iter = tree_iter->children().begin(); child_iter != tree_iter->children().end(); ++child_iter) {
             f_traverseFunc(_pCtMainWin->get_tree_store().to_ct_tree_iter(child_iter), node_level + 1);
@@ -316,6 +339,11 @@ void CtExport2Html::nodes_all_export_to_single_html(bool all_tree,
     else if (CtTreeIter iter = _pCtMainWin->curr_tree_iter()) {
         roots.push_back(iter);
     }
+    if (not all_tree and not include_subnodes) {
+        hierarchy = CtSelectedHierarchy::build(roots);
+        roots = hierarchy.roots;
+        pHierarchy = &hierarchy;
+    }
     for (const CtTreeIter& root : roots) {
         f_traverseFunc(root, 1);
     }
@@ -327,11 +355,15 @@ void CtExport2Html::nodes_all_export_to_single_html(bool all_tree,
 void CtExport2Html::_tree_links_text_iter(CtTreeIter tree_iter,
                                           Glib::ustring& tree_links_text,
                                           int tree_count_level,
-                                          bool index_in_page)
+                                          bool index_in_page,
+                                          const CtSelectedHierarchy* pHierarchy)
 {
     Glib::ustring href = str::replace(_get_html_filename(tree_iter), "'", "\\'");
     Glib::ustring node_name = tree_iter.get_node_name();
-    if (tree_iter->children().empty()) {
+    const bool has_children = pHierarchy
+        ? not pHierarchy->children_of(tree_iter.get_node_id()).empty()
+        : not tree_iter->children().empty();
+    if (not has_children) {
         if (index_in_page)
             tree_links_text += "<li class='leaf'><a href='#' onclick=\"changeFrame('" + href + "')\">" + node_name + "</a></li>\n";
         else
@@ -343,8 +375,15 @@ void CtExport2Html::_tree_links_text_iter(CtTreeIter tree_iter,
         else
             tree_links_text += "<li><button onclick='toggleSubTree(this)'>-</button> <a href='" + href + "'>" + node_name +"</a></li>";
         tree_links_text += "<ul class='subtree'>\n";
-        for (auto child_iter = tree_iter->children().begin(); child_iter != tree_iter->children().end(); ++child_iter) {
-            _tree_links_text_iter(_pCtMainWin->get_tree_store().to_ct_tree_iter(child_iter), tree_links_text, tree_count_level + 1, index_in_page);
+        if (pHierarchy) {
+            for (const CtTreeIter& child_iter : pHierarchy->children_of(tree_iter.get_node_id())) {
+                _tree_links_text_iter(child_iter, tree_links_text, tree_count_level + 1, index_in_page, pHierarchy);
+            }
+        }
+        else {
+            for (auto child_iter = tree_iter->children().begin(); child_iter != tree_iter->children().end(); ++child_iter) {
+                _tree_links_text_iter(_pCtMainWin->get_tree_store().to_ct_tree_iter(child_iter), tree_links_text, tree_count_level + 1, index_in_page);
+            }
         }
         tree_links_text += "</ul>\n";
     }

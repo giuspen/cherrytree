@@ -43,6 +43,8 @@ class CtMainWin;
 class CtTreeIter;
 class CtStorageCache;
 
+struct CtSelectedHierarchy;
+
 class CtStorageXml : public CtStorageEntity
 {
 public:
@@ -82,7 +84,8 @@ private:
                        const CtExporting export_type,
                        const std::map<gint64, gint64>* pExpoMasterReassign = nullptr,
                        const int start_offset = 0,
-                       const int end_offset =-1);
+                       const int end_offset =-1,
+                       const CtSelectedHierarchy* pHierarchy = nullptr);
 
 private:
     CtMainWin* const _pCtMainWin;

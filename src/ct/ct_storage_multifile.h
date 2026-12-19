@@ -1,7 +1,7 @@
 /*
  * ct_storage_multifile.h
  *
- * Copyright 2009-2025
+ * Copyright 2009-2026
  * Giuseppe Penone <giuspen@gmail.com>
  * Evgenii Gurianov <https://github.com/txe>
  *
@@ -35,6 +35,8 @@ class CtMainWin;
 class CtAnchoredWidget;
 class CtTreeIter;
 class CtStorageCache;
+
+struct CtSelectedHierarchy;
 
 class CtStorageMultiFile : public CtStorageEntity
 {
@@ -98,5 +100,6 @@ private:
                              const CtExporting export_type,
                              const std::map<gint64, gint64>* pExpoMasterReassign = nullptr,
                              const int start_offset = 0,
-                             const int end_offset =-1);
+                             const int end_offset =-1,
+                             const CtSelectedHierarchy* pHierarchy = nullptr);
 };

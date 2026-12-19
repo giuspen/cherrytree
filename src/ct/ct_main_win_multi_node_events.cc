@@ -27,6 +27,41 @@
 #include <cmath>
 #include <unordered_set>
 
+CtSelectedHierarchy CtSelectedHierarchy::build(const std::vector<CtTreeIter>& nodes)
+{
+    CtSelectedHierarchy hierarchy;
+    std::unordered_set<gint64> selected_ids;
+    selected_ids.reserve(nodes.size());
+    for (const CtTreeIter& iter : nodes) {
+        if (iter) selected_ids.insert(iter.get_node_id());
+    }
+    for (const CtTreeIter& iter : nodes) {
+        if (not iter) continue;
+        gint64 parent_id{-1};
+        for (CtTreeIter parent = iter.parent(); parent; parent = parent.parent()) {
+            const gint64 candidate_id = parent.get_node_id();
+            if (selected_ids.count(candidate_id) > 0) {
+                parent_id = candidate_id;
+                break;
+            }
+        }
+        if (parent_id >= 0) {
+            hierarchy.children_by_parent_id[parent_id].push_back(iter);
+        }
+        else {
+            hierarchy.roots.push_back(iter);
+        }
+    }
+    return hierarchy;
+}
+
+const std::vector<CtTreeIter>& CtSelectedHierarchy::children_of(gint64 parent_id) const
+{
+    static const std::vector<CtTreeIter> empty;
+    const auto it = children_by_parent_id.find(parent_id);
+    return it == children_by_parent_id.end() ? empty : it->second;
+}
+
 CtTreeIter CtMainWin::tree_cursor_iter()
 {
     if (not _uCtTreeview or not _uCtTreestore) return CtTreeIter{};

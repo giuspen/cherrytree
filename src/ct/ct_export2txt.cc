@@ -67,15 +67,19 @@ void CtExport2Txt::nodes_all_export_to_txt(bool all_tree,
     };
     // function to iterate nodes; used_names holds the names already taken in the target folder
     Glib::ustring tree_plain_text;
+    CtSelectedHierarchy hierarchy;
+    const CtSelectedHierarchy* pHierarchy{nullptr};
     std::function<void(CtTreeIter, bool, const fs::path&, std::set<std::string>&)> f_traverseFunc;
     f_traverseFunc = [&](CtTreeIter tree_iter, bool include_children, const fs::path& dir, std::set<std::string>& used_names) {
-        const bool has_children = include_children and not tree_iter->children().empty();
-        bool recurse_children = include_children;
+        const bool has_children = pHierarchy
+            ? not pHierarchy->children_of(tree_iter.get_node_id()).empty()
+            : (include_children and not tree_iter->children().empty());
+        bool recurse_children = pHierarchy ? has_children : include_children;
         fs::path children_dir = dir;
         if (export_dir.empty()) {
             tree_plain_text += node_export_to_txt(tree_iter, "", export_options, -1, -1);
         }
-        else if (export_options.subfolders and include_children) {
+        else if (export_options.subfolders and (include_children or pHierarchy)) {
             const std::string name = export_options.exclude_node_id
                 ? tree_iter.get_node_name().raw()
                 : fmt::format("{}_{}", tree_iter.get_node_name().raw(), tree_iter.get_node_id());
@@ -108,8 +112,15 @@ void CtExport2Txt::nodes_all_export_to_txt(bool all_tree,
         if (recurse_children) {
             std::set<std::string> subfolder_used_names;
             std::set<std::string>& children_used_names = export_options.subfolders ? subfolder_used_names : used_names;
-            for (auto child_iter = tree_iter->children().begin(); child_iter != tree_iter->children().end(); ++child_iter) {
-                f_traverseFunc(_pCtMainWin->get_tree_store().to_ct_tree_iter(child_iter), true, children_dir, children_used_names);
+            if (pHierarchy) {
+                for (const CtTreeIter& child_iter : pHierarchy->children_of(tree_iter.get_node_id())) {
+                    f_traverseFunc(child_iter, false, children_dir, children_used_names);
+                }
+            }
+            else {
+                for (auto child_iter = tree_iter->children().begin(); child_iter != tree_iter->children().end(); ++child_iter) {
+                    f_traverseFunc(_pCtMainWin->get_tree_store().to_ct_tree_iter(child_iter), true, children_dir, children_used_names);
+                }
             }
         }
     };
@@ -122,9 +133,15 @@ void CtExport2Txt::nodes_all_export_to_txt(bool all_tree,
         }
     }
     else {
-        const auto roots = selected_roots.empty()
+        const auto selected = selected_roots.empty()
             ? std::vector<CtTreeIter>{_pCtMainWin->curr_tree_iter()}
             : selected_roots;
+        std::vector<CtTreeIter> roots = selected;
+        if (not include_subnodes) {
+            hierarchy = CtSelectedHierarchy::build(selected);
+            roots = hierarchy.roots;
+            pHierarchy = &hierarchy;
+        }
         for (const CtTreeIter& root : roots) {
             if (root) f_traverseFunc(root, include_subnodes, export_dir, used_names);
         }

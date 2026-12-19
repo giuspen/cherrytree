@@ -307,9 +307,8 @@ void CtActions::_export_to_html(const fs::path& auto_path, bool auto_overwrite)
                         false, _export_options, selected_nodes, false/*include_subnodes*/);
                 }
                 else if (selected_nodes.size() > 1u) {
-                    for (const CtTreeIter& node : selected_nodes) {
-                        export2html.node_export_to_html(node, _export_options, "", -1, -1);
-                    }
+                    export2html.nodes_all_export_to_multiple_html(
+                        false, _export_options, selected_nodes, false/*include_subnodes*/);
                 }
                 else {
                     export2html.node_export_to_html(name_node, _export_options, "", -1, -1);

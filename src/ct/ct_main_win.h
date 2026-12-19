@@ -88,6 +88,17 @@ class CtMenu;
 class CtPrint;
 class CtStorageControl;
 
+class CtMainWin;
+
+struct CtSelectedHierarchy
+{
+    std::vector<CtTreeIter> roots;
+    std::unordered_map<gint64, std::vector<CtTreeIter>> children_by_parent_id;
+
+    static CtSelectedHierarchy build(const std::vector<CtTreeIter>& nodes);
+    const std::vector<CtTreeIter>& children_of(gint64 parent_id) const;
+};
+
 class CtMainWin : public Gtk::ApplicationWindow
 {
 public:

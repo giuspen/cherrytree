@@ -30,6 +30,8 @@
 #include "ct_dialogs.h" // CtExportOptions
 #include "ct_misc_utils.h"
 
+struct CtSelectedHierarchy;
+
 class CtExport2Html
 {
 private:
@@ -61,7 +63,8 @@ public:
     void          node_export_to_html(CtTreeIter tree_iter, const CtExportOptions& options, const Glib::ustring& index, int sel_start, int sel_end);
     void          nodes_all_export_to_multiple_html(bool all_tree,
                                                     const CtExportOptions& options,
-                                                    const std::vector<CtTreeIter>& selected_roots = {});
+                                                    const std::vector<CtTreeIter>& selected_roots = {},
+                                                    bool include_subnodes = true);
     void          nodes_all_export_to_single_html(bool all_tree,
                                                   const CtExportOptions& options,
                                                   const std::vector<CtTreeIter>& selected_roots = {},
@@ -107,7 +110,11 @@ private:
                                                     const bool single_file);
     Glib::ustring _get_object_alignment_string(Glib::ustring alignment);
 
-    void _tree_links_text_iter(CtTreeIter tree_iter, Glib::ustring& tree_links_text, int tree_count_level, bool index_in_page);
+    void _tree_links_text_iter(CtTreeIter tree_iter,
+                               Glib::ustring& tree_links_text,
+                               int tree_count_level,
+                               bool index_in_page,
+                               const CtSelectedHierarchy* pHierarchy = nullptr);
 
     static Glib::ustring _get_html_filename(CtTreeIter tree_iter);
 

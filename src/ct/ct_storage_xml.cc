@@ -155,12 +155,21 @@ bool CtStorageXml::save_treestore(const fs::path& file_path,
                 ++ct_tree_iter;
             }
         }
-        else if (CtExporting::CURRENT_NODE == export_type or
-                 CtExporting::CURRENT_NODE_AND_SUBNODES == export_type) {
-            const auto nodes = CtExporting::CURRENT_NODE == export_type
-                ? _pCtMainWin->selected_tree_iters_or_cursor()
-                : _pCtMainWin->selected_tree_root_iters_or_cursor();
-            for (CtTreeIter ct_tree_iter : nodes) {
+        else if (CtExporting::CURRENT_NODE == export_type) {
+            const CtSelectedHierarchy hierarchy = CtSelectedHierarchy::build(_pCtMainWin->selected_tree_iters_or_cursor());
+            for (CtTreeIter ct_tree_iter : hierarchy.roots) {
+                _nodes_to_xml(&ct_tree_iter,
+                              xml_doc.get_root_node(),
+                              &storage_cache,
+                              export_type,
+                              pExpoMasterReassign,
+                              start_offset,
+                              end_offset,
+                              &hierarchy);
+            }
+        }
+        else if (CtExporting::CURRENT_NODE_AND_SUBNODES == export_type) {
+            for (CtTreeIter ct_tree_iter : _pCtMainWin->selected_tree_root_iters_or_cursor()) {
                 _nodes_to_xml(&ct_tree_iter,
                               xml_doc.get_root_node(),
                               &storage_cache,
@@ -275,7 +284,8 @@ void CtStorageXml::_nodes_to_xml(CtTreeIter* ct_tree_iter,
                                  const CtExporting export_type,
                                  const std::map<gint64, gint64>* pExpoMasterReassign/*= nullptr*/,
                                  const int start_offset/*= 0*/,
-                                 const int end_offset/*= -1*/)
+                                 const int end_offset/*= -1*/,
+                                 const CtSelectedHierarchy* pHierarchy/*= nullptr*/)
 {
     Glib::RefPtr<Gtk::TextBuffer> pTextBuffer = ct_tree_iter->get_node_text_buffer();
     if (not pTextBuffer) {
@@ -291,8 +301,20 @@ void CtStorageXml::_nodes_to_xml(CtTreeIter* ct_tree_iter,
         start_offset,
         end_offset
     );
-    if ( CtExporting::CURRENT_NODE != export_type and
-         CtExporting::SELECTED_TEXT != export_type )
+    if (pHierarchy) {
+        for (CtTreeIter ct_tree_iter_child : pHierarchy->children_of(ct_tree_iter->get_node_id())) {
+            _nodes_to_xml(&ct_tree_iter_child,
+                          p_node_node,
+                          storage_cache,
+                          export_type,
+                          pExpoMasterReassign,
+                          start_offset,
+                          end_offset,
+                          pHierarchy);
+        }
+    }
+    else if (CtExporting::CURRENT_NODE != export_type and
+             CtExporting::SELECTED_TEXT != export_type)
     {
         CtTreeIter ct_tree_iter_child = ct_tree_iter->first_child();
         while (ct_tree_iter_child) {

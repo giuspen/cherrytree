@@ -96,12 +96,30 @@ bool CtStorageMultiFile::save_treestore(const fs::path& dir_path,
                     ++ct_tree_iter;
                 }
             }
+            else if (CtExporting::CURRENT_NODE == export_type) {
+                const CtSelectedHierarchy hierarchy = CtSelectedHierarchy::build(_pCtMainWin->selected_tree_iters_or_cursor());
+                for (const CtTreeIter& ct_tree_iter : hierarchy.roots) {
+                    const gint64 node_id = ct_tree_iter.get_node_id();
+                    subnodes_list.push_back(node_id);
+                    if (not _nodes_to_multifile(&ct_tree_iter,
+                                                dir_path / std::to_string(node_id),
+                                                error,
+                                                &storage_cache,
+                                                node_state,
+                                                export_type,
+                                                pExpoMasterReassign,
+                                                start_offset,
+                                                end_offset,
+                                                &hierarchy))
+                    {
+                        return false;
+                    }
+                }
+            }
             else {
-                const auto roots = CtExporting::CURRENT_NODE == export_type
-                    ? _pCtMainWin->selected_tree_iters_or_cursor()
-                    : (CtExporting::CURRENT_NODE_AND_SUBNODES == export_type
-                        ? _pCtMainWin->selected_tree_root_iters_or_cursor()
-                        : std::vector<CtTreeIter>{_pCtMainWin->curr_tree_iter()});
+                const auto roots = CtExporting::CURRENT_NODE_AND_SUBNODES == export_type
+                    ? _pCtMainWin->selected_tree_root_iters_or_cursor()
+                    : std::vector<CtTreeIter>{_pCtMainWin->curr_tree_iter()};
                 for (const CtTreeIter& ct_tree_iter : roots) {
                     const gint64 node_id = ct_tree_iter.get_node_id();
                     subnodes_list.push_back(node_id);
@@ -353,7 +371,8 @@ bool CtStorageMultiFile::_nodes_to_multifile(const CtTreeIter* ct_tree_iter,
                                              const CtExporting export_type,
                                              const std::map<gint64, gint64>* pExpoMasterReassign/*= nullptr*/,
                                              const int start_offset/*= 0*/,
-                                             const int end_offset/*=-1*/)
+                                             const int end_offset/*=-1*/,
+                                             const CtSelectedHierarchy* pHierarchy/*= nullptr*/)
 {
     if (Glib::file_test(dir_path.string(), Glib::FILE_TEST_IS_SYMLINK)) {
         error = Glib::ustring{"!! refusing to use symbolic link as node directory "} + dir_path.string();
@@ -462,9 +481,34 @@ bool CtStorageMultiFile::_nodes_to_multifile(const CtTreeIter* ct_tree_iter,
         }
     }
     // subnodes?
-    if (CtExporting::NONESAVE != export_type and
-        CtExporting::CURRENT_NODE != export_type and
-        CtExporting::SELECTED_TEXT != export_type)
+    if (pHierarchy) {
+        const auto& children = pHierarchy->children_of(ct_tree_iter->get_node_id());
+        if (not children.empty()) {
+            std::list<gint64> subnodes_list;
+            for (const CtTreeIter& ct_tree_iter_child : children) {
+                const gint64 node_id = ct_tree_iter_child.get_node_id();
+                subnodes_list.push_back(node_id);
+                if (not _nodes_to_multifile(&ct_tree_iter_child,
+                                            dir_path / std::to_string(node_id),
+                                            error,
+                                            storage_cache,
+                                            node_state,
+                                            export_type,
+                                            pExpoMasterReassign,
+                                            start_offset,
+                                            end_offset,
+                                            pHierarchy))
+                {
+                    return false;
+                }
+            }
+            Glib::file_set_contents(Glib::build_filename(dir_path.string(), SUBNODES_LST),
+                                    str::join_numbers(subnodes_list, ","));
+        }
+    }
+    else if (CtExporting::NONESAVE != export_type and
+             CtExporting::CURRENT_NODE != export_type and
+             CtExporting::SELECTED_TEXT != export_type)
     {
         CtTreeIter ct_tree_iter_child = ct_tree_iter->first_child();
         if (ct_tree_iter_child) {

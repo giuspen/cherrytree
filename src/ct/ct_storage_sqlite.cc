@@ -317,6 +317,7 @@ bool CtStorageSqlite::save_treestore(const fs::path& file_path,
             storage_cache.generate_cache(_pCtMainWin, nullptr/*all nodes*/, false/*for_xml*/);
 
             // function to iterate through the tree
+            const CtSelectedHierarchy* pHierarchy{nullptr};
             std::function<void(CtTreeIter, const gint64, const gint64)> f_save_node;
             f_save_node = [&](CtTreeIter ct_tree_iter, const gint64 sequence, const gint64 father_id) {
                 _write_node_to_db(&ct_tree_iter,
@@ -328,8 +329,15 @@ bool CtStorageSqlite::save_treestore(const fs::path& file_path,
                                   &storage_cache,
                                   export_type,
                                   pExpoMasterReassign);
-                if ( CtExporting::CURRENT_NODE != export_type and
-                     CtExporting::SELECTED_TEXT != export_type )
+                if (pHierarchy) {
+                    gint64 child_sequence{0};
+                    for (const CtTreeIter& ct_tree_iter_child : pHierarchy->children_of(ct_tree_iter.get_node_id())) {
+                        ++child_sequence;
+                        f_save_node(ct_tree_iter_child, child_sequence, ct_tree_iter.get_node_id());
+                    }
+                }
+                else if (CtExporting::CURRENT_NODE != export_type and
+                         CtExporting::SELECTED_TEXT != export_type)
                 {
                     gint64 child_sequence{0};
                     CtTreeIter ct_tree_iter_child = ct_tree_iter.first_child();
@@ -353,12 +361,15 @@ bool CtStorageSqlite::save_treestore(const fs::path& file_path,
                     ++ct_tree_iter;
                 }
             }
-            else if (CtExporting::CURRENT_NODE == export_type or
-                     CtExporting::CURRENT_NODE_AND_SUBNODES == export_type) {
-                const auto nodes = CtExporting::CURRENT_NODE == export_type
-                    ? _pCtMainWin->selected_tree_iters_or_cursor()
-                    : _pCtMainWin->selected_tree_root_iters_or_cursor();
-                for (CtTreeIter ct_tree_iter : nodes) {
+            else if (CtExporting::CURRENT_NODE == export_type) {
+                const CtSelectedHierarchy hierarchy = CtSelectedHierarchy::build(_pCtMainWin->selected_tree_iters_or_cursor());
+                pHierarchy = &hierarchy;
+                for (CtTreeIter ct_tree_iter : hierarchy.roots) {
+                    f_save_node(ct_tree_iter, ++sequence, 0);
+                }
+            }
+            else if (CtExporting::CURRENT_NODE_AND_SUBNODES == export_type) {
+                for (CtTreeIter ct_tree_iter : _pCtMainWin->selected_tree_root_iters_or_cursor()) {
                     f_save_node(ct_tree_iter, ++sequence, 0);
                 }
             }
