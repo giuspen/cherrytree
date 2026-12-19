@@ -1,4 +1,4 @@
-﻿/*
+/*
  * ct_main_win.cc
  *
  * Copyright 2009-2026
@@ -1057,7 +1057,7 @@ void CtMainWin::window_header_update()
         }
 
         // update button labels and node_ids
-        const gint64 curr_node_id = currTreeIter.get_node_id();
+        const gint64 curr_node_id_data_holder = currTreeIter.get_node_id_data_holder();
         int button_idx{0};
 #if GTKMM_MAJOR_VERSION >= 4
         std::vector<Gtk::Widget*> buttons;
@@ -1070,8 +1070,9 @@ void CtMainWin::window_header_update()
         const std::vector<gint64>& nodes = _ctStateMachine.get_visited_nodes_list();
         _ctWinHeader.button_to_node_id.clear();
         for (auto iter = nodes.rbegin(); iter != nodes.rend(); ++iter) {
-            if (*iter == curr_node_id) continue;
+            if (*iter == curr_node_id_data_holder) continue;
             if (CtTreeIter ct_tree_iter = ctTreestore.get_node_from_node_id(*iter)) {
+                if (ct_tree_iter.get_node_id_data_holder() == curr_node_id_data_holder) continue;
                 Glib::ustring name = "<span font_desc=\"" + _pCtConfig->treeFont + "\">" + str::xml_escape(ct_tree_iter.get_node_name()) + "</span>";
                 Glib::ustring tooltip = CtMiscUtil::get_node_hierarchical_name(ct_tree_iter, "/", false);
                 if (auto pButton = dynamic_cast<Gtk::Button*>(buttons[buttons.size() - 1 - button_idx])) {
