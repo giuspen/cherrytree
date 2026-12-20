@@ -562,6 +562,9 @@ bool CtDialogs::codeboxhandle_dialog(CtMainWin* pCtMainWin,
         return false;
     };
     dialog.signal_key_press_event().connect(on_key_press_dialog, false/*call me before other*/);
+    dialog.signal_show().connect([&dialog]() {
+        dialog.set_focus_visible(false);
+    });
 
     const int response = dialog.run();
     dialog.hide();

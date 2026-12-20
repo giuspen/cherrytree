@@ -884,6 +884,9 @@ CtExporting CtDialogs::selnode_selnodeandsub_alltree_dialog(Gtk::Window& parent,
         update_files_options_sensitivity();
     }
     content_area->show_all();
+    dialog.signal_show().connect([&dialog]() {
+        dialog.set_focus_visible(false);
+    });
     const int response = dialog.run();
 
     if (last_include_node_name != nullptr) *last_include_node_name = checkbutton_node_name.get_active();
@@ -993,6 +996,9 @@ CtExporting CtDialogs::selnode_selnodeandsub_alltree_dialog(Gtk::Window& parent,
         update_files_options_sensitivity();
     }
 
+    dialog.signal_show().connect([&dialog]() {
+        dialog.set_focus_visible(false);
+    });
     const int response = _run_dialog_blocking(dialog);
     if (last_include_node_name != nullptr) *last_include_node_name = checkbutton_node_name.get_active();
     if (last_index_in_page != nullptr) *last_index_in_page = checkbutton_index_in_page.get_active();

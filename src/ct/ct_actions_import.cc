@@ -90,6 +90,9 @@ static std::optional<Gtk::TreeModel::iterator> select_parent_dialog(CtMainWin* p
         return false;
     };
     dialog.signal_key_press_event().connect(on_key_press_dialog, false/*call me before other*/);
+    dialog.signal_show().connect([&dialog]() {
+        dialog.set_focus_visible(false);
+    });
 
     if (dialog.run() == Gtk::RESPONSE_ACCEPT) {
         if (radiobutton_curr_node.get_active()) {

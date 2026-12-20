@@ -778,6 +778,9 @@ bool CtDialogs::choose_data_storage_dialog(CtMainWin* pCtMainWin, CtStorageSelec
     radiobutton_xml_pass_protected.signal_toggled().connect(on_radiobutton_savetype_toggled);
     radiobutton_multifile.signal_toggled().connect(on_radiobutton_savetype_toggled);
     dialog.signal_key_press_event().connect(on_key_press_edit_data_storage_type_dialog, false/*call me before other*/);
+    dialog.signal_show().connect([&dialog]() {
+        dialog.set_focus_visible(false);
+    });
 
     const int response = dialog.run();
     dialog.hide();
