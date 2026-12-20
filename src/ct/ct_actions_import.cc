@@ -42,13 +42,63 @@
 static std::optional<Gtk::TreeModel::iterator> select_parent_dialog(CtMainWin* pCtMainWin)
 {
     #if GTKMM_MAJOR_VERSION >= 4
-    // GTK4: Legacy dialog APIs (flags, run, responses) are removed.
-    // Provide a simple fallback: use current node if present, else root.
-    Gtk::TreeModel::iterator curr = pCtMainWin->tree_cursor_iter();
-    if (curr) return curr;
-    CtTreeStore& ctTreeStore = pCtMainWin->get_tree_store();
-    if (auto first = ctTreeStore.get_iter_first()) {
-        return first;
+    if (!pCtMainWin->tree_cursor_iter()) {
+        return Gtk::TreeModel::iterator{};
+    }
+    Gtk::Dialog dialog{_("Who is the Parent?"), *pCtMainWin, true/*modal*/, true/*use_header_bar*/};
+    dialog.add_button(_("Cancel"), Gtk::ResponseType::REJECT);
+    dialog.add_button(_("OK"), Gtk::ResponseType::ACCEPT);
+    dialog.set_default_response(Gtk::ResponseType::ACCEPT);
+    dialog.set_default_size(350, -1);
+
+    Gtk::CheckButton radiobutton_root{_("The Tree Root")};
+    Gtk::CheckButton radiobutton_curr_node{_("The Selected Node")};
+    radiobutton_curr_node.set_group(radiobutton_root);
+    radiobutton_root.set_active(true);
+    auto pContentArea = dialog.get_content_area();
+    pContentArea->append(radiobutton_root);
+    pContentArea->append(radiobutton_curr_node);
+
+    auto key_controller = Gtk::EventControllerKey::create();
+    key_controller->set_propagation_phase(Gtk::PropagationPhase::CAPTURE);
+    key_controller->signal_key_pressed().connect([&dialog](guint keyval, guint, Gdk::ModifierType) -> bool {
+        if (GDK_KEY_Return == keyval or GDK_KEY_KP_Enter == keyval) {
+            dialog.response(Gtk::ResponseType::ACCEPT);
+            return true;
+        }
+        if (GDK_KEY_Escape == keyval) {
+            dialog.response(Gtk::ResponseType::REJECT);
+            return true;
+        }
+        return false;
+    }, false);
+    dialog.add_controller(key_controller);
+    dialog.signal_show().connect([&dialog]() {
+        dialog.set_focus_visible(false);
+    });
+
+    int response = Gtk::ResponseType::NONE;
+    auto loop = Glib::MainLoop::create(false);
+    dialog.signal_response().connect([&](int resp) {
+        response = resp;
+        dialog.hide();
+        if (loop->is_running()) {
+            loop->quit();
+        }
+    });
+    dialog.signal_hide().connect([&]() {
+        if (loop->is_running()) {
+            loop->quit();
+        }
+    });
+    dialog.present();
+    loop->run();
+
+    if (response == Gtk::ResponseType::ACCEPT) {
+        if (radiobutton_curr_node.get_active()) {
+            return pCtMainWin->tree_cursor_iter();
+        }
+        return Gtk::TreeModel::iterator{};
     }
     return std::nullopt;
     #else

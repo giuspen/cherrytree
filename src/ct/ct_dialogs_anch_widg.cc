@@ -699,6 +699,29 @@ CtDialogs::TableHandleResp CtDialogs::table_handle_dialog(CtMainWin* pCtMainWin,
     return TableHandleResp::Cancel;
 }
 #else
+namespace {
+int _run_dialog_blocking(Gtk::Dialog& dialog)
+{
+    int response = Gtk::ResponseType::NONE;
+    auto loop = Glib::MainLoop::create(false);
+    dialog.signal_response().connect([&](int resp) {
+        response = resp;
+        dialog.hide();
+        if (loop->is_running()) {
+            loop->quit();
+        }
+    });
+    dialog.signal_hide().connect([&]() {
+        if (loop->is_running()) {
+            loop->quit();
+        }
+    });
+    dialog.present();
+    loop->run();
+    return response;
+}
+} // namespace
+
 // GTK4 minimal fallbacks to satisfy build; functionality to be implemented.
 Glib::ustring CtDialogs::latex_handle_dialog(CtMainWin* pCtMainWin,
                                              const Glib::ustring& latex_text)
@@ -717,7 +740,179 @@ Glib::RefPtr<Gdk::Pixbuf> CtDialogs::image_handle_dialog(Gtk::Window& parent_win
 bool CtDialogs::codeboxhandle_dialog(CtMainWin* pCtMainWin,
                                      const Glib::ustring& title)
 {
-    (void)pCtMainWin; (void)title;
+    Gtk::Dialog dialog{title, *pCtMainWin, true/*modal*/, true/*use_header_bar*/};
+    dialog.add_button(_("Cancel"), Gtk::ResponseType::REJECT);
+    dialog.add_button(_("OK"), Gtk::ResponseType::ACCEPT);
+    dialog.set_default_response(Gtk::ResponseType::ACCEPT);
+    dialog.set_default_size(300, -1);
+
+    CtConfig* pConfig = pCtMainWin->get_ct_config();
+
+    Gtk::Button button_prog_lang;
+    const Glib::ustring syntax_hl_id = pConfig->codeboxSynHighl != CtConst::PLAIN_TEXT_ID ? pConfig->codeboxSynHighl : pConfig->autoSynHighl;
+    const std::string stock_id = pCtMainWin->get_code_icon_name(syntax_hl_id);
+    Gtk::Box hbox_prog_lang{Gtk::Orientation::HORIZONTAL, 4/*spacing*/};
+    hbox_prog_lang.set_halign(Gtk::Align::CENTER);
+    Gtk::Image image_prog_lang;
+    image_prog_lang.set_from_icon_name(stock_id);
+    Gtk::Label label_prog_lang{syntax_hl_id};
+    hbox_prog_lang.append(image_prog_lang);
+    hbox_prog_lang.append(label_prog_lang);
+    button_prog_lang.set_child(hbox_prog_lang);
+
+    Gtk::CheckButton radiobutton_plain_text{_("Plain Text")};
+    Gtk::CheckButton radiobutton_auto_syntax_highl{_("Automatic Syntax Highlighting")};
+    radiobutton_auto_syntax_highl.set_group(radiobutton_plain_text);
+    if (pConfig->codeboxSynHighl == CtConst::PLAIN_TEXT_ID) {
+        radiobutton_plain_text.set_active(true);
+        button_prog_lang.set_sensitive(false);
+    }
+    else {
+        radiobutton_auto_syntax_highl.set_active(true);
+    }
+    Gtk::Box type_vbox{Gtk::Orientation::VERTICAL};
+    type_vbox.append(radiobutton_plain_text);
+    type_vbox.append(radiobutton_auto_syntax_highl);
+    type_vbox.append(button_prog_lang);
+    Gtk::Frame type_frame;
+    auto type_label = Gtk::make_managed<Gtk::Label>();
+    type_label->set_markup(Glib::ustring("<b>") + _("Type") + "</b>");
+    type_frame.set_label_widget(*type_label);
+    type_frame.set_child(type_vbox);
+
+    Gtk::Label label_width{_("Width")};
+    Glib::RefPtr<Gtk::Adjustment> rAdj_width = Gtk::Adjustment::create(pConfig->codeboxWidth, 1, 10000);
+    Gtk::SpinButton spinbutton_width{rAdj_width};
+    spinbutton_width.set_value(pConfig->codeboxWidth);
+    Gtk::Label label_height{_("Height")};
+    Glib::RefPtr<Gtk::Adjustment> rAdj_height = Gtk::Adjustment::create(pConfig->codeboxHeight, 1, 10000);
+    Gtk::SpinButton spinbutton_height{rAdj_height};
+    spinbutton_height.set_value(pConfig->codeboxHeight);
+
+    Gtk::CheckButton radiobutton_codebox_pixels{_("pixels")};
+    Gtk::CheckButton radiobutton_codebox_percent{"%"};
+    radiobutton_codebox_percent.set_group(radiobutton_codebox_pixels);
+    radiobutton_codebox_pixels.set_active(pConfig->codeboxWidthPixels);
+    radiobutton_codebox_percent.set_active(!pConfig->codeboxWidthPixels);
+
+    Gtk::Box vbox_pix_perc{Gtk::Orientation::VERTICAL};
+    vbox_pix_perc.append(radiobutton_codebox_pixels);
+    vbox_pix_perc.append(radiobutton_codebox_percent);
+    Gtk::Box hbox_width{Gtk::Orientation::HORIZONTAL, 5/*spacing*/};
+    hbox_width.append(label_width);
+    hbox_width.append(spinbutton_width);
+    hbox_width.append(vbox_pix_perc);
+    Gtk::Box hbox_height{Gtk::Orientation::HORIZONTAL, 5/*spacing*/};
+    hbox_height.append(label_height);
+    hbox_height.append(spinbutton_height);
+    Gtk::Box vbox_size{Gtk::Orientation::VERTICAL};
+    vbox_size.append(hbox_width);
+    vbox_size.append(hbox_height);
+    CtMiscUtil::set_widget_margins(vbox_size, 0, 6, 6, 6);
+
+    Gtk::Frame size_frame;
+    auto size_label = Gtk::make_managed<Gtk::Label>();
+    size_label->set_markup(Glib::ustring("<b>") + _("Size") + "</b>");
+    size_frame.set_label_widget(*size_label);
+    size_frame.set_child(vbox_size);
+
+    Gtk::CheckButton checkbutton_codebox_linenumbers{_("Show Line Numbers")};
+    checkbutton_codebox_linenumbers.set_active(pConfig->codeboxLineNum);
+    Gtk::CheckButton checkbutton_codebox_matchbrackets{_("Highlight Matching Brackets")};
+    checkbutton_codebox_matchbrackets.set_active(pConfig->codeboxMatchBra);
+    Gtk::Box vbox_options{Gtk::Orientation::VERTICAL};
+    vbox_options.append(checkbutton_codebox_linenumbers);
+    vbox_options.append(checkbutton_codebox_matchbrackets);
+    CtMiscUtil::set_widget_margins(vbox_options, 6, 6, 6, 6);
+
+    Gtk::Frame options_frame;
+    auto options_label = Gtk::make_managed<Gtk::Label>();
+    options_label->set_markup(Glib::ustring("<b>") + _("Options") + "</b>");
+    options_frame.set_label_widget(*options_label);
+    options_frame.set_child(vbox_options);
+
+    Gtk::Box* pContentArea = dialog.get_content_area();
+    pContentArea->set_spacing(5);
+    pContentArea->append(type_frame);
+    pContentArea->append(size_frame);
+    pContentArea->append(options_frame);
+
+    button_prog_lang.signal_clicked().connect([&label_prog_lang, &image_prog_lang, &dialog, pCtMainWin, pConfig](){
+        Glib::RefPtr<CtChooseDialogListStore> rItemStore = CtChooseDialogListStore::create();
+        unsigned pathSelectIdx{0};
+        unsigned pathCurrIdx{0};
+        const auto currSyntaxHighl = label_prog_lang.get_text();
+        const gchar * const * pLanguageIDs = gtk_source_language_manager_get_language_ids(pCtMainWin->get_language_manager());
+        for (auto pLang = pLanguageIDs; *pLang; ++pLang) {
+            GtkSourceLanguage* pLanguage = gtk_source_language_manager_get_language(pCtMainWin->get_language_manager(), *pLang);
+            if (pLanguage and gtk_source_language_get_hidden(pLanguage)) continue;
+            rItemStore->add_row(pCtMainWin->get_code_icon_name(*pLang), "", *pLang);
+            if (*pLang == currSyntaxHighl) {
+                pathSelectIdx = pathCurrIdx;
+            }
+            ++pathCurrIdx;
+        }
+        Gtk::TreeModel::iterator res = CtDialogs::choose_item_dialog(dialog,
+                                                          _("Automatic Syntax Highlighting"),
+                                                          rItemStore,
+                                                          nullptr/*single_column_name*/,
+                                                          std::to_string(pathSelectIdx),
+                                                          std::make_pair(200, pConfig->winRect[3]));
+        if (res) {
+            const Glib::ustring new_syntax_hl_id = res->get_value(rItemStore->columns.desc);
+            const std::string new_stock_id = pCtMainWin->get_code_icon_name(new_syntax_hl_id);
+            label_prog_lang.set_text(new_syntax_hl_id);
+            image_prog_lang.set_from_icon_name(new_stock_id);
+        }
+    });
+    radiobutton_auto_syntax_highl.signal_toggled().connect([&radiobutton_auto_syntax_highl, &button_prog_lang](){
+        button_prog_lang.set_sensitive(radiobutton_auto_syntax_highl.get_active());
+    });
+    radiobutton_codebox_pixels.signal_toggled().connect([&radiobutton_codebox_pixels, &spinbutton_width](){
+        if (radiobutton_codebox_pixels.get_active()) {
+            spinbutton_width.set_value(700);
+        }
+        else if (spinbutton_width.get_value() > 100) {
+            spinbutton_width.set_value(90);
+        }
+    });
+
+    auto key_controller = Gtk::EventControllerKey::create();
+    key_controller->set_propagation_phase(Gtk::PropagationPhase::CAPTURE);
+    key_controller->signal_key_pressed().connect([&](guint keyval, guint, Gdk::ModifierType) -> bool {
+        if (GDK_KEY_Return == keyval or GDK_KEY_KP_Enter == keyval) {
+            spinbutton_width.update();
+            spinbutton_height.update();
+            dialog.response(Gtk::ResponseType::ACCEPT);
+            return true;
+        }
+        if (GDK_KEY_Escape == keyval) {
+            dialog.response(Gtk::ResponseType::REJECT);
+            return true;
+        }
+        return false;
+    }, false);
+    dialog.add_controller(key_controller);
+    dialog.signal_show().connect([&dialog]() {
+        dialog.set_focus_visible(false);
+    });
+
+    const int response = _run_dialog_blocking(dialog);
+
+    if (response == Gtk::ResponseType::ACCEPT) {
+        pConfig->codeboxWidth = spinbutton_width.get_value_as_int();
+        pConfig->codeboxWidthPixels = radiobutton_codebox_pixels.get_active();
+        pConfig->codeboxHeight = spinbutton_height.get_value();
+        pConfig->codeboxLineNum = checkbutton_codebox_linenumbers.get_active();
+        pConfig->codeboxMatchBra = checkbutton_codebox_matchbrackets.get_active();
+        if (radiobutton_plain_text.get_active()) {
+            pConfig->codeboxSynHighl = CtConst::PLAIN_TEXT_ID;
+        }
+        else {
+            pConfig->codeboxSynHighl = label_prog_lang.get_text();
+        }
+        return true;
+    }
     return false;
 }
 

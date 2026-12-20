@@ -623,8 +623,192 @@ void CtDialogs::bookmarks_handle_dialog(CtMainWin* pCtMainWin)
 bool CtDialogs::choose_data_storage_dialog(CtMainWin* pCtMainWin, CtStorageSelectArgs& args)
 {
 #if GTK_MAJOR_VERSION >= 4
-    (void)pCtMainWin; (void)args;
-    return false;
+    Gtk::Dialog dialog{_("Choose Storage Type"), *pCtMainWin, true/*modal*/, true/*use_header_bar*/};
+    dialog.add_button(_("Cancel"), Gtk::ResponseType::REJECT);
+    dialog.add_button(_("OK"), Gtk::ResponseType::ACCEPT);
+    dialog.set_default_response(Gtk::ResponseType::ACCEPT);
+    dialog.set_default_size(350, -1);
+
+    Gtk::CheckButton radiobutton_sqlite_not_protected(Glib::ustring{_("Single SQLite File")} + " (.ctb)");
+    Gtk::CheckButton radiobutton_sqlite_pass_protected(Glib::ustring{_("Single SQLite File, 7-zip Encrypted and Password Protected")} + " (.ctx)");
+    Gtk::CheckButton radiobutton_xml_not_protected(Glib::ustring{_("Single XML File")} + " (.ctd)");
+    Gtk::CheckButton radiobutton_xml_pass_protected(Glib::ustring{_("Single XML File, 7-zip Encrypted and Password Protected")} + " (.ctz)");
+    Gtk::CheckButton radiobutton_multifile(Glib::ustring{_("Multiple Files in Hierarchical Folder Structure")});
+    radiobutton_sqlite_pass_protected.set_group(radiobutton_sqlite_not_protected);
+    radiobutton_xml_not_protected.set_group(radiobutton_sqlite_not_protected);
+    radiobutton_xml_pass_protected.set_group(radiobutton_sqlite_not_protected);
+    radiobutton_multifile.set_group(radiobutton_sqlite_not_protected);
+
+    auto icon_size = static_cast<Gtk::BuiltinIconSize>(GTK_ICON_SIZE_NORMAL);
+    Gtk::Image* image_sqlite_not_protected = pCtMainWin->new_managed_image_from_stock("ct_db", icon_size);
+    Gtk::Image* image_sqlite_pass_protected = pCtMainWin->new_managed_image_from_stock("ct_7zip", icon_size);
+    Gtk::Image* image_xml_not_protected = pCtMainWin->new_managed_image_from_stock("ct_xml", icon_size);
+    Gtk::Image* image_xml_pass_protected = pCtMainWin->new_managed_image_from_stock("ct_7zip", icon_size);
+    Gtk::Image* image_multifile = pCtMainWin->new_managed_image_from_stock("ct_directory", icon_size);
+
+    auto grid_type = Gtk::make_managed<Gtk::Grid>();
+    grid_type->set_row_spacing(2);
+    grid_type->set_column_spacing(4);
+    grid_type->set_row_homogeneous(true);
+
+    grid_type->attach(*image_sqlite_not_protected,          0, 0, 1, 1);
+    grid_type->attach(*image_sqlite_pass_protected,         0, 1, 1, 1);
+    grid_type->attach(*image_xml_not_protected,             0, 2, 1, 1);
+    grid_type->attach(*image_xml_pass_protected,            0, 3, 1, 1);
+    grid_type->attach(*image_multifile,                     0, 4, 1, 1);
+
+    grid_type->attach(radiobutton_sqlite_not_protected,     1, 0, 1, 1);
+    grid_type->attach(radiobutton_sqlite_pass_protected,    1, 1, 1, 1);
+    grid_type->attach(radiobutton_xml_not_protected,        1, 2, 1, 1);
+    grid_type->attach(radiobutton_xml_pass_protected,       1, 3, 1, 1);
+    grid_type->attach(radiobutton_multifile,                1, 4, 1, 1);
+
+    Gtk::Frame type_frame;
+    auto type_label = Gtk::make_managed<Gtk::Label>();
+    type_label->set_markup(Glib::ustring("<b>") + _("Storage Type") + "</b>");
+    type_frame.set_label_widget(*type_label);
+    type_frame.set_child(*grid_type);
+
+    Gtk::Entry entry_passw_1;
+    entry_passw_1.set_visibility(false);
+    Gtk::Entry entry_passw_2;
+    entry_passw_2.set_visibility(false);
+    Gtk::Label label_passwd(_("CT saves the document in an encrypted 7zip archive. When viewing or editing the document, CT extracts the encrypted archive to a temporary folder, and works on the unencrypted copy. When closing, the unencrypted copy is deleted from the temporary directory. Note that in the case of application or system crash, the unencrypted document will remain in the temporary folder."));
+    label_passwd.set_width_chars(70);
+    label_passwd.set_wrap(true);
+    Gtk::Box vbox_passw{Gtk::Orientation::VERTICAL};
+    vbox_passw.append(entry_passw_1);
+    vbox_passw.append(entry_passw_2);
+    vbox_passw.append(label_passwd);
+
+    Gtk::Frame passw_frame;
+    auto passw_label = Gtk::make_managed<Gtk::Label>();
+    passw_label->set_markup(Glib::ustring("<b>") + _("Enter the New Password Twice") + "</b>");
+    passw_frame.set_label_widget(*passw_label);
+    passw_frame.set_child(vbox_passw);
+
+    if (args.ctDocEncrypt == CtDocEncrypt::False) {
+        passw_frame.set_sensitive(false);
+        if (args.ctDocType == CtDocType::SQLite) {
+            radiobutton_sqlite_not_protected.set_active(true);
+        }
+        else if (args.ctDocType == CtDocType::XML) {
+            radiobutton_xml_not_protected.set_active(true);
+        }
+        else if (args.ctDocType == CtDocType::MultiFile) {
+            radiobutton_multifile.set_active(true);
+        }
+    }
+    else if (args.ctDocEncrypt == CtDocEncrypt::True) {
+        passw_frame.set_sensitive(true);
+        if (args.ctDocType == CtDocType::SQLite) {
+            radiobutton_sqlite_pass_protected.set_active(true);
+        }
+        else {
+            radiobutton_xml_pass_protected.set_active(true);
+        }
+    }
+    else {
+        radiobutton_sqlite_not_protected.set_active(true);
+        passw_frame.set_sensitive(false);
+    }
+
+    auto pCtConfig = pCtMainWin->get_ct_config();
+    auto hbox_autosave = Gtk::make_managed<Gtk::Box>(Gtk::Orientation::HORIZONTAL, 4/*spacing*/);
+    auto checkbutton_autosave = Gtk::make_managed<Gtk::CheckButton>(_("Autosave Every"));
+    Glib::RefPtr<Gtk::Adjustment> adjustment_autosave = Gtk::Adjustment::create(pCtConfig->autosaveMinutes, 1, 1000, 1);
+    auto spinbutton_autosave = Gtk::make_managed<Gtk::SpinButton>(adjustment_autosave);
+    auto label_autosave = Gtk::make_managed<Gtk::Label>(_("Minutes"));
+    checkbutton_autosave->set_active(pCtConfig->autosaveOn);
+    spinbutton_autosave->set_value(pCtConfig->autosaveMinutes);
+    spinbutton_autosave->set_sensitive(pCtConfig->autosaveOn);
+    hbox_autosave->append(*checkbutton_autosave);
+    hbox_autosave->append(*spinbutton_autosave);
+    hbox_autosave->append(*label_autosave);
+
+    checkbutton_autosave->signal_toggled().connect([pCtConfig, pCtMainWin, checkbutton_autosave, spinbutton_autosave](){
+        pCtConfig->autosaveOn = checkbutton_autosave->get_active();
+        pCtMainWin->file_autosave_restart();
+        spinbutton_autosave->set_sensitive(pCtConfig->autosaveOn);
+    });
+    spinbutton_autosave->signal_value_changed().connect([pCtConfig, pCtMainWin, spinbutton_autosave](){
+        pCtConfig->autosaveMinutes = spinbutton_autosave->get_value_as_int();
+        pCtMainWin->file_autosave_restart();
+    });
+
+    Gtk::Box* pContentArea = dialog.get_content_area();
+    pContentArea->set_spacing(5);
+    pContentArea->set_margin_start(5);
+    pContentArea->set_margin_end(5);
+    pContentArea->append(type_frame);
+    pContentArea->append(passw_frame);
+    if (args.showAutosaveOptions) {
+        pContentArea->append(*hbox_autosave);
+    }
+
+    auto on_radiobutton_savetype_toggled = [&](){
+        if ( radiobutton_sqlite_pass_protected.get_active() ||
+             radiobutton_xml_pass_protected.get_active() )
+        {
+            passw_frame.set_sensitive(true);
+            entry_passw_1.grab_focus();
+        }
+        else {
+            passw_frame.set_sensitive(false);
+        }
+    };
+    radiobutton_sqlite_not_protected.signal_toggled().connect(on_radiobutton_savetype_toggled);
+    radiobutton_sqlite_pass_protected.signal_toggled().connect(on_radiobutton_savetype_toggled);
+    radiobutton_xml_not_protected.signal_toggled().connect(on_radiobutton_savetype_toggled);
+    radiobutton_xml_pass_protected.signal_toggled().connect(on_radiobutton_savetype_toggled);
+    radiobutton_multifile.signal_toggled().connect(on_radiobutton_savetype_toggled);
+
+    auto key_controller = Gtk::EventControllerKey::create();
+    key_controller->set_propagation_phase(Gtk::PropagationPhase::CAPTURE);
+    key_controller->signal_key_pressed().connect([&dialog](guint keyval, guint, Gdk::ModifierType) -> bool {
+        if (GDK_KEY_Return == keyval or GDK_KEY_KP_Enter == keyval) {
+            dialog.response(Gtk::ResponseType::ACCEPT);
+            return true;
+        }
+        if (GDK_KEY_Escape == keyval) {
+            dialog.response(Gtk::ResponseType::REJECT);
+            return true;
+        }
+        return false;
+    }, false);
+    dialog.add_controller(key_controller);
+    dialog.signal_show().connect([&dialog]() {
+        dialog.set_focus_visible(false);
+    });
+
+    const int response = _run_dialog_blocking(dialog);
+
+    bool retVal{Gtk::ResponseType::ACCEPT == response};
+    if (retVal) {
+        if (radiobutton_multifile.get_active()) {
+            args.ctDocType = CtDocType::MultiFile;
+        }
+        else if (radiobutton_xml_not_protected.get_active() or radiobutton_xml_pass_protected.get_active()) {
+            args.ctDocType = CtDocType::XML;
+        }
+        else {
+            args.ctDocType = CtDocType::SQLite;
+        }
+        args.ctDocEncrypt = radiobutton_sqlite_pass_protected.get_active() or radiobutton_xml_pass_protected.get_active() ?
+                            CtDocEncrypt::True : CtDocEncrypt::False;
+        if (CtDocEncrypt::True == args.ctDocEncrypt) {
+            args.password = entry_passw_1.get_text();
+            if (args.password.empty()) {
+                error_dialog(_("The Password Fields Must be Filled."), *pCtMainWin);
+                retVal = false;
+            }
+            else if (args.password != entry_passw_2.get_text()) {
+                error_dialog(_("The Two Inserted Passwords Do Not Match."), *pCtMainWin);
+                retVal = false;
+            }
+        }
+    }
+    return retVal;
 #else
     Gtk::Dialog dialog{_("Choose Storage Type"),
                        *pCtMainWin,
