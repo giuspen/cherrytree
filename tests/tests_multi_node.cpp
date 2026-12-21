@@ -15,6 +15,7 @@
 
 #include "ct_main_win.h"
 #include "ct_actions.h"
+#include "ct_codebox.h"
 #include "ct_export2html.h"
 #include "ct_export2txt.h"
 #include "ct_misc_utils.h"
@@ -551,6 +552,69 @@ void assert_multi_node_movement(CtMainWin* pWin, Gtk::TreeModel::iterator origin
     EXPECT_EQ((std::vector<gint64>{child}), children(b));
 }
 
+void assert_move_selection_with_codebox(CtMainWin* pWin, Gtk::TreeModel::iterator original_cursor)
+{
+    auto& store = pWin->get_tree_store();
+    auto& view = pWin->get_tree_view();
+    auto& actions = *pWin->get_ct_actions();
+    std::vector<gint64> ids;
+    auto cleanup = scope_guard([&](void*) {
+        pWin->resetPrevTreeIter();
+        view.set_cursor_safe(original_cursor);
+        process_gtk_events();
+        if (auto master = store.get_node_from_node_id(ids.front())) master.remove_all_embedded_widgets();
+        for (auto id = ids.rbegin(); id != ids.rend(); ++id) {
+            if (auto iter = store.get_node_from_node_id(*id)) store.get_store()->erase(iter);
+        }
+        store.pending_rm_db_nodes(ids);
+        store.nodes_sequences_fix({}, true);
+    });
+    auto add_node = [&](gint64 parent_id, const std::string& syntax, gint64 master_id = 0) {
+        CtNodeData data{};
+        data.nodeId = store.node_id_get();
+        data.name = "move-codebox-" + std::to_string(data.nodeId);
+        data.syntax = syntax;
+        data.pTextBuffer = pWin->get_new_text_buffer("content");
+        data.sharedNodesMasterId = master_id;
+        Gtk::TreeModel::iterator parent = store.get_node_from_node_id(parent_id);
+        data.sequence = (parent ? parent->children().size() : store.get_store()->children().size()) + 1;
+        store.append_node(&data, parent ? &parent : nullptr);
+        ids.push_back(data.nodeId);
+        return data.nodeId;
+    };
+
+    const gint64 master_id = add_node(-1, CtConst::RICH_TEXT_ID);
+    const gint64 source = add_node(-1, CtConst::PLAIN_TEXT_ID);
+    const gint64 first = add_node(source, CtConst::PLAIN_TEXT_ID);
+    const gint64 second = add_node(source, CtConst::PLAIN_TEXT_ID);
+    const gint64 destination = add_node(-1, CtConst::PLAIN_TEXT_ID);
+    const gint64 previous = add_node(destination, CtConst::PLAIN_TEXT_ID);
+    const gint64 shared = add_node(destination, CtConst::RICH_TEXT_ID, master_id);
+    auto master = store.get_node_from_node_id(master_id);
+    auto* codebox = new CtCodebox{pWin, "print('test')", "python", 200, 100, 0, "", true, true, false};
+    codebox->insertInTextBuffer(master.get_node_text_buffer());
+    store.addAnchoredWidgets(master, {codebox}, nullptr);
+    int codebox_mark_sets = 0;
+    auto mark_connection = codebox->get_buffer()->signal_mark_set().connect(
+        [&](const Gtk::TextIter&, const Glib::RefPtr<Gtk::TextMark>&) { ++codebox_mark_sets; });
+
+    pWin->show();
+    pWin->restore_tree_selection({first, second}, first);
+    actions.nodes_move_after({first, second}, store.get_node_from_node_id(destination),
+                             store.get_node_from_node_id(previous));
+    process_gtk_events();
+    pWin->restore_tree_selection({second}, second);
+    process_gtk_events();
+    codebox_mark_sets = 0;
+    actions.nodes_move_after({second}, store.get_node_from_node_id(destination),
+                             store.get_node_from_node_id(previous));
+    process_gtk_events();
+    EXPECT_GT(codebox_mark_sets, 0);
+    EXPECT_EQ(second, pWin->curr_tree_iter().get_node_id());
+    EXPECT_EQ(destination, store.get_node_from_node_id(shared).parent().get_node_id());
+    mark_connection.disconnect();
+}
+
 void assert_multi_node_selected_actions(CtMainWin* pWin,
                                         Gtk::TreeModel::iterator original_cursor)
 {
@@ -920,6 +984,7 @@ void assert_multi_node_selection(CtMainWin* pWin)
     if (not movement_scenarios_done) {
         movement_scenarios_done = true;
         assert_multi_node_movement(pWin, first);
+        assert_move_selection_with_codebox(pWin, first);
     }
     static bool selected_action_scenarios_done{false};
     if (not selected_action_scenarios_done) {

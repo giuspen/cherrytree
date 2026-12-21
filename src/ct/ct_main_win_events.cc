@@ -60,6 +60,9 @@ void CtMainWin::_on_treeview_selection_changed()
         }
         return;
     }
+    // Binding the buffer can synchronously emit codebox and focus callbacks.
+    _activeTreeIter = treeIter;
+    _pActiveTextview = &_ctTextview;
     _uCtTreestore->text_view_apply_textbuffer(treeIter, &_ctTextview);
     _activeTreeIter = treeIter;
     _pActiveTextview = &_ctTextview;
