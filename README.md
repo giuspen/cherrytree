@@ -106,6 +106,7 @@ https://docs.huihoo.com/gtkmm/programming-with-gtkmm-3/3.17.50/en/
 - Web companion and viewer/editor for CherryTree CTB databases: https://github.com/turkerozturk/SweetCherry
 - Experimental fork with Document Model architecture, Rich Tables and more: https://github.com/martinakos/cherrytree
 - Enhanced web interface post export to HTML: https://github.com/coregtree/cherrytree-notes-web-interface
+- MCP server to search, read and edit CherryTree CTD documents from AI assistants: https://github.com/lucaszarzur/cherrytree-mcp
 
 ## Code Signing Policy
 - Free code signing for the Windows binaries provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/)
