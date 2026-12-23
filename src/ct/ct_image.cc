@@ -544,12 +544,12 @@ static const char* get_dvipng_bin_cmd()
     //   \openin         - TeX primitive: opens a file handle for reading
     //   \openout        - TeX primitive: opens a file handle for writing
     static const std::regex re_blocked{
-        R"(\\(?:verbatiminput|VerbatimInput|lstinputlisting|CatchFileDef|openin|openout|closein|closeout|newread|newwrite|read|readline|write|immediate|csname|endcsname|expandafter|noexpand|lowercase|uppercase|catcode|makeatletter|makeatother|let|def|gdef|xdef|edef|meaning|scantokens|@@input|@@include)\b)"
+        R"(\\(?:verbatiminput|VerbatimInput|lstinputlisting|CatchFileDef|openin|openout|closein|closeout|newread|newwrite|read|readline|write|immediate|csname|endcsname|expandafter|noexpand|lowercase|uppercase|catcode|makeatletter|makeatother|let|def|gdef|xdef|edef|meaning|scantokens|ExplSyntaxOn|pdffiledump|directlua|@@input|@@include)(?![A-Za-z]))"
     };
 
     // \input and \include accept both braced and unbraced filenames.
     static const std::regex re_input_blocked{
-        R"(\\(?:input|include|InputIfFileExists)\b)"
+        R"(\\(?:input|include|InputIfFileExists)(?![A-Za-z]))"
     };
 
     const std::string text{latexText};

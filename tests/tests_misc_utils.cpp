@@ -51,8 +51,16 @@ TEST(MiscUtilsGroup, latex_file_io_bypass_filter)
     ASSERT_FALSE(CtImageLatex::isLatexTextSafe(
         "\\documentclass{article}\\usepackage{catchfile}\\begin{document}"
         "\\CatchFileDef{\\x}{/etc/hostname}{}\\x\\end{document}"));
+    ASSERT_FALSE(CtImageLatex::isLatexTextSafe(
+        "\\openin5=/etc/passwd \\read5 to\\x \\x"));
+    ASSERT_FALSE(CtImageLatex::isLatexTextSafe(
+        "\\write18{id}"));
+    ASSERT_FALSE(CtImageLatex::isLatexTextSafe(
+        "\\ExplSyntaxOn\\ior_open:Nn\\g_tmpa_ior{/etc/passwd}\\ExplSyntaxOff"));
+    ASSERT_FALSE(CtImageLatex::isLatexTextSafe(
+        "\\pdffiledump offset 0 length 64 {/etc/passwd}"));
     ASSERT_TRUE(CtImageLatex::isLatexTextSafe(
-        "\\documentclass{article}\\begin{document}$a^2+b^2=c^2$\\end{document}"));
+        "\\documentclass{article}\\begin{document}$a^2+b^2=c^2 \\longrightarrow x$\\end{document}"));
 }
 
 TEST(MiscUtilsGroup, get_encoding)
