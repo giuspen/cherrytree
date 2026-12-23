@@ -142,7 +142,232 @@ void CtClipboard::_paste_clipboard(Gtk::TextView* pTextView, CtCodebox* pCodebox
 {
     auto on_scope_exit = scope_guard([&](void*) { CtClipboard::_static_force_plain_text = false; });
 #if GTKMM_MAJOR_VERSION >= 4
-    (void)pTextView; (void)pCodebox; return;
+    g_signal_stop_emission_by_name(G_OBJECT(pTextView->gobj()), "paste-clipboard");
+    if (_pCtMainWin->curr_tree_iter().get_node_read_only())
+        return;
+    auto display = Gdk::Display::get_default();
+    if (not display)
+        return;
+    auto clipboard = display->get_clipboard();
+    if (not clipboard)
+        return;
+    auto formats = clipboard->get_formats();
+    if (not formats)
+        return;
+    std::vector<Glib::ustring> targets = formats->get_mime_types();
+    const bool has_texture = formats->contain_gtype(GDK_TYPE_TEXTURE);
+    if (targets.empty() and not has_texture)
+        return;
+
+    auto text_buffer = pTextView->get_buffer();
+    text_buffer->erase_selection(true, pTextView->get_editable());
+
+    enum class PasteKind { Plain, RichText, Codebox, Table, Html, Image, UriList };
+    Glib::ustring chosen_target;
+    PasteKind chosen_kind{PasteKind::Plain};
+    bool force_plain{false};
+    bool found{false};
+
+    auto pick_plain = [&]() -> bool {
+        for (const auto& t : CtConst::TARGETS_PLAIN_TEXT) {
+            if (vec::exists(targets, t)) {
+                chosen_target = t;
+                chosen_kind = PasteKind::Plain;
+                return true;
+            }
+        }
+        for (const char* t : {"text/plain;charset=utf-8", "text/plain"}) {
+            if (vec::exists(targets, Glib::ustring{t})) {
+                chosen_target = t;
+                chosen_kind = PasteKind::Plain;
+                return true;
+            }
+        }
+        return false;
+    };
+
+    if (CtClipboard::_static_force_plain_text) {
+        force_plain = true;
+        found = pick_plain();
+    }
+    else {
+        const bool is_rich_text = not pCodebox and _pCtMainWin->curr_tree_iter().get_node_is_rich_text();
+        if (is_rich_text) {
+            if (vec::exists(targets, CtConst::TARGET_CTD_RICH_TEXT)) {
+                chosen_target = CtConst::TARGET_CTD_RICH_TEXT;
+                chosen_kind = PasteKind::RichText;
+                found = true;
+            }
+            else if (vec::exists(targets, CtConst::TARGET_CTD_CODEBOX)) {
+                chosen_target = CtConst::TARGET_CTD_CODEBOX;
+                chosen_kind = PasteKind::Codebox;
+                found = true;
+            }
+            else if (vec::exists(targets, CtConst::TARGET_CTD_TABLE)) {
+                chosen_target = CtConst::TARGET_CTD_TABLE;
+                chosen_kind = PasteKind::Table;
+                found = true;
+            }
+            else {
+#if defined(_WIN32)
+                if (vec::exists(targets, CtConst::TARGET_WIN_HTML)) {
+                    chosen_target = CtConst::TARGET_WIN_HTML;
+                    chosen_kind = PasteKind::Html;
+                    found = true;
+                }
+#endif
+                if (not found) {
+                    for (const auto& t : CtConst::TARGETS_HTML) {
+                        if (vec::exists(targets, t)) {
+                            chosen_target = t;
+                            chosen_kind = PasteKind::Html;
+                            found = true;
+                            break;
+                        }
+                    }
+                }
+                if (not found) {
+                    for (const auto& t : CtConst::TARGETS_IMAGES) {
+                        if (vec::exists(targets, t)) {
+                            chosen_target = t;
+                            chosen_kind = PasteKind::Image;
+                            found = true;
+                            break;
+                        }
+                    }
+                }
+                if (not found and has_texture) {
+                    chosen_kind = PasteKind::Image;
+                    found = true;
+                }
+                if (not found and vec::exists(targets, CtConst::TARGET_URI_LIST)) {
+                    chosen_target = CtConst::TARGET_URI_LIST;
+                    chosen_kind = PasteKind::UriList;
+                    found = true;
+                }
+                if (not found) {
+                    found = pick_plain();
+                }
+            }
+        }
+        else {
+            found = pick_plain();
+            if (not found and vec::exists(targets, CtConst::TARGET_URI_LIST)) {
+                chosen_target = CtConst::TARGET_URI_LIST;
+                chosen_kind = PasteKind::UriList;
+                found = true;
+            }
+        }
+    }
+    if (not found)
+        return;
+
+    struct Gtk4PasteState {
+        CtMainWin* win;
+        GtkTextView* pGtkTextView;
+        PasteKind kind;
+        Glib::ustring target;
+        bool force_plain;
+    };
+    auto* state = new Gtk4PasteState{_pCtMainWin, GTK_TEXT_VIEW(g_object_ref(pTextView->gobj())), chosen_kind, chosen_target, force_plain};
+
+    if (chosen_kind == PasteKind::Image) {
+        gdk_clipboard_read_texture_async(clipboard->gobj(), nullptr,
+            [](GObject* source, GAsyncResult* res, gpointer user_data) {
+                std::unique_ptr<Gtk4PasteState> st(static_cast<Gtk4PasteState*>(user_data));
+                GError* error = nullptr;
+                GdkTexture* texture = gdk_clipboard_read_texture_finish(GDK_CLIPBOARD(source), res, &error);
+                if (error) {
+                    spdlog::debug("GTK4 clipboard image read error: {}", error->message);
+                    g_error_free(error);
+                }
+                if (texture) {
+                    GdkPixbuf* raw_pixbuf = gdk_pixbuf_get_from_texture(texture);
+                    g_object_unref(texture);
+                    if (raw_pixbuf) {
+                        auto pixbuf = Glib::wrap(raw_pixbuf, false/*take_copy*/);
+                        auto* tv = Glib::wrap(st->pGtkTextView, true/*take_copy*/);
+                        st->win->get_ct_actions()->image_insert_png(tv->get_buffer()->get_insert()->get_iter(), pixbuf, "", "");
+                        tv->scroll_to(tv->get_buffer()->get_insert());
+                    }
+                }
+                g_object_unref(st->pGtkTextView);
+            }, state);
+        return;
+    }
+
+    const char* mimes[2] = { chosen_target.c_str(), nullptr };
+    gdk_clipboard_read_async(clipboard->gobj(), mimes, G_PRIORITY_DEFAULT, nullptr,
+        [](GObject* source, GAsyncResult* res, gpointer user_data) {
+            std::unique_ptr<Gtk4PasteState> st(static_cast<Gtk4PasteState*>(user_data));
+            GError* error = nullptr;
+            const char* out_mime = nullptr;
+            GInputStream* stream = gdk_clipboard_read_finish(GDK_CLIPBOARD(source), res, &out_mime, &error);
+            if (error) {
+                spdlog::debug("GTK4 clipboard read error: {}", error->message);
+                g_error_free(error);
+            }
+            std::string data;
+            if (stream) {
+                char buf[8192];
+                gssize n = 0;
+                while ((n = g_input_stream_read(stream, buf, sizeof(buf), nullptr, nullptr)) > 0) {
+                    data.append(buf, static_cast<size_t>(n));
+                }
+                g_input_stream_close(stream, nullptr, nullptr);
+                g_object_unref(stream);
+            }
+            if (not data.empty()) {
+                auto* tv = Glib::wrap(st->pGtkTextView, true/*take_copy*/);
+                CtClipboard clip{st->win};
+                switch (st->kind) {
+                    case PasteKind::Plain: {
+                        if (CtStrUtil::convert_if_not_utf8(data, false/*sanitise*/)) {
+                            clip.on_received_to_plain_text_gtk4(str::sanitize_bad_symbols(data), tv, st->force_plain);
+                        }
+                        break;
+                    }
+                    case PasteKind::RichText: {
+                        clip.on_received_to_rich_text_gtk4(data, tv);
+                        break;
+                    }
+                    case PasteKind::Codebox: {
+                        clip._xml_to_codebox(data, tv);
+                        break;
+                    }
+                    case PasteKind::Table: {
+                        clip.from_xml_string_to_buffer(tv->get_buffer(), data, nullptr);
+                        break;
+                    }
+                    case PasteKind::Html: {
+                        std::string source_url;
+                        Glib::ustring html_content = data;
+                        if (st->target == CtConst::TARGETS_HTML[1] or st->target == CtConst::TARGET_WIN_HTML) {
+                            html_content = Win32HtmlFormat().convert_from_ms_clipboard(html_content, &source_url);
+                        }
+                        html_content = str::sanitize_bad_symbols(html_content);
+                        try {
+                            CtHtml2Xml parser(st->win->get_ct_config(), source_url, true);
+                            parser.feed(html_content);
+                            bool pasteHadWidgets{false};
+                            clip.from_xml_string_to_buffer(tv->get_buffer(), parser.to_string(), &pasteHadWidgets);
+                            tv->scroll_to(tv->get_buffer()->get_insert());
+                        }
+                        catch (const std::exception& ex) {
+                            spdlog::warn("GTK4 html clipboard parse failed: {}", ex.what());
+                        }
+                        break;
+                    }
+                    case PasteKind::UriList: {
+                        clip.on_received_to_uri_list_gtk4(data, tv, st->force_plain);
+                        break;
+                    }
+                    case PasteKind::Image:
+                        break;
+                }
+            }
+            g_object_unref(st->pGtkTextView);
+        }, state);
 #else
     g_signal_stop_emission_by_name(G_OBJECT(pTextView->gobj()), "paste-clipboard");
     if (_pCtMainWin->curr_tree_iter().get_node_read_only())
@@ -516,17 +741,67 @@ void CtClipboard::_set_clipboard_data(const std::vector<std::string>& targets_li
     };
     Gtk::Clipboard::get()->set(target_entries, clip_data_get, clip_data_clear);
     #else
-    // GTK4: minimal clipboard support (text only)
-    (void)targets_list;
+    CtClipboard::_static_from_column_edit = clip_data->from_column_edit;
     auto display = Gdk::Display::get_default();
     if (display) {
         auto clipboard = display->get_clipboard();
         if (clipboard) {
-            if (!clip_data->rich_text.empty()) {
-                clipboard->set_text(clip_data->rich_text);
-            } else if (!clip_data->html_text.empty()) {
-                clipboard->set_text(clip_data->html_text);
-            } else {
+            std::vector<GdkContentProvider*> providers;
+            auto add_bytes_provider = [&providers](const std::string& mime, const void* ptr, gsize len) {
+                if (len == 0 or not ptr) return;
+                GBytes* bytes = g_bytes_new(ptr, len);
+                providers.push_back(gdk_content_provider_new_for_bytes(mime.c_str(), bytes));
+                g_bytes_unref(bytes);
+            };
+            for (const auto& target : targets_list) {
+                if (CtConst::TARGET_CTD_PLAIN_TEXT == target) {
+                    add_bytes_provider(target, clip_data->plain_text.c_str(), clip_data->plain_text.bytes());
+                    add_bytes_provider("text/plain;charset=utf-8", clip_data->plain_text.c_str(), clip_data->plain_text.bytes());
+                    add_bytes_provider("text/plain", clip_data->plain_text.c_str(), clip_data->plain_text.bytes());
+                }
+                else if (CtConst::TARGET_CTD_RICH_TEXT == target) {
+                    add_bytes_provider(target, clip_data->rich_text.c_str(), clip_data->rich_text.bytes());
+                }
+                else if (vec::exists(CtConst::TARGETS_HTML, target)) {
+#ifndef _WIN32
+                    add_bytes_provider(target, clip_data->html_text.c_str(), clip_data->html_text.bytes());
+#else
+                    if (CtConst::TARGETS_HTML[0] == target) {
+                        glong utf16text_len{0};
+                        g_autofree gunichar2* utf16text = g_utf8_to_utf16(clip_data->html_text.c_str(), (glong)clip_data->html_text.bytes(), nullptr, &utf16text_len, nullptr);
+                        if (utf16text and utf16text_len > 0) {
+                            add_bytes_provider(target, utf16text, static_cast<gsize>(utf16text_len) * sizeof(gunichar2));
+                        }
+                    }
+                    else {
+                        std::string html = Win32HtmlFormat{}.encode(clip_data->html_text);
+                        add_bytes_provider(target, html.c_str(), html.size());
+                    }
+#endif
+                }
+                else if (CtConst::TARGET_CTD_CODEBOX == target or CtConst::TARGET_CTD_TABLE == target) {
+                    Glib::ustring xml = clip_data->xml_doc.write_to_string();
+                    add_bytes_provider(target, xml.c_str(), xml.bytes());
+                }
+                else if (CtConst::TARGETS_IMAGES[0] == target and clip_data->pix_buf) {
+                    gchar* png_buf = nullptr;
+                    gsize png_len = 0;
+                    if (gdk_pixbuf_save_to_buffer(clip_data->pix_buf->gobj(), &png_buf, &png_len, "png", nullptr, nullptr) and png_buf and png_len > 0) {
+                        add_bytes_provider(target, png_buf, png_len);
+                        g_free(png_buf);
+                    }
+                    if (GdkTexture* texture = gdk_texture_new_for_pixbuf(clip_data->pix_buf->gobj())) {
+                        providers.push_back(gdk_content_provider_new_typed(GDK_TYPE_TEXTURE, texture));
+                        g_object_unref(texture);
+                    }
+                }
+            }
+            if (not providers.empty()) {
+                GdkContentProvider* union_provider = gdk_content_provider_new_union(providers.data(), providers.size());
+                gdk_clipboard_set_content(clipboard->gobj(), union_provider);
+                g_object_unref(union_provider);
+            }
+            else if (not clip_data->plain_text.empty()) {
                 clipboard->set_text(clip_data->plain_text);
             }
         }

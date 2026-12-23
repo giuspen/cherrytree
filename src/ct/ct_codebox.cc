@@ -96,6 +96,31 @@ CtTextCell::CtTextCell(CtMainWin* pCtMainWin,
         _ctTextview.for_event_after_key_press(keyval, shift_pressed, _syntaxHighlighting);
     });
     _ctTextview.mm().add_controller(key_controller);
+
+    auto click_controller = Gtk::GestureClick::create();
+    click_controller->set_button(0);
+    click_controller->signal_released().connect([pCtMainWin, this, pClick = click_controller.get()](int n_press, double x, double y){
+        if (not pCtMainWin->user_active()) return;
+        const guint button = pClick->get_current_button();
+        const guint32 event_time = pClick->get_current_event_time();
+        if (n_press == 2 and (button == 1 or button == 2)) {
+            _ctTextview.for_event_after_double_click_button12(x, y, button, _ctTextview.is_gutter_coords(x, y));
+        }
+        else if (n_press == 1) {
+            const bool is_gutter = (button == 1) and _ctTextview.is_gutter_coords(x, y);
+            _ctTextview.for_event_after_button_press(x, y, button, event_time, is_gutter);
+        }
+    });
+    _ctTextview.mm().add_controller(click_controller);
+
+    auto motion_controller = Gtk::EventControllerMotion::create();
+    motion_controller->signal_motion().connect([pCtMainWin, this](double x, double y){
+        if (not pCtMainWin->user_active()) return;
+        int bx, by;
+        _ctTextview.mm().window_to_buffer_coords(Gtk::TextWindowType::TEXT, static_cast<int>(x), static_cast<int>(y), bx, by);
+        _ctTextview.cursor_and_tooltips_handler(bx, by);
+    });
+    _ctTextview.mm().add_controller(motion_controller);
 #endif
 }
 

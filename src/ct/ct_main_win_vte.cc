@@ -1,7 +1,7 @@
 /*
  * ct_main_win_vte.cc
  *
- * Copyright 2009-2025
+ * Copyright 2009-2026
  * Giuseppe Penone <giuspen@gmail.com>
  * Evgenii Gurianov <https://github.com/txe>
  *
@@ -86,19 +86,19 @@ bool CtMainWin::show_hide_vte_cmd_passed_as_first_in_session(bool visible, const
 
 void CtMainWin::restart_vte(const char* first_cmd_passed)
 {
-#if GTKMM_MAJOR_VERSION >= 4
-    // GTK4 VTE integration TODO: implement VTE terminal UI for GTK4
-    spdlog::warn("restart_vte: GTK4 VTE integration not yet implemented");
-    (void)first_cmd_passed;
-    return;
-#else
 #if defined(HAVE_VTE)
     if (_pVte) {
         vte_terminal_reset(VTE_TERMINAL(_pVte->gobj()), true/*clear_tabstops*/, true/*clear_history*/);
     }
+#if GTKMM_MAJOR_VERSION >= 4
+    while (Gtk::Widget* pChild = _hBoxVte.get_first_child()) {
+        _hBoxVte.remove(*pChild);
+    }
+#else
     for (Gtk::Widget* pWidget : _hBoxVte.get_children()) {
         _hBoxVte.remove(*pWidget);
     }
+#endif
     if (_vtePid > 0) {
         std::string shell_cmd = fmt::format("kill {}", _vtePid);
         int retVal = std::system(shell_cmd.c_str());
@@ -126,12 +126,6 @@ void CtMainWin::restart_vte(const char* first_cmd_passed)
                              VTE_PTY_DEFAULT,
                              NULL/*working_directory*/,
                              startterm/*argv*/,
-                            #if GTKMM_MAJOR_VERSION >= 4
-                                // GTK4: VTE integration differs; skip GTK3-specific UI for now
-                                _hBoxVte.set_margin(0);
-                                _pVte = nullptr; // TODO: add GTK4 VTE wiring
-                                return;
-                            #endif
                              NULL/*envv*/,
                              G_SPAWN_DEFAULT/*spawn_flags_*/,
                              NULL/*child_setup*/,
@@ -143,16 +137,22 @@ void CtMainWin::restart_vte(const char* first_cmd_passed)
                              pSpawnAsyncData/*user_data*/);
 
     auto button_copy = Gtk::manage(new Gtk::Button{});
-    button_copy->set_image(*new_managed_image_from_stock("ct_edit_copy", Gtk::ICON_SIZE_MENU));
     button_copy->set_tooltip_text(_("Copy Selection or All"));
 
     auto button_paste = Gtk::manage(new Gtk::Button{});
-    button_paste->set_image(*new_managed_image_from_stock("ct_edit_paste", Gtk::ICON_SIZE_MENU));
     button_paste->set_tooltip_text(_("Paste"));
 
     auto button_reset = Gtk::manage(new Gtk::Button{});
-    button_reset->set_image(*new_managed_image_from_stock("ct_clear", Gtk::ICON_SIZE_MENU));
     button_reset->set_tooltip_text(_("Reset"));
+#if GTKMM_MAJOR_VERSION >= 4
+    button_copy->set_icon_name("ct_edit_copy");
+    button_paste->set_icon_name("ct_edit_paste");
+    button_reset->set_icon_name("ct_clear");
+#else
+    button_copy->set_image(*new_managed_image_from_stock("ct_edit_copy", Gtk::ICON_SIZE_MENU));
+    button_paste->set_image(*new_managed_image_from_stock("ct_edit_paste", Gtk::ICON_SIZE_MENU));
+    button_reset->set_image(*new_managed_image_from_stock("ct_clear", Gtk::ICON_SIZE_MENU));
+#endif
 
     button_copy->signal_clicked().connect([this](){
         get_ct_actions()->terminal_copy();
@@ -164,6 +164,27 @@ void CtMainWin::restart_vte(const char* first_cmd_passed)
         get_ct_actions()->terminal_reset();
     });
 
+#if GTKMM_MAJOR_VERSION >= 4
+    auto pButtonsBox = Gtk::manage(new Gtk::Box{Gtk::Orientation::VERTICAL, 0/*spacing*/});
+    pButtonsBox->append(*button_copy);
+    pButtonsBox->append(*button_paste);
+    pButtonsBox->append(*button_reset);
+
+    _pVte->set_hexpand(true);
+    _pVte->set_vexpand(true);
+    _hBoxVte.append(*pButtonsBox);
+    _hBoxVte.append(*_pVte);
+    if (GTK_IS_SCROLLABLE(pTermWidget)) {
+        GtkWidget* pScrollbar = gtk_scrollbar_new(GTK_ORIENTATION_VERTICAL,
+                gtk_scrollable_get_vadjustment(GTK_SCROLLABLE(pTermWidget)));
+        gtk_widget_set_can_focus(pScrollbar, FALSE);
+        Gtk::Widget* pGtkmmScrollbar = Gtk::manage(Glib::wrap(pScrollbar));
+        _hBoxVte.append(*pGtkmmScrollbar);
+    }
+    else {
+        spdlog::warn("!! GTK_IS_SCROLLABLE(pTermWidget)");
+    }
+#else
     _pVte->signal_button_press_event().connect([this](GdkEventButton* event){
         if (3 == event->button) {
             get_ct_menu().get_popup_menu(CtMenu::POPUP_MENU_TYPE::Terminal)->popup_at_pointer((GdkEvent*)event);
@@ -190,10 +211,10 @@ void CtMainWin::restart_vte(const char* first_cmd_passed)
         spdlog::warn("!! GTK_IS_SCROLLABLE(pTermWidget)");
     }
     _hBoxVte.show_all();
+#endif
 #else // !HAVE_VTE
     spdlog::warn("!! noVte {}", first_cmd_passed);
 #endif // !HAVE_VTE
-#endif /* GTKMM_MAJOR_VERSION < 4 */
 }
 
 void CtMainWin::update_vte_settings()

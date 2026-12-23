@@ -64,11 +64,17 @@ public:
     void list_change_level(Gtk::TextIter iter_insert, const CtListInfo& list_info, bool level_increase);
     void replace_text(const Glib::ustring& text, int start_offset, int end_offset);
 
+    void for_event_after_double_click_button12(double bx, double by, guint button, bool is_gutter_click);
+    void for_event_after_triple_click_button12(double bx, double by, guint32 event_time);
+    void for_event_after_button_press(double bx, double by, guint button, guint32 event_time, bool is_gutter_click);
+    void for_event_after_key_press(guint keyval, bool shift_pressed, const Glib::ustring& syntaxHighlighting);
+#if GTKMM_MAJOR_VERSION >= 4
+    bool is_gutter_coords(double bx, double by) const;
+#endif
+#if GTKMM_MAJOR_VERSION < 4 && !defined(GTKMM_DISABLE_DEPRECATED)
     void for_event_after_double_click_button12(GdkEvent* event);
     void for_event_after_triple_click_button12(GdkEvent* event);
     void for_event_after_button_press(GdkEvent* event);
-    void for_event_after_key_press(guint keyval, bool shift_pressed, const Glib::ustring& syntaxHighlighting);
-#if GTKMM_MAJOR_VERSION < 4 && !defined(GTKMM_DISABLE_DEPRECATED)
     void for_event_after_key_press(GdkEvent* event, const Glib::ustring& syntaxHighlighting);
 #endif
 

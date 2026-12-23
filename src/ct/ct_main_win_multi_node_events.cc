@@ -381,64 +381,15 @@ void CtMainWin::_multi_node_drag_data_received(
     });
 
     Gtk::TreePath destination;
+#if GTKMM_MAJOR_VERSION >= 4
+    Gtk::TreeView::DropPosition position{Gtk::TreeView::DropPosition::BEFORE};
+#else
     Gtk::TreeViewDropPosition position{Gtk::TREE_VIEW_DROP_BEFORE};
+#endif
     if (not _uCtTreeview->get_dest_row_at_pos(x, y, destination, position)) return;
     const auto source = selection_data.get_data_as_string();
     if (source.empty()) return;
-    Gtk::TreePath source_path{source};
-    CtTreeIter drag = _uCtTreestore->get_iter(source_path);
-
-    CtTreeIter drop = _uCtTreestore->get_iter(destination);
-    if (not drag or not drop) return;
-
-    const gint64 drag_id = drag.get_node_id();
-    if (std::find(_treeDragSelectionIds.begin(), _treeDragSelectionIds.end(), drag_id) == _treeDragSelectionIds.end()) {
-        _treeDragSelectionIds = {drag_id};
-    }
-    std::unordered_set<gint64> selected(_treeDragSelectionIds.begin(), _treeDragSelectionIds.end());
-    std::vector<gint64> node_ids;
-    for (const gint64 id : _treeDragSelectionIds) {
-        CtTreeIter iter = _uCtTreestore->get_node_from_node_id(id);
-        if (not iter) return;
-        CtTreeIter ancestor = iter.parent();
-        while (ancestor and not selected.count(ancestor.get_node_id())) ancestor = ancestor.parent();
-        if (not ancestor) node_ids.push_back(id);
-    }
-    if (node_ids.empty()) return;
-
-    CtTreeIter parent = _uCtTreestore->get_node_from_node_id(node_ids.front()).parent();
-    const gint64 parent_id = parent ? parent.get_node_id() : -1;
-    for (const gint64 id : node_ids) {
-        CtTreeIter iter_parent = _uCtTreestore->get_node_from_node_id(id).parent();
-        if ((iter_parent ? iter_parent.get_node_id() : -1) != parent_id) {
-            CtDialogs::error_dialog(_("Multiple selected nodes must have the same parent."), *this);
-            return;
-        }
-    }
-
-    const std::unordered_set<gint64> moving(node_ids.begin(), node_ids.end());
-    if (moving.count(drop.get_node_id())) return;
-    CtTreeIter new_parent = (position == Gtk::TREE_VIEW_DROP_BEFORE or position == Gtk::TREE_VIEW_DROP_AFTER)
-                         ? drop.parent() : drop;
-    for (CtTreeIter ancestor = new_parent; ancestor; ancestor = ancestor.parent()) {
-        if (moving.count(ancestor.get_node_id())) {
-            CtDialogs::error_dialog(_("The new parent can't be one of his children!"), *this);
-            return;
-        }
-    }
-
-    Gtk::TreeModel::iterator sibling;
-    bool set_first = false;
-    if (position == Gtk::TREE_VIEW_DROP_BEFORE) {
-        sibling = drop;
-        while (--sibling) {
-            if (not moving.count(_uCtTreestore->to_ct_tree_iter(sibling).get_node_id())) break;
-        }
-        set_first = not sibling;
-    }
-    else if (position == Gtk::TREE_VIEW_DROP_AFTER) sibling = drop;
-    _uCtActions->nodes_move_after(node_ids, new_parent, sibling, set_first, keep_focus);
-    move_performed = true;
+    move_performed = _move_tree_nodes_on_drop(source, x, y, keep_focus);
 }
 
 void CtMainWin::_multi_node_drag_data_get(Gtk::SelectionData& selection_data)
@@ -462,3 +413,74 @@ void CtMainWin::_multi_node_drag_data_get(Gtk::SelectionData& selection_data)
 }
 
 #endif /* GTKMM_MAJOR_VERSION < 4 && !defined(GTKMM_DISABLE_DEPRECATED) */
+
+bool CtMainWin::_move_tree_nodes_on_drop(const Glib::ustring& source_path_str, int x, int y, bool keep_focus)
+{
+    Gtk::TreePath destination;
+#if GTKMM_MAJOR_VERSION >= 4
+    using DropPos = Gtk::TreeView::DropPosition;
+    constexpr DropPos kDropBefore = DropPos::BEFORE;
+    constexpr DropPos kDropAfter = DropPos::AFTER;
+#else
+    using DropPos = Gtk::TreeViewDropPosition;
+    constexpr DropPos kDropBefore = Gtk::TREE_VIEW_DROP_BEFORE;
+    constexpr DropPos kDropAfter = Gtk::TREE_VIEW_DROP_AFTER;
+#endif
+    DropPos position{kDropBefore};
+    if (not _uCtTreeview->get_dest_row_at_pos(x, y, destination, position)) return false;
+    if (source_path_str.empty()) return false;
+    Gtk::TreePath source_path{source_path_str};
+    CtTreeIter drag = _uCtTreestore->get_iter(source_path);
+
+    CtTreeIter drop = _uCtTreestore->get_iter(destination);
+    if (not drag or not drop) return false;
+
+    const gint64 drag_id = drag.get_node_id();
+    if (std::find(_treeDragSelectionIds.begin(), _treeDragSelectionIds.end(), drag_id) == _treeDragSelectionIds.end()) {
+        _treeDragSelectionIds = {drag_id};
+    }
+    std::unordered_set<gint64> selected(_treeDragSelectionIds.begin(), _treeDragSelectionIds.end());
+    std::vector<gint64> node_ids;
+    for (const gint64 id : _treeDragSelectionIds) {
+        CtTreeIter iter = _uCtTreestore->get_node_from_node_id(id);
+        if (not iter) return false;
+        CtTreeIter ancestor = iter.parent();
+        while (ancestor and not selected.count(ancestor.get_node_id())) ancestor = ancestor.parent();
+        if (not ancestor) node_ids.push_back(id);
+    }
+    if (node_ids.empty()) return false;
+
+    CtTreeIter parent = _uCtTreestore->get_node_from_node_id(node_ids.front()).parent();
+    const gint64 parent_id = parent ? parent.get_node_id() : -1;
+    for (const gint64 id : node_ids) {
+        CtTreeIter iter_parent = _uCtTreestore->get_node_from_node_id(id).parent();
+        if ((iter_parent ? iter_parent.get_node_id() : -1) != parent_id) {
+            CtDialogs::error_dialog(_("Multiple selected nodes must have the same parent."), *this);
+            return false;
+        }
+    }
+
+    const std::unordered_set<gint64> moving(node_ids.begin(), node_ids.end());
+    if (moving.count(drop.get_node_id())) return false;
+    CtTreeIter new_parent = (position == kDropBefore or position == kDropAfter)
+                         ? drop.parent() : drop;
+    for (CtTreeIter ancestor = new_parent; ancestor; ancestor = ancestor.parent()) {
+        if (moving.count(ancestor.get_node_id())) {
+            CtDialogs::error_dialog(_("The new parent can't be one of his children!"), *this);
+            return false;
+        }
+    }
+
+    Gtk::TreeModel::iterator sibling;
+    bool set_first = false;
+    if (position == kDropBefore) {
+        sibling = drop;
+        while (--sibling) {
+            if (not moving.count(_uCtTreestore->to_ct_tree_iter(sibling).get_node_id())) break;
+        }
+        set_first = not sibling;
+    }
+    else if (position == kDropAfter) sibling = drop;
+    _uCtActions->nodes_move_after(node_ids, new_parent, sibling, set_first, keep_focus);
+    return true;
+}

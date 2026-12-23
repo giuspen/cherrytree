@@ -754,29 +754,91 @@ void CtMainWin::_on_treeview_drag_data_get(
     _multi_node_drag_data_get(selection_data);
 }
 #else
-// GTK4 stubs for future TreeView Drag & Drop migration
+// GTK4 TreeView Drag & Drop
 void CtMainWin::_setup_treeview_drag_and_drop_gtk4()
 {
-    // DragSource for moving nodes within tree
     _treeDragSource4 = Gtk::DragSource::create();
     _treeDragSource4->set_actions(Gdk::DragAction::MOVE);
-    _treeDragSource4->signal_drag_begin().connect(sigc::mem_fun(*this, &CtMainWin::_on_treeview_drag_source_prepare_gtk4));
+    _treeDragSource4->signal_prepare().connect(sigc::mem_fun(*this, &CtMainWin::_on_treeview_drag_source_prepare_gtk4), false);
+    _treeDragSource4->signal_drag_end().connect([this](const Glib::RefPtr<Gdk::Drag>&, bool){
+        _treeDragSourceNodeId = -1;
+        _treeDragStarted = false;
+        _treeDragSelectionIds.clear();
+    });
     _uCtTreeview->add_controller(_treeDragSource4);
 
-    // DropTarget for receiving node path strings
-    _treeDropTarget4 = Gtk::DropTarget::create(G_VALUE_TYPE(Glib::Value<Glib::ustring>().gobj()), Gdk::DragAction::MOVE);
+    _treeDropTarget4 = Gtk::DropTarget::create(G_TYPE_STRING, Gdk::DragAction::MOVE);
+    _treeDropTarget4->signal_motion().connect([this](double x, double y){
+        Gtk::TreePath treePath;
+        Gtk::TreeView::DropPosition treeDropPos{Gtk::TreeView::DropPosition::BEFORE};
+        if (_uCtTreeview->get_dest_row_at_pos(static_cast<int>(x), static_cast<int>(y), treePath, treeDropPos)) {
+            _uCtTreeview->set_drag_dest_row(treePath, treeDropPos);
+            return Gdk::DragAction::MOVE;
+        }
+        return Gdk::DragAction::NONE;
+    }, false);
     _treeDropTarget4->signal_drop().connect(sigc::mem_fun(*this, &CtMainWin::_on_treeview_drop_target_drop_gtk4), false);
     _uCtTreeview->add_controller(_treeDropTarget4);
 }
 
-void CtMainWin::_on_treeview_drag_source_prepare_gtk4(const Glib::RefPtr<Gdk::Drag>& /*drag*/)
+Glib::RefPtr<Gdk::ContentProvider> CtMainWin::_on_treeview_drag_source_prepare_gtk4(double x, double y)
 {
-    // Placeholder: selection path will be provided via content provider in future implementation
+    CtTreeIter iter = _treeDragSourceNodeId >= 0
+                   ? _uCtTreestore->get_node_from_node_id(_treeDragSourceNodeId)
+                   : CtTreeIter{};
+    if (not iter) {
+        Gtk::TreePath path_at_pos;
+        if (_uCtTreeview->get_path_at_pos(static_cast<int>(x), static_cast<int>(y), path_at_pos)) {
+            iter = _uCtTreestore->get_iter(path_at_pos);
+        }
+    }
+    if (not iter) {
+        iter = tree_cursor_iter();
+    }
+    if (not iter) {
+        return {};
+    }
+    _treeDragStarted = true;
+    if (_treeDragSelectionIds.empty()) {
+        _treeDragSelectionIds = selected_tree_node_ids();
+        if (std::find(_treeDragSelectionIds.begin(), _treeDragSelectionIds.end(), iter.get_node_id()) == _treeDragSelectionIds.end()) {
+            _treeDragSelectionIds = {iter.get_node_id()};
+        }
+    }
+    const auto path = _uCtTreestore->get_path(iter).to_string();
+    Glib::Value<Glib::ustring> val;
+    val.init(Glib::Value<Glib::ustring>::value_type());
+    val.set(path);
+    return Gdk::ContentProvider::create(val);
 }
 
-bool CtMainWin::_on_treeview_drop_target_drop_gtk4(const Glib::ValueBase& /*value*/, double /*x*/, double /*y*/)
+bool CtMainWin::_on_treeview_drop_target_drop_gtk4(const Glib::ValueBase& value, double x, double y)
 {
-    // Placeholder: implement node move logic using path string extracted from value
-    return false;
+    if (not G_VALUE_HOLDS_STRING(value.gobj())) {
+        return false;
+    }
+    const char* raw = g_value_get_string(value.gobj());
+    if (not raw or raw[0] == '\0') {
+        return false;
+    }
+    const bool keep_focus = _drag_shift_held;
+    _drag_shift_held = false;
+    const auto selection_ids = _treeDragSelectionIds.empty()
+                             ? selected_tree_node_ids()
+                             : _treeDragSelectionIds;
+    const CtTreeIter cursor_iter = tree_cursor_iter();
+    const gint64 cursor_id = cursor_iter ? cursor_iter.get_node_id() : -1;
+
+    const bool move_performed = _move_tree_nodes_on_drop(raw, static_cast<int>(x), static_cast<int>(y), keep_focus);
+    _treeDragSourceNodeId = -1;
+    _treeDragStarted = false;
+    _treeDragSelectionIds.clear();
+    if (not (move_performed and keep_focus)) {
+        Glib::signal_idle().connect_once(sigc::track_obj(
+            [this, selection_ids, cursor_id]() {
+                restore_tree_selection(selection_ids, cursor_id);
+            }, *this));
+    }
+    return move_performed;
 }
 #endif

@@ -348,11 +348,12 @@ private:
                                     guint time);
     #else
     void _setup_treeview_drag_and_drop_gtk4();
-    void _on_treeview_drag_source_prepare_gtk4(const Glib::RefPtr<Gdk::Drag>& drag);
+    Glib::RefPtr<Gdk::ContentProvider> _on_treeview_drag_source_prepare_gtk4(double x, double y);
     bool _on_treeview_drop_target_drop_gtk4(const Glib::ValueBase& value, double x, double y);
     Glib::RefPtr<Gtk::DragSource> _treeDragSource4;
     Glib::RefPtr<Gtk::DropTarget> _treeDropTarget4;
     #endif
+    bool _move_tree_nodes_on_drop(const Glib::ustring& source_path_str, int x, int y, bool keep_focus);
 
     #if GTKMM_MAJOR_VERSION < 4
     void _on_textview_populate_popup(Gtk::Menu* menu);

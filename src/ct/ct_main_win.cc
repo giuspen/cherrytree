@@ -105,6 +105,59 @@ void CtStatusBar::new_cursor_pos(const int r, const int c)
     }
 }
 
+#if GTKMM_MAJOR_VERSION >= 4
+namespace {
+void connect_textview_gtk4_controllers(CtMainWin& win, CtTextView& ctTextView)
+{
+    auto& textView = ctTextView.mm();
+
+    auto key_controller = Gtk::EventControllerKey::create();
+    key_controller->signal_key_released().connect([&win, &ctTextView](guint keyval, guint /*keycode*/, Gdk::ModifierType state){
+        if (not win.user_active() or not win.curr_tree_iter()) return;
+        const bool shift_pressed = static_cast<int>(state & Gdk::ModifierType::SHIFT_MASK) != 0;
+        ctTextView.for_event_after_key_press(keyval, shift_pressed, win.curr_tree_iter().get_node_syntax_highlighting());
+    });
+    textView.add_controller(key_controller);
+
+    auto click_controller = Gtk::GestureClick::create();
+    click_controller->set_button(0); // all mouse buttons
+    click_controller->signal_released().connect([&win, &ctTextView, pClick = click_controller.get()](int n_press, double x, double y){
+        if (not win.user_active() or not win.curr_tree_iter()) return;
+        const guint button = pClick->get_current_button();
+        const guint32 event_time = pClick->get_current_event_time();
+        if (n_press == 2 and (button == 1 or button == 2)) {
+            ctTextView.for_event_after_double_click_button12(x, y, button, ctTextView.is_gutter_coords(x, y));
+        }
+        else if (n_press == 3 and (button == 1 or button == 2)) {
+            ctTextView.for_event_after_triple_click_button12(x, y, event_time);
+        }
+        else if (n_press == 1) {
+            const bool is_gutter = (button == 1) and ctTextView.is_gutter_coords(x, y);
+            ctTextView.for_event_after_button_press(x, y, button, event_time, is_gutter);
+        }
+    });
+    textView.add_controller(click_controller);
+
+    auto motion_controller = Gtk::EventControllerMotion::create();
+    motion_controller->signal_motion().connect([&win, &ctTextView](double x, double y){
+        if (not win.user_active() or not win.curr_tree_iter()) return;
+        auto& tv = ctTextView.mm();
+        if (not tv.get_cursor_visible()) {
+            tv.set_cursor_visible(true);
+        }
+        if (win.curr_tree_iter().get_node_is_code()) {
+            tv.set_cursor("text");
+            return;
+        }
+        int bx, by;
+        tv.window_to_buffer_coords(Gtk::TextWindowType::TEXT, static_cast<int>(x), static_cast<int>(y), bx, by);
+        ctTextView.cursor_and_tooltips_handler(bx, by);
+    });
+    textView.add_controller(motion_controller);
+}
+} // namespace
+#endif
+
 CtMainWin::CtMainWin(bool                            no_gui,
                      CtConfig*                       pCtConfig,
                      CtTmp*                          pCtTmp,
@@ -297,13 +350,7 @@ CtMainWin::CtMainWin(bool                            no_gui,
     textView.signal_event_after().connect(sigc::mem_fun(*this, &CtMainWin::_on_textview_event_after));
     textView.signal_scroll_event().connect(sigc::mem_fun(*this, &CtMainWin::_on_textview_scroll_event));
     #else
-    auto key_controller = Gtk::EventControllerKey::create();
-    key_controller->signal_key_released().connect([this](guint keyval, guint /*keycode*/, Gdk::ModifierType state){
-        if (not user_active() or not curr_tree_iter()) return;
-        const bool shift_pressed = static_cast<int>(state & Gdk::ModifierType::SHIFT_MASK) != 0;
-        get_text_view().for_event_after_key_press(keyval, shift_pressed, curr_tree_iter().get_node_syntax_highlighting());
-    });
-    textView.add_controller(key_controller);
+    connect_textview_gtk4_controllers(*this, _ctTextview);
     #endif
 
     _uCtPairCodeboxMainWin.reset(new CtPairCodeboxMainWin{nullptr, this});
@@ -542,13 +589,7 @@ void CtMainWin::_connect_text_view_events(CtTextView& ctTextView)
     textView.signal_scroll_event().connect(sigc::mem_fun(*this, &CtMainWin::_on_textview_scroll_event));
     textView.signal_size_allocate().connect(sigc::mem_fun(*this, &CtMainWin::_on_textview_size_allocate));
 #else
-    auto key_controller = Gtk::EventControllerKey::create();
-    key_controller->signal_key_released().connect([this, &ctTextView](guint keyval, guint /*keycode*/, Gdk::ModifierType state){
-        if (not user_active() or not curr_tree_iter()) return;
-        const bool shift_pressed = static_cast<int>(state & Gdk::ModifierType::SHIFT_MASK) != 0;
-        ctTextView.for_event_after_key_press(keyval, shift_pressed, curr_tree_iter().get_node_syntax_highlighting());
-    });
-    textView.add_controller(key_controller);
+    connect_textview_gtk4_controllers(*this, ctTextView);
 #endif
     g_signal_connect(G_OBJECT(ctTextView.gobj()), "cut-clipboard", G_CALLBACK(CtClipboard::on_cut_clipboard), _uCtPairCodeboxMainWin.get());
     g_signal_connect(G_OBJECT(ctTextView.gobj()), "copy-clipboard", G_CALLBACK(CtClipboard::on_copy_clipboard), _uCtPairCodeboxMainWin.get());

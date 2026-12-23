@@ -316,29 +316,50 @@ void CtTextView::replace_text(const Glib::ustring& text, int start_offset, int e
     get_buffer()->insert(get_buffer()->get_iter_at_offset(start_offset), text);
 }
 
+#if GTKMM_MAJOR_VERSION >= 4
+bool CtTextView::is_gutter_coords(double bx, double by) const
+{
+    GtkSourceGutter* pGtkSourceGutter = gtk_source_view_get_gutter(_pGtkSourceView, GTK_TEXT_WINDOW_LEFT);
+    if (not pGtkSourceGutter) {
+        return false;
+    }
+    graphene_point_t pt_in = GRAPHENE_POINT_INIT(static_cast<float>(bx), static_cast<float>(by));
+    graphene_point_t pt_out{};
+    if (not gtk_widget_compute_point(GTK_WIDGET(_pGtkSourceView), GTK_WIDGET(pGtkSourceGutter), &pt_in, &pt_out)) {
+        return false;
+    }
+    return gtk_widget_contains(GTK_WIDGET(pGtkSourceGutter), pt_out.x, pt_out.y);
+}
+#endif
+
+#if GTKMM_MAJOR_VERSION < 4 && !defined(GTKMM_DISABLE_DEPRECATED)
 // Called after every Double Click with button 1 or 2
 void CtTextView::for_event_after_double_click_button12(GdkEvent* event)
 {
-#if GTKMM_MAJOR_VERSION >= 4
-    (void)event;
-    return;
-#else
-    auto text_buffer = get_buffer();
-    int x, y;
-    _pTextView->window_to_buffer_coords(Gtk::TEXT_WINDOW_TEXT, (int)event->button.x, (int)event->button.y, x, y);
-    Gtk::TextIter text_iter;
-    _pTextView->get_iter_at_location(text_iter, x, y);
+    bool is_gutter_click = false;
     GtkSourceGutter* pGtkSourceGutter = gtk_source_view_get_gutter(_pGtkSourceView, GTK_TEXT_WINDOW_LEFT);
     if (pGtkSourceGutter) {
         GtkSourceView* pGutterGtkSourceView = gtk_source_gutter_get_view(pGtkSourceGutter);
         if (pGutterGtkSourceView) {
             GdkWindow* pGutterLNWindow = gtk_widget_get_window(GTK_WIDGET(pGutterGtkSourceView));
-            if (pGutterLNWindow == event->button.window) {
-                // line number click
-                _pCtMainWin->apply_tag_try_automatic_bounds_paragraph(text_buffer, text_iter);
-                return;
-            }
+            is_gutter_click = (pGutterLNWindow == event->button.window);
         }
+    }
+    for_event_after_double_click_button12(event->button.x, event->button.y, event->button.button, is_gutter_click);
+}
+#endif
+
+void CtTextView::for_event_after_double_click_button12(double bx, double by, guint button, bool is_gutter_click)
+{
+    auto text_buffer = get_buffer();
+    int x, y;
+    gtk_text_view_window_to_buffer_coords(_pTextView->gobj(), GTK_TEXT_WINDOW_TEXT, static_cast<int>(bx), static_cast<int>(by), &x, &y);
+    Gtk::TextIter text_iter;
+    _pTextView->get_iter_at_location(text_iter, x, y);
+    if (is_gutter_click) {
+        // line number click
+        _pCtMainWin->apply_tag_try_automatic_bounds_paragraph(text_buffer, text_iter);
+        return;
     }
     // the issue: get_iter_at_position always gives iter, so we have to check if iter is valid
     Gdk::Rectangle iter_rect;
@@ -353,7 +374,7 @@ void CtTextView::for_event_after_double_click_button12(GdkEvent* event)
             for (auto& tag : tags) {
                 Glib::ustring tag_name = tag->property_name();
                 if (str::startswith(tag_name, CtConst::TAG_LINK)) {
-                    _pCtMainWin->get_ct_actions()->link_clicked(tag_name.substr(5), event->button.button == 2);
+                    _pCtMainWin->get_ct_actions()->link_clicked(tag_name.substr(5), button == 2);
                     text_buffer->place_cursor(text_iter);
                     return;
                 }
@@ -361,28 +382,29 @@ void CtTextView::for_event_after_double_click_button12(GdkEvent* event)
         }
     }
     _pCtMainWin->apply_tag_try_automatic_bounds(text_buffer, text_iter);
-#endif
 }
 
+#if GTKMM_MAJOR_VERSION < 4 && !defined(GTKMM_DISABLE_DEPRECATED)
 // Called after every Triple Click with button 1 or 2
 void CtTextView::for_event_after_triple_click_button12(GdkEvent* event)
 {
-#if GTKMM_MAJOR_VERSION >= 4
-    (void)event;
-    return;
-#else
+    for_event_after_triple_click_button12(event->button.x, event->button.y, event->button.time);
+}
+#endif
+
+void CtTextView::for_event_after_triple_click_button12(double bx, double by, guint32 event_time)
+{
     if (_pCtConfig->tripleClickParagraph and
         _pCtMainWin->curr_tree_iter().get_node_is_rich_text() and
-        get_todo_rotate_time() != event->button.time)
+        get_todo_rotate_time() != event_time)
     {
         auto text_buffer = get_buffer();
         int x, y;
-        _pTextView->window_to_buffer_coords(Gtk::TEXT_WINDOW_TEXT, (int)event->button.x, (int)event->button.y, x, y);
+        gtk_text_view_window_to_buffer_coords(_pTextView->gobj(), GTK_TEXT_WINDOW_TEXT, static_cast<int>(bx), static_cast<int>(by), &x, &y);
         Gtk::TextIter iter_start;
         _pTextView->get_iter_at_location(iter_start, x, y);
         _pCtMainWin->apply_tag_try_automatic_bounds_paragraph(text_buffer, iter_start);
     }
-#endif
 }
 
 #ifdef MD_AUTO_REPLACEMENT
@@ -448,31 +470,38 @@ void CtTextView::_libspelling_rebuild_adapter(GtkTextBuffer* pGtkTextBuffer)
 }
 #endif
 
+#if GTKMM_MAJOR_VERSION < 4 && !defined(GTKMM_DISABLE_DEPRECATED)
 // Called after every gtk.gdk.BUTTON_PRESS on the SourceView
 void CtTextView::for_event_after_button_press(GdkEvent* event)
 {
-#if GTKMM_MAJOR_VERSION >= 4
-    (void)event;
-    return;
-#else
+    bool is_gutter_click = false;
+    if (1 == event->button.button) {
+        GtkSourceGutter* pGtkSourceGutter = gtk_source_view_get_gutter(_pGtkSourceView, GTK_TEXT_WINDOW_LEFT);
+        if (pGtkSourceGutter) {
+            GtkSourceView* pGutterGtkSourceView = gtk_source_gutter_get_view(pGtkSourceGutter);
+            if (pGutterGtkSourceView) {
+                GdkWindow* pGutterLNWindow = gtk_widget_get_window(GTK_WIDGET(pGutterGtkSourceView));
+                is_gutter_click = (pGutterLNWindow == event->button.window);
+            }
+        }
+    }
+    for_event_after_button_press(event->button.x, event->button.y, event->button.button, event->button.time, is_gutter_click);
+}
+#endif
+
+void CtTextView::for_event_after_button_press(double bx, double by, guint button, guint32 event_time, bool is_gutter_click)
+{
     auto text_buffer = get_buffer();
-    if (event->button.button == 1 or event->button.button == 2) {
+    if (button == 1 or button == 2) {
         int x, y, trailing;
-        _pTextView->window_to_buffer_coords(Gtk::TEXT_WINDOW_TEXT, (int)event->button.x, (int)event->button.y, x, y);
+        gtk_text_view_window_to_buffer_coords(_pTextView->gobj(), GTK_TEXT_WINDOW_TEXT, static_cast<int>(bx), static_cast<int>(by), &x, &y);
         Gtk::TextIter text_iter;
         _pTextView->get_iter_at_position(text_iter, trailing, x, y); // works better than get_iter_at_location
-        if (1 == event->button.button) {
-            GtkSourceGutter* pGtkSourceGutter = gtk_source_view_get_gutter(_pGtkSourceView, GTK_TEXT_WINDOW_LEFT);
-            if (pGtkSourceGutter) {
-                GtkSourceView* pGutterGtkSourceView = gtk_source_gutter_get_view(pGtkSourceGutter);
-                if (pGutterGtkSourceView) {
-                    GdkWindow* pGutterLNWindow = gtk_widget_get_window(GTK_WIDGET(pGutterGtkSourceView));
-                    if (pGutterLNWindow == event->button.window) {
-                        // line number click
-                        _pCtMainWin->apply_tag_try_automatic_bounds(text_buffer, text_iter);
-                        return;
-                    }
-                }
+        if (1 == button) {
+            if (is_gutter_click) {
+                // line number click
+                _pCtMainWin->apply_tag_try_automatic_bounds(text_buffer, text_iter);
+                return;
             }
         }
         // the issue: get_iter_at_position always gives iter, so we have to check if iter is valid
@@ -488,7 +517,7 @@ void CtTextView::for_event_after_button_press(GdkEvent* event)
                 Glib::ustring tag_name = tag->property_name();
                 if (str::startswith(tag_name, CtConst::TAG_LINK)) {
                     if (not _pCtConfig->doubleClickLink) {
-                        _pCtMainWin->get_ct_actions()->link_clicked(tag_name.substr(5), event->button.button == 2);
+                        _pCtMainWin->get_ct_actions()->link_clicked(tag_name.substr(5), button == 2);
                     }
                     return;
                 }
@@ -496,19 +525,18 @@ void CtTextView::for_event_after_button_press(GdkEvent* event)
             if (CtList{_pCtConfig, text_buffer}.is_list_todo_beginning(text_iter)) {
                 if (_pCtMainWin->get_ct_actions()->_is_curr_node_not_read_only_or_error()) {
                     CtList{_pCtConfig, text_buffer}.todo_list_rotate_status(text_iter);
-                    _todoRotateTime = event->button.time; // to prevent triple click
+                    _todoRotateTime = event_time; // to prevent triple click
                 }
             }
         }
     }
-    else if (event->button.button == 3 and not text_buffer->get_has_selection()) {
+    else if (button == 3 and not text_buffer->get_has_selection()) {
         int x, y;
-        _pTextView->window_to_buffer_coords(Gtk::TEXT_WINDOW_TEXT, (int)event->button.x, (int)event->button.y, x, y);
+        gtk_text_view_window_to_buffer_coords(_pTextView->gobj(), GTK_TEXT_WINDOW_TEXT, static_cast<int>(bx), static_cast<int>(by), &x, &y);
         Gtk::TextIter text_iter;
         _pTextView->get_iter_at_location(text_iter, x, y);
         text_buffer->place_cursor(text_iter);
     }
-#endif
 }
 
 #if GTKMM_MAJOR_VERSION < 4 && !defined(GTKMM_DISABLE_DEPRECATED)
@@ -775,6 +803,8 @@ void CtTextView::cursor_and_tooltips_handler(int x, int y)
         if (CtList{_pCtConfig, get_buffer()}.is_list_todo_beginning(text_iter)) {
 #if GTKMM_MAJOR_VERSION < 4 && !defined(GTKMM_DISABLE_DEPRECATED)
             _pTextView->get_window(Gtk::TEXT_WINDOW_TEXT)->set_cursor(Gdk::Cursor::create(_pTextView->get_display(), Gdk::HAND2)); // Gdk::X_CURSOR doesn't work on Win
+#elif GTKMM_MAJOR_VERSION >= 4
+            _pTextView->set_cursor("pointer");
 #endif
             _pTextView->set_tooltip_text("");
             return;
@@ -825,6 +855,8 @@ void CtTextView::cursor_and_tooltips_handler(int x, int y)
         if (auto text_window = _pTextView->get_window(Gtk::TEXT_WINDOW_TEXT)) {
             text_window->set_cursor(Gdk::Cursor::create(_pTextView->get_display(), Gdk::HAND2));
         }
+#elif GTKMM_MAJOR_VERSION >= 4
+        _pTextView->set_cursor("pointer");
 #endif
         if (tooltip.size() > (size_t)CtConst::MAX_TOOLTIP_LINK_CHARS) {
             tooltip = tooltip.substr(0, (size_t)CtConst::MAX_TOOLTIP_LINK_CHARS) + "...";
@@ -843,6 +875,8 @@ void CtTextView::cursor_and_tooltips_reset()
     if (auto text_window = _pTextView->get_window(Gtk::TEXT_WINDOW_TEXT)) {
         text_window->set_cursor(Gdk::Cursor::create(_pTextView->get_display(), Gdk::XTERM));
     }
+#elif GTKMM_MAJOR_VERSION >= 4
+    _pTextView->set_cursor("text");
 #endif
     _pTextView->set_tooltip_text("");
 }
