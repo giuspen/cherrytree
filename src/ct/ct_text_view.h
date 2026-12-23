@@ -1,7 +1,7 @@
 /*
  * ct_text_view.h
  *
- * Copyright 2009-2025
+ * Copyright 2009-2026
  * Giuseppe Penone <giuspen@gmail.com>
  * Evgenii Gurianov <https://github.com/txe>
  *
@@ -67,7 +67,10 @@ public:
     void for_event_after_double_click_button12(GdkEvent* event);
     void for_event_after_triple_click_button12(GdkEvent* event);
     void for_event_after_button_press(GdkEvent* event);
+    void for_event_after_key_press(guint keyval, bool shift_pressed, const Glib::ustring& syntaxHighlighting);
+#if GTKMM_MAJOR_VERSION < 4 && !defined(GTKMM_DISABLE_DEPRECATED)
     void for_event_after_key_press(GdkEvent* event, const Glib::ustring& syntaxHighlighting);
+#endif
 
     void cursor_and_tooltips_handler(int x, int y);
     void cursor_and_tooltips_reset();

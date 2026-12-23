@@ -296,6 +296,14 @@ CtMainWin::CtMainWin(bool                            no_gui,
     textView.signal_event().connect(sigc::mem_fun(*this, &CtMainWin::_on_textview_event));
     textView.signal_event_after().connect(sigc::mem_fun(*this, &CtMainWin::_on_textview_event_after));
     textView.signal_scroll_event().connect(sigc::mem_fun(*this, &CtMainWin::_on_textview_scroll_event));
+    #else
+    auto key_controller = Gtk::EventControllerKey::create();
+    key_controller->signal_key_released().connect([this](guint keyval, guint /*keycode*/, Gdk::ModifierType state){
+        if (not user_active() or not curr_tree_iter()) return;
+        const bool shift_pressed = static_cast<int>(state & Gdk::ModifierType::SHIFT_MASK) != 0;
+        get_text_view().for_event_after_key_press(keyval, shift_pressed, curr_tree_iter().get_node_syntax_highlighting());
+    });
+    textView.add_controller(key_controller);
     #endif
 
     _uCtPairCodeboxMainWin.reset(new CtPairCodeboxMainWin{nullptr, this});
@@ -533,6 +541,14 @@ void CtMainWin::_connect_text_view_events(CtTextView& ctTextView)
     textView.signal_event_after().connect(sigc::mem_fun(*this, &CtMainWin::_on_textview_event_after));
     textView.signal_scroll_event().connect(sigc::mem_fun(*this, &CtMainWin::_on_textview_scroll_event));
     textView.signal_size_allocate().connect(sigc::mem_fun(*this, &CtMainWin::_on_textview_size_allocate));
+#else
+    auto key_controller = Gtk::EventControllerKey::create();
+    key_controller->signal_key_released().connect([this, &ctTextView](guint keyval, guint /*keycode*/, Gdk::ModifierType state){
+        if (not user_active() or not curr_tree_iter()) return;
+        const bool shift_pressed = static_cast<int>(state & Gdk::ModifierType::SHIFT_MASK) != 0;
+        ctTextView.for_event_after_key_press(keyval, shift_pressed, curr_tree_iter().get_node_syntax_highlighting());
+    });
+    textView.add_controller(key_controller);
 #endif
     g_signal_connect(G_OBJECT(ctTextView.gobj()), "cut-clipboard", G_CALLBACK(CtClipboard::on_cut_clipboard), _uCtPairCodeboxMainWin.get());
     g_signal_connect(G_OBJECT(ctTextView.gobj()), "copy-clipboard", G_CALLBACK(CtClipboard::on_copy_clipboard), _uCtPairCodeboxMainWin.get());

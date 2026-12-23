@@ -511,14 +511,16 @@ void CtTextView::for_event_after_button_press(GdkEvent* event)
 #endif
 }
 
+#if GTKMM_MAJOR_VERSION < 4 && !defined(GTKMM_DISABLE_DEPRECATED)
 // Called after every gtk.gdk.KEY_PRESS on the SourceView
 void CtTextView::for_event_after_key_press(GdkEvent* event, const Glib::ustring& syntaxHighlighting)
 {
-#if GTKMM_MAJOR_VERSION >= 4
-    (void)event;
-    (void)syntaxHighlighting;
-    return;
-#else
+    for_event_after_key_press(event->key.keyval, (event->key.state & Gdk::SHIFT_MASK) != 0, syntaxHighlighting);
+}
+#endif
+
+void CtTextView::for_event_after_key_press(guint keyval, bool shift_pressed, const Glib::ustring& syntaxHighlighting)
+{
     if (_pCtMainWin->curr_tree_iter().get_node_read_only()) {
         return;
     }
@@ -527,13 +529,13 @@ void CtTextView::for_event_after_key_press(GdkEvent* event, const Glib::ustring&
 
     if (not is_code and
         _pCtConfig->autoSmartQuotes and
-        (event->key.keyval == GDK_KEY_quotedbl or event->key.keyval == GDK_KEY_apostrophe))
+        (keyval == GDK_KEY_quotedbl or keyval == GDK_KEY_apostrophe))
     {
         Gtk::TextIter iter_insert = text_buffer->get_insert()->get_iter();
         int offset_1 = iter_insert.get_offset()-1;
         if (offset_1 > 0) {
             Glib::ustring  start_char, char_0, char_1;
-            if (event->key.keyval == GDK_KEY_quotedbl) {
+            if (keyval == GDK_KEY_quotedbl) {
                 start_char = CtConst::CHAR_DQUOTE;
                 char_0 = _pCtConfig->chars_smart_dquote[0];
                 char_1 = _pCtConfig->chars_smart_dquote[1];
@@ -571,8 +573,8 @@ void CtTextView::for_event_after_key_press(GdkEvent* event, const Glib::ustring&
             }
         }
     }
-    else if (event->key.state & Gdk::SHIFT_MASK) {
-        if (GDK_KEY_Return == event->key.keyval or GDK_KEY_KP_Enter == event->key.keyval) {
+    else if (shift_pressed) {
+        if (GDK_KEY_Return == keyval or GDK_KEY_KP_Enter == keyval) {
             Gtk::TextIter iter_insert = text_buffer->get_insert()->get_iter();
             Gtk::TextIter iter_start = iter_insert;
             iter_start.backward_char();
@@ -582,7 +584,7 @@ void CtTextView::for_event_after_key_press(GdkEvent* event, const Glib::ustring&
             }
         }
     }
-    else if (GDK_KEY_Return == event->key.keyval or GDK_KEY_KP_Enter == event->key.keyval or GDK_KEY_space == event->key.keyval) {
+    else if (GDK_KEY_Return == keyval or GDK_KEY_KP_Enter == keyval or GDK_KEY_space == keyval) {
         Gtk::TextIter iter_insert = text_buffer->get_insert()->get_iter();
         if (syntaxHighlighting == CtConst::RICH_TEXT_ID) {
             Gtk::TextIter iter_end_link = iter_insert;
@@ -592,7 +594,7 @@ void CtTextView::for_event_after_key_press(GdkEvent* event, const Glib::ustring&
             }
         }
         Gtk::TextIter iter_start = iter_insert;
-        if (GDK_KEY_Return == event->key.keyval or GDK_KEY_KP_Enter == event->key.keyval) {
+        if (GDK_KEY_Return == keyval or GDK_KEY_KP_Enter == keyval) {
             int cursor_key_press = iter_insert.get_offset();
             //print "cursor_key_press", cursor_key_press
             if (cursor_key_press == _pCtMainWin->cursor_key_press()) {
@@ -751,7 +753,6 @@ void CtTextView::for_event_after_key_press(GdkEvent* event, const Glib::ustring&
             }
         }
     }
-#endif
 }
 
 // Looks at all tags covering the position (x, y) in the text view

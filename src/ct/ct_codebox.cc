@@ -88,6 +88,14 @@ CtTextCell::CtTextCell(CtMainWin* pCtMainWin,
         return false;
     });
     // Scroll-event zoom handler disabled for cross-version build stability
+#elif GTKMM_MAJOR_VERSION >= 4
+    auto key_controller = Gtk::EventControllerKey::create();
+    key_controller->signal_key_released().connect([pCtMainWin, this](guint keyval, guint /*keycode*/, Gdk::ModifierType state){
+        if (not pCtMainWin->user_active()) return;
+        const bool shift_pressed = static_cast<int>(state & Gdk::ModifierType::SHIFT_MASK) != 0;
+        _ctTextview.for_event_after_key_press(keyval, shift_pressed, _syntaxHighlighting);
+    });
+    _ctTextview.mm().add_controller(key_controller);
 #endif
 }
 
