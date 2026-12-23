@@ -66,6 +66,38 @@ bool pngs_have_same_pixels(const std::string& left_raw_png, const std::string& r
     return true;
 }
 
+#if GTKMM_MAJOR_VERSION < 4
+void assert_smart_quotes(CtMainWin* pWin)
+{
+    pWin->get_ct_config()->autoSmartQuotes = true;
+    pWin->get_tree_view().set_cursor_safe(pWin->get_tree_store().get_node_from_node_name("e"));
+    CtTextView& text_view = pWin->get_text_view();
+    auto pTextBuffer = text_view.get_buffer();
+
+    // append a line with the text found by event-after following the press of a quote key
+    auto after_key_press = [&](const guint keyval, const Glib::ustring& text) {
+        pTextBuffer->insert(pTextBuffer->end(), _NL);
+        const int offset = pTextBuffer->end().get_offset();
+        pTextBuffer->insert(pTextBuffer->end(), text);
+        pTextBuffer->place_cursor(pTextBuffer->end());
+        GdkEvent* pEvent = gdk_event_new(GDK_KEY_PRESS);
+        pEvent->key.keyval = keyval;
+        text_view.for_event_after_key_press(pEvent, CtConst::RICH_TEXT_ID);
+        gdk_event_free(pEvent);
+        return std::string{pTextBuffer->get_iter_at_offset(offset).get_text(pTextBuffer->end())};
+    };
+    EXPECT_EQ("say “hello”", after_key_press(GDK_KEY_quotedbl, "say \"hello\""));
+    EXPECT_EQ("‘hello’", after_key_press(GDK_KEY_apostrophe, "'hello'"));
+    EXPECT_EQ("don't", after_key_press(GDK_KEY_apostrophe, "don't"));
+    // closing quote not in the text (#471)
+    EXPECT_EQ("say \"hello", after_key_press(GDK_KEY_quotedbl, "say \"hello"));
+    EXPECT_EQ("'hello", after_key_press(GDK_KEY_apostrophe, "'hello"));
+
+    // the text insertions queued idle callbacks that must run before the window is removed
+    while (gtk_events_pending()) gtk_main_iteration();
+}
+#endif
+
 } // namespace
 
 class TestCtApp : public CtApp
@@ -130,6 +162,9 @@ void TestCtApp::_run_test(const fs::path doc_filepath_from, const fs::path doc_f
     if (_multi_node_only) {
         assert_multi_node_selection(pWin);
         assert_txt_export_to_subfolders(pWin);
+#if GTKMM_MAJOR_VERSION < 4
+        assert_smart_quotes(pWin);
+#endif
         pWin->force_exit() = true;
         remove_window(*pWin);
         return;

@@ -543,7 +543,13 @@ void CtTextView::for_event_after_key_press(GdkEvent* event, const Glib::ustring&
                 char_0 = _pCtConfig->chars_smart_squote[0];
                 char_1 = _pCtConfig->chars_smart_squote[1];
             }
-            Gtk::TextIter iter_start = text_buffer->get_iter_at_offset(offset_1-1);
+            Gtk::TextIter iter_start = text_buffer->get_iter_at_offset(offset_1);
+            if (iter_start.get_char() != start_char[0]) {
+                // the quote was not inserted, or not yet: with an input method event-after can be
+                // called twice, once before really executing, and a shortcut (Ctrl+') inserts nothing
+                return;
+            }
+            iter_start.backward_char();
             int offset_0 = -1;
             while (true) {
                 auto curr_char = iter_start.get_char();
