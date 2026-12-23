@@ -571,14 +571,39 @@ bool CtStorageMultiFile::_nodes_to_multifile(const CtTreeIter* ct_tree_iter,
                                              const std::string& sha256sum,
                                              std::string& rawBlob)
 {
+    if (sha256sum.size() != 64 or
+        not std::all_of(sha256sum.begin(), sha256sum.end(), [](unsigned char c) {
+            return (c >= '0' and c <= '9') or (c >= 'a' and c <= 'f') or (c >= 'A' and c <= 'F');
+        }))
+    {
+        spdlog::warn("{} invalid sha256sum '{}'", __FUNCTION__, sha256sum);
+        return false;
+    }
+    if (Glib::file_test(dir_path, Glib::FILE_TEST_IS_SYMLINK) or not fs::is_directory(dir_path)) {
+        spdlog::warn("{} invalid node directory '{}'", __FUNCTION__, dir_path);
+        return false;
+    }
     try {
+        const fs::path canonical_dir = fs::canonical(dir_path, true);
         Glib::Dir gdir{dir_path};
         std::list<std::string> dir_entries{gdir.begin(), gdir.end()};
         for (const std::string& filename : dir_entries) {
-            if (str::startswith(filename, sha256sum)) {
-                rawBlob = Glib::file_get_contents(Glib::build_filename(dir_path, filename));
-                return true;
+            const bool is_exact_or_ext = (filename == sha256sum) or
+                (filename.size() > sha256sum.size() and str::startswith(filename, sha256sum) and filename[sha256sum.size()] == '.');
+            if (not is_exact_or_ext) {
+                continue;
             }
+            const fs::path filepath = fs::path{dir_path} / filename;
+            if (Glib::file_test(filepath.string(), Glib::FILE_TEST_IS_SYMLINK) or not fs::is_regular_file(filepath)) {
+                spdlog::warn("{} refusing non-regular or symlink blob '{}'", __FUNCTION__, filepath.string());
+                continue;
+            }
+            if (fs::canonical(filepath, true).parent_path() != canonical_dir) {
+                spdlog::warn("{} refusing blob outside node directory '{}'", __FUNCTION__, filepath.string());
+                continue;
+            }
+            rawBlob = Glib::file_get_contents(filepath.string());
+            return true;
         }
     }
     catch (Glib::Error& error) {

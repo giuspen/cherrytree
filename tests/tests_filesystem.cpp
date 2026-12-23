@@ -23,6 +23,7 @@
 
 #include "ct_filesystem.h"
 #include "ct_image.h"
+#include "ct_storage_multifile.h"
 #include "tests_common.h"
 #include <glibmm.h>
 
@@ -384,6 +385,59 @@ TEST(FileSystemGroup, embedded_file_multifile_symlinks_are_rejected)
         GTEST_SKIP() << errorMessage;
     }
     ASSERT_FALSE(CtImageEmbFile::is_safe_multifile_file(beforeSymlink / "secret.txt", rootDir));
+
+    fs::remove_all(tempDir);
+}
+
+TEST(FileSystemGroup, multifile_read_blob_rejects_symlinks_and_invalid_hashes)
+{
+    GError* error{nullptr};
+    gchar* tempDirRaw = g_dir_make_tmp("cherrytree-multifile-blob-XXXXXX", &error);
+    ASSERT_NE(nullptr, tempDirRaw) << (error ? error->message : "unable to create temporary directory");
+    g_clear_error(&error);
+    const fs::path tempDir{tempDirRaw};
+    g_free(tempDirRaw);
+
+    const fs::path nodeDir = tempDir / "node-1";
+    const fs::path outsideDir = tempDir / "outside";
+    ASSERT_EQ(0, g_mkdir_with_parents(nodeDir.c_str(), 0755));
+    ASSERT_EQ(0, g_mkdir_with_parents(outsideDir.c_str(), 0755));
+
+    const fs::path outsideFile = outsideDir / "secret.txt";
+    Glib::file_set_contents(outsideFile.string(), "canary-secret");
+
+    const std::string validHash(64, 'a');
+    const std::string otherHash(64, 'b');
+    const fs::path validBlob = nodeDir / (validHash + ".txt");
+    Glib::file_set_contents(validBlob.string(), "inside-blob");
+
+    const fs::path shortPrefixBlob = nodeDir / "aaaa.txt";
+    Glib::file_set_contents(shortPrefixBlob.string(), "short-prefix");
+
+    const fs::path nonExtSuffixBlob = nodeDir / (otherHash + "extra.txt");
+    Glib::file_set_contents(nonExtSuffixBlob.string(), "non-ext-suffix");
+
+    std::string rawBlob;
+    ASSERT_TRUE(CtStorageMultiFile::read_blob(nodeDir.string(), validHash, rawBlob));
+    ASSERT_EQ("inside-blob", rawBlob);
+
+    rawBlob.clear();
+    ASSERT_FALSE(CtStorageMultiFile::read_blob(nodeDir.string(), "aaaa", rawBlob));
+    ASSERT_FALSE(CtStorageMultiFile::read_blob(nodeDir.string(), otherHash, rawBlob));
+
+    const std::string symlinkHash(64, 'c');
+    const fs::path symlinkBlob = nodeDir / (symlinkHash + ".txt");
+    GFile* symlinkGFile = g_file_new_for_path(symlinkBlob.c_str());
+    const gboolean symlinkCreated = g_file_make_symbolic_link(symlinkGFile, outsideFile.c_str(), nullptr, &error);
+    g_object_unref(symlinkGFile);
+    if (not symlinkCreated) {
+        const std::string errorMessage = error ? error->message : "symbolic links are not supported";
+        g_clear_error(&error);
+        fs::remove_all(tempDir);
+        GTEST_SKIP() << errorMessage;
+    }
+
+    ASSERT_FALSE(CtStorageMultiFile::read_blob(nodeDir.string(), symlinkHash, rawBlob));
 
     fs::remove_all(tempDir);
 }
