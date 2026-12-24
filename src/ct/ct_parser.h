@@ -342,8 +342,6 @@ private:
         std::map<std::string, std::string> styles;
     };
 
-    static const std::set<std::string> HTML_A_TAGS;
-
 public:
     CtHtml2Xml(CtConfig* config,
                std::string image_referrer = "",
@@ -378,6 +376,8 @@ private:
     void        _insert_image(std::string img_path, std::string trailing_chars);
     void        _insert_table();
     void        _insert_codebox();
+    bool        _is_preserving_whitespace() const { return !_preserve_ws_stack.empty() && _preserve_ws_stack.back(); }
+    void        _reset_whitespace_state(bool trim_trailing_space);
     void        _rich_text_serialize(const std::string& text);
     void        _rich_text_save_pending();
 
@@ -392,10 +392,12 @@ private:
     ParserState           _state;
     int                   _tag_id_generator;
     std::list<tag_style>  _tag_styles;
-    bool                  _html_pre_tag_open;
+    std::vector<bool>     _preserve_ws_stack;
     bool                  _html_td_tag_open;
     bool                  _parsing_valid_tag;
-    int                   _html_a_tag_counter;
+    bool                  _at_block_start;
+    bool                  _last_was_space;
+    bool                  _collapsible_trailing_space;
     char                  _list_type;
     int                   _list_num;
     int                   _list_level;

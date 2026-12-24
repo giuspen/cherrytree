@@ -133,3 +133,70 @@ TEST(ImportsGroup, HtmlImageFileProtocolAndTraversalBlocked)
     parserTraversal.feed(htmlTraversal);
     EXPECT_EQ(parserTraversal.to_string().find("encoded_png"), std::string::npos);
 }
+
+
+TEST(ImportsGroup, HtmlWhitespaceCollapsing)
+{
+    Glib::init();
+
+    auto parse_html = [](const std::string& html) {
+        CtHtml2Xml parser{CtConfig::GetCtConfig()};
+        parser.feed(html);
+        return parser.to_string().raw();
+    };
+
+    // Multiple spaces, tabs, and newlines inside/across inline tags collapse to a single space
+    const std::string inlineXml = parse_html(
+        "<html><body>"
+        "<p>\n  <span>A</span>  <span>B</span>\t\t<b>C </b><i> D</i>\n  E   F\n</p>"
+        "</body></html>");
+    EXPECT_EQ(inlineXml.find("  "), std::string::npos) << inlineXml;
+    EXPECT_NE(inlineXml.find(">A B <"), std::string::npos) << inlineXml;
+    EXPECT_NE(inlineXml.find(">C <"), std::string::npos) << inlineXml;
+    EXPECT_NE(inlineXml.find(">D<"), std::string::npos) << inlineXml;
+    EXPECT_NE(inlineXml.find("> E F\n<"), std::string::npos) << inlineXml;
+
+    // Indented lists must not emit spaces before bullets or extra spaces between wrapped words
+    const std::string listXml = parse_html(
+        "<html><body>"
+        "<ul>\n"
+        "  <li><span>First</span>\n    <span>item</span></li>\n"
+        "  <li>  Second   item  </li>\n"
+        "</ul>"
+        "</body></html>");
+    EXPECT_EQ(listXml.find("  "), std::string::npos);
+    EXPECT_NE(listXml.find("First item\n"), std::string::npos);
+    EXPECT_NE(listXml.find("Second item\n"), std::string::npos);
+
+    // Non-breaking spaces (&nbsp;) are preserved as multiple spaces
+    const std::string nbspXml = parse_html("<html><body><p>A&nbsp;&nbsp;B</p></body></html>");
+    EXPECT_NE(nbspXml.find(">A  B\n<"), std::string::npos);
+
+    // <pre> and CSS white-space: pre preserve indentation and whitespace verbatim
+    const std::string preXml = parse_html("<html><body><pre>  a   b\n  c</pre></body></html>");
+    EXPECT_NE(preXml.find(">  a   b\n  c<"), std::string::npos);
+
+    const std::string vscodeXml = parse_html(
+        "<html><body>"
+        "<div style=\"white-space: pre;\">"
+        "<div><span>    </span><span>if (x) {</span></div>"
+        "<div><span>        </span><span>return 1;</span></div>"
+        "</div>"
+        "</body></html>");
+    EXPECT_NE(vscodeXml.find(">    if (x) {\n        return 1;\n\n<"), std::string::npos) << vscodeXml;
+
+    // Space before <a> must not be absorbed into the link slot
+    const std::string linkXml = parse_html("<html><body><p>Hello <a href=\"https://example.com\">link</a> world</p></body></html>");
+    EXPECT_NE(linkXml.find(">Hello <"), std::string::npos);
+    EXPECT_NE(linkXml.find(">link<"), std::string::npos);
+    EXPECT_NE(linkXml.find("> world\n<"), std::string::npos);
+
+    // Table cells collapse HTML whitespace and preserve &nbsp;
+    const std::string tableXml = parse_html(
+        "<html><body><table><tr>"
+        "<td>\n  <p>Cell   one\n    text</p>\n</td>"
+        "<td>A&nbsp;&nbsp;B</td>"
+        "</tr></table></body></html>");
+    EXPECT_NE(tableXml.find(">Cell one text<"), std::string::npos) << tableXml;
+    EXPECT_NE(tableXml.find(">A  B<"), std::string::npos) << tableXml;
+}
