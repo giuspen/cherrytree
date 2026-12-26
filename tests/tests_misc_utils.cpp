@@ -84,20 +84,20 @@ TEST(MiscUtilsGroup, screen_capture_scale_gnome)
     };
     const std::vector<Monitor> laptop{{"eDP-1", 2560, 1600, 4./3.}};
     const std::vector<Monitor> two{{"eDP-1", 2560, 1600, 4./3.}, {"DP-1", 1920, 1080, 1.}};
-    const double near{0.001};
+    const double tolerance{0.001};
     // on Wayland
-    EXPECT_NEAR(4./3., f_scale(laptop, 1, 2.), near);
-    EXPECT_NEAR(1., f_scale({{"DP-3", 1920, 1200, 1.}}, 1, 1.), near);
-    EXPECT_NEAR(2., f_scale({{"eDP-1", 2560, 1600, 2.}}, 1, 2.), near);
-    EXPECT_NEAR(4./3., f_scale(two, 1, 1.), near);
+    EXPECT_NEAR(4./3., f_scale(laptop, 1, 2.), tolerance);
+    EXPECT_NEAR(1., f_scale({{"DP-3", 1920, 1200, 1.}}, 1, 1.), tolerance);
+    EXPECT_NEAR(2., f_scale({{"eDP-1", 2560, 1600, 2.}}, 1, 2.), tolerance);
+    EXPECT_NEAR(4./3., f_scale(two, 1, 1.), tolerance);
     // layout in pixels of the hardware
     EXPECT_EQ(2., f_scale({{"eDP-1", 2560, 1600, 2.}}, 2, 2.));
     // through X11, with 2 pixels or 1 pixel for each unit, and with the monitor turned
-    EXPECT_NEAR(4./3., f_scale(laptop, 1, 2., "eDP-1", {0, 0, 1920, 1200}), near);
-    EXPECT_NEAR(4./3., f_scale(laptop, 1, 1., "eDP-1", {0, 0, 1200, 1920}), near);
-    EXPECT_NEAR(4./3., f_scale(two, 1, 1., "DP-1", {1920, 0, 1920, 1080}), near);
+    EXPECT_NEAR(4./3., f_scale(laptop, 1, 2., "eDP-1", {0, 0, 1920, 1200}), tolerance);
+    EXPECT_NEAR(4./3., f_scale(laptop, 1, 1., "eDP-1", {0, 0, 1200, 1920}), tolerance);
+    EXPECT_NEAR(4./3., f_scale(two, 1, 1., "DP-1", {1920, 0, 1920, 1080}), tolerance);
     // GTK units twice as big as those of the desktop
-    EXPECT_NEAR(8./3., f_scale(laptop, 1, 2., "eDP-1", {0, 0, 960, 600}), near);
+    EXPECT_NEAR(8./3., f_scale(laptop, 1, 2., "eDP-1", {0, 0, 960, 600}), tolerance);
     // not known
     EXPECT_EQ(2., f_scale({}, 1, 2.));
     EXPECT_EQ(2., f_scale(laptop, 1, 2., "HDMI-1", {0, 0, 1920, 1200}));
