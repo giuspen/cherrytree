@@ -1567,8 +1567,8 @@ void CtActions::_image_edit_dialog(Glib::RefPtr<Gdk::Pixbuf> rPixbuf,
 
     CtDialogs::image_handle_dialog(
         *_pCtMainWin, rPixbuf,
-        [this, rOrigPixbuf, isModify, imageOffset, pRichCell, origTsCr, origTsLs, pEditImage]
-        (Glib::RefPtr<Gdk::Pixbuf> ret_pixbuf)
+        [this, isModify, imageOffset, pRichCell, origTsCr, origTsLs, pEditImage]
+        (Glib::RefPtr<Gdk::Pixbuf> ret_pixbuf, Glib::RefPtr<Gdk::Pixbuf> ret_full_pixbuf)
     {
         if (not ret_pixbuf) return;
 
@@ -1602,7 +1602,7 @@ void CtActions::_image_edit_dialog(Glib::RefPtr<Gdk::Pixbuf> rPixbuf,
                 curr_image_anchor = nullptr;
 
                 auto* pWidget = new CtImagePng{_pCtMainWin, ret_pixbuf, ""/*link*/, imageOffset, ""};
-                if (rOrigPixbuf) pWidget->set_orig_pixbuf(rOrigPixbuf);
+                if (ret_full_pixbuf) pWidget->set_orig_pixbuf(ret_full_pixbuf);
                 pWidget->setTsCreation(origTsCr);
                 pWidget->setTsLastSave(std::time(nullptr));
                 applyCurrentZoom(pWidget);
@@ -1631,7 +1631,7 @@ void CtActions::_image_edit_dialog(Glib::RefPtr<Gdk::Pixbuf> rPixbuf,
 
                 _curr_buffer()->erase(iter_start, iter_end);
                 CtAnchoredWidget* pAnchoredWidget = new CtImagePng{_pCtMainWin, ret_pixbuf, ""/*link*/, imageOffset, image_justification};
-                if (rOrigPixbuf) static_cast<CtImage*>(pAnchoredWidget)->set_orig_pixbuf(rOrigPixbuf);
+                if (ret_full_pixbuf) static_cast<CtImage*>(pAnchoredWidget)->set_orig_pixbuf(ret_full_pixbuf);
                 pAnchoredWidget->setTsCreation(origTsCr);
                 pAnchoredWidget->setTsLastSave(std::time(nullptr));
                 applyCurrentZoom(static_cast<CtImage*>(pAnchoredWidget));
@@ -1649,7 +1649,8 @@ void CtActions::_image_edit_dialog(Glib::RefPtr<Gdk::Pixbuf> rPixbuf,
                 iter_end.forward_char();
                 _curr_buffer()->erase(iter_start, iter_end);
                 Gtk::TextIter insert_iter = _curr_buffer()->get_iter_at_offset(imageOffset);
-                image_insert_png(insert_iter, ret_pixbuf, ""/*link*/, image_justification);
+                image_insert_png(insert_iter, ret_full_pixbuf ? ret_full_pixbuf : ret_pixbuf, ""/*link*/, image_justification,
+                                 ret_pixbuf->get_width(), ret_pixbuf->get_height());
             }
         } else {
             Gtk::TextIter insert_iter = _curr_buffer()->get_iter_at_offset(imageOffset);
@@ -1662,9 +1663,19 @@ void CtActions::_image_edit_dialog(Glib::RefPtr<Gdk::Pixbuf> rPixbuf,
 void CtActions::image_insert_png(Gtk::TextIter iter_insert,
                                  Glib::RefPtr<Gdk::Pixbuf> rPixbuf,
                                  const Glib::ustring& link,
-                                 const Glib::ustring& image_justification)
+                                 const Glib::ustring& image_justification,
+                                 const int display_width/*= 0*/,
+                                 const int display_height/*= 0*/)
 {
     if (not rPixbuf) return;
+
+    auto f_new_image = [&](const int charOffset, const Glib::ustring& justification) {
+        auto pImagePng = new CtImagePng{_pCtMainWin, rPixbuf, link, charOffset, justification};
+        if (display_width > 0 and display_height > 0) {
+            pImagePng->set_display_size(display_width, display_height);
+        }
+        return pImagePng;
+    };
 
     auto pBridge = _pCtMainWin->get_command_bridge();
 
@@ -1679,7 +1690,7 @@ void CtActions::image_insert_png(Gtk::TextIter iter_insert,
             // Cancel signal capture so the anchor char insert isn't recorded separately.
             pBridge->cancelRichCellSession();
             // Insert widget into the cell's buffer.
-            auto* pWidget = new CtImagePng{_pCtMainWin, rPixbuf, link, cellCharOffset, ""};
+            auto* pWidget = f_new_image(cellCharOffset, "");
             pWidget->insertInTextBuffer(cellBuffer);
             pCell->addEmbeddedWidget(pWidget);
             // Record widget insertion as a single undo step.
@@ -1692,7 +1703,7 @@ void CtActions::image_insert_png(Gtk::TextIter iter_insert,
         pBridge->endTextEditSession();
 
         const int charOffset = iter_insert.get_offset();
-        CtAnchoredWidget* pAnchoredWidget = new CtImagePng{_pCtMainWin, rPixbuf, link, charOffset, image_justification};
+        CtAnchoredWidget* pAnchoredWidget = f_new_image(charOffset, image_justification);
         pAnchoredWidget->insertInTextBuffer(_curr_buffer());
         _pCtMainWin->get_tree_store().addAnchoredWidgets(_pCtMainWin->curr_tree_iter(),
                                                          {pAnchoredWidget},
@@ -1717,7 +1728,7 @@ void CtActions::image_insert_png(Gtk::TextIter iter_insert,
     } else {
         // Fallback: command bridge not active
         const int charOffset = iter_insert.get_offset();
-        CtAnchoredWidget* pAnchoredWidget = new CtImagePng{_pCtMainWin, rPixbuf, link, charOffset, image_justification};
+        CtAnchoredWidget* pAnchoredWidget = f_new_image(charOffset, image_justification);
         pAnchoredWidget->insertInTextBuffer(_curr_buffer());
         _pCtMainWin->get_tree_store().addAnchoredWidgets(_pCtMainWin->curr_tree_iter(),
                                                          {pAnchoredWidget},

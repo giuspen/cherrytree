@@ -154,7 +154,7 @@ private:
 
     Gtk::Menu*                 get_popup_menu(POPUP_MENU_TYPE popupMenuType);
     void                       build_popup_menu(Gtk::Menu* pMenu, POPUP_MENU_TYPE popupMenuType);
-    void                       build_popup_menu_table_cell(Gtk::Menu* pMenu, const bool first_row, const bool first_col, const bool last_row, const bool last_col);
+    void                       build_popup_menu_table_cell(Gtk::Menu* pMenu, const bool first_row, const bool first_col, const bool last_row, const bool last_col, const bool on_link);
     void                       invalidate_popup_menus();
     std::string&               getMenubarSubmenuConfig(const std::string& menuId);
 

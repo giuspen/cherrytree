@@ -291,6 +291,18 @@ void parallel_for(size_t first, size_t last, std::function<void(size_t)> f);
 
 bool text_file_set_contents_add_cr_on_win(const std::string& filepath, const std::string& text_content);
 
+// Pixels of a screen capture for each unit of the size of a widget: a capture of N pixels has to be shown
+// N / scale wide to be as big as it was on the screen
+double get_screen_capture_scale(Gtk::Widget& widget);
+
+// The same from the answer of GNOME on Wayland to GetCurrentState of org.gnome.Mutter.DisplayConfig.
+// gtkScale: the whole number that GTK uses, returned when the answer does not tell the scale.
+// x11Monitor, x11Size: only for a program shown through X11, the name of its monitor and the size of it in GTK units
+double get_screen_capture_scale_gnome(GVariant* pState,
+                                      const double gtkScale,
+                                      const std::string& x11Monitor = "",
+                                      const Gdk::Rectangle& x11Size = Gdk::Rectangle{});
+
 } // namespace CtMiscUtil
 
 namespace CtTextIterUtil {

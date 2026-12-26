@@ -458,6 +458,13 @@ Glib::ustring CtExport2Html::_get_image_html(CtImage* image,
         return "<a name=\"" + imageAnchor->get_anchor_name() + "\"></a>";
     }
     images_count += 1;
+    Glib::RefPtr<Gdk::Pixbuf> rShownPixbuf = image->get_export_pixbuf();
+    Glib::RefPtr<Gdk::Pixbuf> rFilePixbuf = image->get_export_pixbuf_full();
+    Glib::ustring image_size;
+    if (rFilePixbuf->get_width() != rShownPixbuf->get_width() or rFilePixbuf->get_height() != rShownPixbuf->get_height()) {
+        image_size = " width=\"" + std::to_string(rShownPixbuf->get_width()) +
+                     "\" height=\"" + std::to_string(rShownPixbuf->get_height()) + "\"";
+    }
     Glib::ustring image_name, image_rel_path;
     if (pCtTreeIter) {
         image_name = std::to_string(pCtTreeIter->get_node_id_data_holder()) + "-" + std::to_string(images_count) + ".png";
@@ -471,9 +478,9 @@ Glib::ustring CtExport2Html::_get_image_html(CtImage* image,
         // Clipboard path: embed as base64 data URI so external apps can paste the image
         g_autofree gchar* pBuffer{NULL};
         gsize buffer_size;
-        image->get_export_pixbuf()->save_to_buffer(pBuffer, buffer_size, "png");
+        rFilePixbuf->save_to_buffer(pBuffer, buffer_size, "png");
         Glib::ustring data_uri = "data:image/png;base64," + Glib::Base64::encode(std::string(pBuffer, buffer_size));
-        Glib::ustring image_html = "<img src=\"" + data_uri + "\" />";
+        Glib::ustring image_html = "<img src=\"" + data_uri + "\"" + image_size + " />";
         CtImagePng* png = dynamic_cast<CtImagePng*>(image);
         if (png and not png->get_link().empty()) {
             Glib::ustring href = _get_href_from_link_prop_val(_pCtMainWin, png->get_link(), single_file);
@@ -482,14 +489,14 @@ Glib::ustring CtExport2Html::_get_image_html(CtImage* image,
         return image_html;
     }
 
-    Glib::ustring image_html = "<img src=\"" + image_rel_path + "\" alt=\"" + image_rel_path + "\" />";
+    Glib::ustring image_html = "<img src=\"" + image_rel_path + "\" alt=\"" + image_rel_path + "\"" + image_size + " />";
     CtImagePng* png = dynamic_cast<CtImagePng*>(image);
     if (png and not png->get_link().empty()) {
         Glib::ustring href = _get_href_from_link_prop_val(_pCtMainWin, png->get_link(), single_file);
         image_html = "<a href=\"" + href + "\">" + image_html + "</a>";
     }
 
-    image->get_export_pixbuf()->save((images_dir / image_name).string(), "png");
+    rFilePixbuf->save((images_dir / image_name).string(), "png");
     return image_html;
 }
 

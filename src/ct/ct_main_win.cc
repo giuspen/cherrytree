@@ -1578,9 +1578,21 @@ void CtMainWin::_setup_undo_redo_popovers()
         auto* pPopup = new Gtk::Window(Gtk::WINDOW_POPUP);
         pPopup->set_type_hint(Gdk::WINDOW_TYPE_HINT_COMBO);
         pPopup->set_transient_for(*this);
+        struct PopupData {
+            Gtk::Window* pPopup;
+            sigc::connection focusOut;
+            sigc::connection focusCheck;
+        };
+        auto pPopupData = new PopupData{pPopup, {}, {}};
         g_signal_connect(G_OBJECT(pButton->gobj()), "destroy",
-            G_CALLBACK(+[](GtkWidget*, gpointer data) { delete static_cast<Gtk::Window*>(data); }),
-            static_cast<gpointer>(pPopup));
+            G_CALLBACK(+[](GtkWidget*, gpointer data) {
+                auto pData = static_cast<PopupData*>(data);
+                pData->focusOut.disconnect();
+                pData->focusCheck.disconnect();
+                delete pData->pPopup;
+                delete pData;
+            }),
+            static_cast<gpointer>(pPopupData));
 
         auto* pScrolled = Gtk::manage(new Gtk::ScrolledWindow());
         pScrolled->set_policy(Gtk::POLICY_NEVER, Gtk::POLICY_AUTOMATIC);
@@ -1639,9 +1651,17 @@ void CtMainWin::_setup_undo_redo_popovers()
             return false;
         }, false);
 
-        this->signal_focus_out_event().connect([pPopup, dismiss](GdkEventFocus*) -> bool {
+        // Close the list when another program gets the focus. On Wayland the window also loses the
+        // focus for a moment because of the dummy menu, just after the list opens: check it later.
+        pPopupData->focusOut = this->signal_focus_out_event().connect([this, pPopup, pPopupData, dismiss](GdkEventFocus*) -> bool {
             if (pPopup->get_visible()) {
-                dismiss();
+                pPopupData->focusCheck.disconnect();
+                pPopupData->focusCheck = Glib::signal_timeout().connect([this, pPopup, dismiss]() -> bool {
+                    if (pPopup->get_visible() and not is_active()) {
+                        dismiss();
+                    }
+                    return false;
+                }, 200/*milliseconds*/);
             }
             return false;
         }, false);

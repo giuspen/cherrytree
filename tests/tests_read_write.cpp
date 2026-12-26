@@ -1177,3 +1177,68 @@ TEST(OcrMissingNodes, SqliteListsNodesWithUnscannedImages)
     OcrMissingNodesApp app;
     app.run(0, nullptr);
 }
+
+// ── An image with more pixels than the size it is shown in, such as a pasted capture ──
+
+class ShownImageRoundTripApp : public CtApp
+{
+public:
+    ShownImageRoundTripApp(CtDocType docType, const char* ext)
+     : CtApp{"_test_shown_image_rt", Gio::APPLICATION_NON_UNIQUE}, _docType{docType}, _ext{ext} { _no_gui = true; }
+private:
+    void on_activate() override;
+    CtDocType   _docType;
+    const char* _ext;
+};
+
+void ShownImageRoundTripApp::on_activate()
+{
+    _on_startup();
+    auto quitGuard = scope_guard([this](void*) { quit(); });
+    auto f_image = [](CtMainWin* pWin)->std::string {
+        CtTreeIter treeIter = pWin->get_tree_store().get_node_from_node_name("b");
+        for (CtAnchoredWidget* pWidget : treeIter.get_anchored_widgets()) {
+            auto pImage = dynamic_cast<CtImagePng*>(pWidget);
+            if (not pImage or pImage->get_orig_pixbuf()->get_width() != 60) continue; // the node has another one
+            const CtWidgetDesc desc = pImage->to_widget_desc(0);
+            return "shown " + desc.getProperty("display_width") + "x" + desc.getProperty("display_height") + ", full " +
+                std::to_string(pImage->get_orig_pixbuf()->get_width()) + "x" + std::to_string(pImage->get_orig_pixbuf()->get_height());
+        }
+        return "no image";
+    };
+    const std::string expected{"shown 45x30, full 60x40"};
+
+    CtMainWin* pWin1 = _create_window(true/*start_hidden*/);
+    ASSERT_TRUE(pWin1->file_open(UT::testCtbDocPath, ""/*node*/, ""/*anchor*/));
+    CtTreeIter treeIter = pWin1->get_tree_store().get_node_from_node_name("b");
+    ASSERT_TRUE(treeIter);
+    ASSERT_EQ("no image", f_image(pWin1));
+    pWin1->get_tree_view().set_cursor_safe(static_cast<Gtk::TreeModel::iterator>(treeIter));
+    auto rPixbuf = Gdk::Pixbuf::create(Gdk::COLORSPACE_RGB, false, 8, 60, 40);
+    rPixbuf->fill(0x3465A4FF);
+    pWin1->get_ct_actions()->image_insert_png(pWin1->curr_buffer()->end(), rPixbuf, ""/*link*/, ""/*justification*/, 45, 30);
+    ASSERT_EQ(expected, f_image(pWin1));
+    pWin1->update_window_save_needed(CtSaveNeededUpdType::nbuf, false/*new_machine_state*/, &treeIter);
+    const fs::path tmpDoc = pWin1->get_ct_tmp()->getHiddenDirPath("UT_IMAGE") / (std::string{"shown_image"} + _ext);
+    pWin1->file_save_as(tmpDoc.string(), _docType, "");
+    pWin1->force_exit() = true;
+    remove_window(*pWin1);
+
+    CtMainWin* pWin2 = _create_window(true/*start_hidden*/);
+    ASSERT_TRUE(pWin2->file_open(tmpDoc, ""/*node*/, ""/*anchor*/));
+    EXPECT_EQ(expected, f_image(pWin2));
+    pWin2->force_exit() = true;
+    remove_window(*pWin2);
+}
+
+TEST(ShownImageRoundTrip, SqliteSaveAndReload)
+{
+    ShownImageRoundTripApp app{CtDocType::SQLite, ".ctb"};
+    app.run(0, nullptr);
+}
+
+TEST(ShownImageRoundTrip, XmlSaveAndReload)
+{
+    ShownImageRoundTripApp app{CtDocType::XML, ".ctd"};
+    app.run(0, nullptr);
+}

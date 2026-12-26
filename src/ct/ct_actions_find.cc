@@ -28,6 +28,7 @@
 #include "ct_image.h"
 #include "ct_dialogs.h"
 #include "ct_logging.h"
+#include "ct_command_bridge.h"
 
 void CtActions::find_matches_store_reset()
 {
@@ -1029,7 +1030,9 @@ bool CtActions::_find_pattern(CtTreeIter tree_iter,
         const Glib::ustring out_text_searchable = pre_text + replacer_text + post_text;
         link_entry.set_target_searchable(out_text_searchable);
         const Glib::ustring property_value = CtMiscUtil::get_link_property_from_entry(link_entry);
-        _pCtMainWin->get_ct_actions()->apply_tag(CtConst::TAG_LINK, property_value);
+        Gtk::TextIter link_start, link_end; // selected by link_check_around_cursor
+        pTextBuffer->get_selection_bounds(link_start, link_end);
+        _pCtMainWin->get_ct_actions()->apply_tag(CtConst::TAG_LINK, property_value, link_start, link_end, pTextBuffer);
         endOffset = startOffset + replacer_text.size();
         _s_state.replace_subsequent = true;
         tree_iter.pending_edit_db_node_buff();
@@ -1137,6 +1140,16 @@ bool CtActions::_find_pattern(CtTreeIter tree_iter,
         tree_iter.pending_edit_db_node_buff();
         return true;
     };
+    auto f_match_replace_rich_table = [this, &tree_iter, &f_match_replace_link, &f_match_replace_text_buffer](CtTableRich* pTable,
+                                                                                                              CtAnchMatch& anchMatch)->bool{
+        const std::pair<size_t, size_t> rowIdxColIdx = pTable->get_row_idx_col_idx(anchMatch.anch_cell_idx);
+        Glib::RefPtr<Gtk::TextBuffer> pCellBuffer = pTable->get_buffer(rowIdxColIdx.first, rowIdxColIdx.second);
+        _rich_cell_replace_begin(tree_iter, pTable, rowIdxColIdx.first, rowIdxColIdx.second);
+        if (anchMatch.link_offs_start >= 0) {
+            return f_match_replace_link(pCellBuffer, anchMatch.anch_offs_start, anchMatch.link_offs_start, anchMatch.link_offs_end);
+        }
+        return f_match_replace_text_buffer(pCellBuffer, anchMatch.anch_offs_start, anchMatch.anch_offs_end);
+    };
     if (all_matches) {
         const gint64 node_id = tree_iter.get_node_id();
         const Glib::ustring node_name = tree_iter.get_node_name();
@@ -1168,6 +1181,8 @@ bool CtActions::_find_pattern(CtTreeIter tree_iter,
             int last_obj_offs{0};
             size_t last_cell_idx{0u};
             int accumulated_delta_offs{0};
+            int last_link_offs{-1};
+            int accumulated_delta_link{0};
             for (std::shared_ptr<CtAnchMatch>& pAnchMatch : anchMatchList) {
                 _s_state.latest_match_offsets.first = pAnchMatch->start_offset;
                 _s_state.latest_match_offsets.second = _s_state.latest_match_offsets.first + 1;
@@ -1191,6 +1206,7 @@ bool CtActions::_find_pattern(CtTreeIter tree_iter,
                         last_obj_offs = pAnchMatch->start_offset;
                         last_cell_idx = pAnchMatch->anch_cell_idx;
                         accumulated_delta_offs = 0;
+                        last_link_offs = -1;
                     }
                     if (CtAnchWidgType::CodeBox == pAnchMatch->anch_type) {
                         if (auto pCodebox = dynamic_cast<CtCodebox*>(pAnchMatch->pAnchWidg)) {
@@ -1241,14 +1257,20 @@ bool CtActions::_find_pattern(CtTreeIter tree_iter,
                     }
                     else if (CtAnchWidgType::TableRich == pAnchMatch->anch_type) {
                         if (auto pTable = dynamic_cast<CtTableRich*>(pAnchMatch->pAnchWidg)) {
-                            const std::pair<size_t, size_t> rowIdxColIdx = pTable->get_row_idx_col_idx(pAnchMatch->anch_cell_idx);
+                            if (pAnchMatch->link_offs_start >= 0) {
+                                if (last_link_offs != pAnchMatch->anch_offs_start) {
+                                    last_link_offs = pAnchMatch->anch_offs_start;
+                                    accumulated_delta_link = 0;
+                                }
+                                pAnchMatch->link_offs_start += accumulated_delta_link;
+                                pAnchMatch->link_offs_end += accumulated_delta_link;
+                            }
+                            const int prev_link_offs_end = pAnchMatch->link_offs_end;
                             const int prev_anch_offs_end = pAnchMatch->anch_offs_end;
-                            if (not f_match_replace_text_buffer(pTable->get_buffer(rowIdxColIdx.first, rowIdxColIdx.second),
-                                                                pAnchMatch->anch_offs_start,
-                                                                pAnchMatch->anch_offs_end))
-                            {
+                            if (not f_match_replace_rich_table(pTable, *pAnchMatch)) {
                                 return false;
                             }
+                            accumulated_delta_link += (pAnchMatch->link_offs_end - prev_link_offs_end);
                             accumulated_delta_offs += (pAnchMatch->anch_offs_end - prev_anch_offs_end);
                         }
                         else {
@@ -1297,6 +1319,7 @@ bool CtActions::_find_pattern(CtTreeIter tree_iter,
                                                     pAnchMatch->anch_offs_start,
                                                     pAnchMatch->anch_offs_end);
             }
+            if (_s_state.replace_active) _rich_cell_replace_end(tree_iter);
         }
     }
     else {
@@ -1361,13 +1384,10 @@ bool CtActions::_find_pattern(CtTreeIter tree_iter,
                 }
                 else if (CtAnchWidgType::TableRich == pAnchMatch->anch_type) {
                     if (auto pTable = dynamic_cast<CtTableRich*>(pAnchMatch->pAnchWidg)) {
-                        const std::pair<size_t, size_t> rowIdxColIdx = pTable->get_row_idx_col_idx(pAnchMatch->anch_cell_idx);
-                        if (not f_match_replace_text_buffer(pTable->get_buffer(rowIdxColIdx.first, rowIdxColIdx.second),
-                                                            pAnchMatch->anch_offs_start,
-                                                            pAnchMatch->anch_offs_end))
-                        {
+                        if (not f_match_replace_rich_table(pTable, *pAnchMatch)) {
                             return false;
                         }
+                        _rich_cell_replace_end(tree_iter);
                     }
                     else {
                         spdlog::warn("!! {} unexp no CtTableRich", __FUNCTION__);
@@ -1671,11 +1691,16 @@ bool CtActions::_check_pattern_in_object(Glib::RefPtr<Glib::Regex> re_pattern,
             if (auto pTable = dynamic_cast<CtTableCommon*>(pAnchWidg)) {
                 std::vector<std::vector<Glib::ustring>> rows;
                 pTable->write_strings_matrix(rows);
+                auto pTableRich = dynamic_cast<CtTableRich*>(pAnchWidg);
                 CtAnchMatchList localAnchMatchList;
                 size_t rowIdx{0u};
                 for (auto& row : rows) {
                     size_t colIdx{0u};
                     for (Glib::ustring& text : row) {
+                        if (pTableRich and (not _s_state.replace_active or _s_options.replace_in_link_targets)) {
+                            // the links before the text: replacing in a link does not move the text
+                            _check_pattern_in_cell_links(re_pattern, pTableRich, rowIdx, colIdx, localAnchMatchList);
+                        }
                         if (_s_options.accent_insensitive) {
                             text = str::diacritical_to_ascii(text);
                         }
@@ -1716,6 +1741,83 @@ bool CtActions::_check_pattern_in_object(Glib::RefPtr<Glib::Regex> re_pattern,
         default: break;
     }
     return retVal;
+}
+
+// Before a replace in a cell of a rich table. In the open node it is tracked as an edit of that cell, to have
+// an undo step; the other nodes are read again when they are opened
+void CtActions::_rich_cell_replace_begin(const CtTreeIter& tree_iter, CtTableRich* pTable, const size_t rowIdx, const size_t colIdx)
+{
+    auto pBridge = _pCtMainWin->get_command_bridge();
+    if (not pBridge or not pBridge->isActive() or tree_iter.get_node_read_only()) return;
+    const CtTreeIter curr_tree_iter = _pCtMainWin->curr_tree_iter();
+    if (not curr_tree_iter or curr_tree_iter.get_node_id() != tree_iter.get_node_id()) return;
+    if (pBridge->isTrackingRichCell() and pBridge->getActiveRichCellPtr() != pTable->getRichCell(rowIdx, colIdx)) {
+        pBridge->commitRichCellFormatChange("Replace");
+    }
+    pBridge->beginWidgetEdit(tree_iter.get_node_id(), pTable, (int)rowIdx, (int)colIdx);
+}
+
+// After the last replace in the cells of rich tables
+void CtActions::_rich_cell_replace_end(const CtTreeIter& tree_iter)
+{
+    auto pBridge = _pCtMainWin->get_command_bridge();
+    if (not pBridge or not pBridge->isActive() or not pBridge->isTrackingRichCell()) return;
+    pBridge->commitRichCellFormatChange("Replace");
+    // go on with the cell where the cursor is, if any
+    const Gtk::Widget* pFocus = _pCtMainWin->get_focus();
+    for (CtAnchoredWidget* pWidget : tree_iter.get_anchored_widgets_fast()) {
+        auto pTable = dynamic_cast<CtTableRich*>(pWidget);
+        if (pTable and pFocus == &pTable->curr_cell_text_view().mm()) {
+            pBridge->beginWidgetEdit(tree_iter.get_node_id(), pTable, (int)pTable->current_row(), (int)pTable->current_column());
+            return;
+        }
+    }
+    pBridge->endWidgetEdit();
+}
+
+// The targets of the links in a cell of a rich table
+void CtActions::_check_pattern_in_cell_links(Glib::RefPtr<Glib::Regex> re_pattern,
+                                             CtTableRich* pTable,
+                                             const size_t rowIdx,
+                                             const size_t colIdx,
+                                             CtAnchMatchList& anchMatchList)
+{
+    Gtk::TextIter link_start = pTable->get_buffer(rowIdx, colIdx)->begin();
+    while (not link_start.is_end()) {
+        const std::optional<Glib::ustring> tag_name = CtTextIterUtil::iter_get_tag_startingwith(link_start, CtConst::TAG_LINK_PREFIX);
+        if (not tag_name.has_value()) {
+            if (not link_start.forward_char()) break;
+            continue;
+        }
+        Gtk::TextIter link_end = link_start;
+        (void)link_end.forward_to_tag_toggle(_pCtMainWin->get_text_tag_table()->lookup(tag_name.value()));
+        const CtLinkEntry link_entry = CtMiscUtil::get_link_entry_from_property(tag_name.value().substr(CtConst::TAG_LINK_PREFIX.size()));
+        if (CtLinkType::None != link_entry.type) {
+            Glib::ustring text = link_entry.get_target_searchable();
+            if (_s_options.accent_insensitive) {
+                text = str::diacritical_to_ascii(text);
+            }
+            Glib::MatchInfo match_info;
+            (void)re_pattern->match(text, match_info);
+            while (match_info.matches()) {
+                int match_start_offset, match_end_offset;
+                match_info.fetch_pos(0, match_start_offset, match_end_offset);
+                auto pAnchMatch = std::make_shared<CtAnchMatch>();
+                pAnchMatch->start_offset = pTable->getOffset();
+                pAnchMatch->line_content = text;
+                pAnchMatch->anch_type = CtAnchWidgType::TableRich;
+                pAnchMatch->anch_cell_idx = pTable->get_num_columns()*rowIdx + colIdx;
+                pAnchMatch->anch_offs_start = link_start.get_offset();
+                pAnchMatch->anch_offs_end = link_end.get_offset();
+                pAnchMatch->pAnchWidg = pTable;
+                pAnchMatch->link_offs_start = str::byte_pos_to_symb_pos(text, match_start_offset);
+                pAnchMatch->link_offs_end = str::byte_pos_to_symb_pos(text, match_end_offset);
+                anchMatchList.push_back(pAnchMatch);
+                match_info.next();
+            }
+        }
+        link_start = link_end;
+    }
 }
 
 bool CtActions::_check_pattern_in_object_between(CtTreeIter tree_iter,

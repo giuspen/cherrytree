@@ -43,11 +43,24 @@
 #include <vte/vte.h>
 #endif // HAVE_VTE
 
+// The text with the link of the right-click menu: the rich table cell in use, or the page
+CtTextView& CtActions::_link_text_view()
+{
+    auto pBridge = _pCtMainWin->get_command_bridge();
+    if (pBridge and pBridge->isActive() and pBridge->isTrackingRichCell()) {
+        if (CtRichCell* pRichCell = pBridge->getActiveRichCellPtr()) {
+            return pRichCell->get_text_view();
+        }
+    }
+    return _pCtMainWin->get_text_view();
+}
+
 void CtActions::_link_right_click_pre_action()
 {
-    if (_curr_buffer()->get_has_selection() and _pCtMainWin->hovering_link_iter_offset() >= 0) {
-        Gtk::TextIter target_iter = _curr_buffer()->get_iter_at_offset(_pCtMainWin->hovering_link_iter_offset());
-        if (target_iter) _curr_buffer()->place_cursor(target_iter);
+    auto pTextBuffer = _link_text_view().get_buffer();
+    if (pTextBuffer->get_has_selection() and _pCtMainWin->hovering_link_iter_offset() >= 0) {
+        Gtk::TextIter target_iter = pTextBuffer->get_iter_at_offset(_pCtMainWin->hovering_link_iter_offset());
+        if (target_iter) pTextBuffer->place_cursor(target_iter);
     }
 }
 
@@ -55,16 +68,18 @@ void CtActions::link_cut()
 {
     if (not _is_curr_node_not_read_only_or_error()) return;
     _link_right_click_pre_action();
-    if (not CtMiscUtil::link_check_around_cursor(_curr_buffer()).empty()) {
-        g_signal_emit_by_name(G_OBJECT(_pCtMainWin->get_text_view().gobj()), "cut-clipboard");
+    CtTextView& textView = _link_text_view();
+    if (not CtMiscUtil::link_check_around_cursor(textView.get_buffer()).empty()) {
+        g_signal_emit_by_name(G_OBJECT(textView.gobj()), "cut-clipboard");
     }
 }
 
 void CtActions::link_copy()
 {
     _link_right_click_pre_action();
-    if (not CtMiscUtil::link_check_around_cursor(_curr_buffer()).empty()) {
-        g_signal_emit_by_name(G_OBJECT(_pCtMainWin->get_text_view().gobj()), "copy-clipboard");
+    CtTextView& textView = _link_text_view();
+    if (not CtMiscUtil::link_check_around_cursor(textView.get_buffer()).empty()) {
+        g_signal_emit_by_name(G_OBJECT(textView.gobj()), "copy-clipboard");
     }
 }
 
@@ -72,7 +87,7 @@ void CtActions::link_dismiss()
 {
     if (not _is_curr_node_not_read_only_or_error()) return;
     _link_right_click_pre_action();
-    if (not CtMiscUtil::link_check_around_cursor(_curr_buffer()).empty()) {
+    if (not CtMiscUtil::link_check_around_cursor(_link_text_view().get_buffer()).empty()) {
         _remove_text_formatting(true/*dismiss_link*/);
     }
 }
@@ -81,48 +96,120 @@ void CtActions::link_delete()
 {
     if (not _is_curr_node_not_read_only_or_error()) return;
     _link_right_click_pre_action();
-    if (not CtMiscUtil::link_check_around_cursor(_curr_buffer()).empty()) {
-        _curr_buffer()->erase_selection(true, _pCtMainWin->get_text_view().mm().get_editable());
-        _pCtMainWin->get_text_view().mm().grab_focus();
+    CtTextView& textView = _link_text_view();
+    if (CtMiscUtil::link_check_around_cursor(textView.get_buffer()).empty()) return;
+    auto f_delete = [&textView](){ textView.get_buffer()->erase_selection(true, textView.mm().get_editable()); };
+    if (&textView != &_pCtMainWin->get_text_view()) {
+        _change_in_rich_cell("Delete link", f_delete);
+    }
+    else {
+        f_delete();
+    }
+    textView.mm().grab_focus();
+}
+
+// The cell of a rich table where the object is, made the cell in use; nullptr when the object is in the page
+CtRichCell* CtActions::_use_rich_cell_of_object(CtAnchoredWidget* pObject)
+{
+    for (Gtk::Widget* pParent = pObject->get_parent(); pParent; pParent = pParent->get_parent()) {
+        auto pTable = dynamic_cast<CtTableRich*>(pParent);
+        if (not pTable) continue;
+        for (size_t r = 0; r < pTable->get_num_rows(); ++r) {
+            for (size_t c = 0; c < pTable->get_num_columns(); ++c) {
+                CtRichCell* pRichCell = pTable->getRichCell(r, c);
+                const auto& objects = pRichCell->getEmbeddedWidgets();
+                if (std::find(objects.begin(), objects.end(), pObject) == objects.end()) continue;
+                pRichCell->get_text_view().mm().grab_focus();
+                auto pBridge = _pCtMainWin->get_command_bridge();
+                if (pBridge and pBridge->isActive()) {
+                    pBridge->beginWidgetEdit(_pCtMainWin->curr_tree_iter().get_node_id(), pTable, (int)r, (int)c);
+                }
+                return pRichCell;
+            }
+        }
+    }
+    return nullptr;
+}
+
+// Change an object in a cell of a rich table, as one undo step
+void CtActions::_change_in_rich_cell(const char* description, const std::function<void()>& f_change)
+{
+    auto pBridge = _pCtMainWin->get_command_bridge();
+    const bool isTracking = pBridge and pBridge->isActive() and pBridge->isTrackingRichCell();
+    if (isTracking) {
+        pBridge->flushRichCellSession(); // text typed before is its own undo step
+        pBridge->cancelRichCellSession();
+    }
+    f_change();
+    if (isTracking) pBridge->commitRichCellFormatChange(description);
+    _pCtMainWin->update_window_save_needed(CtSaveNeededUpdType::nbuf, true/*new_machine_state*/);
+}
+
+void CtActions::_object_cut_or_copy(CtAnchoredWidget* pObject, const bool isCut)
+{
+    CtRichCell* pRichCell = _use_rich_cell_of_object(pObject);
+    CtTextView& textView = pRichCell ? pRichCell->get_text_view() : _pCtMainWin->get_text_view();
+    auto pTextBuffer = textView.get_buffer();
+    Gtk::TextIter iter = pTextBuffer->get_iter_at_child_anchor(pObject->getTextChildAnchor());
+    Gtk::TextIter iter_b = iter;
+    iter_b.forward_char();
+    pTextBuffer->select_range(iter, iter_b);
+    g_signal_emit_by_name(G_OBJECT(textView.gobj()), isCut ? "cut-clipboard" : "copy-clipboard");
+    if (pRichCell and not isCut) {
+        // a paste after the copy goes where the cursor is
+        auto pBridge = _pCtMainWin->get_command_bridge();
+        if (pBridge and pBridge->isActive()) pBridge->endWidgetEdit();
     }
 }
 
-void CtActions::anchor_cut()
+void CtActions::_object_delete(CtAnchoredWidget* pObject, const char* description)
 {
-    Gtk::TextIter iter = _curr_buffer()->get_iter_at_child_anchor(curr_anchor_anchor->getTextChildAnchor());
-    Gtk::TextIter iter_b = iter;
-    iter_b.forward_char();
-    _curr_buffer()->select_range(iter, iter_b);
-    g_signal_emit_by_name(G_OBJECT(_pCtMainWin->get_text_view().gobj()), "cut-clipboard");
-}
-
-void CtActions::anchor_copy()
-{
-    Gtk::TextIter iter = _curr_buffer()->get_iter_at_child_anchor(curr_anchor_anchor->getTextChildAnchor());
-    Gtk::TextIter iter_b = iter;
-    iter_b.forward_char();
-    _curr_buffer()->select_range(iter, iter_b);
-    g_signal_emit_by_name(G_OBJECT(_pCtMainWin->get_text_view().gobj()), "copy-clipboard");
-}
-
-void CtActions::anchor_delete()
-{
-    Gtk::TextIter iter = _curr_buffer()->get_iter_at_child_anchor(curr_anchor_anchor->getTextChildAnchor());
+    if (CtRichCell* pRichCell = _use_rich_cell_of_object(pObject)) {
+        if (not _is_curr_node_not_read_only_or_error()) return;
+        _change_in_rich_cell(description, [&](){
+            auto pCellBuffer = pRichCell->get_buffer();
+            Gtk::TextIter iter = pCellBuffer->get_iter_at_child_anchor(pObject->getTextChildAnchor());
+            Gtk::TextIter iter_b = iter;
+            iter_b.forward_char();
+            pCellBuffer->erase(iter, iter_b);
+            pRichCell->removeEmbeddedWidget(pObject);
+            delete pObject;
+        });
+        return;
+    }
+    Gtk::TextIter iter = _curr_buffer()->get_iter_at_child_anchor(pObject->getTextChildAnchor());
     Gtk::TextIter iter_b = iter;
     iter_b.forward_char();
     _curr_buffer()->select_range(iter, iter_b);
     _curr_buffer()->erase_selection(true, _pCtMainWin->get_text_view().mm().get_editable());
-    curr_anchor_anchor = nullptr;
     _pCtMainWin->get_text_view().mm().grab_focus();
+}
+
+void CtActions::anchor_cut()
+{
+    _object_cut_or_copy(curr_anchor_anchor, true/*isCut*/);
+}
+
+void CtActions::anchor_copy()
+{
+    _object_cut_or_copy(curr_anchor_anchor, false/*isCut*/);
+}
+
+void CtActions::anchor_delete()
+{
+    _object_delete(curr_anchor_anchor, "Delete anchor");
+    curr_anchor_anchor = nullptr;
 }
 
 void CtActions::anchor_edit()
 {
     if (not _is_curr_node_not_read_only_or_error()) return;
-    Gtk::TextIter iter_insert = _curr_buffer()->get_iter_at_child_anchor(curr_anchor_anchor->getTextChildAnchor());
+    CtRichCell* pRichCell = _use_rich_cell_of_object(curr_anchor_anchor);
+    auto pTextBuffer = pRichCell ? pRichCell->get_buffer() : _curr_buffer();
+    Gtk::TextIter iter_insert = pTextBuffer->get_iter_at_child_anchor(curr_anchor_anchor->getTextChildAnchor());
     Gtk::TextIter iter_bound = iter_insert;
     iter_bound.forward_char();
-    _anchor_edit_dialog(curr_anchor_anchor, iter_insert, &iter_bound);
+    _anchor_edit_dialog(curr_anchor_anchor, iter_insert, &iter_bound, pRichCell);
 }
 
 void CtActions::anchor_link_to_clipboard()
@@ -132,31 +219,18 @@ void CtActions::anchor_link_to_clipboard()
 
 void CtActions::embfile_cut()
 {
-    Gtk::TextIter iter = _curr_buffer()->get_iter_at_child_anchor(curr_file_anchor->getTextChildAnchor());
-    Gtk::TextIter iter_b = iter;
-    iter_b.forward_char();
-    _curr_buffer()->select_range(iter, iter_b);
-    g_signal_emit_by_name(G_OBJECT(_pCtMainWin->get_text_view().gobj()), "cut-clipboard");
+    _object_cut_or_copy(curr_file_anchor, true/*isCut*/);
 }
 
 void CtActions::embfile_copy()
 {
-    Gtk::TextIter iter = _curr_buffer()->get_iter_at_child_anchor(curr_file_anchor->getTextChildAnchor());
-    Gtk::TextIter iter_b = iter;
-    iter_b.forward_char();
-    _curr_buffer()->select_range(iter, iter_b);
-    g_signal_emit_by_name(G_OBJECT(_pCtMainWin->get_text_view().gobj()), "copy-clipboard");
+    _object_cut_or_copy(curr_file_anchor, false/*isCut*/);
 }
 
 void CtActions::embfile_delete()
 {
-    Gtk::TextIter iter = _curr_buffer()->get_iter_at_child_anchor(curr_file_anchor->getTextChildAnchor());
-    Gtk::TextIter iter_b = iter;
-    iter_b.forward_char();
-    _curr_buffer()->select_range(iter, iter_b);
-    _curr_buffer()->erase_selection(true, _pCtMainWin->get_text_view().mm().get_editable());
+    _object_delete(curr_file_anchor, "Delete embedded file");
     curr_file_anchor = nullptr;
-    _pCtMainWin->get_text_view().mm().grab_focus();
 }
 
 void CtActions::embfile_save()
@@ -243,6 +317,15 @@ void CtActions::embfile_rename()
         _pCtConfig->timestampFormat, curr_file_anchor->getTsCreation(), curr_file_anchor->getTsLastSave());
     if (ret_name.empty()) return;
 
+    if (_use_rich_cell_of_object(curr_file_anchor)) {
+        _change_in_rich_cell("Rename embedded file", [&](){
+            curr_file_anchor->set_file_name(ret_name.c_str());
+            curr_file_anchor->update_label_widget();
+            curr_file_anchor->setTsLastSave(std::time(nullptr));
+        });
+        return;
+    }
+
     auto pBridge = _pCtMainWin->get_command_bridge();
     const int widgetOffset = curr_file_anchor->getOffset();
     CtWidgetDesc oldDesc;
@@ -290,112 +373,28 @@ void CtActions::latex_save()
 void CtActions::latex_edit()
 {
     if (not _is_curr_node_not_read_only_or_error()) return;
-    for (auto* w = curr_latex_anchor->get_parent(); w; w = w->get_parent()) {
-        if (auto* pTable = dynamic_cast<CtTableRich*>(w)) {
-            for (size_t r = 0; r < pTable->get_num_rows(); ++r) {
-                for (size_t c = 0; c < pTable->get_num_columns(); ++c) {
-                    CtRichCell* cell = pTable->getRichCell(r, c);
-                    for (auto* emb : cell->getEmbeddedWidgets()) {
-                        if (emb == curr_latex_anchor) {
-                            auto pBridge = _pCtMainWin->get_command_bridge();
-                            if (pBridge && pBridge->isActive()) {
-                                gint64 nodeId = _pCtMainWin->curr_tree_iter().get_node_id();
-                                pBridge->beginWidgetEdit(nodeId, pTable, r, c);
-                            }
-                            auto cellBuffer = cell->get_buffer();
-                            Gtk::TextIter iter_insert = cellBuffer->get_iter_at_child_anchor(curr_latex_anchor->getTextChildAnchor());
-                            Gtk::TextIter iter_bound = iter_insert;
-                            iter_bound.forward_char();
-                            _latex_edit_dialog(curr_latex_anchor->get_latex_text(), iter_insert, &iter_bound, cell);
-                            return;
-                        }
-                    }
-                }
-            }
-        }
-    }
-    Gtk::TextIter iter_insert = _curr_buffer()->get_iter_at_child_anchor(curr_latex_anchor->getTextChildAnchor());
+    CtRichCell* pRichCell = _use_rich_cell_of_object(curr_latex_anchor);
+    auto pTextBuffer = pRichCell ? pRichCell->get_buffer() : _curr_buffer();
+    Gtk::TextIter iter_insert = pTextBuffer->get_iter_at_child_anchor(curr_latex_anchor->getTextChildAnchor());
     Gtk::TextIter iter_bound = iter_insert;
     iter_bound.forward_char();
-    _latex_edit_dialog(curr_latex_anchor->get_latex_text(), iter_insert, &iter_bound);
+    _latex_edit_dialog(curr_latex_anchor->get_latex_text(), iter_insert, &iter_bound, pRichCell);
 }
 
 void CtActions::latex_cut()
 {
-    // Check if latex lives inside a rich table cell (same detection as image_cut).
-    for (auto* w = curr_latex_anchor->get_parent(); w; w = w->get_parent()) {
-        if (auto* pTable = dynamic_cast<CtTableRich*>(w)) {
-            for (size_t r = 0; r < pTable->get_num_rows(); ++r) {
-                for (size_t c = 0; c < pTable->get_num_columns(); ++c) {
-                    CtRichCell* cell = pTable->getRichCell(r, c);
-                    for (auto* emb : cell->getEmbeddedWidgets()) {
-                        if (emb == curr_latex_anchor) {
-                            auto pBridge = _pCtMainWin->get_command_bridge();
-                            if (pBridge && pBridge->isActive()) {
-                                gint64 nodeId = _pCtMainWin->curr_tree_iter().get_node_id();
-                                pBridge->beginWidgetEdit(nodeId, pTable, (int)r, (int)c);
-                            }
-                            auto cellBuffer = cell->get_buffer();
-                            Gtk::TextIter iter_obj = cellBuffer->get_iter_at_child_anchor(curr_latex_anchor->getTextChildAnchor());
-                            Gtk::TextIter iter_bound = iter_obj;
-                            iter_bound.forward_char();
-                            cellBuffer->select_range(iter_obj, iter_bound);
-                            g_signal_emit_by_name(G_OBJECT(cell->get_text_view().mm().gobj()), "cut-clipboard");
-                            return;
-                        }
-                    }
-                }
-            }
-        }
-    }
-    object_set_selection(curr_latex_anchor);
-    g_signal_emit_by_name(G_OBJECT(_pCtMainWin->get_text_view().gobj()), "cut-clipboard");
+    _object_cut_or_copy(curr_latex_anchor, true/*isCut*/);
 }
 
 void CtActions::latex_copy()
 {
-    // Check if latex lives inside a rich table cell (same detection as image_copy).
-    for (auto* w = curr_latex_anchor->get_parent(); w; w = w->get_parent()) {
-        if (auto* pTable = dynamic_cast<CtTableRich*>(w)) {
-            for (size_t r = 0; r < pTable->get_num_rows(); ++r) {
-                for (size_t c = 0; c < pTable->get_num_columns(); ++c) {
-                    CtRichCell* cell = pTable->getRichCell(r, c);
-                    for (auto* emb : cell->getEmbeddedWidgets()) {
-                        if (emb == curr_latex_anchor) {
-                            auto pBridge = _pCtMainWin->get_command_bridge();
-                            if (pBridge && pBridge->isActive()) {
-                                gint64 nodeId = _pCtMainWin->curr_tree_iter().get_node_id();
-                                pBridge->beginWidgetEdit(nodeId, pTable, (int)r, (int)c);
-                            }
-                            auto cellBuffer = cell->get_buffer();
-                            Gtk::TextIter iter_obj = cellBuffer->get_iter_at_child_anchor(curr_latex_anchor->getTextChildAnchor());
-                            Gtk::TextIter iter_bound = iter_obj;
-                            iter_bound.forward_char();
-                            cellBuffer->select_range(iter_obj, iter_bound);
-                            g_signal_emit_by_name(G_OBJECT(cell->get_text_view().mm().gobj()), "copy-clipboard");
-                            if (pBridge && pBridge->isActive()) {
-                                pBridge->endWidgetEdit();
-                            }
-                            return;
-                        }
-                    }
-                }
-            }
-        }
-    }
-    object_set_selection(curr_latex_anchor);
-    g_signal_emit_by_name(G_OBJECT(_pCtMainWin->get_text_view().gobj()), "copy-clipboard");
+    _object_cut_or_copy(curr_latex_anchor, false/*isCut*/);
 }
 
 void CtActions::latex_delete()
 {
-    Gtk::TextIter iter = _curr_buffer()->get_iter_at_child_anchor(curr_latex_anchor->getTextChildAnchor());
-    Gtk::TextIter iter_b = iter;
-    iter_b.forward_char();
-    _curr_buffer()->select_range(iter, iter_b);
-    _curr_buffer()->erase_selection(true, _pCtMainWin->get_text_view().mm().get_editable());
+    _object_delete(curr_latex_anchor, "Delete LaTeX");
     curr_latex_anchor = nullptr;
-    _pCtMainWin->get_text_view().mm().grab_focus();
 }
 
 void CtActions::image_save()
@@ -422,167 +421,30 @@ void CtActions::image_save()
 void CtActions::image_edit()
 {
     if (not _is_curr_node_not_read_only_or_error()) return;
-
-    // Detect if the image is inside a rich table cell by walking the widget hierarchy.
-    // We cannot rely on bridge state (isTrackingRichCell) because the cell may not have
-    // received focus when the user clicked directly on the image's EventBox.
-    CtTableRich* pTable = nullptr;
-    for (auto* w = curr_image_anchor->get_parent(); w; w = w->get_parent()) {
-        pTable = dynamic_cast<CtTableRich*>(w);
-        if (pTable) break;
-    }
-    if (pTable) {
-        // Find the cell containing this image.
-        for (size_t r = 0; r < pTable->get_num_rows(); ++r) {
-            for (size_t c = 0; c < pTable->get_num_columns(); ++c) {
-                CtRichCell* cell = pTable->getRichCell(r, c);
-                for (auto* emb : cell->getEmbeddedWidgets()) {
-                    if (emb == curr_image_anchor) {
-                        // Set up bridge tracking so the image edit gets its own undo entry.
-                        auto pBridge = _pCtMainWin->get_command_bridge();
-                        if (pBridge && pBridge->isActive()) {
-                            gint64 nodeId = _pCtMainWin->curr_tree_iter().get_node_id();
-                            pBridge->beginWidgetEdit(nodeId, pTable, r, c);
-                        }
-                        auto cellBuffer = cell->get_buffer();
-                        Gtk::TextIter iter_insert = cellBuffer->get_iter_at_child_anchor(curr_image_anchor->getTextChildAnchor());
-                        Gtk::TextIter iter_bound = iter_insert;
-                        iter_bound.forward_char();
-                        _image_edit_dialog(curr_image_anchor->get_zoom_base_pixbuf(), iter_insert, &iter_bound, cell, curr_image_anchor->get_orig_pixbuf());
-                        return;
-                    }
-                }
-            }
-        }
-    }
-
-    Gtk::TextIter iter_insert = _curr_buffer()->get_iter_at_child_anchor(curr_image_anchor->getTextChildAnchor());
+    CtRichCell* pRichCell = _use_rich_cell_of_object(curr_image_anchor);
+    auto pTextBuffer = pRichCell ? pRichCell->get_buffer() : _curr_buffer();
+    Gtk::TextIter iter_insert = pTextBuffer->get_iter_at_child_anchor(curr_image_anchor->getTextChildAnchor());
     Gtk::TextIter iter_bound = iter_insert;
     iter_bound.forward_char();
-    _image_edit_dialog(curr_image_anchor->get_zoom_base_pixbuf(), iter_insert, &iter_bound, nullptr, curr_image_anchor->get_orig_pixbuf());
+    _image_edit_dialog(curr_image_anchor->get_zoom_base_pixbuf(), iter_insert, &iter_bound, pRichCell, curr_image_anchor->get_orig_pixbuf());
 }
 
 void CtActions::image_cut()
 {
-    // Check if image lives inside a rich table cell (same detection as image_edit).
-    for (auto* w = curr_image_anchor->get_parent(); w; w = w->get_parent()) {
-        if (auto* pTable = dynamic_cast<CtTableRich*>(w)) {
-            for (size_t r = 0; r < pTable->get_num_rows(); ++r) {
-                for (size_t c = 0; c < pTable->get_num_columns(); ++c) {
-                    CtRichCell* cell = pTable->getRichCell(r, c);
-                    for (auto* emb : cell->getEmbeddedWidgets()) {
-                        if (emb == curr_image_anchor) {
-                            // Restore rich-cell bridge tracking so _cut_clipboard
-                            // uses cell widgets for the clipboard data AND the rich-cell
-                            // undo path (cancelRichCellSession/commitRichCellFormatChange).
-                            // Without this, a prior click may have started a plain text
-                            // edit session, leaving isTrackingRichCell()=false.
-                            auto pBridge = _pCtMainWin->get_command_bridge();
-                            if (pBridge && pBridge->isActive()) {
-                                gint64 nodeId = _pCtMainWin->curr_tree_iter().get_node_id();
-                                pBridge->beginWidgetEdit(nodeId, pTable, (int)r, (int)c);
-                            }
-                            auto cellBuffer = cell->get_buffer();
-                            Gtk::TextIter iter_obj = cellBuffer->get_iter_at_child_anchor(curr_image_anchor->getTextChildAnchor());
-                            Gtk::TextIter iter_bound = iter_obj;
-                            iter_bound.forward_char();
-                            cellBuffer->select_range(iter_obj, iter_bound);
-                            g_signal_emit_by_name(G_OBJECT(cell->get_text_view().mm().gobj()), "cut-clipboard");
-                            return;
-                        }
-                    }
-                }
-            }
-        }
-    }
-    object_set_selection(curr_image_anchor);
-    g_signal_emit_by_name(G_OBJECT(_pCtMainWin->get_text_view().gobj()), "cut-clipboard");
+    _object_cut_or_copy(curr_image_anchor, true/*isCut*/);
 }
 
 void CtActions::image_copy()
 {
-    // Check if image lives inside a rich table cell (same detection as image_edit).
-    for (auto* w = curr_image_anchor->get_parent(); w; w = w->get_parent()) {
-        if (auto* pTable = dynamic_cast<CtTableRich*>(w)) {
-            for (size_t r = 0; r < pTable->get_num_rows(); ++r) {
-                for (size_t c = 0; c < pTable->get_num_columns(); ++c) {
-                    CtRichCell* cell = pTable->getRichCell(r, c);
-                    for (auto* emb : cell->getEmbeddedWidgets()) {
-                        if (emb == curr_image_anchor) {
-                            // Restore rich-cell bridge tracking so _copy_clipboard
-                            // uses cell widgets for the clipboard data (isTrackingRichCell
-                            // must be true when _selection_to_clipboard runs).
-                            // Then immediately call endWidgetEdit so the bridge returns
-                            // to text-edit mode — without this the paste after the copy
-                            // would land in the cell instead of wherever the cursor is.
-                            auto pBridge = _pCtMainWin->get_command_bridge();
-                            if (pBridge && pBridge->isActive()) {
-                                gint64 nodeId = _pCtMainWin->curr_tree_iter().get_node_id();
-                                pBridge->beginWidgetEdit(nodeId, pTable, (int)r, (int)c);
-                            }
-                            auto cellBuffer = cell->get_buffer();
-                            Gtk::TextIter iter_obj = cellBuffer->get_iter_at_child_anchor(curr_image_anchor->getTextChildAnchor());
-                            Gtk::TextIter iter_bound = iter_obj;
-                            iter_bound.forward_char();
-                            cellBuffer->select_range(iter_obj, iter_bound);
-                            g_signal_emit_by_name(G_OBJECT(cell->get_text_view().mm().gobj()), "copy-clipboard");
-                            // Restore bridge state: copy changed nothing so endWidgetEdit
-                            // will produce no undo entry but clears isTrackingRichCell().
-                            if (pBridge && pBridge->isActive()) {
-                                pBridge->endWidgetEdit();
-                            }
-                            return;
-                        }
-                    }
-                }
-            }
-        }
-    }
-    object_set_selection(curr_image_anchor);
-    g_signal_emit_by_name(G_OBJECT(_pCtMainWin->get_text_view().gobj()), "copy-clipboard");
+    _object_cut_or_copy(curr_image_anchor, false/*isCut*/);
 }
 
 void CtActions::image_delete()
 {
-    // Check if image lives inside a rich table cell (same detection as image_cut/copy).
-    // _curr_buffer() returns the main-view buffer; for an image embedded in a
-    // rich cell the anchor lives in the cell's buffer, so erase_selection on
-    // the main buffer would either no-op or delete unrelated content.
-    for (auto* w = curr_image_anchor->get_parent(); w; w = w->get_parent()) {
-        auto* pTable = dynamic_cast<CtTableRich*>(w);
-        if (not pTable) continue;
-        for (size_t r = 0; r < pTable->get_num_rows(); ++r) {
-            for (size_t c = 0; c < pTable->get_num_columns(); ++c) {
-                CtRichCell* pCell = pTable->getRichCell(r, c);
-                for (auto* emb : pCell->getEmbeddedWidgets()) {
-                    if (emb != curr_image_anchor) continue;
-                    auto pBridge = _pCtMainWin->get_command_bridge();
-                    if (pBridge && pBridge->isActive()) {
-                        const gint64 nodeId = _pCtMainWin->curr_tree_iter().get_node_id();
-                        pBridge->beginWidgetEdit(nodeId, pTable, (int)r, (int)c);
-                        // Cancel signal capture so the anchor-erase isn't
-                        // recorded as a separate buffer-edit command —
-                        // commitRichCellFormatChange below produces the
-                        // single "Delete image" undo step.
-                        pBridge->cancelRichCellSession();
-                    }
-                    auto cellBuffer = pCell->get_buffer();
-                    Gtk::TextIter iter_obj = cellBuffer->get_iter_at_child_anchor(
-                        curr_image_anchor->getTextChildAnchor());
-                    Gtk::TextIter iter_bound = iter_obj;
-                    iter_bound.forward_char();
-                    cellBuffer->erase(iter_obj, iter_bound);
-                    pCell->removeEmbeddedWidget(curr_image_anchor);
-                    delete curr_image_anchor;
-                    curr_image_anchor = nullptr;
-                    pCell->get_text_view().mm().grab_focus();
-                    if (pBridge && pBridge->isActive()) {
-                        pBridge->commitRichCellFormatChange("Delete image");
-                    }
-                    return;
-                }
-            }
-        }
+    if (_use_rich_cell_of_object(curr_image_anchor)) {
+        _object_delete(curr_image_anchor, "Delete image");
+        curr_image_anchor = nullptr;
+        return;
     }
     // Erase the anchor's range synchronously here. We must NOT route this
     // through object_set_selection(): that defers the selection to an idle
@@ -614,18 +476,28 @@ void CtActions::image_link_edit()
     }
     Glib::ustring property_value = CtMiscUtil::get_link_property_from_entry(_link_entry);
     if (not property_value.empty()) {
-        curr_image_anchor->set_link(property_value);
-        curr_image_anchor->update_label_widget();
-        _pCtMainWin->update_window_save_needed(CtSaveNeededUpdType::nbuf, true/*new_machine_state*/);
+        _image_link_set(property_value, "Edit image link");
     }
+}
+
+void CtActions::_image_link_set(const Glib::ustring& link, const char* description)
+{
+    auto f_set = [&](){
+        curr_image_anchor->set_link(link);
+        curr_image_anchor->update_label_widget();
+    };
+    if (_use_rich_cell_of_object(curr_image_anchor)) {
+        _change_in_rich_cell(description, f_set);
+        return;
+    }
+    f_set();
+    _pCtMainWin->update_window_save_needed(CtSaveNeededUpdType::nbuf, true/*new_machine_state*/);
 }
 
 void CtActions::image_link_dismiss()
 {
     if (not _is_curr_node_not_read_only_or_error()) return;
-    curr_image_anchor->set_link("");
-    curr_image_anchor->update_label_widget();
-    _pCtMainWin->update_window_save_needed(CtSaveNeededUpdType::nbuf, true/*new_machine_state*/);
+    _image_link_set("", "Dismiss image link");
 }
 
 #ifdef HAVE_NCNN
@@ -1847,7 +1719,7 @@ void CtActions::table_export()
     }
 }
 
-void CtActions::_anchor_edit_dialog(CtImageAnchor* anchor, Gtk::TextIter insert_iter, Gtk::TextIter* iter_bound)
+void CtActions::_anchor_edit_dialog(CtImageAnchor* anchor, Gtk::TextIter insert_iter, Gtk::TextIter* iter_bound, CtRichCell* pRichCell/*= nullptr*/)
 {
     const Glib::ustring dialog_title = anchor == nullptr ? _("Insert Anchor") : _("Edit Anchor");
     CtAnchorExpCollState expCollState{CtAnchorExpCollState::None};
@@ -1861,6 +1733,23 @@ void CtActions::_anchor_edit_dialog(CtImageAnchor* anchor, Gtk::TextIter insert_
     Glib::ustring ret_anchor_name = CtDialogs::img_n_entry_dialog(*_pCtMainWin, dialog_title, name, "ct_anchor",
         _pCtConfig->timestampFormat, origTsCr, origTsLs);
     if (ret_anchor_name.empty()) return;
+
+    if (pRichCell) {
+        _change_in_rich_cell("Edit anchor", [&](){
+            auto pCellBuffer = pRichCell->get_buffer();
+            const int anchorOffset = insert_iter.get_offset();
+            auto pNewAnchor = new CtImageAnchor{_pCtMainWin, ret_anchor_name, expCollState, anchorOffset, anchor->getJustification()};
+            pNewAnchor->setTsCreation(origTsCr);
+            pNewAnchor->setTsLastSave(std::time(nullptr));
+            pCellBuffer->erase(insert_iter, *iter_bound);
+            pRichCell->removeEmbeddedWidget(anchor);
+            delete anchor;
+            pNewAnchor->insertInTextBuffer(pCellBuffer);
+            pRichCell->addEmbeddedWidget(pNewAnchor);
+            curr_anchor_anchor = pNewAnchor;
+        });
+        return;
+    }
 
     Glib::ustring image_justification;
     if (iter_bound) { // only in case of modify
@@ -1896,15 +1785,32 @@ bool CtActions::_on_embfiles_sentinel_timeout()
                 continue;
             }
             _pCtMainWin->get_tree_view().set_cursor_safe(tree_iter);
-            for (auto& widget : tree_iter.get_anchored_widgets_fast()) {
+            std::list<CtAnchoredWidget*> widgets = tree_iter.get_anchored_widgets_fast();
+            for (CtAnchoredWidget* pWidget : tree_iter.get_anchored_widgets_fast()) {
+                auto pTable = dynamic_cast<CtTableRich*>(pWidget);
+                if (not pTable) continue;
+                for (size_t r = 0; r < pTable->get_num_rows(); ++r) {
+                    for (size_t c = 0; c < pTable->get_num_columns(); ++c) {
+                        const auto& cellWidgets = pTable->getRichCell(r, c)->getEmbeddedWidgets();
+                        widgets.insert(widgets.end(), cellWidgets.begin(), cellWidgets.end());
+                    }
+                }
+            }
+            for (auto& widget : widgets) {
                 if (auto embFile = dynamic_cast<CtImageEmbFile*>(widget)) {
                     if (embFile->get_unique_id() == embfile_id) {
-                        std::string buffer = Glib::file_get_contents(tmp_filepath.string());
-                        embFile->set_raw_blob(buffer);
-                        embFile->set_time(std::time(nullptr));
-                        embFile->update_tooltip();
-
-                        _pCtMainWin->update_window_save_needed(CtSaveNeededUpdType::nbuf);
+                        auto f_update = [&](){
+                            embFile->set_raw_blob(Glib::file_get_contents(tmp_filepath.string()));
+                            embFile->set_time(std::time(nullptr));
+                            embFile->update_tooltip();
+                        };
+                        if (_use_rich_cell_of_object(embFile)) {
+                            _change_in_rich_cell("Update embedded file", f_update);
+                        }
+                        else {
+                            f_update();
+                            _pCtMainWin->update_window_save_needed(CtSaveNeededUpdType::nbuf);
+                        }
                         _pCtMainWin->get_status_bar().update_status(_("Embedded File Automatically Updated:") + CtConst::CHAR_SPACE + embFile->get_file_name().string());
                         break;
                     }

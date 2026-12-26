@@ -45,13 +45,7 @@ CtImage::CtImage(CtMainWin* pCtMainWin,
     _rOrigPixbuf = _rPixbuf;
     _rZoomBasePixbuf = _rPixbuf;
 
-    _image.set(_rPixbuf);
-#if GTKMM_MAJOR_VERSION >= 4
-    _frame.set_child(_image);
-#else
-    _frame.add(_image);
-    show_all();
-#endif
+    _init_image();
 }
 
 CtImage::CtImage(CtMainWin* pCtMainWin,
@@ -73,13 +67,7 @@ CtImage::CtImage(CtMainWin* pCtMainWin,
     _rOrigPixbuf = _rPixbuf;
     _rZoomBasePixbuf = _rPixbuf;
 
-    _image.set(_rPixbuf);
-#if GTKMM_MAJOR_VERSION >= 4
-    _frame.set_child(_image);
-#else
-    _frame.add(_image);
-    show_all();
-#endif
+    _init_image();
 }
 
 CtImage::CtImage(CtMainWin* pCtMainWin,
@@ -92,13 +80,76 @@ CtImage::CtImage(CtMainWin* pCtMainWin,
     _rOrigPixbuf = _rPixbuf;
     _rZoomBasePixbuf = _rPixbuf;
 
-    _image.set(_rPixbuf);
+    _init_image();
+}
+
+void CtImage::_init_image()
+{
+    _update_image();
 #if GTKMM_MAJOR_VERSION >= 4
     _frame.set_child(_image);
 #else
     _frame.add(_image);
     show_all();
+    // The window can be on, or move to, a screen with another scale
+    auto f_onWindowScale = [this](){
+        if (_image.get_scale_factor() != _drawnWindowScale) _update_image();
+    };
+    _image.property_scale_factor().signal_changed().connect(f_onWindowScale);
+    _image.signal_map().connect(f_onWindowScale);
 #endif
+}
+
+/*static*/Glib::RefPtr<Gdk::Pixbuf> CtImage::get_pixbuf_for_screen(Glib::RefPtr<Gdk::Pixbuf> rFullPixbuf,
+                                                                   const int width,
+                                                                   const int height,
+                                                                   const int windowScale)
+{
+    if (not rFullPixbuf or windowScale <= 1 or width <= 0 or height <= 0 or
+        (rFullPixbuf->get_width() <= width and rFullPixbuf->get_height() <= height))
+    {
+        return Glib::RefPtr<Gdk::Pixbuf>{};
+    }
+    const int pixelsWidth = width * windowScale;
+    const int pixelsHeight = height * windowScale;
+    // At a scale of 133% a capture has 1.33 pixels for each unit, GTK draws 2, and the desktop resizes
+    // the window to 1.33: INTERP_TILES is what loses the least in the two steps
+    const bool isEnlarged = pixelsWidth > rFullPixbuf->get_width() or pixelsHeight > rFullPixbuf->get_height();
+    return rFullPixbuf->scale_simple(pixelsWidth, pixelsHeight, isEnlarged ? Gdk::INTERP_TILES : Gdk::INTERP_BILINEAR);
+}
+
+Glib::RefPtr<Gdk::Pixbuf> CtImage::get_export_pixbuf_full() const
+{
+    Glib::RefPtr<Gdk::Pixbuf> rShown = get_export_pixbuf();
+    if (not rShown or not _rOrigPixbuf or
+        (_rOrigPixbuf->get_width() <= rShown->get_width() and _rOrigPixbuf->get_height() <= rShown->get_height()))
+    {
+        return rShown;
+    }
+    const int maxWidth = 2 * rShown->get_width();
+    const int maxHeight = 2 * rShown->get_height();
+    if (_rOrigPixbuf->get_width() <= maxWidth and _rOrigPixbuf->get_height() <= maxHeight) {
+        return _rOrigPixbuf;
+    }
+    return _rOrigPixbuf->scale_simple(maxWidth, maxHeight, Gdk::INTERP_BILINEAR);
+}
+
+void CtImage::_update_image()
+{
+#if GTKMM_MAJOR_VERSION < 4
+    _drawnWindowScale = _image.get_scale_factor();
+    if (_rPixbuf) {
+        Glib::RefPtr<Gdk::Pixbuf> rScreenPixbuf = get_pixbuf_for_screen(
+            _rOrigPixbuf, _rPixbuf->get_width(), _rPixbuf->get_height(), _drawnWindowScale);
+        if (rScreenPixbuf) {
+            cairo_surface_t* pSurface = gdk_cairo_surface_create_from_pixbuf(rScreenPixbuf->gobj(), _drawnWindowScale, nullptr);
+            gtk_image_set_from_surface(_image.gobj(), pSurface);
+            cairo_surface_destroy(pSurface);
+            return;
+        }
+    }
+#endif
+    _image.set(_rPixbuf);
 }
 
 void CtImage::save(const fs::path& file_name, const Glib::ustring& type)
@@ -111,7 +162,7 @@ void CtImage::set_display_size(int w, int h)
     if (_rOrigPixbuf and (w != _rOrigPixbuf->get_width() or h != _rOrigPixbuf->get_height())) {
         _rZoomBasePixbuf = _rOrigPixbuf->scale_simple(w, h, Gdk::INTERP_BILINEAR);
         _rPixbuf = _rZoomBasePixbuf;
-        _image.set(_rPixbuf);
+        _update_image();
     }
 }
 
@@ -128,7 +179,7 @@ void CtImage::apply_zoom(double scaleFactor)
         const auto& source = _rOrigPixbuf ? _rOrigPixbuf : _rZoomBasePixbuf;
         _rPixbuf = source->scale_simple(w, h, Gdk::INTERP_BILINEAR);
     }
-    _image.set(_rPixbuf);
+    _update_image();
 }
 
 void CtImagePng::_setup_overlay()

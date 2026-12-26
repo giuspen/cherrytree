@@ -605,6 +605,9 @@ struct CtAnchMatch {
     int               anch_offs_start;
     int               anch_offs_end;
     CtAnchoredWidget* pAnchWidg;
+    // match in the target of a link in a rich table cell; anch_offs_start/end are then the text of the link
+    int               link_offs_start{-1};
+    int               link_offs_end{-1};
 };
 
 using CtAnchMatchList = std::vector<std::shared_ptr<CtAnchMatch>>;

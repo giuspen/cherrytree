@@ -37,6 +37,22 @@ Glib::ustring generate_tag(gint64 node_id, const Glib::ustring& anchor_name)
     return fmt::format("n.{}.{}", node_id, std::hash<std::string>{}(anchor_name.raw()));
 }
 
+// Draws the picture width x height big, whatever number of pixels it has
+void draw_pixbuf(const Cairo::RefPtr<Cairo::Context>& cr,
+                 const Glib::RefPtr<Gdk::Pixbuf>& rPixbuf,
+                 const double x,
+                 const double y,
+                 const double width,
+                 const double height)
+{
+    cr->save();
+    cr->translate(x, y);
+    cr->scale(width / rPixbuf->get_width(), height / rPixbuf->get_height());
+    Gdk::Cairo::set_source_pixbuf(cr, rPixbuf, 0, 0);
+    cr->paint();
+    cr->restore();
+}
+
 } // namespace (anonymous)
 
 CtExport2Pango::CtExport2Pango(CtMainWin* pCtMainWin)
@@ -928,19 +944,19 @@ void CtPrint::_on_draw_page_text(const Glib::RefPtr<Gtk::PrintContext>& context,
             else if (auto page_image = dynamic_cast<const CtPageImage*>(element.get())) {
                 auto scale = page_image->scale; // it also contains _page_dpi_scale
                 Glib::RefPtr<Gdk::Pixbuf> pPixbuf;
+                Glib::RefPtr<Gdk::Pixbuf> pSizePixbuf;
                 if (auto pLatexImage = dynamic_cast<const CtImageLatex*>(page_image->image)) {
                     pPixbuf = pLatexImage->get_image_for_print();
+                    pSizePixbuf = pPixbuf;
                     scale /= CtImageLatex::PrintZoom;
                 }
                 else {
-                    pPixbuf = page_image->image->get_export_pixbuf();;
+                    pPixbuf = page_image->image->get_export_pixbuf_full();
+                    pSizePixbuf = page_image->image->get_export_pixbuf();
                 }
-                double pixbuf_height = pPixbuf->get_height() * scale;
-                cairo_context->save();
-                cairo_context->scale(scale, scale);
-                Gdk::Cairo::set_source_pixbuf(cairo_context, pPixbuf, page_image->x / scale, (line.y - pixbuf_height) / scale);
-                cairo_context->paint();
-                cairo_context->restore();
+                const double image_width = pSizePixbuf->get_width() * scale;
+                const double image_height = pSizePixbuf->get_height() * scale;
+                draw_pixbuf(cairo_context, pPixbuf, page_image->x, line.y - image_height, image_width, image_height);
             }
             else if (auto page_canvas = dynamic_cast<const CtPageCanvas*>(element.get())) {
                 const double sc = page_canvas->scale;
@@ -2448,12 +2464,7 @@ void CtPrint::_draw_table_text(Cairo::RefPtr<Cairo::Context> cairo_context,
                             const double drawn_w = double(pos.width) / Pango::SCALE;
                             const double scale = pixbuf->get_width() > 0
                                 ? drawn_w / pixbuf->get_width() : _doc_scale;
-                            cairo_context->save();
-                            cairo_context->translate(img_x, img_y);
-                            cairo_context->scale(scale, scale);
-                            Gdk::Cairo::set_source_pixbuf(cairo_context, pixbuf, 0, 0);
-                            cairo_context->paint();
-                            cairo_context->restore();
+                            draw_pixbuf(cairo_context, pImg->get_export_pixbuf_full(), img_x, img_y, srcW * scale, srcH * scale);
                         }
                     }
                 }

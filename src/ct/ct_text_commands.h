@@ -165,6 +165,7 @@ private:
     void onTagRemoved(const Glib::RefPtr<Gtk::TextTag>& tag,
                       const Gtk::TextIter& start,
                       const Gtk::TextIter& end);
+    void shiftTagChanges(int offset, int numInserted, int numDeleted);
 
     // Start/stop signal capture
     void startSignalCapture(const Glib::RefPtr<Gtk::TextBuffer>& buffer);

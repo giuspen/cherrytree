@@ -233,9 +233,10 @@ std::string file_save_as_dialog(Gtk::Window* pParentWin, const CtFileSelectArgs&
 std::string folder_save_as_dialog(Gtk::Window* pParentWin, const CtFileSelectArgs& args);
 
 // Insert/Edit Image (non-modal; calls onAccept with the resulting pixbuf on OK)
+// onAccept gets the image in the size to show, and the full image with the same changes when there is one
 void image_handle_dialog(Gtk::Window& parent_win,
                          Glib::RefPtr<Gdk::Pixbuf> rOriginalPixbuf,
-                         std::function<void(Glib::RefPtr<Gdk::Pixbuf>)> onAccept,
+                         std::function<void(Glib::RefPtr<Gdk::Pixbuf>, Glib::RefPtr<Gdk::Pixbuf>)> onAccept,
                          Glib::RefPtr<Gdk::Pixbuf> rHighResPixbuf = {},
                          const Glib::ustring& timestampFormat = "",
                          gint64 tsCreation = 0,

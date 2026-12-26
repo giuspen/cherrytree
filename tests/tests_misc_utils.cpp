@@ -57,6 +57,53 @@ TEST(MiscUtilsGroup, latex_file_io_bypass_filter)
         "\\documentclass{article}\\begin{document}$a^2+b^2=c^2$\\end{document}"));
 }
 
+TEST(MiscUtilsGroup, screen_capture_scale_gnome)
+{
+    struct Monitor { std::string name; int width; int height; double scale; };
+    // the answer of GNOME, with another mode before the one in use
+    auto f_scale = [](const std::vector<Monitor>& monitors, const int layoutMode, const double gtkScale,
+                      const std::string& x11Monitor = "", const Gdk::Rectangle& x11Size = Gdk::Rectangle{}) {
+        std::string physical, logical;
+        for (const Monitor& m : monitors) {
+            const std::string names = "('" + m.name + "', 'AAA', 'model', '0x0')";
+            const std::string scale = std::to_string(m.scale);
+            if (not physical.empty()) { physical += ", "; logical += ", "; }
+            physical += "(" + names + ", [('small', 800, 600, 60.0, 1.0, [1.0], {}), ('used', " + std::to_string(m.width) + ", " +
+                std::to_string(m.height) + ", 60.0, " + scale + ", [1.0, 2.0], {'is-current': <true>})], {'is-builtin': <true>})";
+            logical += "(0, 0, " + scale + ", 0, true, [" + names + "], {})";
+        }
+        const std::string text = "(1, [" + physical + "], [" + logical + "], {'layout-mode': <uint32 " + std::to_string(layoutMode) + ">})";
+        g_autoptr(GError) pError{nullptr};
+        g_autoptr(GVariant) pState = g_variant_parse(G_VARIANT_TYPE("(ua((ssss)a(siiddada{sv})a{sv})a(iiduba(ssss)a{sv})a{sv})"),
+                                                     text.c_str(), nullptr, nullptr, &pError);
+        if (not pState) {
+            ADD_FAILURE() << pError->message;
+            return 0.;
+        }
+        return CtMiscUtil::get_screen_capture_scale_gnome(pState, gtkScale, x11Monitor, x11Size);
+    };
+    const std::vector<Monitor> laptop{{"eDP-1", 2560, 1600, 4./3.}};
+    const std::vector<Monitor> two{{"eDP-1", 2560, 1600, 4./3.}, {"DP-1", 1920, 1080, 1.}};
+    const double near{0.001};
+    // on Wayland
+    EXPECT_NEAR(4./3., f_scale(laptop, 1, 2.), near);
+    EXPECT_NEAR(1., f_scale({{"DP-3", 1920, 1200, 1.}}, 1, 1.), near);
+    EXPECT_NEAR(2., f_scale({{"eDP-1", 2560, 1600, 2.}}, 1, 2.), near);
+    EXPECT_NEAR(4./3., f_scale(two, 1, 1.), near);
+    // layout in pixels of the hardware
+    EXPECT_EQ(2., f_scale({{"eDP-1", 2560, 1600, 2.}}, 2, 2.));
+    // through X11, with 2 pixels or 1 pixel for each unit, and with the monitor turned
+    EXPECT_NEAR(4./3., f_scale(laptop, 1, 2., "eDP-1", {0, 0, 1920, 1200}), near);
+    EXPECT_NEAR(4./3., f_scale(laptop, 1, 1., "eDP-1", {0, 0, 1200, 1920}), near);
+    EXPECT_NEAR(4./3., f_scale(two, 1, 1., "DP-1", {1920, 0, 1920, 1080}), near);
+    // GTK units twice as big as those of the desktop
+    EXPECT_NEAR(8./3., f_scale(laptop, 1, 2., "eDP-1", {0, 0, 960, 600}), near);
+    // not known
+    EXPECT_EQ(2., f_scale({}, 1, 2.));
+    EXPECT_EQ(2., f_scale(laptop, 1, 2., "HDMI-1", {0, 0, 1920, 1200}));
+    EXPECT_EQ(2., f_scale(laptop, 1, 2., "eDP-1"));
+}
+
 TEST(MiscUtilsGroup, latex_error_from_log)
 {
     ASSERT_EQ("LaTeX Error: File `mhchem.sty' not found. (l.3 \\begin)", CtImageLatex::getErrorFromLog(

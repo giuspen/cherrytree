@@ -216,6 +216,7 @@ public:
     bool          no_gui()           { return _no_gui; }
     int&          cursor_key_press() { return _cursorKeyPress; }
     int&          hovering_link_iter_offset() { return _hovering_link_iter_offset; }
+    void          place_cursor_on_hovering_link(Glib::RefPtr<Gtk::TextBuffer> pTextBuffer);
     void          tree_clear_expanded_nodes() { _treeExpandedNodeIds.clear(); }
 
 public:

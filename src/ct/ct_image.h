@@ -54,7 +54,7 @@ public:
     void save(const fs::path& file_name, const Glib::ustring& type);
     Glib::RefPtr<Gdk::Pixbuf> get_pixbuf() const { return _rPixbuf; }
     Glib::RefPtr<Gdk::Pixbuf> get_orig_pixbuf() const { return _rOrigPixbuf; }
-    virtual void set_orig_pixbuf(Glib::RefPtr<Gdk::Pixbuf> pixbuf) { _rOrigPixbuf = pixbuf; }
+    virtual void set_orig_pixbuf(Glib::RefPtr<Gdk::Pixbuf> pixbuf) { _rOrigPixbuf = pixbuf; _update_image(); }
     Glib::RefPtr<Gdk::Pixbuf> get_zoom_base_pixbuf() const { return _rZoomBasePixbuf; }
     // The pixbuf an export should use: the display size before text zoom, so a
     // PDF or HTML never depends on the zoom level in force when it was made.
@@ -62,11 +62,29 @@ public:
     Glib::RefPtr<Gdk::Pixbuf> get_export_pixbuf() const {
         return _rZoomBasePixbuf ? _rZoomBasePixbuf : _rPixbuf;
     }
+    // The same picture with more pixels when the full image has them, to draw in the size of
+    // get_export_pixbuf(). At most 2 pixels for each unit, enough for a capture of a screen at 200%:
+    // a large photo shown small does not make the exported file huge.
+    Glib::RefPtr<Gdk::Pixbuf> get_export_pixbuf_full() const;
     void set_display_size(int w, int h);
     void apply_zoom(double scaleFactor);
 
+    // The picture to draw on a screen with windowScale pixels for each unit, for an image shown
+    // width x height units big: from the full image when that has more pixels than units.
+    // Empty when the picture of the shown size is as good
+    static Glib::RefPtr<Gdk::Pixbuf> get_pixbuf_for_screen(Glib::RefPtr<Gdk::Pixbuf> rFullPixbuf,
+                                                           const int width,
+                                                           const int height,
+                                                           const int windowScale);
+
+private:
+    void _init_image();
+
 protected:
+    void _update_image();
+
     Gtk::Image _image;
+    int _drawnWindowScale{0};
     Glib::RefPtr<Gdk::Pixbuf> _rPixbuf;
     Glib::RefPtr<Gdk::Pixbuf> _rOrigPixbuf;
     Glib::RefPtr<Gdk::Pixbuf> _rZoomBasePixbuf; // display size before text zoom (may differ from orig after manual resize)

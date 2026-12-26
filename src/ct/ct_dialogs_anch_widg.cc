@@ -278,7 +278,7 @@ private:
 
 void CtDialogs::image_handle_dialog(Gtk::Window& parent_win,
                                     Glib::RefPtr<Gdk::Pixbuf> rOriginalPixbuf,
-                                    std::function<void(Glib::RefPtr<Gdk::Pixbuf>)> onAccept,
+                                    std::function<void(Glib::RefPtr<Gdk::Pixbuf>, Glib::RefPtr<Gdk::Pixbuf>)> onAccept,
                                     Glib::RefPtr<Gdk::Pixbuf> rHighResPixbuf,
                                     const Glib::ustring& timestampFormat,
                                     gint64 tsCreation,
@@ -289,7 +289,7 @@ void CtDialogs::image_handle_dialog(Gtk::Window& parent_win,
         if (auto* pCtMainWin = dynamic_cast<CtMainWin*>(&parent_win)) {
             if (pCtMainWin->no_gui()) {
                 if (onAccept) onAccept(rHighResPixbuf->scale_simple(
-                    rOriginalPixbuf->get_width(), rOriginalPixbuf->get_height(), Gdk::INTERP_BILINEAR));
+                    rOriginalPixbuf->get_width(), rOriginalPixbuf->get_height(), Gdk::INTERP_BILINEAR), rHighResPixbuf);
                 return;
             }
         }
@@ -484,6 +484,7 @@ void CtDialogs::image_handle_dialog(Gtk::Window& parent_win,
     };
     pBtnRotCW->signal_clicked().connect([s, image_load_into_dialog](){
         s->rOriginalPixbuf = s->rOriginalPixbuf->rotate_simple(Gdk::PixbufRotation::PIXBUF_ROTATE_CLOCKWISE);
+        if (s->rHighResPixbuf) s->rHighResPixbuf = s->rHighResPixbuf->rotate_simple(Gdk::PixbufRotation::PIXBUF_ROTATE_CLOCKWISE);
         s->image_w_h_ration = 1. / s->image_w_h_ration;
         std::swap(s->width, s->height);
         std::swap(s->orig_width, s->orig_height);
@@ -491,6 +492,7 @@ void CtDialogs::image_handle_dialog(Gtk::Window& parent_win,
     });
     pBtnRotCCW->signal_clicked().connect([s, image_load_into_dialog](){
         s->rOriginalPixbuf = s->rOriginalPixbuf->rotate_simple(Gdk::PixbufRotation::PIXBUF_ROTATE_COUNTERCLOCKWISE);
+        if (s->rHighResPixbuf) s->rHighResPixbuf = s->rHighResPixbuf->rotate_simple(Gdk::PixbufRotation::PIXBUF_ROTATE_COUNTERCLOCKWISE);
         s->image_w_h_ration = 1. / s->image_w_h_ration;
         std::swap(s->width, s->height);
         std::swap(s->orig_width, s->orig_height);
@@ -498,6 +500,7 @@ void CtDialogs::image_handle_dialog(Gtk::Window& parent_win,
     });
     pBtnFlipH->signal_clicked().connect([s, image_load_into_dialog](){
         s->rOriginalPixbuf = s->rOriginalPixbuf->flip(true);
+        if (s->rHighResPixbuf) s->rHighResPixbuf = s->rHighResPixbuf->flip(true);
         image_load_into_dialog();
     });
     pBtnCrop->signal_clicked().connect([pDialog](){
@@ -505,6 +508,7 @@ void CtDialogs::image_handle_dialog(Gtk::Window& parent_win,
     });
     pBtnFlipV->signal_clicked().connect([s, image_load_into_dialog](){
         s->rOriginalPixbuf = s->rOriginalPixbuf->flip(false);
+        if (s->rHighResPixbuf) s->rHighResPixbuf = s->rHighResPixbuf->flip(false);
         image_load_into_dialog();
     });
     s->pSpinW->signal_value_changed().connect([s, image_load_into_dialog](){
@@ -590,7 +594,7 @@ void CtDialogs::image_handle_dialog(Gtk::Window& parent_win,
             s->pCropImage->get_crop(s->width, s->height, &x, &y, &w, &h);
             const bool noCrop = (x < 0.5 && y < 0.5 && std::abs(w - s->width) < 0.5 && std::abs(h - s->height) < 0.5);
             if (s->rHighResPixbuf && noCrop) {
-                onAccept(s->rHighResPixbuf->scale_simple(s->width, s->height, Gdk::INTERP_BILINEAR));
+                onAccept(s->rHighResPixbuf->scale_simple(s->width, s->height, Gdk::INTERP_BILINEAR), s->rHighResPixbuf);
             } else {
                 Glib::RefPtr<Gdk::Pixbuf> rPixbuf = Gdk::Pixbuf::create(
                     s->rOriginalPixbuf->get_colorspace(),
@@ -602,7 +606,20 @@ void CtDialogs::image_handle_dialog(Gtk::Window& parent_win,
                     (double)s->width / s->rOriginalPixbuf->get_width(),
                     (double)s->height / s->rOriginalPixbuf->get_height(),
                     Gdk::INTERP_BILINEAR);
-                onAccept(rPixbuf);
+                Glib::RefPtr<Gdk::Pixbuf> rFullPixbuf;
+                if (s->rHighResPixbuf) {
+                    // the same area of the full image
+                    const int fullWidth = s->rHighResPixbuf->get_width();
+                    const int fullHeight = s->rHighResPixbuf->get_height();
+                    const double scaleX = (double)fullWidth / s->width;
+                    const double scaleY = (double)fullHeight / s->height;
+                    const int fullX = std::clamp((int)std::round(x * scaleX), 0, fullWidth - 1);
+                    const int fullY = std::clamp((int)std::round(y * scaleY), 0, fullHeight - 1);
+                    const int fullW = std::clamp((int)std::round(w * scaleX), 1, fullWidth - fullX);
+                    const int fullH = std::clamp((int)std::round(h * scaleY), 1, fullHeight - fullY);
+                    rFullPixbuf = Gdk::Pixbuf::create_subpixbuf(s->rHighResPixbuf, fullX, fullY, fullW, fullH)->copy();
+                }
+                onAccept(rPixbuf, rFullPixbuf);
             }
         }
         pDialog->hide();
@@ -1640,7 +1657,7 @@ Glib::ustring CtDialogs::latex_handle_dialog(CtMainWin* pCtMainWin,
 
 void CtDialogs::image_handle_dialog(Gtk::Window& parent_win,
                                     Glib::RefPtr<Gdk::Pixbuf> rOriginalPixbuf,
-                                    std::function<void(Glib::RefPtr<Gdk::Pixbuf>)> onAccept,
+                                    std::function<void(Glib::RefPtr<Gdk::Pixbuf>, Glib::RefPtr<Gdk::Pixbuf>)> onAccept,
                                     Glib::RefPtr<Gdk::Pixbuf> rHighResPixbuf,
                                     const Glib::ustring& timestampFormat,
                                     gint64 tsCreation,
@@ -1650,7 +1667,7 @@ void CtDialogs::image_handle_dialog(Gtk::Window& parent_win,
     (void)parent_win; (void)rHighResPixbuf;
     (void)timestampFormat; (void)tsCreation; (void)tsLastSave;
     (void)pImagePng;
-    if (onAccept) onAccept(rOriginalPixbuf);
+    if (onAccept) onAccept(rOriginalPixbuf, {});
 }
 
 bool CtDialogs::codeboxhandle_dialog(CtMainWin* pCtMainWin,

@@ -360,7 +360,16 @@ void CtTableCommon::on_cell_populate_popup(Gtk::Menu* menu)
     const bool first_col = 0 == colIdx;
     const bool last_row = get_num_rows()-1 == rowIdx;
     const bool last_col = get_num_rows() and get_num_columns()-1 == colIdx;
-    _pCtMainWin->get_ct_menu().build_popup_menu_table_cell(menu, first_row, first_col, last_row, last_col);
+    bool on_link{false};
+    const int linkOffset = _pCtMainWin->hovering_link_iter_offset();
+    if (auto pTableRich = dynamic_cast<CtTableRich*>(this); pTableRich and linkOffset >= 0) {
+        auto pCellBuffer = pTableRich->get_buffer(rowIdx, colIdx);
+        for (const auto& tag : pCellBuffer->get_iter_at_offset(linkOffset).get_tags()) {
+            if (str::startswith(tag->property_name().get_value(), CtConst::TAG_LINK_PREFIX)) on_link = true;
+        }
+        if (on_link) _pCtMainWin->place_cursor_on_hovering_link(pCellBuffer);
+    }
+    _pCtMainWin->get_ct_menu().build_popup_menu_table_cell(menu, first_row, first_col, last_row, last_col, on_link);
 }
 
 bool CtTableCommon::on_cell_key_press_event(GdkEventKey* event)
@@ -1405,9 +1414,13 @@ CtCellContent CtRichCell::extractContent() const
         return result;
     }
 
-    // Build offset→widget lookup from the tracked list.
+    // Build offset→widget lookup from the tracked list. The offset comes from the anchor:
+    // the one in the widget is old when the text before it changed.
     std::map<int, CtAnchoredWidget*> widgetByOffset;
     for (auto* w : _embeddedWidgets) {
+        auto rAnchor = w->getTextChildAnchor();
+        if (!rAnchor || rAnchor->get_deleted()) continue;
+        w->updateOffset(_rTextBuffer->get_iter_at_child_anchor(rAnchor).get_offset());
         widgetByOffset[w->getOffset()] = w;
     }
 

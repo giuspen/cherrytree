@@ -1114,9 +1114,11 @@ void CtMenu::build_popup_menu_table_cell(Gtk::Menu* pMenu,
                                          const bool /*first_row*/,
                                          const bool /*first_col*/,
                                          const bool /*last_row*/,
-                                         const bool /*last_col*/)
+                                         const bool /*last_col*/,
+                                         const bool on_link)
 {
     for (auto child : pMenu->get_children()) pMenu->remove(*child);
+    if (on_link) build_popup_menu(pMenu, POPUP_MENU_TYPE::Link);
     build_popup_menu(pMenu, POPUP_MENU_TYPE::TableCell);
 }
 

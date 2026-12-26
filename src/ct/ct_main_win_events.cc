@@ -468,6 +468,22 @@ bool CtMainWin::_on_treeview_scroll_event(GdkEventScroll* event)
 }
 #endif /* GTKMM_MAJOR_VERSION < 4 */
 
+// Place the cursor on the link under the mouse, unless the link is in the selected text
+void CtMainWin::place_cursor_on_hovering_link(Glib::RefPtr<Gtk::TextBuffer> pTextBuffer)
+{
+    const int linkOffset = hovering_link_iter_offset();
+    Gtk::TextIter target_iter = pTextBuffer->get_iter_at_offset(linkOffset);
+    if (not target_iter) return;
+    Gtk::TextIter iter_sel_start, iter_sel_end;
+    if (pTextBuffer->get_selection_bounds(iter_sel_start, iter_sel_end) and
+        linkOffset >= iter_sel_start.get_offset() and
+        linkOffset <= iter_sel_end.get_offset())
+    {
+        return;
+    }
+    pTextBuffer->place_cursor(target_iter);
+}
+
 // Extend the Default Right-Click Menu
 #if GTKMM_MAJOR_VERSION < 4
 void CtMainWin::_on_textview_populate_popup(Gtk::Menu* menu)
@@ -483,20 +499,7 @@ void CtMainWin::_on_textview_populate_popup(Gtk::Menu* menu)
         }
 
         if (hovering_link_iter_offset() >= 0) {
-            Gtk::TextIter target_iter = curr_buffer()->get_iter_at_offset(hovering_link_iter_offset());
-            if (target_iter) {
-                bool do_set_cursor = true;
-                if (curr_buffer()->get_has_selection()) {
-                    Gtk::TextIter iter_sel_start, iter_sel_end;
-                    curr_buffer()->get_selection_bounds(iter_sel_start, iter_sel_end);
-                    if (hovering_link_iter_offset() >= iter_sel_start.get_offset()
-                        and hovering_link_iter_offset() <= iter_sel_end.get_offset())
-                    {
-                        do_set_cursor = false;
-                    }
-                }
-                if (do_set_cursor) curr_buffer()->place_cursor(target_iter);
-            }
+            place_cursor_on_hovering_link(curr_buffer());
             for (auto iter : menu->get_children()) menu->remove(*iter);
             get_ct_menu().build_popup_menu(menu, CtMenu::POPUP_MENU_TYPE::Link);
         }
@@ -524,6 +527,11 @@ bool CtMainWin::_on_textview_motion_notify_event(GdkEventMotion* event)
     CtTreeIter ctTreeIter = curr_tree_iter();
     if (ctTreeIter.get_node_is_code()) {
         textView.get_window(Gtk::TEXT_WINDOW_TEXT)->set_cursor(Gdk::Cursor::create(textView.get_display(), Gdk::XTERM));
+        return false;
+    }
+    auto textWindow = textView.get_window(Gtk::TEXT_WINDOW_TEXT);
+    if (not textWindow or event->window != textWindow->gobj()) {
+        // over an object of the page, for example the cell of a table, that handles its own links
         return false;
     }
     int x, y;

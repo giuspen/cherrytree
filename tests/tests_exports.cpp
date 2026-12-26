@@ -23,6 +23,8 @@
 
 #include "ct_app.h"
 #include "ct_misc_utils.h"
+#include <regex>
+#include <set>
 #include "tests_common.h"
 
 class TestCtApp : public CtApp
@@ -369,4 +371,77 @@ TEST(RichTableExportTests, PdfFileIsCreatedAndNonEmpty)
     ASSERT_GE(pdfContent.size(), 4u);
     ASSERT_EQ("%PDF", pdfContent.substr(0, 4));
     ASSERT_TRUE(fs::remove(pdfFilepath));
+}
+
+// ─── Images with more pixels than the size they are shown in, such as screen captures ───
+
+namespace {
+
+struct ShownImage { int width; int height; int shownWidth; int shownHeight; };
+
+std::string encodedImage(const ShownImage& image, const int charOffset)
+{
+    auto rPixbuf = Gdk::Pixbuf::create(Gdk::COLORSPACE_RGB, false, 8, image.width, image.height);
+    rPixbuf->fill(0x3465A4FF);
+    g_autofree gchar* pBuffer{nullptr};
+    gsize bufferSize{0};
+    rPixbuf->save_to_buffer(pBuffer, bufferSize, "png");
+    return "<encoded_png char_offset=\"" + std::to_string(charOffset) + "\" justification=\"left\" link=\"\" display_width=\"" +
+        std::to_string(image.shownWidth) + "\" display_height=\"" + std::to_string(image.shownHeight) + "\">" +
+        Glib::Base64::encode(std::string(pBuffer, bufferSize)) + "</encoded_png>";
+}
+
+// A capture in the page, a large photo shown small in the page, an image with its own size, and a capture in a cell
+void exportShownImages(const std::string& exportSwitch, const std::function<void(const fs::path&)>& f_check)
+{
+    TestCtApp testCtApp{};
+    const fs::path tmpDirpath = testCtApp.getCtTmp()->getHiddenDirPath("UT");
+    const fs::path docPath = tmpDirpath / "shown.ctd";
+    const std::string xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<cherrytree>"
+        "<node name=\"shown\" prog_lang=\"custom-colors\" tags=\"\" readonly=\"0\" unique_id=\"1\">"
+        "<rich_text>abcd</rich_text>" +
+        encodedImage({160, 80, 120, 60}, 1) + encodedImage({500, 400, 50, 40}, 2) + encodedImage({30, 20, 30, 20}, 3) +
+        "<table char_offset=\"4\" justification=\"left\" col_min=\"80\" col_max=\"80\" col_widths=\"200\" is_rich=\"1\">"
+        "<row><cell>" + encodedImage({140, 70, 105, 53}, 0) + "</cell></row></table></node></cherrytree>";
+    Glib::file_set_contents(docPath.string(), xml);
+    const std::vector<std::string> vec_args{"cherrytree", docPath.string(), exportSwitch, tmpDirpath.string()};
+    testCtApp.register_args(&vec_args);
+    gchar** pp_args = CtStrUtil::vector_to_array(vec_args);
+    testCtApp.run(vec_args.size(), pp_args);
+    g_strfreev(pp_args);
+    f_check(tmpDirpath);
+}
+
+} // namespace
+
+TEST(ShownImagesExportTests, Html)
+{
+    exportShownImages("--export_to_html_dir", [](const fs::path& dirpath) {
+        const std::string html = Glib::file_get_contents((dirpath / "shown.ctd_HTML" / "shown_1.html").string());
+        const std::vector<std::pair<std::string, std::string>> expected{ // attributes, size of the file
+            {" width=\"120\" height=\"60\"", "160x80"},
+            {" width=\"50\" height=\"40\"",  "100x80"}, // twice the size it is shown in
+            {"",                             "30x20"},
+            {" width=\"105\" height=\"53\"", "140x70"}};
+        for (size_t i = 0; i < expected.size(); ++i) {
+            const std::string name = "images/1-" + std::to_string(i + 1) + ".png";
+            const std::string tag = "<img src=\"" + name + "\" alt=\"" + name + "\"" + expected[i].first + " />";
+            EXPECT_NE(std::string::npos, html.find(tag)) << tag;
+            auto rPixbuf = Gdk::Pixbuf::create_from_file((dirpath / "shown.ctd_HTML" / "images" / ("1-" + std::to_string(i + 1) + ".png")).string());
+            EXPECT_EQ(expected[i].second, std::to_string(rPixbuf->get_width()) + "x" + std::to_string(rPixbuf->get_height()));
+        }
+    });
+}
+
+TEST(ShownImagesExportTests, Pdf)
+{
+    exportShownImages("--export_to_pdf_dir", [](const fs::path& dirpath) {
+        const std::string pdf = Glib::file_get_contents((dirpath / "shown.ctd.pdf").string());
+        std::multiset<std::string> sizes;
+        const std::regex image{"/Subtype /Image\\s+/Width (\\d+)\\s+/Height (\\d+)"};
+        for (std::sregex_iterator it{pdf.begin(), pdf.end(), image}, end; it != end; ++it) {
+            sizes.insert((*it)[1].str() + "x" + (*it)[2].str());
+        }
+        EXPECT_EQ((std::multiset<std::string>{"160x80", "100x80", "30x20", "140x70"}), sizes);
+    });
 }

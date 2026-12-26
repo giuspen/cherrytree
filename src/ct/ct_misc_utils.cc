@@ -259,6 +259,113 @@ Gtk::IconSize CtMiscUtil::getIconSizeScaled(int size, const double scale)
 }
 #endif /* GTKMM_MAJOR_VERSION < 4 && !defined(GTKMM_DISABLE_DEPRECATED) */
 
+double CtMiscUtil::get_screen_capture_scale_gnome(GVariant* pState,
+                                                  const double gtkScale,
+                                                  const std::string& x11Monitor/*= ""*/,
+                                                  const Gdk::Rectangle& x11Size/*= Gdk::Rectangle{}*/)
+{
+    g_autoptr(GVariant) pMonitors = g_variant_get_child_value(pState, 1);
+    g_autoptr(GVariant) pLogicalMonitors = g_variant_get_child_value(pState, 2);
+    g_autoptr(GVariant) pProperties = g_variant_get_child_value(pState, 3);
+
+    // 2: the desktop is laid out in pixels of the hardware, and the scale of GTK is the real one
+    guint32 layoutMode{0};
+    if (g_variant_lookup(pProperties, "layout-mode", "u", &layoutMode) and 2u == layoutMode) {
+        return gtkScale;
+    }
+
+    // Captures have the biggest scale of all monitors
+    double captureScale{0.};
+    double x11MonitorScale{0.};
+    const gsize numLogicalMonitors = g_variant_n_children(pLogicalMonitors);
+    for (gsize i = 0; i < numLogicalMonitors; ++i) {
+        g_autoptr(GVariant) pLogicalMonitor = g_variant_get_child_value(pLogicalMonitors, i);
+        double scale{0.};
+        g_variant_get_child(pLogicalMonitor, 2, "d", &scale);
+        captureScale = std::max(captureScale, scale);
+        g_autoptr(GVariant) pNames = g_variant_get_child_value(pLogicalMonitor, 5);
+        const gsize numNames = g_variant_n_children(pNames);
+        for (gsize j = 0; j < numNames; ++j) {
+            const char* pName{nullptr};
+            g_variant_get_child(pNames, j, "(&s&s&s&s)", &pName, nullptr, nullptr, nullptr);
+            if (x11Monitor == pName) x11MonitorScale = scale;
+        }
+    }
+    if (captureScale <= 0.) {
+        return gtkScale;
+    }
+    if (x11Monitor.empty()) {
+        return captureScale;
+    }
+
+    // Through X11 a unit of GTK can differ from a unit of the desktop. Width and height are used
+    // together, because they are the other way round when the monitor is turned
+    const gsize numMonitors = g_variant_n_children(pMonitors);
+    for (gsize i = 0; i < numMonitors; ++i) {
+        g_autoptr(GVariant) pMonitor = g_variant_get_child_value(pMonitors, i);
+        g_autoptr(GVariant) pNames = g_variant_get_child_value(pMonitor, 0);
+        const char* pName{nullptr};
+        g_variant_get_child(pNames, 0, "&s", &pName);
+        if (x11Monitor != pName) continue;
+        g_autoptr(GVariant) pModes = g_variant_get_child_value(pMonitor, 1);
+        const gsize numModes = g_variant_n_children(pModes);
+        for (gsize j = 0; j < numModes; ++j) {
+            g_autoptr(GVariant) pMode = g_variant_get_child_value(pModes, j);
+            g_autoptr(GVariant) pModeProperties = g_variant_get_child_value(pMode, 6);
+            gboolean isCurrent{false};
+            if (not g_variant_lookup(pModeProperties, "is-current", "b", &isCurrent) or not isCurrent) continue;
+            gint32 width{0}, height{0};
+            g_variant_get_child(pMode, 1, "i", &width);
+            g_variant_get_child(pMode, 2, "i", &height);
+            const double gtkUnits = x11Size.get_width() + x11Size.get_height();
+            if (gtkUnits <= 0. or width + height <= 0 or x11MonitorScale <= 0.) return gtkScale;
+            const double desktopUnits = (width + height) / x11MonitorScale;
+            return captureScale * desktopUnits / gtkUnits;
+        }
+    }
+    return gtkScale;
+}
+
+double CtMiscUtil::get_screen_capture_scale(Gtk::Widget& widget)
+{
+    const double gtkScale = widget.get_scale_factor();
+    const char* pWaylandDisplay = g_getenv("WAYLAND_DISPLAY");
+    if (not pWaylandDisplay or not *pWaylandDisplay) {
+        return gtkScale;
+    }
+    Glib::RefPtr<Gdk::Display> rDisplay = widget.get_display();
+    std::string x11Monitor;
+    Gdk::Rectangle x11Size;
+    if (0 != g_strcmp0(G_OBJECT_TYPE_NAME(rDisplay->gobj()), "GdkWaylandDisplay")) {
+        Glib::RefPtr<Gdk::Window> rWindow = widget.get_window();
+        GdkMonitor* pMonitor = rWindow ? gdk_display_get_monitor_at_window(rDisplay->gobj(), rWindow->gobj()) : nullptr;
+        const char* pModel = pMonitor ? gdk_monitor_get_model(pMonitor) : nullptr;
+        if (not pModel or not *pModel) {
+            return gtkScale;
+        }
+        x11Monitor = pModel;
+        gdk_monitor_get_geometry(pMonitor, x11Size.gobj());
+    }
+    g_autoptr(GDBusConnection) pConnection = g_bus_get_sync(G_BUS_TYPE_SESSION, nullptr, nullptr);
+    if (not pConnection) {
+        return gtkScale;
+    }
+    // Without an answer the desktop is not GNOME
+    g_autoptr(GVariant) pState = g_dbus_connection_call_sync(
+        pConnection,
+        "org.gnome.Mutter.DisplayConfig",
+        "/org/gnome/Mutter/DisplayConfig",
+        "org.gnome.Mutter.DisplayConfig",
+        "GetCurrentState",
+        nullptr,
+        G_VARIANT_TYPE("(ua((ssss)a(siiddada{sv})a{sv})a(iiduba(ssss)a{sv})a{sv})"),
+        G_DBUS_CALL_FLAGS_NO_AUTO_START,
+        1000/*ms*/,
+        nullptr,
+        nullptr);
+    return pState ? get_screen_capture_scale_gnome(pState, gtkScale, x11Monitor, x11Size) : gtkScale;
+}
+
 void CtMiscUtil::set_widget_margins(Gtk::Widget& widget, int top, int bottom, int left, int right)
 {
     if (top >= 0) widget.set_margin_top(top);

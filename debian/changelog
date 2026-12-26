@@ -15,6 +15,23 @@ cherrytree-docmodel (1.7.4+docmodel24-1) plucky; urgency=low
   * Windows: the toolbar icons follow the scale of the screen
   * Lightweight tables: the lines between the cells were almost white, and
     the last row was cut
+  * Rich tables: the right-click menu of a link in a cell has the link
+    entries (edit, cut, copy, dismiss, delete). The menu entries of anchors,
+    files, formulas and images in a cell change that object, with undo
+  * Rich tables: a file opened from a cell keeps its changes; an object was
+    lost after changing the text before it in the cell
+  * Rich tables: a web address or a node name typed in a cell becomes a link
+    in the cell; the link went to the page, after asking for a name
+  * Find and replace: the targets of the links in rich table cells are found
+    and replaced; a link of another node was changed in the open page
+  * Undoing text typed after a new link in the page turned the link into
+    plain text
+  * The lists of the undo and redo buttons closed at once on Wayland
+  * Screen captures pasted on GNOME with Wayland were too small when the
+    scale of the screen was not a whole number, for example 133%
+  * Pasted screen captures were blurry on screens with a scale: they keep
+    all their pixels now, in PDF and HTML exports too. Rotate, flip and
+    crop change the full image too
   * An export from the command line waited for ever when it could not write
     the file; the PDF and single text file exports now create the folder
   * Protected areas:
@@ -41,6 +58,8 @@ cherrytree-docmodel (1.7.4+docmodel24-1) plucky; urgency=low
     check for a newer version are those of DocModel; the About window
     credits the authors of both programs
   * Build with libxml++ 5; tests on Ubuntu 26.04, Windows and macOS
+  * Tests: they no longer use the settings of the user, that made two of
+    them fail
 
  -- Giuseppe Penone <giuspen@gmail.com>  Thu, 24 Dec 2026 21:06:07 +0000
 

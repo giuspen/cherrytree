@@ -349,6 +349,7 @@ void CtTextEditSession::onTagApplied(const Glib::RefPtr<Gtk::TextTag>& tag,
     const Glib::ustring tagNameU = tag->property_name();
     const std::string tagName = std::string(tagNameU);
     if (tagName.empty() || !isUserFormattingTag(tagName)) return;
+    if (_active && _suppressCapture) return;
     _pendingTagChanges.push_back({tagName, start.get_offset(), end.get_offset(), true});
 }
 
@@ -359,13 +360,29 @@ void CtTextEditSession::onTagRemoved(const Glib::RefPtr<Gtk::TextTag>& tag,
     const Glib::ustring tagNameU = tag->property_name();
     const std::string tagName = std::string(tagNameU);
     if (tagName.empty() || !isUserFormattingTag(tagName)) return;
+    if (_active && _suppressCapture) return;
     _pendingTagChanges.push_back({tagName, start.get_offset(), end.get_offset(), false});
+}
+
+// The tag changes are used at the end of the session: keep their positions right when the text changes
+void CtTextEditSession::shiftTagChanges(int offset, int numInserted, int numDeleted)
+{
+    auto afterDelete = [&](int pos) {
+        return pos <= offset ? pos : std::max(offset, pos - numDeleted);
+    };
+    for (auto& ch : _pendingTagChanges) {
+        ch.start = afterDelete(ch.start);
+        ch.end = afterDelete(ch.end);
+        if (offset <= ch.start) ch.start += numInserted;
+        if (offset < ch.end) ch.end += numInserted;
+    }
 }
 
 std::vector<CtTextEditSession::TagChange> CtTextEditSession::drainAndCoalesceTagChanges()
 {
     std::vector<TagChange> result;
     for (const auto& ch : _pendingTagChanges) {
+        if (ch.end <= ch.start) continue; // the text is not there any more
         if (!result.empty()
                 && result.back().tagName == ch.tagName
                 && result.back().isApply == ch.isApply
@@ -409,6 +426,7 @@ void CtTextEditSession::onBufferInsert(const Gtk::TextBuffer::iterator& pos,
     // This is the offset we need for undo
     int offset = pos.get_offset();
     auto attrs = attributesForInsertAt(pos);
+    shiftTagChanges(offset, static_cast<int>(text.length()), 0);
 
     // Helper to check if text is a special character that should be a separate command
     auto isSpecialChar = [](const Glib::ustring& txt) {
@@ -462,6 +480,7 @@ void CtTextEditSession::onBufferErase(const Gtk::TextBuffer::iterator& start,
 
     int startOffset = start.get_offset();
     int length = end.get_offset() - startOffset;
+    shiftTagChanges(startOffset, 0, length);
 
     // Create DeleteRangeCommand (constructor captures deleted content from model via extractRange)
     auto deleteCmd = std::make_unique<DeleteRangeCommand>(_docModel, _nodeId, startOffset, length);

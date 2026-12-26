@@ -30,6 +30,7 @@
 #include "ct_table.h"
 #include "ct_types.h"
 #include "ct_filesystem.h"
+#include <functional>
 #include <optional>
 
 class CtMainWin;
@@ -48,6 +49,7 @@ public:
         _find_init();
         _validate_enable_spell_check();
     }
+    ~CtActions() { _embfiles_timeout_connection.disconnect(); }
 
 public:
     CtCodebox*      curr_codebox_anchor{nullptr};
@@ -256,6 +258,13 @@ private:
     bool _check_pattern_in_object(Glib::RefPtr<Glib::Regex> re_pattern,
                                   CtAnchoredWidget* pAnchWidg,
                                   CtAnchMatchList& anchMatchList);
+    void _rich_cell_replace_begin(const CtTreeIter& tree_iter, CtTableRich* pTable, const size_t rowIdx, const size_t colIdx);
+    void _rich_cell_replace_end(const CtTreeIter& tree_iter);
+    void _check_pattern_in_cell_links(Glib::RefPtr<Glib::Regex> re_pattern,
+                                      CtTableRich* pTable,
+                                      const size_t rowIdx,
+                                      const size_t colIdx,
+                                      CtAnchMatchList& anchMatchList);
     bool _check_pattern_in_object_between(CtTreeIter tree_iter,
                                           Glib::RefPtr<Glib::Regex> pattern,
                                           int start_offset,
@@ -415,7 +424,9 @@ public:
     void image_insert_png(Gtk::TextIter iter_insert,
                           Glib::RefPtr<Gdk::Pixbuf> pixbuf,
                           const Glib::ustring& link,
-                          const Glib::ustring& image_justification);
+                          const Glib::ustring& image_justification,
+                          const int display_width = 0,   // 0: the size of the pixbuf
+                          const int display_height = 0);
     void image_insert_anchor(Gtk::TextIter iter_insert,
                              const Glib::ustring& name,
                              const CtAnchorExpCollState expCollState,
@@ -471,10 +482,17 @@ private:
     // helper for others actions
     void _anchor_edit_dialog(CtImageAnchor* anchor,
                              Gtk::TextIter insert_iter,
-                             Gtk::TextIter* iter_bound);
+                             Gtk::TextIter* iter_bound,
+                             CtRichCell* pRichCell = nullptr);
+    CtRichCell* _use_rich_cell_of_object(CtAnchoredWidget* pObject);
+    void _change_in_rich_cell(const char* description, const std::function<void()>& f_change);
+    void _object_cut_or_copy(CtAnchoredWidget* pObject, const bool isCut);
+    void _object_delete(CtAnchoredWidget* pObject, const char* description);
+    void _image_link_set(const Glib::ustring& link, const char* description);
     bool _on_embfiles_sentinel_timeout();
     void _exec_code(const bool is_all);
     void _link_right_click_pre_action();
+    CtTextView& _link_text_view();
 
 public:
     // others actions

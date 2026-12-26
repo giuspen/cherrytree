@@ -1083,6 +1083,25 @@ void CtTextView::synch_spell_check_change_from_gspell_right_click_menu()
 #endif
 }
 
+// True when this is the text of the rich table cell in use
+bool CtTextView::_is_rich_cell_in_use()
+{
+    auto pBridge = _pCtMainWin->get_command_bridge();
+    return pBridge and pBridge->isActive() and pBridge->isTrackingRichCell() and
+           pBridge->getActiveRichCellBuffer() == get_buffer();
+}
+
+void CtTextView::_apply_link(const Gtk::TextIter& iter_start, const Gtk::TextIter& iter_end, const Glib::ustring& property_value)
+{
+    if (_is_rich_cell_in_use()) {
+        auto pBridge = _pCtMainWin->get_command_bridge();
+        pBridge->flushRichCellSession(); // the text typed before is its own undo step
+        pBridge->cancelRichCellSession();
+    }
+    // the text has to be given: without it the link goes to the page, also when this is a cell
+    _pCtMainWin->get_ct_actions()->apply_tag(CtConst::TAG_LINK, property_value, iter_start, iter_end, get_buffer());
+}
+
 // Try and apply link to previous word (after space or newline)
 bool CtTextView::_apply_tag_try_link(Gtk::TextIter iter_end, int offset_cursor)
 {
@@ -1120,7 +1139,7 @@ bool CtTextView::_apply_tag_try_link(Gtk::TextIter iter_end, int offset_cursor)
         if (node_dest) {
             get_buffer()->select_range(iter_start, iter_end);
             Glib::ustring property_value = std::string{CtConst::LINK_TYPE_NODE} + CtConst::CHAR_SPACE + std::to_string(node_dest.get_node_id());
-            _pCtMainWin->get_ct_actions()->apply_tag(CtConst::TAG_LINK, property_value);
+            _apply_link(iter_start, iter_end, property_value);
             return true;
         }
         return false;
@@ -1212,7 +1231,7 @@ bool CtTextView::_apply_tag_try_link(Gtk::TextIter iter_end, int offset_cursor)
                 link_url = "http://" + link_url;
             }
             Glib::ustring property_value = CtConst::LINK_TYPE_WEBS + CtConst::CHAR_SPACE + link_url;
-            _pCtMainWin->get_ct_actions()->apply_tag(CtConst::TAG_LINK, property_value);
+            _apply_link(iter_start, iter_end, property_value);
             tag_applied = true;
         }
         else if (_pCtConfig->camelCaseAutoLink and num_chars > 2 and CtTextIterUtil::get_is_camel_case(iter_start, num_chars)) {
@@ -1223,6 +1242,9 @@ bool CtTextView::_apply_tag_try_link(Gtk::TextIter iter_end, int offset_cursor)
     }
     if (tag_applied and offset_cursor != -1) {
         get_buffer()->place_cursor(get_buffer()->get_iter_at_offset(offset_cursor));
+    }
+    if (tag_applied and _is_rich_cell_in_use()) {
+        _pCtMainWin->get_command_bridge()->commitRichCellFormatChange("Insert link");
     }
     return tag_applied;
 }

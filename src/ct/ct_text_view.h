@@ -108,6 +108,8 @@ public:
     std::string get_syntax_highlighting() { return _syntaxHighlighting; }
 
 private:
+    bool          _is_rich_cell_in_use();
+    void          _apply_link(const Gtk::TextIter& iter_start, const Gtk::TextIter& iter_end, const Glib::ustring& property_value);
     bool          _apply_tag_try_link(Gtk::TextIter iter_end, int offset_cursor);
     Glib::ustring _get_former_line_indentation(Gtk::TextIter iter_start);
     void          _special_char_replace(gunichar special_char, Gtk::TextIter iter_start, Gtk::TextIter iter_insert);

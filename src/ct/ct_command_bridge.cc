@@ -828,11 +828,14 @@ void CtCommandBridge::endTextEditSession()
                 auto fmtCmd = std::make_unique<ApplyFormatCommand>(
                     _docModel, nodeId, tc.start, len, attr, val, -1, -1);
                 fmtCmd->captureOldValues();
+                // the window has the format already, the model not yet
+                node->getContent().applyFormat(tc.start, len, attr, val);
                 cc->addCommand(std::move(fmtCmd));
             } else {
                 auto rfmCmd = std::make_unique<RemoveFormatCommand>(
                     _docModel, nodeId, tc.start, len, attr, -1, -1);
                 rfmCmd->captureOldValues();
+                node->getContent().removeFormat(tc.start, len, attr);
                 cc->addCommand(std::move(rfmCmd));
             }
         }
@@ -912,6 +915,11 @@ void CtCommandBridge::beginWidgetEdit(gint64 nodeId, CtAnchoredWidget* widget, i
 
     // If we're already tracking a different node, flush it first
     if (_widgetEditNodeId != 0 && _widgetEditNodeId != nodeId) {
+        endWidgetEdit();
+    }
+
+    // The same row and column of another table is another cell
+    if (_widgetEditNodeId != 0 && _widgetEditRow >= 0 && widget && widget->getOffset() != _widgetEditCharOffset) {
         endWidgetEdit();
     }
 
