@@ -142,4 +142,6 @@ https://docs.huihoo.com/gtkmm/programming-with-gtkmm-3/3.17.50/en/
 
 ## Third party
 - Outstanding third party Android project: https://github.com/FFDA/SourCherry
+- Web companion and viewer/editor for CherryTree CTB databases: https://github.com/turkerozturk/SweetCherry
 - Enhanced web interface post export to HTML: https://github.com/coregtree/cherrytree-notes-web-interface
+- MCP server to search, read and edit CherryTree CTD documents from AI assistants: https://github.com/lucaszarzur/cherrytree-mcp
