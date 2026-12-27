@@ -518,6 +518,14 @@ void insert_table(CtMainWin* pWin, const bool withImage)
     pWin->update_window_save_needed(CtSaveNeededUpdType::nbuf, false/*new_machine_state*/);
 }
 
+CtTableCommon* find_any_table(CtMainWin* pWin)
+{
+    for (auto* pWidget : pWin->get_tree_store().get_node_from_node_id(1).get_anchored_widgets_fast()) {
+        if (auto pTable = dynamic_cast<CtTableCommon*>(pWidget)) return pTable;
+    }
+    return nullptr;
+}
+
 struct FileType
 {
     const char* name;
@@ -531,7 +539,7 @@ void save_as_and_open(CtMainWin* pWin, const FileType& fileType, const std::stri
     pWin->file_save_as(filepath.string(), fileType.docType, "");
     ASSERT_FALSE(pWin->get_file_save_needed());
     ASSERT_TRUE(pWin->file_open(filepath, node, ""/*anchor*/, ""/*password*/));
-    ASSERT_TRUE(find_table(pWin));
+    ASSERT_TRUE(find_any_table(pWin));
 }
 
 template<class T> void find_widgets(Gtk::Widget* pWidget, std::vector<T*>& found)
@@ -728,6 +736,129 @@ TEST(OcrInTableGui, NewImageIsReadAndUndoKeepsTheText)
         pActions->requested_step_back();
         EXPECT_TRUE(image_is_read(pWin)) << image_text(pWin);
     }, write_document_no_images);
+}
+
+// ---- tables higher than the window
+
+namespace {
+
+constexpr char kWord[]{"zebra"}; // in the last cell only
+
+void insert_high_table(CtMainWin* pWin, const CtAnchWidgType type)
+{
+    std::string lines{"line"};
+    for (int i = 0; i < 80; ++i) lines += "\nline";
+    const std::vector<std::vector<std::string>> texts{{"head", "head"}, {lines, "one"}, {"two", kWord}};
+    CtAnchoredWidget* pTable{nullptr};
+    if (CtAnchWidgType::TableRich == type) {
+        std::vector<std::vector<CtCellContent>> data;
+        for (const auto& row : texts) {
+            data.emplace_back(row.size());
+            for (size_t col = 0; col < row.size(); ++col) data.back()[col].textSpans.push_back(CtTextSpan{row[col]});
+        }
+        pTable = new CtTableRich{pWin, data, 200, kTableOffset, "", CtTableColWidths{}};
+    }
+    else {
+        CtTableMatrix matrix;
+        for (const auto& row : texts) {
+            matrix.emplace_back();
+            for (const std::string& text : row) {
+                matrix.back().push_back(CtAnchWidgType::TableLight == type ? static_cast<void*>(new Glib::ustring{text}) :
+                                        static_cast<void*>(new CtTextCell{pWin, text, CtConst::TABLE_CELL_TEXT_ID}));
+            }
+        }
+        if (CtAnchWidgType::TableLight == type) pTable = new CtTableLight{pWin, matrix, 200, kTableOffset, "", CtTableColWidths{}};
+        else pTable = new CtTableHeavy{pWin, matrix, 200, kTableOffset, "", CtTableColWidths{}};
+    }
+    pTable->insertInTextBuffer(pWin->curr_buffer());
+    CtTreeIter iter = pWin->curr_tree_iter();
+    pWin->get_tree_store().addAnchoredWidgets(iter, {pTable}, &pWin->get_text_view().mm());
+    pWin->update_window_save_needed(CtSaveNeededUpdType::nbuf, false/*new_machine_state*/);
+}
+
+// Where the last cell is in the window, from the top of the page that is on the screen
+double last_cell_y(CtMainWin* pWin)
+{
+    CtTableCommon* pTable = find_any_table(pWin);
+    const std::optional<int> yInTable = pTable ? pTable->get_cell_text_y(2, 1, 0) : std::nullopt;
+    int x{0}, y{0};
+    if (not yInTable or not pTable->translate_coordinates(pWin->get_text_view().mm(), 0, *yInTable, x, y)) return -1;
+    return y;
+}
+
+void expect_last_cell_shown(CtMainWin* pWin)
+{
+    EXPECT_GE(last_cell_y(pWin), 0);
+    EXPECT_LE(last_cell_y(pWin), pWin->get_text_view().mm().get_allocated_height());
+}
+
+void scroll_page_to(CtMainWin* pWin, const double value)
+{
+    pWin->getScrolledwindowText().get_vadjustment()->set_value(value);
+    run_events_for(200);
+}
+
+} // namespace
+
+class HighTableGui : public ::testing::TestWithParam<CtAnchWidgType> {};
+
+INSTANTIATE_TEST_SUITE_P(TableTypes, HighTableGui, ::testing::Values(
+    CtAnchWidgType::TableRich, CtAnchWidgType::TableHeavy, CtAnchWidgType::TableLight));
+
+TEST_P(HighTableGui, SearchShowsTheCell)
+{
+    TestOcrScanApp app{[&](CtMainWin* pWin) {
+        insert_high_table(pWin, GetParam());
+        for (const char* range : {"First in All Range", "All, List Matches"}) {
+            SCOPED_TRACE(range);
+            save_as_and_open(pWin, FileType{"high.ctbx", CtDocType::SQLite}, "other");
+            if (::testing::Test::HasFatalFailure()) return;
+            search(kWord, pWin, _(range));
+            if (::testing::Test::HasFatalFailure()) return;
+            EXPECT_EQ("typing", pWin->curr_tree_iter().get_node_name());
+            expect_last_cell_shown(pWin);
+        }
+    }, write_document_no_images};
+    app.run(0, nullptr);
+}
+
+TEST_P(HighTableGui, UndoAndRedoStayAtTheCell)
+{
+    TestOcrScanApp app{[&](CtMainWin* pWin) {
+        insert_high_table(pWin, GetParam());
+        save_as_and_open(pWin, FileType{"high.ctbx", CtDocType::SQLite}, "typing");
+        if (::testing::Test::HasFatalFailure()) return;
+        run_events_for(500);
+        CtCommandBridge* pBridge = pWin->get_command_bridge();
+        scroll_page_to(pWin, 1e6);
+        expect_last_cell_shown(pWin);
+        const double scrollPos = pWin->getScrolledwindowText().get_vadjustment()->get_value();
+        ASSERT_GT(scrollPos, 0);
+
+        CtTableCommon* pTable = find_any_table(pWin);
+        pTable->set_current_row_column(2, 1);
+        pBridge->beginWidgetEdit(1, pTable, 2, 1);
+        if (auto pLight = dynamic_cast<CtTableLight*>(pTable)) pLight->set_cell_text(2, 1, "changed");
+        else pTable->getCellAt(2, 1)->get_buffer()->insert_at_cursor("changed ");
+        pBridge->endWidgetEdit();
+        ASSERT_TRUE(pBridge->canUndo());
+
+        pWin->get_ct_actions()->requested_step_back();
+        run_events_for(500);
+        expect_last_cell_shown(pWin);
+        EXPECT_NEAR(scrollPos, pWin->getScrolledwindowText().get_vadjustment()->get_value(), 40);
+        pWin->get_ct_actions()->requested_step_ahead();
+        run_events_for(500);
+        expect_last_cell_shown(pWin);
+
+        // from another part of the page
+        scroll_page_to(pWin, 0);
+        EXPECT_GT(last_cell_y(pWin), pWin->get_text_view().mm().get_allocated_height());
+        pWin->get_ct_actions()->requested_step_back();
+        run_events_for(500);
+        expect_last_cell_shown(pWin);
+    }, write_document_no_images};
+    app.run(0, nullptr);
 }
 
 #endif // HAVE_NCNN

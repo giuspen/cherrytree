@@ -74,6 +74,7 @@ CtCommandBridge::~CtCommandBridge()
 
     _scrollFixupConnection.disconnect();
     _scrollRestoreConnection.disconnect();
+    _scrollFollowConnection.disconnect();
     if (_docModel && _observer) {
         _docModel->removeObserver(_observer.get());
     }
@@ -345,6 +346,7 @@ void CtCommandBridge::endReplay()
     // The last replay rebuild left the scroll fixup connected; drop it once
     // layout has settled so it does not fight later user scrolling
     _scrollRestoreConnection.disconnect();
+    _scrollFollowConnection.disconnect();
     _scrollRestoreConnection = Glib::signal_idle().connect([this]() -> bool {
         _scrollFixupConnection.disconnect();
         return false;
@@ -495,9 +497,12 @@ void CtCommandBridge::_undoRedo(const bool isUndo)
     // dereferences this bridge and the main window.
     if (not _pMainWin->no_gui()) {
         int const drawingCanvasIdx = cmd->getDrawingCanvasIdx();
+        const std::pair<int, int> tableCell = cmd->getTableCell();
+        int const tableOffset = cmd->getRegionOffset();
         _scrollRestoreConnection.disconnect();
+        _scrollFollowConnection.disconnect();
         _scrollRestoreConnection = Glib::signal_idle().connect(
-            [this, pMainWin = _pMainWin, scrollTargetOffset, savedScrollVal, cmdScrollPos, drawingCanvasIdx, affectedNodeId]() -> bool {
+            [this, pMainWin = _pMainWin, scrollTargetOffset, savedScrollVal, cmdScrollPos, drawingCanvasIdx, affectedNodeId, tableCell, tableOffset]() -> bool {
             // Disconnect the signal_changed fixup — this idle callback takes over
             _scrollFixupConnection.disconnect();
             if (auto buf = pMainWin->curr_buffer()) {
@@ -539,9 +544,16 @@ void CtCommandBridge::_undoRedo(const bool isUndo)
                     auto cursorIter = buf->get_iter_at_mark(buf->get_insert());
                     tv.get_iter_location(cursorIter, iterRect);
                     tv.get_visible_rect(visibleRect);
-                    if (iterRect.get_y() < visibleRect.get_y() ||
-                        iterRect.get_y() + iterRect.get_height() > visibleRect.get_y() + visibleRect.get_height())
+                    const int visibleEnd = visibleRect.get_y() + visibleRect.get_height();
+                    if (tableCell.first >= 0 && _scrollToTableCell(affectedNodeId, tableOffset, tableCell, savedScrollVal)) {
+                        // the changed cell is on the screen
+                    }
+                    else if (iterRect.get_height() > visibleRect.get_height() &&
+                             iterRect.get_y() < visibleEnd && iterRect.get_y() + iterRect.get_height() > visibleRect.get_y())
                     {
+                        // part of an object higher than the window is on the screen: there is no better place
+                    }
+                    else if (iterRect.get_y() < visibleRect.get_y() || iterRect.get_y() + iterRect.get_height() > visibleEnd) {
                         tv.scroll_to(cursorIter, CtTextView::TEXT_SCROLL_MARGIN);
                     }
                 }
@@ -550,6 +562,65 @@ void CtCommandBridge::_undoRedo(const bool isUndo)
             return false; // run once
         }, Glib::PRIORITY_LOW);
     }
+}
+
+// Top and bottom of the text of a table cell in the page. None when not there or not laid out yet.
+std::optional<std::pair<int, int>> CtCommandBridge::_getTableCellY(int tableOffset, const std::pair<int, int>& tableCell) const
+{
+    const CtTreeIter treeIter = _pMainWin->curr_tree_iter();
+    if (!treeIter) return std::nullopt;
+    for (auto* w : treeIter.get_anchored_widgets()) {
+        auto* table = dynamic_cast<CtTableCommon*>(w);
+        if (!table || table->getOffset() != tableOffset) continue;
+        const auto top = table->get_cell_text_y(tableCell.first, tableCell.second, 0);
+        const auto bottom = table->get_cell_text_y(tableCell.first, tableCell.second, -1);
+        if (!top || !bottom) return std::nullopt;
+        Gtk::TextView& tv = _pMainWin->get_text_view().mm();
+        Gdk::Rectangle tableRect;
+        tv.get_iter_location(tv.get_buffer()->get_iter_at_child_anchor(table->getTextChildAnchor()), tableRect);
+        return std::make_pair(tableRect.get_y() + *top, tableRect.get_y() + *bottom);
+    }
+    return std::nullopt;
+}
+
+// After an undo or redo in a cell: put the page back at scrollPos, or at the cell when no part of
+// it is on the screen there. The rows of the table get their heights in some steps, so this is
+// repeated when the layout has changed, until it stays the same.
+bool CtCommandBridge::_scrollToTableCell(gint64 nodeId, int tableOffset, const std::pair<int, int>& tableCell, double scrollPos)
+{
+    const auto cellY = _getTableCellY(tableOffset, tableCell);
+    if (!cellY) return false;
+    auto f_scroll = [this, scrollPos](const std::pair<int, int>& topBottom) {
+        auto adj = _pMainWin->getScrolledwindowText().get_vadjustment();
+        const double pageHeight = adj->get_page_size();
+        adj->set_value(scrollPos);
+        if (topBottom.second < adj->get_value() || topBottom.first > adj->get_value() + pageHeight) {
+            const bool fits = topBottom.second - topBottom.first < pageHeight;
+            const double target = fits ? (topBottom.first + topBottom.second) / 2.0 : topBottom.first;
+            adj->set_value(std::max(0.0, target - pageHeight / 2.0));
+        }
+    };
+    f_scroll(*cellY);
+    const double upper = _pMainWin->getScrolledwindowText().get_vadjustment()->get_upper();
+    _scrollFollowConnection.disconnect();
+    _scrollFollowConnection = Glib::signal_timeout().connect(
+        [this, nodeId, tableOffset, tableCell, f_scroll, last = std::make_pair(*cellY, upper), stepsSame = 0, stepsLeft = 50]() mutable {
+        const CtTreeIter treeIter = _pMainWin->curr_tree_iter();
+        if (!treeIter || treeIter.get_node_id() != nodeId) return false;
+        if (const auto currY = _getTableCellY(tableOffset, tableCell)) {
+            const auto curr = std::make_pair(*currY, _pMainWin->getScrolledwindowText().get_vadjustment()->get_upper());
+            if (curr != last) {
+                last = curr;
+                stepsSame = 0;
+                f_scroll(*currY);
+            }
+            else if (++stepsSame >= 10) {
+                return false;
+            }
+        }
+        return --stepsLeft > 0;
+    }, 20);
+    return true;
 }
 
 bool CtCommandBridge::canUndo() const
@@ -1408,6 +1479,7 @@ void CtCommandBridge::flushRichCellSession()
     // Update baseline for next flush
     _widgetEditOldCellContent = newContent;
     _widgetEditOldCursorPos = cursorPos;
+    _widgetEditOldScrollPos = scrollPosNew;
 
     // Begin a new cell session for the next word
     if (cellBuf) {
@@ -1601,6 +1673,7 @@ void CtCommandBridge::commitRichCellFormatChange(std::string description)
 
     // Update baseline so subsequent edits in the same cell track from the new state.
     _widgetEditOldCellContent = newContent;
+    _widgetEditOldScrollPos = scrollPosNew;
 
     // Ensure the session is active for subsequent edits (it may have been
     // cancelled before a bulk operation like paste).

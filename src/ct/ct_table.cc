@@ -322,6 +322,22 @@ void CtTableCommon::row_move_down(const size_t rowIdx)
     grab_focus();
 }
 
+std::optional<int> CtTableCommon::get_cell_text_y(const size_t rowIdx, const size_t colIdx, const int offset)
+{
+    if (rowIdx >= get_num_rows() or colIdx >= get_num_columns()) return std::nullopt;
+    CtTextCell* pTextCell = getCellAt(rowIdx, colIdx);
+    if (not pTextCell) return std::nullopt;
+    Gtk::TextView& textView = pTextCell->get_text_view().mm();
+    if (textView.get_allocated_height() <= 1) return std::nullopt;
+    auto pBuffer = textView.get_buffer();
+    Gdk::Rectangle rect;
+    textView.get_iter_location(offset < 0 ? pBuffer->end() : pBuffer->get_iter_at_offset(offset), rect);
+    int x{0}, y{0}, tableX{0}, tableY{0};
+    textView.buffer_to_window_coords(Gtk::TEXT_WINDOW_WIDGET, rect.get_x(), rect.get_y() + rect.get_height()/2, x, y);
+    if (not textView.translate_coordinates(*this, x, y, tableX, tableY)) return std::nullopt;
+    return tableY;
+}
+
 void CtTableCommon::set_current_row_column(const size_t rowIdx, const size_t colIdx)
 {
     if (rowIdx < get_num_rows()) {

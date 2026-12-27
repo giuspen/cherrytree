@@ -244,6 +244,8 @@ public:
 
 private:
     // Shared implementation of undo() and redo()
+    std::optional<std::pair<int, int>> _getTableCellY(int tableOffset, const std::pair<int, int>& tableCell) const;
+    bool _scrollToTableCell(gint64 nodeId, int tableOffset, const std::pair<int, int>& tableCell, double scrollPos);
     void _undoRedo(bool isUndo);
 
     // Helper to update buffer from XML
@@ -347,6 +349,8 @@ private:
     // Deferred cursor/scroll restore scheduled by _undoRedo; disconnected in
     // the destructor because the callback dereferences this bridge.
     sigc::connection _scrollRestoreConnection;
+    // Keeps a changed table cell on the screen while its table gets its height (see _scrollToTableCell)
+    sigc::connection _scrollFollowConnection;
 
     // Scroll position captured at beginTextEditSession (before-edit state)
     double _sessionScrollPosOld{-1.0};

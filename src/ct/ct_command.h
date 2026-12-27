@@ -63,6 +63,9 @@ public:
     // Drawing canvas index (-1 = not a drawing command)
     virtual int getDrawingCanvasIdx() const { return -1; }
 
+    // Row and column of the table cell the command changes (-1 = not a cell command)
+    virtual std::pair<int, int> getTableCell() const { return {-1, -1}; }
+
     // Every node this command touches. The default covers the single node
     // commands; CompoundCommand adds the nodes of the commands it holds.
     virtual void collectNodeIds(std::set<gint64>& rNodeIds) const {

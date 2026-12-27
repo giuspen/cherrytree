@@ -592,6 +592,23 @@ void CtTableLight::set_selection_at_offset_n_delta(const int offset, const int d
     _pEditingCellEntry->select_region(offset, offset+delta);
 }
 
+std::optional<int> CtTableLight::get_cell_text_y(const size_t rowIdx, const size_t colIdx, const int offset)
+{
+    if (rowIdx >= get_num_rows() or colIdx >= get_num_columns()) return std::nullopt;
+    if (_pManagedTreeView->get_allocated_height() <= 1) return std::nullopt;
+    Gdk::Rectangle area;
+    _pManagedTreeView->get_cell_area(Gtk::TreePath{std::to_string(rowIdx)}, *_pManagedTreeView->get_column(colIdx), area);
+    if (area.get_height() <= 0) return std::nullopt;
+    const Glib::ustring text = get_cell_text(rowIdx, colIdx);
+    auto f_num_newlines = [](const Glib::ustring& str) { return static_cast<int>(std::count(str.raw().begin(), str.raw().end(), '\n')); };
+    const int numLines = f_num_newlines(text) + 1;
+    const int line = offset < 0 ? numLines - 1 : f_num_newlines(text.substr(0, offset));
+    int x{0}, y{0}, tableX{0}, tableY{0};
+    _pManagedTreeView->convert_bin_window_to_widget_coords(area.get_x(), area.get_y() + area.get_height() * (2*line + 1) / (2*numLines), x, y);
+    if (not _pManagedTreeView->translate_coordinates(*this, x, y, tableX, tableY)) return std::nullopt;
+    return tableY;
+}
+
 int CtTableLight::get_curr_cell_curr_line_num() const
 {
     if (not _pEditingCellEntry) {

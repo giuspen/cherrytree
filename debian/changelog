@@ -32,6 +32,10 @@ cherrytree-docmodel (1.7.4+docmodel24-1) plucky; urgency=low
     in the cell; the link went to the page, after asking for a name
   * Rich tables: the text in the images of the cells is read, saved and found
     by the search. "Rescan OCR" never ended for them
+  * Tables higher than the window: undo and redo of a change in a cell went
+    to the top of the table. They stay at the cell now
+  * Tables higher than the window: the search did not scroll to the text
+    found in a cell
   * Find and replace: the targets of the links in rich table cells are found
     and replaced; a link of another node was changed in the open page
   * Undoing text typed after a new link in the page turned the link into

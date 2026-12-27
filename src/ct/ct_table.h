@@ -155,6 +155,9 @@ public:
     virtual void grab_focus() const = 0;
     virtual void exit_cell_edit() const = 0;
     virtual void set_selection_at_offset_n_delta(const int offset, const int delta) const = 0;
+    // Middle of the line of the cell with the character at the offset, or with the last one if
+    // the offset is negative, from the top of the table. None when not laid out yet
+    virtual std::optional<int> get_cell_text_y(const size_t rowIdx, const size_t colIdx, const int offset);
 
     virtual int get_curr_cell_curr_line_num() const = 0;
     virtual int get_curr_cell_max_line_num() const = 0;
@@ -250,6 +253,7 @@ public:
     void grab_focus() const override;
     void exit_cell_edit() const override;
     void set_selection_at_offset_n_delta(const int offset, const int delta) const override;
+    std::optional<int> get_cell_text_y(const size_t rowIdx, const size_t colIdx, const int offset) override;
 
     int get_curr_cell_curr_line_num() const override;
     int get_curr_cell_max_line_num() const override;

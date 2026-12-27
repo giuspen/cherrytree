@@ -151,6 +151,7 @@ public:
     void setNewScrollPos(double pos) { _newScrollPos = pos; }
     std::string getActionType() const override { return "TCel"; }
     int getRegionOffset() const override { return _widgetCharOffset; }
+    std::pair<int, int> getTableCell() const override { return {static_cast<int>(_row), static_cast<int>(_col)}; }
     int getRegionLength() const override { return 1; }
     std::string serializeDelta() const override;
 
@@ -205,6 +206,7 @@ public:
     void setNewScrollPos(double pos) { _newScrollPos = pos; }
     std::string getActionType() const override { return "RCel"; }
     int getRegionOffset() const override { return _widgetCharOffset; }
+    std::pair<int, int> getTableCell() const override { return {static_cast<int>(_row), static_cast<int>(_col)}; }
     int getRegionLength() const override { return 1; }
     std::string serializeDelta() const override;
 
