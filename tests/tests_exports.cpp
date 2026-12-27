@@ -24,6 +24,8 @@
 #include "ct_app.h"
 #include "ct_misc_utils.h"
 #include "tests_common.h"
+#include <algorithm>
+#include <sstream>
 
 class TestCtApp : public CtApp
 {
@@ -103,6 +105,36 @@ static std::string pdf_with_inflated_streams(const std::string& pdf)
     return result;
 }
 
+// x of the text in the page, as set by the Tm and Td operators
+static std::vector<double> pdf_text_positions(const std::string& pdfContents)
+{
+    std::vector<double> positions;
+    std::vector<double> operands;
+    double scale{1}, x{0};
+    std::istringstream stream{pdfContents};
+    stream.imbue(std::locale::classic());
+    std::string token;
+    while (stream >> token) {
+        char* pEnd{nullptr};
+        const double number = g_ascii_strtod(token.c_str(), &pEnd);
+        if (pEnd != token.c_str() && *pEnd == '\0') {
+            operands.push_back(number);
+            continue;
+        }
+        if (token == "Tm" && operands.size() >= 6) {
+            scale = operands[operands.size()-6];
+            x = operands[operands.size()-2];
+            positions.push_back(x);
+        }
+        else if (token == "Td" && operands.size() >= 2) {
+            x += scale * operands[operands.size()-2];
+            positions.push_back(x);
+        }
+        operands.clear();
+    }
+    return positions;
+}
+
 class ExportsMultipleParametersTests : public ::testing::TestWithParam<std::tuple<std::string, std::string>>
 {
 };
@@ -163,6 +195,15 @@ TEST_P(ExportsMultipleParametersTests, ChecksExports)
             EXPECT_NE(pdfContents.find("/URI (relative%5Cr%C3%A9sum%C3%A9.txt)"), std::string::npos);
 #endif
         }
+        else if (Glib::path_get_basename(inDocPath) == "test_pdf_justification.ctd") {
+            // the same text to the left, in the center and to the right
+            const std::vector<double> positions = pdf_text_positions(pdf_with_inflated_streams(resultPdf));
+            ASSERT_FALSE(positions.empty());
+            const auto minmax = std::minmax_element(positions.begin(), positions.end());
+            const double center = (*minmax.first + *minmax.second) / 2;
+            EXPECT_GT(*minmax.second - *minmax.first, 200);
+            EXPECT_TRUE(std::any_of(positions.begin(), positions.end(), [center](double x){ return std::abs(x - center) < 2; }));
+        }
     }
     else if (ExportType::Html == exportType) {
         std::string expectHtml_path{Glib::build_filename(UT::unitTestsDataDir, "test.export.html")};
@@ -190,6 +231,7 @@ INSTANTIATE_TEST_CASE_P(
             std::make_tuple(UT::testCtbDocPath, "--export_to_pdf_dir"),
             std::make_tuple(UT::testCtdDocPath, "--export_to_pdf_dir"),
             std::make_tuple(Glib::build_filename(UT::unitTestsDataDir, "test_pdf_unicode_link.ctd"), "--export_to_pdf_dir"),
+            std::make_tuple(Glib::build_filename(UT::unitTestsDataDir, "test_pdf_justification.ctd"), "--export_to_pdf_dir"),
             std::make_tuple(UT::testCtbDocPath, "--export_to_html_dir"),
             std::make_tuple(UT::testCtdDocPath, "--export_to_html_dir"),
             std::make_tuple(UT::testMultiFileSourCherry, "--export_to_txt_dir"))

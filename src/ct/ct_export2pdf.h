@@ -30,6 +30,7 @@
 struct CtPangoObject
 {
     virtual ~CtPangoObject() = default;
+    Glib::ustring justification;
 };
 
 struct CtPangoNewPage : public CtPangoObject
@@ -241,11 +242,37 @@ struct CtPrintPages
                 max_height = el_height;
             }
         }
+        void set_end_x(int x) {
+            end_x = std::max(end_x, x);
+        }
+        // how far the line has to be moved, as the elements are placed from the left (or from the right if RTL)
+        double get_justification_offset(double page_width) const {
+            const bool is_center = CtConst::TAG_PROP_VAL_CENTER == justification;
+            if (elements.empty() or -1 != changed_rtl_in_line_prev_x or
+                (not is_center and CtConst::TAG_PROP_VAL_RIGHT != justification))
+            {
+                return 0;
+            }
+            double free_width = page_width - end_x;
+            if (PANGO_DIRECTION_RTL == pango_dir) {
+                int start_x = elements.front()->x;
+                for (const CtPageElementPtr& element : elements) {
+                    start_x = std::min(start_x, element->x);
+                }
+                free_width = start_x;
+            }
+            free_width = std::max(free_width, 0.);
+            const double offset = is_center ? free_width/2 : free_width;
+            return PANGO_DIRECTION_RTL == pango_dir ? -offset : offset;
+        }
 
         std::vector<CtPageElementPtr> elements;
         int max_height{0}; // height of the line
         int y{0};      // bottom y of the line
         int cur_x{-1};
+        int end_x{0};  // right x of the elements
+        Glib::ustring justification;
+        bool evaluated_justification{false};
         bool evaluated_pango_dir{false};
         PangoDirection pango_dir{PANGO_DIRECTION_NEUTRAL};
         int  changed_rtl_in_line_prev_x{-1};
@@ -268,6 +295,18 @@ public:
         new_page();
         last_line() = line;
         last_line().y = last_line().max_height;
+    }
+    // the first element of a line decides
+    void         set_justification(int page, size_t line, const Glib::ustring& justification) {
+        for (; page < size(); ++page, line = 0) {
+            for (; line < _pages[page].lines.size(); ++line) {
+                CtPageLine& page_line = _pages[page].lines[line];
+                if (not page_line.evaluated_justification and not page_line.elements.empty()) {
+                    page_line.evaluated_justification = true;
+                    page_line.justification = justification;
+                }
+            }
+        }
     }
 
 private:
