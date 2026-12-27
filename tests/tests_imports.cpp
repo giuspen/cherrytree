@@ -382,9 +382,17 @@ TEST(ImportsGroup, HtmlNestedLists)
     EXPECT_EQ("1. one\n   1. a\n   2. b\n2. two\n   " + bullet1 + " c\n3. three\n",
               parse_html("<ol><li>one<ol><li>a</li><li>b</li></ol></li><li>two<ul><li>c</li></ul></li><li>three</li></ol>"));
     EXPECT_EQ("3. three\n4. four\n", parse_html("<ol start=\"3\"><li>three</li><li>four</li></ol>"));
+    EXPECT_EQ("1. one\n2. two\n", parse_html("<ol start><li>one</li><li>two</li></ol>"));
+    EXPECT_EQ("1. one\n2. two\n", parse_html("<ol start=\"abc\"><li>one</li><li>two</li></ol>"));
+    EXPECT_EQ("-1. neg\n0. zero\n", parse_html("<ol start=\"-1\"><li>neg</li><li>zero</li></ol>"));
+    // mismatched closing tag does not pop the wrong list type
+    EXPECT_EQ("1. one\n2. two\n", parse_html("<ol><li>one</li></ul><li>two</li></ol>"));
     // no empty lines between the items
     EXPECT_EQ("text\n1. one\n2. two\n", parse_html("text<ol><li><p>one</p></li><li><p>two</p></li></ol>"));
     // in a table cell
     EXPECT_EQ("|a|1. one\n   " + bullet1 + " two\n2. three\n",
               parse_html("<table><tr><td>a</td><td><ol><li>one<ul><li>two</li></ul></li><li>three</li></ol></td></tr></table>"));
+    // unclosed cell list inside a table does not leak into the outer list
+    EXPECT_EQ("1. one|a|" + bullet0 + " cell\n2. two\n",
+              parse_html("<ol><li>one<table><tr><td>a</td><td><ul><li>cell</table></li><li>two</li></ol>"));
 }

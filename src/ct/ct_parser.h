@@ -378,7 +378,7 @@ private:
     bool        _is_preserving_whitespace() const { return !_preserve_ws_stack.empty() && _preserve_ws_stack.back(); }
     void        _reset_whitespace_state(bool trim_trailing_space);
     void        _list_start(const char type, const char** atts);
-    void        _list_end();
+    void        _list_end(const char type);
     void        _list_item_start();
     void        _list_append(const std::string& text);
     void        _list_append_newline_if_needed();

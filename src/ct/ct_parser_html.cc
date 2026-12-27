@@ -28,6 +28,8 @@
 #include "ct_storage_xml.h"
 #include "ct_filesystem.h"
 #include <cassert>
+#include <cctype>
+#include <charconv>
 
 //#define DEBUG_HTML_PARSING
 
@@ -423,7 +425,7 @@ void CtHtml2Xml::handle_endtag(std::string_view tag)
         else if (tag == "li") { _reset_whitespace_state(true); _list_append_newline_if_needed(); }
         else if (tag == "blockquote") { _reset_whitespace_state(true); }
         else if (tag == "ol" || tag == "ul") {
-            _list_end();
+            _list_end(tag[0]);
             if (tag == "ul" && _list_levels.empty()) _rich_text_serialize(CtConst::CHAR_NEWLINE);
         }
         else if (was_preserving_ws && !_is_preserving_whitespace()) {
@@ -439,7 +441,7 @@ void CtHtml2Xml::handle_endtag(std::string_view tag)
             }
         }
         else if (tag == "li" && _html_td_tag_open) { _reset_whitespace_state(true); _list_append_newline_if_needed(); }
-        else if ((tag == "ol" || tag == "ul") && _html_td_tag_open) { _list_end(); }
+        else if ((tag == "ol" || tag == "ul") && _html_td_tag_open) { _list_end(tag[0]); }
         else if (tag == "td" || tag == "th") {
             _reset_whitespace_state(true);
             _html_td_tag_open = false;
@@ -448,6 +450,11 @@ void CtHtml2Xml::handle_endtag(std::string_view tag)
         }
         else if (tag == "table") {
             _reset_whitespace_state(false);
+            if (_html_td_tag_open) {
+                _html_td_tag_open = false;
+                _list_levels.resize(std::min(_cell_list_base, _list_levels.size()));
+                _cell_list_base = 0;
+            }
             _state = ParserState::PARSING_BODY;
             if (_table.size() && _table.back().size() == 0) // case of latest <tr> without any <tr> afterwards
                 _table.pop_back();
@@ -832,15 +839,30 @@ void CtHtml2Xml::_list_start(const char type, const char** atts)
     _list_append_newline_if_needed();
     int num{1};
     for (const auto& tag_attr : char2list_attrs(atts)) {
-        if (tag_attr.name == "start") num = std::atoi(tag_attr.value.begin());
+        if (tag_attr.name == "start" && !tag_attr.value.empty()) {
+            std::string_view val = tag_attr.value;
+            while (!val.empty() && std::isspace(static_cast<unsigned char>(val.front()))) val.remove_prefix(1);
+            if (!val.empty() && val.front() == '+') val.remove_prefix(1);
+            int parsed_num{1};
+            const char* begin = val.data();
+            const char* end = begin + val.size();
+            if (auto [ptr, ec] = std::from_chars(begin, end, parsed_num); ec == std::errc{} && ptr != begin) {
+                num = parsed_num;
+            }
+        }
     }
     _list_levels.push_back(list_level{type, num});
 }
 
-void CtHtml2Xml::_list_end()
+void CtHtml2Xml::_list_end(const char type)
 {
     _reset_whitespace_state(true);
-    if (_list_levels.size() > _cell_list_base) _list_levels.pop_back();
+    for (size_t i = _list_levels.size(); i > _cell_list_base; --i) {
+        if (_list_levels[i - 1].type == type) {
+            _list_levels.resize(i - 1);
+            break;
+        }
+    }
 }
 
 void CtHtml2Xml::_list_item_start()
