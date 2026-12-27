@@ -657,6 +657,73 @@ bool CtActions::_parse_node_drawing_canvases_iter(CtTreeIter& node_iter,
     return found;
 }
 
+// Where the image is in the buffer of the page or, when in a table, of the cell
+static int s_get_image_offset(const CtNodeImage& image, const Glib::RefPtr<Gtk::TextBuffer>& pPageBuffer)
+{
+    auto pBuffer = image.pTable ? image.pTable->getRichCell(image.cellIdx / image.pTable->get_num_columns(),
+                                                            image.cellIdx % image.pTable->get_num_columns())->get_buffer() : pPageBuffer;
+    return pBuffer->get_iter_at_child_anchor(image.pImagePng->getTextChildAnchor()).get_offset();
+}
+
+// Where the page has to be scrolled to for the highlighted text of the image to be in the middle.
+// None when the image is in a table that has not been laid out yet
+static std::optional<double> s_get_scroll_to_image_match(Gtk::TextView& pageView, const CtNodeImage& image)
+{
+    const auto pAnchor = image.pTable ? image.pTable->getTextChildAnchor() : image.pImagePng->getTextChildAnchor();
+    Gdk::Rectangle iterRect;
+    pageView.get_iter_location(pageView.get_buffer()->get_iter_at_child_anchor(pAnchor), iterRect);
+    int highlightY = image.pImagePng->get_highlight_display_y();
+    if (image.pTable) {
+        int x{0};
+        if (highlightY < 0 or
+            not image.pImagePng->translate_coordinates(*image.pTable, 0, highlightY, x, highlightY) or
+            highlightY < 0 or highlightY > iterRect.get_height())
+        {
+            return std::nullopt;
+        }
+    }
+    const int targetBufY = iterRect.get_y() + (highlightY >= 0 ? highlightY : iterRect.get_height() / 2);
+    auto vadj = pageView.get_vadjustment();
+    if (not vadj) return std::nullopt;
+    const double viewH = vadj->get_page_size();
+    return std::min(std::max(0.0, targetBufY - viewH / 2.0), vadj->get_upper() - viewH);
+}
+
+// An image in a table gets its place in some steps after its node was selected, as the rows of
+// the table get their heights: follow it until it stays
+static void s_follow_image_match_in_table(CtMainWin* pCtMainWin, const gint64 nodeId)
+{
+    Glib::signal_timeout().connect(sigc::track_obj([pCtMainWin, nodeId, scrolledTo = -1.0, stepsSame = 0, stepsLeft = 50]() mutable {
+        const CtTreeIter currIter = pCtMainWin->curr_tree_iter();
+        if (not currIter or currIter.get_node_id() != nodeId) return false;
+        Gtk::TextView& pageView = pCtMainWin->get_text_view().mm();
+        for (const CtNodeImage& image : currIter.get_images_png()) {
+            if (not image.pTable or image.pImagePng->get_highlight_display_y() < 0 or
+                image.cellIdx != image.pTable->current_row() * image.pTable->get_num_columns() + image.pTable->current_column()) continue;
+            const std::optional<double> scrollTo = s_get_scroll_to_image_match(pageView, image);
+            if (not scrollTo) break;
+            if (*scrollTo != scrolledTo) {
+                scrolledTo = *scrollTo;
+                stepsSame = 0;
+                pageView.get_vadjustment()->set_value(scrolledTo);
+            }
+            else if (++stepsSame >= 10) {
+                return false;
+            }
+            break;
+        }
+        return --stepsLeft > 0;
+    }, *pCtMainWin), 20);
+}
+
+static void s_scroll_to_image_match(CtMainWin* pCtMainWin, CtImagePng* pImagePng)
+{
+    Gtk::TextView& pageView = pCtMainWin->get_text_view().mm();
+    if (const std::optional<double> scrollTo = s_get_scroll_to_image_match(pageView, CtNodeImage{pImagePng})) {
+        pageView.get_vadjustment()->set_value(*scrollTo);
+    }
+}
+
 bool CtActions::_parse_node_image_ocr_text_iter(CtTreeIter& node_iter,
                                                  Glib::RefPtr<Glib::Regex> re_pattern,
                                                  const bool all_matches)
@@ -665,14 +732,11 @@ bool CtActions::_parse_node_image_ocr_text_iter(CtTreeIter& node_iter,
         return false;
     }
 
-    std::list<CtAnchoredWidget*> anchWidgets = node_iter.get_anchored_widgets_fast();
     bool found = false;
-    CtImagePng* pMatchedImage{nullptr};
-    int matchedOffset{0};
-    for (auto* pWidget : anchWidgets) {
-        if (pWidget->get_type() != CtAnchWidgType::ImagePng) continue;
-        auto* pImagePng = dynamic_cast<CtImagePng*>(pWidget);
-        if (not pImagePng) continue;
+    std::optional<CtNodeImage> matchedImage;
+    std::vector<std::tuple<CtImagePng*, int, int>> highlights;
+    for (const CtNodeImage& image : node_iter.get_images_png()) {
+        CtImagePng* pImagePng = image.pImagePng;
         Glib::ustring ocrText = pImagePng->get_ocr_text();
         if (ocrText.empty()) continue;
         if (_s_options.accent_insensitive) {
@@ -698,12 +762,14 @@ bool CtActions::_parse_node_image_ocr_text_iter(CtTreeIter& node_iter,
                 if (snipStart > 0) snippet += "...";
                 snippet += fullOcrText.substr(snipStart, snipEnd - snipStart);
                 if (snipEnd < static_cast<int>(fullOcrText.size())) snippet += "...";
+                const CtAnchoredWidget* pOnPage = image.pTable ? static_cast<CtAnchoredWidget*>(image.pTable) : pImagePng;
                 _s_state.match_store->add_row(node_id,
                                               node_name,
                                               str::xml_escape(node_hier_name),
-                                              pWidget->getOffset(), pWidget->getOffset() + 1, 0,
+                                              pOnPage->getOffset(), pOnPage->getOffset() + 1, 0,
                                               Glib::ustring{"[Image OCR] "} + snippet,
-                                              CtAnchWidgType::ImagePng, 0, match_start, match_end);
+                                              CtAnchWidgType::ImagePng, image.cellIdx, match_start, match_end,
+                                              image.pTable ? s_get_image_offset(image, node_iter.get_node_text_buffer()) : -1);
             } while (match_info.next());
         }
         else {
@@ -712,24 +778,31 @@ bool CtActions::_parse_node_image_ocr_text_iter(CtTreeIter& node_iter,
             int match_start = str::byte_pos_to_symb_pos(ocrText, match_start_byte);
             int match_end = str::byte_pos_to_symb_pos(ocrText, match_end_byte);
             pImagePng->highlight_ocr_match(match_start, match_end);
-            pMatchedImage = pImagePng;
-            matchedOffset = pWidget->getOffset();
+            highlights.emplace_back(pImagePng, match_start, match_end);
+            matchedImage = image;
         }
     }
     if (found and not all_matches) {
         _pCtMainWin->get_tree_view().set_cursor_safe(node_iter);
         _pCtMainWin->get_text_view().mm().grab_focus();
-        if (pMatchedImage) {
-            auto pTextBuffer = _pCtMainWin->get_text_view().get_buffer();
-            Gtk::TextIter anchorIt = pTextBuffer->get_iter_at_offset(matchedOffset);
-            const int highlightY = pMatchedImage->get_highlight_display_y();
-            Gdk::Rectangle iterRect;
-            _pCtMainWin->get_text_view().mm().get_iter_location(anchorIt, iterRect);
-            const int targetBufY = iterRect.get_y() + (highlightY >= 0 ? highlightY : iterRect.get_height() / 2);
-            auto vadj = _pCtMainWin->get_text_view().mm().get_vadjustment();
-            if (vadj) {
-                const double viewH = vadj->get_page_size();
-                vadj->set_value(std::max(0.0, targetBufY - viewH / 2.0));
+        if (matchedImage) {
+            if (matchedImage->pTable) {
+                find_match_in_obj_focus(matchedImage->pTable->getOffset(),
+                                        _pCtMainWin->get_text_view().get_buffer(),
+                                        _pCtMainWin,
+                                        node_iter,
+                                        CtAnchWidgType::ImagePng,
+                                        matchedImage->cellIdx,
+                                        std::get<1>(highlights.back()),
+                                        std::get<2>(highlights.back()),
+                                        s_get_image_offset(*matchedImage, _pCtMainWin->get_text_view().get_buffer()));
+                // the other images with the text stay highlighted too
+                for (const auto& [pImagePng, match_start, match_end] : highlights) {
+                    pImagePng->highlight_ocr_match(match_start, match_end);
+                }
+            }
+            else {
+                s_scroll_to_image_match(_pCtMainWin, matchedImage->pImagePng);
             }
         }
     }
@@ -1447,15 +1520,12 @@ bool CtActions::_find_pattern(CtTreeIter tree_iter,
                                                   const CtAnchWidgType anch_type,
                                                   const size_t anch_cell_idx,
                                                   const int anch_offs_start,
-                                                  const int anch_offs_end)
+                                                  const int anch_offs_end,
+                                                  const int anch_cell_img_offs/*= -1*/)
 {
     //spdlog::debug("{} obj={} cell={} {}->{}", __FUNCTION__, obj_offset, anch_cell_idx, anch_offs_start, anch_offs_end);
-    for (auto* pWidget : tree_iter.get_anchored_widgets_fast()) {
-        if (pWidget->get_type() == CtAnchWidgType::ImagePng) {
-            if (auto* pImg = dynamic_cast<CtImagePng*>(pWidget)) {
-                pImg->clear_ocr_highlight();
-            }
-        }
+    for (const CtNodeImage& image : tree_iter.get_images_png()) {
+        image.pImagePng->clear_ocr_highlight();
     }
     Gtk::TextIter anchor_iter = pTextBuffer->get_iter_at_offset(obj_offset);
     if (CtAnchWidgType::Link == anch_type) {
@@ -1508,14 +1578,18 @@ bool CtActions::_find_pattern(CtTreeIter tree_iter,
                 case CtAnchWidgType::ImagePng: {
                     if (auto pImagePng = dynamic_cast<CtImagePng*>(pCtAnchoredWidget)) {
                         pImagePng->highlight_ocr_match(anch_offs_start, anch_offs_end);
-                        const int highlightY = pImagePng->get_highlight_display_y();
-                        Gdk::Rectangle iterRect;
-                        pCtMainWin->get_text_view().mm().get_iter_location(anchor_iter, iterRect);
-                        const int targetBufY = iterRect.get_y() + (highlightY >= 0 ? highlightY : iterRect.get_height() / 2);
-                        auto vadj = pCtMainWin->get_text_view().mm().get_vadjustment();
-                        if (vadj) {
-                            const double viewH = vadj->get_page_size();
-                            vadj->set_value(std::max(0.0, targetBufY - viewH / 2.0));
+                        s_scroll_to_image_match(pCtMainWin, pImagePng);
+                    }
+                    else if (auto pTable = dynamic_cast<CtTableRich*>(pCtAnchoredWidget)) {
+                        for (const CtNodeImage& image : tree_iter.get_images_png()) {
+                            if (image.pTable != pTable or image.cellIdx != anch_cell_idx or
+                                s_get_image_offset(image, pTextBuffer) != anch_cell_img_offs) continue;
+                            pTable->set_current_row_column(anch_cell_idx / pTable->get_num_columns(), anch_cell_idx % pTable->get_num_columns());
+                            pTable->grab_focus();
+                            pTable->set_selection_at_offset_n_delta(anch_cell_img_offs, 0);
+                            image.pImagePng->highlight_ocr_match(anch_offs_start, anch_offs_end);
+                            s_follow_image_match_in_table(pCtMainWin, tree_iter.get_node_id());
+                            break;
                         }
                     }
                 } break;

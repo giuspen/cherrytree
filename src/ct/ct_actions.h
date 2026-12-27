@@ -283,7 +283,8 @@ public:
                                         const CtAnchWidgType anch_type,
                                         const size_t anch_cell_idx,
                                         const int anch_offs_start,
-                                        const int anch_offs_end);
+                                        const int anch_offs_end,
+                                        const int anch_cell_img_offs = -1);
 
 public:
     // find actions

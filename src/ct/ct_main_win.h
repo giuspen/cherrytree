@@ -202,6 +202,8 @@ public:
 #else
     CtOcrManager*                     get_ocr_manager() { return nullptr; }
 #endif
+    // Read the text in the images of the cell that have not been read
+    void                              ocr_enqueue_new_in_cell(const gint64 nodeId, const class CtRichCell& cell);
 
 #if GTKMM_MAJOR_VERSION < 4 && !defined(GTKMM_DISABLE_DEPRECATED)
     Gtk::StatusIcon*                  get_status_icon() { return _pCtStatusIcon->get(); }

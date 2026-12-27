@@ -30,12 +30,8 @@ static void s_clear_ocr_highlights(CtMainWin* pCtMainWin)
 {
     CtTreeIter tree_iter = pCtMainWin->curr_tree_iter();
     if (not tree_iter) return;
-    for (auto* pWidget : tree_iter.get_anchored_widgets_fast()) {
-        if (pWidget->get_type() == CtAnchWidgType::ImagePng) {
-            if (auto* pImg = dynamic_cast<CtImagePng*>(pWidget)) {
-                pImg->clear_ocr_highlight();
-            }
-        }
+    for (const CtNodeImage& image : tree_iter.get_images_png()) {
+        image.pImagePng->clear_ocr_highlight();
     }
 }
 
@@ -896,7 +892,8 @@ CtMatchRowData* CtMatchDialogStore::add_row(const gint64 node_id,
                                             const CtAnchWidgType anch_type,
                                             const int anch_cell_idx,
                                             const int anch_offs_start,
-                                            const int anch_offs_end)
+                                            const int anch_offs_end,
+                                            const int anch_cell_img_offs/*= -1*/)
 {
     _all_matches.push_back(CtMatchRowData{
         .node_id = node_id,
@@ -909,7 +906,8 @@ CtMatchRowData* CtMatchDialogStore::add_row(const gint64 node_id,
         .anch_type = anch_type,
         .anch_cell_idx = anch_cell_idx,
         .anch_offs_start = anch_offs_start,
-        .anch_offs_end = anch_offs_end
+        .anch_offs_end = anch_offs_end,
+        .anch_cell_img_offs = anch_cell_img_offs
     });
     return &_all_matches.back();
 }
@@ -1001,6 +999,7 @@ Gtk::TreeModel::iterator CtMatchDialogStore::_add_row(const CtMatchRowData& row_
     row[columns.anch_cell_idx] = row_data.anch_cell_idx;
     row[columns.anch_offs_start] = row_data.anch_offs_start;
     row[columns.anch_offs_end] = row_data.anch_offs_end;
+    row[columns.anch_cell_img_offs] = row_data.anch_cell_img_offs;
     return retIter;
 }
 
@@ -1120,7 +1119,8 @@ void CtDialogs::match_dialog(const std::string& str_find,
                                                anch_type,
                                                anch_cell_idx,
                                                anch_offs_start,
-                                               anch_offs_end);
+                                               anch_offs_end,
+                                               list_iter->get_value(s_state.match_store->columns.anch_cell_img_offs));
         }
 
         // pump events so UI's not going to freeze (#835)

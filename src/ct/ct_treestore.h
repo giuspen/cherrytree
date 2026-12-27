@@ -101,6 +101,17 @@ struct CtTreeModelColumns : public Gtk::TreeModelColumnRecord
 
 class CtMainWin;
 
+class CtImagePng;
+class CtTableRich;
+
+// An image of a node, on the page or in a cell of a rich table
+struct CtNodeImage
+{
+    CtImagePng*  pImagePng;
+    CtTableRich* pTable{nullptr}; // null when on the page
+    size_t       cellIdx{0u};
+};
+
 class CtTreeIter : public Gtk::TreeModel::iterator
 {
 public:
@@ -165,6 +176,7 @@ public:
     std::list<CtAnchoredWidget*> get_anchored_widgets(const int start_offset = -1,
                                                       const int end_offset = -1,
                                                       const bool also_links = false) const;
+    std::vector<CtNodeImage>     get_images_png() const;
     CtAnchoredWidget*            get_anchored_widget(Glib::RefPtr<Gtk::TextChildAnchor> rChildAnchor) const;
 
     void pending_edit_db_node_prop();

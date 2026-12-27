@@ -1614,6 +1614,7 @@ void CtActions::_image_edit_dialog(Glib::RefPtr<Gdk::Pixbuf> rPixbuf,
                 if (pBridge && pBridge->isActive() && pBridge->isTrackingRichCell()) {
                     pBridge->commitRichCellFormatChange("Edit image");
                 }
+                _pCtMainWin->ocr_enqueue_new_in_cell(_pCtMainWin->curr_tree_iter().get_node_id(), *pRichCell);
                 return;
             }
 
@@ -1696,6 +1697,7 @@ void CtActions::image_insert_png(Gtk::TextIter iter_insert,
             pCell->addEmbeddedWidget(pWidget);
             // Record widget insertion as a single undo step.
             pBridge->commitRichCellFormatChange("Insert image");
+            _pCtMainWin->ocr_enqueue_new_in_cell(_pCtMainWin->curr_tree_iter().get_node_id(), *pCell);
             return;
         }
     }

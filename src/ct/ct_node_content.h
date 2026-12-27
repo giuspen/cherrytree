@@ -83,6 +83,12 @@ struct CtCellContent {
     bool operator==(const CtCellContent& other) const;
     bool operator!=(const CtCellContent& other) const { return !(*this == other); }
 
+    // Set the text read in an image, given as base64, wherever the image is in the cell.
+    // Returns false if it is not there.
+    bool setImageOcr(const std::string& encodedImage, const std::string& ocrText, const std::string& ocrBoxes);
+    // Images without the text read in them take it from the same images of the other content.
+    void keepOcrOf(const CtCellContent& other);
+
     Glib::ustring toXml() const;
     static CtCellContent fromXml(const Glib::ustring& xml);
 };
@@ -315,6 +321,10 @@ public:
 
     // Update tsLastSave on a widget desc, returns the previous value.
     gint64 setWidgetTsLastSave(int charOffset, gint64 ts);
+
+    // Set the text read in an image, given as base64, wherever the image is in the node,
+    // also in the cells of rich tables. Returns false if it is not there.
+    bool setImageOcr(const std::string& encodedImage, const std::string& ocrText, const std::string& ocrBoxes);
 
     // Get widget descriptor at given char_offset. Returns empty desc (type==None) if not found.
     CtWidgetDesc getWidgetDescAt(int charOffset) const;

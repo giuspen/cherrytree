@@ -486,6 +486,7 @@ struct CtMatchRowData {
     int             anch_cell_idx;
     int             anch_offs_start;
     int             anch_offs_end;
+    int             anch_cell_img_offs; // image in a cell of a rich table: where it is in the cell, otherwise -1
 };
 class CtMatchDialogStore : public Gtk::ListStore
 {
@@ -503,6 +504,7 @@ public:
         Gtk::TreeModelColumn<int>            anch_cell_idx;
         Gtk::TreeModelColumn<int>            anch_offs_start;
         Gtk::TreeModelColumn<int>            anch_offs_end;
+        Gtk::TreeModelColumn<int>            anch_cell_img_offs;
         CtMatchModelColumns() {
             add(node_id);
             add(node_name);
@@ -515,6 +517,7 @@ public:
             add(anch_cell_idx);
             add(anch_offs_start);
             add(anch_offs_end);
+            add(anch_cell_img_offs);
         }
     } columns;
     std::array<int, 2>  dlg_size{0,0};
@@ -534,7 +537,8 @@ public:
                             const CtAnchWidgType anch_type,
                             const int anch_cell_idx,
                             const int anch_offs_start,
-                            const int anch_offs_end);
+                            const int anch_offs_end,
+                            const int anch_cell_img_offs = -1);
     void load_current_page();
     void load_next_page();
     void load_prev_page();

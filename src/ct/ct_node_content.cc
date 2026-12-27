@@ -127,6 +127,39 @@ bool CtCellContent::operator==(const CtCellContent& other) const
     return textSpans == other.textSpans && embeddedWidgets == other.embeddedWidgets;
 }
 
+static bool setImageOcrInDesc(CtWidgetDesc& desc, const std::string& encodedImage, const std::string& ocrText, const std::string& ocrBoxes)
+{
+    if (desc.type != CtAnchWidgType::ImagePng || desc.getContent() != encodedImage) return false;
+    // as in CtImagePng::to_widget_desc()
+    if (ocrText.empty()) desc.properties.erase("ocr_text");
+    else desc.setProperty("ocr_text", ocrText);
+    if (ocrBoxes.empty()) desc.properties.erase("ocr_boxes");
+    else desc.setProperty("ocr_boxes", ocrBoxes);
+    return true;
+}
+
+bool CtCellContent::setImageOcr(const std::string& encodedImage, const std::string& ocrText, const std::string& ocrBoxes)
+{
+    bool found{false};
+    for (auto& desc : embeddedWidgets) {
+        if (setImageOcrInDesc(desc, encodedImage, ocrText, ocrBoxes)) found = true;
+    }
+    return found;
+}
+
+void CtCellContent::keepOcrOf(const CtCellContent& other)
+{
+    for (auto& desc : embeddedWidgets) {
+        if (desc.type != CtAnchWidgType::ImagePng || !desc.getProperty("ocr_boxes").empty()) continue;
+        for (const auto& otherDesc : other.embeddedWidgets) {
+            if (otherDesc.type == CtAnchWidgType::ImagePng && !otherDesc.getProperty("ocr_boxes").empty() &&
+                setImageOcrInDesc(desc, otherDesc.getContent(), otherDesc.getProperty("ocr_text"), otherDesc.getProperty("ocr_boxes"))) {
+                break;
+            }
+        }
+    }
+}
+
 // Get total character count
 size_t CtNodeContent::length() const
 {
@@ -660,6 +693,21 @@ CtWidgetDesc CtNodeContent::replaceWidget(int charOffset, const CtWidgetDesc& ne
     CtWidgetDesc old = *w;
     *w = newWidget;
     return old;
+}
+
+bool CtNodeContent::setImageOcr(const std::string& encodedImage, const std::string& ocrText, const std::string& ocrBoxes)
+{
+    bool found{false};
+    for (auto& elem : _elements) {
+        if (!elem.isWidget()) continue;
+        if (setImageOcrInDesc(elem.widget, encodedImage, ocrText, ocrBoxes)) found = true;
+        for (auto& row : elem.widget.richTableData) {
+            for (auto& cell : row) {
+                if (cell.setImageOcr(encodedImage, ocrText, ocrBoxes)) found = true;
+            }
+        }
+    }
+    return found;
 }
 
 gint64 CtNodeContent::setWidgetTsLastSave(int charOffset, gint64 ts)

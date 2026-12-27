@@ -1426,14 +1426,20 @@ void CtCommandBridge::applyRichCellInPlace(gint64 nodeId,
                                            int charOffset,
                                            size_t row,
                                            size_t col,
-                                           const CtCellContent& content)
+                                           const CtCellContent& commandContent)
 {
+    CtCellContent content{commandContent};
     spdlog::debug("applyRichCellInPlace: node={} off={} ({},{}) widgets={} spans={}",
                   nodeId, charOffset, row, col,
                   content.embeddedWidgets.size(), content.textSpans.size());
     // Update the model first.
     if (_docModel) {
         if (auto node = _docModel->getNodeById(nodeId)) {
+            // the images may have been read after the command was made
+            const CtWidgetDesc table = node->getContent().getWidgetDescAt(charOffset);
+            if (row < table.richTableData.size() && col < table.richTableData[row].size()) {
+                content.keepOcrOf(table.richTableData[row][col]);
+            }
             node->getContent().setWidgetRichTableCell(charOffset, row, col, content);
         }
     }
@@ -1462,6 +1468,7 @@ void CtCommandBridge::applyRichCellInPlace(gint64 nodeId,
                             _richCellSession->cancel();
                         }
                         cell->populateFromContent(content);
+                        _pMainWin->ocr_enqueue_new_in_cell(nodeId, *cell);
                         cellBuf = cell->get_buffer();
                         spdlog::debug("applyRichCellInPlace: after populateFromContent, cell buffer char count={}",
                                       cellBuf ? cellBuf->get_char_count() : -1);
@@ -1497,6 +1504,18 @@ void CtCommandBridge::applyRichCellInPlace(gint64 nodeId,
         _docModel->notifyNodeChanged(nodeId);
     }
     _skipNextRebuildNodeId = -1;
+}
+
+void CtCommandBridge::setImageOcr(gint64 nodeId, const std::string& encodedImage, const std::string& ocrText, const std::string& ocrBoxes)
+{
+    if (_docModel) {
+        if (auto node = _docModel->getNodeById(nodeId)) {
+            (void)node->getContent().setImageOcr(encodedImage, ocrText, ocrBoxes);
+        }
+    }
+    if (_widgetEditNodeId == nodeId && _widgetEditIsRichCell) {
+        (void)_widgetEditOldCellContent.setImageOcr(encodedImage, ocrText, ocrBoxes);
+    }
 }
 
 void CtCommandBridge::setLiveWidgetTsLastSave(gint64 nodeId, int charOffset, gint64 ts)

@@ -172,6 +172,10 @@ public:
     void beginWidgetEdit(gint64 nodeId, CtAnchoredWidget* widget = nullptr, int row = -1, int col = -1);
     void endWidgetEdit();
 
+    // The text read in an image, given as base64, wherever the image is in the node. It goes into
+    // the model and into the cell under edit as it was before, so that it is no change to undo.
+    void setImageOcr(gint64 nodeId, const std::string& encodedImage, const std::string& ocrText, const std::string& ocrBoxes);
+
     // RT-4: Rich cell format support.
     // Returns true when the tracked widget is a CtTableRich cell.
     bool isTrackingRichCell() const;

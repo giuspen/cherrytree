@@ -2147,6 +2147,21 @@ void CtMainWin::tree_node_paste_from_other_window(CtMainWin* pWinToCopyFrom, gin
     _uCtActions->node_subnodes_paste2(other_ct_tree_iter, pWinToCopyFrom);
 }
 
+void CtMainWin::ocr_enqueue_new_in_cell(const gint64 nodeId, const CtRichCell& cell)
+{
+#ifdef HAVE_NCNN
+    for (CtAnchoredWidget* pWidget : cell.getEmbeddedWidgets()) {
+        auto pImagePng = dynamic_cast<CtImagePng*>(pWidget);
+        if (not pImagePng or not pImagePng->get_ocr_boxes().empty()) continue;
+        if (CtOcrManager* pOcr = get_ocr_manager()) {
+            pOcr->enqueue(pImagePng->get_raw_blob(), nodeId, pImagePng, true/*priority*/);
+        }
+    }
+#else
+    (void)nodeId; (void)cell;
+#endif
+}
+
 #ifdef HAVE_NCNN
 void CtMainWin::_init_ocr_manager()
 {
@@ -2200,10 +2215,9 @@ void CtMainWin::_ocr_enqueue_next_node()
     bool queueFull = false;
     if (ctIter) {
         int imgIdx = 0;
-        for (auto* pWidget : ctIter.get_anchored_widgets_fast()) {
-            if (pWidget->get_type() != CtAnchWidgType::ImagePng) continue;
-            auto* pImagePng = dynamic_cast<CtImagePng*>(pWidget);
-            if (not pImagePng or not pImagePng->get_ocr_boxes().empty()) continue;
+        for (const CtNodeImage& image : ctIter.get_images_png()) {
+            CtImagePng* pImagePng = image.pImagePng;
+            if (not pImagePng->get_ocr_boxes().empty()) continue;
             if (imgIdx++ < _ocrImgSkip) continue;
             if (not _pOcrManager->enqueue(pImagePng->get_raw_blob(), nodeId, pImagePng)) {
                 queueFull = true;
@@ -2237,21 +2251,29 @@ void CtMainWin::_process_one_ocr_result()
 {
     if (not _pOcrManager or _pOcrManager->resultQueue.empty()) return;
 
-    auto optResult = _pOcrManager->resultQueue.peek();
-    if (not optResult.has_value()) return;
-    CtOcrResult result = _pOcrManager->resultQueue.pop_front();
+    const CtOcrResult result = _pOcrManager->resultQueue.pop_front();
 
     CtTreeIter nodeIter = get_tree_store().get_node_from_node_id(result.nodeId);
     bool matched = false;
+    bool changed = false; // the same image may have been read twice
     if (nodeIter) {
-        for (auto* pWidget : nodeIter.get_anchored_widgets_fast()) {
-            if (pWidget != result.pImagePng) continue;
-            result.pImagePng->set_ocr_text(result.ocrText);
-            result.pImagePng->set_ocr_boxes(result.ocrBoxes);
-            update_window_save_needed(CtSaveNeededUpdType::nbuf, false, &nodeIter);
+        // by content: an undo or redo in the meantime makes the images of the node again
+        for (const CtNodeImage& image : nodeIter.get_images_png()) {
+            if (image.pImagePng->get_raw_blob() != result.pngBlob) continue;
             matched = true;
-            break;
+            if (image.pImagePng->get_ocr_text() == result.ocrText and image.pImagePng->get_ocr_boxes() == result.ocrBoxes) continue;
+            changed = true;
+            image.pImagePng->set_ocr_text(result.ocrText);
+            image.pImagePng->set_ocr_boxes(result.ocrBoxes);
         }
+    }
+    if (changed) {
+        const std::string encodedImage = Glib::Base64::encode(result.pngBlob);
+        const std::set<gint64> nodeIds{result.nodeId, nodeIter.get_node_id_data_holder()};
+        for (const gint64 nodeId : nodeIds) {
+            _pCtCommandBridge->setImageOcr(nodeId, encodedImage, result.ocrText, result.ocrBoxes);
+        }
+        update_window_save_needed(CtSaveNeededUpdType::nbuf, false, &nodeIter);
     }
     if (not matched) {
         spdlog::warn("CtOcrManager: result for node {} dropped — image widget not found", result.nodeId);

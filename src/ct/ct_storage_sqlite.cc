@@ -870,6 +870,23 @@ std::optional<std::vector<gint64>> CtStorageSqlite::get_nodes_with_images_missin
     while (sqlite3_step(stmt) == SQLITE_ROW) {
         nodeIds.push_back(sqlite3_column_int64(stmt, 0));
     }
+    // the images in the cells of tables are in the XML of the table
+    Sqlite3StmtAuto stmtGrid{_pDb, "SELECT node_id, txt FROM grid WHERE INSTR(txt,'<encoded_png')>0"};
+    if (stmtGrid.is_bad()) {
+        return std::nullopt;
+    }
+    while (sqlite3_step(stmtGrid) == SQLITE_ROW) {
+        const std::string xml = safe_sqlite3_column_text(stmtGrid, 1);
+        for (size_t pos = xml.find("<encoded_png"); pos != std::string::npos; pos = xml.find("<encoded_png", pos + 1u)) {
+            const std::string tag = xml.substr(pos, xml.find('>', pos) - pos);
+            auto f_has = [&tag](const char* attribute) { return tag.find(attribute) != std::string::npos; };
+            if (f_has(" filename=") or f_has(" anchor=") or f_has(" ocr_boxes=")) continue;
+            nodeIds.push_back(sqlite3_column_int64(stmtGrid, 0));
+            break;
+        }
+    }
+    std::sort(nodeIds.begin(), nodeIds.end());
+    nodeIds.erase(std::unique(nodeIds.begin(), nodeIds.end()), nodeIds.end());
     return nodeIds;
 }
 

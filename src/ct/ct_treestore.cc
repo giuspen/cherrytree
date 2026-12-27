@@ -815,6 +815,28 @@ void CtTreeIter::remove_all_embedded_widgets()
     }
 }
 
+// All the PNG images of the node, also the ones in the cells of rich tables
+std::vector<CtNodeImage> CtTreeIter::get_images_png() const
+{
+    std::vector<CtNodeImage> images;
+    for (CtAnchoredWidget* pWidget : get_anchored_widgets_fast()) {
+        if (auto pImagePng = dynamic_cast<CtImagePng*>(pWidget)) {
+            images.push_back(CtNodeImage{pImagePng});
+        }
+        else if (auto pTable = dynamic_cast<CtTableRich*>(pWidget)) {
+            const size_t numCols = pTable->get_num_columns();
+            for (size_t cellIdx = 0; cellIdx < pTable->get_num_rows() * numCols; ++cellIdx) {
+                for (CtAnchoredWidget* pInCell : pTable->getRichCell(cellIdx / numCols, cellIdx % numCols)->getEmbeddedWidgets()) {
+                    if (auto pImagePng = dynamic_cast<CtImagePng*>(pInCell)) {
+                        images.push_back(CtNodeImage{pImagePng, pTable, cellIdx});
+                    }
+                }
+            }
+        }
+    }
+    return images;
+}
+
 std::list<CtAnchoredWidget*> CtTreeIter::get_anchored_widgets_fast(const char doSort) const
 {
     if (*this) {

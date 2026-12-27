@@ -42,14 +42,13 @@ namespace OCR { class OCREngine; }
 struct CtOcrWorkItem {
     std::string pngBlob;
     gint64      nodeId;
-    CtImagePng* pImagePng;
     int         charOffset{0};
     bool        priority{false};
 };
 
 struct CtOcrResult {
     gint64         nodeId;
-    CtImagePng*    pImagePng;
+    std::string    pngBlob; // the image that was read
     Glib::ustring  ocrText;
     std::string    ocrBoxes;
 };

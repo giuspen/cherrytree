@@ -440,8 +440,14 @@ void CtDialogs::image_handle_dialog(Gtk::Window& parent_win,
                 Glib::ustring::compose("<b>%1:</b> %2", _("OCR"), _("Scanning...")));
             pButtonOcrShow->set_sensitive(false);
             s->ocrPollTimer.disconnect();
-            s->ocrPollTimer = Glib::signal_timeout().connect([pImagePng, pLabelOcrStatus, pButtonOcrShow](){
-                if (pImagePng->get_ocr_boxes().empty()) return true;
+            s->ocrPollTimer = Glib::signal_timeout().connect([pOcr, pImagePng, pLabelOcrStatus, pButtonOcrShow](){
+                if (pImagePng->get_ocr_boxes().empty()) {
+                    if (pOcr->pending_count() > 0 or not pOcr->resultQueue.empty()) return true;
+                    // the image could not be read
+                    pLabelOcrStatus->set_markup(
+                        Glib::ustring::compose("<b>%1:</b> %2", _("OCR"), _("Not scanned")));
+                    return false;
+                }
                 pLabelOcrStatus->set_markup(
                     Glib::ustring::compose("<b>%1:</b> %2", _("OCR"), _("Scanned")));
                 pButtonOcrShow->set_sensitive(true);

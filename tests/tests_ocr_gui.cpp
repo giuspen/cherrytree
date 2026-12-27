@@ -25,11 +25,15 @@
 
 #ifdef HAVE_NCNN
 
+#include "ct_actions.h"
 #include "ct_app.h"
+#include "ct_command_bridge.h"
 #include "ct_image.h"
 #include "ct_main_win.h"
 #include "ct_misc_utils.h"
 #include "ct_ocr.h"
+#include "ct_storage_control.h"
+#include "ct_table.h"
 #include "tests_common.h"
 
 #include <algorithm>
@@ -133,11 +137,16 @@ fs::path write_document(const fs::path& dir)
         }
         y += rPart->get_height();
     }
-    gchar* pBuffer{nullptr};
-    gsize bufferSize{0};
-    rPage->save_to_buffer(pBuffer, bufferSize, "png");
-    g_autofree gchar* pBase64 = g_base64_encode(reinterpret_cast<const guchar*>(pBuffer), bufferSize);
-    g_free(pBuffer);
+    // each image with a dot of its own color: a text that is read goes to all the equal images of a node
+    auto f_encoded_image = [&rPage](const int number)->std::string {
+        Gdk::Pixbuf::create_subpixbuf(rPage, 1190, 790, 4, 4)->fill(0x000000ff | (static_cast<guint32>(number) << 8));
+        gchar* pBuffer{nullptr};
+        gsize bufferSize{0};
+        rPage->save_to_buffer(pBuffer, bufferSize, "png");
+        g_autofree gchar* pBase64 = g_base64_encode(reinterpret_cast<const guchar*>(pBuffer), bufferSize);
+        g_free(pBuffer);
+        return pBase64;
+    };
 
     std::string xml{"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<cherrytree>"};
     auto f_node = [&](const int id, const std::string& name, const std::string& content) {
@@ -149,7 +158,8 @@ fs::path write_document(const fs::path& dir)
     for (int node = 0; node < kNodesWithImages; ++node) {
         std::string content{"<rich_text>images</rich_text>"};
         for (int image = 0; image < kImagesPerNode; ++image) {
-            content += fmt::format("<encoded_png char_offset=\"{}\" justification=\"left\" link=\"\">{}</encoded_png>", 6 + image, pBase64);
+            content += fmt::format("<encoded_png char_offset=\"{}\" justification=\"left\" link=\"\">{}</encoded_png>", 6 + image,
+                                   f_encoded_image(node * kImagesPerNode + image));
         }
         f_node(2 + node, fmt::format("images{}", node), content);
     }
@@ -159,12 +169,31 @@ fs::path write_document(const fs::path& dir)
     return filepath;
 }
 
+// A document of two nodes without images
+fs::path write_document_no_images(const fs::path& dir)
+{
+    std::string xml{"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<cherrytree>"};
+    int id{0};
+    for (const char* name : {"typing", "other"}) {
+        xml += fmt::format("<node name=\"{}\" unique_id=\"{}\" prog_lang=\"custom-colors\" tags=\"\" readonly=\"0\" "
+                           "custom_icon_id=\"0\" is_bold=\"0\" foreground=\"\" ts_creation=\"0\" ts_lastsave=\"0\">"
+                           "<rich_text>page\n</rich_text></node>", name, ++id);
+    }
+    xml += "</cherrytree>\n";
+    const fs::path filepath = dir / "no_images.ctdx";
+    g_file_set_contents(filepath.c_str(), xml.c_str(), xml.size(), nullptr);
+    return filepath;
+}
+
+using WriteDocument = std::function<fs::path(const fs::path&)>;
+
 class TestOcrScanApp : public CtApp
 {
 public:
-    explicit TestOcrScanApp(std::function<void(CtMainWin*)> steps)
+    TestOcrScanApp(std::function<void(CtMainWin*)> steps, WriteDocument f_write)
      : CtApp{"_test_ocr_scan", Gio::APPLICATION_NON_UNIQUE}
      , _steps{std::move(steps)}
+     , _f_write{std::move(f_write)}
     {
         _no_gui = true;
     }
@@ -178,7 +207,7 @@ private:
         CtMainWin* pWin = _create_window(false/*no_gui*/);
         g_autofree gchar* pDir = g_dir_make_tmp("ct_ocr_XXXXXX", nullptr);
         const fs::path dir{pDir};
-        const fs::path document = write_document(dir);
+        const fs::path document = _f_write(dir);
         auto windowGuard = scope_guard([&](void*) {
             pWin->force_exit() = true;
             remove_window(*pWin);
@@ -193,6 +222,7 @@ private:
     }
 
     std::function<void(CtMainWin*)> _steps;
+    WriteDocument _f_write;
 };
 
 // Without using the processor while there is nothing to do
@@ -283,10 +313,10 @@ bool wait_scan_start(CtMainWin* pWin)
     });
 }
 
-void run_app(std::function<void(CtMainWin*)> steps)
+void run_app(std::function<void(CtMainWin*)> steps, WriteDocument f_write = write_document)
 {
     if (not CtOcrManager::is_available()) GTEST_SKIP() << "OCR models not available";
-    TestOcrScanApp app{std::move(steps)};
+    TestOcrScanApp app{std::move(steps), std::move(f_write)};
     app.run(0, nullptr);
 }
 
@@ -322,10 +352,10 @@ TEST(OcrScanGui, SwitchingNodesIsAsFluidDuringAScan)
     run_app([](CtMainWin* pWin) {
         Times first, without, during;
         switch_nodes(pWin, 1, first); // loads the nodes
-        switch_nodes(pWin, 3, without);
+        switch_nodes(pWin, 5, without);
         ASSERT_EQ(0u, pWin->get_ocr_manager()->total_enqueued()) << "the scan started too early to compare";
         ASSERT_TRUE(wait_scan_start(pWin));
-        switch_nodes(pWin, 6, during);
+        switch_nodes(pWin, 12, during);
         ASSERT_GT(pWin->get_ocr_manager()->pending_count(), 0u) << "the scan ended too early to compare";
         expect_as_fluid("switching nodes", without, during);
     });
@@ -427,5 +457,277 @@ TEST(OcrScanGui, TypingComesFirstOnASharedCore)
     }, ::testing::ExitedWithCode(0), "");
 }
 #endif
+
+// ---- images in the cells of rich tables
+
+namespace {
+
+constexpr int kTableOffset{5}; // after the text of the page
+
+Glib::RefPtr<Gdk::Pixbuf> invoice_pixbuf()
+{
+    return Gdk::Pixbuf::create_from_file(Glib::build_filename(UT::unitTestsDataDir, "ocr_test_invoice.png"));
+}
+
+CtTableRich* find_table(CtMainWin* pWin)
+{
+    for (auto* pWidget : pWin->get_tree_store().get_node_from_node_id(1).get_anchored_widgets_fast()) {
+        if (auto pTable = dynamic_cast<CtTableRich*>(pWidget)) return pTable;
+    }
+    return nullptr;
+}
+
+// The image is always in the last cell
+CtImagePng* find_image(CtMainWin* pWin)
+{
+    CtTableRich* pTable = find_table(pWin);
+    if (not pTable) return nullptr;
+    for (auto* pWidget : pTable->getRichCell(1, 1)->getEmbeddedWidgets()) {
+        if (auto pImage = dynamic_cast<CtImagePng*>(pWidget)) return pImage;
+    }
+    return nullptr;
+}
+
+std::string image_text(CtMainWin* pWin)
+{
+    CtImagePng* pImage = find_image(pWin);
+    return pImage ? pImage->get_ocr_text().raw() : "no image";
+}
+
+bool image_is_read(CtMainWin* pWin)
+{
+    return std::string::npos != image_text(pWin).find("12345");
+}
+
+// The page gets a table of two rows and two columns, the first row higher than the window
+void insert_table(CtMainWin* pWin, const bool withImage)
+{
+    std::vector<std::vector<CtCellContent>> data(2, std::vector<CtCellContent>(2));
+    std::string lines{"line"};
+    for (int i = 0; i < 80; ++i) lines += "\nline";
+    data[0][0].textSpans.push_back(CtTextSpan{lines});
+    data[1][1].textSpans.push_back(CtTextSpan{"word"});
+    if (withImage) {
+        CtImagePng image{pWin, invoice_pixbuf(), "", 4, ""};
+        data[1][1].embeddedWidgets.push_back(image.to_widget_desc(4));
+    }
+    auto pTable = new CtTableRich{pWin, data, 400, kTableOffset, "", CtTableColWidths{}};
+    pTable->insertInTextBuffer(pWin->curr_buffer());
+    CtTreeIter iter = pWin->curr_tree_iter();
+    pWin->get_tree_store().addAnchoredWidgets(iter, {pTable}, &pWin->get_text_view().mm());
+    pWin->update_window_save_needed(CtSaveNeededUpdType::nbuf, false/*new_machine_state*/);
+}
+
+struct FileType
+{
+    const char* name;
+    CtDocType   docType;
+};
+
+// Opens again the document, with the table, from a file of the type
+void save_as_and_open(CtMainWin* pWin, const FileType& fileType, const std::string& node)
+{
+    const fs::path filepath = pWin->get_ct_storage()->get_file_path().parent_path() / fileType.name;
+    pWin->file_save_as(filepath.string(), fileType.docType, "");
+    ASSERT_FALSE(pWin->get_file_save_needed());
+    ASSERT_TRUE(pWin->file_open(filepath, node, ""/*anchor*/, ""/*password*/));
+    ASSERT_TRUE(find_table(pWin));
+}
+
+template<class T> void find_widgets(Gtk::Widget* pWidget, std::vector<T*>& found)
+{
+    if (auto pFound = dynamic_cast<T*>(pWidget)) found.push_back(pFound);
+    if (auto pContainer = dynamic_cast<Gtk::Container*>(pWidget)) {
+        for (Gtk::Widget* pChild : pContainer->get_children()) find_widgets(pChild, found);
+    }
+}
+
+// The visible dialog with a button, or toggle button, of this text
+template<class T> T* find_button_in_dialogs(const Glib::ustring& label)
+{
+    for (Gtk::Window* pWindow : Gtk::Window::list_toplevels()) {
+        if (not dynamic_cast<Gtk::Dialog*>(pWindow) or not pWindow->get_visible()) continue;
+        std::vector<T*> buttons;
+        find_widgets(pWindow, buttons);
+        for (T* pButton : buttons) {
+            if (pButton->get_label() == label) return pButton;
+        }
+    }
+    return nullptr;
+}
+
+// Search in all the nodes with the search window, as the user does
+void search(const Glib::ustring& text, CtMainWin* pWin, const Glib::ustring& range)
+{
+    pWin->get_ct_actions()->find_in_multiple_nodes();
+    auto pRange = find_button_in_dialogs<Gtk::RadioButton>(range);
+    ASSERT_TRUE(pRange);
+    pRange->set_active(true);
+    auto pTextInImages = find_button_in_dialogs<Gtk::CheckButton>(_("Text in Images"));
+    ASSERT_TRUE(pTextInImages);
+    pTextInImages->set_active(true);
+    auto pDialog = dynamic_cast<Gtk::Dialog*>(pRange->get_toplevel());
+    ASSERT_TRUE(pDialog);
+    std::vector<Gtk::Entry*> entries;
+    find_widgets(pDialog, entries);
+    ASSERT_FALSE(entries.empty());
+    entries.front()->set_text(text);
+    dynamic_cast<Gtk::Button*>(pDialog->get_widget_for_response(Gtk::RESPONSE_ACCEPT))->clicked();
+    run_events_for(300);
+}
+
+void expect_match_shown(CtMainWin* pWin)
+{
+    EXPECT_EQ("typing", pWin->curr_tree_iter().get_node_name());
+    CtImagePng* pImage = find_image(pWin);
+    ASSERT_TRUE(pImage);
+    const int highlightY = pImage->get_highlight_display_y();
+    ASSERT_GE(highlightY, 0);
+    int x{0}, y{-1};
+    Gtk::TextView& textView = pWin->get_text_view().mm();
+    ASSERT_TRUE(pImage->translate_coordinates(textView, 0, highlightY, x, y));
+    EXPECT_GE(y, 0);
+    EXPECT_LE(y, textView.get_allocated_height());
+    EXPECT_EQ(1u, find_table(pWin)->current_row());
+    EXPECT_EQ(1u, find_table(pWin)->current_column());
+}
+
+} // namespace
+
+class OcrInTableFilesGui : public ::testing::TestWithParam<FileType> {};
+
+INSTANTIATE_TEST_SUITE_P(FileTypes, OcrInTableFilesGui, ::testing::Values(
+    FileType{"table.ctbx", CtDocType::SQLite},
+    FileType{"table.ctdx", CtDocType::XML},
+    FileType{"table_dir", CtDocType::MultiFile}));
+
+TEST_P(OcrInTableFilesGui, IsReadWhenOpenedThenSavedAndFound)
+{
+    run_app([&](CtMainWin* pWin) {
+        insert_table(pWin, true/*withImage*/);
+        save_as_and_open(pWin, GetParam(), "other");
+        if (::testing::Test::HasFatalFailure()) return;
+        EXPECT_EQ("", image_text(pWin));
+        const auto f_missing = [&]{ return pWin->get_ct_storage()->get_storage_entity()->get_nodes_with_images_missing_ocr(); };
+        if (CtDocType::SQLite == GetParam().docType) { EXPECT_EQ(std::vector<gint64>{1}, f_missing()); }
+
+        ASSERT_TRUE(run_events_until(30000, [&]{ return image_is_read(pWin); })) << image_text(pWin);
+        EXPECT_TRUE(pWin->get_file_save_needed());
+        ASSERT_TRUE(pWin->file_save(false/*need_vacuum*/));
+        if (CtDocType::SQLite == GetParam().docType) { EXPECT_EQ(std::vector<gint64>{}, f_missing()); }
+
+        const fs::path filepath = pWin->get_ct_storage()->get_file_path();
+        ASSERT_TRUE(pWin->file_open(filepath, "other"/*node*/, ""/*anchor*/, ""/*password*/));
+        EXPECT_TRUE(image_is_read(pWin)) << image_text(pWin);
+        EXPECT_FALSE(pWin->get_file_save_needed());
+
+        search("12345", pWin, _("First in All Range"));
+        if (::testing::Test::HasFatalFailure()) return;
+        expect_match_shown(pWin);
+
+        ASSERT_FALSE(pWin->get_file_save_needed()); // it would ask
+        ASSERT_TRUE(pWin->file_open(filepath, "other"/*node*/, ""/*anchor*/, ""/*password*/));
+        search("12345", pWin, _("All, List Matches"));
+        if (::testing::Test::HasFatalFailure()) return;
+        Gtk::TreeView* pMatches{nullptr};
+        for (Gtk::Window* pWindow : Gtk::Window::list_toplevels()) {
+            if (not dynamic_cast<Gtk::Dialog*>(pWindow) or not pWindow->get_visible()) continue;
+            std::vector<Gtk::TreeView*> treeViews;
+            find_widgets(pWindow, treeViews);
+            if (not treeViews.empty()) pMatches = treeViews.front();
+        }
+        ASSERT_TRUE(pMatches);
+        ASSERT_EQ(1u, pMatches->get_model()->children().size());
+        pMatches->set_cursor(Gtk::TreePath{"0"});
+        run_events_for(300);
+        expect_match_shown(pWin);
+        dynamic_cast<Gtk::Dialog*>(pMatches->get_toplevel())->close();
+        run_events_for(100);
+        EXPECT_LT(find_image(pWin)->get_highlight_display_y(), 0);
+    }, write_document_no_images);
+}
+
+TEST(OcrInTableGui, RescanInTheDialogEnds)
+{
+    run_app([](CtMainWin* pWin) {
+        insert_table(pWin, true/*withImage*/);
+        run_events_for(200);
+        pWin->get_ct_actions()->curr_image_anchor = find_image(pWin);
+        pWin->get_ct_actions()->image_edit();
+        run_events_for(200);
+        auto pShow = find_button_in_dialogs<Gtk::ToggleButton>(_("Show OCR Text"));
+        auto pRescan = find_button_in_dialogs<Gtk::Button>(_("Rescan OCR"));
+        ASSERT_TRUE(pShow and pRescan);
+        EXPECT_FALSE(pShow->get_sensitive());
+        pRescan->clicked();
+        EXPECT_TRUE(run_events_until(30000, [&]{ return pShow->get_sensitive(); }));
+        EXPECT_TRUE(image_is_read(pWin)) << image_text(pWin);
+        pShow->set_active(true);
+        EXPECT_GE(find_image(pWin)->get_highlight_display_y(), 0);
+        dynamic_cast<Gtk::Dialog*>(pRescan->get_toplevel())->response(Gtk::RESPONSE_REJECT);
+        run_events_for(100);
+    }, write_document_no_images);
+}
+
+TEST(OcrInTableGui, NewImageIsReadAndUndoKeepsTheText)
+{
+    run_app([](CtMainWin* pWin) {
+        insert_table(pWin, false/*withImage*/);
+        save_as_and_open(pWin, FileType{"table.ctbx", CtDocType::SQLite}, "typing");
+        if (::testing::Test::HasFatalFailure()) return;
+        run_events_for(3300); // the scan after opening finds nothing
+        CtActions* pActions = pWin->get_ct_actions();
+        CtCommandBridge* pBridge = pWin->get_command_bridge();
+        CtTableRich* pTable = find_table(pWin);
+        pTable->set_current_row_column(1, 1);
+        pTable->grab_focus();
+        pActions->curr_table_anchor = pTable;
+        pBridge->beginWidgetEdit(1, pTable, 1, 1);
+        run_events_for(50);
+        const auto f_num_steps = [&]{ return pBridge->getUndoStackDescriptions().size(); };
+        const size_t stepsBefore = f_num_steps();
+        auto rCellBuffer = pTable->get_buffer(1, 1);
+        rCellBuffer->place_cursor(rCellBuffer->end());
+        pActions->image_insert_png(rCellBuffer->end(), invoice_pixbuf(), "", "");
+        EXPECT_EQ("", image_text(pWin));
+        EXPECT_EQ(stepsBefore + 1, f_num_steps());
+        ASSERT_TRUE(run_events_until(30000, [&]{ return image_is_read(pWin); })) << image_text(pWin);
+
+        // the text that was read is no step of its own, neither by itself nor with the next change
+        pBridge->flushRichCellSession();
+        pBridge->commitRichCellFormatChange("nothing");
+        EXPECT_EQ(stepsBefore + 1, f_num_steps());
+        rCellBuffer->place_cursor(rCellBuffer->end());
+        rCellBuffer->insert_at_cursor("typed ");
+        pBridge->flushRichCellSession();
+        EXPECT_EQ(stepsBefore + 2, f_num_steps());
+
+        pActions->requested_step_back(); // the word
+        EXPECT_EQ(stepsBefore + 1, f_num_steps());
+        EXPECT_TRUE(image_is_read(pWin)) << image_text(pWin);
+        pActions->requested_step_ahead();
+        EXPECT_TRUE(image_is_read(pWin)) << image_text(pWin);
+        pActions->requested_step_back();
+        pActions->requested_step_back(); // the image
+        EXPECT_EQ(stepsBefore, f_num_steps());
+        EXPECT_EQ("no image", image_text(pWin));
+        run_events_for(50);
+        pActions->requested_step_ahead();
+        EXPECT_TRUE(run_events_until(30000, [&]{ return image_is_read(pWin); })) << image_text(pWin);
+
+        // an undo of a step made before the image was read
+        rCellBuffer = find_table(pWin)->get_buffer(1, 1);
+        rCellBuffer->place_cursor(rCellBuffer->end());
+        pActions->requested_step_back();
+        EXPECT_EQ("no image", image_text(pWin));
+        pActions->requested_step_ahead();
+        pBridge->beginWidgetEdit(1, find_table(pWin), 1, 1);
+        rCellBuffer->insert_at_cursor("typed ");
+        pBridge->flushRichCellSession();
+        ASSERT_TRUE(run_events_until(30000, [&]{ return image_is_read(pWin); })) << image_text(pWin);
+        pActions->requested_step_back();
+        EXPECT_TRUE(image_is_read(pWin)) << image_text(pWin);
+    }, write_document_no_images);
+}
 
 #endif // HAVE_NCNN

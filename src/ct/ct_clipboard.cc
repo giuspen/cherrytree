@@ -1132,6 +1132,7 @@ void CtClipboard::on_received_to_rich_text(const Gtk::SelectionData& selection_d
                 pCell->addEmbeddedWidget(w);
             }
             pBridge->commitRichCellFormatChange("Paste clipboard");
+            _pCtMainWin->ocr_enqueue_new_in_cell(_pCtMainWin->curr_tree_iter().get_node_id(), *pCell);
             pTextView->scroll_to(pTextView->get_buffer()->get_insert());
             return;
         }
@@ -1178,6 +1179,7 @@ void CtClipboard::on_received_to_rich_text(const Gtk::SelectionData& selection_d
                 cmd->setNewScrollPos(scrollPos);
                 pBridge->addCommandToStack(std::move(cmd));
             }
+            _pCtMainWin->ocr_enqueue_new_in_cell(richNodeId, *pCell);
             pTextView->scroll_to(pTextView->get_buffer()->get_insert());
             return;
         }
@@ -1622,6 +1624,7 @@ void CtClipboard::on_received_to_html(const Gtk::SelectionData& selection_data, 
                 } else {
                     pBridge->commitRichCellFormatChange("Paste clipboard");
                 }
+                _pCtMainWin->ocr_enqueue_new_in_cell(_pCtMainWin->curr_tree_iter().get_node_id(), *pCell);
                 pTextView->scroll_to(pTextView->get_buffer()->get_insert());
                 return;
             }

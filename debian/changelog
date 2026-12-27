@@ -30,6 +30,8 @@ cherrytree-docmodel (1.7.4+docmodel24-1) plucky; urgency=low
     lost after changing the text before it in the cell
   * Rich tables: a web address or a node name typed in a cell becomes a link
     in the cell; the link went to the page, after asking for a name
+  * Rich tables: the text in the images of the cells is read, saved and found
+    by the search. "Rescan OCR" never ended for them
   * Find and replace: the targets of the links in rich table cells are found
     and replaced; a link of another node was changed in the open page
   * Undoing text typed after a new link in the page turned the link into

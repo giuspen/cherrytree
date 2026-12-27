@@ -109,7 +109,7 @@ CtOcrManager::~CtOcrManager()
 
 bool CtOcrManager::enqueue(const std::string& pngBlob, gint64 nodeId, CtImagePng* pImagePng, bool priority)
 {
-    auto* pItem = new CtOcrWorkItem{pngBlob, nodeId, pImagePng, pImagePng->getOffset(), priority};
+    auto* pItem = new CtOcrWorkItem{pngBlob, nodeId, pImagePng->getOffset(), priority};
     const bool pushed = priority ? _workQueue.push_front(pItem, true/*force*/) : _workQueue.push_back(pItem);
     if (not pushed) {
         delete pItem;
@@ -130,12 +130,9 @@ void CtOcrManager::enqueue_all_missing(CtTreeStore& treeStore)
     size_t count = 0;
     treeStore.get_store()->foreach_iter([&](const Gtk::TreeModel::iterator& iter) -> bool {
         CtTreeIter ctIter = treeStore.to_ct_tree_iter(iter);
-        std::list<CtAnchoredWidget*> widgets = ctIter.get_anchored_widgets_fast();
-        for (auto* pWidget : widgets) {
-            if (pWidget->get_type() != CtAnchWidgType::ImagePng) continue;
-            auto* pImagePng = dynamic_cast<CtImagePng*>(pWidget);
-            if (not pImagePng or not pImagePng->get_ocr_boxes().empty()) continue;
-            enqueue(pImagePng->get_raw_blob(), ctIter.get_node_id(), pImagePng);
+        for (const CtNodeImage& image : ctIter.get_images_png()) {
+            if (not image.pImagePng->get_ocr_boxes().empty()) continue;
+            enqueue(image.pImagePng->get_raw_blob(), ctIter.get_node_id(), image.pImagePng);
             ++count;
         }
         return false; // continue iteration
@@ -148,12 +145,8 @@ void CtOcrManager::enqueue_all(CtTreeStore& treeStore)
     size_t count = 0;
     treeStore.get_store()->foreach_iter([&](const Gtk::TreeModel::iterator& iter) -> bool {
         CtTreeIter ctIter = treeStore.to_ct_tree_iter(iter);
-        std::list<CtAnchoredWidget*> widgets = ctIter.get_anchored_widgets_fast();
-        for (auto* pWidget : widgets) {
-            if (pWidget->get_type() != CtAnchWidgType::ImagePng) continue;
-            auto* pImagePng = dynamic_cast<CtImagePng*>(pWidget);
-            if (not pImagePng) continue;
-            enqueue(pImagePng->get_raw_blob(), ctIter.get_node_id(), pImagePng);
+        for (const CtNodeImage& image : ctIter.get_images_png()) {
+            enqueue(image.pImagePng->get_raw_blob(), ctIter.get_node_id(), image.pImagePng);
             ++count;
         }
         return false;
@@ -291,7 +284,7 @@ void CtOcrManager::_worker_func()
 
         CtOcrResult result;
         result.nodeId = pItem->nodeId;
-        result.pImagePng = pItem->pImagePng;
+        result.pngBlob = std::move(pItem->pngBlob);
         result.ocrText = std::move(ocrData.text);
         result.ocrBoxes = std::move(ocrData.boxes);
         resultQueue.push_back(result);
