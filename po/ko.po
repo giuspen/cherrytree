@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-27 22:52+0100\n"
 "PO-Revision-Date: 2025-12-25 19:08+0900\n"
 "Last-Translator: sean.lee <icarusean@gmail.com>\n"
 "Language-Team: Korean\n"
@@ -158,20 +158,11 @@ msgstr "최신 버전을 사용하고 있습니다."
 msgid "You Are Using a Development Version."
 msgstr "개발 버전을 사용하고 있습니다."
 
-msgid "Who is the Parent?"
-msgstr "부모 노트 어떤것입니까?"
-
 msgid "Cancel"
 msgstr "취소"
 
 msgid "OK"
 msgstr "확인"
-
-msgid "The Tree Root"
-msgstr "Tree의 루트"
-
-msgid "The Selected Node"
-msgstr "선택된 노트"
 
 msgid "Rename"
 msgstr "이름 변경"
@@ -733,9 +724,6 @@ msgstr "행"
 
 msgid "Columns"
 msgstr "열"
-
-msgid "Default Width"
-msgstr "기본 폭"
 
 msgid "Table Size"
 msgstr "표 크기"
@@ -2582,12 +2570,6 @@ msgstr "이미지를 PNG로 저장...(_S)"
 msgid "Save the Selected Image as a PNG file"
 msgstr "선택 이미지를 PNG 파일로 저장"
 
-msgid "_Edit Image..."
-msgstr "이미지 편집...(_E)"
-
-msgid "Edit the Selected Image"
-msgstr "선택 이미지 편집"
-
 msgid "C_ut Image"
 msgstr "이미지 잘라내기(_U)"
 
@@ -2986,9 +2968,6 @@ msgstr "탭의 폭"
 msgid "Insert Spaces Instead of Tabs"
 msgstr "탭 대신 공백을 삽입"
 
-msgid "Use Line Wrapping"
-msgstr "줄 바꿈을 사용"
-
 msgid "Line Wrapping Indentation"
 msgstr "줄 바꿈 들여 쓰기 (px)"
 
@@ -3202,6 +3181,866 @@ msgstr "Leo 문서"
 msgid "Are you sure to Reset to Default?"
 msgstr "기본값으로 초기화 하겠습니까?"
 
+msgid "A Fork of CherryTree"
+msgstr ""
+
+msgid "This format cannot store password protected areas. Unlock them first."
+msgstr ""
+
+#, c-format
+msgid "AI agent deletions allowed until %s"
+msgstr "AI 에이전트의 삭제를 %s까지 허용함"
+
+msgid "Password _Protection"
+msgstr "비밀번호 보호(_P)"
+
+msgid "Co_lumn"
+msgstr "열(_L)"
+
+msgid "_Row"
+msgstr "행(_R)"
+
+msgid "New _Drawing Canvas"
+msgstr "새 그리기 캔버스(_D)"
+
+msgid "Create a New Drawing Canvas"
+msgstr "새 그리기 캔버스 만들기"
+
+msgid "Canvas _Editing Mode"
+msgstr "캔버스 편집 모드(_E)"
+
+msgid "Toggle Canvas Editing Mode On/Off"
+msgstr "캔버스 편집 모드 켜기/끄기"
+
+msgid "Insert _Emoji..."
+msgstr "이모지 넣기(_E)..."
+
+msgid "Insert an Emoji"
+msgstr "이모지 넣기"
+
+msgid "Insert Horizontal _Line"
+msgstr "가로줄 넣기(_L)"
+
+msgid "Insert Horizontal Line"
+msgstr "가로줄 넣기"
+
+msgid "Cu_t"
+msgstr "잘라내기(_T)"
+
+msgid "Cut"
+msgstr "잘라내기"
+
+msgid "_Copy"
+msgstr "복사(_C)"
+
+msgid "Copy"
+msgstr "복사"
+
+msgid "_Paste"
+msgstr "붙여넣기(_P)"
+
+msgid "Cell Align H. _Left"
+msgstr "셀 왼쪽 맞춤(_L)"
+
+msgid "Align Current Cell Content Horizontally Left"
+msgstr "현재 셀의 내용을 왼쪽으로 맞추기"
+
+msgid "Cell Align H. _Center"
+msgstr "셀 가로 가운데 맞춤(_C)"
+
+msgid "Align Current Cell Content Horizontally Center"
+msgstr "현재 셀의 내용을 가로 가운데로 맞추기"
+
+msgid "Cell Align H. _Right"
+msgstr "셀 오른쪽 맞춤(_R)"
+
+msgid "Align Current Cell Content Horizontally Right"
+msgstr "현재 셀의 내용을 오른쪽으로 맞추기"
+
+msgid "Allow/Deny _AI Agent Access"
+msgstr "AI 에이전트 접근 허용/거부(_A)"
+
+msgid "Toggle Allow/Deny AI Agent (MCP) Access to the Open Document"
+msgstr "열린 문서에 대한 AI 에이전트(MCP)의 접근을 허용하거나 거부"
+
+msgid "OCR All _Images"
+msgstr "모든 그림 OCR(_I)"
+
+msgid "Run OCR on All Images Without OCR Text"
+msgstr "OCR 텍스트가 없는 모든 그림을 OCR로 읽기"
+
+msgid "_Re-OCR All Images"
+msgstr "모든 그림 OCR 다시 실행(_R)"
+
+msgid "Re-run OCR on All Images"
+msgstr "모든 그림을 OCR로 다시 읽기"
+
+msgid "_Password Protect Subtree..."
+msgstr "하위 트리를 비밀번호로 보호(_P)..."
+
+msgid "Encrypt the Selected Node and its Subnodes with a Password"
+msgstr "선택한 노트와 하위 노트를 비밀번호로 암호화"
+
+msgid "Chan_ge Subtree Password..."
+msgstr "하위 트리 비밀번호 바꾸기(_G)..."
+
+msgid "Change the Password of the Selected Password Protected Area"
+msgstr "선택한 보호 영역의 비밀번호 바꾸기"
+
+msgid "Remo_ve Password Protection..."
+msgstr "비밀번호 보호 없애기(_V)..."
+
+msgid "Remove the Password Protection from the Selected Area"
+msgstr "선택한 영역의 비밀번호 보호 없애기"
+
+msgid "_Lock Protected Areas"
+msgstr "보호된 영역 잠그기(_L)"
+
+msgid "Lock Every Unlocked Password Protected Area Now"
+msgstr "잠금이 풀린 보호 영역을 지금 모두 잠그기"
+
+msgid "Show/Hide _Timeline Panel"
+msgstr "타임라인 보이기/숨기기(_T)"
+
+msgid "Toggle Show/Hide Timeline Panel"
+msgstr "타임라인 창 보이기 또는 숨기기"
+
+msgid "Image _Properties..."
+msgstr "그림 속성(_P)..."
+
+msgid "_OCR This Image"
+msgstr "이 그림 OCR(_O)"
+
+msgid "Run OCR on This Image"
+msgstr "이 그림의 글자를 OCR로 읽기"
+
+msgid "Canvas"
+msgstr "캔버스"
+
+msgid "Show Password"
+msgstr "비밀번호 표시"
+
+msgid "Copied"
+msgstr ""
+
+msgid "AI Agent"
+msgstr "AI 에이전트"
+
+msgid "Deny"
+msgstr "거부"
+
+msgid "Allow Deletions for 10 Minutes"
+msgstr "10분 동안 삭제 허용"
+
+msgid "Allow"
+msgstr "허용"
+
+#, c-format
+msgid "Enter Password for '%s'"
+msgstr "'%s'의 비밀번호 입력"
+
+#, c-format
+msgid "Password Protect '%s'"
+msgstr "'%s'을(를) 비밀번호로 보호"
+
+msgid "Repeat Password"
+msgstr "비밀번호 다시 입력"
+
+msgid "This node and all its subnodes will be encrypted in the document."
+msgstr "이 노트와 모든 하위 노트가 문서 안에서 암호화됩니다."
+
+msgid "If you lose this password the content cannot be recovered."
+msgstr "이 비밀번호를 잃어버리면 내용을 되살릴 수 없습니다."
+
+msgid "Menu Bar"
+msgstr "메뉴 표시줄"
+
+msgid "Context Menus"
+msgstr "상황에 맞는 메뉴"
+
+msgid "Timeline"
+msgstr "타임라인"
+
+msgid "Enable Node Size in Statusbar"
+msgstr ""
+
+msgid "Enable Subnodes Count in Statusbar"
+msgstr ""
+
+msgid "Show Node Name Header"
+msgstr ""
+
+msgid "Show Node Name in Header"
+msgstr ""
+
+msgid "Auto-Size Last Visited Node Buttons to Fit Name"
+msgstr ""
+
+msgid "Last Visited Nodes as History (Allow Duplicates)"
+msgstr ""
+
+msgid "Header Bar Full Window Width"
+msgstr ""
+
+msgid "Enable Timeline"
+msgstr "타임라인 켜기"
+
+msgid "Retention (days of use)"
+msgstr "보관 (사용 일수)"
+
+msgid ""
+"Entries are kept for this many days that CherryTree is actually used, not "
+"calendar days. 0 = unlimited."
+msgstr ""
+
+msgid "Retention"
+msgstr "보관"
+
+msgid "Replay cycles"
+msgstr "재생 반복"
+
+msgid ""
+"Number of times to cycle between before/after states when replaying a "
+"timeline entry."
+msgstr ""
+"타임라인 항목을 재생할 때 바뀌기 전과 후의 상태를 번갈아 보여 주는 횟수입니"
+"다."
+
+msgid "Highlight Color"
+msgstr "강조 색"
+
+msgid "Color of the area highlighted while a timeline entry is replayed."
+msgstr ""
+
+msgid "Replay"
+msgstr "재생"
+
+msgid "Show Node Icons"
+msgstr "노트 아이콘 표시"
+
+msgid "Show Visited Nodes"
+msgstr "방문한 노트 표시"
+
+msgid ""
+"Opening a node adds it to the timeline, so that the timeline lists the nodes "
+"visited as well as the ones changed."
+msgstr ""
+"노트를 열면 타임라인에 추가되어, 바뀐 노트뿐 아니라 방문한 노트도 나타납니다."
+
+msgid "Display"
+msgstr "표시"
+
+msgid "Clear Timeline"
+msgstr "타임라인 지우기"
+
+msgid "Actions"
+msgstr "동작"
+
+msgid "Some Password Protected Areas are Locked."
+msgstr "비밀번호로 보호된 일부 영역이 잠겨 있습니다."
+
+msgid "Their content will be left out of the export:"
+msgstr "다음 내용은 내보내기에서 빠집니다:"
+
+msgid "Continue anyway?"
+msgstr "그래도 계속할까요?"
+
+msgid "A password protected area cannot contain another one."
+msgstr "비밀번호로 보호된 영역 안에 다른 보호 영역을 둘 수 없습니다."
+
+msgid "Move out of the Password Protected Area?"
+msgstr "비밀번호로 보호된 영역 밖으로 옮길까요?"
+
+msgid "This node and its subnodes will no longer be encrypted."
+msgstr "이 노트와 하위 노트는 더 이상 암호화되지 않습니다."
+
+msgid "This Password Protected Area is Locked."
+msgstr "비밀번호로 보호된 이 영역은 잠겨 있습니다."
+
+msgid "Unlock it first, so that you can see what would be deleted."
+msgstr "무엇이 삭제되는지 볼 수 있도록 먼저 잠금을 푸세요."
+
+#, c-format
+msgid "Node '%s' not found"
+msgstr "노트 '%s'을(를) 찾을 수 없습니다"
+
+msgid "This format cannot store password protected areas."
+msgstr ""
+
+msgid "Unlock these areas first, or save as a SQLite document:"
+msgstr ""
+
+msgid "Save the Protected Content Unencrypted?"
+msgstr ""
+
+msgid ""
+"This format cannot store password protected areas. The content of every "
+"protected area will be written to the new document unencrypted, and the "
+"protection will not carry over."
+msgstr ""
+
+msgid "This node is already password protected."
+msgstr "이 노트는 이미 비밀번호로 보호되어 있습니다."
+
+msgid "This node is already inside a password protected area."
+msgstr "이 노트는 이미 비밀번호로 보호된 영역 안에 있습니다."
+
+msgid "Password protected areas require the SQLite document format."
+msgstr ""
+
+msgid "This node is not password protected."
+msgstr "이 노트는 비밀번호로 보호되어 있지 않습니다."
+
+msgid "Remove the Password Protection?"
+msgstr "비밀번호 보호를 없앨까요?"
+
+msgid "This document has no password protected areas."
+msgstr "이 문서에는 비밀번호로 보호된 영역이 없습니다."
+
+msgid "Drawing Canvases"
+msgstr "그리기 캔버스"
+
+msgid "Text in Images"
+msgstr "그림 속 글자"
+
+msgid ""
+"At least one password protected area was skipped because it is locked.\n"
+"Unlock it and search again to include its content."
+msgstr ""
+"비밀번호로 보호된 영역이 하나 이상 잠겨 있어 건너뛰었습니다.\n"
+"내용을 포함하려면 잠금을 풀고 다시 찾으세요."
+
+msgid "Inserting a Table inside a Rich Table Cell is not supported."
+msgstr "서식 있는 표의 셀 안에는 표를 넣을 수 없습니다."
+
+msgid "Inserting a CodeBox inside a Rich Table Cell is not supported."
+msgstr ""
+
+msgid ""
+"Inserting a Table of Contents inside a Rich Table Cell is not supported."
+msgstr "서식 있는 표의 셀 안에는 목차를 넣을 수 없습니다."
+
+msgid "Select"
+msgstr "선택"
+
+msgid "Pencil"
+msgstr "연필"
+
+msgid "Shape"
+msgstr "도형"
+
+msgid "Rotate"
+msgstr "회전"
+
+msgid "Polyline"
+msgstr "꺾은선"
+
+msgid "Bezier Curve"
+msgstr "베지어 곡선"
+
+msgid "Rectangle"
+msgstr "직사각형"
+
+msgid "Rounded Rectangle"
+msgstr "둥근 직사각형"
+
+msgid "Ellipse"
+msgstr "타원"
+
+msgid "Triangle"
+msgstr "삼각형"
+
+msgid "Diamond"
+msgstr "마름모"
+
+msgid "Arrow"
+msgstr "화살표"
+
+msgid "Double Arrow"
+msgstr "양쪽 화살표"
+
+msgid "Shape (Rectangle)"
+msgstr "도형 (직사각형)"
+
+msgid "Shape (Rounded Rectangle)"
+msgstr "도형 (둥근 직사각형)"
+
+msgid "Shape (Ellipse)"
+msgstr "도형 (타원)"
+
+msgid "Shape (Triangle)"
+msgstr "도형 (삼각형)"
+
+msgid "Shape (Diamond)"
+msgstr "도형 (마름모)"
+
+msgid "Shape (Arrow)"
+msgstr "도형 (화살표)"
+
+msgid "Shape (Double Arrow)"
+msgstr "도형 (양쪽 화살표)"
+
+msgid "Line Width"
+msgstr "선 굵기"
+
+msgid "Arrow Heads"
+msgstr "화살촉"
+
+msgid "None"
+msgstr "없음"
+
+msgid "End (Solid)"
+msgstr "끝 (채움)"
+
+msgid "End (Open)"
+msgstr "끝 (열림)"
+
+msgid "Start (Solid)"
+msgstr "시작 (채움)"
+
+msgid "Start (Open)"
+msgstr "시작 (열림)"
+
+msgid "Both (Solid)"
+msgstr "양쪽 (채움)"
+
+msgid "Both (Open)"
+msgstr "양쪽 (열림)"
+
+msgid "Line Style"
+msgstr "선 모양"
+
+msgid "Choose Color"
+msgstr ""
+
+msgid "Stroke Color"
+msgstr "선 색"
+
+msgid "Fill Color"
+msgstr "채우기 색"
+
+msgid "Opacity"
+msgstr "불투명도"
+
+msgid "Fill"
+msgstr "채우기"
+
+msgid "Fill shapes"
+msgstr "도형 채우기"
+
+msgid "Canvas Properties"
+msgstr "캔버스 속성"
+
+msgid "Delete Drawing Canvas"
+msgstr "그리기 캔버스 삭제"
+
+msgid "Are you sure you want to delete this drawing canvas?"
+msgstr "이 그리기 캔버스를 삭제할까요?"
+
+msgid "Insert Text"
+msgstr "텍스트 넣기"
+
+msgid "Text:"
+msgstr ""
+
+msgid "Font:"
+msgstr ""
+
+msgid "Cut Strokes"
+msgstr "선 잘라내기"
+
+msgid "Copy Strokes"
+msgstr "선 복사"
+
+msgid "Paste Strokes"
+msgstr "선 붙여넣기"
+
+msgid "Delete Strokes"
+msgstr "선 삭제"
+
+msgid "Canvas Properties..."
+msgstr "캔버스 속성..."
+
+msgid "Cut Drawing Canvas"
+msgstr "그리기 캔버스 잘라내기"
+
+msgid "Copy Drawing Canvas"
+msgstr "그리기 캔버스 복사"
+
+msgid "Paste Drawing Canvas"
+msgstr "그리기 캔버스 붙여넣기"
+
+msgid "AI Agent Access Denied"
+msgstr "AI 에이전트 접근 거부됨"
+
+msgid "AI Agent Access Allowed"
+msgstr "AI 에이전트 접근 허용됨"
+
+msgid "AI agents can now read and change the open document."
+msgstr "이제 AI 에이전트가 열린 문서를 읽고 바꿀 수 있습니다."
+
+msgid "To connect an agent, do this once:"
+msgstr "에이전트를 연결하려면 다음을 한 번만 하세요:"
+
+msgid "<b>Claude Code</b>, in a terminal:"
+msgstr ""
+
+msgid "<b>Codex CLI</b>, in a terminal:"
+msgstr ""
+
+msgid "<b>Gemini CLI</b>, in ~/.gemini/settings.json under \"mcpServers\":"
+msgstr ""
+
+msgid ""
+"<b>GitHub Copilot</b>, in ~/.copilot/mcp-config.json under \"mcpServers\":"
+msgstr ""
+
+msgid ""
+"Deletions by an agent ask you first, and every change an agent makes can be "
+"undone with Undo."
+msgstr ""
+"에이전트는 삭제하기 전에 먼저 묻고, 에이전트가 바꾼 것은 모두 실행 취소로 되"
+"돌릴 수 있습니다."
+
+msgid "Table of Contents"
+msgstr "목차"
+
+msgid ""
+"The Text in this Table cannot be Formatted.\n"
+"To Format it, select \"Rich Table\" in \"Edit Table Properties\"."
+msgstr ""
+
+msgid "The Text in a CodeBox cannot be Formatted."
+msgstr ""
+
+msgid "Node"
+msgstr "노트"
+
+msgid "Operation"
+msgstr "작업"
+
+msgid "Time"
+msgstr "시간"
+
+msgid "deleted"
+msgstr "삭제됨"
+
+msgid "Visited"
+msgstr "방문함"
+
+msgid "1 action"
+msgstr "동작 1개"
+
+#, c-format
+msgid "%s actions"
+msgstr "동작 %s개"
+
+msgid "Move to "
+msgstr ""
+
+msgid "Image"
+msgstr "그림"
+
+msgid "LaTeX"
+msgstr "LaTeX"
+
+msgid "Anchor"
+msgstr "앵커"
+
+msgid "Embedded File"
+msgstr "포함된 파일"
+
+msgid "Terminal"
+msgstr ""
+
+msgid "Link"
+msgstr "링크"
+
+msgid "Codebox"
+msgstr ""
+
+msgid "Table Cell"
+msgstr "표의 셀"
+
+msgid "Context Menu:"
+msgstr "상황에 맞는 메뉴:"
+
+msgid "Use Line Wrapping (CodeBoxes and Tables)"
+msgstr ""
+
+msgid "Lock Password Protected Areas After"
+msgstr "비밀번호로 보호된 영역을 잠글 때까지의 시간"
+
+msgid "Minutes of Inactivity"
+msgstr "분 동안 사용하지 않음"
+
+msgid "Ask Before AI Agents Delete"
+msgstr "AI 에이전트가 삭제하기 전에 묻기"
+
+msgid "Edit"
+msgstr ""
+
+msgid "Insert"
+msgstr "삽입"
+
+msgid "Search"
+msgstr "찾기"
+
+msgid "Move Menu Up"
+msgstr "메뉴 위로 옮기기"
+
+msgid "Move Menu Down"
+msgstr "메뉴 아래로 옮기기"
+
+msgid "Menu:"
+msgstr "메뉴:"
+
+msgid "end submenu"
+msgstr ""
+
+msgid "New Submenu..."
+msgstr "새 하위 메뉴..."
+
+msgid "Move to Parent..."
+msgstr "상위 메뉴로 옮기기..."
+
+msgid "Submenu Name"
+msgstr "하위 메뉴 이름"
+
+msgid "Select the Target Parent Node"
+msgstr "옮길 상위 노트 선택"
+
+msgid "Protected"
+msgstr "보호됨"
+
+msgid "Invalid node."
+msgstr "잘못된 노트입니다."
+
+msgid ""
+"This area contains a shared node whose other instances are outside it.\n"
+"Move them in or out before protecting the area."
+msgstr ""
+
+msgid "Failed to read the content of the area."
+msgstr "영역의 내용을 읽을 수 없습니다."
+
+msgid "Failed to encrypt the content of the area."
+msgstr "영역의 내용을 암호화할 수 없습니다."
+
+msgid "Failed to derive the encryption key."
+msgstr "암호화 키를 만들 수 없습니다."
+
+msgid "The area is not unlocked."
+msgstr "영역의 잠금이 풀려 있지 않습니다."
+
+msgid "Wrong Password"
+msgstr "잘못된 비밀번호"
+
+msgid "Failed to restore the content of the area."
+msgstr "영역의 내용을 되살릴 수 없습니다."
+
+msgid "Created:"
+msgstr ""
+
+msgid "Modified:"
+msgstr ""
+
+msgid "Pixels"
+msgstr "픽셀"
+
+msgid "Percentage"
+msgstr "백분율"
+
+msgid "Lock aspect ratio"
+msgstr "가로세로 비율 고정"
+
+msgid "OCR"
+msgstr "OCR"
+
+msgid "Scanned"
+msgstr "스캔됨"
+
+msgid "Not scanned"
+msgstr "스캔되지 않음"
+
+msgid "Show OCR Text"
+msgstr "OCR 텍스트 표시"
+
+msgid "Rescan OCR"
+msgstr "OCR 다시 실행"
+
+msgid "Queue full, try later"
+msgstr ""
+
+msgid "Scanning..."
+msgstr "스캔 중..."
+
+msgid "Follow Preferences"
+msgstr ""
+
+msgid "Fit Content"
+msgstr ""
+
+msgid "Fixed"
+msgstr ""
+
+msgid "Color"
+msgstr "색"
+
+msgid "Background"
+msgstr "배경"
+
+msgid "Corner Radius"
+msgstr "모서리 반지름"
+
+msgid "Show Canvas Border When Inactive"
+msgstr "사용하지 않을 때도 캔버스 테두리 표시"
+
+msgid "Appearance"
+msgstr "모양"
+
+msgid "Min Width"
+msgstr "최소폭"
+
+msgid "Min Height"
+msgstr "최소 높이"
+
+msgid "Rich Table (supports bold, italic, images, etc.)"
+msgstr ""
+
+msgid "Border Width"
+msgstr "테두리 두께"
+
+msgid "Border Color"
+msgstr "테두리 색"
+
+msgid "Background Color"
+msgstr "배경색"
+
+msgid "Border"
+msgstr "테두리"
+
+msgid "Apply to:"
+msgstr "적용 대상:"
+
+msgid "Cell"
+msgstr "셀"
+
+msgid "Row"
+msgstr "행"
+
+msgid "Column"
+msgstr "열"
+
+msgid "Column Width"
+msgstr "열 너비"
+
+msgid "Row Height"
+msgstr "행 높이"
+
+msgid "Text Alignment"
+msgstr "텍스트 맞춤"
+
+msgid "Horizontal:"
+msgstr "가로:"
+
+msgid "Left"
+msgstr "왼쪽"
+
+msgid "Center"
+msgstr "가운데"
+
+msgid "Vertical:"
+msgstr "세로:"
+
+msgid "Top"
+msgstr "위"
+
+msgid "Middle"
+msgstr "가운데"
+
+msgid "Bottom"
+msgstr "아래"
+
+msgid "Text Reflow"
+msgstr "텍스트 줄 바꿈"
+
+msgid "Wrap text"
+msgstr "텍스트 줄 바꿈"
+
+#, c-format
+msgid ""
+"You are loading a legacy document format (%s).\n"
+"Use \"Save As\" to save it as a %s file to correctly support all features of "
+"this version."
+msgstr ""
+"예전 형식의 문서를 열고 있습니다 (%s).\n"
+"이 버전의 모든 기능을 쓰려면 \"다른 이름으로 저장\"으로 %s 파일로 저장하세요."
+
+msgid "Strikethrough"
+msgstr "취소선"
+
+msgid "Hide from AI Agents"
+msgstr "AI 에이전트에게 숨기기"
+
+msgid "Wrap Lines"
+msgstr "줄 바꿈"
+
+msgid "Password Protected (unlocked)"
+msgstr "비밀번호로 보호됨 (잠금 풀림)"
+
+msgid "Password Protected (locked)"
+msgstr "비밀번호로 보호됨 (잠김)"
+
+#, c-format
+msgid "Inside the protected area '%s'"
+msgstr "보호된 영역 '%s' 안에 있음"
+
+msgid "Total Size"
+msgstr "전체 크기"
+
+msgid "…"
+msgstr "…"
+
+msgid "Images"
+msgstr "그림"
+
+msgid "OCR Scanned"
+msgstr "OCR로 읽음"
+
+msgid "Undo Multiple Actions"
+msgstr ""
+
+msgid "Redo Multiple Actions"
+msgstr ""
+
+msgid "No actions to undo"
+msgstr "실행 취소할 작업이 없습니다"
+
+msgid "No actions to redo"
+msgstr "다시 실행할 작업이 없습니다"
+
+#~ msgid "Who is the Parent?"
+#~ msgstr "부모 노트 어떤것입니까?"
+
+#~ msgid "The Tree Root"
+#~ msgstr "Tree의 루트"
+
+#~ msgid "The Selected Node"
+#~ msgstr "선택된 노트"
+
+#~ msgid "Default Width"
+#~ msgstr "기본 폭"
+
+#~ msgid "_Edit Image..."
+#~ msgstr "이미지 편집...(_E)"
+
+#~ msgid "Edit the Selected Image"
+#~ msgstr "선택 이미지 편집"
+
+#~ msgid "Use Line Wrapping"
+#~ msgstr "줄 바꿈을 사용"
+
 #~ msgid "Format _Latest"
 #~ msgstr "마지막에 사용한 서식(_L)"
 
@@ -3275,9 +4114,6 @@ msgstr "기본값으로 초기화 하겠습니까?"
 
 #~ msgid "_List"
 #~ msgstr "목록(_L)"
-
-#~ msgid "_Row"
-#~ msgstr "행(_R)"
 
 #~ msgid "_Print"
 #~ msgstr "인쇄(_P)"
@@ -3402,9 +4238,6 @@ msgstr "기본값으로 초기화 하겠습니까?"
 
 #~ msgid "Not Any H1, H2 or H3 Formatting Found"
 #~ msgstr "제목 태크 형태가 없습니다"
-
-#~ msgid "Min Width"
-#~ msgstr "최소폭"
 
 #~ msgid "Max Width"
 #~ msgstr "최대폭"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cherrytree 0.38.11\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-27 22:52+0100\n"
 "PO-Revision-Date: 2024-09-22 08:35+0200\n"
 "Last-Translator: Åke Engelbrektson <eson@svenskasprakfiler.se>\n"
 "Language-Team: Swedish\n"
@@ -158,20 +158,11 @@ msgstr "Du använder den senaste versionen."
 msgid "You Are Using a Development Version."
 msgstr "Du använder en utvecklingsversion."
 
-msgid "Who is the Parent?"
-msgstr "Vilken är den överordnade?"
-
 msgid "Cancel"
 msgstr "Avbryt"
 
 msgid "OK"
 msgstr "OK"
-
-msgid "The Tree Root"
-msgstr "Trädroten"
-
-msgid "The Selected Node"
-msgstr "Markerad post"
 
 msgid "Rename"
 msgstr "Byt namn"
@@ -736,9 +727,6 @@ msgstr "Rader"
 
 msgid "Columns"
 msgstr "Kolumner"
-
-msgid "Default Width"
-msgstr "Standardbredd"
 
 msgid "Table Size"
 msgstr "Tabellstorlek"
@@ -2588,12 +2576,6 @@ msgstr "_Spara bild som PNG..."
 msgid "Save the Selected Image as a PNG file"
 msgstr "Spara markerad bild som en PNG-fil"
 
-msgid "_Edit Image..."
-msgstr "_Redigera bild..."
-
-msgid "Edit the Selected Image"
-msgstr "Redigera markerad bild"
-
 msgid "C_ut Image"
 msgstr "Klipp ut _bild"
 
@@ -2992,9 +2974,6 @@ msgstr "Tabulatorbredd"
 msgid "Insert Spaces Instead of Tabs"
 msgstr "Infoga blanksteg istället för tabbar"
 
-msgid "Use Line Wrapping"
-msgstr "Använd radbrytning"
-
 msgid "Line Wrapping Indentation"
 msgstr "Radbrytningsindrag"
 
@@ -3209,6 +3188,871 @@ msgstr "Leo-dokument"
 msgid "Are you sure to Reset to Default?"
 msgstr "Vill du verkligen återställa till standardvärden?"
 
+msgid "A Fork of CherryTree"
+msgstr ""
+
+msgid "This format cannot store password protected areas. Unlock them first."
+msgstr ""
+
+#, c-format
+msgid "AI agent deletions allowed until %s"
+msgstr "AI-agenter får ta bort till %s"
+
+msgid "Password _Protection"
+msgstr "_Lösenordsskydd"
+
+msgid "Co_lumn"
+msgstr "_Kolumn"
+
+msgid "_Row"
+msgstr "_Rad"
+
+msgid "New _Drawing Canvas"
+msgstr "N_y rityta"
+
+msgid "Create a New Drawing Canvas"
+msgstr "Skapa en ny rityta"
+
+msgid "Canvas _Editing Mode"
+msgstr "R_edigeringsläge för ritytor"
+
+msgid "Toggle Canvas Editing Mode On/Off"
+msgstr "Slå på/av redigeringsläget för ritytor"
+
+msgid "Insert _Emoji..."
+msgstr "Infoga e_moji..."
+
+msgid "Insert an Emoji"
+msgstr "Infoga en emoji"
+
+msgid "Insert Horizontal _Line"
+msgstr "Infoga vågr_ät linje"
+
+msgid "Insert Horizontal Line"
+msgstr "Infoga vågrät linje"
+
+msgid "Cu_t"
+msgstr "_Klipp ut"
+
+msgid "Cut"
+msgstr "Klipp ut"
+
+msgid "_Copy"
+msgstr "K_opiera"
+
+msgid "Copy"
+msgstr "Kopiera"
+
+msgid "_Paste"
+msgstr "Klistra _in"
+
+msgid "Cell Align H. _Left"
+msgstr "_Vänsterjustera cellen"
+
+msgid "Align Current Cell Content Horizontally Left"
+msgstr "Vänsterjustera innehållet i den aktuella cellen"
+
+msgid "Cell Align H. _Center"
+msgstr "_Centrera cellen vågrätt"
+
+msgid "Align Current Cell Content Horizontally Center"
+msgstr "Centrera innehållet i den aktuella cellen vågrätt"
+
+msgid "Cell Align H. _Right"
+msgstr "_Högerjustera cellen"
+
+msgid "Align Current Cell Content Horizontally Right"
+msgstr "Högerjustera innehållet i den aktuella cellen"
+
+msgid "Allow/Deny _AI Agent Access"
+msgstr "_Tillåt/neka åtkomst för AI-agenter"
+
+msgid "Toggle Allow/Deny AI Agent (MCP) Access to the Open Document"
+msgstr "Tillåt eller neka AI-agenter (MCP) åtkomst till det öppna dokumentet"
+
+msgid "OCR All _Images"
+msgstr "_OCR för alla bilder"
+
+msgid "Run OCR on All Images Without OCR Text"
+msgstr "Läs alla bilder utan OCR-text med OCR"
+
+msgid "_Re-OCR All Images"
+msgstr "_Kör OCR igen för alla bilder"
+
+msgid "Re-run OCR on All Images"
+msgstr "Läs alla bilder med OCR igen"
+
+msgid "_Password Protect Subtree..."
+msgstr "_Lösenordsskydda grenen..."
+
+msgid "Encrypt the Selected Node and its Subnodes with a Password"
+msgstr "Kryptera den markerade posten och dess underposter med ett lösenord"
+
+msgid "Chan_ge Subtree Password..."
+msgstr "_Ändra grenens lösenord..."
+
+msgid "Change the Password of the Selected Password Protected Area"
+msgstr "Ändra lösenordet för det markerade skyddade området"
+
+msgid "Remo_ve Password Protection..."
+msgstr "_Ta bort lösenordsskyddet..."
+
+msgid "Remove the Password Protection from the Selected Area"
+msgstr "Ta bort lösenordsskyddet från det markerade området"
+
+msgid "_Lock Protected Areas"
+msgstr "Lås _skyddade områden"
+
+msgid "Lock Every Unlocked Password Protected Area Now"
+msgstr "Lås alla upplåsta skyddade områden nu"
+
+msgid "Show/Hide _Timeline Panel"
+msgstr "Visa/_dölj tidslinjen"
+
+msgid "Toggle Show/Hide Timeline Panel"
+msgstr "Visa eller dölj tidslinjens panel"
+
+msgid "Image _Properties..."
+msgstr "_Bildens egenskaper..."
+
+msgid "_OCR This Image"
+msgstr "_OCR för den här bilden"
+
+msgid "Run OCR on This Image"
+msgstr "Läs texten i den här bilden med OCR"
+
+msgid "Canvas"
+msgstr "Rityta"
+
+msgid "Show Password"
+msgstr "Visa lösenordet"
+
+msgid "Copied"
+msgstr ""
+
+msgid "AI Agent"
+msgstr "AI-agent"
+
+msgid "Deny"
+msgstr "Neka"
+
+msgid "Allow Deletions for 10 Minutes"
+msgstr "Tillåt borttagning i 10 minuter"
+
+msgid "Allow"
+msgstr "Tillåt"
+
+#, c-format
+msgid "Enter Password for '%s'"
+msgstr "Ange lösenordet för '%s'"
+
+#, c-format
+msgid "Password Protect '%s'"
+msgstr "Lösenordsskydda '%s'"
+
+msgid "Repeat Password"
+msgstr "Upprepa lösenordet"
+
+msgid "This node and all its subnodes will be encrypted in the document."
+msgstr "Den här posten och alla dess underposter krypteras i dokumentet."
+
+msgid "If you lose this password the content cannot be recovered."
+msgstr "Om du tappar bort lösenordet kan innehållet inte återställas."
+
+msgid "Menu Bar"
+msgstr "Menyrad"
+
+msgid "Context Menus"
+msgstr "Snabbmenyer"
+
+msgid "Timeline"
+msgstr "Tidslinje"
+
+msgid "Enable Node Size in Statusbar"
+msgstr ""
+
+msgid "Enable Subnodes Count in Statusbar"
+msgstr ""
+
+msgid "Show Node Name Header"
+msgstr ""
+
+msgid "Show Node Name in Header"
+msgstr ""
+
+msgid "Auto-Size Last Visited Node Buttons to Fit Name"
+msgstr ""
+
+msgid "Last Visited Nodes as History (Allow Duplicates)"
+msgstr ""
+
+msgid "Header Bar Full Window Width"
+msgstr ""
+
+msgid "Enable Timeline"
+msgstr "Aktivera tidslinjen"
+
+msgid "Retention (days of use)"
+msgstr "Lagring (användningsdagar)"
+
+msgid ""
+"Entries are kept for this many days that CherryTree is actually used, not "
+"calendar days. 0 = unlimited."
+msgstr ""
+
+msgid "Retention"
+msgstr "Lagring"
+
+msgid "Replay cycles"
+msgstr "Uppspelningsvarv"
+
+msgid ""
+"Number of times to cycle between before/after states when replaying a "
+"timeline entry."
+msgstr ""
+"Hur många gånger före- och efterläget växlas när en post i tidslinjen spelas "
+"upp."
+
+msgid "Highlight Color"
+msgstr "Markeringsfärg"
+
+msgid "Color of the area highlighted while a timeline entry is replayed."
+msgstr ""
+
+msgid "Replay"
+msgstr "Uppspelning"
+
+msgid "Show Node Icons"
+msgstr "Visa ikoner för poster"
+
+msgid "Show Visited Nodes"
+msgstr "Visa besökta poster"
+
+msgid ""
+"Opening a node adds it to the timeline, so that the timeline lists the nodes "
+"visited as well as the ones changed."
+msgstr ""
+"När en post öppnas läggs den till i tidslinjen, som då visar både besökta "
+"och ändrade poster."
+
+msgid "Display"
+msgstr "Visning"
+
+msgid "Clear Timeline"
+msgstr "Rensa tidslinjen"
+
+msgid "Actions"
+msgstr "Åtgärder"
+
+msgid "Some Password Protected Areas are Locked."
+msgstr "Några lösenordsskyddade områden är låsta."
+
+msgid "Their content will be left out of the export:"
+msgstr "Deras innehåll kommer inte med i exporten:"
+
+msgid "Continue anyway?"
+msgstr "Fortsätta ändå?"
+
+msgid "A password protected area cannot contain another one."
+msgstr "Ett lösenordsskyddat område kan inte innehålla ett annat."
+
+msgid "Move out of the Password Protected Area?"
+msgstr "Flytta ut ur det lösenordsskyddade området?"
+
+msgid "This node and its subnodes will no longer be encrypted."
+msgstr ""
+"Den här posten och dess underposter kommer inte längre att vara krypterade."
+
+msgid "This Password Protected Area is Locked."
+msgstr "Det här lösenordsskyddade området är låst."
+
+msgid "Unlock it first, so that you can see what would be deleted."
+msgstr "Lås upp det först, så att du kan se vad som skulle tas bort."
+
+#, c-format
+msgid "Node '%s' not found"
+msgstr "Posten '%s' hittades inte"
+
+msgid "This format cannot store password protected areas."
+msgstr ""
+
+msgid "Unlock these areas first, or save as a SQLite document:"
+msgstr ""
+
+msgid "Save the Protected Content Unencrypted?"
+msgstr ""
+
+msgid ""
+"This format cannot store password protected areas. The content of every "
+"protected area will be written to the new document unencrypted, and the "
+"protection will not carry over."
+msgstr ""
+
+msgid "This node is already password protected."
+msgstr "Den här posten är redan lösenordsskyddad."
+
+msgid "This node is already inside a password protected area."
+msgstr "Den här posten finns redan i ett lösenordsskyddat område."
+
+msgid "Password protected areas require the SQLite document format."
+msgstr ""
+
+msgid "This node is not password protected."
+msgstr "Den här posten är inte lösenordsskyddad."
+
+msgid "Remove the Password Protection?"
+msgstr "Ta bort lösenordsskyddet?"
+
+msgid "This document has no password protected areas."
+msgstr "Det här dokumentet har inga lösenordsskyddade områden."
+
+msgid "Drawing Canvases"
+msgstr "Ritytor"
+
+msgid "Text in Images"
+msgstr "Text i bilder"
+
+msgid ""
+"At least one password protected area was skipped because it is locked.\n"
+"Unlock it and search again to include its content."
+msgstr ""
+"Minst ett lösenordsskyddat område hoppades över eftersom det är låst.\n"
+"Lås upp det och sök igen för att få med innehållet."
+
+msgid "Inserting a Table inside a Rich Table Cell is not supported."
+msgstr "Det går inte att infoga en tabell i en cell i en formaterad tabell."
+
+msgid "Inserting a CodeBox inside a Rich Table Cell is not supported."
+msgstr ""
+
+msgid ""
+"Inserting a Table of Contents inside a Rich Table Cell is not supported."
+msgstr ""
+"Det går inte att infoga en innehållsförteckning i en cell i en formaterad "
+"tabell."
+
+msgid "Select"
+msgstr "Välj"
+
+msgid "Pencil"
+msgstr "Penna"
+
+msgid "Shape"
+msgstr "Form"
+
+msgid "Rotate"
+msgstr "Rotera"
+
+msgid "Polyline"
+msgstr "Bruten linje"
+
+msgid "Bezier Curve"
+msgstr "Bézierkurva"
+
+msgid "Rectangle"
+msgstr "Rektangel"
+
+msgid "Rounded Rectangle"
+msgstr "Rundad rektangel"
+
+msgid "Ellipse"
+msgstr "Ellips"
+
+msgid "Triangle"
+msgstr "Triangel"
+
+msgid "Diamond"
+msgstr "Romb"
+
+msgid "Arrow"
+msgstr "Pil"
+
+msgid "Double Arrow"
+msgstr "Dubbelpil"
+
+msgid "Shape (Rectangle)"
+msgstr "Form (Rektangel)"
+
+msgid "Shape (Rounded Rectangle)"
+msgstr "Form (Rundad rektangel)"
+
+msgid "Shape (Ellipse)"
+msgstr "Form (Ellips)"
+
+msgid "Shape (Triangle)"
+msgstr "Form (Triangel)"
+
+msgid "Shape (Diamond)"
+msgstr "Form (Romb)"
+
+msgid "Shape (Arrow)"
+msgstr "Form (Pil)"
+
+msgid "Shape (Double Arrow)"
+msgstr "Form (Dubbelpil)"
+
+msgid "Line Width"
+msgstr "Linjebredd"
+
+msgid "Arrow Heads"
+msgstr "Pilspetsar"
+
+msgid "None"
+msgstr "Ingen"
+
+msgid "End (Solid)"
+msgstr "Slut (fylld)"
+
+msgid "End (Open)"
+msgstr "Slut (öppen)"
+
+msgid "Start (Solid)"
+msgstr "Början (fylld)"
+
+msgid "Start (Open)"
+msgstr "Början (öppen)"
+
+msgid "Both (Solid)"
+msgstr "Båda (fylld)"
+
+msgid "Both (Open)"
+msgstr "Båda (öppen)"
+
+msgid "Line Style"
+msgstr "Linjestil"
+
+msgid "Choose Color"
+msgstr ""
+
+msgid "Stroke Color"
+msgstr "Linjefärg"
+
+msgid "Fill Color"
+msgstr "Fyllningsfärg"
+
+msgid "Opacity"
+msgstr "Opacitet"
+
+msgid "Fill"
+msgstr "Fyllning"
+
+msgid "Fill shapes"
+msgstr "Fyll former"
+
+msgid "Canvas Properties"
+msgstr "Ritytans egenskaper"
+
+msgid "Delete Drawing Canvas"
+msgstr "Ta bort ritytan"
+
+msgid "Are you sure you want to delete this drawing canvas?"
+msgstr "Vill du verkligen ta bort den här ritytan?"
+
+msgid "Insert Text"
+msgstr "Infoga text"
+
+msgid "Text:"
+msgstr ""
+
+msgid "Font:"
+msgstr ""
+
+msgid "Cut Strokes"
+msgstr "Klipp ut streck"
+
+msgid "Copy Strokes"
+msgstr "Kopiera streck"
+
+msgid "Paste Strokes"
+msgstr "Klistra in streck"
+
+msgid "Delete Strokes"
+msgstr "Ta bort streck"
+
+msgid "Canvas Properties..."
+msgstr "Ritytans egenskaper..."
+
+msgid "Cut Drawing Canvas"
+msgstr "Klipp ut ritytan"
+
+msgid "Copy Drawing Canvas"
+msgstr "Kopiera ritytan"
+
+msgid "Paste Drawing Canvas"
+msgstr "Klistra in ritytan"
+
+msgid "AI Agent Access Denied"
+msgstr "AI-agenter nekas åtkomst"
+
+msgid "AI Agent Access Allowed"
+msgstr "AI-agenter tillåts åtkomst"
+
+msgid "AI agents can now read and change the open document."
+msgstr "AI-agenter kan nu läsa och ändra det öppna dokumentet."
+
+msgid "To connect an agent, do this once:"
+msgstr "Gör detta en gång för att ansluta en agent:"
+
+msgid "<b>Claude Code</b>, in a terminal:"
+msgstr ""
+
+msgid "<b>Codex CLI</b>, in a terminal:"
+msgstr ""
+
+msgid "<b>Gemini CLI</b>, in ~/.gemini/settings.json under \"mcpServers\":"
+msgstr ""
+
+msgid ""
+"<b>GitHub Copilot</b>, in ~/.copilot/mcp-config.json under \"mcpServers\":"
+msgstr ""
+
+msgid ""
+"Deletions by an agent ask you first, and every change an agent makes can be "
+"undone with Undo."
+msgstr ""
+"En agent frågar dig innan den tar bort något, och varje ändring som en agent "
+"gör kan ångras med Ångra."
+
+msgid "Table of Contents"
+msgstr "Innehållsförteckning"
+
+msgid ""
+"The Text in this Table cannot be Formatted.\n"
+"To Format it, select \"Rich Table\" in \"Edit Table Properties\"."
+msgstr ""
+
+msgid "The Text in a CodeBox cannot be Formatted."
+msgstr ""
+
+msgid "Node"
+msgstr "Post"
+
+msgid "Operation"
+msgstr "Åtgärd"
+
+msgid "Time"
+msgstr "Tid"
+
+msgid "deleted"
+msgstr "borttagen"
+
+msgid "Visited"
+msgstr "Besökt"
+
+msgid "1 action"
+msgstr "1 åtgärd"
+
+#, c-format
+msgid "%s actions"
+msgstr "%s åtgärder"
+
+msgid "Move to "
+msgstr ""
+
+msgid "Image"
+msgstr "Bild"
+
+msgid "LaTeX"
+msgstr "LaTeX"
+
+msgid "Anchor"
+msgstr "Ankare"
+
+msgid "Embedded File"
+msgstr "Inbäddad fil"
+
+msgid "Terminal"
+msgstr ""
+
+msgid "Link"
+msgstr "Länk"
+
+msgid "Codebox"
+msgstr ""
+
+msgid "Table Cell"
+msgstr "Tabellcell"
+
+msgid "Context Menu:"
+msgstr "Snabbmeny:"
+
+msgid "Use Line Wrapping (CodeBoxes and Tables)"
+msgstr ""
+
+msgid "Lock Password Protected Areas After"
+msgstr "Lås lösenordsskyddade områden efter"
+
+msgid "Minutes of Inactivity"
+msgstr "Minuter utan aktivitet"
+
+msgid "Ask Before AI Agents Delete"
+msgstr "Fråga innan AI-agenter tar bort"
+
+msgid "Edit"
+msgstr ""
+
+msgid "Insert"
+msgstr "Infoga"
+
+msgid "Search"
+msgstr "Sök"
+
+msgid "Move Menu Up"
+msgstr "Flytta menyn uppåt"
+
+msgid "Move Menu Down"
+msgstr "Flytta menyn nedåt"
+
+msgid "Menu:"
+msgstr "Meny:"
+
+msgid "end submenu"
+msgstr ""
+
+msgid "New Submenu..."
+msgstr "Ny undermeny..."
+
+msgid "Move to Parent..."
+msgstr "Flytta till överordnad meny..."
+
+msgid "Submenu Name"
+msgstr "Undermenyns namn"
+
+msgid "Select the Target Parent Node"
+msgstr "Välj den överordnade målposten"
+
+msgid "Protected"
+msgstr "Skyddat"
+
+msgid "Invalid node."
+msgstr "Ogiltig post."
+
+msgid ""
+"This area contains a shared node whose other instances are outside it.\n"
+"Move them in or out before protecting the area."
+msgstr ""
+
+msgid "Failed to read the content of the area."
+msgstr "Områdets innehåll kunde inte läsas."
+
+msgid "Failed to encrypt the content of the area."
+msgstr "Områdets innehåll kunde inte krypteras."
+
+msgid "Failed to derive the encryption key."
+msgstr "Krypteringsnyckeln kunde inte skapas."
+
+msgid "The area is not unlocked."
+msgstr "Området är inte upplåst."
+
+msgid "Wrong Password"
+msgstr "Fel lösenord"
+
+msgid "Failed to restore the content of the area."
+msgstr "Områdets innehåll kunde inte återställas."
+
+msgid "Created:"
+msgstr ""
+
+msgid "Modified:"
+msgstr ""
+
+msgid "Pixels"
+msgstr "Bildpunkter"
+
+msgid "Percentage"
+msgstr "Procent"
+
+msgid "Lock aspect ratio"
+msgstr "Lås proportionerna"
+
+msgid "OCR"
+msgstr "OCR"
+
+msgid "Scanned"
+msgstr "Skannad"
+
+msgid "Not scanned"
+msgstr "Inte skannad"
+
+msgid "Show OCR Text"
+msgstr "Visa OCR-text"
+
+msgid "Rescan OCR"
+msgstr "Kör OCR igen"
+
+msgid "Queue full, try later"
+msgstr ""
+
+msgid "Scanning..."
+msgstr "Skannar..."
+
+msgid "Follow Preferences"
+msgstr ""
+
+msgid "Fit Content"
+msgstr ""
+
+msgid "Fixed"
+msgstr ""
+
+msgid "Color"
+msgstr "Färg"
+
+msgid "Background"
+msgstr "Bakgrund"
+
+msgid "Corner Radius"
+msgstr "Hörnradie"
+
+msgid "Show Canvas Border When Inactive"
+msgstr "Visa ritytans kant även när den är inaktiv"
+
+msgid "Appearance"
+msgstr "Utseende"
+
+msgid "Min Width"
+msgstr "Minimibredd"
+
+msgid "Min Height"
+msgstr "Minsta höjd"
+
+msgid "Rich Table (supports bold, italic, images, etc.)"
+msgstr ""
+
+msgid "Border Width"
+msgstr "Kantbredd"
+
+msgid "Border Color"
+msgstr "Kantfärg"
+
+msgid "Background Color"
+msgstr "Bakgrundsfärg"
+
+msgid "Border"
+msgstr "Kant"
+
+msgid "Apply to:"
+msgstr "Använd på:"
+
+msgid "Cell"
+msgstr "Cell"
+
+msgid "Row"
+msgstr "Rad"
+
+msgid "Column"
+msgstr "Kolumn"
+
+msgid "Column Width"
+msgstr "Kolumnbredd"
+
+msgid "Row Height"
+msgstr "Radhöjd"
+
+msgid "Text Alignment"
+msgstr "Textjustering"
+
+msgid "Horizontal:"
+msgstr "Vågrätt:"
+
+msgid "Left"
+msgstr "Vänster"
+
+msgid "Center"
+msgstr "Centrera"
+
+msgid "Vertical:"
+msgstr "Lodrätt:"
+
+msgid "Top"
+msgstr "Överst"
+
+msgid "Middle"
+msgstr "Mitten"
+
+msgid "Bottom"
+msgstr "Nederst"
+
+msgid "Text Reflow"
+msgstr "Radbrytning av text"
+
+msgid "Wrap text"
+msgstr "Radbryt text"
+
+#, c-format
+msgid ""
+"You are loading a legacy document format (%s).\n"
+"Use \"Save As\" to save it as a %s file to correctly support all features of "
+"this version."
+msgstr ""
+"Du öppnar ett äldre dokumentformat (%s).\n"
+"Använd \"Spara som\" för att spara det som en %s-fil och få alla funktioner "
+"i den här versionen."
+
+msgid "Strikethrough"
+msgstr "Genomstruken"
+
+msgid "Hide from AI Agents"
+msgstr "Dölj för AI-agenter"
+
+msgid "Wrap Lines"
+msgstr "Radbryt rader"
+
+msgid "Password Protected (unlocked)"
+msgstr "Lösenordsskyddad (upplåst)"
+
+msgid "Password Protected (locked)"
+msgstr "Lösenordsskyddad (låst)"
+
+#, c-format
+msgid "Inside the protected area '%s'"
+msgstr "I det skyddade området '%s'"
+
+msgid "Total Size"
+msgstr "Total storlek"
+
+msgid "…"
+msgstr "…"
+
+msgid "Images"
+msgstr "Bilder"
+
+msgid "OCR Scanned"
+msgstr "Lästa med OCR"
+
+msgid "Undo Multiple Actions"
+msgstr ""
+
+msgid "Redo Multiple Actions"
+msgstr ""
+
+msgid "No actions to undo"
+msgstr "Det finns inget att ångra"
+
+msgid "No actions to redo"
+msgstr "Det finns inget att göra om"
+
+#~ msgid "Who is the Parent?"
+#~ msgstr "Vilken är den överordnade?"
+
+#~ msgid "The Tree Root"
+#~ msgstr "Trädroten"
+
+#~ msgid "The Selected Node"
+#~ msgstr "Markerad post"
+
+#~ msgid "Default Width"
+#~ msgstr "Standardbredd"
+
+#~ msgid "_Edit Image..."
+#~ msgstr "_Redigera bild..."
+
+#~ msgid "Edit the Selected Image"
+#~ msgstr "Redigera markerad bild"
+
+#~ msgid "Use Line Wrapping"
+#~ msgstr "Använd radbrytning"
+
 #~ msgid "Format _Latest"
 #~ msgstr "Formatera _senaste"
 
@@ -3283,9 +4127,6 @@ msgstr "Vill du verkligen återställa till standardvärden?"
 
 #~ msgid "_List"
 #~ msgstr "_Lista"
-
-#~ msgid "_Row"
-#~ msgstr "_Rad"
 
 #~ msgid "_Print"
 #~ msgstr "_Skriv ut"
@@ -3416,9 +4257,6 @@ msgstr "Vill du verkligen återställa till standardvärden?"
 
 #~ msgid "Not Any H1, H2 or H3 Formatting Found"
 #~ msgstr "Ingen H1-, H2- eller H3-formatering hittades"
-
-#~ msgid "Min Width"
-#~ msgstr "Minimibredd"
 
 #~ msgid "Max Width"
 #~ msgstr "Maxbredd"

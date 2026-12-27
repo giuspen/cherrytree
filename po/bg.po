@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CherryTree\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-27 22:52+0100\n"
 "PO-Revision-Date: 2025-05-14 18:58+0300\n"
 "Last-Translator: Iliya Nikolaev <iliya.nikolaev@gmail.com>\n"
 "Language-Team: Bulgarian <iliya.nikolaev@gmail.com>\n"
@@ -159,20 +159,11 @@ msgstr "Използвате последната версия на програ
 msgid "You Are Using a Development Version."
 msgstr "Използвате версия за разработчици."
 
-msgid "Who is the Parent?"
-msgstr "Задайте папка източник?"
-
 msgid "Cancel"
 msgstr "Отказ"
 
 msgid "OK"
 msgstr "Добре"
-
-msgid "The Tree Root"
-msgstr "Коренът на дървото"
-
-msgid "The Selected Node"
-msgstr "Избраният клон"
 
 msgid "Rename"
 msgstr "Преименуване"
@@ -747,9 +738,6 @@ msgstr "Редове"
 
 msgid "Columns"
 msgstr "Колони"
-
-msgid "Default Width"
-msgstr "Ширина по подразбиране"
 
 msgid "Table Size"
 msgstr "Размер на таблицата"
@@ -2603,12 +2591,6 @@ msgstr "Съхрани изображението PNG в формат..."
 msgid "Save the Selected Image as a PNG file"
 msgstr "Съхрани избраното изображение в PNG формат"
 
-msgid "_Edit Image..."
-msgstr "Редактиране на изображение..."
-
-msgid "Edit the Selected Image"
-msgstr "Редактиране на избраното изображение"
-
 msgid "C_ut Image"
 msgstr "Изрежи изображение"
 
@@ -3007,9 +2989,6 @@ msgstr "Ширина на таба"
 msgid "Insert Spaces Instead of Tabs"
 msgstr "Вмъкване на интервали вместо табулации"
 
-msgid "Use Line Wrapping"
-msgstr "Използвай пренасяне на текста"
-
 msgid "Line Wrapping Indentation"
 msgstr "Преместване на отстъп на текст"
 
@@ -3227,6 +3206,869 @@ msgid "Are you sure to Reset to Default?"
 msgstr ""
 "Сигурен ли сте че искате да върнете в начално състояние по подразбиране?"
 
+msgid "A Fork of CherryTree"
+msgstr ""
+
+msgid "This format cannot store password protected areas. Unlock them first."
+msgstr ""
+
+#, c-format
+msgid "AI agent deletions allowed until %s"
+msgstr "Изтриването от ИИ агенти е разрешено до %s"
+
+msgid "Password _Protection"
+msgstr "_Защита с парола"
+
+msgid "Co_lumn"
+msgstr "_Колона"
+
+msgid "_Row"
+msgstr "Ред"
+
+msgid "New _Drawing Canvas"
+msgstr "_Ново платно за рисуване"
+
+msgid "Create a New Drawing Canvas"
+msgstr "Създаване на ново платно за рисуване"
+
+msgid "Canvas _Editing Mode"
+msgstr "_Режим за редактиране на платна"
+
+msgid "Toggle Canvas Editing Mode On/Off"
+msgstr "Включване/изключване на режима за редактиране на платна"
+
+msgid "Insert _Emoji..."
+msgstr "_Вмъкване на емоджи..."
+
+msgid "Insert an Emoji"
+msgstr "Вмъкване на емоджи"
+
+msgid "Insert Horizontal _Line"
+msgstr "Вмъкване на _хоризонтална линия"
+
+msgid "Insert Horizontal Line"
+msgstr "Вмъкване на хоризонтална линия"
+
+msgid "Cu_t"
+msgstr "_Изрязване"
+
+msgid "Cut"
+msgstr "Изрязване"
+
+msgid "_Copy"
+msgstr "_Копиране"
+
+msgid "Copy"
+msgstr "Копиране"
+
+msgid "_Paste"
+msgstr "_Постави"
+
+msgid "Cell Align H. _Left"
+msgstr "_Клетка: подравняване вляво"
+
+msgid "Align Current Cell Content Horizontally Left"
+msgstr "Подравняване вляво на съдържанието на текущата клетка"
+
+msgid "Cell Align H. _Center"
+msgstr "Клетка: _центриране хоризонтално"
+
+msgid "Align Current Cell Content Horizontally Center"
+msgstr "Хоризонтално центриране на съдържанието на текущата клетка"
+
+msgid "Cell Align H. _Right"
+msgstr "Клетка: _подравняване вдясно"
+
+msgid "Align Current Cell Content Horizontally Right"
+msgstr "Подравняване вдясно на съдържанието на текущата клетка"
+
+msgid "Allow/Deny _AI Agent Access"
+msgstr "_Разрешаване/отказ на достъп на ИИ агенти"
+
+msgid "Toggle Allow/Deny AI Agent (MCP) Access to the Open Document"
+msgstr ""
+"Разрешаване или отказ на ИИ агенти (MCP) да имат достъп до отворения документ"
+
+msgid "OCR All _Images"
+msgstr "_OCR на всички изображения"
+
+msgid "Run OCR on All Images Without OCR Text"
+msgstr "Прочитане с OCR на всички изображения без OCR текст"
+
+msgid "_Re-OCR All Images"
+msgstr "_Повторно OCR на всички изображения"
+
+msgid "Re-run OCR on All Images"
+msgstr "Повторно прочитане с OCR на всички изображения"
+
+msgid "_Password Protect Subtree..."
+msgstr "_Защита на поддървото с парола..."
+
+msgid "Encrypt the Selected Node and its Subnodes with a Password"
+msgstr "Шифроване с парола на избрания клон и подклоните му"
+
+msgid "Chan_ge Subtree Password..."
+msgstr "_Промяна на паролата на поддървото..."
+
+msgid "Change the Password of the Selected Password Protected Area"
+msgstr "Промяна на паролата на избраната защитена област"
+
+msgid "Remo_ve Password Protection..."
+msgstr "Премахване _на защитата с парола..."
+
+msgid "Remove the Password Protection from the Selected Area"
+msgstr "Премахване на защитата с парола от избраната област"
+
+msgid "_Lock Protected Areas"
+msgstr "Заключване на защитените _области"
+
+msgid "Lock Every Unlocked Password Protected Area Now"
+msgstr "Заключване сега на всички отключени защитени области"
+
+msgid "Show/Hide _Timeline Panel"
+msgstr "_Показване/скриване на хронологията"
+
+msgid "Toggle Show/Hide Timeline Panel"
+msgstr "Показване или скриване на панела с хронологията"
+
+msgid "Image _Properties..."
+msgstr "_Свойства на изображението..."
+
+msgid "_OCR This Image"
+msgstr "_OCR на това изображение"
+
+msgid "Run OCR on This Image"
+msgstr "Прочитане с OCR на текста на това изображение"
+
+msgid "Canvas"
+msgstr "Платно"
+
+msgid "Show Password"
+msgstr "Показване на паролата"
+
+msgid "Copied"
+msgstr ""
+
+msgid "AI Agent"
+msgstr "ИИ агент"
+
+msgid "Deny"
+msgstr "Отказ на достъп"
+
+msgid "Allow Deletions for 10 Minutes"
+msgstr "Разрешаване на изтривания за 10 минути"
+
+msgid "Allow"
+msgstr "Разрешаване"
+
+#, c-format
+msgid "Enter Password for '%s'"
+msgstr "Въведете паролата за '%s'"
+
+#, c-format
+msgid "Password Protect '%s'"
+msgstr "Защита на '%s' с парола"
+
+msgid "Repeat Password"
+msgstr "Повторете паролата"
+
+msgid "This node and all its subnodes will be encrypted in the document."
+msgstr "Този клон и всичките му подклони ще бъдат шифровани в документа."
+
+msgid "If you lose this password the content cannot be recovered."
+msgstr "Ако загубите тази парола, съдържанието не може да бъде възстановено."
+
+msgid "Menu Bar"
+msgstr "Лента с менюта"
+
+msgid "Context Menus"
+msgstr "Контекстни менюта"
+
+msgid "Timeline"
+msgstr "Хронология"
+
+msgid "Enable Node Size in Statusbar"
+msgstr ""
+
+msgid "Enable Subnodes Count in Statusbar"
+msgstr ""
+
+msgid "Show Node Name Header"
+msgstr ""
+
+msgid "Show Node Name in Header"
+msgstr ""
+
+msgid "Auto-Size Last Visited Node Buttons to Fit Name"
+msgstr ""
+
+msgid "Last Visited Nodes as History (Allow Duplicates)"
+msgstr ""
+
+msgid "Header Bar Full Window Width"
+msgstr ""
+
+msgid "Enable Timeline"
+msgstr "Включване на хронологията"
+
+msgid "Retention (days of use)"
+msgstr "Съхранение (дни на употреба)"
+
+msgid ""
+"Entries are kept for this many days that CherryTree is actually used, not "
+"calendar days. 0 = unlimited."
+msgstr ""
+
+msgid "Retention"
+msgstr "Съхранение"
+
+msgid "Replay cycles"
+msgstr "Цикли на възпроизвеждане"
+
+msgid ""
+"Number of times to cycle between before/after states when replaying a "
+"timeline entry."
+msgstr ""
+"Колко пъти се редуват състоянията преди и след при възпроизвеждане на запис "
+"от хронологията."
+
+msgid "Highlight Color"
+msgstr "Цвят на открояване"
+
+msgid "Color of the area highlighted while a timeline entry is replayed."
+msgstr ""
+
+msgid "Replay"
+msgstr "Възпроизвеждане"
+
+msgid "Show Node Icons"
+msgstr "Показване на иконите на клоните"
+
+msgid "Show Visited Nodes"
+msgstr "Показване на посетените клони"
+
+msgid ""
+"Opening a node adds it to the timeline, so that the timeline lists the nodes "
+"visited as well as the ones changed."
+msgstr ""
+"Отварянето на клон го добавя в хронологията, така че в нея се виждат и "
+"посетените клони, а не само променените."
+
+msgid "Display"
+msgstr "Показване"
+
+msgid "Clear Timeline"
+msgstr "Изчистване на хронологията"
+
+msgid "Actions"
+msgstr "Действия"
+
+msgid "Some Password Protected Areas are Locked."
+msgstr "Някои области, защитени с парола, са заключени."
+
+msgid "Their content will be left out of the export:"
+msgstr "Тяхното съдържание няма да бъде изнесено:"
+
+msgid "Continue anyway?"
+msgstr "Да се продължи ли въпреки това?"
+
+msgid "A password protected area cannot contain another one."
+msgstr "Област, защитена с парола, не може да съдържа друга."
+
+msgid "Move out of the Password Protected Area?"
+msgstr "Преместване извън областта, защитена с парола?"
+
+msgid "This node and its subnodes will no longer be encrypted."
+msgstr "Този клон и подклоните му вече няма да бъдат шифровани."
+
+msgid "This Password Protected Area is Locked."
+msgstr "Тази област, защитена с парола, е заключена."
+
+msgid "Unlock it first, so that you can see what would be deleted."
+msgstr "Първо я отключете, за да видите какво би било изтрито."
+
+#, c-format
+msgid "Node '%s' not found"
+msgstr "Клонът '%s' не е намерен"
+
+msgid "This format cannot store password protected areas."
+msgstr ""
+
+msgid "Unlock these areas first, or save as a SQLite document:"
+msgstr ""
+
+msgid "Save the Protected Content Unencrypted?"
+msgstr ""
+
+msgid ""
+"This format cannot store password protected areas. The content of every "
+"protected area will be written to the new document unencrypted, and the "
+"protection will not carry over."
+msgstr ""
+
+msgid "This node is already password protected."
+msgstr "Този клон вече е защитен с парола."
+
+msgid "This node is already inside a password protected area."
+msgstr "Този клон вече е в област, защитена с парола."
+
+msgid "Password protected areas require the SQLite document format."
+msgstr ""
+
+msgid "This node is not password protected."
+msgstr "Този клон не е защитен с парола."
+
+msgid "Remove the Password Protection?"
+msgstr "Премахване на защитата с парола?"
+
+msgid "This document has no password protected areas."
+msgstr "Този документ няма области, защитени с парола."
+
+msgid "Drawing Canvases"
+msgstr "Платна за рисуване"
+
+msgid "Text in Images"
+msgstr "Текст в изображения"
+
+msgid ""
+"At least one password protected area was skipped because it is locked.\n"
+"Unlock it and search again to include its content."
+msgstr ""
+"Поне една област, защитена с парола, беше пропусната, защото е заключена.\n"
+"Отключете я и търсете отново, за да се включи съдържанието ѝ."
+
+msgid "Inserting a Table inside a Rich Table Cell is not supported."
+msgstr "Вмъкване на таблица в клетка на форматирана таблица не се поддържа."
+
+msgid "Inserting a CodeBox inside a Rich Table Cell is not supported."
+msgstr ""
+
+msgid ""
+"Inserting a Table of Contents inside a Rich Table Cell is not supported."
+msgstr "Вмъкване на съдържание в клетка на форматирана таблица не се поддържа."
+
+msgid "Select"
+msgstr "Избиране"
+
+msgid "Pencil"
+msgstr "Молив"
+
+msgid "Shape"
+msgstr "Фигура"
+
+msgid "Rotate"
+msgstr "Завъртане"
+
+msgid "Polyline"
+msgstr "Начупена линия"
+
+msgid "Bezier Curve"
+msgstr "Крива на Безие"
+
+msgid "Rectangle"
+msgstr "Правоъгълник"
+
+msgid "Rounded Rectangle"
+msgstr "Заоблен правоъгълник"
+
+msgid "Ellipse"
+msgstr "Елипса"
+
+msgid "Triangle"
+msgstr "Триъгълник"
+
+msgid "Diamond"
+msgstr "Ромб"
+
+msgid "Arrow"
+msgstr "Стрелка"
+
+msgid "Double Arrow"
+msgstr "Двойна стрелка"
+
+msgid "Shape (Rectangle)"
+msgstr "Фигура (Правоъгълник)"
+
+msgid "Shape (Rounded Rectangle)"
+msgstr "Фигура (Заоблен правоъгълник)"
+
+msgid "Shape (Ellipse)"
+msgstr "Фигура (Елипса)"
+
+msgid "Shape (Triangle)"
+msgstr "Фигура (Триъгълник)"
+
+msgid "Shape (Diamond)"
+msgstr "Фигура (Ромб)"
+
+msgid "Shape (Arrow)"
+msgstr "Фигура (Стрелка)"
+
+msgid "Shape (Double Arrow)"
+msgstr "Фигура (Двойна стрелка)"
+
+msgid "Line Width"
+msgstr "Дебелина на линията"
+
+msgid "Arrow Heads"
+msgstr "Върхове на стрелки"
+
+msgid "None"
+msgstr "Няма"
+
+msgid "End (Solid)"
+msgstr "Край (плътен)"
+
+msgid "End (Open)"
+msgstr "Край (отворен)"
+
+msgid "Start (Solid)"
+msgstr "Начало (плътен)"
+
+msgid "Start (Open)"
+msgstr "Начало (отворен)"
+
+msgid "Both (Solid)"
+msgstr "Двата (плътен)"
+
+msgid "Both (Open)"
+msgstr "Двата (отворен)"
+
+msgid "Line Style"
+msgstr "Стил на линията"
+
+msgid "Choose Color"
+msgstr ""
+
+msgid "Stroke Color"
+msgstr "Цвят на линията"
+
+msgid "Fill Color"
+msgstr "Цвят на запълване"
+
+msgid "Opacity"
+msgstr "Непрозрачност"
+
+msgid "Fill"
+msgstr "Запълване"
+
+msgid "Fill shapes"
+msgstr "Запълване на фигурите"
+
+msgid "Canvas Properties"
+msgstr "Свойства на платното"
+
+msgid "Delete Drawing Canvas"
+msgstr "Изтриване на платното"
+
+msgid "Are you sure you want to delete this drawing canvas?"
+msgstr "Наистина ли искате да изтриете това платно?"
+
+msgid "Insert Text"
+msgstr "Вмъкване на текст"
+
+msgid "Text:"
+msgstr ""
+
+msgid "Font:"
+msgstr ""
+
+msgid "Cut Strokes"
+msgstr "Изрязване на линиите"
+
+msgid "Copy Strokes"
+msgstr "Копиране на линиите"
+
+msgid "Paste Strokes"
+msgstr "Поставяне на линиите"
+
+msgid "Delete Strokes"
+msgstr "Изтриване на линиите"
+
+msgid "Canvas Properties..."
+msgstr "Свойства на платното..."
+
+msgid "Cut Drawing Canvas"
+msgstr "Изрязване на платното"
+
+msgid "Copy Drawing Canvas"
+msgstr "Копиране на платното"
+
+msgid "Paste Drawing Canvas"
+msgstr "Поставяне на платното"
+
+msgid "AI Agent Access Denied"
+msgstr "Достъпът на ИИ агенти е отказан"
+
+msgid "AI Agent Access Allowed"
+msgstr "Достъпът на ИИ агенти е разрешен"
+
+msgid "AI agents can now read and change the open document."
+msgstr "Сега ИИ агентите могат да четат и променят отворения документ."
+
+msgid "To connect an agent, do this once:"
+msgstr "За да свържете агент, направете това веднъж:"
+
+msgid "<b>Claude Code</b>, in a terminal:"
+msgstr ""
+
+msgid "<b>Codex CLI</b>, in a terminal:"
+msgstr ""
+
+msgid "<b>Gemini CLI</b>, in ~/.gemini/settings.json under \"mcpServers\":"
+msgstr ""
+
+msgid ""
+"<b>GitHub Copilot</b>, in ~/.copilot/mcp-config.json under \"mcpServers\":"
+msgstr ""
+
+msgid ""
+"Deletions by an agent ask you first, and every change an agent makes can be "
+"undone with Undo."
+msgstr ""
+"Агентът ви пита, преди да изтрие нещо, а всяка промяна, направена от агент, "
+"може да бъде отменена с „Отмяна“."
+
+msgid "Table of Contents"
+msgstr "Съдържание"
+
+msgid ""
+"The Text in this Table cannot be Formatted.\n"
+"To Format it, select \"Rich Table\" in \"Edit Table Properties\"."
+msgstr ""
+
+msgid "The Text in a CodeBox cannot be Formatted."
+msgstr ""
+
+msgid "Node"
+msgstr "Клон"
+
+msgid "Operation"
+msgstr "Операция"
+
+msgid "Time"
+msgstr "Време"
+
+msgid "deleted"
+msgstr "изтрито"
+
+msgid "Visited"
+msgstr "Посетено"
+
+msgid "1 action"
+msgstr "1 действие"
+
+#, c-format
+msgid "%s actions"
+msgstr "%s действия"
+
+msgid "Move to "
+msgstr ""
+
+msgid "Image"
+msgstr "Изображение"
+
+msgid "LaTeX"
+msgstr "LaTeX"
+
+msgid "Anchor"
+msgstr "Котва"
+
+msgid "Embedded File"
+msgstr "Вграден файл"
+
+msgid "Terminal"
+msgstr ""
+
+msgid "Link"
+msgstr "Връзка"
+
+msgid "Codebox"
+msgstr ""
+
+msgid "Table Cell"
+msgstr "Клетка на таблица"
+
+msgid "Context Menu:"
+msgstr "Контекстно меню:"
+
+msgid "Use Line Wrapping (CodeBoxes and Tables)"
+msgstr ""
+
+msgid "Lock Password Protected Areas After"
+msgstr "Заключване на областите след"
+
+msgid "Minutes of Inactivity"
+msgstr "Минути бездействие"
+
+msgid "Ask Before AI Agents Delete"
+msgstr "Питане, преди ИИ агенти да изтриват"
+
+msgid "Edit"
+msgstr ""
+
+msgid "Insert"
+msgstr "Вмъкване"
+
+msgid "Search"
+msgstr "Търсене"
+
+msgid "Move Menu Up"
+msgstr "Преместване на менюто нагоре"
+
+msgid "Move Menu Down"
+msgstr "Преместване на менюто надолу"
+
+msgid "Menu:"
+msgstr "Меню:"
+
+msgid "end submenu"
+msgstr ""
+
+msgid "New Submenu..."
+msgstr "Ново подменю..."
+
+msgid "Move to Parent..."
+msgstr "Преместване в горното меню..."
+
+msgid "Submenu Name"
+msgstr "Име на подменюто"
+
+msgid "Select the Target Parent Node"
+msgstr "Изберете целевия родителски клон"
+
+msgid "Protected"
+msgstr "Защитено"
+
+msgid "Invalid node."
+msgstr "Невалиден клон."
+
+msgid ""
+"This area contains a shared node whose other instances are outside it.\n"
+"Move them in or out before protecting the area."
+msgstr ""
+
+msgid "Failed to read the content of the area."
+msgstr "Съдържанието на областта не можа да бъде прочетено."
+
+msgid "Failed to encrypt the content of the area."
+msgstr "Съдържанието на областта не можа да бъде шифровано."
+
+msgid "Failed to derive the encryption key."
+msgstr "Ключът за шифроване не можа да бъде създаден."
+
+msgid "The area is not unlocked."
+msgstr "Областта не е отключена."
+
+msgid "Wrong Password"
+msgstr "Грешна парола"
+
+msgid "Failed to restore the content of the area."
+msgstr "Съдържанието на областта не можа да бъде възстановено."
+
+msgid "Created:"
+msgstr ""
+
+msgid "Modified:"
+msgstr ""
+
+msgid "Pixels"
+msgstr "Пиксели"
+
+msgid "Percentage"
+msgstr "Проценти"
+
+msgid "Lock aspect ratio"
+msgstr "Запазване на пропорциите"
+
+msgid "OCR"
+msgstr "OCR"
+
+msgid "Scanned"
+msgstr "Сканирано"
+
+msgid "Not scanned"
+msgstr "Не е сканирано"
+
+msgid "Show OCR Text"
+msgstr "Покажи текста от OCR"
+
+msgid "Rescan OCR"
+msgstr "Повторно OCR"
+
+msgid "Queue full, try later"
+msgstr ""
+
+msgid "Scanning..."
+msgstr "Сканиране..."
+
+msgid "Follow Preferences"
+msgstr ""
+
+msgid "Fit Content"
+msgstr ""
+
+msgid "Fixed"
+msgstr ""
+
+msgid "Color"
+msgstr "Цвят"
+
+msgid "Background"
+msgstr "Фон"
+
+msgid "Corner Radius"
+msgstr "Радиус на ъглите"
+
+msgid "Show Canvas Border When Inactive"
+msgstr "Показване на рамката на платното, когато е неактивно"
+
+msgid "Appearance"
+msgstr "Изглед"
+
+msgid "Min Width"
+msgstr "Минимална ширина"
+
+msgid "Min Height"
+msgstr "Минимална височина"
+
+msgid "Rich Table (supports bold, italic, images, etc.)"
+msgstr ""
+
+msgid "Border Width"
+msgstr "Дебелина на рамката"
+
+msgid "Border Color"
+msgstr "Цвят на рамката"
+
+msgid "Background Color"
+msgstr "Цвят на фона"
+
+msgid "Border"
+msgstr "Рамка"
+
+msgid "Apply to:"
+msgstr "Прилагане към:"
+
+msgid "Cell"
+msgstr "Клетка"
+
+msgid "Row"
+msgstr "Ред"
+
+msgid "Column"
+msgstr "Колона"
+
+msgid "Column Width"
+msgstr "Ширина на колоната"
+
+msgid "Row Height"
+msgstr "Височина на реда"
+
+msgid "Text Alignment"
+msgstr "Подравняване на текста"
+
+msgid "Horizontal:"
+msgstr "Хоризонтално:"
+
+msgid "Left"
+msgstr "Ляво"
+
+msgid "Center"
+msgstr "Център"
+
+msgid "Vertical:"
+msgstr "Вертикално:"
+
+msgid "Top"
+msgstr "Горе"
+
+msgid "Middle"
+msgstr "По средата"
+
+msgid "Bottom"
+msgstr "Долу"
+
+msgid "Text Reflow"
+msgstr "Пренасяне на текста"
+
+msgid "Wrap text"
+msgstr "Пренасяне на текста"
+
+#, c-format
+msgid ""
+"You are loading a legacy document format (%s).\n"
+"Use \"Save As\" to save it as a %s file to correctly support all features of "
+"this version."
+msgstr ""
+"Отваряте документ в стар формат (%s).\n"
+"Използвайте „Запис като“, за да го запишете като файл %s и да имате всички "
+"възможности на тази версия."
+
+msgid "Strikethrough"
+msgstr "Зачертан"
+
+msgid "Hide from AI Agents"
+msgstr "Скриване от ИИ агенти"
+
+msgid "Wrap Lines"
+msgstr "Пренасяне на редовете"
+
+msgid "Password Protected (unlocked)"
+msgstr "Защитено с парола (отключено)"
+
+msgid "Password Protected (locked)"
+msgstr "Защитено с парола (заключено)"
+
+#, c-format
+msgid "Inside the protected area '%s'"
+msgstr "В защитената област '%s'"
+
+msgid "Total Size"
+msgstr "Общ размер"
+
+msgid "…"
+msgstr "…"
+
+msgid "Images"
+msgstr "Изображения"
+
+msgid "OCR Scanned"
+msgstr "Прочетени с OCR"
+
+msgid "Undo Multiple Actions"
+msgstr ""
+
+msgid "Redo Multiple Actions"
+msgstr ""
+
+msgid "No actions to undo"
+msgstr "Няма действия за отмяна"
+
+msgid "No actions to redo"
+msgstr "Няма действия за повтаряне"
+
+#~ msgid "Who is the Parent?"
+#~ msgstr "Задайте папка източник?"
+
+#~ msgid "The Tree Root"
+#~ msgstr "Коренът на дървото"
+
+#~ msgid "The Selected Node"
+#~ msgstr "Избраният клон"
+
+#~ msgid "Default Width"
+#~ msgstr "Ширина по подразбиране"
+
+#~ msgid "_Edit Image..."
+#~ msgstr "Редактиране на изображение..."
+
+#~ msgid "Edit the Selected Image"
+#~ msgstr "Редактиране на избраното изображение"
+
+#~ msgid "Use Line Wrapping"
+#~ msgstr "Използвай пренасяне на текста"
+
 #~ msgid "Format _Latest"
 #~ msgstr "Последно форматиране"
 
@@ -3302,9 +4144,6 @@ msgstr ""
 
 #~ msgid "_List"
 #~ msgstr "Списък"
-
-#~ msgid "_Row"
-#~ msgstr "Ред"
 
 #~ msgid "_Print"
 #~ msgstr "_Печат"
@@ -3489,9 +4328,6 @@ msgstr ""
 
 #~ msgid "Max Width"
 #~ msgstr "Максимална ширина"
-
-#~ msgid "Min Width"
-#~ msgstr "Минимална ширина"
 
 #~ msgid "Move Column Left"
 #~ msgstr "Премести колона вляво"

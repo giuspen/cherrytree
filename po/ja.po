@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-27 22:52+0100\n"
 "PO-Revision-Date: 2026-05-11 04:20+0900\n"
 "Last-Translator: Giuseppe Penone <giuspen@gmail.com>\n"
 "Language-Team: Japanese\n"
@@ -159,20 +159,11 @@ msgstr "最新のバージョンを使用しています。"
 msgid "You Are Using a Development Version."
 msgstr "開発バージョンを使用しています。"
 
-msgid "Who is the Parent?"
-msgstr "親ノードを選択"
-
 msgid "Cancel"
 msgstr "キャンセル"
 
 msgid "OK"
 msgstr "OK"
-
-msgid "The Tree Root"
-msgstr "ツリーのルート"
-
-msgid "The Selected Node"
-msgstr "選択しているノード"
 
 msgid "Rename"
 msgstr "名前変更"
@@ -736,9 +727,6 @@ msgstr "行"
 
 msgid "Columns"
 msgstr "列"
-
-msgid "Default Width"
-msgstr "既定の幅"
 
 msgid "Table Size"
 msgstr "表の大きさ"
@@ -2590,12 +2578,6 @@ msgstr "画像をPNG形式で保存(_S)..."
 msgid "Save the Selected Image as a PNG file"
 msgstr "選択画像をPNG形式ファイルで保存"
 
-msgid "_Edit Image..."
-msgstr "画像を編集(_E)..."
-
-msgid "Edit the Selected Image"
-msgstr "選択画像を編集"
-
 msgid "C_ut Image"
 msgstr "画像を切り取り(_U)"
 
@@ -2995,9 +2977,6 @@ msgstr "タブの幅"
 msgid "Insert Spaces Instead of Tabs"
 msgstr "タブの代わりにスペースを挿入する"
 
-msgid "Use Line Wrapping"
-msgstr "行の折り返しを有効にする"
-
 msgid "Line Wrapping Indentation"
 msgstr "行の折り返しのインデント幅(px)"
 
@@ -3212,6 +3191,871 @@ msgstr "Leo ドキュメント"
 msgid "Are you sure to Reset to Default?"
 msgstr "既定値に初期化しますか？"
 
+msgid "A Fork of CherryTree"
+msgstr ""
+
+msgid "This format cannot store password protected areas. Unlock them first."
+msgstr ""
+
+#, c-format
+msgid "AI agent deletions allowed until %s"
+msgstr "AI エージェントによる削除を %s まで許可しています"
+
+msgid "Password _Protection"
+msgstr "パスワード保護(_P)"
+
+msgid "Co_lumn"
+msgstr "列(_L)"
+
+msgid "_Row"
+msgstr "行(_R)"
+
+msgid "New _Drawing Canvas"
+msgstr "新しい描画キャンバス(_D)"
+
+msgid "Create a New Drawing Canvas"
+msgstr "新しい描画キャンバスを作成"
+
+msgid "Canvas _Editing Mode"
+msgstr "キャンバス編集モード(_E)"
+
+msgid "Toggle Canvas Editing Mode On/Off"
+msgstr "キャンバス編集モードのオン/オフ"
+
+msgid "Insert _Emoji..."
+msgstr "絵文字を挿入(_E)..."
+
+msgid "Insert an Emoji"
+msgstr "絵文字を挿入"
+
+msgid "Insert Horizontal _Line"
+msgstr "水平線を挿入(_L)"
+
+msgid "Insert Horizontal Line"
+msgstr "水平線を挿入"
+
+msgid "Cu_t"
+msgstr "切り取り(_T)"
+
+msgid "Cut"
+msgstr "切り取り"
+
+msgid "_Copy"
+msgstr "コピー(_C)"
+
+msgid "Copy"
+msgstr "コピー"
+
+msgid "_Paste"
+msgstr "貼り付け(_P)"
+
+msgid "Cell Align H. _Left"
+msgstr "セルを左揃え(_L)"
+
+msgid "Align Current Cell Content Horizontally Left"
+msgstr "現在のセルの内容を左に揃える"
+
+msgid "Cell Align H. _Center"
+msgstr "セルを左右中央揃え(_C)"
+
+msgid "Align Current Cell Content Horizontally Center"
+msgstr "現在のセルの内容を左右中央に揃える"
+
+msgid "Cell Align H. _Right"
+msgstr "セルを右揃え(_R)"
+
+msgid "Align Current Cell Content Horizontally Right"
+msgstr "現在のセルの内容を右に揃える"
+
+msgid "Allow/Deny _AI Agent Access"
+msgstr "AI エージェントのアクセスを許可/拒否(_A)"
+
+msgid "Toggle Allow/Deny AI Agent (MCP) Access to the Open Document"
+msgstr ""
+"開いているドキュメントへの AI エージェント (MCP) のアクセスを許可または拒否"
+
+msgid "OCR All _Images"
+msgstr "すべての画像を OCR(_I)"
+
+msgid "Run OCR on All Images Without OCR Text"
+msgstr "OCR テキストのないすべての画像を OCR で読み取る"
+
+msgid "_Re-OCR All Images"
+msgstr "すべての画像を再 OCR(_R)"
+
+msgid "Re-run OCR on All Images"
+msgstr "すべての画像を OCR でもう一度読み取る"
+
+msgid "_Password Protect Subtree..."
+msgstr "サブツリーをパスワードで保護(_P)..."
+
+msgid "Encrypt the Selected Node and its Subnodes with a Password"
+msgstr "選択したノードとサブノードをパスワードで暗号化"
+
+msgid "Chan_ge Subtree Password..."
+msgstr "サブツリーのパスワードを変更(_G)..."
+
+msgid "Change the Password of the Selected Password Protected Area"
+msgstr "選択した保護領域のパスワードを変更"
+
+msgid "Remo_ve Password Protection..."
+msgstr "パスワード保護を解除(_V)..."
+
+msgid "Remove the Password Protection from the Selected Area"
+msgstr "選択した領域のパスワード保護を解除"
+
+msgid "_Lock Protected Areas"
+msgstr "保護された領域をロック(_L)"
+
+msgid "Lock Every Unlocked Password Protected Area Now"
+msgstr "ロック解除中の保護領域を今すぐすべてロック"
+
+msgid "Show/Hide _Timeline Panel"
+msgstr "タイムラインの表示/非表示(_T)"
+
+msgid "Toggle Show/Hide Timeline Panel"
+msgstr "タイムラインパネルの表示/非表示を切り替え"
+
+msgid "Image _Properties..."
+msgstr "画像のプロパティ(_P)..."
+
+msgid "_OCR This Image"
+msgstr "この画像を OCR(_O)"
+
+msgid "Run OCR on This Image"
+msgstr "この画像の文字を OCR で読み取る"
+
+msgid "Canvas"
+msgstr "キャンバス"
+
+msgid "Show Password"
+msgstr "パスワードを表示"
+
+msgid "Copied"
+msgstr ""
+
+msgid "AI Agent"
+msgstr "AI エージェント"
+
+msgid "Deny"
+msgstr "拒否"
+
+msgid "Allow Deletions for 10 Minutes"
+msgstr "削除を 10 分間許可"
+
+msgid "Allow"
+msgstr "許可"
+
+#, c-format
+msgid "Enter Password for '%s'"
+msgstr "'%s' のパスワードを入力"
+
+#, c-format
+msgid "Password Protect '%s'"
+msgstr "'%s' をパスワードで保護"
+
+msgid "Repeat Password"
+msgstr "パスワードをもう一度入力"
+
+msgid "This node and all its subnodes will be encrypted in the document."
+msgstr "このノードとすべてのサブノードは、ドキュメント内で暗号化されます。"
+
+msgid "If you lose this password the content cannot be recovered."
+msgstr "このパスワードをなくすと、内容は復元できません。"
+
+msgid "Menu Bar"
+msgstr "メニューバー"
+
+msgid "Context Menus"
+msgstr "コンテキストメニュー"
+
+msgid "Timeline"
+msgstr "タイムライン"
+
+msgid "Enable Node Size in Statusbar"
+msgstr ""
+
+msgid "Enable Subnodes Count in Statusbar"
+msgstr ""
+
+msgid "Show Node Name Header"
+msgstr ""
+
+msgid "Show Node Name in Header"
+msgstr ""
+
+msgid "Auto-Size Last Visited Node Buttons to Fit Name"
+msgstr ""
+
+msgid "Last Visited Nodes as History (Allow Duplicates)"
+msgstr ""
+
+msgid "Header Bar Full Window Width"
+msgstr ""
+
+msgid "Enable Timeline"
+msgstr "タイムラインを有効にする"
+
+msgid "Retention (days of use)"
+msgstr "保存期間 (使用日数)"
+
+msgid ""
+"Entries are kept for this many days that CherryTree is actually used, not "
+"calendar days. 0 = unlimited."
+msgstr ""
+
+msgid "Retention"
+msgstr "保存期間"
+
+msgid "Replay cycles"
+msgstr "再生の繰り返し"
+
+msgid ""
+"Number of times to cycle between before/after states when replaying a "
+"timeline entry."
+msgstr ""
+"タイムラインの項目を再生するとき、変更前と変更後の状態を切り替える回数です。"
+
+msgid "Highlight Color"
+msgstr "強調表示の色"
+
+msgid "Color of the area highlighted while a timeline entry is replayed."
+msgstr ""
+
+msgid "Replay"
+msgstr "再生"
+
+msgid "Show Node Icons"
+msgstr "ノードのアイコンを表示"
+
+msgid "Show Visited Nodes"
+msgstr "訪れたノードを表示"
+
+msgid ""
+"Opening a node adds it to the timeline, so that the timeline lists the nodes "
+"visited as well as the ones changed."
+msgstr ""
+"ノードを開くとタイムラインに追加されるので、変更したノードに加えて訪れたノー"
+"ドも一覧に出ます。"
+
+msgid "Display"
+msgstr "表示"
+
+msgid "Clear Timeline"
+msgstr "タイムラインを消去"
+
+msgid "Actions"
+msgstr "操作"
+
+msgid "Some Password Protected Areas are Locked."
+msgstr "パスワードで保護された領域の一部がロックされています。"
+
+msgid "Their content will be left out of the export:"
+msgstr "その内容はエクスポートに含まれません:"
+
+msgid "Continue anyway?"
+msgstr "続けますか?"
+
+msgid "A password protected area cannot contain another one."
+msgstr "パスワードで保護された領域の中に別の保護領域は作れません。"
+
+msgid "Move out of the Password Protected Area?"
+msgstr "パスワードで保護された領域の外へ移動しますか?"
+
+msgid "This node and its subnodes will no longer be encrypted."
+msgstr "このノードとサブノードは暗号化されなくなります。"
+
+msgid "This Password Protected Area is Locked."
+msgstr "このパスワードで保護された領域はロックされています。"
+
+msgid "Unlock it first, so that you can see what would be deleted."
+msgstr "削除される内容を確認できるように、先にロックを解除してください。"
+
+#, c-format
+msgid "Node '%s' not found"
+msgstr "ノード '%s' が見つかりません"
+
+msgid "This format cannot store password protected areas."
+msgstr ""
+
+msgid "Unlock these areas first, or save as a SQLite document:"
+msgstr ""
+
+msgid "Save the Protected Content Unencrypted?"
+msgstr ""
+
+msgid ""
+"This format cannot store password protected areas. The content of every "
+"protected area will be written to the new document unencrypted, and the "
+"protection will not carry over."
+msgstr ""
+
+msgid "This node is already password protected."
+msgstr "このノードはすでにパスワードで保護されています。"
+
+msgid "This node is already inside a password protected area."
+msgstr "このノードはすでにパスワードで保護された領域の中にあります。"
+
+msgid "Password protected areas require the SQLite document format."
+msgstr ""
+
+msgid "This node is not password protected."
+msgstr "このノードはパスワードで保護されていません。"
+
+msgid "Remove the Password Protection?"
+msgstr "パスワード保護を解除しますか?"
+
+msgid "This document has no password protected areas."
+msgstr "このドキュメントにはパスワードで保護された領域がありません。"
+
+msgid "Drawing Canvases"
+msgstr "描画キャンバス"
+
+msgid "Text in Images"
+msgstr "画像内の文字"
+
+msgid ""
+"At least one password protected area was skipped because it is locked.\n"
+"Unlock it and search again to include its content."
+msgstr ""
+"ロックされているため、パスワードで保護された領域を少なくとも 1 つ飛ばしまし"
+"た。\n"
+"内容を含めるには、ロックを解除してもう一度検索してください。"
+
+msgid "Inserting a Table inside a Rich Table Cell is not supported."
+msgstr "書式付きの表のセルに表を挿入することはできません。"
+
+msgid "Inserting a CodeBox inside a Rich Table Cell is not supported."
+msgstr ""
+
+msgid ""
+"Inserting a Table of Contents inside a Rich Table Cell is not supported."
+msgstr "書式付きの表のセルに目次を挿入することはできません。"
+
+msgid "Select"
+msgstr "選択"
+
+msgid "Pencil"
+msgstr "鉛筆"
+
+msgid "Shape"
+msgstr "図形"
+
+msgid "Rotate"
+msgstr "回転"
+
+msgid "Polyline"
+msgstr "折れ線"
+
+msgid "Bezier Curve"
+msgstr "ベジェ曲線"
+
+msgid "Rectangle"
+msgstr "長方形"
+
+msgid "Rounded Rectangle"
+msgstr "角丸長方形"
+
+msgid "Ellipse"
+msgstr "楕円"
+
+msgid "Triangle"
+msgstr "三角形"
+
+msgid "Diamond"
+msgstr "ひし形"
+
+msgid "Arrow"
+msgstr "矢印"
+
+msgid "Double Arrow"
+msgstr "両向き矢印"
+
+msgid "Shape (Rectangle)"
+msgstr "図形 (長方形)"
+
+msgid "Shape (Rounded Rectangle)"
+msgstr "図形 (角丸長方形)"
+
+msgid "Shape (Ellipse)"
+msgstr "図形 (楕円)"
+
+msgid "Shape (Triangle)"
+msgstr "図形 (三角形)"
+
+msgid "Shape (Diamond)"
+msgstr "図形 (ひし形)"
+
+msgid "Shape (Arrow)"
+msgstr "図形 (矢印)"
+
+msgid "Shape (Double Arrow)"
+msgstr "図形 (両向き矢印)"
+
+msgid "Line Width"
+msgstr "線の太さ"
+
+msgid "Arrow Heads"
+msgstr "矢じり"
+
+msgid "None"
+msgstr "なし"
+
+msgid "End (Solid)"
+msgstr "終点 (塗りつぶし)"
+
+msgid "End (Open)"
+msgstr "終点 (開いた形)"
+
+msgid "Start (Solid)"
+msgstr "始点 (塗りつぶし)"
+
+msgid "Start (Open)"
+msgstr "始点 (開いた形)"
+
+msgid "Both (Solid)"
+msgstr "両端 (塗りつぶし)"
+
+msgid "Both (Open)"
+msgstr "両端 (開いた形)"
+
+msgid "Line Style"
+msgstr "線の種類"
+
+msgid "Choose Color"
+msgstr ""
+
+msgid "Stroke Color"
+msgstr "線の色"
+
+msgid "Fill Color"
+msgstr "塗りつぶしの色"
+
+msgid "Opacity"
+msgstr "不透明度"
+
+msgid "Fill"
+msgstr "塗りつぶし"
+
+msgid "Fill shapes"
+msgstr "図形を塗りつぶす"
+
+msgid "Canvas Properties"
+msgstr "キャンバスのプロパティ"
+
+msgid "Delete Drawing Canvas"
+msgstr "描画キャンバスを削除"
+
+msgid "Are you sure you want to delete this drawing canvas?"
+msgstr "この描画キャンバスを削除してもよろしいですか?"
+
+msgid "Insert Text"
+msgstr "テキストを挿入"
+
+msgid "Text:"
+msgstr ""
+
+msgid "Font:"
+msgstr ""
+
+msgid "Cut Strokes"
+msgstr "線を切り取り"
+
+msgid "Copy Strokes"
+msgstr "線をコピー"
+
+msgid "Paste Strokes"
+msgstr "線を貼り付け"
+
+msgid "Delete Strokes"
+msgstr "線を削除"
+
+msgid "Canvas Properties..."
+msgstr "キャンバスのプロパティ..."
+
+msgid "Cut Drawing Canvas"
+msgstr "描画キャンバスを切り取り"
+
+msgid "Copy Drawing Canvas"
+msgstr "描画キャンバスをコピー"
+
+msgid "Paste Drawing Canvas"
+msgstr "描画キャンバスを貼り付け"
+
+msgid "AI Agent Access Denied"
+msgstr "AI エージェントのアクセスを拒否しました"
+
+msgid "AI Agent Access Allowed"
+msgstr "AI エージェントのアクセスを許可しました"
+
+msgid "AI agents can now read and change the open document."
+msgstr ""
+"AI エージェントは、開いているドキュメントを読み取り、変更できるようになりまし"
+"た。"
+
+msgid "To connect an agent, do this once:"
+msgstr "エージェントを接続するには、次の操作を一度だけ行ってください:"
+
+msgid "<b>Claude Code</b>, in a terminal:"
+msgstr ""
+
+msgid "<b>Codex CLI</b>, in a terminal:"
+msgstr ""
+
+msgid "<b>Gemini CLI</b>, in ~/.gemini/settings.json under \"mcpServers\":"
+msgstr ""
+
+msgid ""
+"<b>GitHub Copilot</b>, in ~/.copilot/mcp-config.json under \"mcpServers\":"
+msgstr ""
+
+msgid ""
+"Deletions by an agent ask you first, and every change an agent makes can be "
+"undone with Undo."
+msgstr ""
+"エージェントは削除する前に確認を求めます。エージェントが行った変更はすべて"
+"「元に戻す」で取り消せます。"
+
+msgid "Table of Contents"
+msgstr "目次"
+
+msgid ""
+"The Text in this Table cannot be Formatted.\n"
+"To Format it, select \"Rich Table\" in \"Edit Table Properties\"."
+msgstr ""
+
+msgid "The Text in a CodeBox cannot be Formatted."
+msgstr ""
+
+msgid "Node"
+msgstr "ノード"
+
+msgid "Operation"
+msgstr "操作"
+
+msgid "Time"
+msgstr "時刻"
+
+msgid "deleted"
+msgstr "削除済み"
+
+msgid "Visited"
+msgstr "訪問"
+
+msgid "1 action"
+msgstr "1 件の操作"
+
+#, c-format
+msgid "%s actions"
+msgstr "%s 件の操作"
+
+msgid "Move to "
+msgstr ""
+
+msgid "Image"
+msgstr "画像"
+
+msgid "LaTeX"
+msgstr "LaTeX"
+
+msgid "Anchor"
+msgstr "アンカー"
+
+msgid "Embedded File"
+msgstr "埋め込みファイル"
+
+msgid "Terminal"
+msgstr ""
+
+msgid "Link"
+msgstr "リンク"
+
+msgid "Codebox"
+msgstr ""
+
+msgid "Table Cell"
+msgstr "表のセル"
+
+msgid "Context Menu:"
+msgstr "コンテキストメニュー:"
+
+msgid "Use Line Wrapping (CodeBoxes and Tables)"
+msgstr ""
+
+msgid "Lock Password Protected Areas After"
+msgstr "保護された領域をロックするまでの時間"
+
+msgid "Minutes of Inactivity"
+msgstr "分間操作なし"
+
+msgid "Ask Before AI Agents Delete"
+msgstr "AI エージェントが削除する前に確認"
+
+msgid "Edit"
+msgstr ""
+
+msgid "Insert"
+msgstr "挿入"
+
+msgid "Search"
+msgstr "検索"
+
+msgid "Move Menu Up"
+msgstr "メニューを上へ"
+
+msgid "Move Menu Down"
+msgstr "メニューを下へ"
+
+msgid "Menu:"
+msgstr "メニュー:"
+
+msgid "end submenu"
+msgstr ""
+
+msgid "New Submenu..."
+msgstr "新しいサブメニュー..."
+
+msgid "Move to Parent..."
+msgstr "親メニューへ移動..."
+
+msgid "Submenu Name"
+msgstr "サブメニューの名前"
+
+msgid "Select the Target Parent Node"
+msgstr "移動先の親ノードを選択"
+
+msgid "Protected"
+msgstr "保護しました"
+
+msgid "Invalid node."
+msgstr "無効なノードです。"
+
+msgid ""
+"This area contains a shared node whose other instances are outside it.\n"
+"Move them in or out before protecting the area."
+msgstr ""
+
+msgid "Failed to read the content of the area."
+msgstr "領域の内容を読み取れませんでした。"
+
+msgid "Failed to encrypt the content of the area."
+msgstr "領域の内容を暗号化できませんでした。"
+
+msgid "Failed to derive the encryption key."
+msgstr "暗号化キーを作成できませんでした。"
+
+msgid "The area is not unlocked."
+msgstr "領域のロックが解除されていません。"
+
+msgid "Wrong Password"
+msgstr "パスワードが違います"
+
+msgid "Failed to restore the content of the area."
+msgstr "領域の内容を復元できませんでした。"
+
+msgid "Created:"
+msgstr ""
+
+msgid "Modified:"
+msgstr ""
+
+msgid "Pixels"
+msgstr "ピクセル"
+
+msgid "Percentage"
+msgstr "パーセント"
+
+msgid "Lock aspect ratio"
+msgstr "縦横比を固定"
+
+msgid "OCR"
+msgstr "OCR"
+
+msgid "Scanned"
+msgstr "読み取り済み"
+
+msgid "Not scanned"
+msgstr "未読み取り"
+
+msgid "Show OCR Text"
+msgstr "OCR の文字を表示"
+
+msgid "Rescan OCR"
+msgstr "OCR をやり直す"
+
+msgid "Queue full, try later"
+msgstr ""
+
+msgid "Scanning..."
+msgstr "読み取り中..."
+
+msgid "Follow Preferences"
+msgstr ""
+
+msgid "Fit Content"
+msgstr ""
+
+msgid "Fixed"
+msgstr ""
+
+msgid "Color"
+msgstr "色"
+
+msgid "Background"
+msgstr "背景"
+
+msgid "Corner Radius"
+msgstr "角の半径"
+
+msgid "Show Canvas Border When Inactive"
+msgstr "使っていないときもキャンバスの枠を表示"
+
+msgid "Appearance"
+msgstr "外観"
+
+msgid "Min Width"
+msgstr "最小幅"
+
+msgid "Min Height"
+msgstr "最小の高さ"
+
+msgid "Rich Table (supports bold, italic, images, etc.)"
+msgstr ""
+
+msgid "Border Width"
+msgstr "罫線の幅"
+
+msgid "Border Color"
+msgstr "罫線の色"
+
+msgid "Background Color"
+msgstr "背景色"
+
+msgid "Border"
+msgstr "罫線"
+
+msgid "Apply to:"
+msgstr "適用先:"
+
+msgid "Cell"
+msgstr "セル"
+
+msgid "Row"
+msgstr "行"
+
+msgid "Column"
+msgstr "列"
+
+msgid "Column Width"
+msgstr "列の幅"
+
+msgid "Row Height"
+msgstr "行の高さ"
+
+msgid "Text Alignment"
+msgstr "文字の配置"
+
+msgid "Horizontal:"
+msgstr "水平方向:"
+
+msgid "Left"
+msgstr "左"
+
+msgid "Center"
+msgstr "中央"
+
+msgid "Vertical:"
+msgstr "垂直方向:"
+
+msgid "Top"
+msgstr "上"
+
+msgid "Middle"
+msgstr "中央"
+
+msgid "Bottom"
+msgstr "下"
+
+msgid "Text Reflow"
+msgstr "文字の折り返し"
+
+msgid "Wrap text"
+msgstr "文字を折り返す"
+
+#, c-format
+msgid ""
+"You are loading a legacy document format (%s).\n"
+"Use \"Save As\" to save it as a %s file to correctly support all features of "
+"this version."
+msgstr ""
+"古い形式のドキュメント (%s) を開いています。\n"
+"このバージョンのすべての機能を使うには、「名前を付けて保存」で %s ファイルと"
+"して保存してください。"
+
+msgid "Strikethrough"
+msgstr "取り消し線"
+
+msgid "Hide from AI Agents"
+msgstr "AI エージェントから隠す"
+
+msgid "Wrap Lines"
+msgstr "行を折り返す"
+
+msgid "Password Protected (unlocked)"
+msgstr "パスワード保護 (ロック解除中)"
+
+msgid "Password Protected (locked)"
+msgstr "パスワード保護 (ロック中)"
+
+#, c-format
+msgid "Inside the protected area '%s'"
+msgstr "保護された領域 '%s' の中"
+
+msgid "Total Size"
+msgstr "合計サイズ"
+
+msgid "…"
+msgstr "…"
+
+msgid "Images"
+msgstr "画像"
+
+msgid "OCR Scanned"
+msgstr "OCR 済み"
+
+msgid "Undo Multiple Actions"
+msgstr ""
+
+msgid "Redo Multiple Actions"
+msgstr ""
+
+msgid "No actions to undo"
+msgstr "元に戻す操作はありません"
+
+msgid "No actions to redo"
+msgstr "やり直す操作はありません"
+
+#~ msgid "Who is the Parent?"
+#~ msgstr "親ノードを選択"
+
+#~ msgid "The Tree Root"
+#~ msgstr "ツリーのルート"
+
+#~ msgid "The Selected Node"
+#~ msgstr "選択しているノード"
+
+#~ msgid "Default Width"
+#~ msgstr "既定の幅"
+
+#~ msgid "_Edit Image..."
+#~ msgstr "画像を編集(_E)..."
+
+#~ msgid "Edit the Selected Image"
+#~ msgstr "選択画像を編集"
+
+#~ msgid "Use Line Wrapping"
+#~ msgstr "行の折り返しを有効にする"
+
 #~ msgid "Format _Latest"
 #~ msgstr "最後に使用した書式(_L)"
 
@@ -3285,9 +4129,6 @@ msgstr "既定値に初期化しますか？"
 
 #~ msgid "_List"
 #~ msgstr "リスト(_L)"
-
-#~ msgid "_Row"
-#~ msgstr "行(_R)"
 
 #~ msgid "_Print"
 #~ msgstr "印刷(_P)"
@@ -3410,9 +4251,6 @@ msgstr "既定値に初期化しますか？"
 
 #~ msgid "Not Any H1, H2 or H3 Formatting Found"
 #~ msgstr "見出しがありません"
-
-#~ msgid "Min Width"
-#~ msgstr "最小幅"
 
 #~ msgid "Max Width"
 #~ msgstr "最大幅"

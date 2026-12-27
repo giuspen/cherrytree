@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-27 22:52+0100\n"
 "PO-Revision-Date: 2026-10-08 09:19\n"
 "Last-Translator: தமிழ்நேரம் <TamilNeram247@gmail.com>\n"
 "Language-Team: தமிழ்நேரம் <TamilNeram247@gmail.com>\n"
@@ -156,20 +156,11 @@ msgstr "நீங்கள் அண்மைக் கால பதிப்ப
 msgid "You Are Using a Development Version."
 msgstr "நீங்கள் டெவலப்மெண்ட் பதிப்பைப் பயன்படுத்துகிறீர்கள்."
 
-msgid "Who is the Parent?"
-msgstr "பெற்றோர் யார்?"
-
 msgid "Cancel"
 msgstr "ரத்துசெய்"
 
 msgid "OK"
 msgstr "சரி"
-
-msgid "The Tree Root"
-msgstr "மரத்தின் வேர்"
-
-msgid "The Selected Node"
-msgstr "தேர்ந்தெடுக்கப்பட்ட முனை"
 
 msgid "Rename"
 msgstr "மறுபெயரிடவும்"
@@ -738,9 +729,6 @@ msgstr "வரிசைகள்"
 
 msgid "Columns"
 msgstr "நெடுவரிசைகள்"
-
-msgid "Default Width"
-msgstr "இயல்புநிலை அகலம்"
 
 msgid "Table Size"
 msgstr "அட்டவணை அளவு"
@@ -2596,12 +2584,6 @@ msgstr "படத்தை PNG ஆகச் சேமி..."
 msgid "Save the Selected Image as a PNG file"
 msgstr "தேர்ந்தெடுக்கப்பட்ட படத்தை PNG கோப்பாகச் சேமி"
 
-msgid "_Edit Image..."
-msgstr "படத்தைத் திருத்து..."
-
-msgid "Edit the Selected Image"
-msgstr "தேர்ந்தெடுக்கப்பட்ட படத்தைத் திருத்து"
-
 msgid "C_ut Image"
 msgstr "படத்தை வெட்டு"
 
@@ -3000,9 +2982,6 @@ msgstr "தாவல் இடைவெளி அளவு"
 msgid "Insert Spaces Instead of Tabs"
 msgstr "தாவலுக்கு பதிலாக இடைவெளிகளைச் சேர்க்கவும்"
 
-msgid "Use Line Wrapping"
-msgstr "வரி மடிப்பு வசதியைப் பயன்படுத்தவும்"
-
 msgid "Line Wrapping Indentation"
 msgstr "வரி மடிப்புக்கான உள் தள்ளல்"
 
@@ -3217,6 +3196,868 @@ msgstr "லியோ ஆவணம்"
 
 msgid "Are you sure to Reset to Default?"
 msgstr "இயல்புநிலைக்கு மீட்டமைக்க உறுதியாக உள்ளீர்களா?"
+
+msgid "A Fork of CherryTree"
+msgstr ""
+
+msgid "This format cannot store password protected areas. Unlock them first."
+msgstr ""
+
+#, c-format
+msgid "AI agent deletions allowed until %s"
+msgstr "AI முகவர்கள் %s வரை நீக்கலாம்"
+
+msgid "Password _Protection"
+msgstr "கடவுச்சொல் பாதுகாப்பு"
+
+msgid "Co_lumn"
+msgstr "நெடுவரிசை"
+
+msgid "_Row"
+msgstr "வரிசை"
+
+msgid "New _Drawing Canvas"
+msgstr "புதிய வரைதளம்"
+
+msgid "Create a New Drawing Canvas"
+msgstr "புதிய வரைதளத்தை உருவாக்கு"
+
+msgid "Canvas _Editing Mode"
+msgstr "வரைதளத் திருத்தப் பயன்முறை"
+
+msgid "Toggle Canvas Editing Mode On/Off"
+msgstr "வரைதளத் திருத்தப் பயன்முறையை இயக்கு/நிறுத்து"
+
+msgid "Insert _Emoji..."
+msgstr "எமோஜியைச் செருகு..."
+
+msgid "Insert an Emoji"
+msgstr "எமோஜியைச் செருகு"
+
+msgid "Insert Horizontal _Line"
+msgstr "கிடைக்கோட்டைச் செருகு"
+
+msgid "Insert Horizontal Line"
+msgstr "கிடைக்கோட்டைச் செருகு"
+
+msgid "Cu_t"
+msgstr "வெட்டு"
+
+msgid "Cut"
+msgstr "வெட்டு"
+
+msgid "_Copy"
+msgstr "நகலெடு"
+
+msgid "Copy"
+msgstr "நகலெடு"
+
+msgid "_Paste"
+msgstr "ஒட்டு"
+
+msgid "Cell Align H. _Left"
+msgstr "கலத்தை இடப்பக்கம் சீரமை"
+
+msgid "Align Current Cell Content Horizontally Left"
+msgstr "நடப்புக் கலத்தின் உள்ளடக்கத்தை இடப்பக்கம் சீரமை"
+
+msgid "Cell Align H. _Center"
+msgstr "கலத்தைக் கிடைமட்டமாக மையப்படுத்து"
+
+msgid "Align Current Cell Content Horizontally Center"
+msgstr "நடப்புக் கலத்தின் உள்ளடக்கத்தைக் கிடைமட்டமாக மையப்படுத்து"
+
+msgid "Cell Align H. _Right"
+msgstr "கலத்தை வலப்பக்கம் சீரமை"
+
+msgid "Align Current Cell Content Horizontally Right"
+msgstr "நடப்புக் கலத்தின் உள்ளடக்கத்தை வலப்பக்கம் சீரமை"
+
+msgid "Allow/Deny _AI Agent Access"
+msgstr "AI முகவர்களின் அணுகலை அனுமதி/மறு"
+
+msgid "Toggle Allow/Deny AI Agent (MCP) Access to the Open Document"
+msgstr "திறந்த ஆவணத்தை AI முகவர்கள் (MCP) அணுகுவதை அனுமதி அல்லது மறு"
+
+msgid "OCR All _Images"
+msgstr "எல்லாப் படங்களுக்கும் OCR"
+
+msgid "Run OCR on All Images Without OCR Text"
+msgstr "OCR உரை இல்லாத எல்லாப் படங்களையும் OCR ஆல் படி"
+
+msgid "_Re-OCR All Images"
+msgstr "எல்லாப் படங்களுக்கும் OCR ஐ மீண்டும் செய்"
+
+msgid "Re-run OCR on All Images"
+msgstr "எல்லாப் படங்களையும் OCR ஆல் மீண்டும் படி"
+
+msgid "_Password Protect Subtree..."
+msgstr "துணை மரத்தைக் கடவுச்சொல்லால் பாதுகா..."
+
+msgid "Encrypt the Selected Node and its Subnodes with a Password"
+msgstr "தேர்ந்தெடுத்த முனையையும் அதன் துணை முனைகளையும் கடவுச்சொல்லால் குறியாக்கு"
+
+msgid "Chan_ge Subtree Password..."
+msgstr "துணை மரத்தின் கடவுச்சொல்லை மாற்று..."
+
+msgid "Change the Password of the Selected Password Protected Area"
+msgstr "தேர்ந்தெடுத்த பாதுகாக்கப்பட்ட பகுதியின் கடவுச்சொல்லை மாற்று"
+
+msgid "Remo_ve Password Protection..."
+msgstr "கடவுச்சொல் பாதுகாப்பை அகற்று..."
+
+msgid "Remove the Password Protection from the Selected Area"
+msgstr "தேர்ந்தெடுத்த பகுதியின் கடவுச்சொல் பாதுகாப்பை அகற்று"
+
+msgid "_Lock Protected Areas"
+msgstr "பாதுகாக்கப்பட்ட பகுதிகளைப் பூட்டு"
+
+msgid "Lock Every Unlocked Password Protected Area Now"
+msgstr "திறந்திருக்கும் எல்லாப் பாதுகாக்கப்பட்ட பகுதிகளையும் இப்போது பூட்டு"
+
+msgid "Show/Hide _Timeline Panel"
+msgstr "காலவரிசையைக் காட்டு/மறை"
+
+msgid "Toggle Show/Hide Timeline Panel"
+msgstr "காலவரிசைப் பலகத்தைக் காட்டு அல்லது மறை"
+
+msgid "Image _Properties..."
+msgstr "படப் பண்புகள்..."
+
+msgid "_OCR This Image"
+msgstr "இந்தப் படத்திற்கு OCR"
+
+msgid "Run OCR on This Image"
+msgstr "இந்தப் படத்தின் உரையை OCR ஆல் படி"
+
+msgid "Canvas"
+msgstr "வரைதளம்"
+
+msgid "Show Password"
+msgstr "கடவுச்சொல்லைக் காட்டு"
+
+msgid "Copied"
+msgstr ""
+
+msgid "AI Agent"
+msgstr "AI முகவர்"
+
+msgid "Deny"
+msgstr "மறு"
+
+msgid "Allow Deletions for 10 Minutes"
+msgstr "10 நிமிடங்களுக்கு நீக்க அனுமதி"
+
+msgid "Allow"
+msgstr "அனுமதி"
+
+#, c-format
+msgid "Enter Password for '%s'"
+msgstr "'%s' க்கான கடவுச்சொல்லை உள்ளிடவும்"
+
+#, c-format
+msgid "Password Protect '%s'"
+msgstr "'%s' ஐ கடவுச்சொல்லால் பாதுகா"
+
+msgid "Repeat Password"
+msgstr "கடவுச்சொல்லை மீண்டும் உள்ளிடவும்"
+
+msgid "This node and all its subnodes will be encrypted in the document."
+msgstr "இந்த முனையும் அதன் எல்லா துணை முனைகளும் ஆவணத்தில் குறியாக்கப்படும்."
+
+msgid "If you lose this password the content cannot be recovered."
+msgstr "இந்தக் கடவுச்சொல்லை இழந்தால் உள்ளடக்கத்தை மீட்க முடியாது."
+
+msgid "Menu Bar"
+msgstr "பட்டியல் பட்டை"
+
+msgid "Context Menus"
+msgstr "சூழல் பட்டிகள்"
+
+msgid "Timeline"
+msgstr "காலவரிசை"
+
+msgid "Enable Node Size in Statusbar"
+msgstr ""
+
+msgid "Enable Subnodes Count in Statusbar"
+msgstr ""
+
+msgid "Show Node Name Header"
+msgstr ""
+
+msgid "Show Node Name in Header"
+msgstr ""
+
+msgid "Auto-Size Last Visited Node Buttons to Fit Name"
+msgstr ""
+
+msgid "Last Visited Nodes as History (Allow Duplicates)"
+msgstr ""
+
+msgid "Header Bar Full Window Width"
+msgstr ""
+
+msgid "Enable Timeline"
+msgstr "காலவரிசையை இயக்கு"
+
+msgid "Retention (days of use)"
+msgstr "வைத்திருத்தல் (பயன்படுத்திய நாட்கள்)"
+
+msgid ""
+"Entries are kept for this many days that CherryTree is actually used, not "
+"calendar days. 0 = unlimited."
+msgstr ""
+
+msgid "Retention"
+msgstr "வைத்திருத்தல்"
+
+msgid "Replay cycles"
+msgstr "மறு இயக்கச் சுற்றுகள்"
+
+msgid ""
+"Number of times to cycle between before/after states when replaying a "
+"timeline entry."
+msgstr ""
+"காலவரிசைப் பதிவை மீண்டும் இயக்கும்போது முந்தைய, பிந்தைய நிலைகளுக்கு இடையே எத்தனை முறை "
+"மாற வேண்டும்."
+
+msgid "Highlight Color"
+msgstr "முன்னிலைப்படுத்தும் நிறம்"
+
+msgid "Color of the area highlighted while a timeline entry is replayed."
+msgstr ""
+
+msgid "Replay"
+msgstr "மறு இயக்கம்"
+
+msgid "Show Node Icons"
+msgstr "முனைகளின் சின்னங்களைக் காட்டு"
+
+msgid "Show Visited Nodes"
+msgstr "பார்த்த முனைகளைக் காட்டு"
+
+msgid ""
+"Opening a node adds it to the timeline, so that the timeline lists the nodes "
+"visited as well as the ones changed."
+msgstr ""
+"ஒரு முனையைத் திறந்தால் அது காலவரிசையில் சேரும்; எனவே மாற்றிய முனைகளுடன் பார்த்த "
+"முனைகளும் அதில் தெரியும்."
+
+msgid "Display"
+msgstr "காட்சி"
+
+msgid "Clear Timeline"
+msgstr "காலவரிசையை அழி"
+
+msgid "Actions"
+msgstr "செயல்கள்"
+
+msgid "Some Password Protected Areas are Locked."
+msgstr "கடவுச்சொல்லால் பாதுகாக்கப்பட்ட சில பகுதிகள் பூட்டப்பட்டுள்ளன."
+
+msgid "Their content will be left out of the export:"
+msgstr "அவற்றின் உள்ளடக்கம் ஏற்றுமதியில் சேராது:"
+
+msgid "Continue anyway?"
+msgstr "இருந்தாலும் தொடரவா?"
+
+msgid "A password protected area cannot contain another one."
+msgstr "கடவுச்சொல்லால் பாதுகாக்கப்பட்ட பகுதிக்குள் இன்னொன்று இருக்க முடியாது."
+
+msgid "Move out of the Password Protected Area?"
+msgstr "கடவுச்சொல்லால் பாதுகாக்கப்பட்ட பகுதியிலிருந்து வெளியே நகர்த்தவா?"
+
+msgid "This node and its subnodes will no longer be encrypted."
+msgstr "இந்த முனையும் அதன் துணை முனைகளும் இனி குறியாக்கப்பட்டிருக்காது."
+
+msgid "This Password Protected Area is Locked."
+msgstr "கடவுச்சொல்லால் பாதுகாக்கப்பட்ட இந்தப் பகுதி பூட்டப்பட்டுள்ளது."
+
+msgid "Unlock it first, so that you can see what would be deleted."
+msgstr "எது நீக்கப்படும் என்பதைப் பார்க்க, முதலில் பூட்டைத் திறக்கவும்."
+
+#, c-format
+msgid "Node '%s' not found"
+msgstr "'%s' முனை கிடைக்கவில்லை"
+
+msgid "This format cannot store password protected areas."
+msgstr ""
+
+msgid "Unlock these areas first, or save as a SQLite document:"
+msgstr ""
+
+msgid "Save the Protected Content Unencrypted?"
+msgstr ""
+
+msgid ""
+"This format cannot store password protected areas. The content of every "
+"protected area will be written to the new document unencrypted, and the "
+"protection will not carry over."
+msgstr ""
+
+msgid "This node is already password protected."
+msgstr "இந்த முனை ஏற்கனவே கடவுச்சொல்லால் பாதுகாக்கப்பட்டுள்ளது."
+
+msgid "This node is already inside a password protected area."
+msgstr "இந்த முனை ஏற்கனவே கடவுச்சொல்லால் பாதுகாக்கப்பட்ட பகுதிக்குள் உள்ளது."
+
+msgid "Password protected areas require the SQLite document format."
+msgstr ""
+
+msgid "This node is not password protected."
+msgstr "இந்த முனை கடவுச்சொல்லால் பாதுகாக்கப்படவில்லை."
+
+msgid "Remove the Password Protection?"
+msgstr "கடவுச்சொல் பாதுகாப்பை அகற்றவா?"
+
+msgid "This document has no password protected areas."
+msgstr "இந்த ஆவணத்தில் கடவுச்சொல்லால் பாதுகாக்கப்பட்ட பகுதிகள் இல்லை."
+
+msgid "Drawing Canvases"
+msgstr "வரைதளங்கள்"
+
+msgid "Text in Images"
+msgstr "படங்களில் உள்ள உரை"
+
+msgid ""
+"At least one password protected area was skipped because it is locked.\n"
+"Unlock it and search again to include its content."
+msgstr ""
+"கடவுச்சொல்லால் பாதுகாக்கப்பட்ட ஒரு பகுதியாவது பூட்டப்பட்டிருப்பதால் தவிர்க்கப்பட்டது.\n"
+"அதன் உள்ளடக்கத்தைச் சேர்க்க, பூட்டைத் திறந்து மீண்டும் தேடவும்."
+
+msgid "Inserting a Table inside a Rich Table Cell is not supported."
+msgstr "வடிவமைத்த அட்டவணையின் கலத்தில் அட்டவணையைச் செருக முடியாது."
+
+msgid "Inserting a CodeBox inside a Rich Table Cell is not supported."
+msgstr ""
+
+msgid ""
+"Inserting a Table of Contents inside a Rich Table Cell is not supported."
+msgstr "வடிவமைத்த அட்டவணையின் கலத்தில் பொருளடக்கத்தைச் செருக முடியாது."
+
+msgid "Select"
+msgstr "தேர்ந்தெடு"
+
+msgid "Pencil"
+msgstr "பென்சில்"
+
+msgid "Shape"
+msgstr "வடிவம்"
+
+msgid "Rotate"
+msgstr "சுழற்று"
+
+msgid "Polyline"
+msgstr "முறிந்த கோடு"
+
+msgid "Bezier Curve"
+msgstr "பெசியர் வளைவு"
+
+msgid "Rectangle"
+msgstr "செவ்வகம்"
+
+msgid "Rounded Rectangle"
+msgstr "வட்ட மூலைச் செவ்வகம்"
+
+msgid "Ellipse"
+msgstr "நீள்வட்டம்"
+
+msgid "Triangle"
+msgstr "முக்கோணம்"
+
+msgid "Diamond"
+msgstr "சாய்சதுரம்"
+
+msgid "Arrow"
+msgstr "அம்பு"
+
+msgid "Double Arrow"
+msgstr "இரட்டை அம்பு"
+
+msgid "Shape (Rectangle)"
+msgstr "வடிவம் (செவ்வகம்)"
+
+msgid "Shape (Rounded Rectangle)"
+msgstr "வடிவம் (வட்ட மூலைச் செவ்வகம்)"
+
+msgid "Shape (Ellipse)"
+msgstr "வடிவம் (நீள்வட்டம்)"
+
+msgid "Shape (Triangle)"
+msgstr "வடிவம் (முக்கோணம்)"
+
+msgid "Shape (Diamond)"
+msgstr "வடிவம் (சாய்சதுரம்)"
+
+msgid "Shape (Arrow)"
+msgstr "வடிவம் (அம்பு)"
+
+msgid "Shape (Double Arrow)"
+msgstr "வடிவம் (இரட்டை அம்பு)"
+
+msgid "Line Width"
+msgstr "கோட்டின் தடிமன்"
+
+msgid "Arrow Heads"
+msgstr "அம்பு முனைகள்"
+
+msgid "None"
+msgstr "எதுவுமில்லை"
+
+msgid "End (Solid)"
+msgstr "முடிவு (நிரப்பியது)"
+
+msgid "End (Open)"
+msgstr "முடிவு (திறந்தது)"
+
+msgid "Start (Solid)"
+msgstr "தொடக்கம் (நிரப்பியது)"
+
+msgid "Start (Open)"
+msgstr "தொடக்கம் (திறந்தது)"
+
+msgid "Both (Solid)"
+msgstr "இரண்டும் (நிரப்பியது)"
+
+msgid "Both (Open)"
+msgstr "இரண்டும் (திறந்தது)"
+
+msgid "Line Style"
+msgstr "கோட்டின் பாணி"
+
+msgid "Choose Color"
+msgstr ""
+
+msgid "Stroke Color"
+msgstr "கோட்டின் நிறம்"
+
+msgid "Fill Color"
+msgstr "நிரப்பும் நிறம்"
+
+msgid "Opacity"
+msgstr "ஒளிபுகாமை"
+
+msgid "Fill"
+msgstr "நிரப்பு"
+
+msgid "Fill shapes"
+msgstr "வடிவங்களை நிரப்பு"
+
+msgid "Canvas Properties"
+msgstr "வரைதளப் பண்புகள்"
+
+msgid "Delete Drawing Canvas"
+msgstr "வரைதளத்தை நீக்கு"
+
+msgid "Are you sure you want to delete this drawing canvas?"
+msgstr "இந்த வரைதளத்தை நிச்சயமாக நீக்க வேண்டுமா?"
+
+msgid "Insert Text"
+msgstr "உரையைச் செருகு"
+
+msgid "Text:"
+msgstr ""
+
+msgid "Font:"
+msgstr ""
+
+msgid "Cut Strokes"
+msgstr "கோடுகளை வெட்டு"
+
+msgid "Copy Strokes"
+msgstr "கோடுகளை நகலெடு"
+
+msgid "Paste Strokes"
+msgstr "கோடுகளை ஒட்டு"
+
+msgid "Delete Strokes"
+msgstr "கோடுகளை நீக்கு"
+
+msgid "Canvas Properties..."
+msgstr "வரைதளப் பண்புகள்..."
+
+msgid "Cut Drawing Canvas"
+msgstr "வரைதளத்தை வெட்டு"
+
+msgid "Copy Drawing Canvas"
+msgstr "வரைதளத்தை நகலெடு"
+
+msgid "Paste Drawing Canvas"
+msgstr "வரைதளத்தை ஒட்டு"
+
+msgid "AI Agent Access Denied"
+msgstr "AI முகவர்களின் அணுகல் மறுக்கப்பட்டது"
+
+msgid "AI Agent Access Allowed"
+msgstr "AI முகவர்களின் அணுகல் அனுமதிக்கப்பட்டது"
+
+msgid "AI agents can now read and change the open document."
+msgstr "AI முகவர்கள் இப்போது திறந்த ஆவணத்தைப் படிக்கவும் மாற்றவும் முடியும்."
+
+msgid "To connect an agent, do this once:"
+msgstr "ஒரு முகவரை இணைக்க, இதை ஒரு முறை செய்யவும்:"
+
+msgid "<b>Claude Code</b>, in a terminal:"
+msgstr ""
+
+msgid "<b>Codex CLI</b>, in a terminal:"
+msgstr ""
+
+msgid "<b>Gemini CLI</b>, in ~/.gemini/settings.json under \"mcpServers\":"
+msgstr ""
+
+msgid ""
+"<b>GitHub Copilot</b>, in ~/.copilot/mcp-config.json under \"mcpServers\":"
+msgstr ""
+
+msgid ""
+"Deletions by an agent ask you first, and every change an agent makes can be "
+"undone with Undo."
+msgstr ""
+"நீக்கும் முன் முகவர் உங்களிடம் கேட்கும்; முகவர் செய்யும் ஒவ்வொரு மாற்றத்தையும் செயல்தவிர் மூலம் "
+"திரும்பப் பெறலாம்."
+
+msgid "Table of Contents"
+msgstr "பொருளடக்கம்"
+
+msgid ""
+"The Text in this Table cannot be Formatted.\n"
+"To Format it, select \"Rich Table\" in \"Edit Table Properties\"."
+msgstr ""
+
+msgid "The Text in a CodeBox cannot be Formatted."
+msgstr ""
+
+msgid "Node"
+msgstr "முனை"
+
+msgid "Operation"
+msgstr "செயல்பாடு"
+
+msgid "Time"
+msgstr "நேரம்"
+
+msgid "deleted"
+msgstr "நீக்கப்பட்டது"
+
+msgid "Visited"
+msgstr "பார்க்கப்பட்டது"
+
+msgid "1 action"
+msgstr "1 செயல்"
+
+#, c-format
+msgid "%s actions"
+msgstr "%s செயல்கள்"
+
+msgid "Move to "
+msgstr ""
+
+msgid "Image"
+msgstr "படம்"
+
+msgid "LaTeX"
+msgstr "LaTeX"
+
+msgid "Anchor"
+msgstr "நங்கூரம்"
+
+msgid "Embedded File"
+msgstr "உட்பொதித்த கோப்பு"
+
+msgid "Terminal"
+msgstr ""
+
+msgid "Link"
+msgstr "இணைப்பு"
+
+msgid "Codebox"
+msgstr ""
+
+msgid "Table Cell"
+msgstr "அட்டவணைக் கலம்"
+
+msgid "Context Menu:"
+msgstr "சூழல் பட்டி:"
+
+msgid "Use Line Wrapping (CodeBoxes and Tables)"
+msgstr ""
+
+msgid "Lock Password Protected Areas After"
+msgstr "பகுதிகளைப் பூட்டு:"
+
+msgid "Minutes of Inactivity"
+msgstr "நிமிடங்கள் செயலின்றி"
+
+msgid "Ask Before AI Agents Delete"
+msgstr "AI முகவர்கள் நீக்கும் முன் கேள்"
+
+msgid "Edit"
+msgstr ""
+
+msgid "Insert"
+msgstr "செருகவும்"
+
+msgid "Search"
+msgstr "தேடு"
+
+msgid "Move Menu Up"
+msgstr "பட்டியை மேலே நகர்த்து"
+
+msgid "Move Menu Down"
+msgstr "பட்டியைக் கீழே நகர்த்து"
+
+msgid "Menu:"
+msgstr "பட்டி:"
+
+msgid "end submenu"
+msgstr ""
+
+msgid "New Submenu..."
+msgstr "புதிய துணைப்பட்டி..."
+
+msgid "Move to Parent..."
+msgstr "மேல் பட்டிக்கு நகர்த்து..."
+
+msgid "Submenu Name"
+msgstr "துணைப்பட்டியின் பெயர்"
+
+msgid "Select the Target Parent Node"
+msgstr "இலக்கு மேல் முனையைத் தேர்ந்தெடுக்கவும்"
+
+msgid "Protected"
+msgstr "பாதுகாக்கப்பட்டது"
+
+msgid "Invalid node."
+msgstr "செல்லாத முனை."
+
+msgid ""
+"This area contains a shared node whose other instances are outside it.\n"
+"Move them in or out before protecting the area."
+msgstr ""
+
+msgid "Failed to read the content of the area."
+msgstr "பகுதியின் உள்ளடக்கத்தைப் படிக்க முடியவில்லை."
+
+msgid "Failed to encrypt the content of the area."
+msgstr "பகுதியின் உள்ளடக்கத்தைக் குறியாக்க முடியவில்லை."
+
+msgid "Failed to derive the encryption key."
+msgstr "குறியாக்க விசையை உருவாக்க முடியவில்லை."
+
+msgid "The area is not unlocked."
+msgstr "பகுதியின் பூட்டு திறக்கப்படவில்லை."
+
+msgid "Wrong Password"
+msgstr "தவறான கடவுச்சொல்"
+
+msgid "Failed to restore the content of the area."
+msgstr "பகுதியின் உள்ளடக்கத்தை மீட்டெடுக்க முடியவில்லை."
+
+msgid "Created:"
+msgstr ""
+
+msgid "Modified:"
+msgstr ""
+
+msgid "Pixels"
+msgstr "படப்புள்ளிகள்"
+
+msgid "Percentage"
+msgstr "சதவீதம்"
+
+msgid "Lock aspect ratio"
+msgstr "விகிதத்தை வைத்திரு"
+
+msgid "OCR"
+msgstr "OCR"
+
+msgid "Scanned"
+msgstr "வருடப்பட்டது"
+
+msgid "Not scanned"
+msgstr "வருடப்படவில்லை"
+
+msgid "Show OCR Text"
+msgstr "OCR உரையைக் காட்டு"
+
+msgid "Rescan OCR"
+msgstr "OCR ஐ மீண்டும் செய்"
+
+msgid "Queue full, try later"
+msgstr ""
+
+msgid "Scanning..."
+msgstr "வருடப்படுகிறது..."
+
+msgid "Follow Preferences"
+msgstr ""
+
+msgid "Fit Content"
+msgstr ""
+
+msgid "Fixed"
+msgstr ""
+
+msgid "Color"
+msgstr "நிறம்"
+
+msgid "Background"
+msgstr "பின்னணி"
+
+msgid "Corner Radius"
+msgstr "மூலை ஆரம்"
+
+msgid "Show Canvas Border When Inactive"
+msgstr "செயலில் இல்லாதபோதும் வரைதள எல்லையைக் காட்டு"
+
+msgid "Appearance"
+msgstr "தோற்றம்"
+
+msgid "Min Width"
+msgstr "குறைந்தபட்ச அகலம்"
+
+msgid "Min Height"
+msgstr "குறைந்தபட்ச உயரம்"
+
+msgid "Rich Table (supports bold, italic, images, etc.)"
+msgstr ""
+
+msgid "Border Width"
+msgstr "கரையின் அகலம்"
+
+msgid "Border Color"
+msgstr "கரையின் நிறம்"
+
+msgid "Background Color"
+msgstr "பின்னணி நிறம்"
+
+msgid "Border"
+msgstr "கரை"
+
+msgid "Apply to:"
+msgstr "இதற்குப் பயன்படுத்து:"
+
+msgid "Cell"
+msgstr "கலம்"
+
+msgid "Row"
+msgstr "வரிசை"
+
+msgid "Column"
+msgstr "நெடுவரிசை"
+
+msgid "Column Width"
+msgstr "நெடுவரிசை அகலம்"
+
+msgid "Row Height"
+msgstr "வரிசை உயரம்"
+
+msgid "Text Alignment"
+msgstr "உரை சீரமைப்பு"
+
+msgid "Horizontal:"
+msgstr "கிடைமட்டம்:"
+
+msgid "Left"
+msgstr "இடது"
+
+msgid "Center"
+msgstr "நடு"
+
+msgid "Vertical:"
+msgstr "செங்குத்து:"
+
+msgid "Top"
+msgstr "மேல்"
+
+msgid "Middle"
+msgstr "நடு"
+
+msgid "Bottom"
+msgstr "கீழ்"
+
+msgid "Text Reflow"
+msgstr "உரை மடக்கம்"
+
+msgid "Wrap text"
+msgstr "உரையை மடக்கு"
+
+#, c-format
+msgid ""
+"You are loading a legacy document format (%s).\n"
+"Use \"Save As\" to save it as a %s file to correctly support all features of "
+"this version."
+msgstr ""
+"நீங்கள் பழைய வடிவ ஆவணத்தைத் திறக்கிறீர்கள் (%s).\n"
+"இந்தப் பதிப்பின் எல்லா வசதிகளும் வேலை செய்ய, \"வேறு பெயரில் சேமி\" மூலம் %s கோப்பாகச் "
+"சேமிக்கவும்."
+
+msgid "Strikethrough"
+msgstr "குறுக்குக்கோடு"
+
+msgid "Hide from AI Agents"
+msgstr "AI முகவர்களிடமிருந்து மறை"
+
+msgid "Wrap Lines"
+msgstr "வரிகளை மடக்கு"
+
+msgid "Password Protected (unlocked)"
+msgstr "கடவுச்சொல்லால் பாதுகாக்கப்பட்டது (பூட்டு திறந்தது)"
+
+msgid "Password Protected (locked)"
+msgstr "கடவுச்சொல்லால் பாதுகாக்கப்பட்டது (பூட்டப்பட்டது)"
+
+#, c-format
+msgid "Inside the protected area '%s'"
+msgstr "பாதுகாக்கப்பட்ட '%s' பகுதிக்குள்"
+
+msgid "Total Size"
+msgstr "மொத்த அளவு"
+
+msgid "…"
+msgstr "…"
+
+msgid "Images"
+msgstr "படங்கள்"
+
+msgid "OCR Scanned"
+msgstr "OCR ஆல் படிக்கப்பட்டவை"
+
+msgid "Undo Multiple Actions"
+msgstr ""
+
+msgid "Redo Multiple Actions"
+msgstr ""
+
+msgid "No actions to undo"
+msgstr "செயல்தவிர்க்க எதுவும் இல்லை"
+
+msgid "No actions to redo"
+msgstr "மீண்டும் செய்ய எதுவும் இல்லை"
+
+#~ msgid "Who is the Parent?"
+#~ msgstr "பெற்றோர் யார்?"
+
+#~ msgid "The Tree Root"
+#~ msgstr "மரத்தின் வேர்"
+
+#~ msgid "The Selected Node"
+#~ msgstr "தேர்ந்தெடுக்கப்பட்ட முனை"
+
+#~ msgid "Default Width"
+#~ msgstr "இயல்புநிலை அகலம்"
+
+#~ msgid "_Edit Image..."
+#~ msgstr "படத்தைத் திருத்து..."
+
+#~ msgid "Edit the Selected Image"
+#~ msgstr "தேர்ந்தெடுக்கப்பட்ட படத்தைத் திருத்து"
+
+#~ msgid "Use Line Wrapping"
+#~ msgstr "வரி மடிப்பு வசதியைப் பயன்படுத்தவும்"
 
 #~ msgid "Format _Latest"
 #~ msgstr "அண்மைக் கால வடிவம்"

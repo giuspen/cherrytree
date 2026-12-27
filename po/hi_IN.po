@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-27 22:52+0100\n"
 "PO-Revision-Date: 2022-01-02 09:41+0530\n"
 "Last-Translator: giuspen <giuspen@gmail.com>\n"
 "Language-Team: Hindi <fedora-trans-hi@redhat.com>\n"
@@ -157,20 +157,11 @@ msgstr "आप उपलब्ध नवीनतम संस्करण क�
 msgid "You Are Using a Development Version."
 msgstr "आप एक विकास संस्करण का उपयोग कर रहे हैं।"
 
-msgid "Who is the Parent?"
-msgstr "पॆरॆंट कौन है ?"
-
 msgid "Cancel"
 msgstr "रद्द करें"
 
 msgid "OK"
 msgstr "ठीक है"
-
-msgid "The Tree Root"
-msgstr "ट्री की जड़"
-
-msgid "The Selected Node"
-msgstr "चयनित नोड"
 
 msgid "Rename"
 msgstr "नाम बदलें"
@@ -734,9 +725,6 @@ msgstr "पंक्तियों"
 
 msgid "Columns"
 msgstr "कॉलम "
-
-msgid "Default Width"
-msgstr "डिफ़ॉल्ट चौड़ाई"
 
 msgid "Table Size"
 msgstr "टेबल   का आकार"
@@ -2581,12 +2569,6 @@ msgstr "_Image को PNG के रूप में सहेजें..."
 msgid "Save the Selected Image as a PNG file"
 msgstr "चयनित Image को PNG फ़ाइल के रूप में सहेजें"
 
-msgid "_Edit Image..."
-msgstr "_Image संपादित करें..."
-
-msgid "Edit the Selected Image"
-msgstr "चयनित Image संपादित करें"
-
 msgid "C_ut Image"
 msgstr "कट  image"
 
@@ -2985,9 +2967,6 @@ msgstr "टैब चौड़ाई"
 msgid "Insert Spaces Instead of Tabs"
 msgstr "Tabs के बजाय रिक्त स्थान सम्मिलित करें"
 
-msgid "Use Line Wrapping"
-msgstr "लाइन रैपिंग का प्रयोग करें"
-
 msgid "Line Wrapping Indentation"
 msgstr "लाइन रैपिंग इंडेंटेशन"
 
@@ -3195,6 +3174,865 @@ msgstr "Leo डाक्यूमेंट"
 msgid "Are you sure to Reset to Default?"
 msgstr "क्या आप निश्चित रूप से डिफ़ॉल्ट पर रीसेट करना चाहते हैं?"
 
+msgid "A Fork of CherryTree"
+msgstr ""
+
+msgid "This format cannot store password protected areas. Unlock them first."
+msgstr ""
+
+#, c-format
+msgid "AI agent deletions allowed until %s"
+msgstr "AI एजेंटों को %s तक हटाने की अनुमति है"
+
+msgid "Password _Protection"
+msgstr "पासवर्ड सुरक्षा"
+
+msgid "Co_lumn"
+msgstr "स्तंभ"
+
+msgid "_Row"
+msgstr "_पंक्ति"
+
+msgid "New _Drawing Canvas"
+msgstr "चित्रकारी का नया कैनवास"
+
+msgid "Create a New Drawing Canvas"
+msgstr "चित्रकारी का नया कैनवास बनाएँ"
+
+msgid "Canvas _Editing Mode"
+msgstr "कैनवास संपादन मोड"
+
+msgid "Toggle Canvas Editing Mode On/Off"
+msgstr "कैनवास संपादन मोड चालू/बंद करें"
+
+msgid "Insert _Emoji..."
+msgstr "इमोजी डालें..."
+
+msgid "Insert an Emoji"
+msgstr "इमोजी डालें"
+
+msgid "Insert Horizontal _Line"
+msgstr "क्षैतिज रेखा डालें"
+
+msgid "Insert Horizontal Line"
+msgstr "क्षैतिज रेखा डालें"
+
+msgid "Cu_t"
+msgstr "काटें"
+
+msgid "Cut"
+msgstr "काटें"
+
+msgid "_Copy"
+msgstr "कॉपी करें"
+
+msgid "Copy"
+msgstr "कॉपी करें"
+
+msgid "_Paste"
+msgstr "पेस्ट करें"
+
+msgid "Cell Align H. _Left"
+msgstr "कक्ष बाएँ संरेखित करें"
+
+msgid "Align Current Cell Content Horizontally Left"
+msgstr "वर्तमान कक्ष की सामग्री बाएँ संरेखित करें"
+
+msgid "Cell Align H. _Center"
+msgstr "कक्ष क्षैतिज रूप से बीच में करें"
+
+msgid "Align Current Cell Content Horizontally Center"
+msgstr "वर्तमान कक्ष की सामग्री क्षैतिज रूप से बीच में करें"
+
+msgid "Cell Align H. _Right"
+msgstr "कक्ष दाएँ संरेखित करें"
+
+msgid "Align Current Cell Content Horizontally Right"
+msgstr "वर्तमान कक्ष की सामग्री दाएँ संरेखित करें"
+
+msgid "Allow/Deny _AI Agent Access"
+msgstr "AI एजेंटों की पहुँच स्वीकार/अस्वीकार करें"
+
+msgid "Toggle Allow/Deny AI Agent (MCP) Access to the Open Document"
+msgstr "खुले दस्तावेज़ तक AI एजेंटों (MCP) की पहुँच स्वीकार या अस्वीकार करें"
+
+msgid "OCR All _Images"
+msgstr "सभी छवियों का OCR"
+
+msgid "Run OCR on All Images Without OCR Text"
+msgstr "OCR पाठ के बिना सभी छवियाँ OCR से पढ़ें"
+
+msgid "_Re-OCR All Images"
+msgstr "सभी छवियों का OCR दोबारा करें"
+
+msgid "Re-run OCR on All Images"
+msgstr "सभी छवियाँ OCR से फिर पढ़ें"
+
+msgid "_Password Protect Subtree..."
+msgstr "उपवृक्ष को पासवर्ड से सुरक्षित करें..."
+
+msgid "Encrypt the Selected Node and its Subnodes with a Password"
+msgstr "चुने हुए नोड और उसके सबनोड को पासवर्ड से एन्क्रिप्ट करें"
+
+msgid "Chan_ge Subtree Password..."
+msgstr "उपवृक्ष का पासवर्ड बदलें..."
+
+msgid "Change the Password of the Selected Password Protected Area"
+msgstr "चुने हुए सुरक्षित क्षेत्र का पासवर्ड बदलें"
+
+msgid "Remo_ve Password Protection..."
+msgstr "पासवर्ड सुरक्षा हटाएँ..."
+
+msgid "Remove the Password Protection from the Selected Area"
+msgstr "चुने हुए क्षेत्र से पासवर्ड सुरक्षा हटाएँ"
+
+msgid "_Lock Protected Areas"
+msgstr "सुरक्षित क्षेत्र बंद करें"
+
+msgid "Lock Every Unlocked Password Protected Area Now"
+msgstr "खुले हुए सभी सुरक्षित क्षेत्र अभी बंद करें"
+
+msgid "Show/Hide _Timeline Panel"
+msgstr "समयरेखा दिखाएँ/छिपाएँ"
+
+msgid "Toggle Show/Hide Timeline Panel"
+msgstr "समयरेखा का पैनल दिखाएँ या छिपाएँ"
+
+msgid "Image _Properties..."
+msgstr "छवि के गुण..."
+
+msgid "_OCR This Image"
+msgstr "इस छवि का OCR"
+
+msgid "Run OCR on This Image"
+msgstr "इस छवि का पाठ OCR से पढ़ें"
+
+msgid "Canvas"
+msgstr "कैनवास"
+
+msgid "Show Password"
+msgstr "पासवर्ड दिखाएँ"
+
+msgid "Copied"
+msgstr ""
+
+msgid "AI Agent"
+msgstr "AI एजेंट"
+
+msgid "Deny"
+msgstr "अस्वीकार करें"
+
+msgid "Allow Deletions for 10 Minutes"
+msgstr "10 मिनट तक हटाने की अनुमति दें"
+
+msgid "Allow"
+msgstr "अनुमति दें"
+
+#, c-format
+msgid "Enter Password for '%s'"
+msgstr "'%s' का पासवर्ड दर्ज करें"
+
+#, c-format
+msgid "Password Protect '%s'"
+msgstr "'%s' को पासवर्ड से सुरक्षित करें"
+
+msgid "Repeat Password"
+msgstr "पासवर्ड दोहराएँ"
+
+msgid "This node and all its subnodes will be encrypted in the document."
+msgstr "यह नोड और इसके सभी सबनोड दस्तावेज़ में एन्क्रिप्ट किए जाएँगे।"
+
+msgid "If you lose this password the content cannot be recovered."
+msgstr "यह पासवर्ड खो जाने पर सामग्री वापस नहीं मिल सकती।"
+
+msgid "Menu Bar"
+msgstr "मेनू पट्टी"
+
+msgid "Context Menus"
+msgstr "संदर्भ मेनू"
+
+msgid "Timeline"
+msgstr "समयरेखा"
+
+msgid "Enable Node Size in Statusbar"
+msgstr ""
+
+msgid "Enable Subnodes Count in Statusbar"
+msgstr ""
+
+msgid "Show Node Name Header"
+msgstr ""
+
+msgid "Show Node Name in Header"
+msgstr ""
+
+msgid "Auto-Size Last Visited Node Buttons to Fit Name"
+msgstr ""
+
+msgid "Last Visited Nodes as History (Allow Duplicates)"
+msgstr ""
+
+msgid "Header Bar Full Window Width"
+msgstr ""
+
+msgid "Enable Timeline"
+msgstr "समयरेखा चालू करें"
+
+msgid "Retention (days of use)"
+msgstr "संभाल (उपयोग के दिन)"
+
+msgid ""
+"Entries are kept for this many days that CherryTree is actually used, not "
+"calendar days. 0 = unlimited."
+msgstr ""
+
+msgid "Retention"
+msgstr "संभाल"
+
+msgid "Replay cycles"
+msgstr "पुनः चलाने के चक्र"
+
+msgid ""
+"Number of times to cycle between before/after states when replaying a "
+"timeline entry."
+msgstr "समयरेखा की प्रविष्टि फिर चलाते समय पहले और बाद की स्थिति कितनी बार बदले।"
+
+msgid "Highlight Color"
+msgstr "उभारने का रंग"
+
+msgid "Color of the area highlighted while a timeline entry is replayed."
+msgstr ""
+
+msgid "Replay"
+msgstr "पुनः चलाना"
+
+msgid "Show Node Icons"
+msgstr "नोड के आइकन दिखाएँ"
+
+msgid "Show Visited Nodes"
+msgstr "देखे गए नोड दिखाएँ"
+
+msgid ""
+"Opening a node adds it to the timeline, so that the timeline lists the nodes "
+"visited as well as the ones changed."
+msgstr ""
+"नोड खोलने पर वह समयरेखा में जुड़ जाता है, ताकि समयरेखा बदले गए नोड के साथ देखे गए नोड भी "
+"दिखाए।"
+
+msgid "Display"
+msgstr "प्रदर्शन"
+
+msgid "Clear Timeline"
+msgstr "समयरेखा साफ़ करें"
+
+msgid "Actions"
+msgstr "क्रियाएँ"
+
+msgid "Some Password Protected Areas are Locked."
+msgstr "पासवर्ड से सुरक्षित कुछ क्षेत्र बंद हैं।"
+
+msgid "Their content will be left out of the export:"
+msgstr "उनकी सामग्री निर्यात में शामिल नहीं होगी:"
+
+msgid "Continue anyway?"
+msgstr "फिर भी जारी रखें?"
+
+msgid "A password protected area cannot contain another one."
+msgstr "पासवर्ड से सुरक्षित क्षेत्र में दूसरा ऐसा क्षेत्र नहीं हो सकता।"
+
+msgid "Move out of the Password Protected Area?"
+msgstr "पासवर्ड से सुरक्षित क्षेत्र से बाहर ले जाएँ?"
+
+msgid "This node and its subnodes will no longer be encrypted."
+msgstr "यह नोड और इसके सबनोड अब एन्क्रिप्ट नहीं रहेंगे।"
+
+msgid "This Password Protected Area is Locked."
+msgstr "पासवर्ड से सुरक्षित यह क्षेत्र बंद है।"
+
+msgid "Unlock it first, so that you can see what would be deleted."
+msgstr "पहले इसे खोलें, ताकि आप देख सकें कि क्या हटाया जाएगा।"
+
+#, c-format
+msgid "Node '%s' not found"
+msgstr "नोड '%s' नहीं मिला"
+
+msgid "This format cannot store password protected areas."
+msgstr ""
+
+msgid "Unlock these areas first, or save as a SQLite document:"
+msgstr ""
+
+msgid "Save the Protected Content Unencrypted?"
+msgstr ""
+
+msgid ""
+"This format cannot store password protected areas. The content of every "
+"protected area will be written to the new document unencrypted, and the "
+"protection will not carry over."
+msgstr ""
+
+msgid "This node is already password protected."
+msgstr "यह नोड पहले से पासवर्ड से सुरक्षित है।"
+
+msgid "This node is already inside a password protected area."
+msgstr "यह नोड पहले से पासवर्ड से सुरक्षित क्षेत्र के अंदर है।"
+
+msgid "Password protected areas require the SQLite document format."
+msgstr ""
+
+msgid "This node is not password protected."
+msgstr "यह नोड पासवर्ड से सुरक्षित नहीं है।"
+
+msgid "Remove the Password Protection?"
+msgstr "पासवर्ड सुरक्षा हटाएँ?"
+
+msgid "This document has no password protected areas."
+msgstr "इस दस्तावेज़ में पासवर्ड से सुरक्षित कोई क्षेत्र नहीं है।"
+
+msgid "Drawing Canvases"
+msgstr "चित्रकारी के कैनवास"
+
+msgid "Text in Images"
+msgstr "छवियों में पाठ"
+
+msgid ""
+"At least one password protected area was skipped because it is locked.\n"
+"Unlock it and search again to include its content."
+msgstr ""
+"पासवर्ड से सुरक्षित कम से कम एक क्षेत्र बंद होने के कारण छोड़ दिया गया।\n"
+"उसकी सामग्री शामिल करने के लिए उसे खोलें और फिर से खोजें।"
+
+msgid "Inserting a Table inside a Rich Table Cell is not supported."
+msgstr "स्वरूपित तालिका के कक्ष में तालिका नहीं डाली जा सकती।"
+
+msgid "Inserting a CodeBox inside a Rich Table Cell is not supported."
+msgstr ""
+
+msgid ""
+"Inserting a Table of Contents inside a Rich Table Cell is not supported."
+msgstr "स्वरूपित तालिका के कक्ष में विषय-सूची नहीं डाली जा सकती।"
+
+msgid "Select"
+msgstr "चुनें"
+
+msgid "Pencil"
+msgstr "पेंसिल"
+
+msgid "Shape"
+msgstr "आकृति"
+
+msgid "Rotate"
+msgstr "घुमाएँ"
+
+msgid "Polyline"
+msgstr "टूटी रेखा"
+
+msgid "Bezier Curve"
+msgstr "बेज़ियर वक्र"
+
+msgid "Rectangle"
+msgstr "आयत"
+
+msgid "Rounded Rectangle"
+msgstr "गोल कोनों वाला आयत"
+
+msgid "Ellipse"
+msgstr "दीर्घवृत्त"
+
+msgid "Triangle"
+msgstr "त्रिभुज"
+
+msgid "Diamond"
+msgstr "समचतुर्भुज"
+
+msgid "Arrow"
+msgstr "तीर"
+
+msgid "Double Arrow"
+msgstr "दोहरा तीर"
+
+msgid "Shape (Rectangle)"
+msgstr "आकृति (आयत)"
+
+msgid "Shape (Rounded Rectangle)"
+msgstr "आकृति (गोल कोनों वाला आयत)"
+
+msgid "Shape (Ellipse)"
+msgstr "आकृति (दीर्घवृत्त)"
+
+msgid "Shape (Triangle)"
+msgstr "आकृति (त्रिभुज)"
+
+msgid "Shape (Diamond)"
+msgstr "आकृति (समचतुर्भुज)"
+
+msgid "Shape (Arrow)"
+msgstr "आकृति (तीर)"
+
+msgid "Shape (Double Arrow)"
+msgstr "आकृति (दोहरा तीर)"
+
+msgid "Line Width"
+msgstr "रेखा की मोटाई"
+
+msgid "Arrow Heads"
+msgstr "तीर के सिरे"
+
+msgid "None"
+msgstr "कोई नहीं"
+
+msgid "End (Solid)"
+msgstr "अंत (भरा हुआ)"
+
+msgid "End (Open)"
+msgstr "अंत (खुला)"
+
+msgid "Start (Solid)"
+msgstr "शुरुआत (भरा हुआ)"
+
+msgid "Start (Open)"
+msgstr "शुरुआत (खुला)"
+
+msgid "Both (Solid)"
+msgstr "दोनों (भरा हुआ)"
+
+msgid "Both (Open)"
+msgstr "दोनों (खुला)"
+
+msgid "Line Style"
+msgstr "रेखा की शैली"
+
+msgid "Choose Color"
+msgstr ""
+
+msgid "Stroke Color"
+msgstr "रेखा का रंग"
+
+msgid "Fill Color"
+msgstr "भराव का रंग"
+
+msgid "Opacity"
+msgstr "अपारदर्शिता"
+
+msgid "Fill"
+msgstr "भराव"
+
+msgid "Fill shapes"
+msgstr "आकृतियाँ भरें"
+
+msgid "Canvas Properties"
+msgstr "कैनवास के गुण"
+
+msgid "Delete Drawing Canvas"
+msgstr "चित्रकारी का कैनवास हटाएँ"
+
+msgid "Are you sure you want to delete this drawing canvas?"
+msgstr "क्या आप वाकई यह कैनवास हटाना चाहते हैं?"
+
+msgid "Insert Text"
+msgstr "पाठ डालें"
+
+msgid "Text:"
+msgstr ""
+
+msgid "Font:"
+msgstr ""
+
+msgid "Cut Strokes"
+msgstr "रेखाएँ काटें"
+
+msgid "Copy Strokes"
+msgstr "रेखाएँ कॉपी करें"
+
+msgid "Paste Strokes"
+msgstr "रेखाएँ पेस्ट करें"
+
+msgid "Delete Strokes"
+msgstr "रेखाएँ हटाएँ"
+
+msgid "Canvas Properties..."
+msgstr "कैनवास के गुण..."
+
+msgid "Cut Drawing Canvas"
+msgstr "कैनवास काटें"
+
+msgid "Copy Drawing Canvas"
+msgstr "कैनवास कॉपी करें"
+
+msgid "Paste Drawing Canvas"
+msgstr "कैनवास पेस्ट करें"
+
+msgid "AI Agent Access Denied"
+msgstr "AI एजेंटों की पहुँच अस्वीकृत"
+
+msgid "AI Agent Access Allowed"
+msgstr "AI एजेंटों की पहुँच स्वीकृत"
+
+msgid "AI agents can now read and change the open document."
+msgstr "AI एजेंट अब खुले दस्तावेज़ को पढ़ और बदल सकते हैं।"
+
+msgid "To connect an agent, do this once:"
+msgstr "एजेंट को जोड़ने के लिए यह एक बार करें:"
+
+msgid "<b>Claude Code</b>, in a terminal:"
+msgstr ""
+
+msgid "<b>Codex CLI</b>, in a terminal:"
+msgstr ""
+
+msgid "<b>Gemini CLI</b>, in ~/.gemini/settings.json under \"mcpServers\":"
+msgstr ""
+
+msgid ""
+"<b>GitHub Copilot</b>, in ~/.copilot/mcp-config.json under \"mcpServers\":"
+msgstr ""
+
+msgid ""
+"Deletions by an agent ask you first, and every change an agent makes can be "
+"undone with Undo."
+msgstr ""
+"एजेंट हटाने से पहले आपसे पूछता है, और एजेंट का किया हर बदलाव 'पूर्ववत करें' से वापस लिया जा "
+"सकता है।"
+
+msgid "Table of Contents"
+msgstr "विषय-सूची"
+
+msgid ""
+"The Text in this Table cannot be Formatted.\n"
+"To Format it, select \"Rich Table\" in \"Edit Table Properties\"."
+msgstr ""
+
+msgid "The Text in a CodeBox cannot be Formatted."
+msgstr ""
+
+msgid "Node"
+msgstr "नोड"
+
+msgid "Operation"
+msgstr "कार्य"
+
+msgid "Time"
+msgstr "समय"
+
+msgid "deleted"
+msgstr "हटाया गया"
+
+msgid "Visited"
+msgstr "देखा गया"
+
+msgid "1 action"
+msgstr "1 क्रिया"
+
+#, c-format
+msgid "%s actions"
+msgstr "%s क्रियाएँ"
+
+msgid "Move to "
+msgstr ""
+
+msgid "Image"
+msgstr "छवि"
+
+msgid "LaTeX"
+msgstr "LaTeX"
+
+msgid "Anchor"
+msgstr "एंकर"
+
+msgid "Embedded File"
+msgstr "एम्बेड की गई फ़ाइल"
+
+msgid "Terminal"
+msgstr ""
+
+msgid "Link"
+msgstr "लिंक"
+
+msgid "Codebox"
+msgstr ""
+
+msgid "Table Cell"
+msgstr "तालिका कक्ष"
+
+msgid "Context Menu:"
+msgstr "संदर्भ मेनू:"
+
+msgid "Use Line Wrapping (CodeBoxes and Tables)"
+msgstr ""
+
+msgid "Lock Password Protected Areas After"
+msgstr "पासवर्ड से सुरक्षित क्षेत्र इसके बाद बंद करें"
+
+msgid "Minutes of Inactivity"
+msgstr "मिनट निष्क्रियता"
+
+msgid "Ask Before AI Agents Delete"
+msgstr "AI एजेंटों के हटाने से पहले पूछें"
+
+msgid "Edit"
+msgstr ""
+
+msgid "Insert"
+msgstr "डालने"
+
+msgid "Search"
+msgstr "खोजें"
+
+msgid "Move Menu Up"
+msgstr "मेनू ऊपर ले जाएँ"
+
+msgid "Move Menu Down"
+msgstr "मेनू नीचे ले जाएँ"
+
+msgid "Menu:"
+msgstr "मेनू:"
+
+msgid "end submenu"
+msgstr ""
+
+msgid "New Submenu..."
+msgstr "नया उपमेनू..."
+
+msgid "Move to Parent..."
+msgstr "ऊपर के मेनू में ले जाएँ..."
+
+msgid "Submenu Name"
+msgstr "उपमेनू का नाम"
+
+msgid "Select the Target Parent Node"
+msgstr "लक्ष्य मूल नोड चुनें"
+
+msgid "Protected"
+msgstr "सुरक्षित"
+
+msgid "Invalid node."
+msgstr "अमान्य नोड।"
+
+msgid ""
+"This area contains a shared node whose other instances are outside it.\n"
+"Move them in or out before protecting the area."
+msgstr ""
+
+msgid "Failed to read the content of the area."
+msgstr "क्षेत्र की सामग्री पढ़ी नहीं जा सकी।"
+
+msgid "Failed to encrypt the content of the area."
+msgstr "क्षेत्र की सामग्री एन्क्रिप्ट नहीं हो सकी।"
+
+msgid "Failed to derive the encryption key."
+msgstr "एन्क्रिप्शन कुंजी नहीं बन सकी।"
+
+msgid "The area is not unlocked."
+msgstr "क्षेत्र खुला नहीं है।"
+
+msgid "Wrong Password"
+msgstr "गलत पासवर्ड"
+
+msgid "Failed to restore the content of the area."
+msgstr "क्षेत्र की सामग्री बहाल नहीं हो सकी।"
+
+msgid "Created:"
+msgstr ""
+
+msgid "Modified:"
+msgstr ""
+
+msgid "Pixels"
+msgstr "पिक्सेल"
+
+msgid "Percentage"
+msgstr "प्रतिशत"
+
+msgid "Lock aspect ratio"
+msgstr "अनुपात बनाए रखें"
+
+msgid "OCR"
+msgstr "OCR"
+
+msgid "Scanned"
+msgstr "स्कैन किया गया"
+
+msgid "Not scanned"
+msgstr "स्कैन नहीं किया गया"
+
+msgid "Show OCR Text"
+msgstr "OCR पाठ दिखाएँ"
+
+msgid "Rescan OCR"
+msgstr "OCR दोबारा करें"
+
+msgid "Queue full, try later"
+msgstr ""
+
+msgid "Scanning..."
+msgstr "स्कैन हो रहा है..."
+
+msgid "Follow Preferences"
+msgstr ""
+
+msgid "Fit Content"
+msgstr ""
+
+msgid "Fixed"
+msgstr ""
+
+msgid "Color"
+msgstr "रंग"
+
+msgid "Background"
+msgstr "पृष्ठभूमि"
+
+msgid "Corner Radius"
+msgstr "कोनों की त्रिज्या"
+
+msgid "Show Canvas Border When Inactive"
+msgstr "निष्क्रिय होने पर भी कैनवास की सीमा दिखाएँ"
+
+msgid "Appearance"
+msgstr "दिखावट"
+
+msgid "Min Width"
+msgstr "न्यूनतम चौड़ाई"
+
+msgid "Min Height"
+msgstr "न्यूनतम ऊँचाई"
+
+msgid "Rich Table (supports bold, italic, images, etc.)"
+msgstr ""
+
+msgid "Border Width"
+msgstr "किनारे की चौड़ाई"
+
+msgid "Border Color"
+msgstr "किनारे का रंग"
+
+msgid "Background Color"
+msgstr "पृष्ठभूमि का रंग"
+
+msgid "Border"
+msgstr "किनारा"
+
+msgid "Apply to:"
+msgstr "लागू करें:"
+
+msgid "Cell"
+msgstr "सेल"
+
+msgid "Row"
+msgstr "पंक्ति"
+
+msgid "Column"
+msgstr "स्तंभ"
+
+msgid "Column Width"
+msgstr "स्तंभ की चौड़ाई"
+
+msgid "Row Height"
+msgstr "पंक्ति की ऊँचाई"
+
+msgid "Text Alignment"
+msgstr "पाठ संरेखण"
+
+msgid "Horizontal:"
+msgstr "क्षैतिज:"
+
+msgid "Left"
+msgstr "बाएँ"
+
+msgid "Center"
+msgstr "मध्य"
+
+msgid "Vertical:"
+msgstr "लंबवत:"
+
+msgid "Top"
+msgstr "ऊपर"
+
+msgid "Middle"
+msgstr "बीच"
+
+msgid "Bottom"
+msgstr "नीचे"
+
+msgid "Text Reflow"
+msgstr "पाठ लपेटना"
+
+msgid "Wrap text"
+msgstr "पाठ लपेटें"
+
+#, c-format
+msgid ""
+"You are loading a legacy document format (%s).\n"
+"Use \"Save As\" to save it as a %s file to correctly support all features of "
+"this version."
+msgstr ""
+"आप पुराने प्रारूप (%s) का दस्तावेज़ खोल रहे हैं।\n"
+"इस संस्करण की सभी सुविधाओं के लिए \"इस रूप सहेजें\" से इसे %s फ़ाइल के रूप में सहेजें।"
+
+msgid "Strikethrough"
+msgstr "काटा हुआ"
+
+msgid "Hide from AI Agents"
+msgstr "AI एजेंटों से छिपाएँ"
+
+msgid "Wrap Lines"
+msgstr "पंक्तियाँ लपेटें"
+
+msgid "Password Protected (unlocked)"
+msgstr "पासवर्ड से सुरक्षित (खुला)"
+
+msgid "Password Protected (locked)"
+msgstr "पासवर्ड से सुरक्षित (बंद)"
+
+#, c-format
+msgid "Inside the protected area '%s'"
+msgstr "सुरक्षित क्षेत्र '%s' के अंदर"
+
+msgid "Total Size"
+msgstr "कुल आकार"
+
+msgid "…"
+msgstr "…"
+
+msgid "Images"
+msgstr "छवियाँ"
+
+msgid "OCR Scanned"
+msgstr "OCR से पढ़ी गई"
+
+msgid "Undo Multiple Actions"
+msgstr ""
+
+msgid "Redo Multiple Actions"
+msgstr ""
+
+msgid "No actions to undo"
+msgstr "पूर्ववत करने को कुछ नहीं है"
+
+msgid "No actions to redo"
+msgstr "फिर से करने को कुछ नहीं है"
+
+#~ msgid "Who is the Parent?"
+#~ msgstr "पॆरॆंट कौन है ?"
+
+#~ msgid "The Tree Root"
+#~ msgstr "ट्री की जड़"
+
+#~ msgid "The Selected Node"
+#~ msgstr "चयनित नोड"
+
+#~ msgid "Default Width"
+#~ msgstr "डिफ़ॉल्ट चौड़ाई"
+
+#~ msgid "_Edit Image..."
+#~ msgstr "_Image संपादित करें..."
+
+#~ msgid "Edit the Selected Image"
+#~ msgstr "चयनित Image संपादित करें"
+
+#~ msgid "Use Line Wrapping"
+#~ msgstr "लाइन रैपिंग का प्रयोग करें"
+
 #~ msgid "Format _Latest"
 #~ msgstr "प्रारूप _नवीनतम"
 
@@ -3209,9 +4047,6 @@ msgstr "क्या आप निश्चित रूप से डिफ़�
 
 #~ msgid "_List"
 #~ msgstr "सूची"
-
-#~ msgid "_Row"
-#~ msgstr "_पंक्ति"
 
 #~ msgid "_Print"
 #~ msgstr "_प्रिंट"

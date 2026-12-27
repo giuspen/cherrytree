@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CherryTree 0.30.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-27 22:52+0100\n"
 "PO-Revision-Date: 2025-09-01 10:16+0100\n"
 "Last-Translator: Rui Santos <eagle75pt@gmail.com>\n"
 "Language-Team: Portuguese\n"
@@ -160,20 +160,11 @@ msgstr "Você está a usar a última versão disponível."
 msgid "You Are Using a Development Version."
 msgstr "Você está a usar uma versão de desenvolvimento."
 
-msgid "Who is the Parent?"
-msgstr "Quem é o pai?"
-
 msgid "Cancel"
 msgstr "Cancelar"
 
 msgid "OK"
 msgstr "OK"
-
-msgid "The Tree Root"
-msgstr "A raiz da árvore"
-
-msgid "The Selected Node"
-msgstr "O nó selecionado"
 
 msgid "Rename"
 msgstr "Renomear"
@@ -751,9 +742,6 @@ msgstr "Linhas"
 
 msgid "Columns"
 msgstr "Colunas"
-
-msgid "Default Width"
-msgstr "Largura padrão"
 
 msgid "Table Size"
 msgstr "Tamanho da tabela"
@@ -2606,12 +2594,6 @@ msgstr "_Salvar imagem como PNG..."
 msgid "Save the Selected Image as a PNG file"
 msgstr "Salva a imagem selecionada como um ficheiro PNG"
 
-msgid "_Edit Image..."
-msgstr "_Editar imagem..."
-
-msgid "Edit the Selected Image"
-msgstr "Edita a imagem selecionada"
-
 msgid "C_ut Image"
 msgstr "Re_cortar imagem"
 
@@ -3015,9 +2997,6 @@ msgstr "Largura da tabulação"
 msgid "Insert Spaces Instead of Tabs"
 msgstr "Inserir espaços na vez de tabulações"
 
-msgid "Use Line Wrapping"
-msgstr "Usar quebra de linha"
-
 msgid "Line Wrapping Indentation"
 msgstr "Indentação de quebra de linha"
 
@@ -3235,6 +3214,869 @@ msgstr "Documento Loe"
 msgid "Are you sure to Reset to Default?"
 msgstr "Tem a certeza que quer restaurar os valores padrão?"
 
+msgid "A Fork of CherryTree"
+msgstr ""
+
+msgid "This format cannot store password protected areas. Unlock them first."
+msgstr ""
+
+#, c-format
+msgid "AI agent deletions allowed until %s"
+msgstr "Eliminações por agentes de IA permitidas até às %s"
+
+msgid "Password _Protection"
+msgstr "_Proteção por palavra-passe"
+
+msgid "Co_lumn"
+msgstr "_Coluna"
+
+msgid "_Row"
+msgstr "_Linha"
+
+msgid "New _Drawing Canvas"
+msgstr "_Nova tela de desenho"
+
+msgid "Create a New Drawing Canvas"
+msgstr "Criar uma nova tela de desenho"
+
+msgid "Canvas _Editing Mode"
+msgstr "Modo de ed_ição de telas"
+
+msgid "Toggle Canvas Editing Mode On/Off"
+msgstr "Ativar/desativar o modo de edição de telas"
+
+msgid "Insert _Emoji..."
+msgstr "Inserir emo_ji..."
+
+msgid "Insert an Emoji"
+msgstr "Inserir um emoji"
+
+msgid "Insert Horizontal _Line"
+msgstr "Inserir linha _horizontal"
+
+msgid "Insert Horizontal Line"
+msgstr "Inserir linha horizontal"
+
+msgid "Cu_t"
+msgstr "_Cortar"
+
+msgid "Cut"
+msgstr "Cortar"
+
+msgid "_Copy"
+msgstr "C_opiar"
+
+msgid "Copy"
+msgstr "Copiar"
+
+msgid "_Paste"
+msgstr "Co_lar"
+
+msgid "Cell Align H. _Left"
+msgstr "_Alinhar célula à esquerda"
+
+msgid "Align Current Cell Content Horizontally Left"
+msgstr "Alinhar à esquerda o conteúdo da célula atual"
+
+msgid "Cell Align H. _Center"
+msgstr "_Centrar célula na horizontal"
+
+msgid "Align Current Cell Content Horizontally Center"
+msgstr "Centrar na horizontal o conteúdo da célula atual"
+
+msgid "Cell Align H. _Right"
+msgstr "Alinhar célula _à direita"
+
+msgid "Align Current Cell Content Horizontally Right"
+msgstr "Alinhar à direita o conteúdo da célula atual"
+
+msgid "Allow/Deny _AI Agent Access"
+msgstr "_Permitir/negar o acesso de agentes de IA"
+
+msgid "Toggle Allow/Deny AI Agent (MCP) Access to the Open Document"
+msgstr "Permitir ou negar aos agentes de IA (MCP) o acesso ao documento aberto"
+
+msgid "OCR All _Images"
+msgstr "_OCR de todas as imagens"
+
+msgid "Run OCR on All Images Without OCR Text"
+msgstr "Ler por OCR todas as imagens sem texto OCR"
+
+msgid "_Re-OCR All Images"
+msgstr "_Repetir OCR de todas as imagens"
+
+msgid "Re-run OCR on All Images"
+msgstr "Ler de novo por OCR todas as imagens"
+
+msgid "_Password Protect Subtree..."
+msgstr "_Proteger ramo por palavra-passe..."
+
+msgid "Encrypt the Selected Node and its Subnodes with a Password"
+msgstr "Cifrar com uma palavra-passe o nó selecionado e os seus subnós"
+
+msgid "Chan_ge Subtree Password..."
+msgstr "_Alterar a palavra-passe do ramo..."
+
+msgid "Change the Password of the Selected Password Protected Area"
+msgstr "Alterar a palavra-passe da área protegida selecionada"
+
+msgid "Remo_ve Password Protection..."
+msgstr "_Remover a proteção por palavra-passe..."
+
+msgid "Remove the Password Protection from the Selected Area"
+msgstr "Remover a proteção por palavra-passe da área selecionada"
+
+msgid "_Lock Protected Areas"
+msgstr "_Bloquear as áreas protegidas"
+
+msgid "Lock Every Unlocked Password Protected Area Now"
+msgstr "Bloquear agora todas as áreas protegidas que estão desbloqueadas"
+
+msgid "Show/Hide _Timeline Panel"
+msgstr "Mostrar/_ocultar a cronologia"
+
+msgid "Toggle Show/Hide Timeline Panel"
+msgstr "Mostrar ou ocultar o painel da cronologia"
+
+msgid "Image _Properties..."
+msgstr "_Propriedades da imagem..."
+
+msgid "_OCR This Image"
+msgstr "_OCR desta imagem"
+
+msgid "Run OCR on This Image"
+msgstr "Ler por OCR o texto desta imagem"
+
+msgid "Canvas"
+msgstr "Tela"
+
+msgid "Show Password"
+msgstr "Mostrar a palavra-passe"
+
+msgid "Copied"
+msgstr ""
+
+msgid "AI Agent"
+msgstr "Agente de IA"
+
+msgid "Deny"
+msgstr "Negar"
+
+msgid "Allow Deletions for 10 Minutes"
+msgstr "Permitir eliminações durante 10 minutos"
+
+msgid "Allow"
+msgstr "Permitir"
+
+#, c-format
+msgid "Enter Password for '%s'"
+msgstr "Introduza a palavra-passe de '%s'"
+
+#, c-format
+msgid "Password Protect '%s'"
+msgstr "Proteger '%s' por palavra-passe"
+
+msgid "Repeat Password"
+msgstr "Repita a palavra-passe"
+
+msgid "This node and all its subnodes will be encrypted in the document."
+msgstr "Este nó e todos os seus subnós serão cifrados no documento."
+
+msgid "If you lose this password the content cannot be recovered."
+msgstr "Se perder esta palavra-passe, o conteúdo não pode ser recuperado."
+
+msgid "Menu Bar"
+msgstr "Barra de menus"
+
+msgid "Context Menus"
+msgstr "Menus de contexto"
+
+msgid "Timeline"
+msgstr "Cronologia"
+
+msgid "Enable Node Size in Statusbar"
+msgstr ""
+
+msgid "Enable Subnodes Count in Statusbar"
+msgstr ""
+
+msgid "Show Node Name Header"
+msgstr ""
+
+msgid "Show Node Name in Header"
+msgstr ""
+
+msgid "Auto-Size Last Visited Node Buttons to Fit Name"
+msgstr ""
+
+msgid "Last Visited Nodes as History (Allow Duplicates)"
+msgstr ""
+
+msgid "Header Bar Full Window Width"
+msgstr ""
+
+msgid "Enable Timeline"
+msgstr "Ativar a cronologia"
+
+msgid "Retention (days of use)"
+msgstr "Conservação (dias de utilização)"
+
+msgid ""
+"Entries are kept for this many days that CherryTree is actually used, not "
+"calendar days. 0 = unlimited."
+msgstr ""
+
+msgid "Retention"
+msgstr "Conservação"
+
+msgid "Replay cycles"
+msgstr "Ciclos de repetição"
+
+msgid ""
+"Number of times to cycle between before/after states when replaying a "
+"timeline entry."
+msgstr ""
+"Número de vezes que se alterna entre o estado anterior e o posterior ao "
+"repetir uma entrada da cronologia."
+
+msgid "Highlight Color"
+msgstr "Cor de realce"
+
+msgid "Color of the area highlighted while a timeline entry is replayed."
+msgstr ""
+
+msgid "Replay"
+msgstr "Repetição"
+
+msgid "Show Node Icons"
+msgstr "Mostrar os ícones dos nós"
+
+msgid "Show Visited Nodes"
+msgstr "Mostrar os nós visitados"
+
+msgid ""
+"Opening a node adds it to the timeline, so that the timeline lists the nodes "
+"visited as well as the ones changed."
+msgstr ""
+"Abrir um nó adiciona-o à cronologia, para que ela mostre os nós visitados "
+"além dos alterados."
+
+msgid "Display"
+msgstr "Visualização"
+
+msgid "Clear Timeline"
+msgstr "Limpar a cronologia"
+
+msgid "Actions"
+msgstr "Ações"
+
+msgid "Some Password Protected Areas are Locked."
+msgstr "Algumas áreas protegidas por palavra-passe estão bloqueadas."
+
+msgid "Their content will be left out of the export:"
+msgstr "O seu conteúdo não será incluído na exportação:"
+
+msgid "Continue anyway?"
+msgstr "Continuar mesmo assim?"
+
+msgid "A password protected area cannot contain another one."
+msgstr "Uma área protegida por palavra-passe não pode conter outra."
+
+msgid "Move out of the Password Protected Area?"
+msgstr "Mover para fora da área protegida por palavra-passe?"
+
+msgid "This node and its subnodes will no longer be encrypted."
+msgstr "Este nó e os seus subnós deixarão de estar cifrados."
+
+msgid "This Password Protected Area is Locked."
+msgstr "Esta área protegida por palavra-passe está bloqueada."
+
+msgid "Unlock it first, so that you can see what would be deleted."
+msgstr "Desbloqueie-a primeiro, para poder ver o que seria eliminado."
+
+#, c-format
+msgid "Node '%s' not found"
+msgstr "Nó '%s' não encontrado"
+
+msgid "This format cannot store password protected areas."
+msgstr ""
+
+msgid "Unlock these areas first, or save as a SQLite document:"
+msgstr ""
+
+msgid "Save the Protected Content Unencrypted?"
+msgstr ""
+
+msgid ""
+"This format cannot store password protected areas. The content of every "
+"protected area will be written to the new document unencrypted, and the "
+"protection will not carry over."
+msgstr ""
+
+msgid "This node is already password protected."
+msgstr "Este nó já está protegido por palavra-passe."
+
+msgid "This node is already inside a password protected area."
+msgstr "Este nó já está dentro de uma área protegida por palavra-passe."
+
+msgid "Password protected areas require the SQLite document format."
+msgstr ""
+
+msgid "This node is not password protected."
+msgstr "Este nó não está protegido por palavra-passe."
+
+msgid "Remove the Password Protection?"
+msgstr "Remover a proteção por palavra-passe?"
+
+msgid "This document has no password protected areas."
+msgstr "Este documento não tem áreas protegidas por palavra-passe."
+
+msgid "Drawing Canvases"
+msgstr "Telas de desenho"
+
+msgid "Text in Images"
+msgstr "Texto em imagens"
+
+msgid ""
+"At least one password protected area was skipped because it is locked.\n"
+"Unlock it and search again to include its content."
+msgstr ""
+"Pelo menos uma área protegida por palavra-passe foi ignorada porque está "
+"bloqueada.\n"
+"Desbloqueie-a e procure de novo para incluir o seu conteúdo."
+
+msgid "Inserting a Table inside a Rich Table Cell is not supported."
+msgstr "Não é possível inserir uma tabela numa célula de tabela enriquecida."
+
+msgid "Inserting a CodeBox inside a Rich Table Cell is not supported."
+msgstr ""
+
+msgid ""
+"Inserting a Table of Contents inside a Rich Table Cell is not supported."
+msgstr "Não é possível inserir um índice numa célula de tabela enriquecida."
+
+msgid "Select"
+msgstr "Selecionar"
+
+msgid "Pencil"
+msgstr "Lápis"
+
+msgid "Shape"
+msgstr "Forma"
+
+msgid "Rotate"
+msgstr "Rodar"
+
+msgid "Polyline"
+msgstr "Linha quebrada"
+
+msgid "Bezier Curve"
+msgstr "Curva de Bézier"
+
+msgid "Rectangle"
+msgstr "Retângulo"
+
+msgid "Rounded Rectangle"
+msgstr "Retângulo arredondado"
+
+msgid "Ellipse"
+msgstr "Elipse"
+
+msgid "Triangle"
+msgstr "Triângulo"
+
+msgid "Diamond"
+msgstr "Losango"
+
+msgid "Arrow"
+msgstr "Seta"
+
+msgid "Double Arrow"
+msgstr "Seta dupla"
+
+msgid "Shape (Rectangle)"
+msgstr "Forma (Retângulo)"
+
+msgid "Shape (Rounded Rectangle)"
+msgstr "Forma (Retângulo arredondado)"
+
+msgid "Shape (Ellipse)"
+msgstr "Forma (Elipse)"
+
+msgid "Shape (Triangle)"
+msgstr "Forma (Triângulo)"
+
+msgid "Shape (Diamond)"
+msgstr "Forma (Losango)"
+
+msgid "Shape (Arrow)"
+msgstr "Forma (Seta)"
+
+msgid "Shape (Double Arrow)"
+msgstr "Forma (Seta dupla)"
+
+msgid "Line Width"
+msgstr "Espessura da linha"
+
+msgid "Arrow Heads"
+msgstr "Pontas de seta"
+
+msgid "None"
+msgstr "Nenhum"
+
+msgid "End (Solid)"
+msgstr "Fim (cheia)"
+
+msgid "End (Open)"
+msgstr "Fim (aberta)"
+
+msgid "Start (Solid)"
+msgstr "Início (cheia)"
+
+msgid "Start (Open)"
+msgstr "Início (aberta)"
+
+msgid "Both (Solid)"
+msgstr "Ambas (cheia)"
+
+msgid "Both (Open)"
+msgstr "Ambas (aberta)"
+
+msgid "Line Style"
+msgstr "Estilo da linha"
+
+msgid "Choose Color"
+msgstr ""
+
+msgid "Stroke Color"
+msgstr "Cor do traço"
+
+msgid "Fill Color"
+msgstr "Cor de preenchimento"
+
+msgid "Opacity"
+msgstr "Opacidade"
+
+msgid "Fill"
+msgstr "Preenchimento"
+
+msgid "Fill shapes"
+msgstr "Preencher as formas"
+
+msgid "Canvas Properties"
+msgstr "Propriedades da tela"
+
+msgid "Delete Drawing Canvas"
+msgstr "Eliminar a tela de desenho"
+
+msgid "Are you sure you want to delete this drawing canvas?"
+msgstr "Tem a certeza de que quer eliminar esta tela de desenho?"
+
+msgid "Insert Text"
+msgstr "Inserir texto"
+
+msgid "Text:"
+msgstr ""
+
+msgid "Font:"
+msgstr ""
+
+msgid "Cut Strokes"
+msgstr "Cortar traços"
+
+msgid "Copy Strokes"
+msgstr "Copiar traços"
+
+msgid "Paste Strokes"
+msgstr "Colar traços"
+
+msgid "Delete Strokes"
+msgstr "Eliminar traços"
+
+msgid "Canvas Properties..."
+msgstr "Propriedades da tela..."
+
+msgid "Cut Drawing Canvas"
+msgstr "Cortar a tela de desenho"
+
+msgid "Copy Drawing Canvas"
+msgstr "Copiar a tela de desenho"
+
+msgid "Paste Drawing Canvas"
+msgstr "Colar a tela de desenho"
+
+msgid "AI Agent Access Denied"
+msgstr "Acesso dos agentes de IA negado"
+
+msgid "AI Agent Access Allowed"
+msgstr "Acesso dos agentes de IA permitido"
+
+msgid "AI agents can now read and change the open document."
+msgstr "Os agentes de IA já podem ler e alterar o documento aberto."
+
+msgid "To connect an agent, do this once:"
+msgstr "Para ligar um agente, faça isto uma única vez:"
+
+msgid "<b>Claude Code</b>, in a terminal:"
+msgstr ""
+
+msgid "<b>Codex CLI</b>, in a terminal:"
+msgstr ""
+
+msgid "<b>Gemini CLI</b>, in ~/.gemini/settings.json under \"mcpServers\":"
+msgstr ""
+
+msgid ""
+"<b>GitHub Copilot</b>, in ~/.copilot/mcp-config.json under \"mcpServers\":"
+msgstr ""
+
+msgid ""
+"Deletions by an agent ask you first, and every change an agent makes can be "
+"undone with Undo."
+msgstr ""
+"Um agente pergunta-lhe antes de eliminar, e todas as alterações feitas por "
+"um agente podem ser anuladas com Desfazer."
+
+msgid "Table of Contents"
+msgstr "Índice"
+
+msgid ""
+"The Text in this Table cannot be Formatted.\n"
+"To Format it, select \"Rich Table\" in \"Edit Table Properties\"."
+msgstr ""
+
+msgid "The Text in a CodeBox cannot be Formatted."
+msgstr ""
+
+msgid "Node"
+msgstr "Nó"
+
+msgid "Operation"
+msgstr "Operação"
+
+msgid "Time"
+msgstr "Hora"
+
+msgid "deleted"
+msgstr "eliminado"
+
+msgid "Visited"
+msgstr "Visitado"
+
+msgid "1 action"
+msgstr "1 ação"
+
+#, c-format
+msgid "%s actions"
+msgstr "%s ações"
+
+msgid "Move to "
+msgstr ""
+
+msgid "Image"
+msgstr "Imagem"
+
+msgid "LaTeX"
+msgstr "LaTeX"
+
+msgid "Anchor"
+msgstr "Âncora"
+
+msgid "Embedded File"
+msgstr "Ficheiro incorporado"
+
+msgid "Terminal"
+msgstr ""
+
+msgid "Link"
+msgstr "Ligação"
+
+msgid "Codebox"
+msgstr ""
+
+msgid "Table Cell"
+msgstr "Célula de tabela"
+
+msgid "Context Menu:"
+msgstr "Menu de contexto:"
+
+msgid "Use Line Wrapping (CodeBoxes and Tables)"
+msgstr ""
+
+msgid "Lock Password Protected Areas After"
+msgstr "Bloquear as áreas protegidas após"
+
+msgid "Minutes of Inactivity"
+msgstr "Minutos de inatividade"
+
+msgid "Ask Before AI Agents Delete"
+msgstr "Perguntar antes de os agentes de IA eliminarem"
+
+msgid "Edit"
+msgstr ""
+
+msgid "Insert"
+msgstr "Inserir"
+
+msgid "Search"
+msgstr "Procurar"
+
+msgid "Move Menu Up"
+msgstr "Mover o menu para cima"
+
+msgid "Move Menu Down"
+msgstr "Mover o menu para baixo"
+
+msgid "Menu:"
+msgstr "Menu:"
+
+msgid "end submenu"
+msgstr ""
+
+msgid "New Submenu..."
+msgstr "Novo submenu..."
+
+msgid "Move to Parent..."
+msgstr "Mover para o menu superior..."
+
+msgid "Submenu Name"
+msgstr "Nome do submenu"
+
+msgid "Select the Target Parent Node"
+msgstr "Selecione o nó pai de destino"
+
+msgid "Protected"
+msgstr "Protegido"
+
+msgid "Invalid node."
+msgstr "Nó inválido."
+
+msgid ""
+"This area contains a shared node whose other instances are outside it.\n"
+"Move them in or out before protecting the area."
+msgstr ""
+
+msgid "Failed to read the content of the area."
+msgstr "Não foi possível ler o conteúdo da área."
+
+msgid "Failed to encrypt the content of the area."
+msgstr "Não foi possível cifrar o conteúdo da área."
+
+msgid "Failed to derive the encryption key."
+msgstr "Não foi possível gerar a chave de cifragem."
+
+msgid "The area is not unlocked."
+msgstr "A área não está desbloqueada."
+
+msgid "Wrong Password"
+msgstr "Palavra-passe errada"
+
+msgid "Failed to restore the content of the area."
+msgstr "Não foi possível restaurar o conteúdo da área."
+
+msgid "Created:"
+msgstr ""
+
+msgid "Modified:"
+msgstr ""
+
+msgid "Pixels"
+msgstr "Píxeis"
+
+msgid "Percentage"
+msgstr "Percentagem"
+
+msgid "Lock aspect ratio"
+msgstr "Manter proporções"
+
+msgid "OCR"
+msgstr "OCR"
+
+msgid "Scanned"
+msgstr "Digitalizado"
+
+msgid "Not scanned"
+msgstr "Não digitalizado"
+
+msgid "Show OCR Text"
+msgstr "Mostrar o texto OCR"
+
+msgid "Rescan OCR"
+msgstr "Repetir OCR"
+
+msgid "Queue full, try later"
+msgstr ""
+
+msgid "Scanning..."
+msgstr "A digitalizar..."
+
+msgid "Follow Preferences"
+msgstr ""
+
+msgid "Fit Content"
+msgstr ""
+
+msgid "Fixed"
+msgstr ""
+
+msgid "Color"
+msgstr "Cor"
+
+msgid "Background"
+msgstr "Fundo"
+
+msgid "Corner Radius"
+msgstr "Raio dos cantos"
+
+msgid "Show Canvas Border When Inactive"
+msgstr "Mostrar o contorno da tela quando está inativa"
+
+msgid "Appearance"
+msgstr "Aspeto"
+
+msgid "Min Width"
+msgstr "Largura mínima"
+
+msgid "Min Height"
+msgstr "Altura mínima"
+
+msgid "Rich Table (supports bold, italic, images, etc.)"
+msgstr ""
+
+msgid "Border Width"
+msgstr "Largura do contorno"
+
+msgid "Border Color"
+msgstr "Cor do contorno"
+
+msgid "Background Color"
+msgstr "Cor de fundo"
+
+msgid "Border"
+msgstr "Contorno"
+
+msgid "Apply to:"
+msgstr "Aplicar a:"
+
+msgid "Cell"
+msgstr "Célula"
+
+msgid "Row"
+msgstr "Linha"
+
+msgid "Column"
+msgstr "Coluna"
+
+msgid "Column Width"
+msgstr "Largura da coluna"
+
+msgid "Row Height"
+msgstr "Altura da linha"
+
+msgid "Text Alignment"
+msgstr "Alinhamento do texto"
+
+msgid "Horizontal:"
+msgstr "Horizontal:"
+
+msgid "Left"
+msgstr "Esquerda"
+
+msgid "Center"
+msgstr "Centro"
+
+msgid "Vertical:"
+msgstr "Vertical:"
+
+msgid "Top"
+msgstr "Topo"
+
+msgid "Middle"
+msgstr "Meio"
+
+msgid "Bottom"
+msgstr "Fundo"
+
+msgid "Text Reflow"
+msgstr "Moldagem do texto"
+
+msgid "Wrap text"
+msgstr "Moldar texto"
+
+#, c-format
+msgid ""
+"You are loading a legacy document format (%s).\n"
+"Use \"Save As\" to save it as a %s file to correctly support all features of "
+"this version."
+msgstr ""
+"Está a abrir um documento num formato antigo (%s).\n"
+"Use \"Guardar como\" para o guardar como ficheiro %s e ter todas as funções "
+"desta versão."
+
+msgid "Strikethrough"
+msgstr "Rasurado"
+
+msgid "Hide from AI Agents"
+msgstr "Ocultar dos agentes de IA"
+
+msgid "Wrap Lines"
+msgstr "Moldar linhas"
+
+msgid "Password Protected (unlocked)"
+msgstr "Protegido por palavra-passe (desbloqueado)"
+
+msgid "Password Protected (locked)"
+msgstr "Protegido por palavra-passe (bloqueado)"
+
+#, c-format
+msgid "Inside the protected area '%s'"
+msgstr "Dentro da área protegida '%s'"
+
+msgid "Total Size"
+msgstr "Tamanho total"
+
+msgid "…"
+msgstr "…"
+
+msgid "Images"
+msgstr "Imagens"
+
+msgid "OCR Scanned"
+msgstr "Lidas por OCR"
+
+msgid "Undo Multiple Actions"
+msgstr ""
+
+msgid "Redo Multiple Actions"
+msgstr ""
+
+msgid "No actions to undo"
+msgstr "Não há ações para desfazer"
+
+msgid "No actions to redo"
+msgstr "Não há ações para refazer"
+
+#~ msgid "Who is the Parent?"
+#~ msgstr "Quem é o pai?"
+
+#~ msgid "The Tree Root"
+#~ msgstr "A raiz da árvore"
+
+#~ msgid "The Selected Node"
+#~ msgstr "O nó selecionado"
+
+#~ msgid "Default Width"
+#~ msgstr "Largura padrão"
+
+#~ msgid "_Edit Image..."
+#~ msgstr "_Editar imagem..."
+
+#~ msgid "Edit the Selected Image"
+#~ msgstr "Edita a imagem selecionada"
+
+#~ msgid "Use Line Wrapping"
+#~ msgstr "Usar quebra de linha"
+
 #~ msgid "Format _Latest"
 #~ msgstr "Formatação Mais _Recente"
 
@@ -3311,9 +4153,6 @@ msgstr "Tem a certeza que quer restaurar os valores padrão?"
 
 #~ msgid "_List"
 #~ msgstr "_Listar"
-
-#~ msgid "_Row"
-#~ msgstr "_Linha"
 
 #~ msgid "_Print"
 #~ msgstr "_Imprimir"
@@ -3455,9 +4294,6 @@ msgstr "Tem a certeza que quer restaurar os valores padrão?"
 
 #~ msgid "Use AppIndicator for Docking"
 #~ msgstr "Usar AppIndicator para fixar"
-
-#~ msgid "Min Width"
-#~ msgstr "Largura mínima"
 
 #~ msgid "Max Width"
 #~ msgstr "Largura máxima"

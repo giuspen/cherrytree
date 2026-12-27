@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-27 22:52+0100\n"
 "PO-Revision-Date: 2026-05-11 00:15+0400\n"
 "Last-Translator: Seda Stamboltsyan <sedastam@yandex.com>\n"
 "Language-Team: Armenian\n"
@@ -159,20 +159,11 @@ msgstr "Դուք գործածում եք առկա վերջին տարբերակ�
 msgid "You Are Using a Development Version."
 msgstr "Դուք գործածում եք դեռ մշակվող տարբերակ։"
 
-msgid "Who is the Parent?"
-msgstr "Ո՞րն է ծնողը"
-
 msgid "Cancel"
 msgstr "Չեղարկել"
 
 msgid "OK"
 msgstr "Լավ"
-
-msgid "The Tree Root"
-msgstr "Ծառարմատը"
-
-msgid "The Selected Node"
-msgstr "Ընտրված ճյուղը"
 
 msgid "Rename"
 msgstr "Վերանվանել"
@@ -740,9 +731,6 @@ msgstr "Տողեր"
 
 msgid "Columns"
 msgstr "Սյունակներ"
-
-msgid "Default Width"
-msgstr "Սկզբնադիր լայնք"
 
 msgid "Table Size"
 msgstr "Աղյուսակի չափեր"
@@ -2592,12 +2580,6 @@ msgstr "Նկարը պահպանել ո՟պ PNG..."
 msgid "Save the Selected Image as a PNG file"
 msgstr "Ընտրված նկարը պահպանել ո՟պ PNG նիշք"
 
-msgid "_Edit Image..."
-msgstr "_Խմբագրել նկարը..."
-
-msgid "Edit the Selected Image"
-msgstr "Ընտրված նկարը խմբագրել"
-
 msgid "C_ut Image"
 msgstr "Կ_տրել նկարը"
 
@@ -2996,9 +2978,6 @@ msgstr "Սյունատի լայնք"
 msgid "Insert Spaces Instead of Tabs"
 msgstr "Սյունանշանի փոխարեն բացատներ դնել"
 
-msgid "Use Line Wrapping"
-msgstr "Գործածել տողանցում"
-
 msgid "Line Wrapping Indentation"
 msgstr "Տողանցում՝ ներքաշված տողագլխով"
 
@@ -3212,6 +3191,869 @@ msgstr "Leo փաստաթուղթ"
 msgid "Are you sure to Reset to Default?"
 msgstr "Վերականգնե՞լ սկզբնադիր տարբերակը։"
 
+msgid "A Fork of CherryTree"
+msgstr ""
+
+msgid "This format cannot store password protected areas. Unlock them first."
+msgstr ""
+
+#, c-format
+msgid "AI agent deletions allowed until %s"
+msgstr "ԱԲ գործակալներին թույլատրված է ջնջել մինչև %s"
+
+msgid "Password _Protection"
+msgstr "_Գաղտնաբառով պաշտպանություն"
+
+msgid "Co_lumn"
+msgstr "_Սյունակ"
+
+msgid "_Row"
+msgstr "_Տող"
+
+msgid "New _Drawing Canvas"
+msgstr "Ն_որ նկարչական կտավ"
+
+msgid "Create a New Drawing Canvas"
+msgstr "Ստեղծել նոր նկարչական կտավ"
+
+msgid "Canvas _Editing Mode"
+msgstr "Կտավների խմբագրման _ռեժիմ"
+
+msgid "Toggle Canvas Editing Mode On/Off"
+msgstr "Միացնել/անջատել կտավների խմբագրման ռեժիմը"
+
+msgid "Insert _Emoji..."
+msgstr "Տեղադրել _էմոջի..."
+
+msgid "Insert an Emoji"
+msgstr "Տեղադրել էմոջի"
+
+msgid "Insert Horizontal _Line"
+msgstr "Տեղադրել հորիզոնական _գիծ"
+
+msgid "Insert Horizontal Line"
+msgstr "Տեղադրել հորիզոնական գիծ"
+
+msgid "Cu_t"
+msgstr "_Կտրել"
+
+msgid "Cut"
+msgstr "Կտրել"
+
+msgid "_Copy"
+msgstr "_Պատճենել"
+
+msgid "Copy"
+msgstr "Պատճենել"
+
+msgid "_Paste"
+msgstr "_Փակցնել"
+
+msgid "Cell Align H. _Left"
+msgstr "_Բջիջը հավասարեցնել ձախ"
+
+msgid "Align Current Cell Content Horizontally Left"
+msgstr "Ընթացիկ բջիջի պարունակությունը հավասարեցնել ձախ"
+
+msgid "Cell Align H. _Center"
+msgstr "Բջիջը _կենտրոնացնել հորիզոնական"
+
+msgid "Align Current Cell Content Horizontally Center"
+msgstr "Ընթացիկ բջիջի պարունակությունը կենտրոնացնել հորիզոնական"
+
+msgid "Cell Align H. _Right"
+msgstr "Բջիջը _հավասարեցնել աջ"
+
+msgid "Align Current Cell Content Horizontally Right"
+msgstr "Ընթացիկ բջիջի պարունակությունը հավասարեցնել աջ"
+
+msgid "Allow/Deny _AI Agent Access"
+msgstr "_Թույլատրել/արգելել ԱԲ գործակալների մուտքը"
+
+msgid "Toggle Allow/Deny AI Agent (MCP) Access to the Open Document"
+msgstr "Թույլատրել կամ արգելել ԱԲ գործակալների (MCP) մուտքը բաց փաստաթուղթ"
+
+msgid "OCR All _Images"
+msgstr "_Բոլոր պատկերների OCR"
+
+msgid "Run OCR on All Images Without OCR Text"
+msgstr "OCR-ով կարդալ OCR տեքստ չունեցող բոլոր պատկերները"
+
+msgid "_Re-OCR All Images"
+msgstr "_Կրկնել բոլոր պատկերների OCR-ը"
+
+msgid "Re-run OCR on All Images"
+msgstr "Նորից կարդալ բոլոր պատկերները OCR-ով"
+
+msgid "_Password Protect Subtree..."
+msgstr "_Պաշտպանել ենթածառը գաղտնաբառով..."
+
+msgid "Encrypt the Selected Node and its Subnodes with a Password"
+msgstr "Գաղտնագրել ընտրված ճյուղը և իր ենթաճյուղերը գաղտնաբառով"
+
+msgid "Chan_ge Subtree Password..."
+msgstr "_Փոխել ենթածառի գաղտնաբառը..."
+
+msgid "Change the Password of the Selected Password Protected Area"
+msgstr "Փոխել ընտրված պաշտպանված տիրույթի գաղտնաբառը"
+
+msgid "Remo_ve Password Protection..."
+msgstr "_Հեռացնել գաղտնաբառով պաշտպանությունը..."
+
+msgid "Remove the Password Protection from the Selected Area"
+msgstr "Հեռացնել ընտրված տիրույթի գաղտնաբառով պաշտպանությունը"
+
+msgid "_Lock Protected Areas"
+msgstr "_Կողպել պաշտպանված տիրույթները"
+
+msgid "Lock Every Unlocked Password Protected Area Now"
+msgstr "Հիմա կողպել բոլոր ապակողպված պաշտպանված տիրույթները"
+
+msgid "Show/Hide _Timeline Panel"
+msgstr "_Ցուցադրել/թաքցնել պատմությունը"
+
+msgid "Toggle Show/Hide Timeline Panel"
+msgstr "Ցուցադրել կամ թաքցնել պատմության վահանակը"
+
+msgid "Image _Properties..."
+msgstr "_Պատկերի հատկություններ..."
+
+msgid "_OCR This Image"
+msgstr "_Այս պատկերի OCR"
+
+msgid "Run OCR on This Image"
+msgstr "Կարդալ այս պատկերի տեքստը OCR-ով"
+
+msgid "Canvas"
+msgstr "Կտավ"
+
+msgid "Show Password"
+msgstr "Ցուցադրել գաղտնաբառը"
+
+msgid "Copied"
+msgstr ""
+
+msgid "AI Agent"
+msgstr "ԱԲ գործակալ"
+
+msgid "Deny"
+msgstr "Մերժել"
+
+msgid "Allow Deletions for 10 Minutes"
+msgstr "Թույլատրել ջնջումները 10 րոպե"
+
+msgid "Allow"
+msgstr "Թույլատրել"
+
+#, c-format
+msgid "Enter Password for '%s'"
+msgstr "Մուտքագրեք '%s'-ի գաղտնաբառը"
+
+#, c-format
+msgid "Password Protect '%s'"
+msgstr "Պաշտպանել '%s'-ը գաղտնաբառով"
+
+msgid "Repeat Password"
+msgstr "Կրկնեք գաղտնաբառը"
+
+msgid "This node and all its subnodes will be encrypted in the document."
+msgstr "Այս ճյուղը և իր բոլոր ենթաճյուղերը փաստաթղթում կգաղտնագրվեն։"
+
+msgid "If you lose this password the content cannot be recovered."
+msgstr ""
+"Եթե կորցնեք այս գաղտնաբառը, պարունակությունը վերականգնել հնարավոր չի լինի։"
+
+msgid "Menu Bar"
+msgstr "Ընտրացանկի տող"
+
+msgid "Context Menus"
+msgstr "Համատեքստային ցանկեր"
+
+msgid "Timeline"
+msgstr "Պատմություն"
+
+msgid "Enable Node Size in Statusbar"
+msgstr ""
+
+msgid "Enable Subnodes Count in Statusbar"
+msgstr ""
+
+msgid "Show Node Name Header"
+msgstr ""
+
+msgid "Show Node Name in Header"
+msgstr ""
+
+msgid "Auto-Size Last Visited Node Buttons to Fit Name"
+msgstr ""
+
+msgid "Last Visited Nodes as History (Allow Duplicates)"
+msgstr ""
+
+msgid "Header Bar Full Window Width"
+msgstr ""
+
+msgid "Enable Timeline"
+msgstr "Միացնել պատմությունը"
+
+msgid "Retention (days of use)"
+msgstr "Պահպանում (օգտագործման օրեր)"
+
+msgid ""
+"Entries are kept for this many days that CherryTree is actually used, not "
+"calendar days. 0 = unlimited."
+msgstr ""
+
+msgid "Retention"
+msgstr "Պահպանում"
+
+msgid "Replay cycles"
+msgstr "Վերարտադրման շրջաններ"
+
+msgid ""
+"Number of times to cycle between before/after states when replaying a "
+"timeline entry."
+msgstr ""
+"Քանի անգամ փոխարինել առաջ և հետո վիճակները պատմության գրառումը վերարտադրելիս։"
+
+msgid "Highlight Color"
+msgstr "Ընդգծման գույնը"
+
+msgid "Color of the area highlighted while a timeline entry is replayed."
+msgstr ""
+
+msgid "Replay"
+msgstr "Վերարտադրում"
+
+msgid "Show Node Icons"
+msgstr "Ցուցադրել ճյուղերի պատկերակները"
+
+msgid "Show Visited Nodes"
+msgstr "Ցուցադրել այցելած ճյուղերը"
+
+msgid ""
+"Opening a node adds it to the timeline, so that the timeline lists the nodes "
+"visited as well as the ones changed."
+msgstr ""
+"Ճյուղը բացելիս այն ավելանում է պատմությանը, այնպես որ այնտեղ երևում են ոչ "
+"միայն փոփոխված, այլև այցելած ճյուղերը։"
+
+msgid "Display"
+msgstr "Ցուցադրում"
+
+msgid "Clear Timeline"
+msgstr "Մաքրել պատմությունը"
+
+msgid "Actions"
+msgstr "Գործողություններ"
+
+msgid "Some Password Protected Areas are Locked."
+msgstr "Գաղտնաբառով պաշտպանված որոշ տիրույթներ կողպված են։"
+
+msgid "Their content will be left out of the export:"
+msgstr "Դրանց պարունակությունը չի արտահանվի՝"
+
+msgid "Continue anyway?"
+msgstr "Այնուամենայնիվ շարունակե՞լ։"
+
+msgid "A password protected area cannot contain another one."
+msgstr "Գաղտնաբառով պաշտպանված տիրույթը չի կարող պարունակել մեկ ուրիշը։"
+
+msgid "Move out of the Password Protected Area?"
+msgstr "Տեղափոխե՞լ գաղտնաբառով պաշտպանված տիրույթից դուրս։"
+
+msgid "This node and its subnodes will no longer be encrypted."
+msgstr "Այս ճյուղը և իր ենթաճյուղերն այլևս գաղտնագրված չեն լինի։"
+
+msgid "This Password Protected Area is Locked."
+msgstr "Գաղտնաբառով պաշտպանված այս տիրույթը կողպված է։"
+
+msgid "Unlock it first, so that you can see what would be deleted."
+msgstr "Նախ ապակողպեք այն, որպեսզի տեսնեք, թե ինչ է ջնջվելու։"
+
+#, c-format
+msgid "Node '%s' not found"
+msgstr "'%s' ճյուղը չի գտնվել"
+
+msgid "This format cannot store password protected areas."
+msgstr ""
+
+msgid "Unlock these areas first, or save as a SQLite document:"
+msgstr ""
+
+msgid "Save the Protected Content Unencrypted?"
+msgstr ""
+
+msgid ""
+"This format cannot store password protected areas. The content of every "
+"protected area will be written to the new document unencrypted, and the "
+"protection will not carry over."
+msgstr ""
+
+msgid "This node is already password protected."
+msgstr "Այս ճյուղն արդեն պաշտպանված է գաղտնաբառով։"
+
+msgid "This node is already inside a password protected area."
+msgstr "Այս ճյուղն արդեն գաղտնաբառով պաշտպանված տիրույթում է։"
+
+msgid "Password protected areas require the SQLite document format."
+msgstr ""
+
+msgid "This node is not password protected."
+msgstr "Այս ճյուղը պաշտպանված չէ գաղտնաբառով։"
+
+msgid "Remove the Password Protection?"
+msgstr "Հեռացնե՞լ գաղտնաբառով պաշտպանությունը։"
+
+msgid "This document has no password protected areas."
+msgstr "Այս փաստաթղթում գաղտնաբառով պաշտպանված տիրույթներ չկան։"
+
+msgid "Drawing Canvases"
+msgstr "Նկարչական կտավներ"
+
+msgid "Text in Images"
+msgstr "Տեքստը պատկերներում"
+
+msgid ""
+"At least one password protected area was skipped because it is locked.\n"
+"Unlock it and search again to include its content."
+msgstr ""
+"Գաղտնաբառով պաշտպանված առնվազն մեկ տիրույթ բաց է թողնվել, քանի որ կողպված "
+"է։\n"
+"Ապակողպեք այն և նորից որոնեք՝ դրա պարունակությունը ներառելու համար։"
+
+msgid "Inserting a Table inside a Rich Table Cell is not supported."
+msgstr "Ձևավորված աղյուսակի բջիջում աղյուսակ տեղադրել հնարավոր չէ։"
+
+msgid "Inserting a CodeBox inside a Rich Table Cell is not supported."
+msgstr ""
+
+msgid ""
+"Inserting a Table of Contents inside a Rich Table Cell is not supported."
+msgstr "Ձևավորված աղյուսակի բջիջում բովանդակություն տեղադրել հնարավոր չէ։"
+
+msgid "Select"
+msgstr "Ընտրել"
+
+msgid "Pencil"
+msgstr "Մատիտ"
+
+msgid "Shape"
+msgstr "Պատկեր"
+
+msgid "Rotate"
+msgstr "Պտտել"
+
+msgid "Polyline"
+msgstr "Բեկյալ"
+
+msgid "Bezier Curve"
+msgstr "Բեզիեի կոր"
+
+msgid "Rectangle"
+msgstr "Ուղղանկյուն"
+
+msgid "Rounded Rectangle"
+msgstr "Կլորացված ուղղանկյուն"
+
+msgid "Ellipse"
+msgstr "Էլիպս"
+
+msgid "Triangle"
+msgstr "Եռանկյուն"
+
+msgid "Diamond"
+msgstr "Շեղանկյուն"
+
+msgid "Arrow"
+msgstr "Սլաք"
+
+msgid "Double Arrow"
+msgstr "Կրկնակի սլաք"
+
+msgid "Shape (Rectangle)"
+msgstr "Պատկեր (Ուղղանկյուն)"
+
+msgid "Shape (Rounded Rectangle)"
+msgstr "Պատկեր (Կլորացված ուղղանկյուն)"
+
+msgid "Shape (Ellipse)"
+msgstr "Պատկեր (Էլիպս)"
+
+msgid "Shape (Triangle)"
+msgstr "Պատկեր (Եռանկյուն)"
+
+msgid "Shape (Diamond)"
+msgstr "Պատկեր (Շեղանկյուն)"
+
+msgid "Shape (Arrow)"
+msgstr "Պատկեր (Սլաք)"
+
+msgid "Shape (Double Arrow)"
+msgstr "Պատկեր (Կրկնակի սլաք)"
+
+msgid "Line Width"
+msgstr "Գծի հաստությունը"
+
+msgid "Arrow Heads"
+msgstr "Սլաքների ծայրեր"
+
+msgid "None"
+msgstr "Չկա"
+
+msgid "End (Solid)"
+msgstr "Վերջ (լցված)"
+
+msgid "End (Open)"
+msgstr "Վերջ (բաց)"
+
+msgid "Start (Solid)"
+msgstr "Սկիզբ (լցված)"
+
+msgid "Start (Open)"
+msgstr "Սկիզբ (բաց)"
+
+msgid "Both (Solid)"
+msgstr "Երկուսն էլ (լցված)"
+
+msgid "Both (Open)"
+msgstr "Երկուսն էլ (բաց)"
+
+msgid "Line Style"
+msgstr "Գծի ոճը"
+
+msgid "Choose Color"
+msgstr ""
+
+msgid "Stroke Color"
+msgstr "Գծի գույնը"
+
+msgid "Fill Color"
+msgstr "Լցման գույնը"
+
+msgid "Opacity"
+msgstr "Անթափանցություն"
+
+msgid "Fill"
+msgstr "Լցում"
+
+msgid "Fill shapes"
+msgstr "Լցնել պատկերները"
+
+msgid "Canvas Properties"
+msgstr "Կտավի հատկություններ"
+
+msgid "Delete Drawing Canvas"
+msgstr "Ջնջել նկարչական կտավը"
+
+msgid "Are you sure you want to delete this drawing canvas?"
+msgstr "Իսկապե՞ս ուզում եք ջնջել այս նկարչական կտավը։"
+
+msgid "Insert Text"
+msgstr "Տեղադրել տեքստ"
+
+msgid "Text:"
+msgstr ""
+
+msgid "Font:"
+msgstr ""
+
+msgid "Cut Strokes"
+msgstr "Կտրել գծերը"
+
+msgid "Copy Strokes"
+msgstr "Պատճենել գծերը"
+
+msgid "Paste Strokes"
+msgstr "Փակցնել գծերը"
+
+msgid "Delete Strokes"
+msgstr "Ջնջել գծերը"
+
+msgid "Canvas Properties..."
+msgstr "Կտավի հատկություններ..."
+
+msgid "Cut Drawing Canvas"
+msgstr "Կտրել նկարչական կտավը"
+
+msgid "Copy Drawing Canvas"
+msgstr "Պատճենել նկարչական կտավը"
+
+msgid "Paste Drawing Canvas"
+msgstr "Փակցնել նկարչական կտավը"
+
+msgid "AI Agent Access Denied"
+msgstr "ԱԲ գործակալների մուտքն արգելված է"
+
+msgid "AI Agent Access Allowed"
+msgstr "ԱԲ գործակալների մուտքը թույլատրված է"
+
+msgid "AI agents can now read and change the open document."
+msgstr "ԱԲ գործակալներն այժմ կարող են կարդալ և փոփոխել բաց փաստաթուղթը։"
+
+msgid "To connect an agent, do this once:"
+msgstr "Գործակալ միացնելու համար մեկ անգամ արեք սա՝"
+
+msgid "<b>Claude Code</b>, in a terminal:"
+msgstr ""
+
+msgid "<b>Codex CLI</b>, in a terminal:"
+msgstr ""
+
+msgid "<b>Gemini CLI</b>, in ~/.gemini/settings.json under \"mcpServers\":"
+msgstr ""
+
+msgid ""
+"<b>GitHub Copilot</b>, in ~/.copilot/mcp-config.json under \"mcpServers\":"
+msgstr ""
+
+msgid ""
+"Deletions by an agent ask you first, and every change an agent makes can be "
+"undone with Undo."
+msgstr ""
+"Գործակալը ջնջելուց առաջ հարցնում է ձեզ, և գործակալի կատարած ամեն "
+"փոփոխություն կարելի է հետարկել։"
+
+msgid "Table of Contents"
+msgstr "Բովանդակություն"
+
+msgid ""
+"The Text in this Table cannot be Formatted.\n"
+"To Format it, select \"Rich Table\" in \"Edit Table Properties\"."
+msgstr ""
+
+msgid "The Text in a CodeBox cannot be Formatted."
+msgstr ""
+
+msgid "Node"
+msgstr "Ճյուղ"
+
+msgid "Operation"
+msgstr "Գործողություն"
+
+msgid "Time"
+msgstr "Ժամանակ"
+
+msgid "deleted"
+msgstr "ջնջված է"
+
+msgid "Visited"
+msgstr "Այցելված է"
+
+msgid "1 action"
+msgstr "1 գործողություն"
+
+#, c-format
+msgid "%s actions"
+msgstr "%s գործողություն"
+
+msgid "Move to "
+msgstr ""
+
+msgid "Image"
+msgstr "Պատկեր"
+
+msgid "LaTeX"
+msgstr "LaTeX"
+
+msgid "Anchor"
+msgstr "Խարիսխ"
+
+msgid "Embedded File"
+msgstr "Ներդրված նիշք"
+
+msgid "Terminal"
+msgstr ""
+
+msgid "Link"
+msgstr "Հղում"
+
+msgid "Codebox"
+msgstr ""
+
+msgid "Table Cell"
+msgstr "Աղյուսակի բջիջ"
+
+msgid "Context Menu:"
+msgstr "Համատեքստային ցանկ՝"
+
+msgid "Use Line Wrapping (CodeBoxes and Tables)"
+msgstr ""
+
+msgid "Lock Password Protected Areas After"
+msgstr "Տիրույթները կողպել"
+
+msgid "Minutes of Inactivity"
+msgstr "րոպե անգործությունից հետո"
+
+msgid "Ask Before AI Agents Delete"
+msgstr "Հարցնել, նախքան ԱԲ գործակալները կջնջեն"
+
+msgid "Edit"
+msgstr ""
+
+msgid "Insert"
+msgstr "Ներմուծել"
+
+msgid "Search"
+msgstr "Որոնել"
+
+msgid "Move Menu Up"
+msgstr "Ցանկը տեղափոխել վերև"
+
+msgid "Move Menu Down"
+msgstr "Ցանկը տեղափոխել ներքև"
+
+msgid "Menu:"
+msgstr "Ցանկ՝"
+
+msgid "end submenu"
+msgstr ""
+
+msgid "New Submenu..."
+msgstr "Նոր ենթացանկ..."
+
+msgid "Move to Parent..."
+msgstr "Տեղափոխել վերին ցանկ..."
+
+msgid "Submenu Name"
+msgstr "Ենթացանկի անունը"
+
+msgid "Select the Target Parent Node"
+msgstr "Ընտրեք նպատակային ծնող ճյուղը"
+
+msgid "Protected"
+msgstr "Պաշտպանված է"
+
+msgid "Invalid node."
+msgstr "Անվավեր ճյուղ։"
+
+msgid ""
+"This area contains a shared node whose other instances are outside it.\n"
+"Move them in or out before protecting the area."
+msgstr ""
+
+msgid "Failed to read the content of the area."
+msgstr "Հնարավոր չեղավ կարդալ տիրույթի պարունակությունը։"
+
+msgid "Failed to encrypt the content of the area."
+msgstr "Հնարավոր չեղավ գաղտնագրել տիրույթի պարունակությունը։"
+
+msgid "Failed to derive the encryption key."
+msgstr "Հնարավոր չեղավ ստեղծել գաղտնագրման բանալին։"
+
+msgid "The area is not unlocked."
+msgstr "Տիրույթն ապակողպված չէ։"
+
+msgid "Wrong Password"
+msgstr "Սխալ գաղտնաբառ"
+
+msgid "Failed to restore the content of the area."
+msgstr "Հնարավոր չեղավ վերականգնել տիրույթի պարունակությունը։"
+
+msgid "Created:"
+msgstr ""
+
+msgid "Modified:"
+msgstr ""
+
+msgid "Pixels"
+msgstr "Պիքսելներ"
+
+msgid "Percentage"
+msgstr "Տոկոս"
+
+msgid "Lock aspect ratio"
+msgstr "Պահպանել համամասնությունը"
+
+msgid "OCR"
+msgstr "OCR"
+
+msgid "Scanned"
+msgstr "Սկանավորված է"
+
+msgid "Not scanned"
+msgstr "Սկանավորված չէ"
+
+msgid "Show OCR Text"
+msgstr "Ցուցադրել OCR տեքստը"
+
+msgid "Rescan OCR"
+msgstr "Կրկնել OCR-ը"
+
+msgid "Queue full, try later"
+msgstr ""
+
+msgid "Scanning..."
+msgstr "Սկանավորում..."
+
+msgid "Follow Preferences"
+msgstr ""
+
+msgid "Fit Content"
+msgstr ""
+
+msgid "Fixed"
+msgstr ""
+
+msgid "Color"
+msgstr "Գույն"
+
+msgid "Background"
+msgstr "Ֆոն"
+
+msgid "Corner Radius"
+msgstr "Անկյունների շառավիղ"
+
+msgid "Show Canvas Border When Inactive"
+msgstr "Ցուցադրել կտավի եզրագիծը, երբ այն ակտիվ չէ"
+
+msgid "Appearance"
+msgstr "Տեսք"
+
+msgid "Min Width"
+msgstr "Նվազագույն լայնք"
+
+msgid "Min Height"
+msgstr "Նվազագույն բարձրություն"
+
+msgid "Rich Table (supports bold, italic, images, etc.)"
+msgstr ""
+
+msgid "Border Width"
+msgstr "Եզրագծի հաստությունը"
+
+msgid "Border Color"
+msgstr "Եզրագծի գույնը"
+
+msgid "Background Color"
+msgstr "Ֆոնի գույնը"
+
+msgid "Border"
+msgstr "Եզրագիծ"
+
+msgid "Apply to:"
+msgstr "Կիրառել՝"
+
+msgid "Cell"
+msgstr "Վանդակ"
+
+msgid "Row"
+msgstr "Տող"
+
+msgid "Column"
+msgstr "Սյունակ"
+
+msgid "Column Width"
+msgstr "Սյունակի լայնությունը"
+
+msgid "Row Height"
+msgstr "Տողի բարձրությունը"
+
+msgid "Text Alignment"
+msgstr "Տեքստի հավասարեցում"
+
+msgid "Horizontal:"
+msgstr "Հորիզոնական՝"
+
+msgid "Left"
+msgstr "Ձախ"
+
+msgid "Center"
+msgstr "Կենտրոն"
+
+msgid "Vertical:"
+msgstr "Ուղղահայաց՝"
+
+msgid "Top"
+msgstr "Վերև"
+
+msgid "Middle"
+msgstr "Մեջտեղ"
+
+msgid "Bottom"
+msgstr "Ներքև"
+
+msgid "Text Reflow"
+msgstr "Տեքստի տողադարձ"
+
+msgid "Wrap text"
+msgstr "Տողադարձել տեքստը"
+
+#, c-format
+msgid ""
+"You are loading a legacy document format (%s).\n"
+"Use \"Save As\" to save it as a %s file to correctly support all features of "
+"this version."
+msgstr ""
+"Դուք բացում եք հին ձևաչափի փաստաթուղթ (%s)։\n"
+"«Պահպանել որպես» հրամանով պահպանեք այն որպես %s նիշք, որպեսզի աշխատեն այս "
+"տարբերակի բոլոր հնարավորությունները։"
+
+msgid "Strikethrough"
+msgstr "Վրագծված"
+
+msgid "Hide from AI Agents"
+msgstr "Թաքցնել ԱԲ գործակալներից"
+
+msgid "Wrap Lines"
+msgstr "Տողադարձել տողերը"
+
+msgid "Password Protected (unlocked)"
+msgstr "Պաշտպանված է գաղտնաբառով (ապակողպված)"
+
+msgid "Password Protected (locked)"
+msgstr "Պաշտպանված է գաղտնաբառով (կողպված)"
+
+#, c-format
+msgid "Inside the protected area '%s'"
+msgstr "'%s' պաշտպանված տիրույթում"
+
+msgid "Total Size"
+msgstr "Ընդհանուր չափը"
+
+msgid "…"
+msgstr "…"
+
+msgid "Images"
+msgstr "Պատկերներ"
+
+msgid "OCR Scanned"
+msgstr "Կարդացված է OCR-ով"
+
+msgid "Undo Multiple Actions"
+msgstr ""
+
+msgid "Redo Multiple Actions"
+msgstr ""
+
+msgid "No actions to undo"
+msgstr "Հետարկելու գործողություններ չկան"
+
+msgid "No actions to redo"
+msgstr "Կրկնելու գործողություններ չկան"
+
+#~ msgid "Who is the Parent?"
+#~ msgstr "Ո՞րն է ծնողը"
+
+#~ msgid "The Tree Root"
+#~ msgstr "Ծառարմատը"
+
+#~ msgid "The Selected Node"
+#~ msgstr "Ընտրված ճյուղը"
+
+#~ msgid "Default Width"
+#~ msgstr "Սկզբնադիր լայնք"
+
+#~ msgid "_Edit Image..."
+#~ msgstr "_Խմբագրել նկարը..."
+
+#~ msgid "Edit the Selected Image"
+#~ msgstr "Ընտրված նկարը խմբագրել"
+
+#~ msgid "Use Line Wrapping"
+#~ msgstr "Գործածել տողանցում"
+
 #~ msgid "Format _Latest"
 #~ msgstr "Գործածել վերջին _ձևաչափումը"
 
@@ -3285,9 +4127,6 @@ msgstr "Վերականգնե՞լ սկզբնադիր տարբերակը։"
 
 #~ msgid "_List"
 #~ msgstr "_Ցանկ"
-
-#~ msgid "_Row"
-#~ msgstr "_Տող"
 
 #~ msgid "_Print"
 #~ msgstr "_Տպել"
@@ -3420,9 +4259,6 @@ msgstr "Վերականգնե՞լ սկզբնադիր տարբերակը։"
 
 #~ msgid "Not Any H1, H2 or H3 Formatting Found"
 #~ msgstr "H1, H2 կամ H3 ձևաչափում չի գտնվել"
-
-#~ msgid "Min Width"
-#~ msgstr "Նվազագույն լայնք"
 
 #~ msgid "Max Width"
 #~ msgstr "Առավելագույն լայնք"

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cherrytree 0.26\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-27 22:52+0100\n"
 "PO-Revision-Date: 2026-05-12 10:32+0800\n"
 "Last-Translator: Emer Chen <ldsemerchen@gmail.com>\n"
 "Language-Team: Chinese (traditional)\n"
@@ -152,20 +152,11 @@ msgstr "您使用的是最新版本."
 msgid "You Are Using a Development Version."
 msgstr "您正在使用開發版本."
 
-msgid "Who is the Parent?"
-msgstr "哪個是父節點？"
-
 msgid "Cancel"
 msgstr "取消"
 
 msgid "OK"
 msgstr "確定"
-
-msgid "The Tree Root"
-msgstr "樹根"
-
-msgid "The Selected Node"
-msgstr "已選擇的節點"
 
 msgid "Rename"
 msgstr "重命名"
@@ -721,9 +712,6 @@ msgstr "列"
 
 msgid "Columns"
 msgstr "欄"
-
-msgid "Default Width"
-msgstr "預設寬度"
 
 msgid "Table Size"
 msgstr "表格尺寸"
@@ -2566,12 +2554,6 @@ msgstr "圖片另存為 PNG(_S)..."
 msgid "Save the Selected Image as a PNG file"
 msgstr "將選中圖片另存為 PNG 檔案"
 
-msgid "_Edit Image..."
-msgstr "編輯圖片(_E)..."
-
-msgid "Edit the Selected Image"
-msgstr "編輯選中圖片"
-
 msgid "C_ut Image"
 msgstr "剪切圖片(_U)"
 
@@ -2970,9 +2952,6 @@ msgstr "TAB 寬度"
 msgid "Insert Spaces Instead of Tabs"
 msgstr "用空格代替 Tab"
 
-msgid "Use Line Wrapping"
-msgstr "啟用換行顯示"
-
 msgid "Line Wrapping Indentation"
 msgstr "換行縮排"
 
@@ -3180,6 +3159,864 @@ msgstr "Leo 檔案"
 msgid "Are you sure to Reset to Default?"
 msgstr "您確定要重設為預設值嗎？"
 
+msgid "A Fork of CherryTree"
+msgstr ""
+
+msgid "This format cannot store password protected areas. Unlock them first."
+msgstr ""
+
+#, c-format
+msgid "AI agent deletions allowed until %s"
+msgstr "允許 AI 代理程式刪除，直到 %s"
+
+msgid "Password _Protection"
+msgstr "密碼保護(_P)"
+
+msgid "Co_lumn"
+msgstr "欄(_L)"
+
+msgid "_Row"
+msgstr "行(_R)"
+
+msgid "New _Drawing Canvas"
+msgstr "新增繪圖畫布(_D)"
+
+msgid "Create a New Drawing Canvas"
+msgstr "建立新的繪圖畫布"
+
+msgid "Canvas _Editing Mode"
+msgstr "畫布編輯模式(_E)"
+
+msgid "Toggle Canvas Editing Mode On/Off"
+msgstr "開啟/關閉畫布編輯模式"
+
+msgid "Insert _Emoji..."
+msgstr "插入表情符號(_E)..."
+
+msgid "Insert an Emoji"
+msgstr "插入表情符號"
+
+msgid "Insert Horizontal _Line"
+msgstr "插入水平線(_L)"
+
+msgid "Insert Horizontal Line"
+msgstr "插入水平線"
+
+msgid "Cu_t"
+msgstr "剪下(_T)"
+
+msgid "Cut"
+msgstr "剪下"
+
+msgid "_Copy"
+msgstr "複製(_C)"
+
+msgid "Copy"
+msgstr "複製"
+
+msgid "_Paste"
+msgstr "貼上(_P)"
+
+msgid "Cell Align H. _Left"
+msgstr "儲存格靠左對齊(_L)"
+
+msgid "Align Current Cell Content Horizontally Left"
+msgstr "將目前儲存格的內容靠左對齊"
+
+msgid "Cell Align H. _Center"
+msgstr "儲存格水平置中(_C)"
+
+msgid "Align Current Cell Content Horizontally Center"
+msgstr "將目前儲存格的內容水平置中"
+
+msgid "Cell Align H. _Right"
+msgstr "儲存格靠右對齊(_R)"
+
+msgid "Align Current Cell Content Horizontally Right"
+msgstr "將目前儲存格的內容靠右對齊"
+
+msgid "Allow/Deny _AI Agent Access"
+msgstr "允許/拒絕 AI 代理程式存取(_A)"
+
+msgid "Toggle Allow/Deny AI Agent (MCP) Access to the Open Document"
+msgstr "允許或拒絕 AI 代理程式（MCP）存取已開啟的文件"
+
+msgid "OCR All _Images"
+msgstr "辨識所有圖片的文字(_I)"
+
+msgid "Run OCR on All Images Without OCR Text"
+msgstr "對所有沒有 OCR 文字的圖片進行文字辨識"
+
+msgid "_Re-OCR All Images"
+msgstr "重新辨識所有圖片的文字(_R)"
+
+msgid "Re-run OCR on All Images"
+msgstr "對所有圖片重新進行文字辨識"
+
+msgid "_Password Protect Subtree..."
+msgstr "用密碼保護子樹(_P)..."
+
+msgid "Encrypt the Selected Node and its Subnodes with a Password"
+msgstr "用密碼加密選取的節點及其子節點"
+
+msgid "Chan_ge Subtree Password..."
+msgstr "變更子樹密碼(_G)..."
+
+msgid "Change the Password of the Selected Password Protected Area"
+msgstr "變更選取的受保護區域的密碼"
+
+msgid "Remo_ve Password Protection..."
+msgstr "移除密碼保護(_V)..."
+
+msgid "Remove the Password Protection from the Selected Area"
+msgstr "移除選取區域的密碼保護"
+
+msgid "_Lock Protected Areas"
+msgstr "鎖定受保護的區域(_L)"
+
+msgid "Lock Every Unlocked Password Protected Area Now"
+msgstr "立即鎖定所有已解除鎖定的受保護區域"
+
+msgid "Show/Hide _Timeline Panel"
+msgstr "顯示/隱藏時間軸(_T)"
+
+msgid "Toggle Show/Hide Timeline Panel"
+msgstr "顯示或隱藏時間軸面板"
+
+msgid "Image _Properties..."
+msgstr "圖片屬性(_P)..."
+
+msgid "_OCR This Image"
+msgstr "辨識此圖片的文字(_O)"
+
+msgid "Run OCR on This Image"
+msgstr "對此圖片進行文字辨識"
+
+msgid "Canvas"
+msgstr "畫布"
+
+msgid "Show Password"
+msgstr "顯示密碼"
+
+msgid "Copied"
+msgstr ""
+
+msgid "AI Agent"
+msgstr "AI 代理程式"
+
+msgid "Deny"
+msgstr "拒絕"
+
+msgid "Allow Deletions for 10 Minutes"
+msgstr "允許刪除 10 分鐘"
+
+msgid "Allow"
+msgstr "允許"
+
+#, c-format
+msgid "Enter Password for '%s'"
+msgstr "請輸入「%s」的密碼"
+
+#, c-format
+msgid "Password Protect '%s'"
+msgstr "用密碼保護「%s」"
+
+msgid "Repeat Password"
+msgstr "重複輸入密碼"
+
+msgid "This node and all its subnodes will be encrypted in the document."
+msgstr "此節點及其所有子節點將在文件中加密。"
+
+msgid "If you lose this password the content cannot be recovered."
+msgstr "如果遺失此密碼，內容將無法復原。"
+
+msgid "Menu Bar"
+msgstr "選單列"
+
+msgid "Context Menus"
+msgstr "快顯功能表"
+
+msgid "Timeline"
+msgstr "時間軸"
+
+msgid "Enable Node Size in Statusbar"
+msgstr ""
+
+msgid "Enable Subnodes Count in Statusbar"
+msgstr ""
+
+msgid "Show Node Name Header"
+msgstr ""
+
+msgid "Show Node Name in Header"
+msgstr ""
+
+msgid "Auto-Size Last Visited Node Buttons to Fit Name"
+msgstr ""
+
+msgid "Last Visited Nodes as History (Allow Duplicates)"
+msgstr ""
+
+msgid "Header Bar Full Window Width"
+msgstr ""
+
+msgid "Enable Timeline"
+msgstr "啟用時間軸"
+
+msgid "Retention (days of use)"
+msgstr "保留（使用天數）"
+
+msgid ""
+"Entries are kept for this many days that CherryTree is actually used, not "
+"calendar days. 0 = unlimited."
+msgstr ""
+
+msgid "Retention"
+msgstr "保留"
+
+msgid "Replay cycles"
+msgstr "重播循環次數"
+
+msgid ""
+"Number of times to cycle between before/after states when replaying a "
+"timeline entry."
+msgstr "重播時間軸項目時，在變更前與變更後的狀態之間切換的次數。"
+
+msgid "Highlight Color"
+msgstr "醒目顯示顏色"
+
+msgid "Color of the area highlighted while a timeline entry is replayed."
+msgstr ""
+
+msgid "Replay"
+msgstr "重播"
+
+msgid "Show Node Icons"
+msgstr "顯示節點圖示"
+
+msgid "Show Visited Nodes"
+msgstr "顯示造訪過的節點"
+
+msgid ""
+"Opening a node adds it to the timeline, so that the timeline lists the nodes "
+"visited as well as the ones changed."
+msgstr ""
+"開啟節點會將其加入時間軸，這樣時間軸既列出變更過的節點，也列出造訪過的節點。"
+
+msgid "Display"
+msgstr "顯示"
+
+msgid "Clear Timeline"
+msgstr "清除時間軸"
+
+msgid "Actions"
+msgstr "動作"
+
+msgid "Some Password Protected Areas are Locked."
+msgstr "部分受密碼保護的區域已鎖定。"
+
+msgid "Their content will be left out of the export:"
+msgstr "它們的內容不會被匯出："
+
+msgid "Continue anyway?"
+msgstr "仍要繼續嗎？"
+
+msgid "A password protected area cannot contain another one."
+msgstr "受密碼保護的區域不能包含另一個這樣的區域。"
+
+msgid "Move out of the Password Protected Area?"
+msgstr "要移出受密碼保護的區域嗎？"
+
+msgid "This node and its subnodes will no longer be encrypted."
+msgstr "此節點及其子節點將不再加密。"
+
+msgid "This Password Protected Area is Locked."
+msgstr "此受密碼保護的區域已鎖定。"
+
+msgid "Unlock it first, so that you can see what would be deleted."
+msgstr "請先解除鎖定，以便查看將要刪除的內容。"
+
+#, c-format
+msgid "Node '%s' not found"
+msgstr "找不到節點「%s」"
+
+msgid "This format cannot store password protected areas."
+msgstr ""
+
+msgid "Unlock these areas first, or save as a SQLite document:"
+msgstr ""
+
+msgid "Save the Protected Content Unencrypted?"
+msgstr ""
+
+msgid ""
+"This format cannot store password protected areas. The content of every "
+"protected area will be written to the new document unencrypted, and the "
+"protection will not carry over."
+msgstr ""
+
+msgid "This node is already password protected."
+msgstr "此節點已受密碼保護。"
+
+msgid "This node is already inside a password protected area."
+msgstr "此節點已在受密碼保護的區域內。"
+
+msgid "Password protected areas require the SQLite document format."
+msgstr ""
+
+msgid "This node is not password protected."
+msgstr "此節點未受密碼保護。"
+
+msgid "Remove the Password Protection?"
+msgstr "要移除密碼保護嗎？"
+
+msgid "This document has no password protected areas."
+msgstr "此文件沒有受密碼保護的區域。"
+
+msgid "Drawing Canvases"
+msgstr "繪圖畫布"
+
+msgid "Text in Images"
+msgstr "圖片中的文字"
+
+msgid ""
+"At least one password protected area was skipped because it is locked.\n"
+"Unlock it and search again to include its content."
+msgstr ""
+"至少有一個受密碼保護的區域因已鎖定而被略過。\n"
+"請解除鎖定後重新搜尋，以包含其內容。"
+
+msgid "Inserting a Table inside a Rich Table Cell is not supported."
+msgstr "不支援在格式化表格的儲存格中插入表格。"
+
+msgid "Inserting a CodeBox inside a Rich Table Cell is not supported."
+msgstr ""
+
+msgid ""
+"Inserting a Table of Contents inside a Rich Table Cell is not supported."
+msgstr "不支援在格式化表格的儲存格中插入目錄。"
+
+msgid "Select"
+msgstr "選取"
+
+msgid "Pencil"
+msgstr "鉛筆"
+
+msgid "Shape"
+msgstr "形狀"
+
+msgid "Rotate"
+msgstr "旋轉"
+
+msgid "Polyline"
+msgstr "折線"
+
+msgid "Bezier Curve"
+msgstr "貝茲曲線"
+
+msgid "Rectangle"
+msgstr "矩形"
+
+msgid "Rounded Rectangle"
+msgstr "圓角矩形"
+
+msgid "Ellipse"
+msgstr "橢圓"
+
+msgid "Triangle"
+msgstr "三角形"
+
+msgid "Diamond"
+msgstr "菱形"
+
+msgid "Arrow"
+msgstr "箭頭"
+
+msgid "Double Arrow"
+msgstr "雙向箭頭"
+
+msgid "Shape (Rectangle)"
+msgstr "形狀 (矩形)"
+
+msgid "Shape (Rounded Rectangle)"
+msgstr "形狀 (圓角矩形)"
+
+msgid "Shape (Ellipse)"
+msgstr "形狀 (橢圓)"
+
+msgid "Shape (Triangle)"
+msgstr "形狀 (三角形)"
+
+msgid "Shape (Diamond)"
+msgstr "形狀 (菱形)"
+
+msgid "Shape (Arrow)"
+msgstr "形狀 (箭頭)"
+
+msgid "Shape (Double Arrow)"
+msgstr "形狀 (雙向箭頭)"
+
+msgid "Line Width"
+msgstr "線條粗細"
+
+msgid "Arrow Heads"
+msgstr "箭頭樣式"
+
+msgid "None"
+msgstr "無"
+
+msgid "End (Solid)"
+msgstr "終點 (實心)"
+
+msgid "End (Open)"
+msgstr "終點 (開放)"
+
+msgid "Start (Solid)"
+msgstr "起點 (實心)"
+
+msgid "Start (Open)"
+msgstr "起點 (開放)"
+
+msgid "Both (Solid)"
+msgstr "兩端 (實心)"
+
+msgid "Both (Open)"
+msgstr "兩端 (開放)"
+
+msgid "Line Style"
+msgstr "線條樣式"
+
+msgid "Choose Color"
+msgstr ""
+
+msgid "Stroke Color"
+msgstr "線條顏色"
+
+msgid "Fill Color"
+msgstr "填滿顏色"
+
+msgid "Opacity"
+msgstr "不透明度"
+
+msgid "Fill"
+msgstr "填滿"
+
+msgid "Fill shapes"
+msgstr "填滿形狀"
+
+msgid "Canvas Properties"
+msgstr "畫布屬性"
+
+msgid "Delete Drawing Canvas"
+msgstr "刪除繪圖畫布"
+
+msgid "Are you sure you want to delete this drawing canvas?"
+msgstr "確定要刪除此繪圖畫布嗎？"
+
+msgid "Insert Text"
+msgstr "插入文字"
+
+msgid "Text:"
+msgstr ""
+
+msgid "Font:"
+msgstr ""
+
+msgid "Cut Strokes"
+msgstr "剪下筆畫"
+
+msgid "Copy Strokes"
+msgstr "複製筆畫"
+
+msgid "Paste Strokes"
+msgstr "貼上筆畫"
+
+msgid "Delete Strokes"
+msgstr "刪除筆畫"
+
+msgid "Canvas Properties..."
+msgstr "畫布屬性..."
+
+msgid "Cut Drawing Canvas"
+msgstr "剪下繪圖畫布"
+
+msgid "Copy Drawing Canvas"
+msgstr "複製繪圖畫布"
+
+msgid "Paste Drawing Canvas"
+msgstr "貼上繪圖畫布"
+
+msgid "AI Agent Access Denied"
+msgstr "已拒絕 AI 代理程式存取"
+
+msgid "AI Agent Access Allowed"
+msgstr "已允許 AI 代理程式存取"
+
+msgid "AI agents can now read and change the open document."
+msgstr "AI 代理程式現在可以讀取和變更已開啟的文件。"
+
+msgid "To connect an agent, do this once:"
+msgstr "若要連接代理程式，請執行一次以下操作："
+
+msgid "<b>Claude Code</b>, in a terminal:"
+msgstr ""
+
+msgid "<b>Codex CLI</b>, in a terminal:"
+msgstr ""
+
+msgid "<b>Gemini CLI</b>, in ~/.gemini/settings.json under \"mcpServers\":"
+msgstr ""
+
+msgid ""
+"<b>GitHub Copilot</b>, in ~/.copilot/mcp-config.json under \"mcpServers\":"
+msgstr ""
+
+msgid ""
+"Deletions by an agent ask you first, and every change an agent makes can be "
+"undone with Undo."
+msgstr ""
+"代理程式在刪除之前會先詢問您，而且代理程式所做的每項變更都可以用「復原」來還"
+"原。"
+
+msgid "Table of Contents"
+msgstr "目錄"
+
+msgid ""
+"The Text in this Table cannot be Formatted.\n"
+"To Format it, select \"Rich Table\" in \"Edit Table Properties\"."
+msgstr ""
+
+msgid "The Text in a CodeBox cannot be Formatted."
+msgstr ""
+
+msgid "Node"
+msgstr "節點"
+
+msgid "Operation"
+msgstr "操作"
+
+msgid "Time"
+msgstr "時間"
+
+msgid "deleted"
+msgstr "已刪除"
+
+msgid "Visited"
+msgstr "已造訪"
+
+msgid "1 action"
+msgstr "1 個動作"
+
+#, c-format
+msgid "%s actions"
+msgstr "%s 個動作"
+
+msgid "Move to "
+msgstr ""
+
+msgid "Image"
+msgstr "圖片"
+
+msgid "LaTeX"
+msgstr "LaTeX"
+
+msgid "Anchor"
+msgstr "錨點"
+
+msgid "Embedded File"
+msgstr "嵌入檔案"
+
+msgid "Terminal"
+msgstr ""
+
+msgid "Link"
+msgstr "連結"
+
+msgid "Codebox"
+msgstr ""
+
+msgid "Table Cell"
+msgstr "表格儲存格"
+
+msgid "Context Menu:"
+msgstr "快顯功能表："
+
+msgid "Use Line Wrapping (CodeBoxes and Tables)"
+msgstr ""
+
+msgid "Lock Password Protected Areas After"
+msgstr "鎖定受密碼保護的區域前等待"
+
+msgid "Minutes of Inactivity"
+msgstr "分鐘無操作"
+
+msgid "Ask Before AI Agents Delete"
+msgstr "AI 代理程式刪除之前詢問"
+
+msgid "Edit"
+msgstr ""
+
+msgid "Insert"
+msgstr "插入"
+
+msgid "Search"
+msgstr "搜尋"
+
+msgid "Move Menu Up"
+msgstr "上移功能表"
+
+msgid "Move Menu Down"
+msgstr "下移功能表"
+
+msgid "Menu:"
+msgstr "功能表："
+
+msgid "end submenu"
+msgstr ""
+
+msgid "New Submenu..."
+msgstr "新增子功能表..."
+
+msgid "Move to Parent..."
+msgstr "移動到上層功能表..."
+
+msgid "Submenu Name"
+msgstr "子功能表名稱"
+
+msgid "Select the Target Parent Node"
+msgstr "選擇目標父節點"
+
+msgid "Protected"
+msgstr "受保護"
+
+msgid "Invalid node."
+msgstr "無效的節點。"
+
+msgid ""
+"This area contains a shared node whose other instances are outside it.\n"
+"Move them in or out before protecting the area."
+msgstr ""
+
+msgid "Failed to read the content of the area."
+msgstr "無法讀取該區域的內容。"
+
+msgid "Failed to encrypt the content of the area."
+msgstr "無法加密該區域的內容。"
+
+msgid "Failed to derive the encryption key."
+msgstr "無法產生加密金鑰。"
+
+msgid "The area is not unlocked."
+msgstr "該區域未解除鎖定。"
+
+msgid "Wrong Password"
+msgstr "密碼錯誤"
+
+msgid "Failed to restore the content of the area."
+msgstr "無法還原該區域的內容。"
+
+msgid "Created:"
+msgstr ""
+
+msgid "Modified:"
+msgstr ""
+
+msgid "Pixels"
+msgstr "像素"
+
+msgid "Percentage"
+msgstr "百分比"
+
+msgid "Lock aspect ratio"
+msgstr "鎖定長寬比"
+
+msgid "OCR"
+msgstr "OCR"
+
+msgid "Scanned"
+msgstr "已掃描"
+
+msgid "Not scanned"
+msgstr "未掃描"
+
+msgid "Show OCR Text"
+msgstr "顯示 OCR 文字"
+
+msgid "Rescan OCR"
+msgstr "重新辨識文字"
+
+msgid "Queue full, try later"
+msgstr ""
+
+msgid "Scanning..."
+msgstr "正在掃描..."
+
+msgid "Follow Preferences"
+msgstr ""
+
+msgid "Fit Content"
+msgstr ""
+
+msgid "Fixed"
+msgstr ""
+
+msgid "Color"
+msgstr "顏色"
+
+msgid "Background"
+msgstr "背景"
+
+msgid "Corner Radius"
+msgstr "圓角半徑"
+
+msgid "Show Canvas Border When Inactive"
+msgstr "畫布未使用時也顯示邊框"
+
+msgid "Appearance"
+msgstr "外觀"
+
+msgid "Min Width"
+msgstr "最小寬度"
+
+msgid "Min Height"
+msgstr "最小高度"
+
+msgid "Rich Table (supports bold, italic, images, etc.)"
+msgstr ""
+
+msgid "Border Width"
+msgstr "框線寬度"
+
+msgid "Border Color"
+msgstr "框線顏色"
+
+msgid "Background Color"
+msgstr "背景顏色"
+
+msgid "Border"
+msgstr "框線"
+
+msgid "Apply to:"
+msgstr "套用到:"
+
+msgid "Cell"
+msgstr "儲存格"
+
+msgid "Row"
+msgstr "列"
+
+msgid "Column"
+msgstr "欄"
+
+msgid "Column Width"
+msgstr "欄寬"
+
+msgid "Row Height"
+msgstr "列高"
+
+msgid "Text Alignment"
+msgstr "文字對齊"
+
+msgid "Horizontal:"
+msgstr "水平："
+
+msgid "Left"
+msgstr "左"
+
+msgid "Center"
+msgstr "置中"
+
+msgid "Vertical:"
+msgstr "垂直："
+
+msgid "Top"
+msgstr "頂端"
+
+msgid "Middle"
+msgstr "中間"
+
+msgid "Bottom"
+msgstr "底端"
+
+msgid "Text Reflow"
+msgstr "文字換行"
+
+msgid "Wrap text"
+msgstr "文字換行"
+
+#, c-format
+msgid ""
+"You are loading a legacy document format (%s).\n"
+"Use \"Save As\" to save it as a %s file to correctly support all features of "
+"this version."
+msgstr ""
+"您正在開啟舊格式的文件（%s）。\n"
+"請使用「另存為」將其儲存為 %s 檔案，以便正常使用此版本的所有功能。"
+
+msgid "Strikethrough"
+msgstr "刪除線"
+
+msgid "Hide from AI Agents"
+msgstr "對 AI 代理程式隱藏"
+
+msgid "Wrap Lines"
+msgstr "自動換行"
+
+msgid "Password Protected (unlocked)"
+msgstr "受密碼保護（已解除鎖定）"
+
+msgid "Password Protected (locked)"
+msgstr "受密碼保護（已鎖定）"
+
+#, c-format
+msgid "Inside the protected area '%s'"
+msgstr "在受保護的區域「%s」內"
+
+msgid "Total Size"
+msgstr "總大小"
+
+msgid "…"
+msgstr "…"
+
+msgid "Images"
+msgstr "圖片"
+
+msgid "OCR Scanned"
+msgstr "已辨識文字"
+
+msgid "Undo Multiple Actions"
+msgstr ""
+
+msgid "Redo Multiple Actions"
+msgstr ""
+
+msgid "No actions to undo"
+msgstr "沒有可復原的動作"
+
+msgid "No actions to redo"
+msgstr "沒有可重做的動作"
+
+#~ msgid "Who is the Parent?"
+#~ msgstr "哪個是父節點？"
+
+#~ msgid "The Tree Root"
+#~ msgstr "樹根"
+
+#~ msgid "The Selected Node"
+#~ msgstr "已選擇的節點"
+
+#~ msgid "Default Width"
+#~ msgstr "預設寬度"
+
+#~ msgid "_Edit Image..."
+#~ msgstr "編輯圖片(_E)..."
+
+#~ msgid "Edit the Selected Image"
+#~ msgstr "編輯選中圖片"
+
+#~ msgid "Use Line Wrapping"
+#~ msgstr "啟用換行顯示"
+
 #~ msgid "Format _Latest"
 #~ msgstr "最後格式(_L)"
 
@@ -3249,9 +4086,6 @@ msgstr "您確定要重設為預設值嗎？"
 
 #~ msgid "_List"
 #~ msgstr "列表(_L)"
-
-#~ msgid "_Row"
-#~ msgstr "行(_R)"
 
 #~ msgid "_Print"
 #~ msgstr "列印(_P)"

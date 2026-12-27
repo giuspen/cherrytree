@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-27 22:52+0100\n"
 "PO-Revision-Date: 2024-03-02 22:35+0300\n"
 "Last-Translator: mil0d1med <milodi500@gmail.com>\n"
 "Language-Team: Arabic\n"
@@ -158,20 +158,11 @@ msgstr "لديك بالفعل أحدث نسخة من البرنامج."
 msgid "You Are Using a Development Version."
 msgstr "أنت تستخدم إصدار قيد التطوير من الرنامج."
 
-msgid "Who is the Parent?"
-msgstr "من هي الشجرة الأم؟"
-
 msgid "Cancel"
 msgstr "إلغاء"
 
 msgid "OK"
 msgstr "حسنًا"
-
-msgid "The Tree Root"
-msgstr "الشجرة الجذر"
-
-msgid "The Selected Node"
-msgstr "الفرع المحدد"
 
 msgid "Rename"
 msgstr "إعادة التسمية"
@@ -725,9 +716,6 @@ msgstr "صفوف"
 
 msgid "Columns"
 msgstr "الأعمدة"
-
-msgid "Default Width"
-msgstr "Default Width"
 
 msgid "Table Size"
 msgstr "حجم الجدول"
@@ -2570,12 +2558,6 @@ msgstr "_حفظ بصيغة PNG..."
 msgid "Save the Selected Image as a PNG file"
 msgstr "حفظ الصورة المحددة بصيغة PNG"
 
-msgid "_Edit Image..."
-msgstr "_تعديل الصورة..."
-
-msgid "Edit the Selected Image"
-msgstr "تعديل الصورة المحددة"
-
 msgid "C_ut Image"
 msgstr "ق_ص الصورة"
 
@@ -2974,9 +2956,6 @@ msgstr "علامة تبويب"
 msgid "Insert Spaces Instead of Tabs"
 msgstr "إدراج مساحة بدل علامات التبويب"
 
-msgid "Use Line Wrapping"
-msgstr "استخدام التفاف الأسطر"
-
 msgid "Line Wrapping Indentation"
 msgstr "المسافة البادئة للالتفاف على الخط"
 
@@ -3185,6 +3164,867 @@ msgstr "مستند Leo"
 msgid "Are you sure to Reset to Default?"
 msgstr "هل أنت متأكد من رغبتك في العودة إلى الوضع الإفتراضي؟"
 
+msgid "A Fork of CherryTree"
+msgstr ""
+
+msgid "This format cannot store password protected areas. Unlock them first."
+msgstr ""
+
+#, c-format
+msgid "AI agent deletions allowed until %s"
+msgstr "يُسمح لوكلاء الذكاء الاصطناعي بالحذف حتى %s"
+
+msgid "Password _Protection"
+msgstr "الحماية بكلمة مرور"
+
+msgid "Co_lumn"
+msgstr "عمود"
+
+msgid "_Row"
+msgstr "_صف"
+
+msgid "New _Drawing Canvas"
+msgstr "لوحة رسم جديدة"
+
+msgid "Create a New Drawing Canvas"
+msgstr "إنشاء لوحة رسم جديدة"
+
+msgid "Canvas _Editing Mode"
+msgstr "وضع تحرير اللوحات"
+
+msgid "Toggle Canvas Editing Mode On/Off"
+msgstr "تشغيل/إيقاف وضع تحرير اللوحات"
+
+msgid "Insert _Emoji..."
+msgstr "إدراج رمز تعبيري..."
+
+msgid "Insert an Emoji"
+msgstr "إدراج رمز تعبيري"
+
+msgid "Insert Horizontal _Line"
+msgstr "إدراج خط أفقي"
+
+msgid "Insert Horizontal Line"
+msgstr "إدراج خط أفقي"
+
+msgid "Cu_t"
+msgstr "قص"
+
+msgid "Cut"
+msgstr "قص"
+
+msgid "_Copy"
+msgstr "نسخ"
+
+msgid "Copy"
+msgstr "نسخ"
+
+msgid "_Paste"
+msgstr "لصق"
+
+msgid "Cell Align H. _Left"
+msgstr "محاذاة الخلية إلى اليسار"
+
+msgid "Align Current Cell Content Horizontally Left"
+msgstr "محاذاة محتوى الخلية الحالية إلى اليسار"
+
+msgid "Cell Align H. _Center"
+msgstr "توسيط الخلية أفقيًا"
+
+msgid "Align Current Cell Content Horizontally Center"
+msgstr "توسيط محتوى الخلية الحالية أفقيًا"
+
+msgid "Cell Align H. _Right"
+msgstr "محاذاة الخلية إلى اليمين"
+
+msgid "Align Current Cell Content Horizontally Right"
+msgstr "محاذاة محتوى الخلية الحالية إلى اليمين"
+
+msgid "Allow/Deny _AI Agent Access"
+msgstr "السماح/الرفض لوصول وكلاء الذكاء الاصطناعي"
+
+msgid "Toggle Allow/Deny AI Agent (MCP) Access to the Open Document"
+msgstr ""
+"السماح لوكلاء الذكاء الاصطناعي (MCP) بالوصول إلى المستند المفتوح أو رفضه"
+
+msgid "OCR All _Images"
+msgstr "OCR لكل الصور"
+
+msgid "Run OCR on All Images Without OCR Text"
+msgstr "قراءة كل الصور التي ليس لها نص OCR"
+
+msgid "_Re-OCR All Images"
+msgstr "إعادة OCR لكل الصور"
+
+msgid "Re-run OCR on All Images"
+msgstr "قراءة كل الصور من جديد بواسطة OCR"
+
+msgid "_Password Protect Subtree..."
+msgstr "حماية الشجرة الفرعية بكلمة مرور..."
+
+msgid "Encrypt the Selected Node and its Subnodes with a Password"
+msgstr "تشفير الفرع المحدد وأغصانه الفرعية بكلمة مرور"
+
+msgid "Chan_ge Subtree Password..."
+msgstr "تغيير كلمة مرور الشجرة الفرعية..."
+
+msgid "Change the Password of the Selected Password Protected Area"
+msgstr "تغيير كلمة مرور المنطقة المحمية المحددة"
+
+msgid "Remo_ve Password Protection..."
+msgstr "إزالة الحماية بكلمة المرور..."
+
+msgid "Remove the Password Protection from the Selected Area"
+msgstr "إزالة الحماية بكلمة المرور عن المنطقة المحددة"
+
+msgid "_Lock Protected Areas"
+msgstr "قفل المناطق المحمية"
+
+msgid "Lock Every Unlocked Password Protected Area Now"
+msgstr "قفل كل المناطق المحمية المفتوحة الآن"
+
+msgid "Show/Hide _Timeline Panel"
+msgstr "إظهار/إخفاء الجدول الزمني"
+
+msgid "Toggle Show/Hide Timeline Panel"
+msgstr "إظهار لوحة الجدول الزمني أو إخفاؤها"
+
+msgid "Image _Properties..."
+msgstr "خصائص الصورة..."
+
+msgid "_OCR This Image"
+msgstr "OCR لهذه الصورة"
+
+msgid "Run OCR on This Image"
+msgstr "قراءة نص هذه الصورة بواسطة OCR"
+
+msgid "Canvas"
+msgstr "لوحة"
+
+msgid "Show Password"
+msgstr "إظهار كلمة المرور"
+
+msgid "Copied"
+msgstr ""
+
+msgid "AI Agent"
+msgstr "وكيل ذكاء اصطناعي"
+
+msgid "Deny"
+msgstr "رفض"
+
+msgid "Allow Deletions for 10 Minutes"
+msgstr "السماح بالحذف لمدة 10 دقائق"
+
+msgid "Allow"
+msgstr "سماح"
+
+#, c-format
+msgid "Enter Password for '%s'"
+msgstr "أدخل كلمة مرور '%s'"
+
+#, c-format
+msgid "Password Protect '%s'"
+msgstr "حماية '%s' بكلمة مرور"
+
+msgid "Repeat Password"
+msgstr "كرر كلمة المرور"
+
+msgid "This node and all its subnodes will be encrypted in the document."
+msgstr "سيُشفَّر هذا الفرع وكل أغصانه الفرعية في المستند."
+
+msgid "If you lose this password the content cannot be recovered."
+msgstr "إذا فقدت كلمة المرور هذه فلن يمكن استرجاع المحتوى."
+
+msgid "Menu Bar"
+msgstr "شريط القوائم"
+
+msgid "Context Menus"
+msgstr "قوائم السياق"
+
+msgid "Timeline"
+msgstr "الجدول الزمني"
+
+msgid "Enable Node Size in Statusbar"
+msgstr ""
+
+msgid "Enable Subnodes Count in Statusbar"
+msgstr ""
+
+msgid "Show Node Name Header"
+msgstr ""
+
+msgid "Show Node Name in Header"
+msgstr ""
+
+msgid "Auto-Size Last Visited Node Buttons to Fit Name"
+msgstr ""
+
+msgid "Last Visited Nodes as History (Allow Duplicates)"
+msgstr ""
+
+msgid "Header Bar Full Window Width"
+msgstr ""
+
+msgid "Enable Timeline"
+msgstr "تفعيل الجدول الزمني"
+
+msgid "Retention (days of use)"
+msgstr "مدة الاحتفاظ (أيام الاستخدام)"
+
+msgid ""
+"Entries are kept for this many days that CherryTree is actually used, not "
+"calendar days. 0 = unlimited."
+msgstr ""
+
+msgid "Retention"
+msgstr "مدة الاحتفاظ"
+
+msgid "Replay cycles"
+msgstr "دورات إعادة العرض"
+
+msgid ""
+"Number of times to cycle between before/after states when replaying a "
+"timeline entry."
+msgstr ""
+"عدد مرات التبديل بين الحالة السابقة واللاحقة عند إعادة عرض أحد مدخلات الجدول "
+"الزمني."
+
+msgid "Highlight Color"
+msgstr "لون التمييز"
+
+msgid "Color of the area highlighted while a timeline entry is replayed."
+msgstr ""
+
+msgid "Replay"
+msgstr "إعادة العرض"
+
+msgid "Show Node Icons"
+msgstr "إظهار أيقونات الفروع"
+
+msgid "Show Visited Nodes"
+msgstr "إظهار الفروع التي زرتها"
+
+msgid ""
+"Opening a node adds it to the timeline, so that the timeline lists the nodes "
+"visited as well as the ones changed."
+msgstr ""
+"يُضاف الفرع إلى الجدول الزمني عند فتحه، فيعرض الجدول الفروع التي زرتها إلى "
+"جانب التي تغيرت."
+
+msgid "Display"
+msgstr "العرض"
+
+msgid "Clear Timeline"
+msgstr "مسح الجدول الزمني"
+
+msgid "Actions"
+msgstr "الإجراءات"
+
+msgid "Some Password Protected Areas are Locked."
+msgstr "بعض المناطق المحمية بكلمة مرور مقفلة."
+
+msgid "Their content will be left out of the export:"
+msgstr "لن يُصدَّر محتواها:"
+
+msgid "Continue anyway?"
+msgstr "هل تريد المتابعة على أي حال؟"
+
+msgid "A password protected area cannot contain another one."
+msgstr "لا يمكن لمنطقة محمية بكلمة مرور أن تحتوي على منطقة أخرى."
+
+msgid "Move out of the Password Protected Area?"
+msgstr "هل تريد النقل إلى خارج المنطقة المحمية بكلمة مرور؟"
+
+msgid "This node and its subnodes will no longer be encrypted."
+msgstr "لن يبقى هذا الفرع وأغصانه الفرعية مشفّرة."
+
+msgid "This Password Protected Area is Locked."
+msgstr "هذه المنطقة المحمية بكلمة مرور مقفلة."
+
+msgid "Unlock it first, so that you can see what would be deleted."
+msgstr "افتح قفلها أولًا لترى ما الذي سيُحذف."
+
+#, c-format
+msgid "Node '%s' not found"
+msgstr "لم يُعثر على الفرع '%s'"
+
+msgid "This format cannot store password protected areas."
+msgstr ""
+
+msgid "Unlock these areas first, or save as a SQLite document:"
+msgstr ""
+
+msgid "Save the Protected Content Unencrypted?"
+msgstr ""
+
+msgid ""
+"This format cannot store password protected areas. The content of every "
+"protected area will be written to the new document unencrypted, and the "
+"protection will not carry over."
+msgstr ""
+
+msgid "This node is already password protected."
+msgstr "هذا الفرع محمي بكلمة مرور بالفعل."
+
+msgid "This node is already inside a password protected area."
+msgstr "هذا الفرع موجود بالفعل داخل منطقة محمية بكلمة مرور."
+
+msgid "Password protected areas require the SQLite document format."
+msgstr ""
+
+msgid "This node is not password protected."
+msgstr "هذا الفرع غير محمي بكلمة مرور."
+
+msgid "Remove the Password Protection?"
+msgstr "هل تريد إزالة الحماية بكلمة المرور؟"
+
+msgid "This document has no password protected areas."
+msgstr "لا توجد في هذا المستند مناطق محمية بكلمة مرور."
+
+msgid "Drawing Canvases"
+msgstr "لوحات الرسم"
+
+msgid "Text in Images"
+msgstr "النص في الصور"
+
+msgid ""
+"At least one password protected area was skipped because it is locked.\n"
+"Unlock it and search again to include its content."
+msgstr ""
+"تُخطيت منطقة واحدة على الأقل محمية بكلمة مرور لأنها مقفلة.\n"
+"افتح قفلها وابحث مرة أخرى ليشمل البحث محتواها."
+
+msgid "Inserting a Table inside a Rich Table Cell is not supported."
+msgstr "لا يمكن إدراج جدول داخل خلية جدول منسّق."
+
+msgid "Inserting a CodeBox inside a Rich Table Cell is not supported."
+msgstr ""
+
+msgid ""
+"Inserting a Table of Contents inside a Rich Table Cell is not supported."
+msgstr "لا يمكن إدراج جدول محتويات داخل خلية جدول منسّق."
+
+msgid "Select"
+msgstr "اختيار"
+
+msgid "Pencil"
+msgstr "قلم"
+
+msgid "Shape"
+msgstr "شكل"
+
+msgid "Rotate"
+msgstr "تدوير"
+
+msgid "Polyline"
+msgstr "خط متكسر"
+
+msgid "Bezier Curve"
+msgstr "منحنى بيزيه"
+
+msgid "Rectangle"
+msgstr "مستطيل"
+
+msgid "Rounded Rectangle"
+msgstr "مستطيل مستدير الزوايا"
+
+msgid "Ellipse"
+msgstr "قطع ناقص"
+
+msgid "Triangle"
+msgstr "مثلث"
+
+msgid "Diamond"
+msgstr "معيّن"
+
+msgid "Arrow"
+msgstr "سهم"
+
+msgid "Double Arrow"
+msgstr "سهم مزدوج"
+
+msgid "Shape (Rectangle)"
+msgstr "شكل (مستطيل)"
+
+msgid "Shape (Rounded Rectangle)"
+msgstr "شكل (مستطيل مستدير الزوايا)"
+
+msgid "Shape (Ellipse)"
+msgstr "شكل (قطع ناقص)"
+
+msgid "Shape (Triangle)"
+msgstr "شكل (مثلث)"
+
+msgid "Shape (Diamond)"
+msgstr "شكل (معيّن)"
+
+msgid "Shape (Arrow)"
+msgstr "شكل (سهم)"
+
+msgid "Shape (Double Arrow)"
+msgstr "شكل (سهم مزدوج)"
+
+msgid "Line Width"
+msgstr "سُمك الخط"
+
+msgid "Arrow Heads"
+msgstr "رؤوس الأسهم"
+
+msgid "None"
+msgstr "بلا"
+
+msgid "End (Solid)"
+msgstr "النهاية (ممتلئ)"
+
+msgid "End (Open)"
+msgstr "النهاية (مفتوح)"
+
+msgid "Start (Solid)"
+msgstr "البداية (ممتلئ)"
+
+msgid "Start (Open)"
+msgstr "البداية (مفتوح)"
+
+msgid "Both (Solid)"
+msgstr "كلاهما (ممتلئ)"
+
+msgid "Both (Open)"
+msgstr "كلاهما (مفتوح)"
+
+msgid "Line Style"
+msgstr "نمط الخط"
+
+msgid "Choose Color"
+msgstr ""
+
+msgid "Stroke Color"
+msgstr "لون الخط"
+
+msgid "Fill Color"
+msgstr "لون التعبئة"
+
+msgid "Opacity"
+msgstr "العتامة"
+
+msgid "Fill"
+msgstr "تعبئة"
+
+msgid "Fill shapes"
+msgstr "تعبئة الأشكال"
+
+msgid "Canvas Properties"
+msgstr "خصائص اللوحة"
+
+msgid "Delete Drawing Canvas"
+msgstr "حذف لوحة الرسم"
+
+msgid "Are you sure you want to delete this drawing canvas?"
+msgstr "هل تريد بالتأكيد حذف لوحة الرسم هذه؟"
+
+msgid "Insert Text"
+msgstr "إدراج نص"
+
+msgid "Text:"
+msgstr ""
+
+msgid "Font:"
+msgstr ""
+
+msgid "Cut Strokes"
+msgstr "قص الخطوط"
+
+msgid "Copy Strokes"
+msgstr "نسخ الخطوط"
+
+msgid "Paste Strokes"
+msgstr "لصق الخطوط"
+
+msgid "Delete Strokes"
+msgstr "حذف الخطوط"
+
+msgid "Canvas Properties..."
+msgstr "خصائص اللوحة..."
+
+msgid "Cut Drawing Canvas"
+msgstr "قص لوحة الرسم"
+
+msgid "Copy Drawing Canvas"
+msgstr "نسخ لوحة الرسم"
+
+msgid "Paste Drawing Canvas"
+msgstr "لصق لوحة الرسم"
+
+msgid "AI Agent Access Denied"
+msgstr "رُفض وصول وكلاء الذكاء الاصطناعي"
+
+msgid "AI Agent Access Allowed"
+msgstr "سُمح بوصول وكلاء الذكاء الاصطناعي"
+
+msgid "AI agents can now read and change the open document."
+msgstr "يمكن الآن لوكلاء الذكاء الاصطناعي قراءة المستند المفتوح وتغييره."
+
+msgid "To connect an agent, do this once:"
+msgstr "لتوصيل وكيل، افعل هذا مرة واحدة:"
+
+msgid "<b>Claude Code</b>, in a terminal:"
+msgstr ""
+
+msgid "<b>Codex CLI</b>, in a terminal:"
+msgstr ""
+
+msgid "<b>Gemini CLI</b>, in ~/.gemini/settings.json under \"mcpServers\":"
+msgstr ""
+
+msgid ""
+"<b>GitHub Copilot</b>, in ~/.copilot/mcp-config.json under \"mcpServers\":"
+msgstr ""
+
+msgid ""
+"Deletions by an agent ask you first, and every change an agent makes can be "
+"undone with Undo."
+msgstr ""
+"يسألك الوكيل قبل الحذف، ويمكن التراجع عن كل تغيير يجريه الوكيل بأمر التراجع."
+
+msgid "Table of Contents"
+msgstr "جدول المحتويات"
+
+msgid ""
+"The Text in this Table cannot be Formatted.\n"
+"To Format it, select \"Rich Table\" in \"Edit Table Properties\"."
+msgstr ""
+
+msgid "The Text in a CodeBox cannot be Formatted."
+msgstr ""
+
+msgid "Node"
+msgstr "فرع"
+
+msgid "Operation"
+msgstr "العملية"
+
+msgid "Time"
+msgstr "الوقت"
+
+msgid "deleted"
+msgstr "محذوف"
+
+msgid "Visited"
+msgstr "تمت زيارته"
+
+msgid "1 action"
+msgstr "إجراء واحد"
+
+#, c-format
+msgid "%s actions"
+msgstr "%s إجراءات"
+
+msgid "Move to "
+msgstr ""
+
+msgid "Image"
+msgstr "صورة"
+
+msgid "LaTeX"
+msgstr "LaTeX"
+
+msgid "Anchor"
+msgstr "مرساة"
+
+msgid "Embedded File"
+msgstr "ملف مضمّن"
+
+msgid "Terminal"
+msgstr ""
+
+msgid "Link"
+msgstr "رابط"
+
+msgid "Codebox"
+msgstr ""
+
+msgid "Table Cell"
+msgstr "خلية جدول"
+
+msgid "Context Menu:"
+msgstr "قائمة السياق:"
+
+msgid "Use Line Wrapping (CodeBoxes and Tables)"
+msgstr ""
+
+msgid "Lock Password Protected Areas After"
+msgstr "قفل المناطق المحمية بكلمة مرور بعد"
+
+msgid "Minutes of Inactivity"
+msgstr "دقائق من عدم النشاط"
+
+msgid "Ask Before AI Agents Delete"
+msgstr "السؤال قبل أن يحذف وكلاء الذكاء الاصطناعي"
+
+msgid "Edit"
+msgstr ""
+
+msgid "Insert"
+msgstr "إدراج"
+
+msgid "Search"
+msgstr "بحث"
+
+msgid "Move Menu Up"
+msgstr "نقل القائمة إلى الأعلى"
+
+msgid "Move Menu Down"
+msgstr "نقل القائمة إلى الأسفل"
+
+msgid "Menu:"
+msgstr "القائمة:"
+
+msgid "end submenu"
+msgstr ""
+
+msgid "New Submenu..."
+msgstr "قائمة فرعية جديدة..."
+
+msgid "Move to Parent..."
+msgstr "نقل إلى القائمة الأم..."
+
+msgid "Submenu Name"
+msgstr "اسم القائمة الفرعية"
+
+msgid "Select the Target Parent Node"
+msgstr "اختر الفرع الأب الهدف"
+
+msgid "Protected"
+msgstr "محمي"
+
+msgid "Invalid node."
+msgstr "فرع غير صالح."
+
+msgid ""
+"This area contains a shared node whose other instances are outside it.\n"
+"Move them in or out before protecting the area."
+msgstr ""
+
+msgid "Failed to read the content of the area."
+msgstr "تعذرت قراءة محتوى المنطقة."
+
+msgid "Failed to encrypt the content of the area."
+msgstr "تعذر تشفير محتوى المنطقة."
+
+msgid "Failed to derive the encryption key."
+msgstr "تعذر إنشاء مفتاح التشفير."
+
+msgid "The area is not unlocked."
+msgstr "لم يُفتح قفل المنطقة."
+
+msgid "Wrong Password"
+msgstr "كلمة مرور خاطئة"
+
+msgid "Failed to restore the content of the area."
+msgstr "تعذرت استعادة محتوى المنطقة."
+
+msgid "Created:"
+msgstr ""
+
+msgid "Modified:"
+msgstr ""
+
+msgid "Pixels"
+msgstr "بكسل"
+
+msgid "Percentage"
+msgstr "نسبة مئوية"
+
+msgid "Lock aspect ratio"
+msgstr "الحفاظ على التناسب"
+
+msgid "OCR"
+msgstr "OCR"
+
+msgid "Scanned"
+msgstr "تم المسح"
+
+msgid "Not scanned"
+msgstr "لم يُمسح"
+
+msgid "Show OCR Text"
+msgstr "إظهار نص OCR"
+
+msgid "Rescan OCR"
+msgstr "إعادة OCR"
+
+msgid "Queue full, try later"
+msgstr ""
+
+msgid "Scanning..."
+msgstr "جارٍ المسح..."
+
+msgid "Follow Preferences"
+msgstr ""
+
+msgid "Fit Content"
+msgstr ""
+
+msgid "Fixed"
+msgstr ""
+
+msgid "Color"
+msgstr "اللون"
+
+msgid "Background"
+msgstr "الخلفية"
+
+msgid "Corner Radius"
+msgstr "نصف قطر الزوايا"
+
+msgid "Show Canvas Border When Inactive"
+msgstr "إظهار حد اللوحة عندما تكون غير نشطة"
+
+msgid "Appearance"
+msgstr "المظهر"
+
+msgid "Min Width"
+msgstr "أدنى عرض"
+
+msgid "Min Height"
+msgstr "أدنى ارتفاع"
+
+msgid "Rich Table (supports bold, italic, images, etc.)"
+msgstr ""
+
+msgid "Border Width"
+msgstr "عرض الحدود"
+
+msgid "Border Color"
+msgstr "لون الحدود"
+
+msgid "Background Color"
+msgstr "لون الخلفية"
+
+msgid "Border"
+msgstr "الحدود"
+
+msgid "Apply to:"
+msgstr "تطبيق على:"
+
+msgid "Cell"
+msgstr "خلية"
+
+msgid "Row"
+msgstr "صف"
+
+msgid "Column"
+msgstr "عمود"
+
+msgid "Column Width"
+msgstr "عرض العمود"
+
+msgid "Row Height"
+msgstr "ارتفاع الصف"
+
+msgid "Text Alignment"
+msgstr "محاذاة النص"
+
+msgid "Horizontal:"
+msgstr "أفقي:"
+
+msgid "Left"
+msgstr "يسار"
+
+msgid "Center"
+msgstr "وسط"
+
+msgid "Vertical:"
+msgstr "رأسي:"
+
+msgid "Top"
+msgstr "أعلى"
+
+msgid "Middle"
+msgstr "وسط"
+
+msgid "Bottom"
+msgstr "أسفل"
+
+msgid "Text Reflow"
+msgstr "التفاف النص"
+
+msgid "Wrap text"
+msgstr "التفاف النص"
+
+#, c-format
+msgid ""
+"You are loading a legacy document format (%s).\n"
+"Use \"Save As\" to save it as a %s file to correctly support all features of "
+"this version."
+msgstr ""
+"أنت تفتح مستندًا بصيغة قديمة (%s).\n"
+"استخدم \"حفظ بصيغة\" لحفظه كملف %s حتى تعمل كل ميزات هذا الإصدار."
+
+msgid "Strikethrough"
+msgstr "يتوسطه خط"
+
+msgid "Hide from AI Agents"
+msgstr "إخفاء عن وكلاء الذكاء الاصطناعي"
+
+msgid "Wrap Lines"
+msgstr "التفاف الأسطر"
+
+msgid "Password Protected (unlocked)"
+msgstr "محمي بكلمة مرور (القفل مفتوح)"
+
+msgid "Password Protected (locked)"
+msgstr "محمي بكلمة مرور (مقفل)"
+
+#, c-format
+msgid "Inside the protected area '%s'"
+msgstr "داخل المنطقة المحمية '%s'"
+
+msgid "Total Size"
+msgstr "الحجم الكلي"
+
+msgid "…"
+msgstr "…"
+
+msgid "Images"
+msgstr "الصور"
+
+msgid "OCR Scanned"
+msgstr "قُرئت بواسطة OCR"
+
+msgid "Undo Multiple Actions"
+msgstr ""
+
+msgid "Redo Multiple Actions"
+msgstr ""
+
+msgid "No actions to undo"
+msgstr "لا توجد إجراءات للتراجع عنها"
+
+msgid "No actions to redo"
+msgstr "لا توجد إجراءات لإعادتها"
+
+#~ msgid "Who is the Parent?"
+#~ msgstr "من هي الشجرة الأم؟"
+
+#~ msgid "The Tree Root"
+#~ msgstr "الشجرة الجذر"
+
+#~ msgid "The Selected Node"
+#~ msgstr "الفرع المحدد"
+
+#~ msgid "Default Width"
+#~ msgstr "Default Width"
+
+#~ msgid "_Edit Image..."
+#~ msgstr "_تعديل الصورة..."
+
+#~ msgid "Edit the Selected Image"
+#~ msgstr "تعديل الصورة المحددة"
+
+#~ msgid "Use Line Wrapping"
+#~ msgstr "استخدام التفاف الأسطر"
+
 #~ msgid "Format _Latest"
 #~ msgstr "أخر _تنسيق"
 
@@ -3273,9 +4113,6 @@ msgstr "هل أنت متأكد من رغبتك في العودة إلى الوض
 
 #~ msgid "_List"
 #~ msgstr "_لائحة"
-
-#~ msgid "_Row"
-#~ msgstr "_صف"
 
 #~ msgid "_Print"
 #~ msgstr "_طباعة"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-27 22:52+0100\n"
 "PO-Revision-Date: 2024-09-22 09:09+0300\n"
 "Last-Translator: zygis <zygimantus@gmail.com>\n"
 "Language-Team: Lithuanian\n"
@@ -159,20 +159,11 @@ msgstr "Jūs naudojate naujausią versiją."
 msgid "You Are Using a Development Version."
 msgstr "Jūs naudojatės kuriamąją versija."
 
-msgid "Who is the Parent?"
-msgstr "Kas yra tėvas?"
-
 msgid "Cancel"
 msgstr "Atšaukti"
 
 msgid "OK"
 msgstr "Gerai"
-
-msgid "The Tree Root"
-msgstr "Medžio šaknis"
-
-msgid "The Selected Node"
-msgstr "Pasirinktas užrašas"
 
 msgid "Rename"
 msgstr "Pervadinti"
@@ -732,9 +723,6 @@ msgstr "Eilutės"
 
 msgid "Columns"
 msgstr "Stulpeliai"
-
-msgid "Default Width"
-msgstr "Numatytasis plotis"
 
 msgid "Table Size"
 msgstr "Lentelės dydis"
@@ -2597,12 +2585,6 @@ msgstr "Išsaugoti paveikslėlį kaip PNG..."
 msgid "Save the Selected Image as a PNG file"
 msgstr "Išsaugoti pasirinktą paveikslėlį kaip PNG failą"
 
-msgid "_Edit Image..."
-msgstr "Redaguoti paveikslėlį..."
-
-msgid "Edit the Selected Image"
-msgstr "Keisti pasirinktą paveikslėlį"
-
 msgid "C_ut Image"
 msgstr "Iškirpti paveikslėlį"
 
@@ -3002,9 +2984,6 @@ msgstr "Tabuliatoriaus plotis"
 msgid "Insert Spaces Instead of Tabs"
 msgstr "Įterpti tarpus vietoje tabuliatorių"
 
-msgid "Use Line Wrapping"
-msgstr "Naudoti linijų perkėlimą"
-
 msgid "Line Wrapping Indentation"
 msgstr "Linijų perkėlimo indentacija"
 
@@ -3218,6 +3197,868 @@ msgstr "Leo dokumentas"
 msgid "Are you sure to Reset to Default?"
 msgstr "Ar tikrai norite atkurti numatytuosius nustatymus?"
 
+msgid "A Fork of CherryTree"
+msgstr ""
+
+msgid "This format cannot store password protected areas. Unlock them first."
+msgstr ""
+
+#, c-format
+msgid "AI agent deletions allowed until %s"
+msgstr "DI agentams leidžiama trinti iki %s"
+
+msgid "Password _Protection"
+msgstr "_Apsauga slaptažodžiu"
+
+msgid "Co_lumn"
+msgstr "_Stulpelis"
+
+msgid "_Row"
+msgstr "Eilutė"
+
+msgid "New _Drawing Canvas"
+msgstr "_Nauja piešimo drobė"
+
+msgid "Create a New Drawing Canvas"
+msgstr "Sukurti naują piešimo drobę"
+
+msgid "Canvas _Editing Mode"
+msgstr "_Drobių redagavimo režimas"
+
+msgid "Toggle Canvas Editing Mode On/Off"
+msgstr "Įjungti/išjungti drobių redagavimo režimą"
+
+msgid "Insert _Emoji..."
+msgstr "_Įterpti jaustuką..."
+
+msgid "Insert an Emoji"
+msgstr "Įterpti jaustuką"
+
+msgid "Insert Horizontal _Line"
+msgstr "Įterpti _horizontalią liniją"
+
+msgid "Insert Horizontal Line"
+msgstr "Įterpti horizontalią liniją"
+
+msgid "Cu_t"
+msgstr "_Iškirpti"
+
+msgid "Cut"
+msgstr "Iškirpti"
+
+msgid "_Copy"
+msgstr "_Kopijuoti"
+
+msgid "Copy"
+msgstr "Kopijuoti"
+
+msgid "_Paste"
+msgstr "_Įklijuoti"
+
+msgid "Cell Align H. _Left"
+msgstr "_Lygiuoti langelį kairėje"
+
+msgid "Align Current Cell Content Horizontally Left"
+msgstr "Lygiuoti dabartinio langelio turinį kairėje"
+
+msgid "Cell Align H. _Center"
+msgstr "_Centruoti langelį horizontaliai"
+
+msgid "Align Current Cell Content Horizontally Center"
+msgstr "Centruoti dabartinio langelio turinį horizontaliai"
+
+msgid "Cell Align H. _Right"
+msgstr "Lygiuoti langelį _dešinėje"
+
+msgid "Align Current Cell Content Horizontally Right"
+msgstr "Lygiuoti dabartinio langelio turinį dešinėje"
+
+msgid "Allow/Deny _AI Agent Access"
+msgstr "_Leisti/uždrausti DI agentų prieigą"
+
+msgid "Toggle Allow/Deny AI Agent (MCP) Access to the Open Document"
+msgstr "Leisti arba uždrausti DI agentams (MCP) prieigą prie atverto dokumento"
+
+msgid "OCR All _Images"
+msgstr "_Visų paveikslėlių OCR"
+
+msgid "Run OCR on All Images Without OCR Text"
+msgstr "Nuskaityti OCR visus paveikslėlius be OCR teksto"
+
+msgid "_Re-OCR All Images"
+msgstr "_Pakartoti visų paveikslėlių OCR"
+
+msgid "Re-run OCR on All Images"
+msgstr "Iš naujo nuskaityti OCR visus paveikslėlius"
+
+msgid "_Password Protect Subtree..."
+msgstr "_Apsaugoti šaką slaptažodžiu..."
+
+msgid "Encrypt the Selected Node and its Subnodes with a Password"
+msgstr "Užšifruoti slaptažodžiu pažymėtą užrašą ir jo antrinius užrašus"
+
+msgid "Chan_ge Subtree Password..."
+msgstr "_Pakeisti šakos slaptažodį..."
+
+msgid "Change the Password of the Selected Password Protected Area"
+msgstr "Pakeisti pažymėtos apsaugotos srities slaptažodį"
+
+msgid "Remo_ve Password Protection..."
+msgstr "Pašalinti apsaugą _slaptažodžiu..."
+
+msgid "Remove the Password Protection from the Selected Area"
+msgstr "Pašalinti apsaugą slaptažodžiu iš pažymėtos srities"
+
+msgid "_Lock Protected Areas"
+msgstr "_Užrakinti apsaugotas sritis"
+
+msgid "Lock Every Unlocked Password Protected Area Now"
+msgstr "Dabar užrakinti visas atrakintas apsaugotas sritis"
+
+msgid "Show/Hide _Timeline Panel"
+msgstr "_Rodyti/slėpti laiko juostą"
+
+msgid "Toggle Show/Hide Timeline Panel"
+msgstr "Rodyti arba slėpti laiko juostos skydelį"
+
+msgid "Image _Properties..."
+msgstr "_Paveikslėlio savybės..."
+
+msgid "_OCR This Image"
+msgstr "_Šio paveikslėlio OCR"
+
+msgid "Run OCR on This Image"
+msgstr "Nuskaityti OCR šio paveikslėlio tekstą"
+
+msgid "Canvas"
+msgstr "Drobė"
+
+msgid "Show Password"
+msgstr "Rodyti slaptažodį"
+
+msgid "Copied"
+msgstr ""
+
+msgid "AI Agent"
+msgstr "DI agentas"
+
+msgid "Deny"
+msgstr "Uždrausti"
+
+msgid "Allow Deletions for 10 Minutes"
+msgstr "Leisti trinti 10 minučių"
+
+msgid "Allow"
+msgstr "Leisti"
+
+#, c-format
+msgid "Enter Password for '%s'"
+msgstr "Įveskite '%s' slaptažodį"
+
+#, c-format
+msgid "Password Protect '%s'"
+msgstr "Apsaugoti '%s' slaptažodžiu"
+
+msgid "Repeat Password"
+msgstr "Pakartokite slaptažodį"
+
+msgid "This node and all its subnodes will be encrypted in the document."
+msgstr "Šis užrašas ir visi jo antriniai užrašai dokumente bus užšifruoti."
+
+msgid "If you lose this password the content cannot be recovered."
+msgstr "Jei prarasite šį slaptažodį, turinio atkurti nebus galima."
+
+msgid "Menu Bar"
+msgstr "Meniu juosta"
+
+msgid "Context Menus"
+msgstr "Kontekstiniai meniu"
+
+msgid "Timeline"
+msgstr "Laiko juosta"
+
+msgid "Enable Node Size in Statusbar"
+msgstr ""
+
+msgid "Enable Subnodes Count in Statusbar"
+msgstr ""
+
+msgid "Show Node Name Header"
+msgstr ""
+
+msgid "Show Node Name in Header"
+msgstr ""
+
+msgid "Auto-Size Last Visited Node Buttons to Fit Name"
+msgstr ""
+
+msgid "Last Visited Nodes as History (Allow Duplicates)"
+msgstr ""
+
+msgid "Header Bar Full Window Width"
+msgstr ""
+
+msgid "Enable Timeline"
+msgstr "Įjungti laiko juostą"
+
+msgid "Retention (days of use)"
+msgstr "Saugojimas (naudojimo dienos)"
+
+msgid ""
+"Entries are kept for this many days that CherryTree is actually used, not "
+"calendar days. 0 = unlimited."
+msgstr ""
+
+msgid "Retention"
+msgstr "Saugojimas"
+
+msgid "Replay cycles"
+msgstr "Atkūrimo ciklai"
+
+msgid ""
+"Number of times to cycle between before/after states when replaying a "
+"timeline entry."
+msgstr ""
+"Kiek kartų kaitaliojama būsena prieš ir po, kai atkuriamas laiko juostos "
+"įrašas."
+
+msgid "Highlight Color"
+msgstr "Paryškinimo spalva"
+
+msgid "Color of the area highlighted while a timeline entry is replayed."
+msgstr ""
+
+msgid "Replay"
+msgstr "Atkūrimas"
+
+msgid "Show Node Icons"
+msgstr "Rodyti užrašų piktogramas"
+
+msgid "Show Visited Nodes"
+msgstr "Rodyti aplankytus užrašus"
+
+msgid ""
+"Opening a node adds it to the timeline, so that the timeline lists the nodes "
+"visited as well as the ones changed."
+msgstr ""
+"Atvertas užrašas įtraukiamas į laiko juostą, todėl joje matyti ne tik "
+"pakeisti, bet ir aplankyti užrašai."
+
+msgid "Display"
+msgstr "Rodymas"
+
+msgid "Clear Timeline"
+msgstr "Išvalyti laiko juostą"
+
+msgid "Actions"
+msgstr "Veiksmai"
+
+msgid "Some Password Protected Areas are Locked."
+msgstr "Kai kurios slaptažodžiu apsaugotos sritys yra užrakintos."
+
+msgid "Their content will be left out of the export:"
+msgstr "Jų turinys nebus eksportuotas:"
+
+msgid "Continue anyway?"
+msgstr "Vis tiek tęsti?"
+
+msgid "A password protected area cannot contain another one."
+msgstr "Slaptažodžiu apsaugotoje srityje negali būti kitos."
+
+msgid "Move out of the Password Protected Area?"
+msgstr "Perkelti iš slaptažodžiu apsaugotos srities?"
+
+msgid "This node and its subnodes will no longer be encrypted."
+msgstr "Šis užrašas ir jo antriniai užrašai nebebus šifruojami."
+
+msgid "This Password Protected Area is Locked."
+msgstr "Ši slaptažodžiu apsaugota sritis yra užrakinta."
+
+msgid "Unlock it first, so that you can see what would be deleted."
+msgstr "Pirmiausia ją atrakinkite, kad matytumėte, kas būtų ištrinta."
+
+#, c-format
+msgid "Node '%s' not found"
+msgstr "Užrašas '%s' nerastas"
+
+msgid "This format cannot store password protected areas."
+msgstr ""
+
+msgid "Unlock these areas first, or save as a SQLite document:"
+msgstr ""
+
+msgid "Save the Protected Content Unencrypted?"
+msgstr ""
+
+msgid ""
+"This format cannot store password protected areas. The content of every "
+"protected area will be written to the new document unencrypted, and the "
+"protection will not carry over."
+msgstr ""
+
+msgid "This node is already password protected."
+msgstr "Šis užrašas jau apsaugotas slaptažodžiu."
+
+msgid "This node is already inside a password protected area."
+msgstr "Šis užrašas jau yra slaptažodžiu apsaugotoje srityje."
+
+msgid "Password protected areas require the SQLite document format."
+msgstr ""
+
+msgid "This node is not password protected."
+msgstr "Šis užrašas neapsaugotas slaptažodžiu."
+
+msgid "Remove the Password Protection?"
+msgstr "Pašalinti apsaugą slaptažodžiu?"
+
+msgid "This document has no password protected areas."
+msgstr "Šiame dokumente nėra slaptažodžiu apsaugotų sričių."
+
+msgid "Drawing Canvases"
+msgstr "Piešimo drobės"
+
+msgid "Text in Images"
+msgstr "Tekstas paveikslėliuose"
+
+msgid ""
+"At least one password protected area was skipped because it is locked.\n"
+"Unlock it and search again to include its content."
+msgstr ""
+"Bent viena slaptažodžiu apsaugota sritis praleista, nes ji užrakinta.\n"
+"Atrakinkite ją ir ieškokite dar kartą, kad būtų įtrauktas jos turinys."
+
+msgid "Inserting a Table inside a Rich Table Cell is not supported."
+msgstr "Lentelės negalima įterpti į raiškiosios lentelės langelį."
+
+msgid "Inserting a CodeBox inside a Rich Table Cell is not supported."
+msgstr ""
+
+msgid ""
+"Inserting a Table of Contents inside a Rich Table Cell is not supported."
+msgstr "Turinio negalima įterpti į raiškiosios lentelės langelį."
+
+msgid "Select"
+msgstr "Pasirinkti"
+
+msgid "Pencil"
+msgstr "Pieštukas"
+
+msgid "Shape"
+msgstr "Figūra"
+
+msgid "Rotate"
+msgstr "Pasukti"
+
+msgid "Polyline"
+msgstr "Laužtė"
+
+msgid "Bezier Curve"
+msgstr "Bézier kreivė"
+
+msgid "Rectangle"
+msgstr "Stačiakampis"
+
+msgid "Rounded Rectangle"
+msgstr "Suapvalintas stačiakampis"
+
+msgid "Ellipse"
+msgstr "Elipsė"
+
+msgid "Triangle"
+msgstr "Trikampis"
+
+msgid "Diamond"
+msgstr "Rombas"
+
+msgid "Arrow"
+msgstr "Rodyklė"
+
+msgid "Double Arrow"
+msgstr "Dviguba rodyklė"
+
+msgid "Shape (Rectangle)"
+msgstr "Figūra (Stačiakampis)"
+
+msgid "Shape (Rounded Rectangle)"
+msgstr "Figūra (Suapvalintas stačiakampis)"
+
+msgid "Shape (Ellipse)"
+msgstr "Figūra (Elipsė)"
+
+msgid "Shape (Triangle)"
+msgstr "Figūra (Trikampis)"
+
+msgid "Shape (Diamond)"
+msgstr "Figūra (Rombas)"
+
+msgid "Shape (Arrow)"
+msgstr "Figūra (Rodyklė)"
+
+msgid "Shape (Double Arrow)"
+msgstr "Figūra (Dviguba rodyklė)"
+
+msgid "Line Width"
+msgstr "Linijos storis"
+
+msgid "Arrow Heads"
+msgstr "Rodyklių galai"
+
+msgid "None"
+msgstr "Nėra"
+
+msgid "End (Solid)"
+msgstr "Pabaiga (užpildytas)"
+
+msgid "End (Open)"
+msgstr "Pabaiga (atviras)"
+
+msgid "Start (Solid)"
+msgstr "Pradžia (užpildytas)"
+
+msgid "Start (Open)"
+msgstr "Pradžia (atviras)"
+
+msgid "Both (Solid)"
+msgstr "Abu (užpildytas)"
+
+msgid "Both (Open)"
+msgstr "Abu (atviras)"
+
+msgid "Line Style"
+msgstr "Linijos stilius"
+
+msgid "Choose Color"
+msgstr ""
+
+msgid "Stroke Color"
+msgstr "Linijos spalva"
+
+msgid "Fill Color"
+msgstr "Užpildo spalva"
+
+msgid "Opacity"
+msgstr "Nepermatomumas"
+
+msgid "Fill"
+msgstr "Užpildas"
+
+msgid "Fill shapes"
+msgstr "Užpildyti figūras"
+
+msgid "Canvas Properties"
+msgstr "Drobės savybės"
+
+msgid "Delete Drawing Canvas"
+msgstr "Ištrinti piešimo drobę"
+
+msgid "Are you sure you want to delete this drawing canvas?"
+msgstr "Ar tikrai norite ištrinti šią piešimo drobę?"
+
+msgid "Insert Text"
+msgstr "Įterpti tekstą"
+
+msgid "Text:"
+msgstr ""
+
+msgid "Font:"
+msgstr ""
+
+msgid "Cut Strokes"
+msgstr "Iškirpti linijas"
+
+msgid "Copy Strokes"
+msgstr "Kopijuoti linijas"
+
+msgid "Paste Strokes"
+msgstr "Įklijuoti linijas"
+
+msgid "Delete Strokes"
+msgstr "Ištrinti linijas"
+
+msgid "Canvas Properties..."
+msgstr "Drobės savybės..."
+
+msgid "Cut Drawing Canvas"
+msgstr "Iškirpti piešimo drobę"
+
+msgid "Copy Drawing Canvas"
+msgstr "Kopijuoti piešimo drobę"
+
+msgid "Paste Drawing Canvas"
+msgstr "Įklijuoti piešimo drobę"
+
+msgid "AI Agent Access Denied"
+msgstr "DI agentų prieiga uždrausta"
+
+msgid "AI Agent Access Allowed"
+msgstr "DI agentų prieiga leidžiama"
+
+msgid "AI agents can now read and change the open document."
+msgstr "Dabar DI agentai gali skaityti ir keisti atvertą dokumentą."
+
+msgid "To connect an agent, do this once:"
+msgstr "Kad prijungtumėte agentą, vieną kartą atlikite tai:"
+
+msgid "<b>Claude Code</b>, in a terminal:"
+msgstr ""
+
+msgid "<b>Codex CLI</b>, in a terminal:"
+msgstr ""
+
+msgid "<b>Gemini CLI</b>, in ~/.gemini/settings.json under \"mcpServers\":"
+msgstr ""
+
+msgid ""
+"<b>GitHub Copilot</b>, in ~/.copilot/mcp-config.json under \"mcpServers\":"
+msgstr ""
+
+msgid ""
+"Deletions by an agent ask you first, and every change an agent makes can be "
+"undone with Undo."
+msgstr ""
+"Prieš ką nors ištrindamas agentas jūsų paklausia, o kiekvieną agento "
+"pakeitimą galima atšaukti komanda Atšaukti."
+
+msgid "Table of Contents"
+msgstr "Turinys"
+
+msgid ""
+"The Text in this Table cannot be Formatted.\n"
+"To Format it, select \"Rich Table\" in \"Edit Table Properties\"."
+msgstr ""
+
+msgid "The Text in a CodeBox cannot be Formatted."
+msgstr ""
+
+msgid "Node"
+msgstr "Užrašas"
+
+msgid "Operation"
+msgstr "Veiksmas"
+
+msgid "Time"
+msgstr "Laikas"
+
+msgid "deleted"
+msgstr "ištrinta"
+
+msgid "Visited"
+msgstr "Aplankyta"
+
+msgid "1 action"
+msgstr "1 veiksmas"
+
+#, c-format
+msgid "%s actions"
+msgstr "Veiksmai: %s"
+
+msgid "Move to "
+msgstr ""
+
+msgid "Image"
+msgstr "Paveikslėlis"
+
+msgid "LaTeX"
+msgstr "LaTeX"
+
+msgid "Anchor"
+msgstr "Inkaras"
+
+msgid "Embedded File"
+msgstr "Įterptas failas"
+
+msgid "Terminal"
+msgstr ""
+
+msgid "Link"
+msgstr "Nuoroda"
+
+msgid "Codebox"
+msgstr ""
+
+msgid "Table Cell"
+msgstr "Lentelės langelis"
+
+msgid "Context Menu:"
+msgstr "Kontekstinis meniu:"
+
+msgid "Use Line Wrapping (CodeBoxes and Tables)"
+msgstr ""
+
+msgid "Lock Password Protected Areas After"
+msgstr "Užrakinti slaptažodžiu apsaugotas sritis po"
+
+msgid "Minutes of Inactivity"
+msgstr "Neveiklumo minutės"
+
+msgid "Ask Before AI Agents Delete"
+msgstr "Klausti prieš DI agentams trinant"
+
+msgid "Edit"
+msgstr ""
+
+msgid "Insert"
+msgstr "Įterpti"
+
+msgid "Search"
+msgstr "Ieškoti"
+
+msgid "Move Menu Up"
+msgstr "Perkelti meniu aukštyn"
+
+msgid "Move Menu Down"
+msgstr "Perkelti meniu žemyn"
+
+msgid "Menu:"
+msgstr "Meniu:"
+
+msgid "end submenu"
+msgstr ""
+
+msgid "New Submenu..."
+msgstr "Naujas submeniu..."
+
+msgid "Move to Parent..."
+msgstr "Perkelti į aukštesnį meniu..."
+
+msgid "Submenu Name"
+msgstr "Submeniu pavadinimas"
+
+msgid "Select the Target Parent Node"
+msgstr "Pasirinkite paskirties tėvinį užrašą"
+
+msgid "Protected"
+msgstr "Apsaugota"
+
+msgid "Invalid node."
+msgstr "Netinkamas užrašas."
+
+msgid ""
+"This area contains a shared node whose other instances are outside it.\n"
+"Move them in or out before protecting the area."
+msgstr ""
+
+msgid "Failed to read the content of the area."
+msgstr "Nepavyko perskaityti srities turinio."
+
+msgid "Failed to encrypt the content of the area."
+msgstr "Nepavyko užšifruoti srities turinio."
+
+msgid "Failed to derive the encryption key."
+msgstr "Nepavyko sukurti šifravimo rakto."
+
+msgid "The area is not unlocked."
+msgstr "Sritis neatrakinta."
+
+msgid "Wrong Password"
+msgstr "Neteisingas slaptažodis"
+
+msgid "Failed to restore the content of the area."
+msgstr "Nepavyko atkurti srities turinio."
+
+msgid "Created:"
+msgstr ""
+
+msgid "Modified:"
+msgstr ""
+
+msgid "Pixels"
+msgstr "Pikseliai"
+
+msgid "Percentage"
+msgstr "Procentai"
+
+msgid "Lock aspect ratio"
+msgstr "Išlaikyti proporcijas"
+
+msgid "OCR"
+msgstr "OCR"
+
+msgid "Scanned"
+msgstr "Nuskaityta"
+
+msgid "Not scanned"
+msgstr "Nenuskaityta"
+
+msgid "Show OCR Text"
+msgstr "Rodyti OCR tekstą"
+
+msgid "Rescan OCR"
+msgstr "Pakartoti OCR"
+
+msgid "Queue full, try later"
+msgstr ""
+
+msgid "Scanning..."
+msgstr "Skenuojama..."
+
+msgid "Follow Preferences"
+msgstr ""
+
+msgid "Fit Content"
+msgstr ""
+
+msgid "Fixed"
+msgstr ""
+
+msgid "Color"
+msgstr "Spalva"
+
+msgid "Background"
+msgstr "Fonas"
+
+msgid "Corner Radius"
+msgstr "Kampų spindulys"
+
+msgid "Show Canvas Border When Inactive"
+msgstr "Rodyti drobės kraštą, kai ji neaktyvi"
+
+msgid "Appearance"
+msgstr "Išvaizda"
+
+msgid "Min Width"
+msgstr "Min plotis"
+
+msgid "Min Height"
+msgstr "Mažiausias aukštis"
+
+msgid "Rich Table (supports bold, italic, images, etc.)"
+msgstr ""
+
+msgid "Border Width"
+msgstr "Rėmelio plotis"
+
+msgid "Border Color"
+msgstr "Rėmelio spalva"
+
+msgid "Background Color"
+msgstr "Fono spalva"
+
+msgid "Border"
+msgstr "Rėmelis"
+
+msgid "Apply to:"
+msgstr "Taikyti:"
+
+msgid "Cell"
+msgstr "Langelis"
+
+msgid "Row"
+msgstr "Eilutė"
+
+msgid "Column"
+msgstr "Stulpelis"
+
+msgid "Column Width"
+msgstr "Stulpelio plotis"
+
+msgid "Row Height"
+msgstr "Eilutės aukštis"
+
+msgid "Text Alignment"
+msgstr "Teksto lygiavimas"
+
+msgid "Horizontal:"
+msgstr "Horizontaliai:"
+
+msgid "Left"
+msgstr "Kairėje"
+
+msgid "Center"
+msgstr "Centre"
+
+msgid "Vertical:"
+msgstr "Vertikaliai:"
+
+msgid "Top"
+msgstr "Viršuje"
+
+msgid "Middle"
+msgstr "Viduryje"
+
+msgid "Bottom"
+msgstr "Apačioje"
+
+msgid "Text Reflow"
+msgstr "Teksto laužymas"
+
+msgid "Wrap text"
+msgstr "Laužyti tekstą"
+
+#, c-format
+msgid ""
+"You are loading a legacy document format (%s).\n"
+"Use \"Save As\" to save it as a %s file to correctly support all features of "
+"this version."
+msgstr ""
+"Atveriate seno formato dokumentą (%s).\n"
+"Komanda \"Išsaugoti kaip\" išsaugokite jį kaip %s failą, kad veiktų visos "
+"šios versijos galimybės."
+
+msgid "Strikethrough"
+msgstr "Perbraukimas"
+
+msgid "Hide from AI Agents"
+msgstr "Slėpti nuo DI agentų"
+
+msgid "Wrap Lines"
+msgstr "Laužyti eilutes"
+
+msgid "Password Protected (unlocked)"
+msgstr "Apsaugota slaptažodžiu (atrakinta)"
+
+msgid "Password Protected (locked)"
+msgstr "Apsaugota slaptažodžiu (užrakinta)"
+
+#, c-format
+msgid "Inside the protected area '%s'"
+msgstr "Apsaugotoje srityje '%s'"
+
+msgid "Total Size"
+msgstr "Bendras dydis"
+
+msgid "…"
+msgstr "…"
+
+msgid "Images"
+msgstr "Paveikslėliai"
+
+msgid "OCR Scanned"
+msgstr "Nuskaityta OCR"
+
+msgid "Undo Multiple Actions"
+msgstr ""
+
+msgid "Redo Multiple Actions"
+msgstr ""
+
+msgid "No actions to undo"
+msgstr "Nėra ko atšaukti"
+
+msgid "No actions to redo"
+msgstr "Nėra ko grąžinti"
+
+#~ msgid "Who is the Parent?"
+#~ msgstr "Kas yra tėvas?"
+
+#~ msgid "The Tree Root"
+#~ msgstr "Medžio šaknis"
+
+#~ msgid "The Selected Node"
+#~ msgstr "Pasirinktas užrašas"
+
+#~ msgid "Default Width"
+#~ msgstr "Numatytasis plotis"
+
+#~ msgid "_Edit Image..."
+#~ msgstr "Redaguoti paveikslėlį..."
+
+#~ msgid "Edit the Selected Image"
+#~ msgstr "Keisti pasirinktą paveikslėlį"
+
+#~ msgid "Use Line Wrapping"
+#~ msgstr "Naudoti linijų perkėlimą"
+
 #~ msgid "Format _Latest"
 #~ msgstr "Formatuoto paskutinį"
 
@@ -3353,9 +4194,6 @@ msgstr "Ar tikrai norite atkurti numatytuosius nustatymus?"
 #~ msgid "_List"
 #~ msgstr "_Sąrašas"
 
-#~ msgid "_Row"
-#~ msgstr "Eilutė"
-
 #~ msgid "Insert _NewLine"
 #~ msgstr "Įterpti NewLine"
 
@@ -3394,9 +4232,6 @@ msgstr "Ar tikrai norite atkurti numatytuosius nustatymus?"
 
 #~ msgid "The New Language will be Available Only After Restarting CherryTree"
 #~ msgstr "Nauja kalba bus galima tik po CherryTree perkrovimo"
-
-#~ msgid "Min Width"
-#~ msgstr "Min plotis"
 
 #~ msgid "Max Width"
 #~ msgstr "Max plotis"

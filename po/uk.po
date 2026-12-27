@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CherryTree\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-27 22:52+0100\n"
 "PO-Revision-Date: 2025-12-20 19:43+0000\n"
 "Last-Translator: Giuseppe Penone <giuspen@gmail.com>\n"
 "Language-Team: Ukrainian <kovtunos@yandex.ru>\n"
@@ -162,20 +162,11 @@ msgstr "Встановлена остання версія програми."
 msgid "You Are Using a Development Version."
 msgstr "Ви використовуєте версію для розробників."
 
-msgid "Who is the Parent?"
-msgstr "Вкажіть батьківську гілку?"
-
 msgid "Cancel"
 msgstr "Скасувати"
 
 msgid "OK"
 msgstr "Гаразд"
-
-msgid "The Tree Root"
-msgstr "Дерево"
-
-msgid "The Selected Node"
-msgstr "Виділена гілка"
 
 msgid "Rename"
 msgstr "Перейменувати"
@@ -742,9 +733,6 @@ msgstr "Рядки"
 
 msgid "Columns"
 msgstr "Стовпці"
-
-msgid "Default Width"
-msgstr "Ширина по-замовчуванню"
 
 msgid "Table Size"
 msgstr "Розмір таблиці"
@@ -2596,12 +2584,6 @@ msgstr "Зберегти зображення в формат PNG..."
 msgid "Save the Selected Image as a PNG file"
 msgstr "Зберегти виділене зображення в формат PNG"
 
-msgid "_Edit Image..."
-msgstr "Редагувати зображення..."
-
-msgid "Edit the Selected Image"
-msgstr "Редагувати виділене зображення"
-
 msgid "C_ut Image"
 msgstr "Вирізати зображення"
 
@@ -3001,9 +2983,6 @@ msgstr "Ширина табуляції"
 msgid "Insert Spaces Instead of Tabs"
 msgstr "Використовувати пробіли замість табуляції"
 
-msgid "Use Line Wrapping"
-msgstr "Ввімкнути режим перенесення тексту"
-
 msgid "Line Wrapping Indentation"
 msgstr "Відступ для перенесення тексту"
 
@@ -3216,6 +3195,868 @@ msgstr "Документ Leo"
 msgid "Are you sure to Reset to Default?"
 msgstr "Ви впевнені, що хочете скинути налаштування?"
 
+msgid "A Fork of CherryTree"
+msgstr ""
+
+msgid "This format cannot store password protected areas. Unlock them first."
+msgstr ""
+
+#, c-format
+msgid "AI agent deletions allowed until %s"
+msgstr "Вилучення агентами ШІ дозволено до %s"
+
+msgid "Password _Protection"
+msgstr "_Захист паролем"
+
+msgid "Co_lumn"
+msgstr "_Стовпець"
+
+msgid "_Row"
+msgstr "Рядок"
+
+msgid "New _Drawing Canvas"
+msgstr "_Нове полотно"
+
+msgid "Create a New Drawing Canvas"
+msgstr "Створити нове полотно для малювання"
+
+msgid "Canvas _Editing Mode"
+msgstr "_Режим редагування полотен"
+
+msgid "Toggle Canvas Editing Mode On/Off"
+msgstr "Увімкнути/вимкнути режим редагування полотен"
+
+msgid "Insert _Emoji..."
+msgstr "_Вставити емодзі..."
+
+msgid "Insert an Emoji"
+msgstr "Вставити емодзі"
+
+msgid "Insert Horizontal _Line"
+msgstr "Вставити _горизонтальну лінію"
+
+msgid "Insert Horizontal Line"
+msgstr "Вставити горизонтальну лінію"
+
+msgid "Cu_t"
+msgstr "_Вирізати"
+
+msgid "Cut"
+msgstr "Вирізати"
+
+msgid "_Copy"
+msgstr "_Копіювати"
+
+msgid "Copy"
+msgstr "Копіювати"
+
+msgid "_Paste"
+msgstr "В_ставити"
+
+msgid "Cell Align H. _Left"
+msgstr "_Вирівняти комірку ліворуч"
+
+msgid "Align Current Cell Content Horizontally Left"
+msgstr "Вирівняти вміст поточної комірки ліворуч"
+
+msgid "Cell Align H. _Center"
+msgstr "Вирівняти _комірку по центру"
+
+msgid "Align Current Cell Content Horizontally Center"
+msgstr "Вирівняти вміст поточної комірки по центру по горизонталі"
+
+msgid "Cell Align H. _Right"
+msgstr "Вирівняти комірку _праворуч"
+
+msgid "Align Current Cell Content Horizontally Right"
+msgstr "Вирівняти вміст поточної комірки праворуч"
+
+msgid "Allow/Deny _AI Agent Access"
+msgstr "_Дозволити/заборонити доступ агентам ШІ"
+
+msgid "Toggle Allow/Deny AI Agent (MCP) Access to the Open Document"
+msgstr ""
+"Дозволити або заборонити агентам ШІ (MCP) доступ до відкритого документа"
+
+msgid "OCR All _Images"
+msgstr "_OCR усіх зображень"
+
+msgid "Run OCR on All Images Without OCR Text"
+msgstr "Прочитати за допомогою OCR усі зображення без тексту OCR"
+
+msgid "_Re-OCR All Images"
+msgstr "_Повторити OCR усіх зображень"
+
+msgid "Re-run OCR on All Images"
+msgstr "Знову прочитати за допомогою OCR усі зображення"
+
+msgid "_Password Protect Subtree..."
+msgstr "_Захистити піддерево паролем..."
+
+msgid "Encrypt the Selected Node and its Subnodes with a Password"
+msgstr "Зашифрувати паролем вибрану гілку та її дочірні гілки"
+
+msgid "Chan_ge Subtree Password..."
+msgstr "Змінити _пароль піддерева..."
+
+msgid "Change the Password of the Selected Password Protected Area"
+msgstr "Змінити пароль вибраної захищеної області"
+
+msgid "Remo_ve Password Protection..."
+msgstr "П_рибрати захист паролем..."
+
+msgid "Remove the Password Protection from the Selected Area"
+msgstr "Прибрати захист паролем з вибраної області"
+
+msgid "_Lock Protected Areas"
+msgstr "Заблокувати захищені _області"
+
+msgid "Lock Every Unlocked Password Protected Area Now"
+msgstr "Зараз заблокувати всі розблоковані захищені області"
+
+msgid "Show/Hide _Timeline Panel"
+msgstr "_Показати/приховати історію"
+
+msgid "Toggle Show/Hide Timeline Panel"
+msgstr "Показати або приховати панель історії"
+
+msgid "Image _Properties..."
+msgstr "_Властивості зображення..."
+
+msgid "_OCR This Image"
+msgstr "_OCR цього зображення"
+
+msgid "Run OCR on This Image"
+msgstr "Прочитати текст цього зображення за допомогою OCR"
+
+msgid "Canvas"
+msgstr "Полотно"
+
+msgid "Show Password"
+msgstr "Показати пароль"
+
+msgid "Copied"
+msgstr ""
+
+msgid "AI Agent"
+msgstr "Агент ШІ"
+
+msgid "Deny"
+msgstr "Заборонити"
+
+msgid "Allow Deletions for 10 Minutes"
+msgstr "Дозволити вилучення на 10 хвилин"
+
+msgid "Allow"
+msgstr "Дозволити"
+
+#, c-format
+msgid "Enter Password for '%s'"
+msgstr "Введіть пароль для '%s'"
+
+#, c-format
+msgid "Password Protect '%s'"
+msgstr "Захистити '%s' паролем"
+
+msgid "Repeat Password"
+msgstr "Повторіть пароль"
+
+msgid "This node and all its subnodes will be encrypted in the document."
+msgstr "Цю гілку та всі її дочірні гілки буде зашифровано в документі."
+
+msgid "If you lose this password the content cannot be recovered."
+msgstr "Якщо ви втратите цей пароль, вміст не можна буде відновити."
+
+msgid "Menu Bar"
+msgstr "Рядок меню"
+
+msgid "Context Menus"
+msgstr "Контекстні меню"
+
+msgid "Timeline"
+msgstr "Історія"
+
+msgid "Enable Node Size in Statusbar"
+msgstr ""
+
+msgid "Enable Subnodes Count in Statusbar"
+msgstr ""
+
+msgid "Show Node Name Header"
+msgstr ""
+
+msgid "Show Node Name in Header"
+msgstr ""
+
+msgid "Auto-Size Last Visited Node Buttons to Fit Name"
+msgstr ""
+
+msgid "Last Visited Nodes as History (Allow Duplicates)"
+msgstr ""
+
+msgid "Header Bar Full Window Width"
+msgstr ""
+
+msgid "Enable Timeline"
+msgstr "Увімкнути історію"
+
+msgid "Retention (days of use)"
+msgstr "Зберігання (днів використання)"
+
+msgid ""
+"Entries are kept for this many days that CherryTree is actually used, not "
+"calendar days. 0 = unlimited."
+msgstr ""
+
+msgid "Retention"
+msgstr "Зберігання"
+
+msgid "Replay cycles"
+msgstr "Цикли відтворення"
+
+msgid ""
+"Number of times to cycle between before/after states when replaying a "
+"timeline entry."
+msgstr ""
+"Скільки разів чергувати стани до і після під час відтворення запису історії."
+
+msgid "Highlight Color"
+msgstr "Колір виділення"
+
+msgid "Color of the area highlighted while a timeline entry is replayed."
+msgstr ""
+
+msgid "Replay"
+msgstr "Відтворення"
+
+msgid "Show Node Icons"
+msgstr "Показувати значки гілок"
+
+msgid "Show Visited Nodes"
+msgstr "Показувати відвідані гілки"
+
+msgid ""
+"Opening a node adds it to the timeline, so that the timeline lists the nodes "
+"visited as well as the ones changed."
+msgstr ""
+"Відкрита гілка додається до історії, тому в ній видно не лише змінені, а й "
+"відвідані гілки."
+
+msgid "Display"
+msgstr "Показ"
+
+msgid "Clear Timeline"
+msgstr "Очистити історію"
+
+msgid "Actions"
+msgstr "Дії"
+
+msgid "Some Password Protected Areas are Locked."
+msgstr "Деякі області, захищені паролем, заблоковано."
+
+msgid "Their content will be left out of the export:"
+msgstr "Їхній вміст не потрапить до експорту:"
+
+msgid "Continue anyway?"
+msgstr "Усе одно продовжити?"
+
+msgid "A password protected area cannot contain another one."
+msgstr "Область, захищена паролем, не може містити іншу."
+
+msgid "Move out of the Password Protected Area?"
+msgstr "Перемістити з області, захищеної паролем?"
+
+msgid "This node and its subnodes will no longer be encrypted."
+msgstr "Ця гілка та її дочірні гілки більше не будуть зашифровані."
+
+msgid "This Password Protected Area is Locked."
+msgstr "Цю область, захищену паролем, заблоковано."
+
+msgid "Unlock it first, so that you can see what would be deleted."
+msgstr "Спочатку розблокуйте її, щоб побачити, що буде вилучено."
+
+#, c-format
+msgid "Node '%s' not found"
+msgstr "Гілку '%s' не знайдено"
+
+msgid "This format cannot store password protected areas."
+msgstr ""
+
+msgid "Unlock these areas first, or save as a SQLite document:"
+msgstr ""
+
+msgid "Save the Protected Content Unencrypted?"
+msgstr ""
+
+msgid ""
+"This format cannot store password protected areas. The content of every "
+"protected area will be written to the new document unencrypted, and the "
+"protection will not carry over."
+msgstr ""
+
+msgid "This node is already password protected."
+msgstr "Цю гілку вже захищено паролем."
+
+msgid "This node is already inside a password protected area."
+msgstr "Ця гілка вже міститься в області, захищеній паролем."
+
+msgid "Password protected areas require the SQLite document format."
+msgstr ""
+
+msgid "This node is not password protected."
+msgstr "Цю гілку не захищено паролем."
+
+msgid "Remove the Password Protection?"
+msgstr "Прибрати захист паролем?"
+
+msgid "This document has no password protected areas."
+msgstr "У цьому документі немає областей, захищених паролем."
+
+msgid "Drawing Canvases"
+msgstr "Полотна для малювання"
+
+msgid "Text in Images"
+msgstr "Текст на зображеннях"
+
+msgid ""
+"At least one password protected area was skipped because it is locked.\n"
+"Unlock it and search again to include its content."
+msgstr ""
+"Щонайменше одну область, захищену паролем, пропущено, бо її заблоковано.\n"
+"Розблокуйте її та повторіть пошук, щоб врахувати її вміст."
+
+msgid "Inserting a Table inside a Rich Table Cell is not supported."
+msgstr "Вставлення таблиці в комірку форматованої таблиці не підтримується."
+
+msgid "Inserting a CodeBox inside a Rich Table Cell is not supported."
+msgstr ""
+
+msgid ""
+"Inserting a Table of Contents inside a Rich Table Cell is not supported."
+msgstr "Вставлення змісту в комірку форматованої таблиці не підтримується."
+
+msgid "Select"
+msgstr "Вибрати"
+
+msgid "Pencil"
+msgstr "Олівець"
+
+msgid "Shape"
+msgstr "Фігура"
+
+msgid "Rotate"
+msgstr "Повернути"
+
+msgid "Polyline"
+msgstr "Ламана лінія"
+
+msgid "Bezier Curve"
+msgstr "Крива Безьє"
+
+msgid "Rectangle"
+msgstr "Прямокутник"
+
+msgid "Rounded Rectangle"
+msgstr "Заокруглений прямокутник"
+
+msgid "Ellipse"
+msgstr "Еліпс"
+
+msgid "Triangle"
+msgstr "Трикутник"
+
+msgid "Diamond"
+msgstr "Ромб"
+
+msgid "Arrow"
+msgstr "Стрілка"
+
+msgid "Double Arrow"
+msgstr "Подвійна стрілка"
+
+msgid "Shape (Rectangle)"
+msgstr "Фігура (Прямокутник)"
+
+msgid "Shape (Rounded Rectangle)"
+msgstr "Фігура (Заокруглений прямокутник)"
+
+msgid "Shape (Ellipse)"
+msgstr "Фігура (Еліпс)"
+
+msgid "Shape (Triangle)"
+msgstr "Фігура (Трикутник)"
+
+msgid "Shape (Diamond)"
+msgstr "Фігура (Ромб)"
+
+msgid "Shape (Arrow)"
+msgstr "Фігура (Стрілка)"
+
+msgid "Shape (Double Arrow)"
+msgstr "Фігура (Подвійна стрілка)"
+
+msgid "Line Width"
+msgstr "Товщина лінії"
+
+msgid "Arrow Heads"
+msgstr "Кінці стрілок"
+
+msgid "None"
+msgstr "Немає"
+
+msgid "End (Solid)"
+msgstr "Кінець (зафарбований)"
+
+msgid "End (Open)"
+msgstr "Кінець (відкритий)"
+
+msgid "Start (Solid)"
+msgstr "Початок (зафарбований)"
+
+msgid "Start (Open)"
+msgstr "Початок (відкритий)"
+
+msgid "Both (Solid)"
+msgstr "Обидва (зафарбований)"
+
+msgid "Both (Open)"
+msgstr "Обидва (відкритий)"
+
+msgid "Line Style"
+msgstr "Стиль лінії"
+
+msgid "Choose Color"
+msgstr ""
+
+msgid "Stroke Color"
+msgstr "Колір лінії"
+
+msgid "Fill Color"
+msgstr "Колір заливки"
+
+msgid "Opacity"
+msgstr "Непрозорість"
+
+msgid "Fill"
+msgstr "Заливка"
+
+msgid "Fill shapes"
+msgstr "Заливати фігури"
+
+msgid "Canvas Properties"
+msgstr "Властивості полотна"
+
+msgid "Delete Drawing Canvas"
+msgstr "Вилучити полотно"
+
+msgid "Are you sure you want to delete this drawing canvas?"
+msgstr "Ви справді хочете вилучити це полотно?"
+
+msgid "Insert Text"
+msgstr "Вставити текст"
+
+msgid "Text:"
+msgstr ""
+
+msgid "Font:"
+msgstr ""
+
+msgid "Cut Strokes"
+msgstr "Вирізати лінії"
+
+msgid "Copy Strokes"
+msgstr "Копіювати лінії"
+
+msgid "Paste Strokes"
+msgstr "Вставити лінії"
+
+msgid "Delete Strokes"
+msgstr "Вилучити лінії"
+
+msgid "Canvas Properties..."
+msgstr "Властивості полотна..."
+
+msgid "Cut Drawing Canvas"
+msgstr "Вирізати полотно"
+
+msgid "Copy Drawing Canvas"
+msgstr "Копіювати полотно"
+
+msgid "Paste Drawing Canvas"
+msgstr "Вставити полотно"
+
+msgid "AI Agent Access Denied"
+msgstr "Доступ агентів ШІ заборонено"
+
+msgid "AI Agent Access Allowed"
+msgstr "Доступ агентів ШІ дозволено"
+
+msgid "AI agents can now read and change the open document."
+msgstr "Тепер агенти ШІ можуть читати й змінювати відкритий документ."
+
+msgid "To connect an agent, do this once:"
+msgstr "Щоб під'єднати агента, один раз зробіть таке:"
+
+msgid "<b>Claude Code</b>, in a terminal:"
+msgstr ""
+
+msgid "<b>Codex CLI</b>, in a terminal:"
+msgstr ""
+
+msgid "<b>Gemini CLI</b>, in ~/.gemini/settings.json under \"mcpServers\":"
+msgstr ""
+
+msgid ""
+"<b>GitHub Copilot</b>, in ~/.copilot/mcp-config.json under \"mcpServers\":"
+msgstr ""
+
+msgid ""
+"Deletions by an agent ask you first, and every change an agent makes can be "
+"undone with Undo."
+msgstr ""
+"Перед вилученням агент запитує вас, а кожну зміну, яку зробив агент, можна "
+"скасувати командою «Скасувати»."
+
+msgid "Table of Contents"
+msgstr "Зміст"
+
+msgid ""
+"The Text in this Table cannot be Formatted.\n"
+"To Format it, select \"Rich Table\" in \"Edit Table Properties\"."
+msgstr ""
+
+msgid "The Text in a CodeBox cannot be Formatted."
+msgstr ""
+
+msgid "Node"
+msgstr "Гілка"
+
+msgid "Operation"
+msgstr "Операція"
+
+msgid "Time"
+msgstr "Час"
+
+msgid "deleted"
+msgstr "вилучено"
+
+msgid "Visited"
+msgstr "Відвідано"
+
+msgid "1 action"
+msgstr "1 дія"
+
+#, c-format
+msgid "%s actions"
+msgstr "Дій: %s"
+
+msgid "Move to "
+msgstr ""
+
+msgid "Image"
+msgstr "Зображення"
+
+msgid "LaTeX"
+msgstr "LaTeX"
+
+msgid "Anchor"
+msgstr "Якір"
+
+msgid "Embedded File"
+msgstr "Вбудований файл"
+
+msgid "Terminal"
+msgstr ""
+
+msgid "Link"
+msgstr "Посилання"
+
+msgid "Codebox"
+msgstr ""
+
+msgid "Table Cell"
+msgstr "Комірка таблиці"
+
+msgid "Context Menu:"
+msgstr "Контекстне меню:"
+
+msgid "Use Line Wrapping (CodeBoxes and Tables)"
+msgstr ""
+
+msgid "Lock Password Protected Areas After"
+msgstr "Блокувати захищені області через"
+
+msgid "Minutes of Inactivity"
+msgstr "Хвилини бездіяльності"
+
+msgid "Ask Before AI Agents Delete"
+msgstr "Запитувати, перш ніж агенти ШІ вилучають"
+
+msgid "Edit"
+msgstr ""
+
+msgid "Insert"
+msgstr "Вставити"
+
+msgid "Search"
+msgstr "Пошук"
+
+msgid "Move Menu Up"
+msgstr "Перемістити меню вгору"
+
+msgid "Move Menu Down"
+msgstr "Перемістити меню вниз"
+
+msgid "Menu:"
+msgstr "Меню:"
+
+msgid "end submenu"
+msgstr ""
+
+msgid "New Submenu..."
+msgstr "Нове підменю..."
+
+msgid "Move to Parent..."
+msgstr "Перемістити до батьківського меню..."
+
+msgid "Submenu Name"
+msgstr "Назва підменю"
+
+msgid "Select the Target Parent Node"
+msgstr "Виберіть цільову батьківську гілку"
+
+msgid "Protected"
+msgstr "Захищено"
+
+msgid "Invalid node."
+msgstr "Неприпустима гілка."
+
+msgid ""
+"This area contains a shared node whose other instances are outside it.\n"
+"Move them in or out before protecting the area."
+msgstr ""
+
+msgid "Failed to read the content of the area."
+msgstr "Не вдалося прочитати вміст області."
+
+msgid "Failed to encrypt the content of the area."
+msgstr "Не вдалося зашифрувати вміст області."
+
+msgid "Failed to derive the encryption key."
+msgstr "Не вдалося створити ключ шифрування."
+
+msgid "The area is not unlocked."
+msgstr "Область не розблоковано."
+
+msgid "Wrong Password"
+msgstr "Неправильний пароль"
+
+msgid "Failed to restore the content of the area."
+msgstr "Не вдалося відновити вміст області."
+
+msgid "Created:"
+msgstr ""
+
+msgid "Modified:"
+msgstr ""
+
+msgid "Pixels"
+msgstr "Пікселі"
+
+msgid "Percentage"
+msgstr "Відсотки"
+
+msgid "Lock aspect ratio"
+msgstr "Зберігати пропорції"
+
+msgid "OCR"
+msgstr "OCR"
+
+msgid "Scanned"
+msgstr "Відскановано"
+
+msgid "Not scanned"
+msgstr "Не відскановано"
+
+msgid "Show OCR Text"
+msgstr "Показати текст OCR"
+
+msgid "Rescan OCR"
+msgstr "Повторити OCR"
+
+msgid "Queue full, try later"
+msgstr ""
+
+msgid "Scanning..."
+msgstr "Сканування..."
+
+msgid "Follow Preferences"
+msgstr ""
+
+msgid "Fit Content"
+msgstr ""
+
+msgid "Fixed"
+msgstr ""
+
+msgid "Color"
+msgstr "Колір"
+
+msgid "Background"
+msgstr "Тло"
+
+msgid "Corner Radius"
+msgstr "Радіус кутів"
+
+msgid "Show Canvas Border When Inactive"
+msgstr "Показувати межу полотна, коли воно неактивне"
+
+msgid "Appearance"
+msgstr "Вигляд"
+
+msgid "Min Width"
+msgstr "Мінімальна ширина"
+
+msgid "Min Height"
+msgstr "Найменша висота"
+
+msgid "Rich Table (supports bold, italic, images, etc.)"
+msgstr ""
+
+msgid "Border Width"
+msgstr "Товщина межі"
+
+msgid "Border Color"
+msgstr "Колір межі"
+
+msgid "Background Color"
+msgstr "Колір тла"
+
+msgid "Border"
+msgstr "Межа"
+
+msgid "Apply to:"
+msgstr "Застосувати до:"
+
+msgid "Cell"
+msgstr "Комірка"
+
+msgid "Row"
+msgstr "Рядок"
+
+msgid "Column"
+msgstr "Стовпець"
+
+msgid "Column Width"
+msgstr "Ширина стовпця"
+
+msgid "Row Height"
+msgstr "Висота рядка"
+
+msgid "Text Alignment"
+msgstr "Вирівнювання тексту"
+
+msgid "Horizontal:"
+msgstr "По горизонталі:"
+
+msgid "Left"
+msgstr "Ліворуч"
+
+msgid "Center"
+msgstr "По центру"
+
+msgid "Vertical:"
+msgstr "По вертикалі:"
+
+msgid "Top"
+msgstr "Угорі"
+
+msgid "Middle"
+msgstr "Посередині"
+
+msgid "Bottom"
+msgstr "Унизу"
+
+msgid "Text Reflow"
+msgstr "Перенесення тексту"
+
+msgid "Wrap text"
+msgstr "Переносити текст"
+
+#, c-format
+msgid ""
+"You are loading a legacy document format (%s).\n"
+"Use \"Save As\" to save it as a %s file to correctly support all features of "
+"this version."
+msgstr ""
+"Ви відкриваєте документ у старому форматі (%s).\n"
+"Командою «Зберегти як» збережіть його як файл %s, щоб працювали всі "
+"можливості цієї версії."
+
+msgid "Strikethrough"
+msgstr "Закреслений"
+
+msgid "Hide from AI Agents"
+msgstr "Приховати від агентів ШІ"
+
+msgid "Wrap Lines"
+msgstr "Переносити рядки"
+
+msgid "Password Protected (unlocked)"
+msgstr "Захищено паролем (розблоковано)"
+
+msgid "Password Protected (locked)"
+msgstr "Захищено паролем (заблоковано)"
+
+#, c-format
+msgid "Inside the protected area '%s'"
+msgstr "Усередині захищеної області '%s'"
+
+msgid "Total Size"
+msgstr "Загальний розмір"
+
+msgid "…"
+msgstr "…"
+
+msgid "Images"
+msgstr "Зображення"
+
+msgid "OCR Scanned"
+msgstr "Прочитано OCR"
+
+msgid "Undo Multiple Actions"
+msgstr ""
+
+msgid "Redo Multiple Actions"
+msgstr ""
+
+msgid "No actions to undo"
+msgstr "Немає дій для скасування"
+
+msgid "No actions to redo"
+msgstr "Немає дій для повторення"
+
+#~ msgid "Who is the Parent?"
+#~ msgstr "Вкажіть батьківську гілку?"
+
+#~ msgid "The Tree Root"
+#~ msgstr "Дерево"
+
+#~ msgid "The Selected Node"
+#~ msgstr "Виділена гілка"
+
+#~ msgid "Default Width"
+#~ msgstr "Ширина по-замовчуванню"
+
+#~ msgid "_Edit Image..."
+#~ msgstr "Редагувати зображення..."
+
+#~ msgid "Edit the Selected Image"
+#~ msgstr "Редагувати виділене зображення"
+
+#~ msgid "Use Line Wrapping"
+#~ msgstr "Ввімкнути режим перенесення тексту"
+
 #~ msgid "Format _Latest"
 #~ msgstr "Останнє форматування"
 
@@ -3290,9 +4131,6 @@ msgstr "Ви впевнені, що хочете скинути налаштув
 
 #~ msgid "_List"
 #~ msgstr "Список"
-
-#~ msgid "_Row"
-#~ msgstr "Рядок"
 
 #~ msgid "_Print"
 #~ msgstr "_Друк"
@@ -3425,9 +4263,6 @@ msgstr "Ви впевнені, що хочете скинути налаштув
 
 #~ msgid "Not Any H1, H2 or H3 Formatting Found"
 #~ msgstr "Не знайдені заголовки H1, H2, H3"
-
-#~ msgid "Min Width"
-#~ msgstr "Мінімальна ширина"
 
 #~ msgid "Max Width"
 #~ msgstr "Максимальна ширина"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-27 22:52+0100\n"
 "PO-Revision-Date: 2026-05-11 18:00+0200\n"
 "Last-Translator: Erik Lovrič <erik.lovric@gmail.com>\n"
 "Language-Team: Slovenian\n"
@@ -159,20 +159,11 @@ msgstr "Uporabljate zadnjo različico."
 msgid "You Are Using a Development Version."
 msgstr "Uporabljate razvojno različico."
 
-msgid "Who is the Parent?"
-msgstr "Kdo je nadrejeni?"
-
 msgid "Cancel"
 msgstr "Prekliči"
 
 msgid "OK"
 msgstr "V redu"
-
-msgid "The Tree Root"
-msgstr "Temelj drevesa"
-
-msgid "The Selected Node"
-msgstr "Izbrano vozlišče"
 
 msgid "Rename"
 msgstr "Preimenuj"
@@ -740,9 +731,6 @@ msgstr "Vrstice"
 
 msgid "Columns"
 msgstr "Stolpci"
-
-msgid "Default Width"
-msgstr "Privzeta širina"
 
 msgid "Table Size"
 msgstr "Velikost tabele"
@@ -2597,12 +2585,6 @@ msgstr "_Shrani sliko kot PNG..."
 msgid "Save the Selected Image as a PNG file"
 msgstr "Shrani izbrano sliko kot PNG datoteko"
 
-msgid "_Edit Image..."
-msgstr "_Uredi sliko..."
-
-msgid "Edit the Selected Image"
-msgstr "Uredi izbrano sliko"
-
 msgid "C_ut Image"
 msgstr "_Izreži sliko"
 
@@ -3003,9 +2985,6 @@ msgstr "Širina tabulatorja"
 msgid "Insert Spaces Instead of Tabs"
 msgstr "Vstavi presledke namesto tabulatorjev"
 
-msgid "Use Line Wrapping"
-msgstr "Uporabi prelom vrstice"
-
 msgid "Line Wrapping Indentation"
 msgstr "Zamik preloma vrstice"
 
@@ -3224,6 +3203,870 @@ msgstr "Leo dokument"
 msgid "Are you sure to Reset to Default?"
 msgstr "Ali ste prepričani, da želite ponastaviti na privzeto?"
 
+msgid "A Fork of CherryTree"
+msgstr ""
+
+msgid "This format cannot store password protected areas. Unlock them first."
+msgstr ""
+
+#, c-format
+msgid "AI agent deletions allowed until %s"
+msgstr "Brisanje z agenti UI dovoljeno do %s"
+
+msgid "Password _Protection"
+msgstr "_Zaščita z geslom"
+
+msgid "Co_lumn"
+msgstr "_Stolpec"
+
+msgid "_Row"
+msgstr "_Vrstica"
+
+msgid "New _Drawing Canvas"
+msgstr "Novo risalno platno"
+
+msgid "Create a New Drawing Canvas"
+msgstr "Ustvari novo risalno platno"
+
+msgid "Canvas _Editing Mode"
+msgstr "Na_čin urejanja platen"
+
+msgid "Toggle Canvas Editing Mode On/Off"
+msgstr "Vklopi/izklopi način urejanja platen"
+
+msgid "Insert _Emoji..."
+msgstr "Vstavi emod_ži..."
+
+msgid "Insert an Emoji"
+msgstr "Vstavi emodži"
+
+msgid "Insert Horizontal _Line"
+msgstr "Vstavi vodoravno črto"
+
+msgid "Insert Horizontal Line"
+msgstr "Vstavi vodoravno črto"
+
+msgid "Cu_t"
+msgstr "_Izreži"
+
+msgid "Cut"
+msgstr "Izreži"
+
+msgid "_Copy"
+msgstr "_Kopiraj"
+
+msgid "Copy"
+msgstr "Kopiraj"
+
+msgid "_Paste"
+msgstr "_Prilepi"
+
+msgid "Cell Align H. _Left"
+msgstr "_Poravnaj celico levo"
+
+msgid "Align Current Cell Content Horizontally Left"
+msgstr "Poravnaj vsebino trenutne celice levo"
+
+msgid "Cell Align H. _Center"
+msgstr "Poravnaj _celico vodoravno na sredino"
+
+msgid "Align Current Cell Content Horizontally Center"
+msgstr "Poravnaj vsebino trenutne celice vodoravno na sredino"
+
+msgid "Cell Align H. _Right"
+msgstr "Poravnaj celico _desno"
+
+msgid "Align Current Cell Content Horizontally Right"
+msgstr "Poravnaj vsebino trenutne celice desno"
+
+msgid "Allow/Deny _AI Agent Access"
+msgstr "_Dovoli/zavrni dostop agentom UI"
+
+msgid "Toggle Allow/Deny AI Agent (MCP) Access to the Open Document"
+msgstr "Dovoli ali zavrni agentom UI (MCP) dostop do odprtega dokumenta"
+
+msgid "OCR All _Images"
+msgstr "_OCR vseh slik"
+
+msgid "Run OCR on All Images Without OCR Text"
+msgstr "Z OCR preberi vse slike brez besedila OCR"
+
+msgid "_Re-OCR All Images"
+msgstr "_Ponovi OCR vseh slik"
+
+msgid "Re-run OCR on All Images"
+msgstr "Z OCR znova preberi vse slike"
+
+msgid "_Password Protect Subtree..."
+msgstr "_Zaščiti poddrevo z geslom..."
+
+msgid "Encrypt the Selected Node and its Subnodes with a Password"
+msgstr "Z geslom šifriraj izbrano vozlišče in njegova podrejena vozlišča"
+
+msgid "Chan_ge Subtree Password..."
+msgstr "_Spremeni geslo poddrevesa..."
+
+msgid "Change the Password of the Selected Password Protected Area"
+msgstr "Spremeni geslo izbranega zaščitenega območja"
+
+msgid "Remo_ve Password Protection..."
+msgstr "_Odstrani zaščito z geslom..."
+
+msgid "Remove the Password Protection from the Selected Area"
+msgstr "Odstrani zaščito z geslom z izbranega območja"
+
+msgid "_Lock Protected Areas"
+msgstr "Z_akleni zaščitena območja"
+
+msgid "Lock Every Unlocked Password Protected Area Now"
+msgstr "Zdaj zakleni vsa odklenjena zaščitena območja"
+
+msgid "Show/Hide _Timeline Panel"
+msgstr "Pokaži/skrij _časovnico"
+
+msgid "Toggle Show/Hide Timeline Panel"
+msgstr "Pokaži ali skrij podokno časovnice"
+
+msgid "Image _Properties..."
+msgstr "_Lastnosti slike..."
+
+msgid "_OCR This Image"
+msgstr "_OCR te slike"
+
+msgid "Run OCR on This Image"
+msgstr "Z OCR preberi besedilo te slike"
+
+msgid "Canvas"
+msgstr "Platno"
+
+msgid "Show Password"
+msgstr "Pokaži geslo"
+
+msgid "Copied"
+msgstr ""
+
+msgid "AI Agent"
+msgstr "Agent UI"
+
+msgid "Deny"
+msgstr "Zavrni"
+
+msgid "Allow Deletions for 10 Minutes"
+msgstr "Dovoli brisanje za 10 minut"
+
+msgid "Allow"
+msgstr "Dovoli"
+
+#, c-format
+msgid "Enter Password for '%s'"
+msgstr "Vnesite geslo za '%s'"
+
+#, c-format
+msgid "Password Protect '%s'"
+msgstr "Zaščiti '%s' z geslom"
+
+msgid "Repeat Password"
+msgstr "Ponovite geslo"
+
+msgid "This node and all its subnodes will be encrypted in the document."
+msgstr ""
+"To vozlišče in vsa njegova podrejena vozlišča bodo v dokumentu šifrirana."
+
+msgid "If you lose this password the content cannot be recovered."
+msgstr "Če izgubite to geslo, vsebine ni mogoče obnoviti."
+
+msgid "Menu Bar"
+msgstr "Menijska vrstica"
+
+msgid "Context Menus"
+msgstr "Priročni meniji"
+
+msgid "Timeline"
+msgstr "Časovnica"
+
+msgid "Enable Node Size in Statusbar"
+msgstr ""
+
+msgid "Enable Subnodes Count in Statusbar"
+msgstr ""
+
+msgid "Show Node Name Header"
+msgstr ""
+
+msgid "Show Node Name in Header"
+msgstr ""
+
+msgid "Auto-Size Last Visited Node Buttons to Fit Name"
+msgstr ""
+
+msgid "Last Visited Nodes as History (Allow Duplicates)"
+msgstr ""
+
+msgid "Header Bar Full Window Width"
+msgstr ""
+
+msgid "Enable Timeline"
+msgstr "Omogoči časovnico"
+
+msgid "Retention (days of use)"
+msgstr "Hranjenje (dnevi uporabe)"
+
+msgid ""
+"Entries are kept for this many days that CherryTree is actually used, not "
+"calendar days. 0 = unlimited."
+msgstr ""
+
+msgid "Retention"
+msgstr "Hranjenje"
+
+msgid "Replay cycles"
+msgstr "Krogi predvajanja"
+
+msgid ""
+"Number of times to cycle between before/after states when replaying a "
+"timeline entry."
+msgstr ""
+"Kolikokrat se pri predvajanju vnosa časovnice izmenjata stanje pred "
+"spremembo in po njej."
+
+msgid "Highlight Color"
+msgstr "Barva označevanja"
+
+msgid "Color of the area highlighted while a timeline entry is replayed."
+msgstr ""
+
+msgid "Replay"
+msgstr "Predvajanje"
+
+msgid "Show Node Icons"
+msgstr "Pokaži ikone vozlišč"
+
+msgid "Show Visited Nodes"
+msgstr "Pokaži obiskana vozlišča"
+
+msgid ""
+"Opening a node adds it to the timeline, so that the timeline lists the nodes "
+"visited as well as the ones changed."
+msgstr ""
+"Ko odprete vozlišče, se doda v časovnico, tako da ta poleg spremenjenih "
+"pokaže tudi obiskana vozlišča."
+
+msgid "Display"
+msgstr "Prikaz"
+
+msgid "Clear Timeline"
+msgstr "Počisti časovnico"
+
+msgid "Actions"
+msgstr "Dejanja"
+
+msgid "Some Password Protected Areas are Locked."
+msgstr "Nekatera območja, zaščitena z geslom, so zaklenjena."
+
+msgid "Their content will be left out of the export:"
+msgstr "Njihova vsebina ne bo izvožena:"
+
+msgid "Continue anyway?"
+msgstr "Vseeno nadaljevati?"
+
+msgid "A password protected area cannot contain another one."
+msgstr "Območje, zaščiteno z geslom, ne more vsebovati drugega."
+
+msgid "Move out of the Password Protected Area?"
+msgstr "Premakniti iz območja, zaščitenega z geslom?"
+
+msgid "This node and its subnodes will no longer be encrypted."
+msgstr "To vozlišče in njegova podrejena vozlišča ne bodo več šifrirana."
+
+msgid "This Password Protected Area is Locked."
+msgstr "To območje, zaščiteno z geslom, je zaklenjeno."
+
+msgid "Unlock it first, so that you can see what would be deleted."
+msgstr "Najprej ga odklenite, da boste videli, kaj bi bilo izbrisano."
+
+#, c-format
+msgid "Node '%s' not found"
+msgstr "Vozlišča '%s' ni mogoče najti"
+
+msgid "This format cannot store password protected areas."
+msgstr ""
+
+msgid "Unlock these areas first, or save as a SQLite document:"
+msgstr ""
+
+msgid "Save the Protected Content Unencrypted?"
+msgstr ""
+
+msgid ""
+"This format cannot store password protected areas. The content of every "
+"protected area will be written to the new document unencrypted, and the "
+"protection will not carry over."
+msgstr ""
+
+msgid "This node is already password protected."
+msgstr "To vozlišče je že zaščiteno z geslom."
+
+msgid "This node is already inside a password protected area."
+msgstr "To vozlišče je že v območju, zaščitenem z geslom."
+
+msgid "Password protected areas require the SQLite document format."
+msgstr ""
+
+msgid "This node is not password protected."
+msgstr "To vozlišče ni zaščiteno z geslom."
+
+msgid "Remove the Password Protection?"
+msgstr "Odstraniti zaščito z geslom?"
+
+msgid "This document has no password protected areas."
+msgstr "Ta dokument nima območij, zaščitenih z geslom."
+
+msgid "Drawing Canvases"
+msgstr "Risalna platna"
+
+msgid "Text in Images"
+msgstr "Besedilo na slikah"
+
+msgid ""
+"At least one password protected area was skipped because it is locked.\n"
+"Unlock it and search again to include its content."
+msgstr ""
+"Vsaj eno območje, zaščiteno z geslom, je bilo preskočeno, ker je "
+"zaklenjeno.\n"
+"Odklenite ga in iščite znova, da bo zajeta tudi njegova vsebina."
+
+msgid "Inserting a Table inside a Rich Table Cell is not supported."
+msgstr "Vstavljanje tabele v celico oblikovane tabele ni podprto."
+
+msgid "Inserting a CodeBox inside a Rich Table Cell is not supported."
+msgstr ""
+
+msgid ""
+"Inserting a Table of Contents inside a Rich Table Cell is not supported."
+msgstr "Vstavljanje kazala v celico oblikovane tabele ni podprto."
+
+msgid "Select"
+msgstr "Izberi"
+
+msgid "Pencil"
+msgstr "Svinčnik"
+
+msgid "Shape"
+msgstr "Oblika"
+
+msgid "Rotate"
+msgstr "Zavrti"
+
+msgid "Polyline"
+msgstr "Lomljena črta"
+
+msgid "Bezier Curve"
+msgstr "Bézierova krivulja"
+
+msgid "Rectangle"
+msgstr "Pravokotnik"
+
+msgid "Rounded Rectangle"
+msgstr "Zaobljen pravokotnik"
+
+msgid "Ellipse"
+msgstr "Elipsa"
+
+msgid "Triangle"
+msgstr "Trikotnik"
+
+msgid "Diamond"
+msgstr "Romb"
+
+msgid "Arrow"
+msgstr "Puščica"
+
+msgid "Double Arrow"
+msgstr "Dvojna puščica"
+
+msgid "Shape (Rectangle)"
+msgstr "Oblika (Pravokotnik)"
+
+msgid "Shape (Rounded Rectangle)"
+msgstr "Oblika (Zaobljen pravokotnik)"
+
+msgid "Shape (Ellipse)"
+msgstr "Oblika (Elipsa)"
+
+msgid "Shape (Triangle)"
+msgstr "Oblika (Trikotnik)"
+
+msgid "Shape (Diamond)"
+msgstr "Oblika (Romb)"
+
+msgid "Shape (Arrow)"
+msgstr "Oblika (Puščica)"
+
+msgid "Shape (Double Arrow)"
+msgstr "Oblika (Dvojna puščica)"
+
+msgid "Line Width"
+msgstr "Debelina črte"
+
+msgid "Arrow Heads"
+msgstr "Konice puščic"
+
+msgid "None"
+msgstr "Brez"
+
+msgid "End (Solid)"
+msgstr "Konec (polna)"
+
+msgid "End (Open)"
+msgstr "Konec (odprta)"
+
+msgid "Start (Solid)"
+msgstr "Začetek (polna)"
+
+msgid "Start (Open)"
+msgstr "Začetek (odprta)"
+
+msgid "Both (Solid)"
+msgstr "Obe (polna)"
+
+msgid "Both (Open)"
+msgstr "Obe (odprta)"
+
+msgid "Line Style"
+msgstr "Slog črte"
+
+msgid "Choose Color"
+msgstr ""
+
+msgid "Stroke Color"
+msgstr "Barva črte"
+
+msgid "Fill Color"
+msgstr "Barva polnila"
+
+msgid "Opacity"
+msgstr "Prekrivnost"
+
+msgid "Fill"
+msgstr "Polnilo"
+
+msgid "Fill shapes"
+msgstr "Zapolni oblike"
+
+msgid "Canvas Properties"
+msgstr "Lastnosti platna"
+
+msgid "Delete Drawing Canvas"
+msgstr "Izbriši risalno platno"
+
+msgid "Are you sure you want to delete this drawing canvas?"
+msgstr "Ali res želite izbrisati to risalno platno?"
+
+msgid "Insert Text"
+msgstr "Vstavi besedilo"
+
+msgid "Text:"
+msgstr ""
+
+msgid "Font:"
+msgstr ""
+
+msgid "Cut Strokes"
+msgstr "Izreži poteze"
+
+msgid "Copy Strokes"
+msgstr "Kopiraj poteze"
+
+msgid "Paste Strokes"
+msgstr "Prilepi poteze"
+
+msgid "Delete Strokes"
+msgstr "Izbriši poteze"
+
+msgid "Canvas Properties..."
+msgstr "Lastnosti platna..."
+
+msgid "Cut Drawing Canvas"
+msgstr "Izreži risalno platno"
+
+msgid "Copy Drawing Canvas"
+msgstr "Kopiraj risalno platno"
+
+msgid "Paste Drawing Canvas"
+msgstr "Prilepi risalno platno"
+
+msgid "AI Agent Access Denied"
+msgstr "Dostop agentov UI zavrnjen"
+
+msgid "AI Agent Access Allowed"
+msgstr "Dostop agentov UI dovoljen"
+
+msgid "AI agents can now read and change the open document."
+msgstr "Agenti UI lahko zdaj berejo in spreminjajo odprti dokument."
+
+msgid "To connect an agent, do this once:"
+msgstr "Za povezavo agenta enkrat naredite to:"
+
+msgid "<b>Claude Code</b>, in a terminal:"
+msgstr ""
+
+msgid "<b>Codex CLI</b>, in a terminal:"
+msgstr ""
+
+msgid "<b>Gemini CLI</b>, in ~/.gemini/settings.json under \"mcpServers\":"
+msgstr ""
+
+msgid ""
+"<b>GitHub Copilot</b>, in ~/.copilot/mcp-config.json under \"mcpServers\":"
+msgstr ""
+
+msgid ""
+"Deletions by an agent ask you first, and every change an agent makes can be "
+"undone with Undo."
+msgstr ""
+"Agent vas pred brisanjem vpraša, vsako spremembo, ki jo naredi agent, pa "
+"lahko razveljavite z ukazom Razveljavi."
+
+msgid "Table of Contents"
+msgstr "Kazalo"
+
+msgid ""
+"The Text in this Table cannot be Formatted.\n"
+"To Format it, select \"Rich Table\" in \"Edit Table Properties\"."
+msgstr ""
+
+msgid "The Text in a CodeBox cannot be Formatted."
+msgstr ""
+
+msgid "Node"
+msgstr "Vozlišče"
+
+msgid "Operation"
+msgstr "Dejanje"
+
+msgid "Time"
+msgstr "Čas"
+
+msgid "deleted"
+msgstr "izbrisano"
+
+msgid "Visited"
+msgstr "Obiskano"
+
+msgid "1 action"
+msgstr "1 dejanje"
+
+#, c-format
+msgid "%s actions"
+msgstr "Dejanja: %s"
+
+msgid "Move to "
+msgstr ""
+
+msgid "Image"
+msgstr "Slika"
+
+msgid "LaTeX"
+msgstr "LaTeX"
+
+msgid "Anchor"
+msgstr "Sidro"
+
+msgid "Embedded File"
+msgstr "Vdelana datoteka"
+
+msgid "Terminal"
+msgstr ""
+
+msgid "Link"
+msgstr "Povezava"
+
+msgid "Codebox"
+msgstr ""
+
+msgid "Table Cell"
+msgstr "Celica tabele"
+
+msgid "Context Menu:"
+msgstr "Priročni meni:"
+
+msgid "Use Line Wrapping (CodeBoxes and Tables)"
+msgstr ""
+
+msgid "Lock Password Protected Areas After"
+msgstr "Zakleni zaščitena območja po"
+
+msgid "Minutes of Inactivity"
+msgstr "Minute nedejavnosti"
+
+msgid "Ask Before AI Agents Delete"
+msgstr "Vprašaj, preden agenti UI brišejo"
+
+msgid "Edit"
+msgstr ""
+
+msgid "Insert"
+msgstr "Dodaj"
+
+msgid "Search"
+msgstr "Išči"
+
+msgid "Move Menu Up"
+msgstr "Premakni meni gor"
+
+msgid "Move Menu Down"
+msgstr "Premakni meni dol"
+
+msgid "Menu:"
+msgstr "Meni:"
+
+msgid "end submenu"
+msgstr ""
+
+msgid "New Submenu..."
+msgstr "Nov podmeni..."
+
+msgid "Move to Parent..."
+msgstr "Premakni v nadrejeni meni..."
+
+msgid "Submenu Name"
+msgstr "Ime podmenija"
+
+msgid "Select the Target Parent Node"
+msgstr "Izberite ciljno nadrejeno vozlišče"
+
+msgid "Protected"
+msgstr "Zaščiteno"
+
+msgid "Invalid node."
+msgstr "Neveljavno vozlišče."
+
+msgid ""
+"This area contains a shared node whose other instances are outside it.\n"
+"Move them in or out before protecting the area."
+msgstr ""
+
+msgid "Failed to read the content of the area."
+msgstr "Vsebine območja ni bilo mogoče prebrati."
+
+msgid "Failed to encrypt the content of the area."
+msgstr "Vsebine območja ni bilo mogoče šifrirati."
+
+msgid "Failed to derive the encryption key."
+msgstr "Šifrirnega ključa ni bilo mogoče ustvariti."
+
+msgid "The area is not unlocked."
+msgstr "Območje ni odklenjeno."
+
+msgid "Wrong Password"
+msgstr "Napačno geslo"
+
+msgid "Failed to restore the content of the area."
+msgstr "Vsebine območja ni bilo mogoče obnoviti."
+
+msgid "Created:"
+msgstr ""
+
+msgid "Modified:"
+msgstr ""
+
+msgid "Pixels"
+msgstr "Slikovne pike"
+
+msgid "Percentage"
+msgstr "Odstotek"
+
+msgid "Lock aspect ratio"
+msgstr "Ohrani razmerje"
+
+msgid "OCR"
+msgstr "OCR"
+
+msgid "Scanned"
+msgstr "Skenirano"
+
+msgid "Not scanned"
+msgstr "Ni skenirano"
+
+msgid "Show OCR Text"
+msgstr "Pokaži besedilo OCR"
+
+msgid "Rescan OCR"
+msgstr "Ponovi OCR"
+
+msgid "Queue full, try later"
+msgstr ""
+
+msgid "Scanning..."
+msgstr "Skeniranje..."
+
+msgid "Follow Preferences"
+msgstr ""
+
+msgid "Fit Content"
+msgstr ""
+
+msgid "Fixed"
+msgstr ""
+
+msgid "Color"
+msgstr "Barva"
+
+msgid "Background"
+msgstr "Ozadje"
+
+msgid "Corner Radius"
+msgstr "Polmer vogalov"
+
+msgid "Show Canvas Border When Inactive"
+msgstr "Pokaži rob platna, tudi ko ni dejavno"
+
+msgid "Appearance"
+msgstr "Videz"
+
+msgid "Min Width"
+msgstr "Minimalna širina"
+
+msgid "Min Height"
+msgstr "Najmanjša višina"
+
+msgid "Rich Table (supports bold, italic, images, etc.)"
+msgstr ""
+
+msgid "Border Width"
+msgstr "Širina obrobe"
+
+msgid "Border Color"
+msgstr "Barva obrobe"
+
+msgid "Background Color"
+msgstr "Barva ozadja"
+
+msgid "Border"
+msgstr "Obroba"
+
+msgid "Apply to:"
+msgstr "Uporabi za:"
+
+msgid "Cell"
+msgstr "Celica"
+
+msgid "Row"
+msgstr "Vrstica"
+
+msgid "Column"
+msgstr "Stolpec"
+
+msgid "Column Width"
+msgstr "Širina stolpca"
+
+msgid "Row Height"
+msgstr "Višina vrstice"
+
+msgid "Text Alignment"
+msgstr "Poravnava besedila"
+
+msgid "Horizontal:"
+msgstr "Vodoravno:"
+
+msgid "Left"
+msgstr "Levo"
+
+msgid "Center"
+msgstr "Sredina"
+
+msgid "Vertical:"
+msgstr "Navpično:"
+
+msgid "Top"
+msgstr "Zgoraj"
+
+msgid "Middle"
+msgstr "Na sredini"
+
+msgid "Bottom"
+msgstr "Spodaj"
+
+msgid "Text Reflow"
+msgstr "Prelom besedila"
+
+msgid "Wrap text"
+msgstr "Prelomi besedilo"
+
+#, c-format
+msgid ""
+"You are loading a legacy document format (%s).\n"
+"Use \"Save As\" to save it as a %s file to correctly support all features of "
+"this version."
+msgstr ""
+"Odpirate dokument v stari obliki (%s).\n"
+"Z ukazom \"Shrani kot\" ga shranite kot datoteko %s, da boste imeli vse "
+"zmožnosti te različice."
+
+msgid "Strikethrough"
+msgstr "Prečrtano"
+
+msgid "Hide from AI Agents"
+msgstr "Skrij pred agenti UI"
+
+msgid "Wrap Lines"
+msgstr "Prelomi vrstice"
+
+msgid "Password Protected (unlocked)"
+msgstr "Zaščiteno z geslom (odklenjeno)"
+
+msgid "Password Protected (locked)"
+msgstr "Zaščiteno z geslom (zaklenjeno)"
+
+#, c-format
+msgid "Inside the protected area '%s'"
+msgstr "Znotraj zaščitenega območja '%s'"
+
+msgid "Total Size"
+msgstr "Skupna velikost"
+
+msgid "…"
+msgstr "…"
+
+msgid "Images"
+msgstr "Slike"
+
+msgid "OCR Scanned"
+msgstr "Prebrano z OCR"
+
+msgid "Undo Multiple Actions"
+msgstr ""
+
+msgid "Redo Multiple Actions"
+msgstr ""
+
+msgid "No actions to undo"
+msgstr "Ni dejanj za razveljavitev"
+
+msgid "No actions to redo"
+msgstr "Ni dejanj za ponovitev"
+
+#~ msgid "Who is the Parent?"
+#~ msgstr "Kdo je nadrejeni?"
+
+#~ msgid "The Tree Root"
+#~ msgstr "Temelj drevesa"
+
+#~ msgid "The Selected Node"
+#~ msgstr "Izbrano vozlišče"
+
+#~ msgid "Default Width"
+#~ msgstr "Privzeta širina"
+
+#~ msgid "_Edit Image..."
+#~ msgstr "_Uredi sliko..."
+
+#~ msgid "Edit the Selected Image"
+#~ msgstr "Uredi izbrano sliko"
+
+#~ msgid "Use Line Wrapping"
+#~ msgstr "Uporabi prelom vrstice"
+
 #~ msgid "Format _Latest"
 #~ msgstr "Oblikuj _zadnje"
 
@@ -3300,9 +4143,6 @@ msgstr "Ali ste prepričani, da želite ponastaviti na privzeto?"
 
 #~ msgid "_List"
 #~ msgstr "_Seznam"
-
-#~ msgid "_Row"
-#~ msgstr "_Vrstica"
 
 #~ msgid "_Print"
 #~ msgstr "_Tiskaj"
@@ -3436,9 +4276,6 @@ msgstr "Ali ste prepričani, da želite ponastaviti na privzeto?"
 
 #~ msgid "Not Any H1, H2 or H3 Formatting Found"
 #~ msgstr "Ni bilo najdenega besedila z obliko H1, H2 ali H3"
-
-#~ msgid "Min Width"
-#~ msgstr "Minimalna širina"
 
 #~ msgid "Max Width"
 #~ msgstr "Maksimalna širina"

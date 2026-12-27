@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-27 22:52+0100\n"
 "PO-Revision-Date: 2025-05-14 11:02+0330\n"
 "Last-Translator: giuspen <giuspen@gmail.com>\n"
 "Language-Team: Persian <translation-team-fa@lists.sourceforge.net>\n"
@@ -159,20 +159,11 @@ msgstr "شما در حال حاضر از جدیدترین نسخه نرم افز
 msgid "You Are Using a Development Version."
 msgstr "شما از  از نسخه توسعه دهنده استفاده می کنید."
 
-msgid "Who is the Parent?"
-msgstr "والد کدام است؟"
-
 msgid "Cancel"
 msgstr "لغو"
 
 msgid "OK"
 msgstr "تأیید"
-
-msgid "The Tree Root"
-msgstr "ریشه درخت"
-
-msgid "The Selected Node"
-msgstr "گره انتخاب شده"
 
 msgid "Rename"
 msgstr "تغییر نام"
@@ -734,9 +725,6 @@ msgstr "ردیف ها"
 
 msgid "Columns"
 msgstr "ستون ها"
-
-msgid "Default Width"
-msgstr "عرض پیشفرض"
 
 msgid "Table Size"
 msgstr "اندازه جدول"
@@ -2581,12 +2569,6 @@ msgstr "دخیره تصویر به عنوان PNG..."
 msgid "Save the Selected Image as a PNG file"
 msgstr "ذخیره تصویر انتخاب شده به عنوان فایل PNG"
 
-msgid "_Edit Image..."
-msgstr "ویرایش تصویر..."
-
-msgid "Edit the Selected Image"
-msgstr "ویرایش تصویر انتخاب شده"
-
 msgid "C_ut Image"
 msgstr "برش تصویر"
 
@@ -2985,9 +2967,6 @@ msgstr "عرض تب"
 msgid "Insert Spaces Instead of Tabs"
 msgstr "درج فضای خالی معمولی بجای تب"
 
-msgid "Use Line Wrapping"
-msgstr "استفاده از دسته بندی خط"
-
 msgid "Line Wrapping Indentation"
 msgstr "تو رفتگی دسته بندی خط"
 
@@ -3202,6 +3181,868 @@ msgstr "سند Leo"
 
 msgid "Are you sure to Reset to Default?"
 msgstr "آیا از بازگرداندن به حالت پیش فرض اطمینان دارید؟"
+
+msgid "A Fork of CherryTree"
+msgstr ""
+
+msgid "This format cannot store password protected areas. Unlock them first."
+msgstr ""
+
+#, c-format
+msgid "AI agent deletions allowed until %s"
+msgstr "حذف توسط عامل‌های هوش مصنوعی تا %s مجاز است"
+
+msgid "Password _Protection"
+msgstr "محافظت با رمز عبور"
+
+msgid "Co_lumn"
+msgstr "ستون"
+
+msgid "_Row"
+msgstr "سطر"
+
+msgid "New _Drawing Canvas"
+msgstr "بوم نقاشی جدید"
+
+msgid "Create a New Drawing Canvas"
+msgstr "ساخت بوم نقاشی جدید"
+
+msgid "Canvas _Editing Mode"
+msgstr "حالت ویرایش بوم‌ها"
+
+msgid "Toggle Canvas Editing Mode On/Off"
+msgstr "روشن/خاموش کردن حالت ویرایش بوم‌ها"
+
+msgid "Insert _Emoji..."
+msgstr "درج شکلک..."
+
+msgid "Insert an Emoji"
+msgstr "درج شکلک"
+
+msgid "Insert Horizontal _Line"
+msgstr "درج خط افقی"
+
+msgid "Insert Horizontal Line"
+msgstr "درج خط افقی"
+
+msgid "Cu_t"
+msgstr "بریدن"
+
+msgid "Cut"
+msgstr "بریدن"
+
+msgid "_Copy"
+msgstr "رونوشت"
+
+msgid "Copy"
+msgstr "رونوشت"
+
+msgid "_Paste"
+msgstr "جای گذاری"
+
+msgid "Cell Align H. _Left"
+msgstr "تراز خانه به چپ"
+
+msgid "Align Current Cell Content Horizontally Left"
+msgstr "تراز محتوای خانهٔ کنونی به چپ"
+
+msgid "Cell Align H. _Center"
+msgstr "وسط‌چین کردن افقی خانه"
+
+msgid "Align Current Cell Content Horizontally Center"
+msgstr "وسط‌چین کردن افقی محتوای خانهٔ کنونی"
+
+msgid "Cell Align H. _Right"
+msgstr "تراز خانه به راست"
+
+msgid "Align Current Cell Content Horizontally Right"
+msgstr "تراز محتوای خانهٔ کنونی به راست"
+
+msgid "Allow/Deny _AI Agent Access"
+msgstr "اجازه/رد دسترسی عامل‌های هوش مصنوعی"
+
+msgid "Toggle Allow/Deny AI Agent (MCP) Access to the Open Document"
+msgstr "اجازه دادن یا رد کردن دسترسی عامل‌های هوش مصنوعی (MCP) به سند باز"
+
+msgid "OCR All _Images"
+msgstr "‏OCR همهٔ تصویرها"
+
+msgid "Run OCR on All Images Without OCR Text"
+msgstr "خواندن همهٔ تصویرهای بدون متن OCR"
+
+msgid "_Re-OCR All Images"
+msgstr "تکرار OCR همهٔ تصویرها"
+
+msgid "Re-run OCR on All Images"
+msgstr "خواندن دوبارهٔ همهٔ تصویرها با OCR"
+
+msgid "_Password Protect Subtree..."
+msgstr "محافظت از زیردرخت با رمز عبور..."
+
+msgid "Encrypt the Selected Node and its Subnodes with a Password"
+msgstr "رمزگذاری گرهٔ انتخاب‌شده و زیرگره‌هایش با رمز عبور"
+
+msgid "Chan_ge Subtree Password..."
+msgstr "تغییر رمز عبور زیردرخت..."
+
+msgid "Change the Password of the Selected Password Protected Area"
+msgstr "تغییر رمز عبور بخش محافظت‌شدهٔ انتخاب‌شده"
+
+msgid "Remo_ve Password Protection..."
+msgstr "برداشتن محافظت با رمز عبور..."
+
+msgid "Remove the Password Protection from the Selected Area"
+msgstr "برداشتن محافظت با رمز عبور از بخش انتخاب‌شده"
+
+msgid "_Lock Protected Areas"
+msgstr "قفل کردن بخش‌های محافظت‌شده"
+
+msgid "Lock Every Unlocked Password Protected Area Now"
+msgstr "قفل کردن همهٔ بخش‌های محافظت‌شدهٔ باز، هم‌اکنون"
+
+msgid "Show/Hide _Timeline Panel"
+msgstr "نمایش/پنهان کردن خط زمان"
+
+msgid "Toggle Show/Hide Timeline Panel"
+msgstr "نمایش یا پنهان کردن پنل خط زمان"
+
+msgid "Image _Properties..."
+msgstr "ویژگی‌های تصویر..."
+
+msgid "_OCR This Image"
+msgstr "‏OCR این تصویر"
+
+msgid "Run OCR on This Image"
+msgstr "خواندن متن این تصویر با OCR"
+
+msgid "Canvas"
+msgstr "بوم"
+
+msgid "Show Password"
+msgstr "نمایش رمز عبور"
+
+msgid "Copied"
+msgstr ""
+
+msgid "AI Agent"
+msgstr "عامل هوش مصنوعی"
+
+msgid "Deny"
+msgstr "رد کردن"
+
+msgid "Allow Deletions for 10 Minutes"
+msgstr "اجازهٔ حذف برای ۱۰ دقیقه"
+
+msgid "Allow"
+msgstr "اجازه دادن"
+
+#, c-format
+msgid "Enter Password for '%s'"
+msgstr "رمز عبور '%s' را وارد کنید"
+
+#, c-format
+msgid "Password Protect '%s'"
+msgstr "محافظت از '%s' با رمز عبور"
+
+msgid "Repeat Password"
+msgstr "تکرار رمز عبور"
+
+msgid "This node and all its subnodes will be encrypted in the document."
+msgstr "این گره و همهٔ زیرگره‌هایش در سند رمزگذاری می‌شوند."
+
+msgid "If you lose this password the content cannot be recovered."
+msgstr "اگر این رمز عبور را گم کنید، محتوا بازیابی نمی‌شود."
+
+msgid "Menu Bar"
+msgstr "نوار منو"
+
+msgid "Context Menus"
+msgstr "منوهای زمینه"
+
+msgid "Timeline"
+msgstr "خط زمان"
+
+msgid "Enable Node Size in Statusbar"
+msgstr ""
+
+msgid "Enable Subnodes Count in Statusbar"
+msgstr ""
+
+msgid "Show Node Name Header"
+msgstr ""
+
+msgid "Show Node Name in Header"
+msgstr ""
+
+msgid "Auto-Size Last Visited Node Buttons to Fit Name"
+msgstr ""
+
+msgid "Last Visited Nodes as History (Allow Duplicates)"
+msgstr ""
+
+msgid "Header Bar Full Window Width"
+msgstr ""
+
+msgid "Enable Timeline"
+msgstr "فعال کردن خط زمان"
+
+msgid "Retention (days of use)"
+msgstr "نگهداری (روزهای استفاده)"
+
+msgid ""
+"Entries are kept for this many days that CherryTree is actually used, not "
+"calendar days. 0 = unlimited."
+msgstr ""
+
+msgid "Retention"
+msgstr "نگهداری"
+
+msgid "Replay cycles"
+msgstr "دورهای بازپخش"
+
+msgid ""
+"Number of times to cycle between before/after states when replaying a "
+"timeline entry."
+msgstr ""
+"تعداد دفعاتی که هنگام بازپخش یک مورد خط زمان، حالت پیش و پس از تغییر جابه‌جا "
+"می‌شوند."
+
+msgid "Highlight Color"
+msgstr "رنگ برجسته‌سازی"
+
+msgid "Color of the area highlighted while a timeline entry is replayed."
+msgstr ""
+
+msgid "Replay"
+msgstr "بازپخش"
+
+msgid "Show Node Icons"
+msgstr "نمایش نماد گره‌ها"
+
+msgid "Show Visited Nodes"
+msgstr "نمایش گره‌های بازدیدشده"
+
+msgid ""
+"Opening a node adds it to the timeline, so that the timeline lists the nodes "
+"visited as well as the ones changed."
+msgstr ""
+"با باز کردن یک گره، آن گره به خط زمان افزوده می‌شود تا علاوه بر گره‌های "
+"تغییریافته، گره‌های بازدیدشده هم فهرست شوند."
+
+msgid "Display"
+msgstr "نمایش"
+
+msgid "Clear Timeline"
+msgstr "پاک کردن خط زمان"
+
+msgid "Actions"
+msgstr "کارها"
+
+msgid "Some Password Protected Areas are Locked."
+msgstr "برخی بخش‌های محافظت‌شده با رمز عبور قفل هستند."
+
+msgid "Their content will be left out of the export:"
+msgstr "محتوای آن‌ها در خروجی نمی‌آید:"
+
+msgid "Continue anyway?"
+msgstr "با این حال ادامه می‌دهید؟"
+
+msgid "A password protected area cannot contain another one."
+msgstr "بخش محافظت‌شده با رمز عبور نمی‌تواند بخش دیگری را در بر بگیرد."
+
+msgid "Move out of the Password Protected Area?"
+msgstr "به بیرون از بخش محافظت‌شده با رمز عبور منتقل شود؟"
+
+msgid "This node and its subnodes will no longer be encrypted."
+msgstr "این گره و زیرگره‌هایش دیگر رمزگذاری نخواهند شد."
+
+msgid "This Password Protected Area is Locked."
+msgstr "این بخش محافظت‌شده با رمز عبور قفل است."
+
+msgid "Unlock it first, so that you can see what would be deleted."
+msgstr "ابتدا قفل آن را باز کنید تا ببینید چه چیزی حذف می‌شود."
+
+#, c-format
+msgid "Node '%s' not found"
+msgstr "گره '%s' پیدا نشد"
+
+msgid "This format cannot store password protected areas."
+msgstr ""
+
+msgid "Unlock these areas first, or save as a SQLite document:"
+msgstr ""
+
+msgid "Save the Protected Content Unencrypted?"
+msgstr ""
+
+msgid ""
+"This format cannot store password protected areas. The content of every "
+"protected area will be written to the new document unencrypted, and the "
+"protection will not carry over."
+msgstr ""
+
+msgid "This node is already password protected."
+msgstr "این گره از پیش با رمز عبور محافظت شده است."
+
+msgid "This node is already inside a password protected area."
+msgstr "این گره از پیش درون یک بخش محافظت‌شده با رمز عبور است."
+
+msgid "Password protected areas require the SQLite document format."
+msgstr ""
+
+msgid "This node is not password protected."
+msgstr "این گره با رمز عبور محافظت نشده است."
+
+msgid "Remove the Password Protection?"
+msgstr "محافظت با رمز عبور برداشته شود؟"
+
+msgid "This document has no password protected areas."
+msgstr "این سند بخش محافظت‌شده با رمز عبور ندارد."
+
+msgid "Drawing Canvases"
+msgstr "بوم‌های نقاشی"
+
+msgid "Text in Images"
+msgstr "متن درون تصویرها"
+
+msgid ""
+"At least one password protected area was skipped because it is locked.\n"
+"Unlock it and search again to include its content."
+msgstr ""
+"دست‌کم یک بخش محافظت‌شده با رمز عبور کنار گذاشته شد، چون قفل است.\n"
+"قفل آن را باز کنید و دوباره جستجو کنید تا محتوایش هم بیاید."
+
+msgid "Inserting a Table inside a Rich Table Cell is not supported."
+msgstr "درج جدول در خانهٔ جدول قالب‌دار پشتیبانی نمی‌شود."
+
+msgid "Inserting a CodeBox inside a Rich Table Cell is not supported."
+msgstr ""
+
+msgid ""
+"Inserting a Table of Contents inside a Rich Table Cell is not supported."
+msgstr "درج فهرست مطالب در خانهٔ جدول قالب‌دار پشتیبانی نمی‌شود."
+
+msgid "Select"
+msgstr "انتخاب"
+
+msgid "Pencil"
+msgstr "مداد"
+
+msgid "Shape"
+msgstr "شکل"
+
+msgid "Rotate"
+msgstr "چرخاندن"
+
+msgid "Polyline"
+msgstr "خط شکسته"
+
+msgid "Bezier Curve"
+msgstr "منحنی بزیه"
+
+msgid "Rectangle"
+msgstr "مستطیل"
+
+msgid "Rounded Rectangle"
+msgstr "مستطیل گوشه‌گرد"
+
+msgid "Ellipse"
+msgstr "بیضی"
+
+msgid "Triangle"
+msgstr "مثلث"
+
+msgid "Diamond"
+msgstr "لوزی"
+
+msgid "Arrow"
+msgstr "پیکان"
+
+msgid "Double Arrow"
+msgstr "پیکان دوطرفه"
+
+msgid "Shape (Rectangle)"
+msgstr "شکل (مستطیل)"
+
+msgid "Shape (Rounded Rectangle)"
+msgstr "شکل (مستطیل گوشه‌گرد)"
+
+msgid "Shape (Ellipse)"
+msgstr "شکل (بیضی)"
+
+msgid "Shape (Triangle)"
+msgstr "شکل (مثلث)"
+
+msgid "Shape (Diamond)"
+msgstr "شکل (لوزی)"
+
+msgid "Shape (Arrow)"
+msgstr "شکل (پیکان)"
+
+msgid "Shape (Double Arrow)"
+msgstr "شکل (پیکان دوطرفه)"
+
+msgid "Line Width"
+msgstr "ضخامت خط"
+
+msgid "Arrow Heads"
+msgstr "سر پیکان‌ها"
+
+msgid "None"
+msgstr "هیچ‌کدام"
+
+msgid "End (Solid)"
+msgstr "پایان (توپر)"
+
+msgid "End (Open)"
+msgstr "پایان (باز)"
+
+msgid "Start (Solid)"
+msgstr "آغاز (توپر)"
+
+msgid "Start (Open)"
+msgstr "آغاز (باز)"
+
+msgid "Both (Solid)"
+msgstr "هر دو (توپر)"
+
+msgid "Both (Open)"
+msgstr "هر دو (باز)"
+
+msgid "Line Style"
+msgstr "سبک خط"
+
+msgid "Choose Color"
+msgstr ""
+
+msgid "Stroke Color"
+msgstr "رنگ خط"
+
+msgid "Fill Color"
+msgstr "رنگ پرکردن"
+
+msgid "Opacity"
+msgstr "کدری"
+
+msgid "Fill"
+msgstr "پرکردن"
+
+msgid "Fill shapes"
+msgstr "پر کردن شکل‌ها"
+
+msgid "Canvas Properties"
+msgstr "ویژگی‌های بوم"
+
+msgid "Delete Drawing Canvas"
+msgstr "حذف بوم نقاشی"
+
+msgid "Are you sure you want to delete this drawing canvas?"
+msgstr "آیا مطمئنید که می‌خواهید این بوم نقاشی را حذف کنید؟"
+
+msgid "Insert Text"
+msgstr "درج متن"
+
+msgid "Text:"
+msgstr ""
+
+msgid "Font:"
+msgstr ""
+
+msgid "Cut Strokes"
+msgstr "بریدن خط‌ها"
+
+msgid "Copy Strokes"
+msgstr "رونوشت خط‌ها"
+
+msgid "Paste Strokes"
+msgstr "جای‌گذاری خط‌ها"
+
+msgid "Delete Strokes"
+msgstr "حذف خط‌ها"
+
+msgid "Canvas Properties..."
+msgstr "ویژگی‌های بوم..."
+
+msgid "Cut Drawing Canvas"
+msgstr "بریدن بوم نقاشی"
+
+msgid "Copy Drawing Canvas"
+msgstr "رونوشت بوم نقاشی"
+
+msgid "Paste Drawing Canvas"
+msgstr "جای‌گذاری بوم نقاشی"
+
+msgid "AI Agent Access Denied"
+msgstr "دسترسی عامل‌های هوش مصنوعی رد شد"
+
+msgid "AI Agent Access Allowed"
+msgstr "دسترسی عامل‌های هوش مصنوعی مجاز شد"
+
+msgid "AI agents can now read and change the open document."
+msgstr "اکنون عامل‌های هوش مصنوعی می‌توانند سند باز را بخوانند و تغییر دهند."
+
+msgid "To connect an agent, do this once:"
+msgstr "برای اتصال یک عامل، یک بار این کار را انجام دهید:"
+
+msgid "<b>Claude Code</b>, in a terminal:"
+msgstr ""
+
+msgid "<b>Codex CLI</b>, in a terminal:"
+msgstr ""
+
+msgid "<b>Gemini CLI</b>, in ~/.gemini/settings.json under \"mcpServers\":"
+msgstr ""
+
+msgid ""
+"<b>GitHub Copilot</b>, in ~/.copilot/mcp-config.json under \"mcpServers\":"
+msgstr ""
+
+msgid ""
+"Deletions by an agent ask you first, and every change an agent makes can be "
+"undone with Undo."
+msgstr ""
+"عامل پیش از حذف از شما می‌پرسد و هر تغییری که عامل بدهد با واگرد برگشت‌پذیر "
+"است."
+
+msgid "Table of Contents"
+msgstr "فهرست مطالب"
+
+msgid ""
+"The Text in this Table cannot be Formatted.\n"
+"To Format it, select \"Rich Table\" in \"Edit Table Properties\"."
+msgstr ""
+
+msgid "The Text in a CodeBox cannot be Formatted."
+msgstr ""
+
+msgid "Node"
+msgstr "گره"
+
+msgid "Operation"
+msgstr "عملیات"
+
+msgid "Time"
+msgstr "زمان"
+
+msgid "deleted"
+msgstr "حذف شد"
+
+msgid "Visited"
+msgstr "بازدید شد"
+
+msgid "1 action"
+msgstr "۱ کار"
+
+#, c-format
+msgid "%s actions"
+msgstr "%s کار"
+
+msgid "Move to "
+msgstr ""
+
+msgid "Image"
+msgstr "تصویر"
+
+msgid "LaTeX"
+msgstr "LaTeX"
+
+msgid "Anchor"
+msgstr "لنگر"
+
+msgid "Embedded File"
+msgstr "فایل جاسازی‌شده"
+
+msgid "Terminal"
+msgstr ""
+
+msgid "Link"
+msgstr "پیوند"
+
+msgid "Codebox"
+msgstr ""
+
+msgid "Table Cell"
+msgstr "خانهٔ جدول"
+
+msgid "Context Menu:"
+msgstr "منوی زمینه:"
+
+msgid "Use Line Wrapping (CodeBoxes and Tables)"
+msgstr ""
+
+msgid "Lock Password Protected Areas After"
+msgstr "قفل کردن بخش‌های محافظت‌شده با رمز عبور پس از"
+
+msgid "Minutes of Inactivity"
+msgstr "دقیقه بدون فعالیت"
+
+msgid "Ask Before AI Agents Delete"
+msgstr "پرسیدن پیش از حذف توسط عامل‌های هوش مصنوعی"
+
+msgid "Edit"
+msgstr ""
+
+msgid "Insert"
+msgstr "درج"
+
+msgid "Search"
+msgstr "جستجو"
+
+msgid "Move Menu Up"
+msgstr "انتقال منو به بالا"
+
+msgid "Move Menu Down"
+msgstr "انتقال منو به پایین"
+
+msgid "Menu:"
+msgstr "منو:"
+
+msgid "end submenu"
+msgstr ""
+
+msgid "New Submenu..."
+msgstr "زیرمنوی جدید..."
+
+msgid "Move to Parent..."
+msgstr "انتقال به منوی بالاتر..."
+
+msgid "Submenu Name"
+msgstr "نام زیرمنو"
+
+msgid "Select the Target Parent Node"
+msgstr "گرهٔ پدر مقصد را انتخاب کنید"
+
+msgid "Protected"
+msgstr "محافظت‌شده"
+
+msgid "Invalid node."
+msgstr "گرهٔ نامعتبر."
+
+msgid ""
+"This area contains a shared node whose other instances are outside it.\n"
+"Move them in or out before protecting the area."
+msgstr ""
+
+msgid "Failed to read the content of the area."
+msgstr "خواندن محتوای بخش ممکن نشد."
+
+msgid "Failed to encrypt the content of the area."
+msgstr "رمزگذاری محتوای بخش ممکن نشد."
+
+msgid "Failed to derive the encryption key."
+msgstr "ساخت کلید رمزگذاری ممکن نشد."
+
+msgid "The area is not unlocked."
+msgstr "قفل این بخش باز نیست."
+
+msgid "Wrong Password"
+msgstr "رمز عبور نادرست"
+
+msgid "Failed to restore the content of the area."
+msgstr "بازگرداندن محتوای بخش ممکن نشد."
+
+msgid "Created:"
+msgstr ""
+
+msgid "Modified:"
+msgstr ""
+
+msgid "Pixels"
+msgstr "پیکسل"
+
+msgid "Percentage"
+msgstr "درصد"
+
+msgid "Lock aspect ratio"
+msgstr "حفظ تناسب"
+
+msgid "OCR"
+msgstr "OCR"
+
+msgid "Scanned"
+msgstr "پویش شد"
+
+msgid "Not scanned"
+msgstr "پویش نشده"
+
+msgid "Show OCR Text"
+msgstr "نمایش متن OCR"
+
+msgid "Rescan OCR"
+msgstr "تکرار OCR"
+
+msgid "Queue full, try later"
+msgstr ""
+
+msgid "Scanning..."
+msgstr "در حال پویش..."
+
+msgid "Follow Preferences"
+msgstr ""
+
+msgid "Fit Content"
+msgstr ""
+
+msgid "Fixed"
+msgstr ""
+
+msgid "Color"
+msgstr "رنگ"
+
+msgid "Background"
+msgstr "پس‌زمینه"
+
+msgid "Corner Radius"
+msgstr "شعاع گوشه‌ها"
+
+msgid "Show Canvas Border When Inactive"
+msgstr "نمایش حاشیهٔ بوم هنگام غیرفعال بودن"
+
+msgid "Appearance"
+msgstr "ظاهر"
+
+msgid "Min Width"
+msgstr "کمترین عرض"
+
+msgid "Min Height"
+msgstr "کمترین ارتفاع"
+
+msgid "Rich Table (supports bold, italic, images, etc.)"
+msgstr ""
+
+msgid "Border Width"
+msgstr "ضخامت حاشیه"
+
+msgid "Border Color"
+msgstr "رنگ حاشیه"
+
+msgid "Background Color"
+msgstr "رنگ پس‌زمینه"
+
+msgid "Border"
+msgstr "حاشیه"
+
+msgid "Apply to:"
+msgstr "اعمال به:"
+
+msgid "Cell"
+msgstr "سلول"
+
+msgid "Row"
+msgstr "سطر"
+
+msgid "Column"
+msgstr "ستون"
+
+msgid "Column Width"
+msgstr "پهنای ستون"
+
+msgid "Row Height"
+msgstr "ارتفاع سطر"
+
+msgid "Text Alignment"
+msgstr "تراز متن"
+
+msgid "Horizontal:"
+msgstr "افقی:"
+
+msgid "Left"
+msgstr "چپ"
+
+msgid "Center"
+msgstr "وسط"
+
+msgid "Vertical:"
+msgstr "عمودی:"
+
+msgid "Top"
+msgstr "بالا"
+
+msgid "Middle"
+msgstr "میانه"
+
+msgid "Bottom"
+msgstr "پایین"
+
+msgid "Text Reflow"
+msgstr "شکستن متن"
+
+msgid "Wrap text"
+msgstr "شکستن متن"
+
+#, c-format
+msgid ""
+"You are loading a legacy document format (%s).\n"
+"Use \"Save As\" to save it as a %s file to correctly support all features of "
+"this version."
+msgstr ""
+"شما سندی با قالب قدیمی (%s) را باز می‌کنید.\n"
+"با «ذخیره به عنوان» آن را به‌صورت فایل %s ذخیره کنید تا همهٔ امکانات این نسخه "
+"کار کنند."
+
+msgid "Strikethrough"
+msgstr "خط‌خورده"
+
+msgid "Hide from AI Agents"
+msgstr "پنهان کردن از عامل‌های هوش مصنوعی"
+
+msgid "Wrap Lines"
+msgstr "شکستن خطوط"
+
+msgid "Password Protected (unlocked)"
+msgstr "محافظت‌شده با رمز عبور (قفل باز)"
+
+msgid "Password Protected (locked)"
+msgstr "محافظت‌شده با رمز عبور (قفل)"
+
+#, c-format
+msgid "Inside the protected area '%s'"
+msgstr "درون بخش محافظت‌شدهٔ '%s'"
+
+msgid "Total Size"
+msgstr "اندازهٔ کل"
+
+msgid "…"
+msgstr "…"
+
+msgid "Images"
+msgstr "تصویرها"
+
+msgid "OCR Scanned"
+msgstr "خوانده‌شده با OCR"
+
+msgid "Undo Multiple Actions"
+msgstr ""
+
+msgid "Redo Multiple Actions"
+msgstr ""
+
+msgid "No actions to undo"
+msgstr "کاری برای واگرد نیست"
+
+msgid "No actions to redo"
+msgstr "کاری برای انجام دوباره نیست"
+
+#~ msgid "Who is the Parent?"
+#~ msgstr "والد کدام است؟"
+
+#~ msgid "The Tree Root"
+#~ msgstr "ریشه درخت"
+
+#~ msgid "The Selected Node"
+#~ msgstr "گره انتخاب شده"
+
+#~ msgid "Default Width"
+#~ msgstr "عرض پیشفرض"
+
+#~ msgid "_Edit Image..."
+#~ msgstr "ویرایش تصویر..."
+
+#~ msgid "Edit the Selected Image"
+#~ msgstr "ویرایش تصویر انتخاب شده"
+
+#~ msgid "Use Line Wrapping"
+#~ msgstr "استفاده از دسته بندی خط"
 
 #~ msgid "Format _Latest"
 #~ msgstr "قالب بندی اخیر"

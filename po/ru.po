@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CherryTree\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-27 22:52+0100\n"
 "PO-Revision-Date: 2025-02-09 21:45+0500\n"
 "Last-Translator: Viktor Polyanskiy <camilot55@ya.ru>\n"
 "Language-Team: Russian <camilot55@yandex.ru>\n"
@@ -184,20 +184,11 @@ msgstr "Обновления не найдены! Вы используете п
 msgid "You Are Using a Development Version."
 msgstr "Вы используете версию для разработчика"
 
-msgid "Who is the Parent?"
-msgstr "Добавить в..."
-
 msgid "Cancel"
 msgstr "Отмена"
 
 msgid "OK"
 msgstr "ОК"
-
-msgid "The Tree Root"
-msgstr "Дерево"
-
-msgid "The Selected Node"
-msgstr "Ветвь"
 
 msgid "Rename"
 msgstr "Переименовать"
@@ -789,9 +780,6 @@ msgstr "Число строк:"
 
 msgid "Columns"
 msgstr "Число столбцов:"
-
-msgid "Default Width"
-msgstr "Значение:"
 
 msgid "Table Size"
 msgstr "Размер таблицы"
@@ -3398,16 +3386,6 @@ msgstr ""
 "\n"
 "Сохранить изображение в формате PNG"
 
-msgid "_Edit Image..."
-msgstr "Свойства изображения..."
-
-msgid "Edit the Selected Image"
-msgstr ""
-"Свойства изображения...\n"
-"\n"
-"Изменить свойства изображения:\n"
-"ширину, высоту и поворот"
-
 msgid "C_ut Image"
 msgstr "Вырезать изображение"
 
@@ -3842,9 +3820,6 @@ msgstr "Ширина табуляции"
 msgid "Insert Spaces Instead of Tabs"
 msgstr "Пробелы вместо табуляции"
 
-msgid "Use Line Wrapping"
-msgstr "Переносить строки"
-
 msgid "Line Wrapping Indentation"
 msgstr "Отступ строк при переносе"
 
@@ -4066,6 +4041,873 @@ msgstr "Документ Leo"
 
 msgid "Are you sure to Reset to Default?"
 msgstr "Восстановить значения по умолчанию?"
+
+msgid "A Fork of CherryTree"
+msgstr ""
+
+msgid "This format cannot store password protected areas. Unlock them first."
+msgstr ""
+
+#, c-format
+msgid "AI agent deletions allowed until %s"
+msgstr "Удаление агентами ИИ разрешено до %s"
+
+msgid "Password _Protection"
+msgstr "_Защита паролем"
+
+msgid "Co_lumn"
+msgstr "_Столбец"
+
+msgid "_Row"
+msgstr "С_трока"
+
+msgid "New _Drawing Canvas"
+msgstr "_Новый холст"
+
+msgid "Create a New Drawing Canvas"
+msgstr "Создать новый холст для рисования"
+
+msgid "Canvas _Editing Mode"
+msgstr "_Режим правки холстов"
+
+msgid "Toggle Canvas Editing Mode On/Off"
+msgstr "Включить/выключить режим правки холстов"
+
+msgid "Insert _Emoji..."
+msgstr "_Вставить эмодзи..."
+
+msgid "Insert an Emoji"
+msgstr "Вставить эмодзи"
+
+msgid "Insert Horizontal _Line"
+msgstr "Вставить _горизонтальную линию"
+
+msgid "Insert Horizontal Line"
+msgstr "Вставить горизонтальную линию"
+
+msgid "Cu_t"
+msgstr "_Вырезать"
+
+msgid "Cut"
+msgstr "Вырезать"
+
+msgid "_Copy"
+msgstr "_Копировать"
+
+msgid "Copy"
+msgstr "Копировать"
+
+msgid "_Paste"
+msgstr "В_ставить"
+
+msgid "Cell Align H. _Left"
+msgstr "_Выровнять ячейку влево"
+
+msgid "Align Current Cell Content Horizontally Left"
+msgstr "Выровнять содержимое текущей ячейки влево"
+
+msgid "Cell Align H. _Center"
+msgstr "Выровнять _ячейку по центру"
+
+msgid "Align Current Cell Content Horizontally Center"
+msgstr "Выровнять содержимое текущей ячейки по центру по горизонтали"
+
+msgid "Cell Align H. _Right"
+msgstr "В_ыровнять ячейку вправо"
+
+msgid "Align Current Cell Content Horizontally Right"
+msgstr "Выровнять содержимое текущей ячейки вправо"
+
+msgid "Allow/Deny _AI Agent Access"
+msgstr "_Разрешить/запретить доступ агентам ИИ"
+
+msgid "Toggle Allow/Deny AI Agent (MCP) Access to the Open Document"
+msgstr "Разрешить или запретить агентам ИИ (MCP) доступ к открытому документу"
+
+msgid "OCR All _Images"
+msgstr "_OCR всех изображений"
+
+msgid "Run OCR on All Images Without OCR Text"
+msgstr "Прочитать с помощью OCR все изображения без текста OCR"
+
+msgid "_Re-OCR All Images"
+msgstr "_Повторить OCR всех изображений"
+
+msgid "Re-run OCR on All Images"
+msgstr "Заново прочитать с помощью OCR все изображения"
+
+msgid "_Password Protect Subtree..."
+msgstr "_Защитить поддерево паролем..."
+
+msgid "Encrypt the Selected Node and its Subnodes with a Password"
+msgstr "Зашифровать паролем выбранную ветвь и её дочерние ветви"
+
+msgid "Chan_ge Subtree Password..."
+msgstr "_Изменить пароль поддерева..."
+
+msgid "Change the Password of the Selected Password Protected Area"
+msgstr "Изменить пароль выбранной защищённой области"
+
+msgid "Remo_ve Password Protection..."
+msgstr "_Убрать защиту паролем..."
+
+msgid "Remove the Password Protection from the Selected Area"
+msgstr "Убрать защиту паролем с выбранной области"
+
+msgid "_Lock Protected Areas"
+msgstr "Заблокировать защищённые _области"
+
+msgid "Lock Every Unlocked Password Protected Area Now"
+msgstr "Сейчас заблокировать все разблокированные защищённые области"
+
+msgid "Show/Hide _Timeline Panel"
+msgstr "_Показать/скрыть историю"
+
+msgid "Toggle Show/Hide Timeline Panel"
+msgstr "Показать или скрыть панель истории"
+
+msgid "Image _Properties..."
+msgstr "_Свойства изображения..."
+
+msgid "_OCR This Image"
+msgstr "_OCR этого изображения"
+
+msgid "Run OCR on This Image"
+msgstr "Прочитать текст этого изображения с помощью OCR"
+
+msgid "Canvas"
+msgstr "Холст"
+
+msgid "Show Password"
+msgstr "Показать пароль"
+
+msgid "Copied"
+msgstr ""
+
+msgid "AI Agent"
+msgstr "Агент ИИ"
+
+msgid "Deny"
+msgstr "Запретить"
+
+msgid "Allow Deletions for 10 Minutes"
+msgstr "Разрешить удаление на 10 минут"
+
+msgid "Allow"
+msgstr "Разрешить"
+
+#, c-format
+msgid "Enter Password for '%s'"
+msgstr "Введите пароль для '%s'"
+
+#, c-format
+msgid "Password Protect '%s'"
+msgstr "Защитить '%s' паролем"
+
+msgid "Repeat Password"
+msgstr "Повторите пароль"
+
+msgid "This node and all its subnodes will be encrypted in the document."
+msgstr "Эта ветвь и все её дочерние ветви будут зашифрованы в документе."
+
+msgid "If you lose this password the content cannot be recovered."
+msgstr "Если вы потеряете этот пароль, содержимое нельзя будет восстановить."
+
+msgid "Menu Bar"
+msgstr "Строка меню"
+
+msgid "Context Menus"
+msgstr "Контекстные меню"
+
+msgid "Timeline"
+msgstr "История"
+
+msgid "Enable Node Size in Statusbar"
+msgstr ""
+
+msgid "Enable Subnodes Count in Statusbar"
+msgstr ""
+
+msgid "Show Node Name Header"
+msgstr ""
+
+msgid "Show Node Name in Header"
+msgstr ""
+
+msgid "Auto-Size Last Visited Node Buttons to Fit Name"
+msgstr ""
+
+msgid "Last Visited Nodes as History (Allow Duplicates)"
+msgstr ""
+
+msgid "Header Bar Full Window Width"
+msgstr ""
+
+msgid "Enable Timeline"
+msgstr "Включить историю"
+
+msgid "Retention (days of use)"
+msgstr "Хранение (дней использования)"
+
+msgid ""
+"Entries are kept for this many days that CherryTree is actually used, not "
+"calendar days. 0 = unlimited."
+msgstr ""
+
+msgid "Retention"
+msgstr "Хранение"
+
+msgid "Replay cycles"
+msgstr "Циклы воспроизведения"
+
+msgid ""
+"Number of times to cycle between before/after states when replaying a "
+"timeline entry."
+msgstr ""
+"Сколько раз чередовать состояния до и после при воспроизведении записи "
+"истории."
+
+msgid "Highlight Color"
+msgstr "Цвет выделения"
+
+msgid "Color of the area highlighted while a timeline entry is replayed."
+msgstr ""
+
+msgid "Replay"
+msgstr "Воспроизведение"
+
+msgid "Show Node Icons"
+msgstr "Показывать значки ветвей"
+
+msgid "Show Visited Nodes"
+msgstr "Показывать посещённые ветви"
+
+msgid ""
+"Opening a node adds it to the timeline, so that the timeline lists the nodes "
+"visited as well as the ones changed."
+msgstr ""
+"Открытая ветвь добавляется в историю, поэтому в ней видны не только "
+"изменённые, но и посещённые ветви."
+
+msgid "Display"
+msgstr "Отображение"
+
+msgid "Clear Timeline"
+msgstr "Очистить историю"
+
+msgid "Actions"
+msgstr "Действия"
+
+msgid "Some Password Protected Areas are Locked."
+msgstr "Некоторые области, защищённые паролем, заблокированы."
+
+msgid "Their content will be left out of the export:"
+msgstr "Их содержимое не попадёт в экспорт:"
+
+msgid "Continue anyway?"
+msgstr "Всё равно продолжить?"
+
+msgid "A password protected area cannot contain another one."
+msgstr "Область, защищённая паролем, не может содержать другую."
+
+msgid "Move out of the Password Protected Area?"
+msgstr "Переместить из области, защищённой паролем?"
+
+msgid "This node and its subnodes will no longer be encrypted."
+msgstr "Эта ветвь и её дочерние ветви больше не будут зашифрованы."
+
+msgid "This Password Protected Area is Locked."
+msgstr "Эта область, защищённая паролем, заблокирована."
+
+msgid "Unlock it first, so that you can see what would be deleted."
+msgstr "Сначала разблокируйте её, чтобы увидеть, что будет удалено."
+
+#, c-format
+msgid "Node '%s' not found"
+msgstr "Ветвь '%s' не найдена"
+
+msgid "This format cannot store password protected areas."
+msgstr ""
+
+msgid "Unlock these areas first, or save as a SQLite document:"
+msgstr ""
+
+msgid "Save the Protected Content Unencrypted?"
+msgstr ""
+
+msgid ""
+"This format cannot store password protected areas. The content of every "
+"protected area will be written to the new document unencrypted, and the "
+"protection will not carry over."
+msgstr ""
+
+msgid "This node is already password protected."
+msgstr "Эта ветвь уже защищена паролем."
+
+msgid "This node is already inside a password protected area."
+msgstr "Эта ветвь уже находится в области, защищённой паролем."
+
+msgid "Password protected areas require the SQLite document format."
+msgstr ""
+
+msgid "This node is not password protected."
+msgstr "Эта ветвь не защищена паролем."
+
+msgid "Remove the Password Protection?"
+msgstr "Убрать защиту паролем?"
+
+msgid "This document has no password protected areas."
+msgstr "В этом документе нет областей, защищённых паролем."
+
+msgid "Drawing Canvases"
+msgstr "Холсты для рисования"
+
+msgid "Text in Images"
+msgstr "Текст на изображениях"
+
+msgid ""
+"At least one password protected area was skipped because it is locked.\n"
+"Unlock it and search again to include its content."
+msgstr ""
+"По крайней мере одна область, защищённая паролем, была пропущена, потому что "
+"она заблокирована.\n"
+"Разблокируйте её и повторите поиск, чтобы включить её содержимое."
+
+msgid "Inserting a Table inside a Rich Table Cell is not supported."
+msgstr "Вставка таблицы в ячейку форматированной таблицы не поддерживается."
+
+msgid "Inserting a CodeBox inside a Rich Table Cell is not supported."
+msgstr ""
+
+msgid ""
+"Inserting a Table of Contents inside a Rich Table Cell is not supported."
+msgstr "Вставка оглавления в ячейку форматированной таблицы не поддерживается."
+
+msgid "Select"
+msgstr "Выбрать"
+
+msgid "Pencil"
+msgstr "Карандаш"
+
+msgid "Shape"
+msgstr "Фигура"
+
+msgid "Rotate"
+msgstr "Повернуть"
+
+msgid "Polyline"
+msgstr "Ломаная линия"
+
+msgid "Bezier Curve"
+msgstr "Кривая Безье"
+
+msgid "Rectangle"
+msgstr "Прямоугольник"
+
+msgid "Rounded Rectangle"
+msgstr "Скруглённый прямоугольник"
+
+msgid "Ellipse"
+msgstr "Эллипс"
+
+msgid "Triangle"
+msgstr "Треугольник"
+
+msgid "Diamond"
+msgstr "Ромб"
+
+msgid "Arrow"
+msgstr "Стрелка"
+
+msgid "Double Arrow"
+msgstr "Двойная стрелка"
+
+msgid "Shape (Rectangle)"
+msgstr "Фигура (Прямоугольник)"
+
+msgid "Shape (Rounded Rectangle)"
+msgstr "Фигура (Скруглённый прямоугольник)"
+
+msgid "Shape (Ellipse)"
+msgstr "Фигура (Эллипс)"
+
+msgid "Shape (Triangle)"
+msgstr "Фигура (Треугольник)"
+
+msgid "Shape (Diamond)"
+msgstr "Фигура (Ромб)"
+
+msgid "Shape (Arrow)"
+msgstr "Фигура (Стрелка)"
+
+msgid "Shape (Double Arrow)"
+msgstr "Фигура (Двойная стрелка)"
+
+msgid "Line Width"
+msgstr "Толщина линии"
+
+msgid "Arrow Heads"
+msgstr "Концы стрелок"
+
+msgid "None"
+msgstr "Нет"
+
+msgid "End (Solid)"
+msgstr "Конец (закрашенный)"
+
+msgid "End (Open)"
+msgstr "Конец (открытый)"
+
+msgid "Start (Solid)"
+msgstr "Начало (закрашенный)"
+
+msgid "Start (Open)"
+msgstr "Начало (открытый)"
+
+msgid "Both (Solid)"
+msgstr "Оба (закрашенный)"
+
+msgid "Both (Open)"
+msgstr "Оба (открытый)"
+
+msgid "Line Style"
+msgstr "Стиль линии"
+
+msgid "Choose Color"
+msgstr ""
+
+msgid "Stroke Color"
+msgstr "Цвет линии"
+
+msgid "Fill Color"
+msgstr "Цвет заливки"
+
+msgid "Opacity"
+msgstr "Непрозрачность"
+
+msgid "Fill"
+msgstr "Заливка"
+
+msgid "Fill shapes"
+msgstr "Заливать фигуры"
+
+msgid "Canvas Properties"
+msgstr "Свойства холста"
+
+msgid "Delete Drawing Canvas"
+msgstr "Удалить холст"
+
+msgid "Are you sure you want to delete this drawing canvas?"
+msgstr "Вы действительно хотите удалить этот холст?"
+
+msgid "Insert Text"
+msgstr "Вставить текст"
+
+msgid "Text:"
+msgstr ""
+
+msgid "Font:"
+msgstr ""
+
+msgid "Cut Strokes"
+msgstr "Вырезать линии"
+
+msgid "Copy Strokes"
+msgstr "Копировать линии"
+
+msgid "Paste Strokes"
+msgstr "Вставить линии"
+
+msgid "Delete Strokes"
+msgstr "Удалить линии"
+
+msgid "Canvas Properties..."
+msgstr "Свойства холста..."
+
+msgid "Cut Drawing Canvas"
+msgstr "Вырезать холст"
+
+msgid "Copy Drawing Canvas"
+msgstr "Копировать холст"
+
+msgid "Paste Drawing Canvas"
+msgstr "Вставить холст"
+
+msgid "AI Agent Access Denied"
+msgstr "Доступ агентов ИИ запрещён"
+
+msgid "AI Agent Access Allowed"
+msgstr "Доступ агентов ИИ разрешён"
+
+msgid "AI agents can now read and change the open document."
+msgstr "Теперь агенты ИИ могут читать и изменять открытый документ."
+
+msgid "To connect an agent, do this once:"
+msgstr "Чтобы подключить агента, один раз сделайте следующее:"
+
+msgid "<b>Claude Code</b>, in a terminal:"
+msgstr ""
+
+msgid "<b>Codex CLI</b>, in a terminal:"
+msgstr ""
+
+msgid "<b>Gemini CLI</b>, in ~/.gemini/settings.json under \"mcpServers\":"
+msgstr ""
+
+msgid ""
+"<b>GitHub Copilot</b>, in ~/.copilot/mcp-config.json under \"mcpServers\":"
+msgstr ""
+
+msgid ""
+"Deletions by an agent ask you first, and every change an agent makes can be "
+"undone with Undo."
+msgstr ""
+"Перед удалением агент спрашивает вас, а каждое изменение, сделанное агентом, "
+"можно отменить командой «Отменить»."
+
+msgid "Table of Contents"
+msgstr "Оглавление"
+
+msgid ""
+"The Text in this Table cannot be Formatted.\n"
+"To Format it, select \"Rich Table\" in \"Edit Table Properties\"."
+msgstr ""
+
+msgid "The Text in a CodeBox cannot be Formatted."
+msgstr ""
+
+msgid "Node"
+msgstr "Ветвь"
+
+msgid "Operation"
+msgstr "Операция"
+
+msgid "Time"
+msgstr "Время"
+
+msgid "deleted"
+msgstr "удалено"
+
+msgid "Visited"
+msgstr "Посещено"
+
+msgid "1 action"
+msgstr "1 действие"
+
+#, c-format
+msgid "%s actions"
+msgstr "Действий: %s"
+
+msgid "Move to "
+msgstr ""
+
+msgid "Image"
+msgstr "Изображение"
+
+msgid "LaTeX"
+msgstr "LaTeX"
+
+msgid "Anchor"
+msgstr "Якорь"
+
+msgid "Embedded File"
+msgstr "Встроенный файл"
+
+msgid "Terminal"
+msgstr ""
+
+msgid "Link"
+msgstr "Ссылка"
+
+msgid "Codebox"
+msgstr ""
+
+msgid "Table Cell"
+msgstr "Ячейка таблицы"
+
+msgid "Context Menu:"
+msgstr "Контекстное меню:"
+
+msgid "Use Line Wrapping (CodeBoxes and Tables)"
+msgstr ""
+
+msgid "Lock Password Protected Areas After"
+msgstr "Блокировать защищённые области через"
+
+msgid "Minutes of Inactivity"
+msgstr "Минуты бездействия"
+
+msgid "Ask Before AI Agents Delete"
+msgstr "Спрашивать, прежде чем агенты ИИ удаляют"
+
+msgid "Edit"
+msgstr ""
+
+msgid "Insert"
+msgstr "Вставка"
+
+msgid "Search"
+msgstr "Поиск"
+
+msgid "Move Menu Up"
+msgstr "Переместить меню вверх"
+
+msgid "Move Menu Down"
+msgstr "Переместить меню вниз"
+
+msgid "Menu:"
+msgstr "Меню:"
+
+msgid "end submenu"
+msgstr ""
+
+msgid "New Submenu..."
+msgstr "Новое подменю..."
+
+msgid "Move to Parent..."
+msgstr "Переместить в родительское меню..."
+
+msgid "Submenu Name"
+msgstr "Название подменю"
+
+msgid "Select the Target Parent Node"
+msgstr "Выберите целевую родительскую ветвь"
+
+msgid "Protected"
+msgstr "Защищено"
+
+msgid "Invalid node."
+msgstr "Недопустимая ветвь."
+
+msgid ""
+"This area contains a shared node whose other instances are outside it.\n"
+"Move them in or out before protecting the area."
+msgstr ""
+
+msgid "Failed to read the content of the area."
+msgstr "Не удалось прочитать содержимое области."
+
+msgid "Failed to encrypt the content of the area."
+msgstr "Не удалось зашифровать содержимое области."
+
+msgid "Failed to derive the encryption key."
+msgstr "Не удалось создать ключ шифрования."
+
+msgid "The area is not unlocked."
+msgstr "Область не разблокирована."
+
+msgid "Wrong Password"
+msgstr "Неверный пароль"
+
+msgid "Failed to restore the content of the area."
+msgstr "Не удалось восстановить содержимое области."
+
+msgid "Created:"
+msgstr ""
+
+msgid "Modified:"
+msgstr ""
+
+msgid "Pixels"
+msgstr "Пиксели"
+
+msgid "Percentage"
+msgstr "Проценты"
+
+msgid "Lock aspect ratio"
+msgstr "Сохранять пропорции"
+
+msgid "OCR"
+msgstr "OCR"
+
+msgid "Scanned"
+msgstr "Отсканировано"
+
+msgid "Not scanned"
+msgstr "Не отсканировано"
+
+msgid "Show OCR Text"
+msgstr "Показать текст OCR"
+
+msgid "Rescan OCR"
+msgstr "Повторить OCR"
+
+msgid "Queue full, try later"
+msgstr ""
+
+msgid "Scanning..."
+msgstr "Сканирование..."
+
+msgid "Follow Preferences"
+msgstr ""
+
+msgid "Fit Content"
+msgstr ""
+
+msgid "Fixed"
+msgstr ""
+
+msgid "Color"
+msgstr "Цвет"
+
+msgid "Background"
+msgstr "Фон"
+
+msgid "Corner Radius"
+msgstr "Радиус углов"
+
+msgid "Show Canvas Border When Inactive"
+msgstr "Показывать границу холста, когда он неактивен"
+
+msgid "Appearance"
+msgstr "Внешний вид"
+
+msgid "Min Width"
+msgstr "Минимальная ширина"
+
+msgid "Min Height"
+msgstr "Минимальная высота"
+
+msgid "Rich Table (supports bold, italic, images, etc.)"
+msgstr ""
+
+msgid "Border Width"
+msgstr "Толщина границы"
+
+msgid "Border Color"
+msgstr "Цвет границы"
+
+msgid "Background Color"
+msgstr "Цвет фона"
+
+msgid "Border"
+msgstr "Граница"
+
+msgid "Apply to:"
+msgstr "Применить к:"
+
+msgid "Cell"
+msgstr "Ячейка"
+
+msgid "Row"
+msgstr "Строка"
+
+msgid "Column"
+msgstr "Столбец"
+
+msgid "Column Width"
+msgstr "Ширина столбца"
+
+msgid "Row Height"
+msgstr "Высота строки"
+
+msgid "Text Alignment"
+msgstr "Выравнивание текста"
+
+msgid "Horizontal:"
+msgstr "По горизонтали:"
+
+msgid "Left"
+msgstr "Слева"
+
+msgid "Center"
+msgstr "По центру"
+
+msgid "Vertical:"
+msgstr "По вертикали:"
+
+msgid "Top"
+msgstr "Сверху"
+
+msgid "Middle"
+msgstr "Посередине"
+
+msgid "Bottom"
+msgstr "Снизу"
+
+msgid "Text Reflow"
+msgstr "Перенос текста"
+
+msgid "Wrap text"
+msgstr "Переносить текст"
+
+#, c-format
+msgid ""
+"You are loading a legacy document format (%s).\n"
+"Use \"Save As\" to save it as a %s file to correctly support all features of "
+"this version."
+msgstr ""
+"Вы открываете документ в старом формате (%s).\n"
+"С помощью команды «Сохранить как» сохраните его как файл %s, чтобы работали "
+"все возможности этой версии."
+
+msgid "Strikethrough"
+msgstr "Зачёркнутый"
+
+msgid "Hide from AI Agents"
+msgstr "Скрыть от агентов ИИ"
+
+msgid "Wrap Lines"
+msgstr "Переносить строки"
+
+msgid "Password Protected (unlocked)"
+msgstr "Защищено паролем (разблокировано)"
+
+msgid "Password Protected (locked)"
+msgstr "Защищено паролем (заблокировано)"
+
+#, c-format
+msgid "Inside the protected area '%s'"
+msgstr "Внутри защищённой области '%s'"
+
+msgid "Total Size"
+msgstr "Общий размер"
+
+msgid "…"
+msgstr "…"
+
+msgid "Images"
+msgstr "Изображения"
+
+msgid "OCR Scanned"
+msgstr "Прочитано OCR"
+
+msgid "Undo Multiple Actions"
+msgstr ""
+
+msgid "Redo Multiple Actions"
+msgstr ""
+
+msgid "No actions to undo"
+msgstr "Нет действий для отмены"
+
+msgid "No actions to redo"
+msgstr "Нет действий для повтора"
+
+#~ msgid "Who is the Parent?"
+#~ msgstr "Добавить в..."
+
+#~ msgid "The Tree Root"
+#~ msgstr "Дерево"
+
+#~ msgid "The Selected Node"
+#~ msgstr "Ветвь"
+
+#~ msgid "Default Width"
+#~ msgstr "Значение:"
+
+#~ msgid "_Edit Image..."
+#~ msgstr "Свойства изображения..."
+
+#~ msgid "Edit the Selected Image"
+#~ msgstr ""
+#~ "Свойства изображения...\n"
+#~ "\n"
+#~ "Изменить свойства изображения:\n"
+#~ "ширину, высоту и поворот"
+
+#~ msgid "Use Line Wrapping"
+#~ msgstr "Переносить строки"
 
 #~ msgid "Format _Latest"
 #~ msgstr "Формат по образцу"

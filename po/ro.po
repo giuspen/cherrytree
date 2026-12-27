@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-27 22:52+0100\n"
 "PO-Revision-Date: 2026-05-10 03:39+0300\n"
 "Last-Translator: Giuseppe Penone <giuspen@gmail.com>\n"
 "Language-Team: Romanian\n"
@@ -162,20 +162,11 @@ msgstr "Utilizezi cea mai recentă versiune disponibilă."
 msgid "You Are Using a Development Version."
 msgstr "Utilizezi o versiune de dezvoltare."
 
-msgid "Who is the Parent?"
-msgstr "Cine este părintele?"
-
 msgid "Cancel"
 msgstr "Anulează"
 
 msgid "OK"
 msgstr "OK"
-
-msgid "The Tree Root"
-msgstr "Rădăcina copacului"
-
-msgid "The Selected Node"
-msgstr "Nodul selectat"
 
 msgid "Rename"
 msgstr "Redenumește"
@@ -742,9 +733,6 @@ msgstr "Rânduri"
 
 msgid "Columns"
 msgstr "Coloane"
-
-msgid "Default Width"
-msgstr "Lățime de bază"
 
 msgid "Table Size"
 msgstr "Mărime tabel"
@@ -2608,12 +2596,6 @@ msgstr "_Salvează imagine ca PNG..."
 msgid "Save the Selected Image as a PNG file"
 msgstr "Salvează imaginea selectată ca fișier PNG"
 
-msgid "_Edit Image..."
-msgstr "_Editează imagine..."
-
-msgid "Edit the Selected Image"
-msgstr "Editează imaginea selectată"
-
 msgid "C_ut Image"
 msgstr "_Taie imagine"
 
@@ -3015,9 +2997,6 @@ msgstr "Lățime filă"
 msgid "Insert Spaces Instead of Tabs"
 msgstr "Inserează spații în loc de file"
 
-msgid "Use Line Wrapping"
-msgstr "Utilizează înfășurarea rândurilor"
-
 msgid "Line Wrapping Indentation"
 msgstr "Alineat la rânduri înfășurate"
 
@@ -3234,6 +3213,868 @@ msgstr "Document Leo"
 msgid "Are you sure to Reset to Default?"
 msgstr "Ești sigur de revenirea la setările originale?"
 
+msgid "A Fork of CherryTree"
+msgstr ""
+
+msgid "This format cannot store password protected areas. Unlock them first."
+msgstr ""
+
+#, c-format
+msgid "AI agent deletions allowed until %s"
+msgstr "Ștergeri de către agenții AI permise până la %s"
+
+msgid "Password _Protection"
+msgstr "_Protecție cu parolă"
+
+msgid "Co_lumn"
+msgstr "_Coloană"
+
+msgid "_Row"
+msgstr "_Rând"
+
+msgid "New _Drawing Canvas"
+msgstr "Planșă de desen _nouă"
+
+msgid "Create a New Drawing Canvas"
+msgstr "Creează o planșă de desen nouă"
+
+msgid "Canvas _Editing Mode"
+msgstr "Mod_ul de editare a planșelor"
+
+msgid "Toggle Canvas Editing Mode On/Off"
+msgstr "Pornește/oprește modul de editare a planșelor"
+
+msgid "Insert _Emoji..."
+msgstr "Inserea_ză emoji..."
+
+msgid "Insert an Emoji"
+msgstr "Inserează un emoji"
+
+msgid "Insert Horizontal _Line"
+msgstr "Insereaz_ă linie orizontală"
+
+msgid "Insert Horizontal Line"
+msgstr "Inserează linie orizontală"
+
+msgid "Cu_t"
+msgstr "_Taie"
+
+msgid "Cut"
+msgstr "Taie"
+
+msgid "_Copy"
+msgstr "_Copiază"
+
+msgid "Copy"
+msgstr "Copiază"
+
+msgid "_Paste"
+msgstr "_Lipește"
+
+msgid "Cell Align H. _Left"
+msgstr "_Aliniază celula la stânga"
+
+msgid "Align Current Cell Content Horizontally Left"
+msgstr "Aliniază la stânga conținutul celulei curente"
+
+msgid "Cell Align H. _Center"
+msgstr "_Centrează celula pe orizontală"
+
+msgid "Align Current Cell Content Horizontally Center"
+msgstr "Centrează pe orizontală conținutul celulei curente"
+
+msgid "Cell Align H. _Right"
+msgstr "Aliniază celula _la dreapta"
+
+msgid "Align Current Cell Content Horizontally Right"
+msgstr "Aliniază la dreapta conținutul celulei curente"
+
+msgid "Allow/Deny _AI Agent Access"
+msgstr "Permite/_refuză accesul agenților AI"
+
+msgid "Toggle Allow/Deny AI Agent (MCP) Access to the Open Document"
+msgstr "Permite sau refuză agenților AI (MCP) accesul la documentul deschis"
+
+msgid "OCR All _Images"
+msgstr "_OCR pentru toate imaginile"
+
+msgid "Run OCR on All Images Without OCR Text"
+msgstr "Citește cu OCR toate imaginile fără text OCR"
+
+msgid "_Re-OCR All Images"
+msgstr "_Repetă OCR pentru toate imaginile"
+
+msgid "Re-run OCR on All Images"
+msgstr "Citește din nou cu OCR toate imaginile"
+
+msgid "_Password Protect Subtree..."
+msgstr "_Protejează ramura cu parolă..."
+
+msgid "Encrypt the Selected Node and its Subnodes with a Password"
+msgstr "Criptează cu o parolă nodul selectat și subnodurile lui"
+
+msgid "Chan_ge Subtree Password..."
+msgstr "_Schimbă parola ramurii..."
+
+msgid "Change the Password of the Selected Password Protected Area"
+msgstr "Schimbă parola zonei protejate selectate"
+
+msgid "Remo_ve Password Protection..."
+msgstr "_Elimină protecția cu parolă..."
+
+msgid "Remove the Password Protection from the Selected Area"
+msgstr "Elimină protecția cu parolă din zona selectată"
+
+msgid "_Lock Protected Areas"
+msgstr "_Blochează zonele protejate"
+
+msgid "Lock Every Unlocked Password Protected Area Now"
+msgstr "Blochează acum toate zonele protejate deblocate"
+
+msgid "Show/Hide _Timeline Panel"
+msgstr "_Arată/ascunde cronologia"
+
+msgid "Toggle Show/Hide Timeline Panel"
+msgstr "Arată sau ascunde panoul cronologiei"
+
+msgid "Image _Properties..."
+msgstr "_Proprietățile imaginii..."
+
+msgid "_OCR This Image"
+msgstr "_OCR pentru această imagine"
+
+msgid "Run OCR on This Image"
+msgstr "Citește cu OCR textul acestei imagini"
+
+msgid "Canvas"
+msgstr "Planșă"
+
+msgid "Show Password"
+msgstr "Arată parola"
+
+msgid "Copied"
+msgstr ""
+
+msgid "AI Agent"
+msgstr "Agent AI"
+
+msgid "Deny"
+msgstr "Refuză"
+
+msgid "Allow Deletions for 10 Minutes"
+msgstr "Permite ștergeri timp de 10 minute"
+
+msgid "Allow"
+msgstr "Permite"
+
+#, c-format
+msgid "Enter Password for '%s'"
+msgstr "Introduceți parola pentru '%s'"
+
+#, c-format
+msgid "Password Protect '%s'"
+msgstr "Protejează '%s' cu parolă"
+
+msgid "Repeat Password"
+msgstr "Repetați parola"
+
+msgid "This node and all its subnodes will be encrypted in the document."
+msgstr "Acest nod și toate subnodurile lui vor fi criptate în document."
+
+msgid "If you lose this password the content cannot be recovered."
+msgstr "Dacă pierdeți această parolă, conținutul nu poate fi recuperat."
+
+msgid "Menu Bar"
+msgstr "Bara de meniu"
+
+msgid "Context Menus"
+msgstr "Meniuri contextuale"
+
+msgid "Timeline"
+msgstr "Cronologie"
+
+msgid "Enable Node Size in Statusbar"
+msgstr ""
+
+msgid "Enable Subnodes Count in Statusbar"
+msgstr ""
+
+msgid "Show Node Name Header"
+msgstr ""
+
+msgid "Show Node Name in Header"
+msgstr ""
+
+msgid "Auto-Size Last Visited Node Buttons to Fit Name"
+msgstr ""
+
+msgid "Last Visited Nodes as History (Allow Duplicates)"
+msgstr ""
+
+msgid "Header Bar Full Window Width"
+msgstr ""
+
+msgid "Enable Timeline"
+msgstr "Activează cronologia"
+
+msgid "Retention (days of use)"
+msgstr "Păstrare (zile de utilizare)"
+
+msgid ""
+"Entries are kept for this many days that CherryTree is actually used, not "
+"calendar days. 0 = unlimited."
+msgstr ""
+
+msgid "Retention"
+msgstr "Păstrare"
+
+msgid "Replay cycles"
+msgstr "Cicluri de redare"
+
+msgid ""
+"Number of times to cycle between before/after states when replaying a "
+"timeline entry."
+msgstr ""
+"De câte ori se alternează între starea dinainte și cea de după la redarea "
+"unei intrări din cronologie."
+
+msgid "Highlight Color"
+msgstr "Culoare de evidențiere"
+
+msgid "Color of the area highlighted while a timeline entry is replayed."
+msgstr ""
+
+msgid "Replay"
+msgstr "Redare"
+
+msgid "Show Node Icons"
+msgstr "Arată pictogramele nodurilor"
+
+msgid "Show Visited Nodes"
+msgstr "Arată nodurile vizitate"
+
+msgid ""
+"Opening a node adds it to the timeline, so that the timeline lists the nodes "
+"visited as well as the ones changed."
+msgstr ""
+"Deschiderea unui nod îl adaugă în cronologie, astfel încât ea arată și "
+"nodurile vizitate, pe lângă cele modificate."
+
+msgid "Display"
+msgstr "Afișare"
+
+msgid "Clear Timeline"
+msgstr "Golește cronologia"
+
+msgid "Actions"
+msgstr "Acțiuni"
+
+msgid "Some Password Protected Areas are Locked."
+msgstr "Unele zone protejate cu parolă sunt blocate."
+
+msgid "Their content will be left out of the export:"
+msgstr "Conținutul lor nu va fi exportat:"
+
+msgid "Continue anyway?"
+msgstr "Continuați oricum?"
+
+msgid "A password protected area cannot contain another one."
+msgstr "O zonă protejată cu parolă nu poate conține alta."
+
+msgid "Move out of the Password Protected Area?"
+msgstr "Mutați în afara zonei protejate cu parolă?"
+
+msgid "This node and its subnodes will no longer be encrypted."
+msgstr "Acest nod și subnodurile lui nu vor mai fi criptate."
+
+msgid "This Password Protected Area is Locked."
+msgstr "Această zonă protejată cu parolă este blocată."
+
+msgid "Unlock it first, so that you can see what would be deleted."
+msgstr "Deblocați-o mai întâi, ca să vedeți ce s-ar șterge."
+
+#, c-format
+msgid "Node '%s' not found"
+msgstr "Nodul '%s' nu a fost găsit"
+
+msgid "This format cannot store password protected areas."
+msgstr ""
+
+msgid "Unlock these areas first, or save as a SQLite document:"
+msgstr ""
+
+msgid "Save the Protected Content Unencrypted?"
+msgstr ""
+
+msgid ""
+"This format cannot store password protected areas. The content of every "
+"protected area will be written to the new document unencrypted, and the "
+"protection will not carry over."
+msgstr ""
+
+msgid "This node is already password protected."
+msgstr "Acest nod este deja protejat cu parolă."
+
+msgid "This node is already inside a password protected area."
+msgstr "Acest nod este deja într-o zonă protejată cu parolă."
+
+msgid "Password protected areas require the SQLite document format."
+msgstr ""
+
+msgid "This node is not password protected."
+msgstr "Acest nod nu este protejat cu parolă."
+
+msgid "Remove the Password Protection?"
+msgstr "Eliminați protecția cu parolă?"
+
+msgid "This document has no password protected areas."
+msgstr "Acest document nu are zone protejate cu parolă."
+
+msgid "Drawing Canvases"
+msgstr "Planșe de desen"
+
+msgid "Text in Images"
+msgstr "Text în imagini"
+
+msgid ""
+"At least one password protected area was skipped because it is locked.\n"
+"Unlock it and search again to include its content."
+msgstr ""
+"Cel puțin o zonă protejată cu parolă a fost omisă pentru că este blocată.\n"
+"Deblocați-o și căutați din nou pentru a include conținutul ei."
+
+msgid "Inserting a Table inside a Rich Table Cell is not supported."
+msgstr "Nu se poate insera un tabel într-o celulă de tabel formatat."
+
+msgid "Inserting a CodeBox inside a Rich Table Cell is not supported."
+msgstr ""
+
+msgid ""
+"Inserting a Table of Contents inside a Rich Table Cell is not supported."
+msgstr "Nu se poate insera un cuprins într-o celulă de tabel formatat."
+
+msgid "Select"
+msgstr "Selectează"
+
+msgid "Pencil"
+msgstr "Creion"
+
+msgid "Shape"
+msgstr "Formă"
+
+msgid "Rotate"
+msgstr "Rotește"
+
+msgid "Polyline"
+msgstr "Linie frântă"
+
+msgid "Bezier Curve"
+msgstr "Curbă Bézier"
+
+msgid "Rectangle"
+msgstr "Dreptunghi"
+
+msgid "Rounded Rectangle"
+msgstr "Dreptunghi rotunjit"
+
+msgid "Ellipse"
+msgstr "Elipsă"
+
+msgid "Triangle"
+msgstr "Triunghi"
+
+msgid "Diamond"
+msgstr "Romb"
+
+msgid "Arrow"
+msgstr "Săgeată"
+
+msgid "Double Arrow"
+msgstr "Săgeată dublă"
+
+msgid "Shape (Rectangle)"
+msgstr "Formă (Dreptunghi)"
+
+msgid "Shape (Rounded Rectangle)"
+msgstr "Formă (Dreptunghi rotunjit)"
+
+msgid "Shape (Ellipse)"
+msgstr "Formă (Elipsă)"
+
+msgid "Shape (Triangle)"
+msgstr "Formă (Triunghi)"
+
+msgid "Shape (Diamond)"
+msgstr "Formă (Romb)"
+
+msgid "Shape (Arrow)"
+msgstr "Formă (Săgeată)"
+
+msgid "Shape (Double Arrow)"
+msgstr "Formă (Săgeată dublă)"
+
+msgid "Line Width"
+msgstr "Grosimea liniei"
+
+msgid "Arrow Heads"
+msgstr "Vârfuri de săgeată"
+
+msgid "None"
+msgstr "Niciuna"
+
+msgid "End (Solid)"
+msgstr "Sfârșit (plin)"
+
+msgid "End (Open)"
+msgstr "Sfârșit (deschis)"
+
+msgid "Start (Solid)"
+msgstr "Început (plin)"
+
+msgid "Start (Open)"
+msgstr "Început (deschis)"
+
+msgid "Both (Solid)"
+msgstr "Ambele (plin)"
+
+msgid "Both (Open)"
+msgstr "Ambele (deschis)"
+
+msgid "Line Style"
+msgstr "Stilul liniei"
+
+msgid "Choose Color"
+msgstr ""
+
+msgid "Stroke Color"
+msgstr "Culoarea liniei"
+
+msgid "Fill Color"
+msgstr "Culoarea de umplere"
+
+msgid "Opacity"
+msgstr "Opacitate"
+
+msgid "Fill"
+msgstr "Umplere"
+
+msgid "Fill shapes"
+msgstr "Umple formele"
+
+msgid "Canvas Properties"
+msgstr "Proprietățile planșei"
+
+msgid "Delete Drawing Canvas"
+msgstr "Șterge planșa de desen"
+
+msgid "Are you sure you want to delete this drawing canvas?"
+msgstr "Sigur doriți să ștergeți această planșă de desen?"
+
+msgid "Insert Text"
+msgstr "Inserează text"
+
+msgid "Text:"
+msgstr ""
+
+msgid "Font:"
+msgstr ""
+
+msgid "Cut Strokes"
+msgstr "Taie liniile"
+
+msgid "Copy Strokes"
+msgstr "Copiază liniile"
+
+msgid "Paste Strokes"
+msgstr "Lipește liniile"
+
+msgid "Delete Strokes"
+msgstr "Șterge liniile"
+
+msgid "Canvas Properties..."
+msgstr "Proprietățile planșei..."
+
+msgid "Cut Drawing Canvas"
+msgstr "Taie planșa de desen"
+
+msgid "Copy Drawing Canvas"
+msgstr "Copiază planșa de desen"
+
+msgid "Paste Drawing Canvas"
+msgstr "Lipește planșa de desen"
+
+msgid "AI Agent Access Denied"
+msgstr "Accesul agenților AI este refuzat"
+
+msgid "AI Agent Access Allowed"
+msgstr "Accesul agenților AI este permis"
+
+msgid "AI agents can now read and change the open document."
+msgstr "Agenții AI pot acum citi și modifica documentul deschis."
+
+msgid "To connect an agent, do this once:"
+msgstr "Pentru a conecta un agent, faceți acest lucru o singură dată:"
+
+msgid "<b>Claude Code</b>, in a terminal:"
+msgstr ""
+
+msgid "<b>Codex CLI</b>, in a terminal:"
+msgstr ""
+
+msgid "<b>Gemini CLI</b>, in ~/.gemini/settings.json under \"mcpServers\":"
+msgstr ""
+
+msgid ""
+"<b>GitHub Copilot</b>, in ~/.copilot/mcp-config.json under \"mcpServers\":"
+msgstr ""
+
+msgid ""
+"Deletions by an agent ask you first, and every change an agent makes can be "
+"undone with Undo."
+msgstr ""
+"Un agent vă întreabă înainte de a șterge, iar fiecare modificare făcută de "
+"un agent poate fi anulată cu Anulează."
+
+msgid "Table of Contents"
+msgstr "Cuprins"
+
+msgid ""
+"The Text in this Table cannot be Formatted.\n"
+"To Format it, select \"Rich Table\" in \"Edit Table Properties\"."
+msgstr ""
+
+msgid "The Text in a CodeBox cannot be Formatted."
+msgstr ""
+
+msgid "Node"
+msgstr "Nod"
+
+msgid "Operation"
+msgstr "Operație"
+
+msgid "Time"
+msgstr "Ora"
+
+msgid "deleted"
+msgstr "șters"
+
+msgid "Visited"
+msgstr "Vizitat"
+
+msgid "1 action"
+msgstr "1 acțiune"
+
+#, c-format
+msgid "%s actions"
+msgstr "%s acțiuni"
+
+msgid "Move to "
+msgstr ""
+
+msgid "Image"
+msgstr "Imagine"
+
+msgid "LaTeX"
+msgstr "LaTeX"
+
+msgid "Anchor"
+msgstr "Ancoră"
+
+msgid "Embedded File"
+msgstr "Fișier încorporat"
+
+msgid "Terminal"
+msgstr ""
+
+msgid "Link"
+msgstr "Legătură"
+
+msgid "Codebox"
+msgstr ""
+
+msgid "Table Cell"
+msgstr "Celulă de tabel"
+
+msgid "Context Menu:"
+msgstr "Meniu contextual:"
+
+msgid "Use Line Wrapping (CodeBoxes and Tables)"
+msgstr ""
+
+msgid "Lock Password Protected Areas After"
+msgstr "Blochează zonele protejate cu parolă după"
+
+msgid "Minutes of Inactivity"
+msgstr "Minute de inactivitate"
+
+msgid "Ask Before AI Agents Delete"
+msgstr "Întreabă înainte ca agenții AI să șteargă"
+
+msgid "Edit"
+msgstr ""
+
+msgid "Insert"
+msgstr "Inserează"
+
+msgid "Search"
+msgstr "Caută"
+
+msgid "Move Menu Up"
+msgstr "Mută meniul în sus"
+
+msgid "Move Menu Down"
+msgstr "Mută meniul în jos"
+
+msgid "Menu:"
+msgstr "Meniu:"
+
+msgid "end submenu"
+msgstr ""
+
+msgid "New Submenu..."
+msgstr "Submeniu nou..."
+
+msgid "Move to Parent..."
+msgstr "Mută în meniul părinte..."
+
+msgid "Submenu Name"
+msgstr "Numele submeniului"
+
+msgid "Select the Target Parent Node"
+msgstr "Selectați nodul părinte de destinație"
+
+msgid "Protected"
+msgstr "Protejat"
+
+msgid "Invalid node."
+msgstr "Nod nevalid."
+
+msgid ""
+"This area contains a shared node whose other instances are outside it.\n"
+"Move them in or out before protecting the area."
+msgstr ""
+
+msgid "Failed to read the content of the area."
+msgstr "Conținutul zonei nu a putut fi citit."
+
+msgid "Failed to encrypt the content of the area."
+msgstr "Conținutul zonei nu a putut fi criptat."
+
+msgid "Failed to derive the encryption key."
+msgstr "Cheia de criptare nu a putut fi generată."
+
+msgid "The area is not unlocked."
+msgstr "Zona nu este deblocată."
+
+msgid "Wrong Password"
+msgstr "Parolă greșită"
+
+msgid "Failed to restore the content of the area."
+msgstr "Conținutul zonei nu a putut fi restaurat."
+
+msgid "Created:"
+msgstr ""
+
+msgid "Modified:"
+msgstr ""
+
+msgid "Pixels"
+msgstr "Pixeli"
+
+msgid "Percentage"
+msgstr "Procent"
+
+msgid "Lock aspect ratio"
+msgstr "Păstrează proporțiile"
+
+msgid "OCR"
+msgstr "OCR"
+
+msgid "Scanned"
+msgstr "Scanat"
+
+msgid "Not scanned"
+msgstr "Nescanat"
+
+msgid "Show OCR Text"
+msgstr "Arată textul OCR"
+
+msgid "Rescan OCR"
+msgstr "Repetă OCR"
+
+msgid "Queue full, try later"
+msgstr ""
+
+msgid "Scanning..."
+msgstr "Se scanează..."
+
+msgid "Follow Preferences"
+msgstr ""
+
+msgid "Fit Content"
+msgstr ""
+
+msgid "Fixed"
+msgstr ""
+
+msgid "Color"
+msgstr "Culoare"
+
+msgid "Background"
+msgstr "Fundal"
+
+msgid "Corner Radius"
+msgstr "Raza colțurilor"
+
+msgid "Show Canvas Border When Inactive"
+msgstr "Arată marginea planșei și când este inactivă"
+
+msgid "Appearance"
+msgstr "Aspect"
+
+msgid "Min Width"
+msgstr "Lățime minimă"
+
+msgid "Min Height"
+msgstr "Înălțime minimă"
+
+msgid "Rich Table (supports bold, italic, images, etc.)"
+msgstr ""
+
+msgid "Border Width"
+msgstr "Lățimea bordurii"
+
+msgid "Border Color"
+msgstr "Culoarea bordurii"
+
+msgid "Background Color"
+msgstr "Culoarea fundalului"
+
+msgid "Border"
+msgstr "Bordură"
+
+msgid "Apply to:"
+msgstr "Aplică la:"
+
+msgid "Cell"
+msgstr "Celulă"
+
+msgid "Row"
+msgstr "Rând"
+
+msgid "Column"
+msgstr "Coloană"
+
+msgid "Column Width"
+msgstr "Lățimea coloanei"
+
+msgid "Row Height"
+msgstr "Înălțimea rândului"
+
+msgid "Text Alignment"
+msgstr "Alinierea textului"
+
+msgid "Horizontal:"
+msgstr "Orizontal:"
+
+msgid "Left"
+msgstr "Stânga"
+
+msgid "Center"
+msgstr "Centru"
+
+msgid "Vertical:"
+msgstr "Vertical:"
+
+msgid "Top"
+msgstr "Sus"
+
+msgid "Middle"
+msgstr "Mijloc"
+
+msgid "Bottom"
+msgstr "Jos"
+
+msgid "Text Reflow"
+msgstr "Încadrarea textului"
+
+msgid "Wrap text"
+msgstr "Încadrează textul"
+
+#, c-format
+msgid ""
+"You are loading a legacy document format (%s).\n"
+"Use \"Save As\" to save it as a %s file to correctly support all features of "
+"this version."
+msgstr ""
+"Deschideți un document într-un format vechi (%s).\n"
+"Folosiți \"Salvează ca\" pentru a-l salva ca fișier %s și a avea toate "
+"funcțiile acestei versiuni."
+
+msgid "Strikethrough"
+msgstr "Tăiat"
+
+msgid "Hide from AI Agents"
+msgstr "Ascunde de agenții AI"
+
+msgid "Wrap Lines"
+msgstr "Încadrează liniile"
+
+msgid "Password Protected (unlocked)"
+msgstr "Protejat cu parolă (deblocat)"
+
+msgid "Password Protected (locked)"
+msgstr "Protejat cu parolă (blocat)"
+
+#, c-format
+msgid "Inside the protected area '%s'"
+msgstr "În zona protejată '%s'"
+
+msgid "Total Size"
+msgstr "Dimensiune totală"
+
+msgid "…"
+msgstr "…"
+
+msgid "Images"
+msgstr "Imagini"
+
+msgid "OCR Scanned"
+msgstr "Citite cu OCR"
+
+msgid "Undo Multiple Actions"
+msgstr ""
+
+msgid "Redo Multiple Actions"
+msgstr ""
+
+msgid "No actions to undo"
+msgstr "Nu există acțiuni de anulat"
+
+msgid "No actions to redo"
+msgstr "Nu există acțiuni de refăcut"
+
+#~ msgid "Who is the Parent?"
+#~ msgstr "Cine este părintele?"
+
+#~ msgid "The Tree Root"
+#~ msgstr "Rădăcina copacului"
+
+#~ msgid "The Selected Node"
+#~ msgstr "Nodul selectat"
+
+#~ msgid "Default Width"
+#~ msgstr "Lățime de bază"
+
+#~ msgid "_Edit Image..."
+#~ msgstr "_Editează imagine..."
+
+#~ msgid "Edit the Selected Image"
+#~ msgstr "Editează imaginea selectată"
+
+#~ msgid "Use Line Wrapping"
+#~ msgstr "Utilizează înfășurarea rândurilor"
+
 #~ msgid "Format _Latest"
 #~ msgstr "Formatează _Cel mai recent"
 
@@ -3307,9 +4148,6 @@ msgstr "Ești sigur de revenirea la setările originale?"
 
 #~ msgid "_List"
 #~ msgstr "_Listează"
-
-#~ msgid "_Row"
-#~ msgstr "_Rând"
 
 #~ msgid "_Print"
 #~ msgstr "_Tipărește"

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CherryTree\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-27 22:52+0100\n"
 "PO-Revision-Date: 2025-02-09 21:45+0500\n"
 "Last-Translator: Viktor Polyanskiy <camilot55@ya.ru>\n"
 "Language-Team: Kazakh<camilot55@yandex.ru>\n"
@@ -183,20 +183,11 @@ msgstr "Жаңару табылған емес! Сiз соңғы нобайды 
 msgid "You Are Using a Development Version."
 msgstr "Сiз өңдеушi үшiн нобайды пайдаланыңыз"
 
-msgid "Who is the Parent?"
-msgstr "Қосылу..."
-
 msgid "Cancel"
 msgstr "Болдырмау"
 
 msgid "OK"
 msgstr "Жарайды"
-
-msgid "The Tree Root"
-msgstr "Ағаш"
-
-msgid "The Selected Node"
-msgstr "Бұтақ"
 
 msgid "Rename"
 msgstr "Қайта аталу"
@@ -783,9 +774,6 @@ msgstr "Жолдар саны:"
 
 msgid "Columns"
 msgstr "Сан бағана:"
-
-msgid "Default Width"
-msgstr "Мағына:"
 
 msgid "Table Size"
 msgstr "Кестенiң өлшемi"
@@ -3370,15 +3358,6 @@ msgstr ""
 "\n"
 "PNG пiшiмде бейненi сақталу"
 
-msgid "_Edit Image..."
-msgstr "Бейненiң қасиетi..."
-
-msgid "Edit the Selected Image"
-msgstr ""
-"Бейненiң қасиетi...\n"
-"\n"
-"Бейненiң қасиетiн өзгерту: ен, биiктiк және бұрылыс"
-
 msgid "C_ut Image"
 msgstr "Бейне қию"
 
@@ -3813,9 +3792,6 @@ msgstr "Табуляцияның енi"
 msgid "Insert Spaces Instead of Tabs"
 msgstr "Табуляция орынына бос орындар"
 
-msgid "Use Line Wrapping"
-msgstr "Жол ауыстырылу"
-
 msgid "Line Wrapping Indentation"
 msgstr "Жолдарды шегiнiс"
 
@@ -4037,6 +4013,873 @@ msgstr "Leo құжат"
 
 msgid "Are you sure to Reset to Default?"
 msgstr "Үндемеу бойыншаға мағына қалпына келедi ме?"
+
+msgid "A Fork of CherryTree"
+msgstr ""
+
+msgid "This format cannot store password protected areas. Unlock them first."
+msgstr ""
+
+#, c-format
+msgid "AI agent deletions allowed until %s"
+msgstr "ЖИ агенттеріне %s дейін жоюға рұқсат берілген"
+
+msgid "Password _Protection"
+msgstr "_Құпия сөзбен қорғау"
+
+msgid "Co_lumn"
+msgstr "_Баған"
+
+msgid "_Row"
+msgstr "_Жол"
+
+msgid "New _Drawing Canvas"
+msgstr "_Жаңа сурет салу кенебі"
+
+msgid "Create a New Drawing Canvas"
+msgstr "Жаңа сурет салу кенебін жасау"
+
+msgid "Canvas _Editing Mode"
+msgstr "_Кенептерді өңдеу режимі"
+
+msgid "Toggle Canvas Editing Mode On/Off"
+msgstr "Кенептерді өңдеу режимін қосу/өшіру"
+
+msgid "Insert _Emoji..."
+msgstr "_Эмодзи кірістіру..."
+
+msgid "Insert an Emoji"
+msgstr "Эмодзи кірістіру"
+
+msgid "Insert Horizontal _Line"
+msgstr "Көлденең _сызық кірістіру"
+
+msgid "Insert Horizontal Line"
+msgstr "Көлденең сызық кірістіру"
+
+msgid "Cu_t"
+msgstr "_Қиып алу"
+
+msgid "Cut"
+msgstr "Қиып алу"
+
+msgid "_Copy"
+msgstr "_Көшіру"
+
+msgid "Copy"
+msgstr "Көшіру"
+
+msgid "_Paste"
+msgstr "К_ірістіру"
+
+msgid "Cell Align H. _Left"
+msgstr "_Ұяшықты солға туралау"
+
+msgid "Align Current Cell Content Horizontally Left"
+msgstr "Ағымдағы ұяшықтың мазмұнын солға туралау"
+
+msgid "Cell Align H. _Center"
+msgstr "Ұяшықты _көлденеңінен ортаға туралау"
+
+msgid "Align Current Cell Content Horizontally Center"
+msgstr "Ағымдағы ұяшықтың мазмұнын көлденеңінен ортаға туралау"
+
+msgid "Cell Align H. _Right"
+msgstr "Ұяшықты _оңға туралау"
+
+msgid "Align Current Cell Content Horizontally Right"
+msgstr "Ағымдағы ұяшықтың мазмұнын оңға туралау"
+
+msgid "Allow/Deny _AI Agent Access"
+msgstr "_ЖИ агенттерінің қатынауына рұқсат беру/тыйым салу"
+
+msgid "Toggle Allow/Deny AI Agent (MCP) Access to the Open Document"
+msgstr ""
+"ЖИ агенттерінің (MCP) ашық құжатқа қатынауына рұқсат беру немесе тыйым салу"
+
+msgid "OCR All _Images"
+msgstr "_Барлық суреттерге OCR"
+
+msgid "Run OCR on All Images Without OCR Text"
+msgstr "OCR мәтіні жоқ барлық суреттерді OCR арқылы оқу"
+
+msgid "_Re-OCR All Images"
+msgstr "Барлық _суреттерге OCR қайталау"
+
+msgid "Re-run OCR on All Images"
+msgstr "Барлық суреттерді OCR арқылы қайта оқу"
+
+msgid "_Password Protect Subtree..."
+msgstr "_Ішкі ағашты құпия сөзбен қорғау..."
+
+msgid "Encrypt the Selected Node and its Subnodes with a Password"
+msgstr "Таңдалған тармақ пен оның ішкі тармақтарын құпия сөзбен шифрлау"
+
+msgid "Chan_ge Subtree Password..."
+msgstr "Ішкі _ағаштың құпия сөзін өзгерту..."
+
+msgid "Change the Password of the Selected Password Protected Area"
+msgstr "Таңдалған қорғалған аймақтың құпия сөзін өзгерту"
+
+msgid "Remo_ve Password Protection..."
+msgstr "_Құпия сөзбен қорғауды алып тастау..."
+
+msgid "Remove the Password Protection from the Selected Area"
+msgstr "Таңдалған аймақтан құпия сөзбен қорғауды алып тастау"
+
+msgid "_Lock Protected Areas"
+msgstr "Қ_орғалған аймақтарды құлыптау"
+
+msgid "Lock Every Unlocked Password Protected Area Now"
+msgstr "Құлпы ашық барлық қорғалған аймақтарды қазір құлыптау"
+
+msgid "Show/Hide _Timeline Panel"
+msgstr "_Уақыт шкаласын көрсету/жасыру"
+
+msgid "Toggle Show/Hide Timeline Panel"
+msgstr "Уақыт шкаласының панелін көрсету немесе жасыру"
+
+msgid "Image _Properties..."
+msgstr "_Сурет қасиеттері..."
+
+msgid "_OCR This Image"
+msgstr "_Осы суретке OCR"
+
+msgid "Run OCR on This Image"
+msgstr "Осы суреттің мәтінін OCR арқылы оқу"
+
+msgid "Canvas"
+msgstr "Кенеп"
+
+msgid "Show Password"
+msgstr "Құпия сөзді көрсету"
+
+msgid "Copied"
+msgstr ""
+
+msgid "AI Agent"
+msgstr "ЖИ агенті"
+
+msgid "Deny"
+msgstr "Тыйым салу"
+
+msgid "Allow Deletions for 10 Minutes"
+msgstr "10 минутқа жоюға рұқсат беру"
+
+msgid "Allow"
+msgstr "Рұқсат беру"
+
+#, c-format
+msgid "Enter Password for '%s'"
+msgstr "'%s' үшін құпия сөзді енгізіңіз"
+
+#, c-format
+msgid "Password Protect '%s'"
+msgstr "'%s' құпия сөзбен қорғау"
+
+msgid "Repeat Password"
+msgstr "Құпия сөзді қайталаңыз"
+
+msgid "This node and all its subnodes will be encrypted in the document."
+msgstr "Бұл тармақ пен оның барлық ішкі тармақтары құжатта шифрланады."
+
+msgid "If you lose this password the content cannot be recovered."
+msgstr "Бұл құпия сөзді жоғалтсаңыз, мазмұнды қалпына келтіру мүмкін болмайды."
+
+msgid "Menu Bar"
+msgstr "Мәзір жолағы"
+
+msgid "Context Menus"
+msgstr "Мәтінмәндік мәзірлер"
+
+msgid "Timeline"
+msgstr "Уақыт шкаласы"
+
+msgid "Enable Node Size in Statusbar"
+msgstr ""
+
+msgid "Enable Subnodes Count in Statusbar"
+msgstr ""
+
+msgid "Show Node Name Header"
+msgstr ""
+
+msgid "Show Node Name in Header"
+msgstr ""
+
+msgid "Auto-Size Last Visited Node Buttons to Fit Name"
+msgstr ""
+
+msgid "Last Visited Nodes as History (Allow Duplicates)"
+msgstr ""
+
+msgid "Header Bar Full Window Width"
+msgstr ""
+
+msgid "Enable Timeline"
+msgstr "Уақыт шкаласын қосу"
+
+msgid "Retention (days of use)"
+msgstr "Сақтау (пайдалану күндері)"
+
+msgid ""
+"Entries are kept for this many days that CherryTree is actually used, not "
+"calendar days. 0 = unlimited."
+msgstr ""
+
+msgid "Retention"
+msgstr "Сақтау"
+
+msgid "Replay cycles"
+msgstr "Қайта ойнату айналымдары"
+
+msgid ""
+"Number of times to cycle between before/after states when replaying a "
+"timeline entry."
+msgstr ""
+"Уақыт шкаласының жазбасын қайта ойнатқанда алдыңғы және кейінгі күй неше рет "
+"ауысатыны."
+
+msgid "Highlight Color"
+msgstr "Белгілеу түсі"
+
+msgid "Color of the area highlighted while a timeline entry is replayed."
+msgstr ""
+
+msgid "Replay"
+msgstr "Қайта ойнату"
+
+msgid "Show Node Icons"
+msgstr "Тармақ белгішелерін көрсету"
+
+msgid "Show Visited Nodes"
+msgstr "Кірген тармақтарды көрсету"
+
+msgid ""
+"Opening a node adds it to the timeline, so that the timeline lists the nodes "
+"visited as well as the ones changed."
+msgstr ""
+"Тармақ ашылғанда уақыт шкаласына қосылады, сондықтан онда өзгерген "
+"тармақтармен бірге кірген тармақтар да көрінеді."
+
+msgid "Display"
+msgstr "Көрсету"
+
+msgid "Clear Timeline"
+msgstr "Уақыт шкаласын тазалау"
+
+msgid "Actions"
+msgstr "Әрекеттер"
+
+msgid "Some Password Protected Areas are Locked."
+msgstr "Құпия сөзбен қорғалған кейбір аймақтар құлыптаулы."
+
+msgid "Their content will be left out of the export:"
+msgstr "Олардың мазмұны экспортқа кірмейді:"
+
+msgid "Continue anyway?"
+msgstr "Сонда да жалғастыру керек пе?"
+
+msgid "A password protected area cannot contain another one."
+msgstr "Құпия сөзбен қорғалған аймақтың ішінде басқасы бола алмайды."
+
+msgid "Move out of the Password Protected Area?"
+msgstr "Құпия сөзбен қорғалған аймақтан шығару керек пе?"
+
+msgid "This node and its subnodes will no longer be encrypted."
+msgstr "Бұл тармақ пен оның ішкі тармақтары енді шифрланбайды."
+
+msgid "This Password Protected Area is Locked."
+msgstr "Құпия сөзбен қорғалған бұл аймақ құлыптаулы."
+
+msgid "Unlock it first, so that you can see what would be deleted."
+msgstr "Не жойылатынын көру үшін алдымен құлпын ашыңыз."
+
+#, c-format
+msgid "Node '%s' not found"
+msgstr "'%s' тармағы табылмады"
+
+msgid "This format cannot store password protected areas."
+msgstr ""
+
+msgid "Unlock these areas first, or save as a SQLite document:"
+msgstr ""
+
+msgid "Save the Protected Content Unencrypted?"
+msgstr ""
+
+msgid ""
+"This format cannot store password protected areas. The content of every "
+"protected area will be written to the new document unencrypted, and the "
+"protection will not carry over."
+msgstr ""
+
+msgid "This node is already password protected."
+msgstr "Бұл тармақ құпия сөзбен қорғалып қойған."
+
+msgid "This node is already inside a password protected area."
+msgstr "Бұл тармақ құпия сөзбен қорғалған аймақтың ішінде тұр."
+
+msgid "Password protected areas require the SQLite document format."
+msgstr ""
+
+msgid "This node is not password protected."
+msgstr "Бұл тармақ құпия сөзбен қорғалмаған."
+
+msgid "Remove the Password Protection?"
+msgstr "Құпия сөзбен қорғауды алып тастау керек пе?"
+
+msgid "This document has no password protected areas."
+msgstr "Бұл құжатта құпия сөзбен қорғалған аймақтар жоқ."
+
+msgid "Drawing Canvases"
+msgstr "Сурет салу кенептері"
+
+msgid "Text in Images"
+msgstr "Суреттердегі мәтін"
+
+msgid ""
+"At least one password protected area was skipped because it is locked.\n"
+"Unlock it and search again to include its content."
+msgstr ""
+"Құпия сөзбен қорғалған кемінде бір аймақ құлыптаулы болғандықтан өткізіп "
+"жіберілді.\n"
+"Мазмұнын қосу үшін құлпын ашып, қайта іздеңіз."
+
+msgid "Inserting a Table inside a Rich Table Cell is not supported."
+msgstr "Пішімделген кестенің ұяшығына кесте кірістіруге болмайды."
+
+msgid "Inserting a CodeBox inside a Rich Table Cell is not supported."
+msgstr ""
+
+msgid ""
+"Inserting a Table of Contents inside a Rich Table Cell is not supported."
+msgstr "Пішімделген кестенің ұяшығына мазмұн кірістіруге болмайды."
+
+msgid "Select"
+msgstr "Таңдау"
+
+msgid "Pencil"
+msgstr "Қарындаш"
+
+msgid "Shape"
+msgstr "Пішін"
+
+msgid "Rotate"
+msgstr "Бұру"
+
+msgid "Polyline"
+msgstr "Сынық сызық"
+
+msgid "Bezier Curve"
+msgstr "Безье қисығы"
+
+msgid "Rectangle"
+msgstr "Тіктөртбұрыш"
+
+msgid "Rounded Rectangle"
+msgstr "Дөңгеленген тіктөртбұрыш"
+
+msgid "Ellipse"
+msgstr "Эллипс"
+
+msgid "Triangle"
+msgstr "Үшбұрыш"
+
+msgid "Diamond"
+msgstr "Ромб"
+
+msgid "Arrow"
+msgstr "Нұсқар"
+
+msgid "Double Arrow"
+msgstr "Қос нұсқар"
+
+msgid "Shape (Rectangle)"
+msgstr "Пішін (Тіктөртбұрыш)"
+
+msgid "Shape (Rounded Rectangle)"
+msgstr "Пішін (Дөңгеленген тіктөртбұрыш)"
+
+msgid "Shape (Ellipse)"
+msgstr "Пішін (Эллипс)"
+
+msgid "Shape (Triangle)"
+msgstr "Пішін (Үшбұрыш)"
+
+msgid "Shape (Diamond)"
+msgstr "Пішін (Ромб)"
+
+msgid "Shape (Arrow)"
+msgstr "Пішін (Нұсқар)"
+
+msgid "Shape (Double Arrow)"
+msgstr "Пішін (Қос нұсқар)"
+
+msgid "Line Width"
+msgstr "Сызық қалыңдығы"
+
+msgid "Arrow Heads"
+msgstr "Нұсқар ұштары"
+
+msgid "None"
+msgstr "Жоқ"
+
+msgid "End (Solid)"
+msgstr "Соңы (толтырылған)"
+
+msgid "End (Open)"
+msgstr "Соңы (ашық)"
+
+msgid "Start (Solid)"
+msgstr "Басы (толтырылған)"
+
+msgid "Start (Open)"
+msgstr "Басы (ашық)"
+
+msgid "Both (Solid)"
+msgstr "Екеуі де (толтырылған)"
+
+msgid "Both (Open)"
+msgstr "Екеуі де (ашық)"
+
+msgid "Line Style"
+msgstr "Сызық стилі"
+
+msgid "Choose Color"
+msgstr ""
+
+msgid "Stroke Color"
+msgstr "Сызық түсі"
+
+msgid "Fill Color"
+msgstr "Толтыру түсі"
+
+msgid "Opacity"
+msgstr "Мөлдірсіздік"
+
+msgid "Fill"
+msgstr "Толтыру"
+
+msgid "Fill shapes"
+msgstr "Пішіндерді толтыру"
+
+msgid "Canvas Properties"
+msgstr "Кенеп қасиеттері"
+
+msgid "Delete Drawing Canvas"
+msgstr "Сурет салу кенебін жою"
+
+msgid "Are you sure you want to delete this drawing canvas?"
+msgstr "Бұл кенепті шынымен жойғыңыз келе ме?"
+
+msgid "Insert Text"
+msgstr "Мәтін кірістіру"
+
+msgid "Text:"
+msgstr ""
+
+msgid "Font:"
+msgstr ""
+
+msgid "Cut Strokes"
+msgstr "Сызықтарды қиып алу"
+
+msgid "Copy Strokes"
+msgstr "Сызықтарды көшіру"
+
+msgid "Paste Strokes"
+msgstr "Сызықтарды кірістіру"
+
+msgid "Delete Strokes"
+msgstr "Сызықтарды жою"
+
+msgid "Canvas Properties..."
+msgstr "Кенеп қасиеттері..."
+
+msgid "Cut Drawing Canvas"
+msgstr "Сурет салу кенебін қиып алу"
+
+msgid "Copy Drawing Canvas"
+msgstr "Сурет салу кенебін көшіру"
+
+msgid "Paste Drawing Canvas"
+msgstr "Сурет салу кенебін кірістіру"
+
+msgid "AI Agent Access Denied"
+msgstr "ЖИ агенттерінің қатынауына тыйым салынды"
+
+msgid "AI Agent Access Allowed"
+msgstr "ЖИ агенттерінің қатынауына рұқсат берілді"
+
+msgid "AI agents can now read and change the open document."
+msgstr "Енді ЖИ агенттері ашық құжатты оқып, өзгерте алады."
+
+msgid "To connect an agent, do this once:"
+msgstr "Агентті қосу үшін мұны бір рет орындаңыз:"
+
+msgid "<b>Claude Code</b>, in a terminal:"
+msgstr ""
+
+msgid "<b>Codex CLI</b>, in a terminal:"
+msgstr ""
+
+msgid "<b>Gemini CLI</b>, in ~/.gemini/settings.json under \"mcpServers\":"
+msgstr ""
+
+msgid ""
+"<b>GitHub Copilot</b>, in ~/.copilot/mcp-config.json under \"mcpServers\":"
+msgstr ""
+
+msgid ""
+"Deletions by an agent ask you first, and every change an agent makes can be "
+"undone with Undo."
+msgstr ""
+"Агент жоймас бұрын сізден сұрайды, ал агент жасаған әр өзгерісті Болдырмау "
+"арқылы қайтаруға болады."
+
+msgid "Table of Contents"
+msgstr "Мазмұны"
+
+msgid ""
+"The Text in this Table cannot be Formatted.\n"
+"To Format it, select \"Rich Table\" in \"Edit Table Properties\"."
+msgstr ""
+
+msgid "The Text in a CodeBox cannot be Formatted."
+msgstr ""
+
+msgid "Node"
+msgstr "Тармақ"
+
+msgid "Operation"
+msgstr "Операция"
+
+msgid "Time"
+msgstr "Уақыт"
+
+msgid "deleted"
+msgstr "жойылған"
+
+msgid "Visited"
+msgstr "Кірген"
+
+msgid "1 action"
+msgstr "1 әрекет"
+
+#, c-format
+msgid "%s actions"
+msgstr "%s әрекет"
+
+msgid "Move to "
+msgstr ""
+
+msgid "Image"
+msgstr "Сурет"
+
+msgid "LaTeX"
+msgstr "LaTeX"
+
+msgid "Anchor"
+msgstr "Зәкір"
+
+msgid "Embedded File"
+msgstr "Ендірілген файл"
+
+msgid "Terminal"
+msgstr ""
+
+msgid "Link"
+msgstr "Сілтеме"
+
+msgid "Codebox"
+msgstr ""
+
+msgid "Table Cell"
+msgstr "Кесте ұяшығы"
+
+msgid "Context Menu:"
+msgstr "Мәтінмәндік мәзір:"
+
+msgid "Use Line Wrapping (CodeBoxes and Tables)"
+msgstr ""
+
+msgid "Lock Password Protected Areas After"
+msgstr "Аймақтарды құлыптау:"
+
+msgid "Minutes of Inactivity"
+msgstr "минут әрекетсіздіктен кейін"
+
+msgid "Ask Before AI Agents Delete"
+msgstr "ЖИ агенттері жоймас бұрын сұрау"
+
+msgid "Edit"
+msgstr ""
+
+msgid "Insert"
+msgstr "Қыстырма"
+
+msgid "Search"
+msgstr "Іздеу"
+
+msgid "Move Menu Up"
+msgstr "Мәзірді жоғары жылжыту"
+
+msgid "Move Menu Down"
+msgstr "Мәзірді төмен жылжыту"
+
+msgid "Menu:"
+msgstr "Мәзір:"
+
+msgid "end submenu"
+msgstr ""
+
+msgid "New Submenu..."
+msgstr "Жаңа ішкі мәзір..."
+
+msgid "Move to Parent..."
+msgstr "Жоғарғы мәзірге жылжыту..."
+
+msgid "Submenu Name"
+msgstr "Ішкі мәзір атауы"
+
+msgid "Select the Target Parent Node"
+msgstr "Мақсатты аталық тармақты таңдаңыз"
+
+msgid "Protected"
+msgstr "Қорғалған"
+
+msgid "Invalid node."
+msgstr "Жарамсыз тармақ."
+
+msgid ""
+"This area contains a shared node whose other instances are outside it.\n"
+"Move them in or out before protecting the area."
+msgstr ""
+
+msgid "Failed to read the content of the area."
+msgstr "Аймақ мазмұнын оқу мүмкін болмады."
+
+msgid "Failed to encrypt the content of the area."
+msgstr "Аймақ мазмұнын шифрлау мүмкін болмады."
+
+msgid "Failed to derive the encryption key."
+msgstr "Шифрлау кілтін жасау мүмкін болмады."
+
+msgid "The area is not unlocked."
+msgstr "Аймақтың құлпы ашылмаған."
+
+msgid "Wrong Password"
+msgstr "Құпия сөз қате"
+
+msgid "Failed to restore the content of the area."
+msgstr "Аймақ мазмұнын қалпына келтіру мүмкін болмады."
+
+msgid "Created:"
+msgstr ""
+
+msgid "Modified:"
+msgstr ""
+
+msgid "Pixels"
+msgstr "Пиксель"
+
+msgid "Percentage"
+msgstr "Пайыз"
+
+msgid "Lock aspect ratio"
+msgstr "Пропорцияны сақтау"
+
+msgid "OCR"
+msgstr "OCR"
+
+msgid "Scanned"
+msgstr "Сканерленді"
+
+msgid "Not scanned"
+msgstr "Сканерленбеген"
+
+msgid "Show OCR Text"
+msgstr "OCR мәтінін көрсету"
+
+msgid "Rescan OCR"
+msgstr "OCR қайталау"
+
+msgid "Queue full, try later"
+msgstr ""
+
+msgid "Scanning..."
+msgstr "Сканерленуде..."
+
+msgid "Follow Preferences"
+msgstr ""
+
+msgid "Fit Content"
+msgstr ""
+
+msgid "Fixed"
+msgstr ""
+
+msgid "Color"
+msgstr "Түс"
+
+msgid "Background"
+msgstr "Фон"
+
+msgid "Corner Radius"
+msgstr "Бұрыш радиусы"
+
+msgid "Show Canvas Border When Inactive"
+msgstr "Белсенді емес кезде де кенеп жиегін көрсету"
+
+msgid "Appearance"
+msgstr "Көрінісі"
+
+msgid "Min Width"
+msgstr "Ең аз ен"
+
+msgid "Min Height"
+msgstr "Ең аз биіктік"
+
+msgid "Rich Table (supports bold, italic, images, etc.)"
+msgstr ""
+
+msgid "Border Width"
+msgstr "Жиек қалыңдығы"
+
+msgid "Border Color"
+msgstr "Жиек түсі"
+
+msgid "Background Color"
+msgstr "Фон түсі"
+
+msgid "Border"
+msgstr "Жиек"
+
+msgid "Apply to:"
+msgstr "Қолдану:"
+
+msgid "Cell"
+msgstr "Ұяшық"
+
+msgid "Row"
+msgstr "Жол"
+
+msgid "Column"
+msgstr "Баған"
+
+msgid "Column Width"
+msgstr "Баған ені"
+
+msgid "Row Height"
+msgstr "Жол биіктігі"
+
+msgid "Text Alignment"
+msgstr "Мәтінді туралау"
+
+msgid "Horizontal:"
+msgstr "Көлденең:"
+
+msgid "Left"
+msgstr "Сол жақ"
+
+msgid "Center"
+msgstr "Ортасы"
+
+msgid "Vertical:"
+msgstr "Тік:"
+
+msgid "Top"
+msgstr "Үсті"
+
+msgid "Middle"
+msgstr "Ортасы"
+
+msgid "Bottom"
+msgstr "Асты"
+
+msgid "Text Reflow"
+msgstr "Мәтінді тасымалдау"
+
+msgid "Wrap text"
+msgstr "Мәтінді тасымалдау"
+
+#, c-format
+msgid ""
+"You are loading a legacy document format (%s).\n"
+"Use \"Save As\" to save it as a %s file to correctly support all features of "
+"this version."
+msgstr ""
+"Сіз ескі пішімдегі құжатты ашып жатырсыз (%s).\n"
+"Бұл нұсқаның барлық мүмкіндіктері жұмыс істеуі үшін \"Басқаша сақтау\" "
+"арқылы оны %s файлы ретінде сақтаңыз."
+
+msgid "Strikethrough"
+msgstr "Сызылған"
+
+msgid "Hide from AI Agents"
+msgstr "ЖИ агенттерінен жасыру"
+
+msgid "Wrap Lines"
+msgstr "Жолдарды тасымалдау"
+
+msgid "Password Protected (unlocked)"
+msgstr "Құпия сөзбен қорғалған (құлпы ашық)"
+
+msgid "Password Protected (locked)"
+msgstr "Құпия сөзбен қорғалған (құлыптаулы)"
+
+#, c-format
+msgid "Inside the protected area '%s'"
+msgstr "'%s' қорғалған аймағының ішінде"
+
+msgid "Total Size"
+msgstr "Жалпы өлшемі"
+
+msgid "…"
+msgstr "…"
+
+msgid "Images"
+msgstr "Суреттер"
+
+msgid "OCR Scanned"
+msgstr "OCR арқылы оқылған"
+
+msgid "Undo Multiple Actions"
+msgstr ""
+
+msgid "Redo Multiple Actions"
+msgstr ""
+
+msgid "No actions to undo"
+msgstr "Болдырмайтын әрекет жоқ"
+
+msgid "No actions to redo"
+msgstr "Қайталайтын әрекет жоқ"
+
+#~ msgid "Who is the Parent?"
+#~ msgstr "Қосылу..."
+
+#~ msgid "The Tree Root"
+#~ msgstr "Ағаш"
+
+#~ msgid "The Selected Node"
+#~ msgstr "Бұтақ"
+
+#~ msgid "Default Width"
+#~ msgstr "Мағына:"
+
+#~ msgid "_Edit Image..."
+#~ msgstr "Бейненiң қасиетi..."
+
+#~ msgid "Edit the Selected Image"
+#~ msgstr ""
+#~ "Бейненiң қасиетi...\n"
+#~ "\n"
+#~ "Бейненiң қасиетiн өзгерту: ен, биiктiк және бұрылыс"
+
+#~ msgid "Use Line Wrapping"
+#~ msgstr "Жол ауыстырылу"
 
 #~ msgid "Format _Latest"
 #~ msgstr "Үлгi бойымен пiшiм"

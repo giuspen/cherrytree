@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-27 22:52+0100\n"
 "PO-Revision-Date: 2022-04-06 16:25+0300\n"
 "Last-Translator: henri k <henrikau@posteo.net>\n"
 "Language-Team: Finnish\n"
@@ -160,20 +160,11 @@ msgstr "Käytät viimeisintä saatavilla olevaa versiota."
 msgid "You Are Using a Development Version."
 msgstr "Käytät kehitysversiota."
 
-msgid "Who is the Parent?"
-msgstr "Mikä on vanhempi?"
-
 msgid "Cancel"
 msgstr "Peruuta"
 
 msgid "OK"
 msgstr "OK"
-
-msgid "The Tree Root"
-msgstr "Puun juuri"
-
-msgid "The Selected Node"
-msgstr "Valittu solmu"
 
 msgid "Rename"
 msgstr "Nimeä uudelleen"
@@ -740,9 +731,6 @@ msgstr "Rivit"
 
 msgid "Columns"
 msgstr "Sarakkeet"
-
-msgid "Default Width"
-msgstr "Oletusleveys"
 
 msgid "Table Size"
 msgstr "Taulukon koko"
@@ -2598,12 +2586,6 @@ msgstr "_Tallenna kuva PNG -tiedostona"
 msgid "Save the Selected Image as a PNG file"
 msgstr "Tallenna valittu kuva PNG -tiedostona"
 
-msgid "_Edit Image..."
-msgstr "_Muokkaa kuvaa"
-
-msgid "Edit the Selected Image"
-msgstr "Muokkaa valittua kuvaa"
-
 msgid "C_ut Image"
 msgstr "_Leikkaa kuva"
 
@@ -3003,9 +2985,6 @@ msgstr "Sarkaimen leveys"
 msgid "Insert Spaces Instead of Tabs"
 msgstr "Lisää välilyöntejä sarkainten sijaan"
 
-msgid "Use Line Wrapping"
-msgstr "Käytä rivitystä"
-
 msgid "Line Wrapping Indentation"
 msgstr "Rivityksen sisennys"
 
@@ -3219,6 +3198,868 @@ msgstr "Leo -asiakirja"
 msgid "Are you sure to Reset to Default?"
 msgstr "Haluatko varmasti palauttaa oletuksen?"
 
+msgid "A Fork of CherryTree"
+msgstr ""
+
+msgid "This format cannot store password protected areas. Unlock them first."
+msgstr ""
+
+#, c-format
+msgid "AI agent deletions allowed until %s"
+msgstr "Tekoälyagentit saavat poistaa %s asti"
+
+msgid "Password _Protection"
+msgstr "_Salasanasuojaus"
+
+msgid "Co_lumn"
+msgstr "_Sarake"
+
+msgid "_Row"
+msgstr "_Rivi"
+
+msgid "New _Drawing Canvas"
+msgstr "Uusi pii_rtoalue"
+
+msgid "Create a New Drawing Canvas"
+msgstr "Luo uusi piirtoalue"
+
+msgid "Canvas _Editing Mode"
+msgstr "Piirtoalueiden muokkaustila"
+
+msgid "Toggle Canvas Editing Mode On/Off"
+msgstr "Piirtoalueiden muokkaustila päälle/pois"
+
+msgid "Insert _Emoji..."
+msgstr "Lisää emo_ji..."
+
+msgid "Insert an Emoji"
+msgstr "Lisää emoji"
+
+msgid "Insert Horizontal _Line"
+msgstr "Lisää vaakaviiva"
+
+msgid "Insert Horizontal Line"
+msgstr "Lisää vaakaviiva"
+
+msgid "Cu_t"
+msgstr "_Leikkaa"
+
+msgid "Cut"
+msgstr "Leikkaa"
+
+msgid "_Copy"
+msgstr "_Kopioi"
+
+msgid "Copy"
+msgstr "Kopioi"
+
+msgid "_Paste"
+msgstr "L_iitä"
+
+msgid "Cell Align H. _Left"
+msgstr "_Tasaa solu vasemmalle"
+
+msgid "Align Current Cell Content Horizontally Left"
+msgstr "Tasaa nykyisen solun sisältö vasemmalle"
+
+msgid "Cell Align H. _Center"
+msgstr "_Keskitä solu vaakasuunnassa"
+
+msgid "Align Current Cell Content Horizontally Center"
+msgstr "Keskitä nykyisen solun sisältö vaakasuunnassa"
+
+msgid "Cell Align H. _Right"
+msgstr "Tasaa _solu oikealle"
+
+msgid "Align Current Cell Content Horizontally Right"
+msgstr "Tasaa nykyisen solun sisältö oikealle"
+
+msgid "Allow/Deny _AI Agent Access"
+msgstr "_Salli/estä tekoälyagenttien pääsy"
+
+msgid "Toggle Allow/Deny AI Agent (MCP) Access to the Open Document"
+msgstr "Salli tai estä tekoälyagenttien (MCP) pääsy avoimeen asiakirjaan"
+
+msgid "OCR All _Images"
+msgstr "_OCR kaikille kuville"
+
+msgid "Run OCR on All Images Without OCR Text"
+msgstr "Lue OCR:llä kaikki kuvat, joilla ei ole OCR-tekstiä"
+
+msgid "_Re-OCR All Images"
+msgstr "OCR _uudelleen kaikille kuville"
+
+msgid "Re-run OCR on All Images"
+msgstr "Lue kaikki kuvat OCR:llä uudelleen"
+
+msgid "_Password Protect Subtree..."
+msgstr "_Suojaa haara salasanalla..."
+
+msgid "Encrypt the Selected Node and its Subnodes with a Password"
+msgstr "Salaa valittu solmu ja sen alasolmut salasanalla"
+
+msgid "Chan_ge Subtree Password..."
+msgstr "_Vaihda haaran salasana..."
+
+msgid "Change the Password of the Selected Password Protected Area"
+msgstr "Vaihda valitun suojatun alueen salasana"
+
+msgid "Remo_ve Password Protection..."
+msgstr "_Poista salasanasuojaus..."
+
+msgid "Remove the Password Protection from the Selected Area"
+msgstr "Poista salasanasuojaus valitulta alueelta"
+
+msgid "_Lock Protected Areas"
+msgstr "_Lukitse suojatut alueet"
+
+msgid "Lock Every Unlocked Password Protected Area Now"
+msgstr "Lukitse kaikki avatut suojatut alueet nyt"
+
+msgid "Show/Hide _Timeline Panel"
+msgstr "Näytä/piilota _aikajana"
+
+msgid "Toggle Show/Hide Timeline Panel"
+msgstr "Näytä tai piilota aikajanan paneeli"
+
+msgid "Image _Properties..."
+msgstr "_Kuvan ominaisuudet..."
+
+msgid "_OCR This Image"
+msgstr "_OCR tälle kuvalle"
+
+msgid "Run OCR on This Image"
+msgstr "Lue tämän kuvan teksti OCR:llä"
+
+msgid "Canvas"
+msgstr "Piirtoalue"
+
+msgid "Show Password"
+msgstr "Näytä salasana"
+
+msgid "Copied"
+msgstr ""
+
+msgid "AI Agent"
+msgstr "Tekoälyagentti"
+
+msgid "Deny"
+msgstr "Estä"
+
+msgid "Allow Deletions for 10 Minutes"
+msgstr "Salli poistaminen 10 minuutin ajan"
+
+msgid "Allow"
+msgstr "Salli"
+
+#, c-format
+msgid "Enter Password for '%s'"
+msgstr "Anna kohteen '%s' salasana"
+
+#, c-format
+msgid "Password Protect '%s'"
+msgstr "Suojaa '%s' salasanalla"
+
+msgid "Repeat Password"
+msgstr "Toista salasana"
+
+msgid "This node and all its subnodes will be encrypted in the document."
+msgstr "Tämä solmu ja kaikki sen alasolmut salataan asiakirjassa."
+
+msgid "If you lose this password the content cannot be recovered."
+msgstr "Jos kadotat tämän salasanan, sisältöä ei voi palauttaa."
+
+msgid "Menu Bar"
+msgstr "Valikkorivi"
+
+msgid "Context Menus"
+msgstr "Pikavalikot"
+
+msgid "Timeline"
+msgstr "Aikajana"
+
+msgid "Enable Node Size in Statusbar"
+msgstr ""
+
+msgid "Enable Subnodes Count in Statusbar"
+msgstr ""
+
+msgid "Show Node Name Header"
+msgstr ""
+
+msgid "Show Node Name in Header"
+msgstr ""
+
+msgid "Auto-Size Last Visited Node Buttons to Fit Name"
+msgstr ""
+
+msgid "Last Visited Nodes as History (Allow Duplicates)"
+msgstr ""
+
+msgid "Header Bar Full Window Width"
+msgstr ""
+
+msgid "Enable Timeline"
+msgstr "Ota aikajana käyttöön"
+
+msgid "Retention (days of use)"
+msgstr "Säilytys (käyttöpäivinä)"
+
+msgid ""
+"Entries are kept for this many days that CherryTree is actually used, not "
+"calendar days. 0 = unlimited."
+msgstr ""
+
+msgid "Retention"
+msgstr "Säilytys"
+
+msgid "Replay cycles"
+msgstr "Toistokierrokset"
+
+msgid ""
+"Number of times to cycle between before/after states when replaying a "
+"timeline entry."
+msgstr ""
+"Kuinka monta kertaa ennen- ja jälkeen-tilojen välillä vaihdetaan, kun "
+"aikajanan merkintä toistetaan."
+
+msgid "Highlight Color"
+msgstr "Korostusväri"
+
+msgid "Color of the area highlighted while a timeline entry is replayed."
+msgstr ""
+
+msgid "Replay"
+msgstr "Toisto"
+
+msgid "Show Node Icons"
+msgstr "Näytä solmujen kuvakkeet"
+
+msgid "Show Visited Nodes"
+msgstr "Näytä vieraillut solmut"
+
+msgid ""
+"Opening a node adds it to the timeline, so that the timeline lists the nodes "
+"visited as well as the ones changed."
+msgstr ""
+"Solmun avaaminen lisää sen aikajanaan, joten aikajana näyttää muutettujen "
+"solmujen lisäksi myös vieraillut solmut."
+
+msgid "Display"
+msgstr "Näyttö"
+
+msgid "Clear Timeline"
+msgstr "Tyhjennä aikajana"
+
+msgid "Actions"
+msgstr "Toiminnot"
+
+msgid "Some Password Protected Areas are Locked."
+msgstr "Jotkin salasanalla suojatut alueet ovat lukittuja."
+
+msgid "Their content will be left out of the export:"
+msgstr "Niiden sisältö jätetään pois viennistä:"
+
+msgid "Continue anyway?"
+msgstr "Jatketaanko silti?"
+
+msgid "A password protected area cannot contain another one."
+msgstr "Salasanalla suojattu alue ei voi sisältää toista."
+
+msgid "Move out of the Password Protected Area?"
+msgstr "Siirretäänkö pois salasanalla suojatulta alueelta?"
+
+msgid "This node and its subnodes will no longer be encrypted."
+msgstr "Tätä solmua ja sen alasolmuja ei enää salata."
+
+msgid "This Password Protected Area is Locked."
+msgstr "Tämä salasanalla suojattu alue on lukittu."
+
+msgid "Unlock it first, so that you can see what would be deleted."
+msgstr "Avaa lukitus ensin, jotta näet, mitä poistettaisiin."
+
+#, c-format
+msgid "Node '%s' not found"
+msgstr "Solmua '%s' ei löydy"
+
+msgid "This format cannot store password protected areas."
+msgstr ""
+
+msgid "Unlock these areas first, or save as a SQLite document:"
+msgstr ""
+
+msgid "Save the Protected Content Unencrypted?"
+msgstr ""
+
+msgid ""
+"This format cannot store password protected areas. The content of every "
+"protected area will be written to the new document unencrypted, and the "
+"protection will not carry over."
+msgstr ""
+
+msgid "This node is already password protected."
+msgstr "Tämä solmu on jo suojattu salasanalla."
+
+msgid "This node is already inside a password protected area."
+msgstr "Tämä solmu on jo salasanalla suojatulla alueella."
+
+msgid "Password protected areas require the SQLite document format."
+msgstr ""
+
+msgid "This node is not password protected."
+msgstr "Tätä solmua ei ole suojattu salasanalla."
+
+msgid "Remove the Password Protection?"
+msgstr "Poistetaanko salasanasuojaus?"
+
+msgid "This document has no password protected areas."
+msgstr "Tässä asiakirjassa ei ole salasanalla suojattuja alueita."
+
+msgid "Drawing Canvases"
+msgstr "Piirtoalueet"
+
+msgid "Text in Images"
+msgstr "Teksti kuvissa"
+
+msgid ""
+"At least one password protected area was skipped because it is locked.\n"
+"Unlock it and search again to include its content."
+msgstr ""
+"Ainakin yksi salasanalla suojattu alue ohitettiin, koska se on lukittu.\n"
+"Avaa lukitus ja hae uudelleen, jotta sen sisältö tulee mukaan."
+
+msgid "Inserting a Table inside a Rich Table Cell is not supported."
+msgstr "Taulukkoa ei voi lisätä muotoillun taulukon soluun."
+
+msgid "Inserting a CodeBox inside a Rich Table Cell is not supported."
+msgstr ""
+
+msgid ""
+"Inserting a Table of Contents inside a Rich Table Cell is not supported."
+msgstr "Sisällysluetteloa ei voi lisätä muotoillun taulukon soluun."
+
+msgid "Select"
+msgstr "Valitse"
+
+msgid "Pencil"
+msgstr "Kynä"
+
+msgid "Shape"
+msgstr "Muoto"
+
+msgid "Rotate"
+msgstr "Kierrä"
+
+msgid "Polyline"
+msgstr "Murtoviiva"
+
+msgid "Bezier Curve"
+msgstr "Bézier-käyrä"
+
+msgid "Rectangle"
+msgstr "Suorakulmio"
+
+msgid "Rounded Rectangle"
+msgstr "Pyöristetty suorakulmio"
+
+msgid "Ellipse"
+msgstr "Ellipsi"
+
+msgid "Triangle"
+msgstr "Kolmio"
+
+msgid "Diamond"
+msgstr "Vinoneliö"
+
+msgid "Arrow"
+msgstr "Nuoli"
+
+msgid "Double Arrow"
+msgstr "Kaksoisnuoli"
+
+msgid "Shape (Rectangle)"
+msgstr "Muoto (Suorakulmio)"
+
+msgid "Shape (Rounded Rectangle)"
+msgstr "Muoto (Pyöristetty suorakulmio)"
+
+msgid "Shape (Ellipse)"
+msgstr "Muoto (Ellipsi)"
+
+msgid "Shape (Triangle)"
+msgstr "Muoto (Kolmio)"
+
+msgid "Shape (Diamond)"
+msgstr "Muoto (Vinoneliö)"
+
+msgid "Shape (Arrow)"
+msgstr "Muoto (Nuoli)"
+
+msgid "Shape (Double Arrow)"
+msgstr "Muoto (Kaksoisnuoli)"
+
+msgid "Line Width"
+msgstr "Viivan paksuus"
+
+msgid "Arrow Heads"
+msgstr "Nuolenkärjet"
+
+msgid "None"
+msgstr "Ei mitään"
+
+msgid "End (Solid)"
+msgstr "Loppu (täytetty)"
+
+msgid "End (Open)"
+msgstr "Loppu (avoin)"
+
+msgid "Start (Solid)"
+msgstr "Alku (täytetty)"
+
+msgid "Start (Open)"
+msgstr "Alku (avoin)"
+
+msgid "Both (Solid)"
+msgstr "Molemmat (täytetty)"
+
+msgid "Both (Open)"
+msgstr "Molemmat (avoin)"
+
+msgid "Line Style"
+msgstr "Viivan tyyli"
+
+msgid "Choose Color"
+msgstr ""
+
+msgid "Stroke Color"
+msgstr "Viivan väri"
+
+msgid "Fill Color"
+msgstr "Täyttöväri"
+
+msgid "Opacity"
+msgstr "Peittävyys"
+
+msgid "Fill"
+msgstr "Täyttö"
+
+msgid "Fill shapes"
+msgstr "Täytä muodot"
+
+msgid "Canvas Properties"
+msgstr "Piirtoalueen ominaisuudet"
+
+msgid "Delete Drawing Canvas"
+msgstr "Poista piirtoalue"
+
+msgid "Are you sure you want to delete this drawing canvas?"
+msgstr "Haluatko varmasti poistaa tämän piirtoalueen?"
+
+msgid "Insert Text"
+msgstr "Lisää teksti"
+
+msgid "Text:"
+msgstr ""
+
+msgid "Font:"
+msgstr ""
+
+msgid "Cut Strokes"
+msgstr "Leikkaa viivat"
+
+msgid "Copy Strokes"
+msgstr "Kopioi viivat"
+
+msgid "Paste Strokes"
+msgstr "Liitä viivat"
+
+msgid "Delete Strokes"
+msgstr "Poista viivat"
+
+msgid "Canvas Properties..."
+msgstr "Piirtoalueen ominaisuudet..."
+
+msgid "Cut Drawing Canvas"
+msgstr "Leikkaa piirtoalue"
+
+msgid "Copy Drawing Canvas"
+msgstr "Kopioi piirtoalue"
+
+msgid "Paste Drawing Canvas"
+msgstr "Liitä piirtoalue"
+
+msgid "AI Agent Access Denied"
+msgstr "Tekoälyagenttien pääsy estetty"
+
+msgid "AI Agent Access Allowed"
+msgstr "Tekoälyagenttien pääsy sallittu"
+
+msgid "AI agents can now read and change the open document."
+msgstr "Tekoälyagentit voivat nyt lukea ja muuttaa avointa asiakirjaa."
+
+msgid "To connect an agent, do this once:"
+msgstr "Yhdistä agentti tekemällä tämä kerran:"
+
+msgid "<b>Claude Code</b>, in a terminal:"
+msgstr ""
+
+msgid "<b>Codex CLI</b>, in a terminal:"
+msgstr ""
+
+msgid "<b>Gemini CLI</b>, in ~/.gemini/settings.json under \"mcpServers\":"
+msgstr ""
+
+msgid ""
+"<b>GitHub Copilot</b>, in ~/.copilot/mcp-config.json under \"mcpServers\":"
+msgstr ""
+
+msgid ""
+"Deletions by an agent ask you first, and every change an agent makes can be "
+"undone with Undo."
+msgstr ""
+"Agentti kysyy sinulta ennen poistamista, ja jokaisen agentin tekemän "
+"muutoksen voi kumota Kumoa-toiminnolla."
+
+msgid "Table of Contents"
+msgstr "Sisällysluettelo"
+
+msgid ""
+"The Text in this Table cannot be Formatted.\n"
+"To Format it, select \"Rich Table\" in \"Edit Table Properties\"."
+msgstr ""
+
+msgid "The Text in a CodeBox cannot be Formatted."
+msgstr ""
+
+msgid "Node"
+msgstr "Solmu"
+
+msgid "Operation"
+msgstr "Toiminto"
+
+msgid "Time"
+msgstr "Aika"
+
+msgid "deleted"
+msgstr "poistettu"
+
+msgid "Visited"
+msgstr "Vierailtu"
+
+msgid "1 action"
+msgstr "1 toiminto"
+
+#, c-format
+msgid "%s actions"
+msgstr "%s toimintoa"
+
+msgid "Move to "
+msgstr ""
+
+msgid "Image"
+msgstr "Kuva"
+
+msgid "LaTeX"
+msgstr "LaTeX"
+
+msgid "Anchor"
+msgstr "Ankkuri"
+
+msgid "Embedded File"
+msgstr "Upotettu tiedosto"
+
+msgid "Terminal"
+msgstr ""
+
+msgid "Link"
+msgstr "Linkki"
+
+msgid "Codebox"
+msgstr ""
+
+msgid "Table Cell"
+msgstr "Taulukon solu"
+
+msgid "Context Menu:"
+msgstr "Pikavalikko:"
+
+msgid "Use Line Wrapping (CodeBoxes and Tables)"
+msgstr ""
+
+msgid "Lock Password Protected Areas After"
+msgstr "Lukitse suojatut alueet, kun on kulunut"
+
+msgid "Minutes of Inactivity"
+msgstr "Minuuttia ilman toimintaa"
+
+msgid "Ask Before AI Agents Delete"
+msgstr "Kysy ennen kuin tekoälyagentit poistavat"
+
+msgid "Edit"
+msgstr ""
+
+msgid "Insert"
+msgstr "Lisää"
+
+msgid "Search"
+msgstr "Hae"
+
+msgid "Move Menu Up"
+msgstr "Siirrä valikkoa ylös"
+
+msgid "Move Menu Down"
+msgstr "Siirrä valikkoa alas"
+
+msgid "Menu:"
+msgstr "Valikko:"
+
+msgid "end submenu"
+msgstr ""
+
+msgid "New Submenu..."
+msgstr "Uusi alivalikko..."
+
+msgid "Move to Parent..."
+msgstr "Siirrä ylempään valikkoon..."
+
+msgid "Submenu Name"
+msgstr "Alivalikon nimi"
+
+msgid "Select the Target Parent Node"
+msgstr "Valitse yläsolmu, johon siirretään"
+
+msgid "Protected"
+msgstr "Suojattu"
+
+msgid "Invalid node."
+msgstr "Virheellinen solmu."
+
+msgid ""
+"This area contains a shared node whose other instances are outside it.\n"
+"Move them in or out before protecting the area."
+msgstr ""
+
+msgid "Failed to read the content of the area."
+msgstr "Alueen sisältöä ei voitu lukea."
+
+msgid "Failed to encrypt the content of the area."
+msgstr "Alueen sisältöä ei voitu salata."
+
+msgid "Failed to derive the encryption key."
+msgstr "Salausavainta ei voitu luoda."
+
+msgid "The area is not unlocked."
+msgstr "Alueen lukitusta ei ole avattu."
+
+msgid "Wrong Password"
+msgstr "Väärä salasana"
+
+msgid "Failed to restore the content of the area."
+msgstr "Alueen sisältöä ei voitu palauttaa."
+
+msgid "Created:"
+msgstr ""
+
+msgid "Modified:"
+msgstr ""
+
+msgid "Pixels"
+msgstr "Kuvapisteet"
+
+msgid "Percentage"
+msgstr "Prosentit"
+
+msgid "Lock aspect ratio"
+msgstr "Säilytä kuvasuhde"
+
+msgid "OCR"
+msgstr "OCR"
+
+msgid "Scanned"
+msgstr "Skannattu"
+
+msgid "Not scanned"
+msgstr "Ei skannattu"
+
+msgid "Show OCR Text"
+msgstr "Näytä OCR-teksti"
+
+msgid "Rescan OCR"
+msgstr "Suorita OCR uudelleen"
+
+msgid "Queue full, try later"
+msgstr ""
+
+msgid "Scanning..."
+msgstr "Skannataan..."
+
+msgid "Follow Preferences"
+msgstr ""
+
+msgid "Fit Content"
+msgstr ""
+
+msgid "Fixed"
+msgstr ""
+
+msgid "Color"
+msgstr "Väri"
+
+msgid "Background"
+msgstr "Tausta"
+
+msgid "Corner Radius"
+msgstr "Kulmien säde"
+
+msgid "Show Canvas Border When Inactive"
+msgstr "Näytä piirtoalueen reuna myös, kun se ei ole aktiivinen"
+
+msgid "Appearance"
+msgstr "Ulkoasu"
+
+msgid "Min Width"
+msgstr "Vähimmäisleveys"
+
+msgid "Min Height"
+msgstr "Vähimmäiskorkeus"
+
+msgid "Rich Table (supports bold, italic, images, etc.)"
+msgstr ""
+
+msgid "Border Width"
+msgstr "Reunan leveys"
+
+msgid "Border Color"
+msgstr "Reunan väri"
+
+msgid "Background Color"
+msgstr "Taustaväri"
+
+msgid "Border"
+msgstr "Reuna"
+
+msgid "Apply to:"
+msgstr "Käytä kohteeseen:"
+
+msgid "Cell"
+msgstr "Solu"
+
+msgid "Row"
+msgstr "Rivi"
+
+msgid "Column"
+msgstr "Sarake"
+
+msgid "Column Width"
+msgstr "Sarakkeen leveys"
+
+msgid "Row Height"
+msgstr "Rivin korkeus"
+
+msgid "Text Alignment"
+msgstr "Tekstin tasaus"
+
+msgid "Horizontal:"
+msgstr "Vaakasuunta:"
+
+msgid "Left"
+msgstr "Vasen"
+
+msgid "Center"
+msgstr "Keskitä"
+
+msgid "Vertical:"
+msgstr "Pystysuunta:"
+
+msgid "Top"
+msgstr "Ylä"
+
+msgid "Middle"
+msgstr "Keski"
+
+msgid "Bottom"
+msgstr "Ala"
+
+msgid "Text Reflow"
+msgstr "Tekstin rivitys"
+
+msgid "Wrap text"
+msgstr "Rivitä teksti"
+
+#, c-format
+msgid ""
+"You are loading a legacy document format (%s).\n"
+"Use \"Save As\" to save it as a %s file to correctly support all features of "
+"this version."
+msgstr ""
+"Avaat vanhaa asiakirjamuotoa (%s).\n"
+"Tallenna se Tallenna nimellä -toiminnolla %s-tiedostona, jotta kaikki tämän "
+"version ominaisuudet toimivat."
+
+msgid "Strikethrough"
+msgstr "Yliviivaus"
+
+msgid "Hide from AI Agents"
+msgstr "Piilota tekoälyagenteilta"
+
+msgid "Wrap Lines"
+msgstr "Rivitä rivit"
+
+msgid "Password Protected (unlocked)"
+msgstr "Suojattu salasanalla (avattu)"
+
+msgid "Password Protected (locked)"
+msgstr "Suojattu salasanalla (lukittu)"
+
+#, c-format
+msgid "Inside the protected area '%s'"
+msgstr "Suojatulla alueella '%s'"
+
+msgid "Total Size"
+msgstr "Koko yhteensä"
+
+msgid "…"
+msgstr "…"
+
+msgid "Images"
+msgstr "Kuvat"
+
+msgid "OCR Scanned"
+msgstr "Luettu OCR:llä"
+
+msgid "Undo Multiple Actions"
+msgstr ""
+
+msgid "Redo Multiple Actions"
+msgstr ""
+
+msgid "No actions to undo"
+msgstr "Ei kumottavia toimintoja"
+
+msgid "No actions to redo"
+msgstr "Ei uudelleen tehtäviä toimintoja"
+
+#~ msgid "Who is the Parent?"
+#~ msgstr "Mikä on vanhempi?"
+
+#~ msgid "The Tree Root"
+#~ msgstr "Puun juuri"
+
+#~ msgid "The Selected Node"
+#~ msgstr "Valittu solmu"
+
+#~ msgid "Default Width"
+#~ msgstr "Oletusleveys"
+
+#~ msgid "_Edit Image..."
+#~ msgstr "_Muokkaa kuvaa"
+
+#~ msgid "Edit the Selected Image"
+#~ msgstr "Muokkaa valittua kuvaa"
+
+#~ msgid "Use Line Wrapping"
+#~ msgstr "Käytä rivitystä"
+
 #~ msgid "Format _Latest"
 #~ msgstr "_Muotoile viimeisin"
 
@@ -3283,9 +4124,6 @@ msgstr "Haluatko varmasti palauttaa oletuksen?"
 
 #~ msgid "_List"
 #~ msgstr "_Listaa"
-
-#~ msgid "_Row"
-#~ msgstr "_Rivi"
 
 #~ msgid "_Print"
 #~ msgstr "Tu_losta"
@@ -3407,9 +4245,6 @@ msgstr "Haluatko varmasti palauttaa oletuksen?"
 
 #~ msgid "Not Any H1, H2 or H3 Formatting Found"
 #~ msgstr "Ei yhtään Otsikko 1, -2 tai -3 -muotoilua löydetty"
-
-#~ msgid "Min Width"
-#~ msgstr "Vähimmäisleveys"
 
 #~ msgid "Max Width"
 #~ msgstr "Enimmäisleveys"

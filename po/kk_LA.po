@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CherryTree\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-27 22:52+0100\n"
 "PO-Revision-Date: 2025-02-09 21:45+0500\n"
 "Last-Translator: Viktor Polyanskiy <camilot55@ya.ru>\n"
 "Language-Team: Qazaq (latyn)<camilot55@yandex.ru>\n"
@@ -183,20 +183,11 @@ msgstr "Jańarý tabylǵan emes! Siz sońǵy nobaıdy paıdalanyńyz CherryTree"
 msgid "You Are Using a Development Version."
 msgstr "Siz óńdeýshi úshin nobaıdy paıdalanyńyz"
 
-msgid "Who is the Parent?"
-msgstr "Qosylý..."
-
 msgid "Cancel"
 msgstr "Boldyrmaý"
 
 msgid "OK"
 msgstr "Jaraıdy"
-
-msgid "The Tree Root"
-msgstr "Aǵash"
-
-msgid "The Selected Node"
-msgstr "Butaq"
 
 msgid "Rename"
 msgstr "Qaıta atalý"
@@ -784,9 +775,6 @@ msgstr "Joldar sany:"
 
 msgid "Columns"
 msgstr "San baǵana:"
-
-msgid "Default Width"
-msgstr "Maǵyna:"
 
 msgid "Table Size"
 msgstr "Kesteniń ólshemi"
@@ -3375,15 +3363,6 @@ msgstr ""
 "\n"
 "PNG pishimde beıneni saqtalý"
 
-msgid "_Edit Image..."
-msgstr "Beıneniń qasıeti..."
-
-msgid "Edit the Selected Image"
-msgstr ""
-"Beıneniń qasıeti...\n"
-"\n"
-"Beıneniń qasıetin ózgertý: en, bıiktik jáne burylys"
-
 msgid "C_ut Image"
 msgstr "Beıne qıý"
 
@@ -3818,9 +3797,6 @@ msgstr "Tabýlásıanyń eni"
 msgid "Insert Spaces Instead of Tabs"
 msgstr "Tabýlásıa orynyna bos oryndar"
 
-msgid "Use Line Wrapping"
-msgstr "Jol aýystyrylý"
-
 msgid "Line Wrapping Indentation"
 msgstr "Joldardy sheginis"
 
@@ -4042,6 +4018,873 @@ msgstr "Leo qujat"
 
 msgid "Are you sure to Reset to Default?"
 msgstr "Úndemeý boıynshaǵa maǵyna qalpyna keledi me?"
+
+msgid "A Fork of CherryTree"
+msgstr ""
+
+msgid "This format cannot store password protected areas. Unlock them first."
+msgstr ""
+
+#, c-format
+msgid "AI agent deletions allowed until %s"
+msgstr "JI agentterine %s deıin joıýǵa ruqsat berilgen"
+
+msgid "Password _Protection"
+msgstr "_Qupıa sózben qorǵaý"
+
+msgid "Co_lumn"
+msgstr "_Baǵan"
+
+msgid "_Row"
+msgstr "_Jol"
+
+msgid "New _Drawing Canvas"
+msgstr "_Jańa sýret salý kenebi"
+
+msgid "Create a New Drawing Canvas"
+msgstr "Jańa sýret salý kenebin jasaý"
+
+msgid "Canvas _Editing Mode"
+msgstr "_Kenepterdi óńdeý rejımi"
+
+msgid "Toggle Canvas Editing Mode On/Off"
+msgstr "Kenepterdi óńdeý rejımin qosý/óshirý"
+
+msgid "Insert _Emoji..."
+msgstr "_Emodzı kiristirý..."
+
+msgid "Insert an Emoji"
+msgstr "Emodzı kiristirý"
+
+msgid "Insert Horizontal _Line"
+msgstr "Kóldeneń _syzyq kiristirý"
+
+msgid "Insert Horizontal Line"
+msgstr "Kóldeneń syzyq kiristirý"
+
+msgid "Cu_t"
+msgstr "_Qiyp alu"
+
+msgid "Cut"
+msgstr "Qiyp alu"
+
+msgid "_Copy"
+msgstr "_Köşıru"
+
+msgid "Copy"
+msgstr "Köşıru"
+
+msgid "_Paste"
+msgstr "K_iristirý"
+
+msgid "Cell Align H. _Left"
+msgstr "_Uıashyqty solǵa týralaý"
+
+msgid "Align Current Cell Content Horizontally Left"
+msgstr "Aǵymdaǵy uıashyqtyń mazmunyn solǵa týralaý"
+
+msgid "Cell Align H. _Center"
+msgstr "Uıashyqty _kóldeneńinen ortaǵa týralaý"
+
+msgid "Align Current Cell Content Horizontally Center"
+msgstr "Aǵymdaǵy uıashyqtyń mazmunyn kóldeneńinen ortaǵa týralaý"
+
+msgid "Cell Align H. _Right"
+msgstr "Uıashyqty _ońǵa týralaý"
+
+msgid "Align Current Cell Content Horizontally Right"
+msgstr "Aǵymdaǵy uıashyqtyń mazmunyn ońǵa týralaý"
+
+msgid "Allow/Deny _AI Agent Access"
+msgstr "_JI agentteriniń qatynaýyna ruqsat berý/tyıym salý"
+
+msgid "Toggle Allow/Deny AI Agent (MCP) Access to the Open Document"
+msgstr ""
+"JI agentteriniń (MCP) ashyq qujatqa qatynaýyna ruqsat berý nemese tyıym salý"
+
+msgid "OCR All _Images"
+msgstr "_Barlyq sýretterge OCR"
+
+msgid "Run OCR on All Images Without OCR Text"
+msgstr "OCR mátini joq barlyq sýretterdi OCR arqyly oqý"
+
+msgid "_Re-OCR All Images"
+msgstr "Barlyq _sýretterge OCR qaıtalaý"
+
+msgid "Re-run OCR on All Images"
+msgstr "Barlyq sýretterdi OCR arqyly qaıta oqý"
+
+msgid "_Password Protect Subtree..."
+msgstr "_Ishki aǵashty qupıa sózben qorǵaý..."
+
+msgid "Encrypt the Selected Node and its Subnodes with a Password"
+msgstr "Tańdalǵan tarmaq pen onyń ishki tarmaqtaryn qupıa sózben shıfrlaý"
+
+msgid "Chan_ge Subtree Password..."
+msgstr "Ishki _aǵashtyń qupıa sózin ózgertý..."
+
+msgid "Change the Password of the Selected Password Protected Area"
+msgstr "Tańdalǵan qorǵalǵan aımaqtyń qupıa sózin ózgertý"
+
+msgid "Remo_ve Password Protection..."
+msgstr "_Qupıa sózben qorǵaýdy alyp tastaý..."
+
+msgid "Remove the Password Protection from the Selected Area"
+msgstr "Tańdalǵan aımaqtan qupıa sózben qorǵaýdy alyp tastaý"
+
+msgid "_Lock Protected Areas"
+msgstr "Q_orǵalǵan aımaqtardy qulyptaý"
+
+msgid "Lock Every Unlocked Password Protected Area Now"
+msgstr "Qulpy ashyq barlyq qorǵalǵan aımaqtardy qazir qulyptaý"
+
+msgid "Show/Hide _Timeline Panel"
+msgstr "_Ýaqyt shkalasyn kórsetý/jasyrý"
+
+msgid "Toggle Show/Hide Timeline Panel"
+msgstr "Ýaqyt shkalasynyń panelin kórsetý nemese jasyrý"
+
+msgid "Image _Properties..."
+msgstr "_Sýret qasıetteri..."
+
+msgid "_OCR This Image"
+msgstr "_Osy sýretke OCR"
+
+msgid "Run OCR on This Image"
+msgstr "Osy sýrettiń mátinin OCR arqyly oqý"
+
+msgid "Canvas"
+msgstr "Kenep"
+
+msgid "Show Password"
+msgstr "Qupıa sózdi kórsetý"
+
+msgid "Copied"
+msgstr ""
+
+msgid "AI Agent"
+msgstr "JI agenti"
+
+msgid "Deny"
+msgstr "Tyıym salý"
+
+msgid "Allow Deletions for 10 Minutes"
+msgstr "10 mınýtqa joıýǵa ruqsat berý"
+
+msgid "Allow"
+msgstr "Ruqsat berý"
+
+#, c-format
+msgid "Enter Password for '%s'"
+msgstr "'%s' úshin qupıa sózdi engizińiz"
+
+#, c-format
+msgid "Password Protect '%s'"
+msgstr "'%s' qupıa sózben qorǵaý"
+
+msgid "Repeat Password"
+msgstr "Qupıa sózdi qaıtalańyz"
+
+msgid "This node and all its subnodes will be encrypted in the document."
+msgstr "Bul tarmaq pen onyń barlyq ishki tarmaqtary qujatta shıfrlanady."
+
+msgid "If you lose this password the content cannot be recovered."
+msgstr "Bul qupıa sózdi joǵaltsańyz, mazmundy qalpyna keltirý múmkin bolmaıdy."
+
+msgid "Menu Bar"
+msgstr "Mäzır jolağy"
+
+msgid "Context Menus"
+msgstr "Mátinmándik mázirler"
+
+msgid "Timeline"
+msgstr "Uaqyt şkalasy"
+
+msgid "Enable Node Size in Statusbar"
+msgstr ""
+
+msgid "Enable Subnodes Count in Statusbar"
+msgstr ""
+
+msgid "Show Node Name Header"
+msgstr ""
+
+msgid "Show Node Name in Header"
+msgstr ""
+
+msgid "Auto-Size Last Visited Node Buttons to Fit Name"
+msgstr ""
+
+msgid "Last Visited Nodes as History (Allow Duplicates)"
+msgstr ""
+
+msgid "Header Bar Full Window Width"
+msgstr ""
+
+msgid "Enable Timeline"
+msgstr "Ýaqyt shkalasyn qosý"
+
+msgid "Retention (days of use)"
+msgstr "Saqtaý (paıdalaný kúnderi)"
+
+msgid ""
+"Entries are kept for this many days that CherryTree is actually used, not "
+"calendar days. 0 = unlimited."
+msgstr ""
+
+msgid "Retention"
+msgstr "Saqtaý"
+
+msgid "Replay cycles"
+msgstr "Qaıta oınatý aınalymdary"
+
+msgid ""
+"Number of times to cycle between before/after states when replaying a "
+"timeline entry."
+msgstr ""
+"Ýaqyt shkalasynyń jazbasyn qaıta oınatqanda aldyńǵy jáne keıingi kúı neshe "
+"ret aýysatyny."
+
+msgid "Highlight Color"
+msgstr "Belgileý túsi"
+
+msgid "Color of the area highlighted while a timeline entry is replayed."
+msgstr ""
+
+msgid "Replay"
+msgstr "Qaıta oınatý"
+
+msgid "Show Node Icons"
+msgstr "Tarmaq belgishelerin kórsetý"
+
+msgid "Show Visited Nodes"
+msgstr "Kirgen tarmaqtardy kórsetý"
+
+msgid ""
+"Opening a node adds it to the timeline, so that the timeline lists the nodes "
+"visited as well as the ones changed."
+msgstr ""
+"Tarmaq ashylǵanda ýaqyt shkalasyna qosylady, sondyqtan onda ózgergen "
+"tarmaqtarmen birge kirgen tarmaqtar da kórinedi."
+
+msgid "Display"
+msgstr "Kórsetý"
+
+msgid "Clear Timeline"
+msgstr "Ýaqyt shkalasyn tazalaý"
+
+msgid "Actions"
+msgstr "Áreketter"
+
+msgid "Some Password Protected Areas are Locked."
+msgstr "Qupıa sózben qorǵalǵan keıbir aımaqtar qulyptaýly."
+
+msgid "Their content will be left out of the export:"
+msgstr "Olardyń mazmuny eksportqa kirmeıdi:"
+
+msgid "Continue anyway?"
+msgstr "Sonda da jalǵastyrý kerek pe?"
+
+msgid "A password protected area cannot contain another one."
+msgstr "Qupıa sózben qorǵalǵan aımaqtyń ishinde basqasy bola almaıdy."
+
+msgid "Move out of the Password Protected Area?"
+msgstr "Qupıa sózben qorǵalǵan aımaqtan shyǵarý kerek pe?"
+
+msgid "This node and its subnodes will no longer be encrypted."
+msgstr "Bul tarmaq pen onyń ishki tarmaqtary endi shıfrlanbaıdy."
+
+msgid "This Password Protected Area is Locked."
+msgstr "Qupıa sózben qorǵalǵan bul aımaq qulyptaýly."
+
+msgid "Unlock it first, so that you can see what would be deleted."
+msgstr "Ne joıylatynyn kórý úshin aldymen qulpyn ashyńyz."
+
+#, c-format
+msgid "Node '%s' not found"
+msgstr "'%s' tarmaǵy tabylmady"
+
+msgid "This format cannot store password protected areas."
+msgstr ""
+
+msgid "Unlock these areas first, or save as a SQLite document:"
+msgstr ""
+
+msgid "Save the Protected Content Unencrypted?"
+msgstr ""
+
+msgid ""
+"This format cannot store password protected areas. The content of every "
+"protected area will be written to the new document unencrypted, and the "
+"protection will not carry over."
+msgstr ""
+
+msgid "This node is already password protected."
+msgstr "Bul tarmaq qupıa sózben qorǵalyp qoıǵan."
+
+msgid "This node is already inside a password protected area."
+msgstr "Bul tarmaq qupıa sózben qorǵalǵan aımaqtyń ishinde tur."
+
+msgid "Password protected areas require the SQLite document format."
+msgstr ""
+
+msgid "This node is not password protected."
+msgstr "Bul tarmaq qupıa sózben qorǵalmaǵan."
+
+msgid "Remove the Password Protection?"
+msgstr "Qupıa sózben qorǵaýdy alyp tastaý kerek pe?"
+
+msgid "This document has no password protected areas."
+msgstr "Bul qujatta qupıa sózben qorǵalǵan aımaqtar joq."
+
+msgid "Drawing Canvases"
+msgstr "Sýret salý kenepteri"
+
+msgid "Text in Images"
+msgstr "Sýretterdegi mátin"
+
+msgid ""
+"At least one password protected area was skipped because it is locked.\n"
+"Unlock it and search again to include its content."
+msgstr ""
+"Qupıa sózben qorǵalǵan keminde bir aımaq qulyptaýly bolǵandyqtan ótkizip "
+"jiberildi.\n"
+"Mazmunyn qosý úshin qulpyn ashyp, qaıta izdeńiz."
+
+msgid "Inserting a Table inside a Rich Table Cell is not supported."
+msgstr "Pishimdelgen kesteniń uıashyǵyna keste kiristirýge bolmaıdy."
+
+msgid "Inserting a CodeBox inside a Rich Table Cell is not supported."
+msgstr ""
+
+msgid ""
+"Inserting a Table of Contents inside a Rich Table Cell is not supported."
+msgstr "Pishimdelgen kesteniń uıashyǵyna mazmun kiristirýge bolmaıdy."
+
+msgid "Select"
+msgstr "Tańdaý"
+
+msgid "Pencil"
+msgstr "Qaryndash"
+
+msgid "Shape"
+msgstr "Pishin"
+
+msgid "Rotate"
+msgstr "Burý"
+
+msgid "Polyline"
+msgstr "Synyq syzyq"
+
+msgid "Bezier Curve"
+msgstr "Beze qısyǵy"
+
+msgid "Rectangle"
+msgstr "Tiktórtburysh"
+
+msgid "Rounded Rectangle"
+msgstr "Dóńgelengen tiktórtburysh"
+
+msgid "Ellipse"
+msgstr "Ellıps"
+
+msgid "Triangle"
+msgstr "Úshburysh"
+
+msgid "Diamond"
+msgstr "Romb"
+
+msgid "Arrow"
+msgstr "Nusqar"
+
+msgid "Double Arrow"
+msgstr "Qos nusqar"
+
+msgid "Shape (Rectangle)"
+msgstr "Pishin (Tiktórtburysh)"
+
+msgid "Shape (Rounded Rectangle)"
+msgstr "Pishin (Dóńgelengen tiktórtburysh)"
+
+msgid "Shape (Ellipse)"
+msgstr "Pishin (Ellıps)"
+
+msgid "Shape (Triangle)"
+msgstr "Pishin (Úshburysh)"
+
+msgid "Shape (Diamond)"
+msgstr "Pishin (Romb)"
+
+msgid "Shape (Arrow)"
+msgstr "Pishin (Nusqar)"
+
+msgid "Shape (Double Arrow)"
+msgstr "Pishin (Qos nusqar)"
+
+msgid "Line Width"
+msgstr "Syzyq qalyńdyǵy"
+
+msgid "Arrow Heads"
+msgstr "Nusqar ushtary"
+
+msgid "None"
+msgstr "Joq"
+
+msgid "End (Solid)"
+msgstr "Sońy (toltyrylǵan)"
+
+msgid "End (Open)"
+msgstr "Sońy (ashyq)"
+
+msgid "Start (Solid)"
+msgstr "Basy (toltyrylǵan)"
+
+msgid "Start (Open)"
+msgstr "Basy (ashyq)"
+
+msgid "Both (Solid)"
+msgstr "Ekeýi de (toltyrylǵan)"
+
+msgid "Both (Open)"
+msgstr "Ekeýi de (ashyq)"
+
+msgid "Line Style"
+msgstr "Syzyq stıli"
+
+msgid "Choose Color"
+msgstr ""
+
+msgid "Stroke Color"
+msgstr "Syzyq túsi"
+
+msgid "Fill Color"
+msgstr "Toltyrý túsi"
+
+msgid "Opacity"
+msgstr "Móldirsizdik"
+
+msgid "Fill"
+msgstr "Toltyru"
+
+msgid "Fill shapes"
+msgstr "Pishinderdi toltyrý"
+
+msgid "Canvas Properties"
+msgstr "Kenep qasıetteri"
+
+msgid "Delete Drawing Canvas"
+msgstr "Sýret salý kenebin joıý"
+
+msgid "Are you sure you want to delete this drawing canvas?"
+msgstr "Bul kenepti shynymen joıǵyńyz kele me?"
+
+msgid "Insert Text"
+msgstr "Mátin kiristirý"
+
+msgid "Text:"
+msgstr ""
+
+msgid "Font:"
+msgstr ""
+
+msgid "Cut Strokes"
+msgstr "Syzyqtardy qıyp alý"
+
+msgid "Copy Strokes"
+msgstr "Syzyqtardy kóshirý"
+
+msgid "Paste Strokes"
+msgstr "Syzyqtardy kiristirý"
+
+msgid "Delete Strokes"
+msgstr "Syzyqtardy joıý"
+
+msgid "Canvas Properties..."
+msgstr "Kenep qasıetteri..."
+
+msgid "Cut Drawing Canvas"
+msgstr "Sýret salý kenebin qıyp alý"
+
+msgid "Copy Drawing Canvas"
+msgstr "Sýret salý kenebin kóshirý"
+
+msgid "Paste Drawing Canvas"
+msgstr "Sýret salý kenebin kiristirý"
+
+msgid "AI Agent Access Denied"
+msgstr "JI agentteriniń qatynaýyna tyıym salyndy"
+
+msgid "AI Agent Access Allowed"
+msgstr "JI agentteriniń qatynaýyna ruqsat berildi"
+
+msgid "AI agents can now read and change the open document."
+msgstr "Endi JI agentteri ashyq qujatty oqyp, ózgerte alady."
+
+msgid "To connect an agent, do this once:"
+msgstr "Agentti qosý úshin muny bir ret oryndańyz:"
+
+msgid "<b>Claude Code</b>, in a terminal:"
+msgstr ""
+
+msgid "<b>Codex CLI</b>, in a terminal:"
+msgstr ""
+
+msgid "<b>Gemini CLI</b>, in ~/.gemini/settings.json under \"mcpServers\":"
+msgstr ""
+
+msgid ""
+"<b>GitHub Copilot</b>, in ~/.copilot/mcp-config.json under \"mcpServers\":"
+msgstr ""
+
+msgid ""
+"Deletions by an agent ask you first, and every change an agent makes can be "
+"undone with Undo."
+msgstr ""
+"Agent joımas buryn sizden suraıdy, al agent jasaǵan ár ózgeristi Boldyrmaý "
+"arqyly qaıtarýǵa bolady."
+
+msgid "Table of Contents"
+msgstr "Mazmuny"
+
+msgid ""
+"The Text in this Table cannot be Formatted.\n"
+"To Format it, select \"Rich Table\" in \"Edit Table Properties\"."
+msgstr ""
+
+msgid "The Text in a CodeBox cannot be Formatted."
+msgstr ""
+
+msgid "Node"
+msgstr "Tarmaq"
+
+msgid "Operation"
+msgstr "Operasıa"
+
+msgid "Time"
+msgstr "Ýaqyt"
+
+msgid "deleted"
+msgstr "joıylǵan"
+
+msgid "Visited"
+msgstr "Kirgen"
+
+msgid "1 action"
+msgstr "1 áreket"
+
+#, c-format
+msgid "%s actions"
+msgstr "%s áreket"
+
+msgid "Move to "
+msgstr ""
+
+msgid "Image"
+msgstr "Sýret"
+
+msgid "LaTeX"
+msgstr "LaTeX"
+
+msgid "Anchor"
+msgstr "Zäkır"
+
+msgid "Embedded File"
+msgstr "Endirilgen faıl"
+
+msgid "Terminal"
+msgstr ""
+
+msgid "Link"
+msgstr "Sılteme"
+
+msgid "Codebox"
+msgstr ""
+
+msgid "Table Cell"
+msgstr "Keste uıashyǵy"
+
+msgid "Context Menu:"
+msgstr "Mátinmándik mázir:"
+
+msgid "Use Line Wrapping (CodeBoxes and Tables)"
+msgstr ""
+
+msgid "Lock Password Protected Areas After"
+msgstr "Aımaqtardy qulyptaý:"
+
+msgid "Minutes of Inactivity"
+msgstr "mınýt áreketsizdikten keıin"
+
+msgid "Ask Before AI Agents Delete"
+msgstr "JI agentteri joımas buryn suraý"
+
+msgid "Edit"
+msgstr ""
+
+msgid "Insert"
+msgstr "Qystyrma"
+
+msgid "Search"
+msgstr "Izdeý"
+
+msgid "Move Menu Up"
+msgstr "Mázirdi joǵary jyljytý"
+
+msgid "Move Menu Down"
+msgstr "Mázirdi tómen jyljytý"
+
+msgid "Menu:"
+msgstr "Mázir:"
+
+msgid "end submenu"
+msgstr ""
+
+msgid "New Submenu..."
+msgstr "Jańa ishki mázir..."
+
+msgid "Move to Parent..."
+msgstr "Joǵarǵy mázirge jyljytý..."
+
+msgid "Submenu Name"
+msgstr "Ishki mázir ataýy"
+
+msgid "Select the Target Parent Node"
+msgstr "Maqsatty atalyq tarmaqty tańdańyz"
+
+msgid "Protected"
+msgstr "Qorǵalǵan"
+
+msgid "Invalid node."
+msgstr "Jaramsyz tarmaq."
+
+msgid ""
+"This area contains a shared node whose other instances are outside it.\n"
+"Move them in or out before protecting the area."
+msgstr ""
+
+msgid "Failed to read the content of the area."
+msgstr "Aımaq mazmunyn oqý múmkin bolmady."
+
+msgid "Failed to encrypt the content of the area."
+msgstr "Aımaq mazmunyn shıfrlaý múmkin bolmady."
+
+msgid "Failed to derive the encryption key."
+msgstr "Shıfrlaý kiltin jasaý múmkin bolmady."
+
+msgid "The area is not unlocked."
+msgstr "Aımaqtyń qulpy ashylmaǵan."
+
+msgid "Wrong Password"
+msgstr "Qupıa sóz qate"
+
+msgid "Failed to restore the content of the area."
+msgstr "Aımaq mazmunyn qalpyna keltirý múmkin bolmady."
+
+msgid "Created:"
+msgstr ""
+
+msgid "Modified:"
+msgstr ""
+
+msgid "Pixels"
+msgstr "Pıksel"
+
+msgid "Percentage"
+msgstr "Paıyz"
+
+msgid "Lock aspect ratio"
+msgstr "Proporsiany saqtau"
+
+msgid "OCR"
+msgstr "OCR"
+
+msgid "Scanned"
+msgstr "Skanerlendı"
+
+msgid "Not scanned"
+msgstr "Skanerlenbegen"
+
+msgid "Show OCR Text"
+msgstr "OCR mätının körsetu"
+
+msgid "Rescan OCR"
+msgstr "OCR qaıtalaý"
+
+msgid "Queue full, try later"
+msgstr ""
+
+msgid "Scanning..."
+msgstr "Skanerlenude..."
+
+msgid "Follow Preferences"
+msgstr ""
+
+msgid "Fit Content"
+msgstr ""
+
+msgid "Fixed"
+msgstr ""
+
+msgid "Color"
+msgstr "Tüs"
+
+msgid "Background"
+msgstr "Fon"
+
+msgid "Corner Radius"
+msgstr "Burysh radıýsy"
+
+msgid "Show Canvas Border When Inactive"
+msgstr "Belsendi emes kezde de kenep jıegin kórsetý"
+
+msgid "Appearance"
+msgstr "Kórinisi"
+
+msgid "Min Width"
+msgstr "Eń az en"
+
+msgid "Min Height"
+msgstr "Eń az bıiktik"
+
+msgid "Rich Table (supports bold, italic, images, etc.)"
+msgstr ""
+
+msgid "Border Width"
+msgstr "Jiek qalyñdyğy"
+
+msgid "Border Color"
+msgstr "Jiek tüsı"
+
+msgid "Background Color"
+msgstr "Fon tüsı"
+
+msgid "Border"
+msgstr "Jiek"
+
+msgid "Apply to:"
+msgstr "Qoldanu:"
+
+msgid "Cell"
+msgstr "Ūiaşyq"
+
+msgid "Row"
+msgstr "Jol"
+
+msgid "Column"
+msgstr "Bağan"
+
+msgid "Column Width"
+msgstr "Bağan enı"
+
+msgid "Row Height"
+msgstr "Jol biıktıgı"
+
+msgid "Text Alignment"
+msgstr "Mátindi týralaý"
+
+msgid "Horizontal:"
+msgstr "Kóldeneń:"
+
+msgid "Left"
+msgstr "Sol jaq"
+
+msgid "Center"
+msgstr "Ortasy"
+
+msgid "Vertical:"
+msgstr "Tik:"
+
+msgid "Top"
+msgstr "Üstı"
+
+msgid "Middle"
+msgstr "Ortasy"
+
+msgid "Bottom"
+msgstr "Asty"
+
+msgid "Text Reflow"
+msgstr "Mátindi tasymaldaý"
+
+msgid "Wrap text"
+msgstr "Mätındı tasymaldau"
+
+#, c-format
+msgid ""
+"You are loading a legacy document format (%s).\n"
+"Use \"Save As\" to save it as a %s file to correctly support all features of "
+"this version."
+msgstr ""
+"Siz eski pishimdegi qujatty ashyp jatyrsyz (%s).\n"
+"Bul nusqanyń barlyq múmkindikteri jumys isteýi úshin \"Basqasha saqtaý\" "
+"arqyly ony %s faıly retinde saqtańyz."
+
+msgid "Strikethrough"
+msgstr "Syzylǵan"
+
+msgid "Hide from AI Agents"
+msgstr "JI agentterinen jasyrý"
+
+msgid "Wrap Lines"
+msgstr "Joldardy tasymaldau"
+
+msgid "Password Protected (unlocked)"
+msgstr "Qupıa sózben qorǵalǵan (qulpy ashyq)"
+
+msgid "Password Protected (locked)"
+msgstr "Qupıa sózben qorǵalǵan (qulyptaýly)"
+
+#, c-format
+msgid "Inside the protected area '%s'"
+msgstr "'%s' qorǵalǵan aımaǵynyń ishinde"
+
+msgid "Total Size"
+msgstr "Jalpy ólshemi"
+
+msgid "…"
+msgstr "…"
+
+msgid "Images"
+msgstr "Sýretter"
+
+msgid "OCR Scanned"
+msgstr "OCR arqyly oqylǵan"
+
+msgid "Undo Multiple Actions"
+msgstr ""
+
+msgid "Redo Multiple Actions"
+msgstr ""
+
+msgid "No actions to undo"
+msgstr "Boldyrmaıtyn áreket joq"
+
+msgid "No actions to redo"
+msgstr "Qaıtalaıtyn áreket joq"
+
+#~ msgid "Who is the Parent?"
+#~ msgstr "Qosylý..."
+
+#~ msgid "The Tree Root"
+#~ msgstr "Aǵash"
+
+#~ msgid "The Selected Node"
+#~ msgstr "Butaq"
+
+#~ msgid "Default Width"
+#~ msgstr "Maǵyna:"
+
+#~ msgid "_Edit Image..."
+#~ msgstr "Beıneniń qasıeti..."
+
+#~ msgid "Edit the Selected Image"
+#~ msgstr ""
+#~ "Beıneniń qasıeti...\n"
+#~ "\n"
+#~ "Beıneniń qasıetin ózgertý: en, bıiktik jáne burylys"
+
+#~ msgid "Use Line Wrapping"
+#~ msgstr "Jol aýystyrylý"
 
 #~ msgid "Format _Latest"
 #~ msgstr "Úlgi boıymen pishim"

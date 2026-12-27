@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-27 22:52+0100\n"
 "PO-Revision-Date: 2026-05-17 19:20+0200\n"
 "Last-Translator: Michal Fusaty <fusaty@proton.me>\n"
 "Language-Team: Slovak\n"
@@ -161,20 +161,11 @@ msgstr "Používate najnovšiu dostupnú verziu."
 msgid "You Are Using a Development Version."
 msgstr "Používate vývojársku verziu."
 
-msgid "Who is the Parent?"
-msgstr "Ktorý uzol je nadradený?"
-
 msgid "Cancel"
 msgstr "Zrušiť"
 
 msgid "OK"
 msgstr "OK"
-
-msgid "The Tree Root"
-msgstr "Koreň stromu"
-
-msgid "The Selected Node"
-msgstr "Vybraný uzol"
 
 msgid "Rename"
 msgstr "Premenovať"
@@ -742,9 +733,6 @@ msgstr "Riadky"
 
 msgid "Columns"
 msgstr "Stĺpce"
-
-msgid "Default Width"
-msgstr "Predvolená šírka"
 
 msgid "Table Size"
 msgstr "Veľkosť tabuľky"
@@ -2596,12 +2584,6 @@ msgstr "Uložiť obrázok ako PNG..."
 msgid "Save the Selected Image as a PNG file"
 msgstr "Uložiť vybraný obrázok ako súbor PNG"
 
-msgid "_Edit Image..."
-msgstr "Upraviť obrázok..."
-
-msgid "Edit the Selected Image"
-msgstr "Upraviť vybraný obrázok"
-
 msgid "C_ut Image"
 msgstr "Vystrihnúť obrázok"
 
@@ -3002,9 +2984,6 @@ msgstr "Tab šírka"
 msgid "Insert Spaces Instead of Tabs"
 msgstr "Použiť medzery namiesto tabulátorov"
 
-msgid "Use Line Wrapping"
-msgstr "Použiť zalamovanie riadkov"
-
 msgid "Line Wrapping Indentation"
 msgstr "Odsadenie zalamovania riadkov"
 
@@ -3217,6 +3196,869 @@ msgstr "Leo dokument"
 
 msgid "Are you sure to Reset to Default?"
 msgstr "Určite chcete obnoviť predvolené nastavenia?"
+
+msgid "A Fork of CherryTree"
+msgstr ""
+
+msgid "This format cannot store password protected areas. Unlock them first."
+msgstr ""
+
+#, c-format
+msgid "AI agent deletions allowed until %s"
+msgstr "Mazanie agentmi AI povolené do %s"
+
+msgid "Password _Protection"
+msgstr "_Ochrana heslom"
+
+msgid "Co_lumn"
+msgstr "_Stĺpec"
+
+msgid "_Row"
+msgstr "_Riadok"
+
+msgid "New _Drawing Canvas"
+msgstr "_Nové kresliace plátno"
+
+msgid "Create a New Drawing Canvas"
+msgstr "Vytvoriť nové kresliace plátno"
+
+msgid "Canvas _Editing Mode"
+msgstr "_Režim úprav plátien"
+
+msgid "Toggle Canvas Editing Mode On/Off"
+msgstr "Zapnúť/vypnúť režim úprav plátien"
+
+msgid "Insert _Emoji..."
+msgstr "_Vložiť emoji..."
+
+msgid "Insert an Emoji"
+msgstr "Vložiť emoji"
+
+msgid "Insert Horizontal _Line"
+msgstr "Vložiť vodorovnú _čiaru"
+
+msgid "Insert Horizontal Line"
+msgstr "Vložiť vodorovnú čiaru"
+
+msgid "Cu_t"
+msgstr "_Vystrihnúť"
+
+msgid "Cut"
+msgstr "Vystrihnúť"
+
+msgid "_Copy"
+msgstr "_Kopírovať"
+
+msgid "Copy"
+msgstr "Kopírovať"
+
+msgid "_Paste"
+msgstr "_Prilepiť"
+
+msgid "Cell Align H. _Left"
+msgstr "_Zarovnať bunku vľavo"
+
+msgid "Align Current Cell Content Horizontally Left"
+msgstr "Zarovnať obsah aktuálnej bunky vľavo"
+
+msgid "Cell Align H. _Center"
+msgstr "_Vycentrovať bunku vodorovne"
+
+msgid "Align Current Cell Content Horizontally Center"
+msgstr "Vycentrovať obsah aktuálnej bunky vodorovne"
+
+msgid "Cell Align H. _Right"
+msgstr "Zarovnať _bunku vpravo"
+
+msgid "Align Current Cell Content Horizontally Right"
+msgstr "Zarovnať obsah aktuálnej bunky vpravo"
+
+msgid "Allow/Deny _AI Agent Access"
+msgstr "_Povoliť/odmietnuť prístup agentom AI"
+
+msgid "Toggle Allow/Deny AI Agent (MCP) Access to the Open Document"
+msgstr ""
+"Povoliť alebo odmietnuť agentom AI (MCP) prístup k otvorenému dokumentu"
+
+msgid "OCR All _Images"
+msgstr "_OCR všetkých obrázkov"
+
+msgid "Run OCR on All Images Without OCR Text"
+msgstr "Prečítať pomocou OCR všetky obrázky bez textu OCR"
+
+msgid "_Re-OCR All Images"
+msgstr "_Zopakovať OCR všetkých obrázkov"
+
+msgid "Re-run OCR on All Images"
+msgstr "Znova prečítať všetky obrázky pomocou OCR"
+
+msgid "_Password Protect Subtree..."
+msgstr "_Chrániť podstrom heslom..."
+
+msgid "Encrypt the Selected Node and its Subnodes with a Password"
+msgstr "Zašifrovať heslom vybraný uzol a jeho poduzly"
+
+msgid "Chan_ge Subtree Password..."
+msgstr "_Zmeniť heslo podstromu..."
+
+msgid "Change the Password of the Selected Password Protected Area"
+msgstr "Zmeniť heslo vybranej chránenej oblasti"
+
+msgid "Remo_ve Password Protection..."
+msgstr "_Odstrániť ochranu heslom..."
+
+msgid "Remove the Password Protection from the Selected Area"
+msgstr "Odstrániť ochranu heslom z vybranej oblasti"
+
+msgid "_Lock Protected Areas"
+msgstr "Z_amknúť chránené oblasti"
+
+msgid "Lock Every Unlocked Password Protected Area Now"
+msgstr "Zamknúť teraz všetky odomknuté chránené oblasti"
+
+msgid "Show/Hide _Timeline Panel"
+msgstr "_Zobraziť/skryť časovú os"
+
+msgid "Toggle Show/Hide Timeline Panel"
+msgstr "Zobraziť alebo skryť panel časovej osi"
+
+msgid "Image _Properties..."
+msgstr "_Vlastnosti obrázka..."
+
+msgid "_OCR This Image"
+msgstr "_OCR tohto obrázka"
+
+msgid "Run OCR on This Image"
+msgstr "Prečítať text tohto obrázka pomocou OCR"
+
+msgid "Canvas"
+msgstr "Plátno"
+
+msgid "Show Password"
+msgstr "Zobraziť heslo"
+
+msgid "Copied"
+msgstr ""
+
+msgid "AI Agent"
+msgstr "Agent AI"
+
+msgid "Deny"
+msgstr "Odmietnuť"
+
+msgid "Allow Deletions for 10 Minutes"
+msgstr "Povoliť mazanie na 10 minút"
+
+msgid "Allow"
+msgstr "Povoliť"
+
+#, c-format
+msgid "Enter Password for '%s'"
+msgstr "Zadajte heslo pre '%s'"
+
+#, c-format
+msgid "Password Protect '%s'"
+msgstr "Chrániť '%s' heslom"
+
+msgid "Repeat Password"
+msgstr "Zopakujte heslo"
+
+msgid "This node and all its subnodes will be encrypted in the document."
+msgstr "Tento uzol a všetky jeho poduzly budú v dokumente zašifrované."
+
+msgid "If you lose this password the content cannot be recovered."
+msgstr "Ak toto heslo stratíte, obsah sa nebude dať obnoviť."
+
+msgid "Menu Bar"
+msgstr "Panel ponúk"
+
+msgid "Context Menus"
+msgstr "Kontextové ponuky"
+
+msgid "Timeline"
+msgstr "Časová os"
+
+msgid "Enable Node Size in Statusbar"
+msgstr ""
+
+msgid "Enable Subnodes Count in Statusbar"
+msgstr ""
+
+msgid "Show Node Name Header"
+msgstr ""
+
+msgid "Show Node Name in Header"
+msgstr ""
+
+msgid "Auto-Size Last Visited Node Buttons to Fit Name"
+msgstr ""
+
+msgid "Last Visited Nodes as History (Allow Duplicates)"
+msgstr ""
+
+msgid "Header Bar Full Window Width"
+msgstr ""
+
+msgid "Enable Timeline"
+msgstr "Zapnúť časovú os"
+
+msgid "Retention (days of use)"
+msgstr "Uchovávanie (dni používania)"
+
+msgid ""
+"Entries are kept for this many days that CherryTree is actually used, not "
+"calendar days. 0 = unlimited."
+msgstr ""
+
+msgid "Retention"
+msgstr "Uchovávanie"
+
+msgid "Replay cycles"
+msgstr "Cykly prehrávania"
+
+msgid ""
+"Number of times to cycle between before/after states when replaying a "
+"timeline entry."
+msgstr ""
+"Koľkokrát sa pri prehrávaní záznamu časovej osi strieda stav pred zmenou a "
+"po nej."
+
+msgid "Highlight Color"
+msgstr "Farba zvýraznenia"
+
+msgid "Color of the area highlighted while a timeline entry is replayed."
+msgstr ""
+
+msgid "Replay"
+msgstr "Prehrávanie"
+
+msgid "Show Node Icons"
+msgstr "Zobraziť ikony uzlov"
+
+msgid "Show Visited Nodes"
+msgstr "Zobraziť navštívené uzly"
+
+msgid ""
+"Opening a node adds it to the timeline, so that the timeline lists the nodes "
+"visited as well as the ones changed."
+msgstr ""
+"Otvorenie uzla ho pridá na časovú os, takže os ukazuje navštívené uzly aj "
+"tie zmenené."
+
+msgid "Display"
+msgstr "Zobrazenie"
+
+msgid "Clear Timeline"
+msgstr "Vymazať časovú os"
+
+msgid "Actions"
+msgstr "Akcie"
+
+msgid "Some Password Protected Areas are Locked."
+msgstr "Niektoré oblasti chránené heslom sú zamknuté."
+
+msgid "Their content will be left out of the export:"
+msgstr "Ich obsah nebude v exporte:"
+
+msgid "Continue anyway?"
+msgstr "Napriek tomu pokračovať?"
+
+msgid "A password protected area cannot contain another one."
+msgstr "Oblasť chránená heslom nemôže obsahovať inú."
+
+msgid "Move out of the Password Protected Area?"
+msgstr "Presunúť mimo oblasti chránenej heslom?"
+
+msgid "This node and its subnodes will no longer be encrypted."
+msgstr "Tento uzol a jeho poduzly už nebudú šifrované."
+
+msgid "This Password Protected Area is Locked."
+msgstr "Táto oblasť chránená heslom je zamknutá."
+
+msgid "Unlock it first, so that you can see what would be deleted."
+msgstr "Najprv ju odomknite, aby ste videli, čo by sa vymazalo."
+
+#, c-format
+msgid "Node '%s' not found"
+msgstr "Uzol '%s' sa nenašiel"
+
+msgid "This format cannot store password protected areas."
+msgstr ""
+
+msgid "Unlock these areas first, or save as a SQLite document:"
+msgstr ""
+
+msgid "Save the Protected Content Unencrypted?"
+msgstr ""
+
+msgid ""
+"This format cannot store password protected areas. The content of every "
+"protected area will be written to the new document unencrypted, and the "
+"protection will not carry over."
+msgstr ""
+
+msgid "This node is already password protected."
+msgstr "Tento uzol je už chránený heslom."
+
+msgid "This node is already inside a password protected area."
+msgstr "Tento uzol je už vo vnútri oblasti chránenej heslom."
+
+msgid "Password protected areas require the SQLite document format."
+msgstr ""
+
+msgid "This node is not password protected."
+msgstr "Tento uzol nie je chránený heslom."
+
+msgid "Remove the Password Protection?"
+msgstr "Odstrániť ochranu heslom?"
+
+msgid "This document has no password protected areas."
+msgstr "Tento dokument nemá žiadne oblasti chránené heslom."
+
+msgid "Drawing Canvases"
+msgstr "Kresliace plátna"
+
+msgid "Text in Images"
+msgstr "Text v obrázkoch"
+
+msgid ""
+"At least one password protected area was skipped because it is locked.\n"
+"Unlock it and search again to include its content."
+msgstr ""
+"Najmenej jedna oblasť chránená heslom bola preskočená, pretože je zamknutá.\n"
+"Odomknite ju a hľadajte znova, aby bol zahrnutý aj jej obsah."
+
+msgid "Inserting a Table inside a Rich Table Cell is not supported."
+msgstr "Vloženie tabuľky do bunky formátovanej tabuľky nie je podporované."
+
+msgid "Inserting a CodeBox inside a Rich Table Cell is not supported."
+msgstr ""
+
+msgid ""
+"Inserting a Table of Contents inside a Rich Table Cell is not supported."
+msgstr "Vloženie obsahu do bunky formátovanej tabuľky nie je podporované."
+
+msgid "Select"
+msgstr "Vybrať"
+
+msgid "Pencil"
+msgstr "Ceruzka"
+
+msgid "Shape"
+msgstr "Tvar"
+
+msgid "Rotate"
+msgstr "Otočiť"
+
+msgid "Polyline"
+msgstr "Lomená čiara"
+
+msgid "Bezier Curve"
+msgstr "Bézierova krivka"
+
+msgid "Rectangle"
+msgstr "Obdĺžnik"
+
+msgid "Rounded Rectangle"
+msgstr "Zaoblený obdĺžnik"
+
+msgid "Ellipse"
+msgstr "Elipsa"
+
+msgid "Triangle"
+msgstr "Trojuholník"
+
+msgid "Diamond"
+msgstr "Kosoštvorec"
+
+msgid "Arrow"
+msgstr "Šípka"
+
+msgid "Double Arrow"
+msgstr "Dvojitá šípka"
+
+msgid "Shape (Rectangle)"
+msgstr "Tvar (Obdĺžnik)"
+
+msgid "Shape (Rounded Rectangle)"
+msgstr "Tvar (Zaoblený obdĺžnik)"
+
+msgid "Shape (Ellipse)"
+msgstr "Tvar (Elipsa)"
+
+msgid "Shape (Triangle)"
+msgstr "Tvar (Trojuholník)"
+
+msgid "Shape (Diamond)"
+msgstr "Tvar (Kosoštvorec)"
+
+msgid "Shape (Arrow)"
+msgstr "Tvar (Šípka)"
+
+msgid "Shape (Double Arrow)"
+msgstr "Tvar (Dvojitá šípka)"
+
+msgid "Line Width"
+msgstr "Hrúbka čiary"
+
+msgid "Arrow Heads"
+msgstr "Hroty šípok"
+
+msgid "None"
+msgstr "Žiadne"
+
+msgid "End (Solid)"
+msgstr "Koniec (plný)"
+
+msgid "End (Open)"
+msgstr "Koniec (otvorený)"
+
+msgid "Start (Solid)"
+msgstr "Začiatok (plný)"
+
+msgid "Start (Open)"
+msgstr "Začiatok (otvorený)"
+
+msgid "Both (Solid)"
+msgstr "Oba (plný)"
+
+msgid "Both (Open)"
+msgstr "Oba (otvorený)"
+
+msgid "Line Style"
+msgstr "Štýl čiary"
+
+msgid "Choose Color"
+msgstr ""
+
+msgid "Stroke Color"
+msgstr "Farba čiary"
+
+msgid "Fill Color"
+msgstr "Farba výplne"
+
+msgid "Opacity"
+msgstr "Krytie"
+
+msgid "Fill"
+msgstr "Výplň"
+
+msgid "Fill shapes"
+msgstr "Vyplniť tvary"
+
+msgid "Canvas Properties"
+msgstr "Vlastnosti plátna"
+
+msgid "Delete Drawing Canvas"
+msgstr "Vymazať kresliace plátno"
+
+msgid "Are you sure you want to delete this drawing canvas?"
+msgstr "Naozaj chcete vymazať toto kresliace plátno?"
+
+msgid "Insert Text"
+msgstr "Vložiť text"
+
+msgid "Text:"
+msgstr ""
+
+msgid "Font:"
+msgstr ""
+
+msgid "Cut Strokes"
+msgstr "Vystrihnúť ťahy"
+
+msgid "Copy Strokes"
+msgstr "Kopírovať ťahy"
+
+msgid "Paste Strokes"
+msgstr "Prilepiť ťahy"
+
+msgid "Delete Strokes"
+msgstr "Vymazať ťahy"
+
+msgid "Canvas Properties..."
+msgstr "Vlastnosti plátna..."
+
+msgid "Cut Drawing Canvas"
+msgstr "Vystrihnúť kresliace plátno"
+
+msgid "Copy Drawing Canvas"
+msgstr "Kopírovať kresliace plátno"
+
+msgid "Paste Drawing Canvas"
+msgstr "Prilepiť kresliace plátno"
+
+msgid "AI Agent Access Denied"
+msgstr "Prístup agentov AI odmietnutý"
+
+msgid "AI Agent Access Allowed"
+msgstr "Prístup agentov AI povolený"
+
+msgid "AI agents can now read and change the open document."
+msgstr "Agenti AI teraz môžu čítať a meniť otvorený dokument."
+
+msgid "To connect an agent, do this once:"
+msgstr "Ak chcete pripojiť agenta, urobte raz toto:"
+
+msgid "<b>Claude Code</b>, in a terminal:"
+msgstr ""
+
+msgid "<b>Codex CLI</b>, in a terminal:"
+msgstr ""
+
+msgid "<b>Gemini CLI</b>, in ~/.gemini/settings.json under \"mcpServers\":"
+msgstr ""
+
+msgid ""
+"<b>GitHub Copilot</b>, in ~/.copilot/mcp-config.json under \"mcpServers\":"
+msgstr ""
+
+msgid ""
+"Deletions by an agent ask you first, and every change an agent makes can be "
+"undone with Undo."
+msgstr ""
+"Pred vymazaním sa vás agent opýta a každú zmenu, ktorú agent urobí, možno "
+"vrátiť príkazom Späť."
+
+msgid "Table of Contents"
+msgstr "Obsah"
+
+msgid ""
+"The Text in this Table cannot be Formatted.\n"
+"To Format it, select \"Rich Table\" in \"Edit Table Properties\"."
+msgstr ""
+
+msgid "The Text in a CodeBox cannot be Formatted."
+msgstr ""
+
+msgid "Node"
+msgstr "Uzol"
+
+msgid "Operation"
+msgstr "Operácia"
+
+msgid "Time"
+msgstr "Čas"
+
+msgid "deleted"
+msgstr "vymazané"
+
+msgid "Visited"
+msgstr "Navštívené"
+
+msgid "1 action"
+msgstr "1 akcia"
+
+#, c-format
+msgid "%s actions"
+msgstr "Akcie: %s"
+
+msgid "Move to "
+msgstr ""
+
+msgid "Image"
+msgstr "Obrázok"
+
+msgid "LaTeX"
+msgstr "LaTeX"
+
+msgid "Anchor"
+msgstr "Kotva"
+
+msgid "Embedded File"
+msgstr "Vložený súbor"
+
+msgid "Terminal"
+msgstr ""
+
+msgid "Link"
+msgstr "Odkaz"
+
+msgid "Codebox"
+msgstr ""
+
+msgid "Table Cell"
+msgstr "Bunka tabuľky"
+
+msgid "Context Menu:"
+msgstr "Kontextová ponuka:"
+
+msgid "Use Line Wrapping (CodeBoxes and Tables)"
+msgstr ""
+
+msgid "Lock Password Protected Areas After"
+msgstr "Zamknúť oblasti chránené heslom po"
+
+msgid "Minutes of Inactivity"
+msgstr "Minúty nečinnosti"
+
+msgid "Ask Before AI Agents Delete"
+msgstr "Opýtať sa, kým agenti AI niečo vymažú"
+
+msgid "Edit"
+msgstr ""
+
+msgid "Insert"
+msgstr "Vložiť"
+
+msgid "Search"
+msgstr "Hľadať"
+
+msgid "Move Menu Up"
+msgstr "Posunúť ponuku nahor"
+
+msgid "Move Menu Down"
+msgstr "Posunúť ponuku nadol"
+
+msgid "Menu:"
+msgstr "Ponuka:"
+
+msgid "end submenu"
+msgstr ""
+
+msgid "New Submenu..."
+msgstr "Nová podponuka..."
+
+msgid "Move to Parent..."
+msgstr "Presunúť do nadradenej ponuky..."
+
+msgid "Submenu Name"
+msgstr "Názov podponuky"
+
+msgid "Select the Target Parent Node"
+msgstr "Vyberte cieľový nadradený uzol"
+
+msgid "Protected"
+msgstr "Chránené"
+
+msgid "Invalid node."
+msgstr "Neplatný uzol."
+
+msgid ""
+"This area contains a shared node whose other instances are outside it.\n"
+"Move them in or out before protecting the area."
+msgstr ""
+
+msgid "Failed to read the content of the area."
+msgstr "Obsah oblasti sa nepodarilo prečítať."
+
+msgid "Failed to encrypt the content of the area."
+msgstr "Obsah oblasti sa nepodarilo zašifrovať."
+
+msgid "Failed to derive the encryption key."
+msgstr "Šifrovací kľúč sa nepodarilo vytvoriť."
+
+msgid "The area is not unlocked."
+msgstr "Oblasť nie je odomknutá."
+
+msgid "Wrong Password"
+msgstr "Nesprávne heslo"
+
+msgid "Failed to restore the content of the area."
+msgstr "Obsah oblasti sa nepodarilo obnoviť."
+
+msgid "Created:"
+msgstr ""
+
+msgid "Modified:"
+msgstr ""
+
+msgid "Pixels"
+msgstr "Pixely"
+
+msgid "Percentage"
+msgstr "Percentá"
+
+msgid "Lock aspect ratio"
+msgstr "Zachovať pomer strán"
+
+msgid "OCR"
+msgstr "OCR"
+
+msgid "Scanned"
+msgstr "Naskenované"
+
+msgid "Not scanned"
+msgstr "Nenaskenované"
+
+msgid "Show OCR Text"
+msgstr "Zobraziť text OCR"
+
+msgid "Rescan OCR"
+msgstr "Zopakovať OCR"
+
+msgid "Queue full, try later"
+msgstr ""
+
+msgid "Scanning..."
+msgstr "Skenuje sa..."
+
+msgid "Follow Preferences"
+msgstr ""
+
+msgid "Fit Content"
+msgstr ""
+
+msgid "Fixed"
+msgstr ""
+
+msgid "Color"
+msgstr "Farba"
+
+msgid "Background"
+msgstr "Pozadie"
+
+msgid "Corner Radius"
+msgstr "Polomer rohov"
+
+msgid "Show Canvas Border When Inactive"
+msgstr "Zobraziť okraj plátna, aj keď nie je aktívne"
+
+msgid "Appearance"
+msgstr "Vzhľad"
+
+msgid "Min Width"
+msgstr "Minimálna šírka"
+
+msgid "Min Height"
+msgstr "Minimálna výška"
+
+msgid "Rich Table (supports bold, italic, images, etc.)"
+msgstr ""
+
+msgid "Border Width"
+msgstr "Šírka ohraničenia"
+
+msgid "Border Color"
+msgstr "Farba ohraničenia"
+
+msgid "Background Color"
+msgstr "Farba pozadia"
+
+msgid "Border"
+msgstr "Ohraničenie"
+
+msgid "Apply to:"
+msgstr "Použiť na:"
+
+msgid "Cell"
+msgstr "Bunka"
+
+msgid "Row"
+msgstr "Riadok"
+
+msgid "Column"
+msgstr "Stĺpec"
+
+msgid "Column Width"
+msgstr "Šírka stĺpca"
+
+msgid "Row Height"
+msgstr "Výška riadka"
+
+msgid "Text Alignment"
+msgstr "Zarovnanie textu"
+
+msgid "Horizontal:"
+msgstr "Vodorovne:"
+
+msgid "Left"
+msgstr "Vľavo"
+
+msgid "Center"
+msgstr "Na stred"
+
+msgid "Vertical:"
+msgstr "Zvisle:"
+
+msgid "Top"
+msgstr "Hore"
+
+msgid "Middle"
+msgstr "V strede"
+
+msgid "Bottom"
+msgstr "Dole"
+
+msgid "Text Reflow"
+msgstr "Zalomenie textu"
+
+msgid "Wrap text"
+msgstr "Zalamovať text"
+
+#, c-format
+msgid ""
+"You are loading a legacy document format (%s).\n"
+"Use \"Save As\" to save it as a %s file to correctly support all features of "
+"this version."
+msgstr ""
+"Otvárate dokument v starom formáte (%s).\n"
+"Pomocou \"Uložiť ako\" ho uložte ako súbor %s, aby ste mali všetky funkcie "
+"tejto verzie."
+
+msgid "Strikethrough"
+msgstr "Prečiarknutie"
+
+msgid "Hide from AI Agents"
+msgstr "Skryť pred agentmi AI"
+
+msgid "Wrap Lines"
+msgstr "Zalamovať riadky"
+
+msgid "Password Protected (unlocked)"
+msgstr "Chránené heslom (odomknuté)"
+
+msgid "Password Protected (locked)"
+msgstr "Chránené heslom (zamknuté)"
+
+#, c-format
+msgid "Inside the protected area '%s'"
+msgstr "Vo vnútri chránenej oblasti '%s'"
+
+msgid "Total Size"
+msgstr "Celková veľkosť"
+
+msgid "…"
+msgstr "…"
+
+msgid "Images"
+msgstr "Obrázky"
+
+msgid "OCR Scanned"
+msgstr "Prečítané OCR"
+
+msgid "Undo Multiple Actions"
+msgstr ""
+
+msgid "Redo Multiple Actions"
+msgstr ""
+
+msgid "No actions to undo"
+msgstr "Nie je čo vrátiť späť"
+
+msgid "No actions to redo"
+msgstr "Nie je čo zopakovať"
+
+#~ msgid "Who is the Parent?"
+#~ msgstr "Ktorý uzol je nadradený?"
+
+#~ msgid "The Tree Root"
+#~ msgstr "Koreň stromu"
+
+#~ msgid "The Selected Node"
+#~ msgstr "Vybraný uzol"
+
+#~ msgid "Default Width"
+#~ msgstr "Predvolená šírka"
+
+#~ msgid "_Edit Image..."
+#~ msgstr "Upraviť obrázok..."
+
+#~ msgid "Edit the Selected Image"
+#~ msgstr "Upraviť vybraný obrázok"
+
+#~ msgid "Use Line Wrapping"
+#~ msgstr "Použiť zalamovanie riadkov"
 
 #~ msgid "Format _Latest"
 #~ msgstr "Zopakovať formátovanie"

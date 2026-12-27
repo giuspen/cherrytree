@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:08+0000\n"
+"POT-Creation-Date: 2026-12-27 22:52+0100\n"
 "PO-Revision-Date: 2026-02-05 20:45+0100\n"
 "Last-Translator: giuspen <giuspen@gmail.com>\n"
 "Language-Team: Hungarian <translation-team-hu@lists.sourceforge.net>\n"
@@ -159,20 +159,11 @@ msgstr "Ez a legfrissebb verzió."
 msgid "You Are Using a Development Version."
 msgstr "Ez egy fejlesztői verzió."
 
-msgid "Who is the Parent?"
-msgstr "Importálás helye"
-
 msgid "Cancel"
 msgstr "Mégse"
 
 msgid "OK"
 msgstr "Rendben"
-
-msgid "The Tree Root"
-msgstr "A fa gyökere"
-
-msgid "The Selected Node"
-msgstr "A kiválasztott csomópont"
 
 msgid "Rename"
 msgstr "Átnevezés"
@@ -737,9 +728,6 @@ msgstr "Sorok"
 
 msgid "Columns"
 msgstr "Oszlopok"
-
-msgid "Default Width"
-msgstr "Alapértelmezett szélesség"
 
 msgid "Table Size"
 msgstr "Táblázat mérete"
@@ -2600,12 +2588,6 @@ msgstr "Kép _mentése PNG-ként..."
 msgid "Save the Selected Image as a PNG file"
 msgstr "Kijelölt kép mentése PNG fájlba"
 
-msgid "_Edit Image..."
-msgstr "Kép _szerkesztése..."
-
-msgid "Edit the Selected Image"
-msgstr "Kijelölt kép szerkesztése"
-
 msgid "C_ut Image"
 msgstr "Kép _kivágása"
 
@@ -3005,9 +2987,6 @@ msgstr "Tabulátor szélessége"
 msgid "Insert Spaces Instead of Tabs"
 msgstr "Szóközök beszúrása tabulátorok helyett"
 
-msgid "Use Line Wrapping"
-msgstr "Hosszú sorok tördelése"
-
 msgid "Line Wrapping Indentation"
 msgstr "Tördelt sorok behúzása"
 
@@ -3222,6 +3201,872 @@ msgstr "Leo dokumentum"
 
 msgid "Are you sure to Reset to Default?"
 msgstr "Biztosan visszaállítod az alapértelmezett beállításokat?"
+
+msgid "A Fork of CherryTree"
+msgstr ""
+
+msgid "This format cannot store password protected areas. Unlock them first."
+msgstr ""
+
+#, c-format
+msgid "AI agent deletions allowed until %s"
+msgstr "MI-ügynökök törlése engedélyezve eddig: %s"
+
+msgid "Password _Protection"
+msgstr "_Jelszavas védelem"
+
+msgid "Co_lumn"
+msgstr "_Oszlop"
+
+msgid "_Row"
+msgstr "_Sor"
+
+msgid "New _Drawing Canvas"
+msgstr "_Új rajzvászon"
+
+msgid "Create a New Drawing Canvas"
+msgstr "Új rajzvászon létrehozása"
+
+msgid "Canvas _Editing Mode"
+msgstr "_Rajzvásznak szerkesztési módja"
+
+msgid "Toggle Canvas Editing Mode On/Off"
+msgstr "Rajzvásznak szerkesztési módjának be-/kikapcsolása"
+
+msgid "Insert _Emoji..."
+msgstr "Emod_zsi beszúrása..."
+
+msgid "Insert an Emoji"
+msgstr "Emodzsi beszúrása"
+
+msgid "Insert Horizontal _Line"
+msgstr "V_ízszintes vonal beszúrása"
+
+msgid "Insert Horizontal Line"
+msgstr "Vízszintes vonal beszúrása"
+
+msgid "Cu_t"
+msgstr "_Kivágás"
+
+msgid "Cut"
+msgstr "Kivágás"
+
+msgid "_Copy"
+msgstr "_Másolás"
+
+msgid "Copy"
+msgstr "Másolás"
+
+msgid "_Paste"
+msgstr "_Beillesztés"
+
+msgid "Cell Align H. _Left"
+msgstr "_Cella balra igazítása"
+
+msgid "Align Current Cell Content Horizontally Left"
+msgstr "Az aktuális cella tartalmának balra igazítása"
+
+msgid "Cell Align H. _Center"
+msgstr "Cella _vízszintes középre igazítása"
+
+msgid "Align Current Cell Content Horizontally Center"
+msgstr "Az aktuális cella tartalmának vízszintes középre igazítása"
+
+msgid "Cell Align H. _Right"
+msgstr "Cella _jobbra igazítása"
+
+msgid "Align Current Cell Content Horizontally Right"
+msgstr "Az aktuális cella tartalmának jobbra igazítása"
+
+msgid "Allow/Deny _AI Agent Access"
+msgstr "_MI-ügynökök hozzáférésének engedélyezése/tiltása"
+
+msgid "Toggle Allow/Deny AI Agent (MCP) Access to the Open Document"
+msgstr ""
+"Az MI-ügynökök (MCP) hozzáférésének engedélyezése vagy tiltása a megnyitott "
+"dokumentumhoz"
+
+msgid "OCR All _Images"
+msgstr "_Minden kép OCR-je"
+
+msgid "Run OCR on All Images Without OCR Text"
+msgstr "Minden OCR-szöveg nélküli kép beolvasása OCR-rel"
+
+msgid "_Re-OCR All Images"
+msgstr "Minden _kép OCR-jének ismétlése"
+
+msgid "Re-run OCR on All Images"
+msgstr "Minden kép újbóli beolvasása OCR-rel"
+
+msgid "_Password Protect Subtree..."
+msgstr "_Részfa védelme jelszóval..."
+
+msgid "Encrypt the Selected Node and its Subnodes with a Password"
+msgstr "A kijelölt csomópont és alcsomópontjai titkosítása jelszóval"
+
+msgid "Chan_ge Subtree Password..."
+msgstr "Részfa _jelszavának módosítása..."
+
+msgid "Change the Password of the Selected Password Protected Area"
+msgstr "A kijelölt védett terület jelszavának módosítása"
+
+msgid "Remo_ve Password Protection..."
+msgstr "Jelszavas _védelem eltávolítása..."
+
+msgid "Remove the Password Protection from the Selected Area"
+msgstr "A jelszavas védelem eltávolítása a kijelölt területről"
+
+msgid "_Lock Protected Areas"
+msgstr "Védett _területek zárolása"
+
+msgid "Lock Every Unlocked Password Protected Area Now"
+msgstr "Minden feloldott védett terület zárolása most"
+
+msgid "Show/Hide _Timeline Panel"
+msgstr "I_dővonal megjelenítése/elrejtése"
+
+msgid "Toggle Show/Hide Timeline Panel"
+msgstr "Az idővonal paneljének megjelenítése vagy elrejtése"
+
+msgid "Image _Properties..."
+msgstr "_Kép tulajdonságai..."
+
+msgid "_OCR This Image"
+msgstr "_A kép OCR-je"
+
+msgid "Run OCR on This Image"
+msgstr "A kép szövegének beolvasása OCR-rel"
+
+msgid "Canvas"
+msgstr "Rajzvászon"
+
+msgid "Show Password"
+msgstr "Jelszó megjelenítése"
+
+msgid "Copied"
+msgstr ""
+
+msgid "AI Agent"
+msgstr "MI-ügynök"
+
+msgid "Deny"
+msgstr "Megtagadás"
+
+msgid "Allow Deletions for 10 Minutes"
+msgstr "Törlések engedélyezése 10 percre"
+
+msgid "Allow"
+msgstr "Engedélyezés"
+
+#, c-format
+msgid "Enter Password for '%s'"
+msgstr "Adja meg a jelszót ehhez: '%s'"
+
+#, c-format
+msgid "Password Protect '%s'"
+msgstr "'%s' védelme jelszóval"
+
+msgid "Repeat Password"
+msgstr "Jelszó ismétlése"
+
+msgid "This node and all its subnodes will be encrypted in the document."
+msgstr ""
+"Ez a csomópont és minden alcsomópontja titkosítva lesz a dokumentumban."
+
+msgid "If you lose this password the content cannot be recovered."
+msgstr "Ha elveszíti ezt a jelszót, a tartalom nem állítható helyre."
+
+msgid "Menu Bar"
+msgstr "Menüsor"
+
+msgid "Context Menus"
+msgstr "Helyi menük"
+
+msgid "Timeline"
+msgstr "Idővonal"
+
+msgid "Enable Node Size in Statusbar"
+msgstr ""
+
+msgid "Enable Subnodes Count in Statusbar"
+msgstr ""
+
+msgid "Show Node Name Header"
+msgstr ""
+
+msgid "Show Node Name in Header"
+msgstr ""
+
+msgid "Auto-Size Last Visited Node Buttons to Fit Name"
+msgstr ""
+
+msgid "Last Visited Nodes as History (Allow Duplicates)"
+msgstr ""
+
+msgid "Header Bar Full Window Width"
+msgstr ""
+
+msgid "Enable Timeline"
+msgstr "Idővonal bekapcsolása"
+
+msgid "Retention (days of use)"
+msgstr "Megőrzés (használati napok)"
+
+msgid ""
+"Entries are kept for this many days that CherryTree is actually used, not "
+"calendar days. 0 = unlimited."
+msgstr ""
+
+msgid "Retention"
+msgstr "Megőrzés"
+
+msgid "Replay cycles"
+msgstr "Visszajátszási körök"
+
+msgid ""
+"Number of times to cycle between before/after states when replaying a "
+"timeline entry."
+msgstr ""
+"Hányszor váltson az előtte és az utána állapot között az idővonal egy "
+"bejegyzésének visszajátszásakor."
+
+msgid "Highlight Color"
+msgstr "Kiemelés színe"
+
+msgid "Color of the area highlighted while a timeline entry is replayed."
+msgstr ""
+
+msgid "Replay"
+msgstr "Visszajátszás"
+
+msgid "Show Node Icons"
+msgstr "Csomópontok ikonjainak megjelenítése"
+
+msgid "Show Visited Nodes"
+msgstr "Meglátogatott csomópontok megjelenítése"
+
+msgid ""
+"Opening a node adds it to the timeline, so that the timeline lists the nodes "
+"visited as well as the ones changed."
+msgstr ""
+"Egy csomópont megnyitása felkerül az idővonalra, így az a módosított "
+"csomópontok mellett a meglátogatottakat is mutatja."
+
+msgid "Display"
+msgstr "Megjelenítés"
+
+msgid "Clear Timeline"
+msgstr "Idővonal törlése"
+
+msgid "Actions"
+msgstr "Műveletek"
+
+msgid "Some Password Protected Areas are Locked."
+msgstr "Néhány jelszóval védett terület zárolva van."
+
+msgid "Their content will be left out of the export:"
+msgstr "A tartalmuk kimarad az exportálásból:"
+
+msgid "Continue anyway?"
+msgstr "Mégis folytatja?"
+
+msgid "A password protected area cannot contain another one."
+msgstr "Egy jelszóval védett terület nem tartalmazhat másikat."
+
+msgid "Move out of the Password Protected Area?"
+msgstr "Áthelyezi a jelszóval védett területen kívülre?"
+
+msgid "This node and its subnodes will no longer be encrypted."
+msgstr "Ez a csomópont és az alcsomópontjai többé nem lesznek titkosítva."
+
+msgid "This Password Protected Area is Locked."
+msgstr "Ez a jelszóval védett terület zárolva van."
+
+msgid "Unlock it first, so that you can see what would be deleted."
+msgstr "Előbb oldja fel, hogy láthassa, mi törlődne."
+
+#, c-format
+msgid "Node '%s' not found"
+msgstr "A(z) '%s' csomópont nem található"
+
+msgid "This format cannot store password protected areas."
+msgstr ""
+
+msgid "Unlock these areas first, or save as a SQLite document:"
+msgstr ""
+
+msgid "Save the Protected Content Unencrypted?"
+msgstr ""
+
+msgid ""
+"This format cannot store password protected areas. The content of every "
+"protected area will be written to the new document unencrypted, and the "
+"protection will not carry over."
+msgstr ""
+
+msgid "This node is already password protected."
+msgstr "Ez a csomópont már jelszóval védett."
+
+msgid "This node is already inside a password protected area."
+msgstr "Ez a csomópont már egy jelszóval védett területen van."
+
+msgid "Password protected areas require the SQLite document format."
+msgstr ""
+
+msgid "This node is not password protected."
+msgstr "Ez a csomópont nincs jelszóval védve."
+
+msgid "Remove the Password Protection?"
+msgstr "Eltávolítja a jelszavas védelmet?"
+
+msgid "This document has no password protected areas."
+msgstr "Ebben a dokumentumban nincs jelszóval védett terület."
+
+msgid "Drawing Canvases"
+msgstr "Rajzvásznak"
+
+msgid "Text in Images"
+msgstr "Szöveg a képeken"
+
+msgid ""
+"At least one password protected area was skipped because it is locked.\n"
+"Unlock it and search again to include its content."
+msgstr ""
+"Legalább egy jelszóval védett terület kimaradt, mert zárolva van.\n"
+"Oldja fel, és keressen újra, hogy a tartalma is benne legyen."
+
+msgid "Inserting a Table inside a Rich Table Cell is not supported."
+msgstr "Táblázat beszúrása formázott táblázat cellájába nem támogatott."
+
+msgid "Inserting a CodeBox inside a Rich Table Cell is not supported."
+msgstr ""
+
+msgid ""
+"Inserting a Table of Contents inside a Rich Table Cell is not supported."
+msgstr "Tartalomjegyzék beszúrása formázott táblázat cellájába nem támogatott."
+
+msgid "Select"
+msgstr "Kijelölés"
+
+msgid "Pencil"
+msgstr "Ceruza"
+
+msgid "Shape"
+msgstr "Alakzat"
+
+msgid "Rotate"
+msgstr "Forgatás"
+
+msgid "Polyline"
+msgstr "Töröttvonal"
+
+msgid "Bezier Curve"
+msgstr "Bézier-görbe"
+
+msgid "Rectangle"
+msgstr "Téglalap"
+
+msgid "Rounded Rectangle"
+msgstr "Lekerekített téglalap"
+
+msgid "Ellipse"
+msgstr "Ellipszis"
+
+msgid "Triangle"
+msgstr "Háromszög"
+
+msgid "Diamond"
+msgstr "Rombusz"
+
+msgid "Arrow"
+msgstr "Nyíl"
+
+msgid "Double Arrow"
+msgstr "Kétirányú nyíl"
+
+msgid "Shape (Rectangle)"
+msgstr "Alakzat (Téglalap)"
+
+msgid "Shape (Rounded Rectangle)"
+msgstr "Alakzat (Lekerekített téglalap)"
+
+msgid "Shape (Ellipse)"
+msgstr "Alakzat (Ellipszis)"
+
+msgid "Shape (Triangle)"
+msgstr "Alakzat (Háromszög)"
+
+msgid "Shape (Diamond)"
+msgstr "Alakzat (Rombusz)"
+
+msgid "Shape (Arrow)"
+msgstr "Alakzat (Nyíl)"
+
+msgid "Shape (Double Arrow)"
+msgstr "Alakzat (Kétirányú nyíl)"
+
+msgid "Line Width"
+msgstr "Vonalvastagság"
+
+msgid "Arrow Heads"
+msgstr "Nyílhegyek"
+
+msgid "None"
+msgstr "Nincs"
+
+msgid "End (Solid)"
+msgstr "Vége (teli)"
+
+msgid "End (Open)"
+msgstr "Vége (nyitott)"
+
+msgid "Start (Solid)"
+msgstr "Eleje (teli)"
+
+msgid "Start (Open)"
+msgstr "Eleje (nyitott)"
+
+msgid "Both (Solid)"
+msgstr "Mindkettő (teli)"
+
+msgid "Both (Open)"
+msgstr "Mindkettő (nyitott)"
+
+msgid "Line Style"
+msgstr "Vonalstílus"
+
+msgid "Choose Color"
+msgstr ""
+
+msgid "Stroke Color"
+msgstr "Vonal színe"
+
+msgid "Fill Color"
+msgstr "Kitöltés színe"
+
+msgid "Opacity"
+msgstr "Átlátszatlanság"
+
+msgid "Fill"
+msgstr "Kitöltés"
+
+msgid "Fill shapes"
+msgstr "Alakzatok kitöltése"
+
+msgid "Canvas Properties"
+msgstr "A rajzvászon tulajdonságai"
+
+msgid "Delete Drawing Canvas"
+msgstr "Rajzvászon törlése"
+
+msgid "Are you sure you want to delete this drawing canvas?"
+msgstr "Biztosan törli ezt a rajzvásznat?"
+
+msgid "Insert Text"
+msgstr "Szöveg beszúrása"
+
+msgid "Text:"
+msgstr ""
+
+msgid "Font:"
+msgstr ""
+
+msgid "Cut Strokes"
+msgstr "Vonalak kivágása"
+
+msgid "Copy Strokes"
+msgstr "Vonalak másolása"
+
+msgid "Paste Strokes"
+msgstr "Vonalak beillesztése"
+
+msgid "Delete Strokes"
+msgstr "Vonalak törlése"
+
+msgid "Canvas Properties..."
+msgstr "A rajzvászon tulajdonságai..."
+
+msgid "Cut Drawing Canvas"
+msgstr "Rajzvászon kivágása"
+
+msgid "Copy Drawing Canvas"
+msgstr "Rajzvászon másolása"
+
+msgid "Paste Drawing Canvas"
+msgstr "Rajzvászon beillesztése"
+
+msgid "AI Agent Access Denied"
+msgstr "MI-ügynökök hozzáférése megtagadva"
+
+msgid "AI Agent Access Allowed"
+msgstr "MI-ügynökök hozzáférése engedélyezve"
+
+msgid "AI agents can now read and change the open document."
+msgstr ""
+"Az MI-ügynökök most olvashatják és módosíthatják a megnyitott dokumentumot."
+
+msgid "To connect an agent, do this once:"
+msgstr "Egy ügynök csatlakoztatásához egyszer tegye meg ezt:"
+
+msgid "<b>Claude Code</b>, in a terminal:"
+msgstr ""
+
+msgid "<b>Codex CLI</b>, in a terminal:"
+msgstr ""
+
+msgid "<b>Gemini CLI</b>, in ~/.gemini/settings.json under \"mcpServers\":"
+msgstr ""
+
+msgid ""
+"<b>GitHub Copilot</b>, in ~/.copilot/mcp-config.json under \"mcpServers\":"
+msgstr ""
+
+msgid ""
+"Deletions by an agent ask you first, and every change an agent makes can be "
+"undone with Undo."
+msgstr ""
+"Az ügynök törlés előtt megkérdezi Önt, és az ügynök minden módosítása "
+"visszavonható a Visszavonás paranccsal."
+
+msgid "Table of Contents"
+msgstr "Tartalomjegyzék"
+
+msgid ""
+"The Text in this Table cannot be Formatted.\n"
+"To Format it, select \"Rich Table\" in \"Edit Table Properties\"."
+msgstr ""
+
+msgid "The Text in a CodeBox cannot be Formatted."
+msgstr ""
+
+msgid "Node"
+msgstr "Csomópont"
+
+msgid "Operation"
+msgstr "Művelet"
+
+msgid "Time"
+msgstr "Idő"
+
+msgid "deleted"
+msgstr "törölve"
+
+msgid "Visited"
+msgstr "Meglátogatva"
+
+msgid "1 action"
+msgstr "1 művelet"
+
+#, c-format
+msgid "%s actions"
+msgstr "%s művelet"
+
+msgid "Move to "
+msgstr ""
+
+msgid "Image"
+msgstr "Kép"
+
+msgid "LaTeX"
+msgstr "LaTeX"
+
+msgid "Anchor"
+msgstr "Horgony"
+
+msgid "Embedded File"
+msgstr "Beágyazott fájl"
+
+msgid "Terminal"
+msgstr ""
+
+msgid "Link"
+msgstr "Hivatkozás"
+
+msgid "Codebox"
+msgstr ""
+
+msgid "Table Cell"
+msgstr "Táblázatcella"
+
+msgid "Context Menu:"
+msgstr "Helyi menü:"
+
+msgid "Use Line Wrapping (CodeBoxes and Tables)"
+msgstr ""
+
+msgid "Lock Password Protected Areas After"
+msgstr "Jelszóval védett területek zárolása ennyi idő után"
+
+msgid "Minutes of Inactivity"
+msgstr "Tétlen percek"
+
+msgid "Ask Before AI Agents Delete"
+msgstr "Kérdezzen, mielőtt az MI-ügynökök törölnek"
+
+msgid "Edit"
+msgstr ""
+
+msgid "Insert"
+msgstr "Beszúrás"
+
+msgid "Search"
+msgstr "Keresés"
+
+msgid "Move Menu Up"
+msgstr "Menü mozgatása fel"
+
+msgid "Move Menu Down"
+msgstr "Menü mozgatása le"
+
+msgid "Menu:"
+msgstr "Menü:"
+
+msgid "end submenu"
+msgstr ""
+
+msgid "New Submenu..."
+msgstr "Új almenü..."
+
+msgid "Move to Parent..."
+msgstr "Áthelyezés a szülőmenübe..."
+
+msgid "Submenu Name"
+msgstr "Almenü neve"
+
+msgid "Select the Target Parent Node"
+msgstr "Válassza ki a célként szolgáló szülőcsomópontot"
+
+msgid "Protected"
+msgstr "Védett"
+
+msgid "Invalid node."
+msgstr "Érvénytelen csomópont."
+
+msgid ""
+"This area contains a shared node whose other instances are outside it.\n"
+"Move them in or out before protecting the area."
+msgstr ""
+
+msgid "Failed to read the content of the area."
+msgstr "A terület tartalmát nem sikerült beolvasni."
+
+msgid "Failed to encrypt the content of the area."
+msgstr "A terület tartalmát nem sikerült titkosítani."
+
+msgid "Failed to derive the encryption key."
+msgstr "A titkosítási kulcsot nem sikerült létrehozni."
+
+msgid "The area is not unlocked."
+msgstr "A terület nincs feloldva."
+
+msgid "Wrong Password"
+msgstr "Hibás jelszó"
+
+msgid "Failed to restore the content of the area."
+msgstr "A terület tartalmát nem sikerült visszaállítani."
+
+msgid "Created:"
+msgstr ""
+
+msgid "Modified:"
+msgstr ""
+
+msgid "Pixels"
+msgstr "Képpont"
+
+msgid "Percentage"
+msgstr "Százalék"
+
+msgid "Lock aspect ratio"
+msgstr "Méretarány megtartása"
+
+msgid "OCR"
+msgstr "OCR"
+
+msgid "Scanned"
+msgstr "Beolvasva"
+
+msgid "Not scanned"
+msgstr "Nincs beolvasva"
+
+msgid "Show OCR Text"
+msgstr "OCR-szöveg megjelenítése"
+
+msgid "Rescan OCR"
+msgstr "OCR ismétlése"
+
+msgid "Queue full, try later"
+msgstr ""
+
+msgid "Scanning..."
+msgstr "Beolvasás..."
+
+msgid "Follow Preferences"
+msgstr ""
+
+msgid "Fit Content"
+msgstr ""
+
+msgid "Fixed"
+msgstr ""
+
+msgid "Color"
+msgstr "Szín"
+
+msgid "Background"
+msgstr "Háttér"
+
+msgid "Corner Radius"
+msgstr "Sarkok sugara"
+
+msgid "Show Canvas Border When Inactive"
+msgstr "A rajzvászon keretének megjelenítése akkor is, ha nem aktív"
+
+msgid "Appearance"
+msgstr "Megjelenés"
+
+msgid "Min Width"
+msgstr "Legkisebb szélesség"
+
+msgid "Min Height"
+msgstr "Legkisebb magasság"
+
+msgid "Rich Table (supports bold, italic, images, etc.)"
+msgstr ""
+
+msgid "Border Width"
+msgstr "Szegély vastagsága"
+
+msgid "Border Color"
+msgstr "Szegély színe"
+
+msgid "Background Color"
+msgstr "Háttérszín"
+
+msgid "Border"
+msgstr "Szegély"
+
+msgid "Apply to:"
+msgstr "Alkalmazás erre:"
+
+msgid "Cell"
+msgstr "Cella"
+
+msgid "Row"
+msgstr "Sor"
+
+msgid "Column"
+msgstr "Oszlop"
+
+msgid "Column Width"
+msgstr "Oszlopszélesség"
+
+msgid "Row Height"
+msgstr "Sormagasság"
+
+msgid "Text Alignment"
+msgstr "Szöveg igazítása"
+
+msgid "Horizontal:"
+msgstr "Vízszintes:"
+
+msgid "Left"
+msgstr "Balra"
+
+msgid "Center"
+msgstr "Középre"
+
+msgid "Vertical:"
+msgstr "Függőleges:"
+
+msgid "Top"
+msgstr "Fent"
+
+msgid "Middle"
+msgstr "Középen"
+
+msgid "Bottom"
+msgstr "Lent"
+
+msgid "Text Reflow"
+msgstr "Szöveg tördelése"
+
+msgid "Wrap text"
+msgstr "Szöveg tördelése"
+
+#, c-format
+msgid ""
+"You are loading a legacy document format (%s).\n"
+"Use \"Save As\" to save it as a %s file to correctly support all features of "
+"this version."
+msgstr ""
+"Régi formátumú dokumentumot nyit meg (%s).\n"
+"A \"Mentés másként\" paranccsal mentse %s fájlként, hogy a verzió minden "
+"funkciója működjön."
+
+msgid "Strikethrough"
+msgstr "Áthúzott"
+
+msgid "Hide from AI Agents"
+msgstr "Elrejtés az MI-ügynökök elől"
+
+msgid "Wrap Lines"
+msgstr "Sorok tördelése"
+
+msgid "Password Protected (unlocked)"
+msgstr "Jelszóval védett (feloldva)"
+
+msgid "Password Protected (locked)"
+msgstr "Jelszóval védett (zárolva)"
+
+#, c-format
+msgid "Inside the protected area '%s'"
+msgstr "A(z) '%s' védett területen belül"
+
+msgid "Total Size"
+msgstr "Teljes méret"
+
+msgid "…"
+msgstr "…"
+
+msgid "Images"
+msgstr "Képek"
+
+msgid "OCR Scanned"
+msgstr "OCR-rel beolvasva"
+
+msgid "Undo Multiple Actions"
+msgstr ""
+
+msgid "Redo Multiple Actions"
+msgstr ""
+
+msgid "No actions to undo"
+msgstr "Nincs visszavonható művelet"
+
+msgid "No actions to redo"
+msgstr "Nincs megismételhető művelet"
+
+#~ msgid "Who is the Parent?"
+#~ msgstr "Importálás helye"
+
+#~ msgid "The Tree Root"
+#~ msgstr "A fa gyökere"
+
+#~ msgid "The Selected Node"
+#~ msgstr "A kiválasztott csomópont"
+
+#~ msgid "Default Width"
+#~ msgstr "Alapértelmezett szélesség"
+
+#~ msgid "_Edit Image..."
+#~ msgstr "Kép _szerkesztése..."
+
+#~ msgid "Edit the Selected Image"
+#~ msgstr "Kijelölt kép szerkesztése"
+
+#~ msgid "Use Line Wrapping"
+#~ msgstr "Hosszú sorok tördelése"
 
 #~ msgid "Format _Latest"
 #~ msgstr "_Legutóbbi formázás"
