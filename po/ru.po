@@ -4043,10 +4043,12 @@ msgid "Are you sure to Reset to Default?"
 msgstr "Восстановить значения по умолчанию?"
 
 msgid "A Fork of CherryTree"
-msgstr ""
+msgstr "Ответвление (форк) CherryTree"
 
 msgid "This format cannot store password protected areas. Unlock them first."
 msgstr ""
+"Этот формат не может хранить области, защищённые паролем. Сначала "
+"разблокируйте их."
 
 #, c-format
 msgid "AI agent deletions allowed until %s"
@@ -4182,7 +4184,7 @@ msgid "Show Password"
 msgstr "Показать пароль"
 
 msgid "Copied"
-msgstr ""
+msgstr "Скопировано"
 
 msgid "AI Agent"
 msgstr "Агент ИИ"
@@ -4223,25 +4225,25 @@ msgid "Timeline"
 msgstr "История"
 
 msgid "Enable Node Size in Statusbar"
-msgstr ""
+msgstr "Размер ветви в строке состояния"
 
 msgid "Enable Subnodes Count in Statusbar"
-msgstr ""
+msgstr "Количество дочерних ветвей в строке состояния"
 
 msgid "Show Node Name Header"
-msgstr ""
+msgstr "Показывать заголовок с именем ветви"
 
 msgid "Show Node Name in Header"
-msgstr ""
+msgstr "Показывать имя ветви в заголовке"
 
 msgid "Auto-Size Last Visited Node Buttons to Fit Name"
-msgstr ""
+msgstr "Подбирать размер кнопок последних ветвей по имени"
 
 msgid "Last Visited Nodes as History (Allow Duplicates)"
-msgstr ""
+msgstr "Последние ветви как история (разрешить повторы)"
 
 msgid "Header Bar Full Window Width"
-msgstr ""
+msgstr "Заголовок во всю ширину окна"
 
 msgid "Enable Timeline"
 msgstr "Включить историю"
@@ -4253,6 +4255,8 @@ msgid ""
 "Entries are kept for this many days that CherryTree is actually used, not "
 "calendar days. 0 = unlimited."
 msgstr ""
+"Записи хранятся столько дней, сколько CherryTree действительно используется, "
+"а не календарных дней. 0 = без ограничений."
 
 msgid "Retention"
 msgstr "Хранение"
@@ -4271,7 +4275,7 @@ msgid "Highlight Color"
 msgstr "Цвет выделения"
 
 msgid "Color of the area highlighted while a timeline entry is replayed."
-msgstr ""
+msgstr "Цвет области, выделяемой при воспроизведении записи истории."
 
 msgid "Replay"
 msgstr "Воспроизведение"
@@ -4327,19 +4331,22 @@ msgid "Node '%s' not found"
 msgstr "Ветвь '%s' не найдена"
 
 msgid "This format cannot store password protected areas."
-msgstr ""
+msgstr "Этот формат не может хранить области, защищённые паролем."
 
 msgid "Unlock these areas first, or save as a SQLite document:"
-msgstr ""
+msgstr "Сначала разблокируйте эти области или сохраните как документ SQLite:"
 
 msgid "Save the Protected Content Unencrypted?"
-msgstr ""
+msgstr "Сохранить защищённое содержимое без шифрования?"
 
 msgid ""
 "This format cannot store password protected areas. The content of every "
 "protected area will be written to the new document unencrypted, and the "
 "protection will not carry over."
 msgstr ""
+"Этот формат не может хранить области, защищённые паролем. Содержимое каждой "
+"защищённой области будет записано в новый документ без шифрования, и защита "
+"не сохранится."
 
 msgid "This node is already password protected."
 msgstr "Эта ветвь уже защищена паролем."
@@ -4348,7 +4355,7 @@ msgid "This node is already inside a password protected area."
 msgstr "Эта ветвь уже находится в области, защищённой паролем."
 
 msgid "Password protected areas require the SQLite document format."
-msgstr ""
+msgstr "Для областей, защищённых паролем, требуется формат документа SQLite."
 
 msgid "This node is not password protected."
 msgstr "Эта ветвь не защищена паролем."
@@ -4377,7 +4384,7 @@ msgid "Inserting a Table inside a Rich Table Cell is not supported."
 msgstr "Вставка таблицы в ячейку форматированной таблицы не поддерживается."
 
 msgid "Inserting a CodeBox inside a Rich Table Cell is not supported."
-msgstr ""
+msgstr "Вставка CodeBox в ячейку форматированной таблицы не поддерживается."
 
 msgid ""
 "Inserting a Table of Contents inside a Rich Table Cell is not supported."
@@ -4474,7 +4481,7 @@ msgid "Line Style"
 msgstr "Стиль линии"
 
 msgid "Choose Color"
-msgstr ""
+msgstr "Выбор цвета"
 
 msgid "Stroke Color"
 msgstr "Цвет линии"
@@ -4504,10 +4511,10 @@ msgid "Insert Text"
 msgstr "Вставить текст"
 
 msgid "Text:"
-msgstr ""
+msgstr "Текст:"
 
 msgid "Font:"
-msgstr ""
+msgstr "Шрифт:"
 
 msgid "Cut Strokes"
 msgstr "Вырезать линии"
@@ -4546,17 +4553,18 @@ msgid "To connect an agent, do this once:"
 msgstr "Чтобы подключить агента, один раз сделайте следующее:"
 
 msgid "<b>Claude Code</b>, in a terminal:"
-msgstr ""
+msgstr "<b>Claude Code</b>, в терминале:"
 
 msgid "<b>Codex CLI</b>, in a terminal:"
-msgstr ""
+msgstr "<b>Codex CLI</b>, в терминале:"
 
 msgid "<b>Gemini CLI</b>, in ~/.gemini/settings.json under \"mcpServers\":"
-msgstr ""
+msgstr "<b>Gemini CLI</b>, в ~/.gemini/settings.json в разделе \"mcpServers\":"
 
 msgid ""
 "<b>GitHub Copilot</b>, in ~/.copilot/mcp-config.json under \"mcpServers\":"
 msgstr ""
+"<b>GitHub Copilot</b>, в ~/.copilot/mcp-config.json в разделе \"mcpServers\":"
 
 msgid ""
 "Deletions by an agent ask you first, and every change an agent makes can be "
@@ -4572,9 +4580,12 @@ msgid ""
 "The Text in this Table cannot be Formatted.\n"
 "To Format it, select \"Rich Table\" in \"Edit Table Properties\"."
 msgstr ""
+"Текст в этой таблице нельзя форматировать.\n"
+"Чтобы его форматировать, выберите \"Форматированная таблица\" в \"Свойства "
+"таблицы\"."
 
 msgid "The Text in a CodeBox cannot be Formatted."
-msgstr ""
+msgstr "Текст в CodeBox нельзя форматировать."
 
 msgid "Node"
 msgstr "Ветвь"
@@ -4599,7 +4610,7 @@ msgid "%s actions"
 msgstr "Действий: %s"
 
 msgid "Move to "
-msgstr ""
+msgstr "Переместить в "
 
 msgid "Image"
 msgstr "Изображение"
@@ -4614,13 +4625,13 @@ msgid "Embedded File"
 msgstr "Встроенный файл"
 
 msgid "Terminal"
-msgstr ""
+msgstr "Терминал"
 
 msgid "Link"
 msgstr "Ссылка"
 
 msgid "Codebox"
-msgstr ""
+msgstr "CodeBox"
 
 msgid "Table Cell"
 msgstr "Ячейка таблицы"
@@ -4629,7 +4640,7 @@ msgid "Context Menu:"
 msgstr "Контекстное меню:"
 
 msgid "Use Line Wrapping (CodeBoxes and Tables)"
-msgstr ""
+msgstr "Переносить строки (CodeBox и таблицы)"
 
 msgid "Lock Password Protected Areas After"
 msgstr "Блокировать защищённые области через"
@@ -4641,7 +4652,7 @@ msgid "Ask Before AI Agents Delete"
 msgstr "Спрашивать, прежде чем агенты ИИ удаляют"
 
 msgid "Edit"
-msgstr ""
+msgstr "Правка"
 
 msgid "Insert"
 msgstr "Вставка"
@@ -4659,7 +4670,7 @@ msgid "Menu:"
 msgstr "Меню:"
 
 msgid "end submenu"
-msgstr ""
+msgstr "конец подменю"
 
 msgid "New Submenu..."
 msgstr "Новое подменю..."
@@ -4683,6 +4694,9 @@ msgid ""
 "This area contains a shared node whose other instances are outside it.\n"
 "Move them in or out before protecting the area."
 msgstr ""
+"Эта область содержит общую ветвь, другие экземпляры которой находятся вне "
+"её.\n"
+"Переместите их внутрь или наружу, прежде чем защищать область."
 
 msgid "Failed to read the content of the area."
 msgstr "Не удалось прочитать содержимое области."
@@ -4703,10 +4717,10 @@ msgid "Failed to restore the content of the area."
 msgstr "Не удалось восстановить содержимое области."
 
 msgid "Created:"
-msgstr ""
+msgstr "Создано:"
 
 msgid "Modified:"
-msgstr ""
+msgstr "Изменено:"
 
 msgid "Pixels"
 msgstr "Пиксели"
@@ -4733,19 +4747,19 @@ msgid "Rescan OCR"
 msgstr "Повторить OCR"
 
 msgid "Queue full, try later"
-msgstr ""
+msgstr "Очередь заполнена, попробуйте позже"
 
 msgid "Scanning..."
 msgstr "Сканирование..."
 
 msgid "Follow Preferences"
-msgstr ""
+msgstr "Как в настройках"
 
 msgid "Fit Content"
-msgstr ""
+msgstr "По содержимому"
 
 msgid "Fixed"
-msgstr ""
+msgstr "Фиксированный"
 
 msgid "Color"
 msgstr "Цвет"
@@ -4770,6 +4784,8 @@ msgstr "Минимальная высота"
 
 msgid "Rich Table (supports bold, italic, images, etc.)"
 msgstr ""
+"Форматированная таблица (поддерживает полужирный, курсив, изображения и т. "
+"д.)"
 
 msgid "Border Width"
 msgstr "Толщина границы"
@@ -4873,10 +4889,10 @@ msgid "OCR Scanned"
 msgstr "Прочитано OCR"
 
 msgid "Undo Multiple Actions"
-msgstr ""
+msgstr "Отменить несколько действий"
 
 msgid "Redo Multiple Actions"
-msgstr ""
+msgstr "Вернуть несколько действий"
 
 msgid "No actions to undo"
 msgstr "Нет действий для отмены"

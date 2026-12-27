@@ -3189,10 +3189,11 @@ msgid "Are you sure to Reset to Default?"
 msgstr "Vill du verkligen återställa till standardvärden?"
 
 msgid "A Fork of CherryTree"
-msgstr ""
+msgstr "En förgrening av CherryTree"
 
 msgid "This format cannot store password protected areas. Unlock them first."
 msgstr ""
+"Det här formatet kan inte lagra lösenordsskyddade områden. Lås upp dem först."
 
 #, c-format
 msgid "AI agent deletions allowed until %s"
@@ -3328,7 +3329,7 @@ msgid "Show Password"
 msgstr "Visa lösenordet"
 
 msgid "Copied"
-msgstr ""
+msgstr "Kopierat"
 
 msgid "AI Agent"
 msgstr "AI-agent"
@@ -3369,25 +3370,25 @@ msgid "Timeline"
 msgstr "Tidslinje"
 
 msgid "Enable Node Size in Statusbar"
-msgstr ""
+msgstr "Visa postens storlek i statusfältet"
 
 msgid "Enable Subnodes Count in Statusbar"
-msgstr ""
+msgstr "Visa antal underposter i statusfältet"
 
 msgid "Show Node Name Header"
-msgstr ""
+msgstr "Visa postnamnsrubrik"
 
 msgid "Show Node Name in Header"
-msgstr ""
+msgstr "Visa postnamnet i rubriken"
 
 msgid "Auto-Size Last Visited Node Buttons to Fit Name"
-msgstr ""
+msgstr "Anpassa knapparna för senast besökta poster efter namnet"
 
 msgid "Last Visited Nodes as History (Allow Duplicates)"
-msgstr ""
+msgstr "Senast besökta poster som historik (tillåt dubbletter)"
 
 msgid "Header Bar Full Window Width"
-msgstr ""
+msgstr "Rubrikfält över hela fönstrets bredd"
 
 msgid "Enable Timeline"
 msgstr "Aktivera tidslinjen"
@@ -3399,6 +3400,8 @@ msgid ""
 "Entries are kept for this many days that CherryTree is actually used, not "
 "calendar days. 0 = unlimited."
 msgstr ""
+"Posterna behålls så här många dagar då CherryTree faktiskt används, inte "
+"kalenderdagar. 0 = obegränsat."
 
 msgid "Retention"
 msgstr "Lagring"
@@ -3417,7 +3420,7 @@ msgid "Highlight Color"
 msgstr "Markeringsfärg"
 
 msgid "Color of the area highlighted while a timeline entry is replayed."
-msgstr ""
+msgstr "Färg på området som markeras när en post i tidslinjen spelas upp."
 
 msgid "Replay"
 msgstr "Uppspelning"
@@ -3474,19 +3477,22 @@ msgid "Node '%s' not found"
 msgstr "Posten '%s' hittades inte"
 
 msgid "This format cannot store password protected areas."
-msgstr ""
+msgstr "Det här formatet kan inte lagra lösenordsskyddade områden."
 
 msgid "Unlock these areas first, or save as a SQLite document:"
-msgstr ""
+msgstr "Lås först upp de här områdena, eller spara som ett SQLite-dokument:"
 
 msgid "Save the Protected Content Unencrypted?"
-msgstr ""
+msgstr "Spara det skyddade innehållet okrypterat?"
 
 msgid ""
 "This format cannot store password protected areas. The content of every "
 "protected area will be written to the new document unencrypted, and the "
 "protection will not carry over."
 msgstr ""
+"Det här formatet kan inte lagra lösenordsskyddade områden. Innehållet i "
+"varje skyddat område skrivs okrypterat till det nya dokumentet, och skyddet "
+"följer inte med."
 
 msgid "This node is already password protected."
 msgstr "Den här posten är redan lösenordsskyddad."
@@ -3495,7 +3501,7 @@ msgid "This node is already inside a password protected area."
 msgstr "Den här posten finns redan i ett lösenordsskyddat område."
 
 msgid "Password protected areas require the SQLite document format."
-msgstr ""
+msgstr "Lösenordsskyddade områden kräver dokumentformatet SQLite."
 
 msgid "This node is not password protected."
 msgstr "Den här posten är inte lösenordsskyddad."
@@ -3523,7 +3529,7 @@ msgid "Inserting a Table inside a Rich Table Cell is not supported."
 msgstr "Det går inte att infoga en tabell i en cell i en formaterad tabell."
 
 msgid "Inserting a CodeBox inside a Rich Table Cell is not supported."
-msgstr ""
+msgstr "Det går inte att infoga en kodbox i en cell i en formaterad tabell."
 
 msgid ""
 "Inserting a Table of Contents inside a Rich Table Cell is not supported."
@@ -3622,7 +3628,7 @@ msgid "Line Style"
 msgstr "Linjestil"
 
 msgid "Choose Color"
-msgstr ""
+msgstr "Välj färg"
 
 msgid "Stroke Color"
 msgstr "Linjefärg"
@@ -3652,10 +3658,10 @@ msgid "Insert Text"
 msgstr "Infoga text"
 
 msgid "Text:"
-msgstr ""
+msgstr "Text:"
 
 msgid "Font:"
-msgstr ""
+msgstr "Teckensnitt:"
 
 msgid "Cut Strokes"
 msgstr "Klipp ut streck"
@@ -3694,17 +3700,18 @@ msgid "To connect an agent, do this once:"
 msgstr "Gör detta en gång för att ansluta en agent:"
 
 msgid "<b>Claude Code</b>, in a terminal:"
-msgstr ""
+msgstr "<b>Claude Code</b>, i en terminal:"
 
 msgid "<b>Codex CLI</b>, in a terminal:"
-msgstr ""
+msgstr "<b>Codex CLI</b>, i en terminal:"
 
 msgid "<b>Gemini CLI</b>, in ~/.gemini/settings.json under \"mcpServers\":"
-msgstr ""
+msgstr "<b>Gemini CLI</b>, i ~/.gemini/settings.json under \"mcpServers\":"
 
 msgid ""
 "<b>GitHub Copilot</b>, in ~/.copilot/mcp-config.json under \"mcpServers\":"
 msgstr ""
+"<b>GitHub Copilot</b>, i ~/.copilot/mcp-config.json under \"mcpServers\":"
 
 msgid ""
 "Deletions by an agent ask you first, and every change an agent makes can be "
@@ -3720,9 +3727,12 @@ msgid ""
 "The Text in this Table cannot be Formatted.\n"
 "To Format it, select \"Rich Table\" in \"Edit Table Properties\"."
 msgstr ""
+"Texten i den här tabellen kan inte formateras.\n"
+"Välj \"Formaterad tabell\" i \"Redigera tabellegenskaper\" för att formatera "
+"den."
 
 msgid "The Text in a CodeBox cannot be Formatted."
-msgstr ""
+msgstr "Texten i en kodbox kan inte formateras."
 
 msgid "Node"
 msgstr "Post"
@@ -3747,7 +3757,7 @@ msgid "%s actions"
 msgstr "%s åtgärder"
 
 msgid "Move to "
-msgstr ""
+msgstr "Flytta till "
 
 msgid "Image"
 msgstr "Bild"
@@ -3762,13 +3772,13 @@ msgid "Embedded File"
 msgstr "Inbäddad fil"
 
 msgid "Terminal"
-msgstr ""
+msgstr "Terminal"
 
 msgid "Link"
 msgstr "Länk"
 
 msgid "Codebox"
-msgstr ""
+msgstr "Kodbox"
 
 msgid "Table Cell"
 msgstr "Tabellcell"
@@ -3777,7 +3787,7 @@ msgid "Context Menu:"
 msgstr "Snabbmeny:"
 
 msgid "Use Line Wrapping (CodeBoxes and Tables)"
-msgstr ""
+msgstr "Använd radbrytning (kodboxar och tabeller)"
 
 msgid "Lock Password Protected Areas After"
 msgstr "Lås lösenordsskyddade områden efter"
@@ -3789,7 +3799,7 @@ msgid "Ask Before AI Agents Delete"
 msgstr "Fråga innan AI-agenter tar bort"
 
 msgid "Edit"
-msgstr ""
+msgstr "Redigera"
 
 msgid "Insert"
 msgstr "Infoga"
@@ -3807,7 +3817,7 @@ msgid "Menu:"
 msgstr "Meny:"
 
 msgid "end submenu"
-msgstr ""
+msgstr "slut på undermeny"
 
 msgid "New Submenu..."
 msgstr "Ny undermeny..."
@@ -3831,6 +3841,9 @@ msgid ""
 "This area contains a shared node whose other instances are outside it.\n"
 "Move them in or out before protecting the area."
 msgstr ""
+"Det här området innehåller en delad post som har andra instanser utanför "
+"området.\n"
+"Flytta in eller ut dem innan du skyddar området."
 
 msgid "Failed to read the content of the area."
 msgstr "Områdets innehåll kunde inte läsas."
@@ -3851,10 +3864,10 @@ msgid "Failed to restore the content of the area."
 msgstr "Områdets innehåll kunde inte återställas."
 
 msgid "Created:"
-msgstr ""
+msgstr "Skapad:"
 
 msgid "Modified:"
-msgstr ""
+msgstr "Ändrad:"
 
 msgid "Pixels"
 msgstr "Bildpunkter"
@@ -3881,19 +3894,19 @@ msgid "Rescan OCR"
 msgstr "Kör OCR igen"
 
 msgid "Queue full, try later"
-msgstr ""
+msgstr "Kön är full, försök senare"
 
 msgid "Scanning..."
 msgstr "Skannar..."
 
 msgid "Follow Preferences"
-msgstr ""
+msgstr "Enligt inställningarna"
 
 msgid "Fit Content"
-msgstr ""
+msgstr "Anpassa till innehållet"
 
 msgid "Fixed"
-msgstr ""
+msgstr "Fast"
 
 msgid "Color"
 msgstr "Färg"
@@ -3917,7 +3930,7 @@ msgid "Min Height"
 msgstr "Minsta höjd"
 
 msgid "Rich Table (supports bold, italic, images, etc.)"
-msgstr ""
+msgstr "Formaterad tabell (stöder fetstil, kursiv stil, bilder m.m.)"
 
 msgid "Border Width"
 msgstr "Kantbredd"
@@ -4021,10 +4034,10 @@ msgid "OCR Scanned"
 msgstr "Lästa med OCR"
 
 msgid "Undo Multiple Actions"
-msgstr ""
+msgstr "Ångra flera åtgärder"
 
 msgid "Redo Multiple Actions"
-msgstr ""
+msgstr "Upprepa flera åtgärder"
 
 msgid "No actions to undo"
 msgstr "Det finns inget att ångra"

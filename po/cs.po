@@ -3200,10 +3200,11 @@ msgid "Are you sure to Reset to Default?"
 msgstr "Opravdu chcete vrátit na výchozí?"
 
 msgid "A Fork of CherryTree"
-msgstr ""
+msgstr "Odnož programu CherryTree"
 
 msgid "This format cannot store password protected areas. Unlock them first."
 msgstr ""
+"Tento formát nemůže ukládat oblasti chráněné heslem. Nejprve je odemkněte."
 
 #, c-format
 msgid "AI agent deletions allowed until %s"
@@ -3339,7 +3340,7 @@ msgid "Show Password"
 msgstr "Zobrazit heslo"
 
 msgid "Copied"
-msgstr ""
+msgstr "Zkopírováno"
 
 msgid "AI Agent"
 msgstr "Agent AI"
@@ -3381,25 +3382,26 @@ msgid "Timeline"
 msgstr "Časová osa"
 
 msgid "Enable Node Size in Statusbar"
-msgstr ""
+msgstr "Povolit velikost uzlu ve stavovém řádku"
 
 msgid "Enable Subnodes Count in Statusbar"
-msgstr ""
+msgstr "Povolit počet podřízených uzlů ve stavovém řádku"
 
 msgid "Show Node Name Header"
-msgstr ""
+msgstr "Zobrazit záhlaví s názvem uzlu"
 
 msgid "Show Node Name in Header"
-msgstr ""
+msgstr "Zobrazit název uzlu v záhlaví"
 
 msgid "Auto-Size Last Visited Node Buttons to Fit Name"
 msgstr ""
+"Automaticky přizpůsobit velikost tlačítek naposledy navštívených uzlů názvu"
 
 msgid "Last Visited Nodes as History (Allow Duplicates)"
-msgstr ""
+msgstr "Naposledy navštívené uzly jako historie (povolit opakování)"
 
 msgid "Header Bar Full Window Width"
-msgstr ""
+msgstr "Záhlaví přes celou šířku okna"
 
 msgid "Enable Timeline"
 msgstr "Zapnout časovou osu"
@@ -3411,6 +3413,8 @@ msgid ""
 "Entries are kept for this many days that CherryTree is actually used, not "
 "calendar days. 0 = unlimited."
 msgstr ""
+"Záznamy se uchovávají po tolik dní, kdy se CherryTree opravdu používá, ne po "
+"kalendářní dny. 0 = bez omezení."
 
 msgid "Retention"
 msgstr "Uchovávání"
@@ -3429,7 +3433,7 @@ msgid "Highlight Color"
 msgstr "Barva zvýraznění"
 
 msgid "Color of the area highlighted while a timeline entry is replayed."
-msgstr ""
+msgstr "Barva oblasti zvýrazněné při přehrávání záznamu časové osy."
 
 msgid "Replay"
 msgstr "Přehrávání"
@@ -3485,19 +3489,21 @@ msgid "Node '%s' not found"
 msgstr "Uzel '%s' nebyl nalezen"
 
 msgid "This format cannot store password protected areas."
-msgstr ""
+msgstr "Tento formát nemůže ukládat oblasti chráněné heslem."
 
 msgid "Unlock these areas first, or save as a SQLite document:"
-msgstr ""
+msgstr "Nejprve tyto oblasti odemkněte, nebo uložte jako dokument SQLite:"
 
 msgid "Save the Protected Content Unencrypted?"
-msgstr ""
+msgstr "Uložit chráněný obsah nezašifrovaný?"
 
 msgid ""
 "This format cannot store password protected areas. The content of every "
 "protected area will be written to the new document unencrypted, and the "
 "protection will not carry over."
 msgstr ""
+"Tento formát nemůže ukládat oblasti chráněné heslem. Obsah každé chráněné "
+"oblasti bude do nového dokumentu zapsán nezašifrovaný a ochrana se nepřenese."
 
 msgid "This node is already password protected."
 msgstr "Tento uzel je už chráněn heslem."
@@ -3506,7 +3512,7 @@ msgid "This node is already inside a password protected area."
 msgstr "Tento uzel už je uvnitř oblasti chráněné heslem."
 
 msgid "Password protected areas require the SQLite document format."
-msgstr ""
+msgstr "Oblasti chráněné heslem vyžadují formát dokumentu SQLite."
 
 msgid "This node is not password protected."
 msgstr "Tento uzel není chráněn heslem."
@@ -3534,7 +3540,7 @@ msgid "Inserting a Table inside a Rich Table Cell is not supported."
 msgstr "Vložení tabulky do buňky formátované tabulky není podporováno."
 
 msgid "Inserting a CodeBox inside a Rich Table Cell is not supported."
-msgstr ""
+msgstr "Vložení pole s kódem do buňky formátované tabulky není podporováno."
 
 msgid ""
 "Inserting a Table of Contents inside a Rich Table Cell is not supported."
@@ -3631,7 +3637,7 @@ msgid "Line Style"
 msgstr "Styl čáry"
 
 msgid "Choose Color"
-msgstr ""
+msgstr "Vybrat barvu"
 
 msgid "Stroke Color"
 msgstr "Barva čáry"
@@ -3661,10 +3667,10 @@ msgid "Insert Text"
 msgstr "Vložit text"
 
 msgid "Text:"
-msgstr ""
+msgstr "Text:"
 
 msgid "Font:"
-msgstr ""
+msgstr "Písmo:"
 
 msgid "Cut Strokes"
 msgstr "Vyjmout tahy"
@@ -3703,17 +3709,18 @@ msgid "To connect an agent, do this once:"
 msgstr "Chcete-li připojit agenta, udělejte jednou toto:"
 
 msgid "<b>Claude Code</b>, in a terminal:"
-msgstr ""
+msgstr "<b>Claude Code</b>, v terminálu:"
 
 msgid "<b>Codex CLI</b>, in a terminal:"
-msgstr ""
+msgstr "<b>Codex CLI</b>, v terminálu:"
 
 msgid "<b>Gemini CLI</b>, in ~/.gemini/settings.json under \"mcpServers\":"
-msgstr ""
+msgstr "<b>Gemini CLI</b>, v ~/.gemini/settings.json v části \"mcpServers\":"
 
 msgid ""
 "<b>GitHub Copilot</b>, in ~/.copilot/mcp-config.json under \"mcpServers\":"
 msgstr ""
+"<b>GitHub Copilot</b>, v ~/.copilot/mcp-config.json v části \"mcpServers\":"
 
 msgid ""
 "Deletions by an agent ask you first, and every change an agent makes can be "
@@ -3729,9 +3736,12 @@ msgid ""
 "The Text in this Table cannot be Formatted.\n"
 "To Format it, select \"Rich Table\" in \"Edit Table Properties\"."
 msgstr ""
+"Text v této tabulce nelze formátovat.\n"
+"Chcete-li jej formátovat, zvolte \"Formátovaná tabulka\" v \"Upravit "
+"vlastnosti tabulky\"."
 
 msgid "The Text in a CodeBox cannot be Formatted."
-msgstr ""
+msgstr "Text v poli s kódem nelze formátovat."
 
 msgid "Node"
 msgstr "Uzel"
@@ -3756,7 +3766,7 @@ msgid "%s actions"
 msgstr "Akce: %s"
 
 msgid "Move to "
-msgstr ""
+msgstr "Přesunout do "
 
 msgid "Image"
 msgstr "Obrázek"
@@ -3771,13 +3781,13 @@ msgid "Embedded File"
 msgstr "Vložený soubor"
 
 msgid "Terminal"
-msgstr ""
+msgstr "Terminál"
 
 msgid "Link"
 msgstr "Odkaz"
 
 msgid "Codebox"
-msgstr ""
+msgstr "Pole s kódem"
 
 msgid "Table Cell"
 msgstr "Buňka tabulky"
@@ -3786,7 +3796,7 @@ msgid "Context Menu:"
 msgstr "Místní nabídka:"
 
 msgid "Use Line Wrapping (CodeBoxes and Tables)"
-msgstr ""
+msgstr "Použít zalamování řádků (pole s kódem a tabulky)"
 
 msgid "Lock Password Protected Areas After"
 msgstr "Zamknout oblasti chráněné heslem po"
@@ -3798,7 +3808,7 @@ msgid "Ask Before AI Agents Delete"
 msgstr "Zeptat se, než agenti AI něco smažou"
 
 msgid "Edit"
-msgstr ""
+msgstr "Úpravy"
 
 msgid "Insert"
 msgstr "Vložení"
@@ -3816,7 +3826,7 @@ msgid "Menu:"
 msgstr "Nabídka:"
 
 msgid "end submenu"
-msgstr ""
+msgstr "konec podnabídky"
 
 msgid "New Submenu..."
 msgstr "Nová podnabídka..."
@@ -3840,6 +3850,8 @@ msgid ""
 "This area contains a shared node whose other instances are outside it.\n"
 "Move them in or out before protecting the area."
 msgstr ""
+"Tato oblast obsahuje sdílený uzel, jehož další výskyty jsou mimo ni.\n"
+"Před ochranou oblasti je přesuňte dovnitř nebo ven."
 
 msgid "Failed to read the content of the area."
 msgstr "Obsah oblasti se nepodařilo přečíst."
@@ -3860,10 +3872,10 @@ msgid "Failed to restore the content of the area."
 msgstr "Obsah oblasti se nepodařilo obnovit."
 
 msgid "Created:"
-msgstr ""
+msgstr "Vytvořeno:"
 
 msgid "Modified:"
-msgstr ""
+msgstr "Změněno:"
 
 msgid "Pixels"
 msgstr "Pixely"
@@ -3890,19 +3902,19 @@ msgid "Rescan OCR"
 msgstr "Zopakovat OCR"
 
 msgid "Queue full, try later"
-msgstr ""
+msgstr "Fronta je plná, zkuste to později"
 
 msgid "Scanning..."
 msgstr "Skenování..."
 
 msgid "Follow Preferences"
-msgstr ""
+msgstr "Podle nastavení"
 
 msgid "Fit Content"
-msgstr ""
+msgstr "Přizpůsobit obsahu"
 
 msgid "Fixed"
-msgstr ""
+msgstr "Pevná"
 
 msgid "Color"
 msgstr "Barva"
@@ -3926,7 +3938,7 @@ msgid "Min Height"
 msgstr "Minimální výška"
 
 msgid "Rich Table (supports bold, italic, images, etc.)"
-msgstr ""
+msgstr "Formátovaná tabulka (podporuje tučné písmo, kurzívu, obrázky atd.)"
 
 msgid "Border Width"
 msgstr "Šířka ohraničení"
@@ -4030,10 +4042,10 @@ msgid "OCR Scanned"
 msgstr "Přečteno OCR"
 
 msgid "Undo Multiple Actions"
-msgstr ""
+msgstr "Vrátit zpět více akcí"
 
 msgid "Redo Multiple Actions"
-msgstr ""
+msgstr "Zopakovat více akcí"
 
 msgid "No actions to undo"
 msgstr "Není co vrátit zpět"

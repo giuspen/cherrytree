@@ -3199,10 +3199,12 @@ msgid "Are you sure to Reset to Default?"
 msgstr "Haluatko varmasti palauttaa oletuksen?"
 
 msgid "A Fork of CherryTree"
-msgstr ""
+msgstr "CherryTreen haarauma"
 
 msgid "This format cannot store password protected areas. Unlock them first."
 msgstr ""
+"Tähän muotoon ei voi tallentaa salasanalla suojattuja alueita. Avaa niiden "
+"lukitus ensin."
 
 #, c-format
 msgid "AI agent deletions allowed until %s"
@@ -3338,7 +3340,7 @@ msgid "Show Password"
 msgstr "Näytä salasana"
 
 msgid "Copied"
-msgstr ""
+msgstr "Kopioitu"
 
 msgid "AI Agent"
 msgstr "Tekoälyagentti"
@@ -3379,25 +3381,25 @@ msgid "Timeline"
 msgstr "Aikajana"
 
 msgid "Enable Node Size in Statusbar"
-msgstr ""
+msgstr "Näytä solmun koko tilarivillä"
 
 msgid "Enable Subnodes Count in Statusbar"
-msgstr ""
+msgstr "Näytä alasolmujen lukumäärä tilarivillä"
 
 msgid "Show Node Name Header"
-msgstr ""
+msgstr "Näytä solmun nimiotsikko"
 
 msgid "Show Node Name in Header"
-msgstr ""
+msgstr "Näytä solmun nimi otsikossa"
 
 msgid "Auto-Size Last Visited Node Buttons to Fit Name"
-msgstr ""
+msgstr "Sovita viimeksi vierailtujen solmujen painikkeet nimen mukaan"
 
 msgid "Last Visited Nodes as History (Allow Duplicates)"
-msgstr ""
+msgstr "Viimeksi vieraillut solmut historiana (salli toistuvat)"
 
 msgid "Header Bar Full Window Width"
-msgstr ""
+msgstr "Otsikkopalkki koko ikkunan leveydeltä"
 
 msgid "Enable Timeline"
 msgstr "Ota aikajana käyttöön"
@@ -3409,6 +3411,8 @@ msgid ""
 "Entries are kept for this many days that CherryTree is actually used, not "
 "calendar days. 0 = unlimited."
 msgstr ""
+"Merkinnät säilytetään näin monta päivää, joina CherryTreetä todella "
+"käytetään, ei kalenteripäiviä. 0 = rajoittamaton."
 
 msgid "Retention"
 msgstr "Säilytys"
@@ -3427,7 +3431,7 @@ msgid "Highlight Color"
 msgstr "Korostusväri"
 
 msgid "Color of the area highlighted while a timeline entry is replayed."
-msgstr ""
+msgstr "Aikajanan merkinnän toiston aikana korostettavan alueen väri."
 
 msgid "Replay"
 msgstr "Toisto"
@@ -3483,19 +3487,22 @@ msgid "Node '%s' not found"
 msgstr "Solmua '%s' ei löydy"
 
 msgid "This format cannot store password protected areas."
-msgstr ""
+msgstr "Tähän muotoon ei voi tallentaa salasanalla suojattuja alueita."
 
 msgid "Unlock these areas first, or save as a SQLite document:"
-msgstr ""
+msgstr "Avaa näiden alueiden lukitus ensin tai tallenna SQLite-asiakirjana:"
 
 msgid "Save the Protected Content Unencrypted?"
-msgstr ""
+msgstr "Tallennetaanko suojattu sisältö salaamattomana?"
 
 msgid ""
 "This format cannot store password protected areas. The content of every "
 "protected area will be written to the new document unencrypted, and the "
 "protection will not carry over."
 msgstr ""
+"Tähän muotoon ei voi tallentaa salasanalla suojattuja alueita. Jokaisen "
+"suojatun alueen sisältö kirjoitetaan uuteen asiakirjaan salaamattomana, eikä "
+"suojaus siirry mukana."
 
 msgid "This node is already password protected."
 msgstr "Tämä solmu on jo suojattu salasanalla."
@@ -3504,7 +3511,7 @@ msgid "This node is already inside a password protected area."
 msgstr "Tämä solmu on jo salasanalla suojatulla alueella."
 
 msgid "Password protected areas require the SQLite document format."
-msgstr ""
+msgstr "Salasanalla suojatut alueet edellyttävät SQLite-asiakirjamuotoa."
 
 msgid "This node is not password protected."
 msgstr "Tätä solmua ei ole suojattu salasanalla."
@@ -3532,7 +3539,7 @@ msgid "Inserting a Table inside a Rich Table Cell is not supported."
 msgstr "Taulukkoa ei voi lisätä muotoillun taulukon soluun."
 
 msgid "Inserting a CodeBox inside a Rich Table Cell is not supported."
-msgstr ""
+msgstr "Koodilaatikkoa ei voi lisätä muotoillun taulukon soluun."
 
 msgid ""
 "Inserting a Table of Contents inside a Rich Table Cell is not supported."
@@ -3629,7 +3636,7 @@ msgid "Line Style"
 msgstr "Viivan tyyli"
 
 msgid "Choose Color"
-msgstr ""
+msgstr "Valitse väri"
 
 msgid "Stroke Color"
 msgstr "Viivan väri"
@@ -3659,10 +3666,10 @@ msgid "Insert Text"
 msgstr "Lisää teksti"
 
 msgid "Text:"
-msgstr ""
+msgstr "Teksti:"
 
 msgid "Font:"
-msgstr ""
+msgstr "Kirjasin:"
 
 msgid "Cut Strokes"
 msgstr "Leikkaa viivat"
@@ -3701,17 +3708,21 @@ msgid "To connect an agent, do this once:"
 msgstr "Yhdistä agentti tekemällä tämä kerran:"
 
 msgid "<b>Claude Code</b>, in a terminal:"
-msgstr ""
+msgstr "<b>Claude Code</b>, päätteessä:"
 
 msgid "<b>Codex CLI</b>, in a terminal:"
-msgstr ""
+msgstr "<b>Codex CLI</b>, päätteessä:"
 
 msgid "<b>Gemini CLI</b>, in ~/.gemini/settings.json under \"mcpServers\":"
 msgstr ""
+"<b>Gemini CLI</b>, tiedostossa ~/.gemini/settings.json kohdassa "
+"\"mcpServers\":"
 
 msgid ""
 "<b>GitHub Copilot</b>, in ~/.copilot/mcp-config.json under \"mcpServers\":"
 msgstr ""
+"<b>GitHub Copilot</b>, tiedostossa ~/.copilot/mcp-config.json kohdassa "
+"\"mcpServers\":"
 
 msgid ""
 "Deletions by an agent ask you first, and every change an agent makes can be "
@@ -3727,9 +3738,12 @@ msgid ""
 "The Text in this Table cannot be Formatted.\n"
 "To Format it, select \"Rich Table\" in \"Edit Table Properties\"."
 msgstr ""
+"Tämän taulukon tekstiä ei voi muotoilla.\n"
+"Jos haluat muotoilla sitä, valitse \"Muotoiltu taulukko\" kohdassa \"Muokkaa "
+"taulukon ominaisuuksia\"."
 
 msgid "The Text in a CodeBox cannot be Formatted."
-msgstr ""
+msgstr "Koodilaatikon tekstiä ei voi muotoilla."
 
 msgid "Node"
 msgstr "Solmu"
@@ -3754,7 +3768,7 @@ msgid "%s actions"
 msgstr "%s toimintoa"
 
 msgid "Move to "
-msgstr ""
+msgstr "Siirrä kohteeseen "
 
 msgid "Image"
 msgstr "Kuva"
@@ -3769,13 +3783,13 @@ msgid "Embedded File"
 msgstr "Upotettu tiedosto"
 
 msgid "Terminal"
-msgstr ""
+msgstr "Pääte"
 
 msgid "Link"
 msgstr "Linkki"
 
 msgid "Codebox"
-msgstr ""
+msgstr "Koodilaatikko"
 
 msgid "Table Cell"
 msgstr "Taulukon solu"
@@ -3784,7 +3798,7 @@ msgid "Context Menu:"
 msgstr "Pikavalikko:"
 
 msgid "Use Line Wrapping (CodeBoxes and Tables)"
-msgstr ""
+msgstr "Käytä rivitystä (koodilaatikot ja taulukot)"
 
 msgid "Lock Password Protected Areas After"
 msgstr "Lukitse suojatut alueet, kun on kulunut"
@@ -3796,7 +3810,7 @@ msgid "Ask Before AI Agents Delete"
 msgstr "Kysy ennen kuin tekoälyagentit poistavat"
 
 msgid "Edit"
-msgstr ""
+msgstr "Muokkaa"
 
 msgid "Insert"
 msgstr "Lisää"
@@ -3814,7 +3828,7 @@ msgid "Menu:"
 msgstr "Valikko:"
 
 msgid "end submenu"
-msgstr ""
+msgstr "alivalikon loppu"
 
 msgid "New Submenu..."
 msgstr "Uusi alivalikko..."
@@ -3838,6 +3852,9 @@ msgid ""
 "This area contains a shared node whose other instances are outside it.\n"
 "Move them in or out before protecting the area."
 msgstr ""
+"Tällä alueella on jaettu solmu, jonka muita esiintymiä on alueen "
+"ulkopuolella.\n"
+"Siirrä ne alueelle tai pois siltä ennen alueen suojaamista."
 
 msgid "Failed to read the content of the area."
 msgstr "Alueen sisältöä ei voitu lukea."
@@ -3858,10 +3875,10 @@ msgid "Failed to restore the content of the area."
 msgstr "Alueen sisältöä ei voitu palauttaa."
 
 msgid "Created:"
-msgstr ""
+msgstr "Luotu:"
 
 msgid "Modified:"
-msgstr ""
+msgstr "Muokattu:"
 
 msgid "Pixels"
 msgstr "Kuvapisteet"
@@ -3888,19 +3905,19 @@ msgid "Rescan OCR"
 msgstr "Suorita OCR uudelleen"
 
 msgid "Queue full, try later"
-msgstr ""
+msgstr "Jono on täynnä, yritä myöhemmin"
 
 msgid "Scanning..."
 msgstr "Skannataan..."
 
 msgid "Follow Preferences"
-msgstr ""
+msgstr "Asetusten mukaan"
 
 msgid "Fit Content"
-msgstr ""
+msgstr "Sovita sisältöön"
 
 msgid "Fixed"
-msgstr ""
+msgstr "Kiinteä"
 
 msgid "Color"
 msgstr "Väri"
@@ -3924,7 +3941,7 @@ msgid "Min Height"
 msgstr "Vähimmäiskorkeus"
 
 msgid "Rich Table (supports bold, italic, images, etc.)"
-msgstr ""
+msgstr "Muotoiltu taulukko (tukee lihavointia, kursivointia, kuvia jne.)"
 
 msgid "Border Width"
 msgstr "Reunan leveys"
@@ -4028,10 +4045,10 @@ msgid "OCR Scanned"
 msgstr "Luettu OCR:llä"
 
 msgid "Undo Multiple Actions"
-msgstr ""
+msgstr "Kumoa useita toimintoja"
 
 msgid "Redo Multiple Actions"
-msgstr ""
+msgstr "Toista useita toimintoja"
 
 msgid "No actions to undo"
 msgstr "Ei kumottavia toimintoja"

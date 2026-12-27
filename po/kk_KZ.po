@@ -4015,10 +4015,12 @@ msgid "Are you sure to Reset to Default?"
 msgstr "Үндемеу бойыншаға мағына қалпына келедi ме?"
 
 msgid "A Fork of CherryTree"
-msgstr ""
+msgstr "CherryTree негізіндегі нұсқа (форк)"
 
 msgid "This format cannot store password protected areas. Unlock them first."
 msgstr ""
+"Бұл пішім құпия сөзбен қорғалған аймақтарды сақтай алмайды. Алдымен олардың "
+"құлпын ашыңыз."
 
 #, c-format
 msgid "AI agent deletions allowed until %s"
@@ -4155,7 +4157,7 @@ msgid "Show Password"
 msgstr "Құпия сөзді көрсету"
 
 msgid "Copied"
-msgstr ""
+msgstr "Көшірілді"
 
 msgid "AI Agent"
 msgstr "ЖИ агенті"
@@ -4196,25 +4198,25 @@ msgid "Timeline"
 msgstr "Уақыт шкаласы"
 
 msgid "Enable Node Size in Statusbar"
-msgstr ""
+msgstr "Тармақ өлшемін қалып-күй жолында көрсету"
 
 msgid "Enable Subnodes Count in Statusbar"
-msgstr ""
+msgstr "Ішкі тармақтар санын қалып-күй жолында көрсету"
 
 msgid "Show Node Name Header"
-msgstr ""
+msgstr "Тармақ атауының тақырыбын көрсету"
 
 msgid "Show Node Name in Header"
-msgstr ""
+msgstr "Тармақ атауын тақырыпта көрсету"
 
 msgid "Auto-Size Last Visited Node Buttons to Fit Name"
-msgstr ""
+msgstr "Соңғы ашылған тармақ түймелерін атауына сәйкестендіру"
 
 msgid "Last Visited Nodes as History (Allow Duplicates)"
-msgstr ""
+msgstr "Соңғы ашылған тармақтар тарих ретінде (қайталануға рұқсат)"
 
 msgid "Header Bar Full Window Width"
-msgstr ""
+msgstr "Тақырып жолағы терезенің толық енімен"
 
 msgid "Enable Timeline"
 msgstr "Уақыт шкаласын қосу"
@@ -4226,6 +4228,8 @@ msgid ""
 "Entries are kept for this many days that CherryTree is actually used, not "
 "calendar days. 0 = unlimited."
 msgstr ""
+"Жазбалар күнтізбелік күн емес, CherryTree шынымен пайдаланылған күн саны "
+"бойынша сақталады. 0 = шектеусіз."
 
 msgid "Retention"
 msgstr "Сақтау"
@@ -4244,7 +4248,7 @@ msgid "Highlight Color"
 msgstr "Белгілеу түсі"
 
 msgid "Color of the area highlighted while a timeline entry is replayed."
-msgstr ""
+msgstr "Уақыт шкаласының жазбасын қайта ойнатқанда белгіленетін аймақтың түсі."
 
 msgid "Replay"
 msgstr "Қайта ойнату"
@@ -4300,19 +4304,22 @@ msgid "Node '%s' not found"
 msgstr "'%s' тармағы табылмады"
 
 msgid "This format cannot store password protected areas."
-msgstr ""
+msgstr "Бұл пішім құпия сөзбен қорғалған аймақтарды сақтай алмайды."
 
 msgid "Unlock these areas first, or save as a SQLite document:"
 msgstr ""
+"Алдымен осы аймақтардың құлпын ашыңыз немесе SQLite құжаты ретінде сақтаңыз:"
 
 msgid "Save the Protected Content Unencrypted?"
-msgstr ""
+msgstr "Қорғалған мазмұн шифрланбай сақталсын ба?"
 
 msgid ""
 "This format cannot store password protected areas. The content of every "
 "protected area will be written to the new document unencrypted, and the "
 "protection will not carry over."
 msgstr ""
+"Бұл пішім құпия сөзбен қорғалған аймақтарды сақтай алмайды. Әр қорғалған "
+"аймақтың мазмұны жаңа құжатқа шифрланбай жазылады, ал қорғау көшірілмейді."
 
 msgid "This node is already password protected."
 msgstr "Бұл тармақ құпия сөзбен қорғалып қойған."
@@ -4321,7 +4328,7 @@ msgid "This node is already inside a password protected area."
 msgstr "Бұл тармақ құпия сөзбен қорғалған аймақтың ішінде тұр."
 
 msgid "Password protected areas require the SQLite document format."
-msgstr ""
+msgstr "Құпия сөзбен қорғалған аймақтар SQLite құжат пішімін қажет етеді."
 
 msgid "This node is not password protected."
 msgstr "Бұл тармақ құпия сөзбен қорғалмаған."
@@ -4350,7 +4357,7 @@ msgid "Inserting a Table inside a Rich Table Cell is not supported."
 msgstr "Пішімделген кестенің ұяшығына кесте кірістіруге болмайды."
 
 msgid "Inserting a CodeBox inside a Rich Table Cell is not supported."
-msgstr ""
+msgstr "Пішімделген кестенің ұяшығына CodeBox кірістіруге болмайды."
 
 msgid ""
 "Inserting a Table of Contents inside a Rich Table Cell is not supported."
@@ -4447,7 +4454,7 @@ msgid "Line Style"
 msgstr "Сызық стилі"
 
 msgid "Choose Color"
-msgstr ""
+msgstr "Түсті таңдау"
 
 msgid "Stroke Color"
 msgstr "Сызық түсі"
@@ -4477,10 +4484,10 @@ msgid "Insert Text"
 msgstr "Мәтін кірістіру"
 
 msgid "Text:"
-msgstr ""
+msgstr "Мәтiн:"
 
 msgid "Font:"
-msgstr ""
+msgstr "Қаріп:"
 
 msgid "Cut Strokes"
 msgstr "Сызықтарды қиып алу"
@@ -4519,17 +4526,20 @@ msgid "To connect an agent, do this once:"
 msgstr "Агентті қосу үшін мұны бір рет орындаңыз:"
 
 msgid "<b>Claude Code</b>, in a terminal:"
-msgstr ""
+msgstr "<b>Claude Code</b>, терминалда:"
 
 msgid "<b>Codex CLI</b>, in a terminal:"
-msgstr ""
+msgstr "<b>Codex CLI</b>, терминалда:"
 
 msgid "<b>Gemini CLI</b>, in ~/.gemini/settings.json under \"mcpServers\":"
 msgstr ""
+"<b>Gemini CLI</b>, ~/.gemini/settings.json ішінде \"mcpServers\" астында:"
 
 msgid ""
 "<b>GitHub Copilot</b>, in ~/.copilot/mcp-config.json under \"mcpServers\":"
 msgstr ""
+"<b>GitHub Copilot</b>, ~/.copilot/mcp-config.json ішінде \"mcpServers\" "
+"астында:"
 
 msgid ""
 "Deletions by an agent ask you first, and every change an agent makes can be "
@@ -4545,9 +4555,12 @@ msgid ""
 "The Text in this Table cannot be Formatted.\n"
 "To Format it, select \"Rich Table\" in \"Edit Table Properties\"."
 msgstr ""
+"Бұл кестедегі мәтінді пішімдеуге болмайды.\n"
+"Пішімдеу үшін \"Кестенiң қасиетi\" терезесінде \"Пішімделген кесте\" "
+"таңдаңыз."
 
 msgid "The Text in a CodeBox cannot be Formatted."
-msgstr ""
+msgstr "CodeBox ішіндегі мәтінді пішімдеуге болмайды."
 
 msgid "Node"
 msgstr "Тармақ"
@@ -4572,7 +4585,7 @@ msgid "%s actions"
 msgstr "%s әрекет"
 
 msgid "Move to "
-msgstr ""
+msgstr "Жылжыту орны: "
 
 msgid "Image"
 msgstr "Сурет"
@@ -4587,13 +4600,13 @@ msgid "Embedded File"
 msgstr "Ендірілген файл"
 
 msgid "Terminal"
-msgstr ""
+msgstr "Терминал"
 
 msgid "Link"
 msgstr "Сілтеме"
 
 msgid "Codebox"
-msgstr ""
+msgstr "CodeBox"
 
 msgid "Table Cell"
 msgstr "Кесте ұяшығы"
@@ -4602,7 +4615,7 @@ msgid "Context Menu:"
 msgstr "Мәтінмәндік мәзір:"
 
 msgid "Use Line Wrapping (CodeBoxes and Tables)"
-msgstr ""
+msgstr "Жол ауыстырылу (CodeBox және кестелер)"
 
 msgid "Lock Password Protected Areas After"
 msgstr "Аймақтарды құлыптау:"
@@ -4614,7 +4627,7 @@ msgid "Ask Before AI Agents Delete"
 msgstr "ЖИ агенттері жоймас бұрын сұрау"
 
 msgid "Edit"
-msgstr ""
+msgstr "Түзету"
 
 msgid "Insert"
 msgstr "Қыстырма"
@@ -4632,7 +4645,7 @@ msgid "Menu:"
 msgstr "Мәзір:"
 
 msgid "end submenu"
-msgstr ""
+msgstr "ішкі мәзірдің соңы"
 
 msgid "New Submenu..."
 msgstr "Жаңа ішкі мәзір..."
@@ -4656,6 +4669,8 @@ msgid ""
 "This area contains a shared node whose other instances are outside it.\n"
 "Move them in or out before protecting the area."
 msgstr ""
+"Бұл аймақта басқа даналары аймақтан тыс орналасқан ортақ тармақ бар.\n"
+"Аймақты қорғамас бұрын оларды ішке немесе сыртқа жылжытыңыз."
 
 msgid "Failed to read the content of the area."
 msgstr "Аймақ мазмұнын оқу мүмкін болмады."
@@ -4676,10 +4691,10 @@ msgid "Failed to restore the content of the area."
 msgstr "Аймақ мазмұнын қалпына келтіру мүмкін болмады."
 
 msgid "Created:"
-msgstr ""
+msgstr "Жасалған:"
 
 msgid "Modified:"
-msgstr ""
+msgstr "Өзгертілген:"
 
 msgid "Pixels"
 msgstr "Пиксель"
@@ -4706,19 +4721,19 @@ msgid "Rescan OCR"
 msgstr "OCR қайталау"
 
 msgid "Queue full, try later"
-msgstr ""
+msgstr "Кезек толы, кейінірек көріңіз"
 
 msgid "Scanning..."
 msgstr "Сканерленуде..."
 
 msgid "Follow Preferences"
-msgstr ""
+msgstr "Параметрлерге сәйкес"
 
 msgid "Fit Content"
-msgstr ""
+msgstr "Мазмұнға сәйкес"
 
 msgid "Fixed"
-msgstr ""
+msgstr "Бекітілген"
 
 msgid "Color"
 msgstr "Түс"
@@ -4742,7 +4757,7 @@ msgid "Min Height"
 msgstr "Ең аз биіктік"
 
 msgid "Rich Table (supports bold, italic, images, etc.)"
-msgstr ""
+msgstr "Пішімделген кесте (қалың, көлбеу, суреттер және т.б.)"
 
 msgid "Border Width"
 msgstr "Жиек қалыңдығы"
@@ -4846,10 +4861,10 @@ msgid "OCR Scanned"
 msgstr "OCR арқылы оқылған"
 
 msgid "Undo Multiple Actions"
-msgstr ""
+msgstr "Бірнеше әрекетті болдырмау"
 
 msgid "Redo Multiple Actions"
-msgstr ""
+msgstr "Бірнеше әрекетті қайтару"
 
 msgid "No actions to undo"
 msgstr "Болдырмайтын әрекет жоқ"

@@ -3160,10 +3160,10 @@ msgid "Are you sure to Reset to Default?"
 msgstr "您確定要重設為預設值嗎？"
 
 msgid "A Fork of CherryTree"
-msgstr ""
+msgstr "CherryTree 的一個分支版本"
 
 msgid "This format cannot store password protected areas. Unlock them first."
-msgstr ""
+msgstr "此格式無法儲存受密碼保護的區域。請先將其解除鎖定。"
 
 #, c-format
 msgid "AI agent deletions allowed until %s"
@@ -3299,7 +3299,7 @@ msgid "Show Password"
 msgstr "顯示密碼"
 
 msgid "Copied"
-msgstr ""
+msgstr "已複製"
 
 msgid "AI Agent"
 msgstr "AI 代理程式"
@@ -3340,25 +3340,25 @@ msgid "Timeline"
 msgstr "時間軸"
 
 msgid "Enable Node Size in Statusbar"
-msgstr ""
+msgstr "啟用狀態欄中的節點大小"
 
 msgid "Enable Subnodes Count in Statusbar"
-msgstr ""
+msgstr "啟用狀態欄中的子節點計數"
 
 msgid "Show Node Name Header"
-msgstr ""
+msgstr "顯示節點名稱標題頭"
 
 msgid "Show Node Name in Header"
-msgstr ""
+msgstr "在標題頭中顯示節點名稱"
 
 msgid "Auto-Size Last Visited Node Buttons to Fit Name"
-msgstr ""
+msgstr "自動調整上次訪問節點按鈕的大小以符合名稱"
 
 msgid "Last Visited Nodes as History (Allow Duplicates)"
-msgstr ""
+msgstr "將上次訪問的節點顯示為歷史記錄（允許重複）"
 
 msgid "Header Bar Full Window Width"
-msgstr ""
+msgstr "標題頭佔滿視窗寬度"
 
 msgid "Enable Timeline"
 msgstr "啟用時間軸"
@@ -3369,7 +3369,7 @@ msgstr "保留（使用天數）"
 msgid ""
 "Entries are kept for this many days that CherryTree is actually used, not "
 "calendar days. 0 = unlimited."
-msgstr ""
+msgstr "項目依 CherryTree 實際使用的天數保留，而不是依日曆天數。0 = 不限制。"
 
 msgid "Retention"
 msgstr "保留"
@@ -3386,7 +3386,7 @@ msgid "Highlight Color"
 msgstr "醒目顯示顏色"
 
 msgid "Color of the area highlighted while a timeline entry is replayed."
-msgstr ""
+msgstr "重播時間軸項目時醒目顯示的區域的顏色。"
 
 msgid "Replay"
 msgstr "重播"
@@ -3441,19 +3441,21 @@ msgid "Node '%s' not found"
 msgstr "找不到節點「%s」"
 
 msgid "This format cannot store password protected areas."
-msgstr ""
+msgstr "此格式無法儲存受密碼保護的區域。"
 
 msgid "Unlock these areas first, or save as a SQLite document:"
-msgstr ""
+msgstr "請先解除鎖定這些區域，或另存為 SQLite 文件："
 
 msgid "Save the Protected Content Unencrypted?"
-msgstr ""
+msgstr "要以未加密的方式儲存受保護的內容嗎？"
 
 msgid ""
 "This format cannot store password protected areas. The content of every "
 "protected area will be written to the new document unencrypted, and the "
 "protection will not carry over."
 msgstr ""
+"此格式無法儲存受密碼保護的區域。每個受保護區域的內容都會以未加密的方式寫入新"
+"文件，且不會保留保護。"
 
 msgid "This node is already password protected."
 msgstr "此節點已受密碼保護。"
@@ -3462,7 +3464,7 @@ msgid "This node is already inside a password protected area."
 msgstr "此節點已在受密碼保護的區域內。"
 
 msgid "Password protected areas require the SQLite document format."
-msgstr ""
+msgstr "受密碼保護的區域需要 SQLite 文件格式。"
 
 msgid "This node is not password protected."
 msgstr "此節點未受密碼保護。"
@@ -3490,7 +3492,7 @@ msgid "Inserting a Table inside a Rich Table Cell is not supported."
 msgstr "不支援在格式化表格的儲存格中插入表格。"
 
 msgid "Inserting a CodeBox inside a Rich Table Cell is not supported."
-msgstr ""
+msgstr "不支援在格式化表格的儲存格中插入代碼框。"
 
 msgid ""
 "Inserting a Table of Contents inside a Rich Table Cell is not supported."
@@ -3587,7 +3589,7 @@ msgid "Line Style"
 msgstr "線條樣式"
 
 msgid "Choose Color"
-msgstr ""
+msgstr "選擇顏色"
 
 msgid "Stroke Color"
 msgstr "線條顏色"
@@ -3617,10 +3619,10 @@ msgid "Insert Text"
 msgstr "插入文字"
 
 msgid "Text:"
-msgstr ""
+msgstr "文字："
 
 msgid "Font:"
-msgstr ""
+msgstr "字型："
 
 msgid "Cut Strokes"
 msgstr "剪下筆畫"
@@ -3659,17 +3661,18 @@ msgid "To connect an agent, do this once:"
 msgstr "若要連接代理程式，請執行一次以下操作："
 
 msgid "<b>Claude Code</b>, in a terminal:"
-msgstr ""
+msgstr "<b>Claude Code</b>，在終端機中："
 
 msgid "<b>Codex CLI</b>, in a terminal:"
-msgstr ""
+msgstr "<b>Codex CLI</b>，在終端機中："
 
 msgid "<b>Gemini CLI</b>, in ~/.gemini/settings.json under \"mcpServers\":"
-msgstr ""
+msgstr "<b>Gemini CLI</b>，在 ~/.gemini/settings.json 的 \"mcpServers\" 之下："
 
 msgid ""
 "<b>GitHub Copilot</b>, in ~/.copilot/mcp-config.json under \"mcpServers\":"
 msgstr ""
+"<b>GitHub Copilot</b>，在 ~/.copilot/mcp-config.json 的 \"mcpServers\" 之下："
 
 msgid ""
 "Deletions by an agent ask you first, and every change an agent makes can be "
@@ -3685,9 +3688,11 @@ msgid ""
 "The Text in this Table cannot be Formatted.\n"
 "To Format it, select \"Rich Table\" in \"Edit Table Properties\"."
 msgstr ""
+"此表格中的文字無法設定格式。\n"
+"若要設定格式，請在「編輯表格屬性」中選擇「格式化表格」。"
 
 msgid "The Text in a CodeBox cannot be Formatted."
-msgstr ""
+msgstr "代碼框中的文字無法設定格式。"
 
 msgid "Node"
 msgstr "節點"
@@ -3712,7 +3717,7 @@ msgid "%s actions"
 msgstr "%s 個動作"
 
 msgid "Move to "
-msgstr ""
+msgstr "移動到 "
 
 msgid "Image"
 msgstr "圖片"
@@ -3727,13 +3732,13 @@ msgid "Embedded File"
 msgstr "嵌入檔案"
 
 msgid "Terminal"
-msgstr ""
+msgstr "終端機"
 
 msgid "Link"
 msgstr "連結"
 
 msgid "Codebox"
-msgstr ""
+msgstr "代碼框"
 
 msgid "Table Cell"
 msgstr "表格儲存格"
@@ -3742,7 +3747,7 @@ msgid "Context Menu:"
 msgstr "快顯功能表："
 
 msgid "Use Line Wrapping (CodeBoxes and Tables)"
-msgstr ""
+msgstr "啟用換行顯示（代碼框和表格）"
 
 msgid "Lock Password Protected Areas After"
 msgstr "鎖定受密碼保護的區域前等待"
@@ -3754,7 +3759,7 @@ msgid "Ask Before AI Agents Delete"
 msgstr "AI 代理程式刪除之前詢問"
 
 msgid "Edit"
-msgstr ""
+msgstr "編輯"
 
 msgid "Insert"
 msgstr "插入"
@@ -3772,7 +3777,7 @@ msgid "Menu:"
 msgstr "功能表："
 
 msgid "end submenu"
-msgstr ""
+msgstr "子功能表結束"
 
 msgid "New Submenu..."
 msgstr "新增子功能表..."
@@ -3796,6 +3801,8 @@ msgid ""
 "This area contains a shared node whose other instances are outside it.\n"
 "Move them in or out before protecting the area."
 msgstr ""
+"此區域包含一個分享節點，它的其他實例位於該區域之外。\n"
+"請先將它們移入或移出，再保護此區域。"
 
 msgid "Failed to read the content of the area."
 msgstr "無法讀取該區域的內容。"
@@ -3816,10 +3823,10 @@ msgid "Failed to restore the content of the area."
 msgstr "無法還原該區域的內容。"
 
 msgid "Created:"
-msgstr ""
+msgstr "建立時間："
 
 msgid "Modified:"
-msgstr ""
+msgstr "修改時間："
 
 msgid "Pixels"
 msgstr "像素"
@@ -3846,19 +3853,19 @@ msgid "Rescan OCR"
 msgstr "重新辨識文字"
 
 msgid "Queue full, try later"
-msgstr ""
+msgstr "佇列已滿，請稍後再試"
 
 msgid "Scanning..."
 msgstr "正在掃描..."
 
 msgid "Follow Preferences"
-msgstr ""
+msgstr "依照設置"
 
 msgid "Fit Content"
-msgstr ""
+msgstr "符合內容"
 
 msgid "Fixed"
-msgstr ""
+msgstr "固定"
 
 msgid "Color"
 msgstr "顏色"
@@ -3882,7 +3889,7 @@ msgid "Min Height"
 msgstr "最小高度"
 
 msgid "Rich Table (supports bold, italic, images, etc.)"
-msgstr ""
+msgstr "格式化表格（支援粗體、斜體、圖片等）"
 
 msgid "Border Width"
 msgstr "框線寬度"
@@ -3985,10 +3992,10 @@ msgid "OCR Scanned"
 msgstr "已辨識文字"
 
 msgid "Undo Multiple Actions"
-msgstr ""
+msgstr "撤銷多個動作"
 
 msgid "Redo Multiple Actions"
-msgstr ""
+msgstr "重做多個動作"
 
 msgid "No actions to undo"
 msgstr "沒有可復原的動作"

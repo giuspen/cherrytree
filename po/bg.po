@@ -3207,10 +3207,12 @@ msgstr ""
 "Сигурен ли сте че искате да върнете в начално състояние по подразбиране?"
 
 msgid "A Fork of CherryTree"
-msgstr ""
+msgstr "Разклонение на CherryTree"
 
 msgid "This format cannot store password protected areas. Unlock them first."
 msgstr ""
+"Този формат не може да съхранява области, защитени с парола. Първо ги "
+"отключете."
 
 #, c-format
 msgid "AI agent deletions allowed until %s"
@@ -3347,7 +3349,7 @@ msgid "Show Password"
 msgstr "Показване на паролата"
 
 msgid "Copied"
-msgstr ""
+msgstr "Копирано"
 
 msgid "AI Agent"
 msgstr "ИИ агент"
@@ -3388,25 +3390,25 @@ msgid "Timeline"
 msgstr "Хронология"
 
 msgid "Enable Node Size in Statusbar"
-msgstr ""
+msgstr "Включване на размера на клона в лентата на състоянието"
 
 msgid "Enable Subnodes Count in Statusbar"
-msgstr ""
+msgstr "Включване на броя подклони в лентата на състоянието"
 
 msgid "Show Node Name Header"
-msgstr ""
+msgstr "Показване на заглавката с името на клона"
 
 msgid "Show Node Name in Header"
-msgstr ""
+msgstr "Показване на името на клона в заглавката"
 
 msgid "Auto-Size Last Visited Node Buttons to Fit Name"
-msgstr ""
+msgstr "Автоматичен размер на бутоните за последно посетени клони според името"
 
 msgid "Last Visited Nodes as History (Allow Duplicates)"
-msgstr ""
+msgstr "Последно посетени клони като хронология (с повторения)"
 
 msgid "Header Bar Full Window Width"
-msgstr ""
+msgstr "Заглавна лента по цялата ширина на прозореца"
 
 msgid "Enable Timeline"
 msgstr "Включване на хронологията"
@@ -3418,6 +3420,8 @@ msgid ""
 "Entries are kept for this many days that CherryTree is actually used, not "
 "calendar days. 0 = unlimited."
 msgstr ""
+"Записите се пазят толкова дни, колкото CherryTree наистина се използва, а не "
+"календарни дни. 0 = без ограничение."
 
 msgid "Retention"
 msgstr "Съхранение"
@@ -3437,6 +3441,8 @@ msgstr "Цвят на открояване"
 
 msgid "Color of the area highlighted while a timeline entry is replayed."
 msgstr ""
+"Цвят на областта, която се откроява при възпроизвеждане на запис от "
+"хронологията."
 
 msgid "Replay"
 msgstr "Възпроизвеждане"
@@ -3492,19 +3498,22 @@ msgid "Node '%s' not found"
 msgstr "Клонът '%s' не е намерен"
 
 msgid "This format cannot store password protected areas."
-msgstr ""
+msgstr "Този формат не може да съхранява области, защитени с парола."
 
 msgid "Unlock these areas first, or save as a SQLite document:"
-msgstr ""
+msgstr "Първо отключете тези области или запишете като документ SQLite:"
 
 msgid "Save the Protected Content Unencrypted?"
-msgstr ""
+msgstr "Записване на защитеното съдържание без шифроване?"
 
 msgid ""
 "This format cannot store password protected areas. The content of every "
 "protected area will be written to the new document unencrypted, and the "
 "protection will not carry over."
 msgstr ""
+"Този формат не може да съхранява области, защитени с парола. Съдържанието на "
+"всяка защитена област ще бъде записано в новия документ без шифроване и "
+"защитата няма да се пренесе."
 
 msgid "This node is already password protected."
 msgstr "Този клон вече е защитен с парола."
@@ -3513,7 +3522,7 @@ msgid "This node is already inside a password protected area."
 msgstr "Този клон вече е в област, защитена с парола."
 
 msgid "Password protected areas require the SQLite document format."
-msgstr ""
+msgstr "Областите, защитени с парола, изискват формат на документа SQLite."
 
 msgid "This node is not password protected."
 msgstr "Този клон не е защитен с парола."
@@ -3541,7 +3550,7 @@ msgid "Inserting a Table inside a Rich Table Cell is not supported."
 msgstr "Вмъкване на таблица в клетка на форматирана таблица не се поддържа."
 
 msgid "Inserting a CodeBox inside a Rich Table Cell is not supported."
-msgstr ""
+msgstr "Вмъкване на блок с код в клетка на форматирана таблица не се поддържа."
 
 msgid ""
 "Inserting a Table of Contents inside a Rich Table Cell is not supported."
@@ -3638,7 +3647,7 @@ msgid "Line Style"
 msgstr "Стил на линията"
 
 msgid "Choose Color"
-msgstr ""
+msgstr "Избор на цвят"
 
 msgid "Stroke Color"
 msgstr "Цвят на линията"
@@ -3668,10 +3677,10 @@ msgid "Insert Text"
 msgstr "Вмъкване на текст"
 
 msgid "Text:"
-msgstr ""
+msgstr "Текст:"
 
 msgid "Font:"
-msgstr ""
+msgstr "Шрифт:"
 
 msgid "Cut Strokes"
 msgstr "Изрязване на линиите"
@@ -3710,17 +3719,18 @@ msgid "To connect an agent, do this once:"
 msgstr "За да свържете агент, направете това веднъж:"
 
 msgid "<b>Claude Code</b>, in a terminal:"
-msgstr ""
+msgstr "<b>Claude Code</b>, в терминал:"
 
 msgid "<b>Codex CLI</b>, in a terminal:"
-msgstr ""
+msgstr "<b>Codex CLI</b>, в терминал:"
 
 msgid "<b>Gemini CLI</b>, in ~/.gemini/settings.json under \"mcpServers\":"
-msgstr ""
+msgstr "<b>Gemini CLI</b>, в ~/.gemini/settings.json под \"mcpServers\":"
 
 msgid ""
 "<b>GitHub Copilot</b>, in ~/.copilot/mcp-config.json under \"mcpServers\":"
 msgstr ""
+"<b>GitHub Copilot</b>, в ~/.copilot/mcp-config.json под \"mcpServers\":"
 
 msgid ""
 "Deletions by an agent ask you first, and every change an agent makes can be "
@@ -3736,9 +3746,12 @@ msgid ""
 "The Text in this Table cannot be Formatted.\n"
 "To Format it, select \"Rich Table\" in \"Edit Table Properties\"."
 msgstr ""
+"Текстът в тази таблица не може да се форматира.\n"
+"За да го форматирате, изберете \"Форматирана таблица\" в \"Редактиране на "
+"свойствата на таблицата\"."
 
 msgid "The Text in a CodeBox cannot be Formatted."
-msgstr ""
+msgstr "Текстът в блок с код не може да се форматира."
 
 msgid "Node"
 msgstr "Клон"
@@ -3763,7 +3776,7 @@ msgid "%s actions"
 msgstr "%s действия"
 
 msgid "Move to "
-msgstr ""
+msgstr "Преместване в "
 
 msgid "Image"
 msgstr "Изображение"
@@ -3778,13 +3791,13 @@ msgid "Embedded File"
 msgstr "Вграден файл"
 
 msgid "Terminal"
-msgstr ""
+msgstr "Конзола"
 
 msgid "Link"
 msgstr "Връзка"
 
 msgid "Codebox"
-msgstr ""
+msgstr "Блок с код"
 
 msgid "Table Cell"
 msgstr "Клетка на таблица"
@@ -3793,7 +3806,7 @@ msgid "Context Menu:"
 msgstr "Контекстно меню:"
 
 msgid "Use Line Wrapping (CodeBoxes and Tables)"
-msgstr ""
+msgstr "Използвай пренасяне на текста (блокове с код и таблици)"
 
 msgid "Lock Password Protected Areas After"
 msgstr "Заключване на областите след"
@@ -3805,7 +3818,7 @@ msgid "Ask Before AI Agents Delete"
 msgstr "Питане, преди ИИ агенти да изтриват"
 
 msgid "Edit"
-msgstr ""
+msgstr "Редактиране"
 
 msgid "Insert"
 msgstr "Вмъкване"
@@ -3823,7 +3836,7 @@ msgid "Menu:"
 msgstr "Меню:"
 
 msgid "end submenu"
-msgstr ""
+msgstr "край на подменюто"
 
 msgid "New Submenu..."
 msgstr "Ново подменю..."
@@ -3847,6 +3860,8 @@ msgid ""
 "This area contains a shared node whose other instances are outside it.\n"
 "Move them in or out before protecting the area."
 msgstr ""
+"Тази област съдържа споделен клон, чиито други екземпляри са извън нея.\n"
+"Преместете ги вътре или вън, преди да защитите областта."
 
 msgid "Failed to read the content of the area."
 msgstr "Съдържанието на областта не можа да бъде прочетено."
@@ -3867,10 +3882,10 @@ msgid "Failed to restore the content of the area."
 msgstr "Съдържанието на областта не можа да бъде възстановено."
 
 msgid "Created:"
-msgstr ""
+msgstr "Създадено:"
 
 msgid "Modified:"
-msgstr ""
+msgstr "Променено:"
 
 msgid "Pixels"
 msgstr "Пиксели"
@@ -3897,19 +3912,19 @@ msgid "Rescan OCR"
 msgstr "Повторно OCR"
 
 msgid "Queue full, try later"
-msgstr ""
+msgstr "Опашката е пълна, опитайте по-късно"
 
 msgid "Scanning..."
 msgstr "Сканиране..."
 
 msgid "Follow Preferences"
-msgstr ""
+msgstr "Според настройките"
 
 msgid "Fit Content"
-msgstr ""
+msgstr "Според съдържанието"
 
 msgid "Fixed"
-msgstr ""
+msgstr "Фиксирано"
 
 msgid "Color"
 msgstr "Цвят"
@@ -3933,7 +3948,7 @@ msgid "Min Height"
 msgstr "Минимална височина"
 
 msgid "Rich Table (supports bold, italic, images, etc.)"
-msgstr ""
+msgstr "Форматирана таблица (поддържа получер, курсив, изображения и др.)"
 
 msgid "Border Width"
 msgstr "Дебелина на рамката"
@@ -4037,10 +4052,10 @@ msgid "OCR Scanned"
 msgstr "Прочетени с OCR"
 
 msgid "Undo Multiple Actions"
-msgstr ""
+msgstr "Отмяна на няколко действия"
 
 msgid "Redo Multiple Actions"
-msgstr ""
+msgstr "Връщане на няколко действия"
 
 msgid "No actions to undo"
 msgstr "Няма действия за отмяна"

@@ -3214,10 +3214,11 @@ msgid "Are you sure to Reset to Default?"
 msgstr "Ești sigur de revenirea la setările originale?"
 
 msgid "A Fork of CherryTree"
-msgstr ""
+msgstr "O ramificație (fork) a CherryTree"
 
 msgid "This format cannot store password protected areas. Unlock them first."
 msgstr ""
+"Acest format nu poate stoca zone protejate cu parolă. Deblocați-le mai întâi."
 
 #, c-format
 msgid "AI agent deletions allowed until %s"
@@ -3353,7 +3354,7 @@ msgid "Show Password"
 msgstr "Arată parola"
 
 msgid "Copied"
-msgstr ""
+msgstr "Copiat"
 
 msgid "AI Agent"
 msgstr "Agent AI"
@@ -3394,25 +3395,25 @@ msgid "Timeline"
 msgstr "Cronologie"
 
 msgid "Enable Node Size in Statusbar"
-msgstr ""
+msgstr "Activează mărimea nodului în bara status"
 
 msgid "Enable Subnodes Count in Statusbar"
-msgstr ""
+msgstr "Activează numărul de subnoduri în bara status"
 
 msgid "Show Node Name Header"
-msgstr ""
+msgstr "Arată antetul cu numele nodului"
 
 msgid "Show Node Name in Header"
-msgstr ""
+msgstr "Arată numele nodului în antet"
 
 msgid "Auto-Size Last Visited Node Buttons to Fit Name"
-msgstr ""
+msgstr "Ajustează la nume butoanele nodurilor recent vizitate"
 
 msgid "Last Visited Nodes as History (Allow Duplicates)"
-msgstr ""
+msgstr "Noduri recent vizitate ca istoric (permite duplicate)"
 
 msgid "Header Bar Full Window Width"
-msgstr ""
+msgstr "Antet pe toată lățimea ferestrei"
 
 msgid "Enable Timeline"
 msgstr "Activează cronologia"
@@ -3424,6 +3425,8 @@ msgid ""
 "Entries are kept for this many days that CherryTree is actually used, not "
 "calendar days. 0 = unlimited."
 msgstr ""
+"Intrările sunt păstrate atâtea zile câte este folosit cu adevărat "
+"CherryTree, nu zile calendaristice. 0 = nelimitat."
 
 msgid "Retention"
 msgstr "Păstrare"
@@ -3443,6 +3446,7 @@ msgstr "Culoare de evidențiere"
 
 msgid "Color of the area highlighted while a timeline entry is replayed."
 msgstr ""
+"Culoarea zonei evidențiate în timpul redării unei intrări din cronologie."
 
 msgid "Replay"
 msgstr "Redare"
@@ -3498,19 +3502,22 @@ msgid "Node '%s' not found"
 msgstr "Nodul '%s' nu a fost găsit"
 
 msgid "This format cannot store password protected areas."
-msgstr ""
+msgstr "Acest format nu poate stoca zone protejate cu parolă."
 
 msgid "Unlock these areas first, or save as a SQLite document:"
-msgstr ""
+msgstr "Deblocați mai întâi aceste zone sau salvați ca document SQLite:"
 
 msgid "Save the Protected Content Unencrypted?"
-msgstr ""
+msgstr "Salvați conținutul protejat necriptat?"
 
 msgid ""
 "This format cannot store password protected areas. The content of every "
 "protected area will be written to the new document unencrypted, and the "
 "protection will not carry over."
 msgstr ""
+"Acest format nu poate stoca zone protejate cu parolă. Conținutul fiecărei "
+"zone protejate va fi scris necriptat în documentul nou, iar protecția nu va "
+"fi păstrată."
 
 msgid "This node is already password protected."
 msgstr "Acest nod este deja protejat cu parolă."
@@ -3519,7 +3526,7 @@ msgid "This node is already inside a password protected area."
 msgstr "Acest nod este deja într-o zonă protejată cu parolă."
 
 msgid "Password protected areas require the SQLite document format."
-msgstr ""
+msgstr "Zonele protejate cu parolă necesită formatul de document SQLite."
 
 msgid "This node is not password protected."
 msgstr "Acest nod nu este protejat cu parolă."
@@ -3547,7 +3554,7 @@ msgid "Inserting a Table inside a Rich Table Cell is not supported."
 msgstr "Nu se poate insera un tabel într-o celulă de tabel formatat."
 
 msgid "Inserting a CodeBox inside a Rich Table Cell is not supported."
-msgstr ""
+msgstr "Nu se poate insera un CodeBox într-o celulă de tabel formatat."
 
 msgid ""
 "Inserting a Table of Contents inside a Rich Table Cell is not supported."
@@ -3644,7 +3651,7 @@ msgid "Line Style"
 msgstr "Stilul liniei"
 
 msgid "Choose Color"
-msgstr ""
+msgstr "Alege culoarea"
 
 msgid "Stroke Color"
 msgstr "Culoarea liniei"
@@ -3674,10 +3681,10 @@ msgid "Insert Text"
 msgstr "Inserează text"
 
 msgid "Text:"
-msgstr ""
+msgstr "Text:"
 
 msgid "Font:"
-msgstr ""
+msgstr "Font:"
 
 msgid "Cut Strokes"
 msgstr "Taie liniile"
@@ -3716,17 +3723,18 @@ msgid "To connect an agent, do this once:"
 msgstr "Pentru a conecta un agent, faceți acest lucru o singură dată:"
 
 msgid "<b>Claude Code</b>, in a terminal:"
-msgstr ""
+msgstr "<b>Claude Code</b>, într-un terminal:"
 
 msgid "<b>Codex CLI</b>, in a terminal:"
-msgstr ""
+msgstr "<b>Codex CLI</b>, într-un terminal:"
 
 msgid "<b>Gemini CLI</b>, in ~/.gemini/settings.json under \"mcpServers\":"
-msgstr ""
+msgstr "<b>Gemini CLI</b>, în ~/.gemini/settings.json la \"mcpServers\":"
 
 msgid ""
 "<b>GitHub Copilot</b>, in ~/.copilot/mcp-config.json under \"mcpServers\":"
 msgstr ""
+"<b>GitHub Copilot</b>, în ~/.copilot/mcp-config.json la \"mcpServers\":"
 
 msgid ""
 "Deletions by an agent ask you first, and every change an agent makes can be "
@@ -3742,9 +3750,12 @@ msgid ""
 "The Text in this Table cannot be Formatted.\n"
 "To Format it, select \"Rich Table\" in \"Edit Table Properties\"."
 msgstr ""
+"Textul din acest tabel nu poate fi formatat.\n"
+"Pentru a-l formata, selectați \"Tabel formatat\" în \"Editează proprietăți "
+"tabel\"."
 
 msgid "The Text in a CodeBox cannot be Formatted."
-msgstr ""
+msgstr "Textul dintr-un CodeBox nu poate fi formatat."
 
 msgid "Node"
 msgstr "Nod"
@@ -3769,7 +3780,7 @@ msgid "%s actions"
 msgstr "%s acțiuni"
 
 msgid "Move to "
-msgstr ""
+msgstr "Mută în "
 
 msgid "Image"
 msgstr "Imagine"
@@ -3784,13 +3795,13 @@ msgid "Embedded File"
 msgstr "Fișier încorporat"
 
 msgid "Terminal"
-msgstr ""
+msgstr "Terminal"
 
 msgid "Link"
 msgstr "Legătură"
 
 msgid "Codebox"
-msgstr ""
+msgstr "CodeBox"
 
 msgid "Table Cell"
 msgstr "Celulă de tabel"
@@ -3799,7 +3810,7 @@ msgid "Context Menu:"
 msgstr "Meniu contextual:"
 
 msgid "Use Line Wrapping (CodeBoxes and Tables)"
-msgstr ""
+msgstr "Utilizează înfășurarea rândurilor (CodeBox-uri și tabele)"
 
 msgid "Lock Password Protected Areas After"
 msgstr "Blochează zonele protejate cu parolă după"
@@ -3811,7 +3822,7 @@ msgid "Ask Before AI Agents Delete"
 msgstr "Întreabă înainte ca agenții AI să șteargă"
 
 msgid "Edit"
-msgstr ""
+msgstr "Editează"
 
 msgid "Insert"
 msgstr "Inserează"
@@ -3829,7 +3840,7 @@ msgid "Menu:"
 msgstr "Meniu:"
 
 msgid "end submenu"
-msgstr ""
+msgstr "sfârșit submeniu"
 
 msgid "New Submenu..."
 msgstr "Submeniu nou..."
@@ -3853,6 +3864,8 @@ msgid ""
 "This area contains a shared node whose other instances are outside it.\n"
 "Move them in or out before protecting the area."
 msgstr ""
+"Această zonă conține un nod comun care are alte instanțe în afara ei.\n"
+"Mutați-le înăuntru sau în afară înainte de a proteja zona."
 
 msgid "Failed to read the content of the area."
 msgstr "Conținutul zonei nu a putut fi citit."
@@ -3873,10 +3886,10 @@ msgid "Failed to restore the content of the area."
 msgstr "Conținutul zonei nu a putut fi restaurat."
 
 msgid "Created:"
-msgstr ""
+msgstr "Creat:"
 
 msgid "Modified:"
-msgstr ""
+msgstr "Modificat:"
 
 msgid "Pixels"
 msgstr "Pixeli"
@@ -3903,19 +3916,19 @@ msgid "Rescan OCR"
 msgstr "Repetă OCR"
 
 msgid "Queue full, try later"
-msgstr ""
+msgstr "Coada este plină, încercați mai târziu"
 
 msgid "Scanning..."
 msgstr "Se scanează..."
 
 msgid "Follow Preferences"
-msgstr ""
+msgstr "Conform preferințelor"
 
 msgid "Fit Content"
-msgstr ""
+msgstr "Potrivește la conținut"
 
 msgid "Fixed"
-msgstr ""
+msgstr "Fix"
 
 msgid "Color"
 msgstr "Culoare"
@@ -3939,7 +3952,7 @@ msgid "Min Height"
 msgstr "Înălțime minimă"
 
 msgid "Rich Table (supports bold, italic, images, etc.)"
-msgstr ""
+msgstr "Tabel formatat (acceptă aldine, cursive, imagini etc.)"
 
 msgid "Border Width"
 msgstr "Lățimea bordurii"
@@ -4043,10 +4056,10 @@ msgid "OCR Scanned"
 msgstr "Citite cu OCR"
 
 msgid "Undo Multiple Actions"
-msgstr ""
+msgstr "Revino asupra mai multor acțiuni"
 
 msgid "Redo Multiple Actions"
-msgstr ""
+msgstr "Refă mai multe acțiuni"
 
 msgid "No actions to undo"
 msgstr "Nu există acțiuni de anulat"

@@ -3198,10 +3198,12 @@ msgid "Are you sure to Reset to Default?"
 msgstr "Ar tikrai norite atkurti numatytuosius nustatymus?"
 
 msgid "A Fork of CherryTree"
-msgstr ""
+msgstr "„CherryTree“ atšaka"
 
 msgid "This format cannot store password protected areas. Unlock them first."
 msgstr ""
+"Šis formatas negali saugoti slaptažodžiu apsaugotų sričių. Pirmiausia jas "
+"atrakinkite."
 
 #, c-format
 msgid "AI agent deletions allowed until %s"
@@ -3337,7 +3339,7 @@ msgid "Show Password"
 msgstr "Rodyti slaptažodį"
 
 msgid "Copied"
-msgstr ""
+msgstr "Nukopijuota"
 
 msgid "AI Agent"
 msgstr "DI agentas"
@@ -3378,25 +3380,26 @@ msgid "Timeline"
 msgstr "Laiko juosta"
 
 msgid "Enable Node Size in Statusbar"
-msgstr ""
+msgstr "Rodyti užrašo dydį būsenos juostoje"
 
 msgid "Enable Subnodes Count in Statusbar"
-msgstr ""
+msgstr "Rodyti antrinių užrašų kiekį būsenos juostoje"
 
 msgid "Show Node Name Header"
-msgstr ""
+msgstr "Rodyti užrašo pavadinimo juostą"
 
 msgid "Show Node Name in Header"
-msgstr ""
+msgstr "Rodyti užrašo pavadinimą juostoje"
 
 msgid "Auto-Size Last Visited Node Buttons to Fit Name"
 msgstr ""
+"Automatiškai pritaikyti paskutinių aplankytų užrašų mygtukus pagal pavadinimą"
 
 msgid "Last Visited Nodes as History (Allow Duplicates)"
-msgstr ""
+msgstr "Paskutiniai aplankyti užrašai kaip istorija (leisti pasikartojimus)"
 
 msgid "Header Bar Full Window Width"
-msgstr ""
+msgstr "Pavadinimo juosta per visą lango plotį"
 
 msgid "Enable Timeline"
 msgstr "Įjungti laiko juostą"
@@ -3408,6 +3411,8 @@ msgid ""
 "Entries are kept for this many days that CherryTree is actually used, not "
 "calendar days. 0 = unlimited."
 msgstr ""
+"Įrašai saugomi tiek dienų, kiek CherryTree iš tikrųjų naudojama, o ne "
+"kalendorinių dienų. 0 = neribotai."
 
 msgid "Retention"
 msgstr "Saugojimas"
@@ -3426,7 +3431,7 @@ msgid "Highlight Color"
 msgstr "Paryškinimo spalva"
 
 msgid "Color of the area highlighted while a timeline entry is replayed."
-msgstr ""
+msgstr "Srities, paryškinamos atkuriant laiko juostos įrašą, spalva."
 
 msgid "Replay"
 msgstr "Atkūrimas"
@@ -3482,19 +3487,23 @@ msgid "Node '%s' not found"
 msgstr "Užrašas '%s' nerastas"
 
 msgid "This format cannot store password protected areas."
-msgstr ""
+msgstr "Šis formatas negali saugoti slaptažodžiu apsaugotų sričių."
 
 msgid "Unlock these areas first, or save as a SQLite document:"
 msgstr ""
+"Pirmiausia atrakinkite šias sritis arba išsaugokite kaip SQLite dokumentą:"
 
 msgid "Save the Protected Content Unencrypted?"
-msgstr ""
+msgstr "Išsaugoti apsaugotą turinį nešifruotą?"
 
 msgid ""
 "This format cannot store password protected areas. The content of every "
 "protected area will be written to the new document unencrypted, and the "
 "protection will not carry over."
 msgstr ""
+"Šis formatas negali saugoti slaptažodžiu apsaugotų sričių. Kiekvienos "
+"apsaugotos srities turinys bus įrašytas į naują dokumentą nešifruotas, o "
+"apsauga nebus perkelta."
 
 msgid "This node is already password protected."
 msgstr "Šis užrašas jau apsaugotas slaptažodžiu."
@@ -3503,7 +3512,7 @@ msgid "This node is already inside a password protected area."
 msgstr "Šis užrašas jau yra slaptažodžiu apsaugotoje srityje."
 
 msgid "Password protected areas require the SQLite document format."
-msgstr ""
+msgstr "Slaptažodžiu apsaugotoms sritims reikia SQLite dokumento formato."
 
 msgid "This node is not password protected."
 msgstr "Šis užrašas neapsaugotas slaptažodžiu."
@@ -3531,7 +3540,7 @@ msgid "Inserting a Table inside a Rich Table Cell is not supported."
 msgstr "Lentelės negalima įterpti į raiškiosios lentelės langelį."
 
 msgid "Inserting a CodeBox inside a Rich Table Cell is not supported."
-msgstr ""
+msgstr "Kodo laukelio negalima įterpti į raiškiosios lentelės langelį."
 
 msgid ""
 "Inserting a Table of Contents inside a Rich Table Cell is not supported."
@@ -3628,7 +3637,7 @@ msgid "Line Style"
 msgstr "Linijos stilius"
 
 msgid "Choose Color"
-msgstr ""
+msgstr "Pasirinkti spalvą"
 
 msgid "Stroke Color"
 msgstr "Linijos spalva"
@@ -3658,10 +3667,10 @@ msgid "Insert Text"
 msgstr "Įterpti tekstą"
 
 msgid "Text:"
-msgstr ""
+msgstr "Tekstas:"
 
 msgid "Font:"
-msgstr ""
+msgstr "Šriftas:"
 
 msgid "Cut Strokes"
 msgstr "Iškirpti linijas"
@@ -3700,17 +3709,20 @@ msgid "To connect an agent, do this once:"
 msgstr "Kad prijungtumėte agentą, vieną kartą atlikite tai:"
 
 msgid "<b>Claude Code</b>, in a terminal:"
-msgstr ""
+msgstr "<b>Claude Code</b>, terminale:"
 
 msgid "<b>Codex CLI</b>, in a terminal:"
-msgstr ""
+msgstr "<b>Codex CLI</b>, terminale:"
 
 msgid "<b>Gemini CLI</b>, in ~/.gemini/settings.json under \"mcpServers\":"
 msgstr ""
+"<b>Gemini CLI</b>, faile ~/.gemini/settings.json, skiltyje \"mcpServers\":"
 
 msgid ""
 "<b>GitHub Copilot</b>, in ~/.copilot/mcp-config.json under \"mcpServers\":"
 msgstr ""
+"<b>GitHub Copilot</b>, faile ~/.copilot/mcp-config.json, skiltyje "
+"\"mcpServers\":"
 
 msgid ""
 "Deletions by an agent ask you first, and every change an agent makes can be "
@@ -3726,9 +3738,12 @@ msgid ""
 "The Text in this Table cannot be Formatted.\n"
 "To Format it, select \"Rich Table\" in \"Edit Table Properties\"."
 msgstr ""
+"Šios lentelės teksto negalima formatuoti.\n"
+"Norėdami jį formatuoti, pasirinkite „Raiškioji lentelė“ lange „Keisti "
+"lentelės savybes“."
 
 msgid "The Text in a CodeBox cannot be Formatted."
-msgstr ""
+msgstr "Kodo laukelio teksto negalima formatuoti."
 
 msgid "Node"
 msgstr "Užrašas"
@@ -3753,7 +3768,7 @@ msgid "%s actions"
 msgstr "Veiksmai: %s"
 
 msgid "Move to "
-msgstr ""
+msgstr "Perkelti į "
 
 msgid "Image"
 msgstr "Paveikslėlis"
@@ -3768,13 +3783,13 @@ msgid "Embedded File"
 msgstr "Įterptas failas"
 
 msgid "Terminal"
-msgstr ""
+msgstr "Terminalas"
 
 msgid "Link"
 msgstr "Nuoroda"
 
 msgid "Codebox"
-msgstr ""
+msgstr "Kodo laukelis"
 
 msgid "Table Cell"
 msgstr "Lentelės langelis"
@@ -3783,7 +3798,7 @@ msgid "Context Menu:"
 msgstr "Kontekstinis meniu:"
 
 msgid "Use Line Wrapping (CodeBoxes and Tables)"
-msgstr ""
+msgstr "Naudoti linijų perkėlimą (kodo laukeliai ir lentelės)"
 
 msgid "Lock Password Protected Areas After"
 msgstr "Užrakinti slaptažodžiu apsaugotas sritis po"
@@ -3795,7 +3810,7 @@ msgid "Ask Before AI Agents Delete"
 msgstr "Klausti prieš DI agentams trinant"
 
 msgid "Edit"
-msgstr ""
+msgstr "Keisti"
 
 msgid "Insert"
 msgstr "Įterpti"
@@ -3813,7 +3828,7 @@ msgid "Menu:"
 msgstr "Meniu:"
 
 msgid "end submenu"
-msgstr ""
+msgstr "submeniu pabaiga"
 
 msgid "New Submenu..."
 msgstr "Naujas submeniu..."
@@ -3837,6 +3852,9 @@ msgid ""
 "This area contains a shared node whose other instances are outside it.\n"
 "Move them in or out before protecting the area."
 msgstr ""
+"Šioje srityje yra bendrasis užrašas, kurio kiti egzemplioriai yra už jos "
+"ribų.\n"
+"Prieš apsaugodami sritį perkelkite juos į vidų arba į išorę."
 
 msgid "Failed to read the content of the area."
 msgstr "Nepavyko perskaityti srities turinio."
@@ -3857,10 +3875,10 @@ msgid "Failed to restore the content of the area."
 msgstr "Nepavyko atkurti srities turinio."
 
 msgid "Created:"
-msgstr ""
+msgstr "Sukurta:"
 
 msgid "Modified:"
-msgstr ""
+msgstr "Pakeista:"
 
 msgid "Pixels"
 msgstr "Pikseliai"
@@ -3887,19 +3905,19 @@ msgid "Rescan OCR"
 msgstr "Pakartoti OCR"
 
 msgid "Queue full, try later"
-msgstr ""
+msgstr "Eilė pilna, bandykite vėliau"
 
 msgid "Scanning..."
 msgstr "Skenuojama..."
 
 msgid "Follow Preferences"
-msgstr ""
+msgstr "Pagal nustatymus"
 
 msgid "Fit Content"
-msgstr ""
+msgstr "Pagal turinį"
 
 msgid "Fixed"
-msgstr ""
+msgstr "Fiksuotas"
 
 msgid "Color"
 msgstr "Spalva"
@@ -3924,6 +3942,7 @@ msgstr "Mažiausias aukštis"
 
 msgid "Rich Table (supports bold, italic, images, etc.)"
 msgstr ""
+"Raiškioji lentelė (palaiko pusjuodį šriftą, kursyvą, paveikslėlius ir kt.)"
 
 msgid "Border Width"
 msgstr "Rėmelio plotis"
@@ -4027,10 +4046,10 @@ msgid "OCR Scanned"
 msgstr "Nuskaityta OCR"
 
 msgid "Undo Multiple Actions"
-msgstr ""
+msgstr "Anuliuoti kelis veiksmus"
 
 msgid "Redo Multiple Actions"
-msgstr ""
+msgstr "Atstatyti kelis veiksmus"
 
 msgid "No actions to undo"
 msgstr "Nėra ko atšaukti"

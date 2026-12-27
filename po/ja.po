@@ -3192,10 +3192,12 @@ msgid "Are you sure to Reset to Default?"
 msgstr "既定値に初期化しますか？"
 
 msgid "A Fork of CherryTree"
-msgstr ""
+msgstr "CherryTree のフォーク"
 
 msgid "This format cannot store password protected areas. Unlock them first."
 msgstr ""
+"この形式では、パスワードで保護された領域を保存できません。先にロックを解除し"
+"てください。"
 
 #, c-format
 msgid "AI agent deletions allowed until %s"
@@ -3332,7 +3334,7 @@ msgid "Show Password"
 msgstr "パスワードを表示"
 
 msgid "Copied"
-msgstr ""
+msgstr "コピーしました"
 
 msgid "AI Agent"
 msgstr "AI エージェント"
@@ -3373,25 +3375,25 @@ msgid "Timeline"
 msgstr "タイムライン"
 
 msgid "Enable Node Size in Statusbar"
-msgstr ""
+msgstr "ステータスバーにノードのサイズを表示する"
 
 msgid "Enable Subnodes Count in Statusbar"
-msgstr ""
+msgstr "ステータスバーにサブノード数を表示する"
 
 msgid "Show Node Name Header"
-msgstr ""
+msgstr "ノード名のヘッダを表示する"
 
 msgid "Show Node Name in Header"
-msgstr ""
+msgstr "ヘッダにノード名を表示する"
 
 msgid "Auto-Size Last Visited Node Buttons to Fit Name"
-msgstr ""
+msgstr "最近表示したノードのボタンを名前に合わせて自動調整する"
 
 msgid "Last Visited Nodes as History (Allow Duplicates)"
-msgstr ""
+msgstr "最近表示したノードを履歴として表示する (重複を許可)"
 
 msgid "Header Bar Full Window Width"
-msgstr ""
+msgstr "ヘッダバーをウィンドウの幅いっぱいに表示する"
 
 msgid "Enable Timeline"
 msgstr "タイムラインを有効にする"
@@ -3403,6 +3405,8 @@ msgid ""
 "Entries are kept for this many days that CherryTree is actually used, not "
 "calendar days. 0 = unlimited."
 msgstr ""
+"項目は、暦の日数ではなく、CherryTree を実際に使った日数だけ保存されます。0 = "
+"無制限。"
 
 msgid "Retention"
 msgstr "保存期間"
@@ -3420,7 +3424,7 @@ msgid "Highlight Color"
 msgstr "強調表示の色"
 
 msgid "Color of the area highlighted while a timeline entry is replayed."
-msgstr ""
+msgstr "タイムラインの項目の再生中に強調表示される領域の色です。"
 
 msgid "Replay"
 msgstr "再生"
@@ -3476,19 +3480,24 @@ msgid "Node '%s' not found"
 msgstr "ノード '%s' が見つかりません"
 
 msgid "This format cannot store password protected areas."
-msgstr ""
+msgstr "この形式では、パスワードで保護された領域を保存できません。"
 
 msgid "Unlock these areas first, or save as a SQLite document:"
 msgstr ""
+"先にこれらの領域のロックを解除するか、SQLite ドキュメントとして保存してくださ"
+"い:"
 
 msgid "Save the Protected Content Unencrypted?"
-msgstr ""
+msgstr "保護された内容を暗号化せずに保存しますか?"
 
 msgid ""
 "This format cannot store password protected areas. The content of every "
 "protected area will be written to the new document unencrypted, and the "
 "protection will not carry over."
 msgstr ""
+"この形式では、パスワードで保護された領域を保存できません。保護されたすべての"
+"領域の内容は暗号化されずに新しいドキュメントに書き込まれ、保護は引き継がれま"
+"せん。"
 
 msgid "This node is already password protected."
 msgstr "このノードはすでにパスワードで保護されています。"
@@ -3497,7 +3506,7 @@ msgid "This node is already inside a password protected area."
 msgstr "このノードはすでにパスワードで保護された領域の中にあります。"
 
 msgid "Password protected areas require the SQLite document format."
-msgstr ""
+msgstr "パスワードで保護された領域には SQLite ドキュメント形式が必要です。"
 
 msgid "This node is not password protected."
 msgstr "このノードはパスワードで保護されていません。"
@@ -3526,7 +3535,7 @@ msgid "Inserting a Table inside a Rich Table Cell is not supported."
 msgstr "書式付きの表のセルに表を挿入することはできません。"
 
 msgid "Inserting a CodeBox inside a Rich Table Cell is not supported."
-msgstr ""
+msgstr "書式付きの表のセルにコード ボックスを挿入することはできません。"
 
 msgid ""
 "Inserting a Table of Contents inside a Rich Table Cell is not supported."
@@ -3623,7 +3632,7 @@ msgid "Line Style"
 msgstr "線の種類"
 
 msgid "Choose Color"
-msgstr ""
+msgstr "色の選択"
 
 msgid "Stroke Color"
 msgstr "線の色"
@@ -3653,10 +3662,10 @@ msgid "Insert Text"
 msgstr "テキストを挿入"
 
 msgid "Text:"
-msgstr ""
+msgstr "テキスト:"
 
 msgid "Font:"
-msgstr ""
+msgstr "フォント:"
 
 msgid "Cut Strokes"
 msgstr "線を切り取り"
@@ -3697,17 +3706,18 @@ msgid "To connect an agent, do this once:"
 msgstr "エージェントを接続するには、次の操作を一度だけ行ってください:"
 
 msgid "<b>Claude Code</b>, in a terminal:"
-msgstr ""
+msgstr "<b>Claude Code</b> (ターミナルで):"
 
 msgid "<b>Codex CLI</b>, in a terminal:"
-msgstr ""
+msgstr "<b>Codex CLI</b> (ターミナルで):"
 
 msgid "<b>Gemini CLI</b>, in ~/.gemini/settings.json under \"mcpServers\":"
-msgstr ""
+msgstr "<b>Gemini CLI</b> (~/.gemini/settings.json の \"mcpServers\" の下):"
 
 msgid ""
 "<b>GitHub Copilot</b>, in ~/.copilot/mcp-config.json under \"mcpServers\":"
 msgstr ""
+"<b>GitHub Copilot</b> (~/.copilot/mcp-config.json の \"mcpServers\" の下):"
 
 msgid ""
 "Deletions by an agent ask you first, and every change an agent makes can be "
@@ -3723,9 +3733,12 @@ msgid ""
 "The Text in this Table cannot be Formatted.\n"
 "To Format it, select \"Rich Table\" in \"Edit Table Properties\"."
 msgstr ""
+"この表のテキストには書式を設定できません。\n"
+"書式を設定するには、「表のプロパティを編集」で「書式付きの表」を選択してくだ"
+"さい。"
 
 msgid "The Text in a CodeBox cannot be Formatted."
-msgstr ""
+msgstr "コード ボックスのテキストには書式を設定できません。"
 
 msgid "Node"
 msgstr "ノード"
@@ -3750,7 +3763,7 @@ msgid "%s actions"
 msgstr "%s 件の操作"
 
 msgid "Move to "
-msgstr ""
+msgstr "移動先: "
 
 msgid "Image"
 msgstr "画像"
@@ -3765,13 +3778,13 @@ msgid "Embedded File"
 msgstr "埋め込みファイル"
 
 msgid "Terminal"
-msgstr ""
+msgstr "ターミナル"
 
 msgid "Link"
 msgstr "リンク"
 
 msgid "Codebox"
-msgstr ""
+msgstr "コード ボックス"
 
 msgid "Table Cell"
 msgstr "表のセル"
@@ -3780,7 +3793,7 @@ msgid "Context Menu:"
 msgstr "コンテキストメニュー:"
 
 msgid "Use Line Wrapping (CodeBoxes and Tables)"
-msgstr ""
+msgstr "行の折り返しを有効にする (コード ボックスと表)"
 
 msgid "Lock Password Protected Areas After"
 msgstr "保護された領域をロックするまでの時間"
@@ -3792,7 +3805,7 @@ msgid "Ask Before AI Agents Delete"
 msgstr "AI エージェントが削除する前に確認"
 
 msgid "Edit"
-msgstr ""
+msgstr "編集"
 
 msgid "Insert"
 msgstr "挿入"
@@ -3810,7 +3823,7 @@ msgid "Menu:"
 msgstr "メニュー:"
 
 msgid "end submenu"
-msgstr ""
+msgstr "サブメニューの終わり"
 
 msgid "New Submenu..."
 msgstr "新しいサブメニュー..."
@@ -3834,6 +3847,8 @@ msgid ""
 "This area contains a shared node whose other instances are outside it.\n"
 "Move them in or out before protecting the area."
 msgstr ""
+"この領域には、領域の外にも存在する共有ノードが含まれています。\n"
+"領域を保護する前に、それらを領域の中か外に移動してください。"
 
 msgid "Failed to read the content of the area."
 msgstr "領域の内容を読み取れませんでした。"
@@ -3854,10 +3869,10 @@ msgid "Failed to restore the content of the area."
 msgstr "領域の内容を復元できませんでした。"
 
 msgid "Created:"
-msgstr ""
+msgstr "作成:"
 
 msgid "Modified:"
-msgstr ""
+msgstr "更新:"
 
 msgid "Pixels"
 msgstr "ピクセル"
@@ -3884,19 +3899,19 @@ msgid "Rescan OCR"
 msgstr "OCR をやり直す"
 
 msgid "Queue full, try later"
-msgstr ""
+msgstr "キューがいっぱいです。後でもう一度お試しください"
 
 msgid "Scanning..."
 msgstr "読み取り中..."
 
 msgid "Follow Preferences"
-msgstr ""
+msgstr "設定に従う"
 
 msgid "Fit Content"
-msgstr ""
+msgstr "内容に合わせる"
 
 msgid "Fixed"
-msgstr ""
+msgstr "固定"
 
 msgid "Color"
 msgstr "色"
@@ -3920,7 +3935,7 @@ msgid "Min Height"
 msgstr "最小の高さ"
 
 msgid "Rich Table (supports bold, italic, images, etc.)"
-msgstr ""
+msgstr "書式付きの表 (太字、斜体、画像などに対応)"
 
 msgid "Border Width"
 msgstr "罫線の幅"
@@ -4024,10 +4039,10 @@ msgid "OCR Scanned"
 msgstr "OCR 済み"
 
 msgid "Undo Multiple Actions"
-msgstr ""
+msgstr "複数の操作を元に戻す"
 
 msgid "Redo Multiple Actions"
-msgstr ""
+msgstr "複数の操作をやり直す"
 
 msgid "No actions to undo"
 msgstr "元に戻す操作はありません"

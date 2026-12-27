@@ -3231,10 +3231,12 @@ msgid "Are you sure to Reset to Default?"
 msgstr "Είσαι σίγουρος/η για την επαναφορά των προεπιλογών;"
 
 msgid "A Fork of CherryTree"
-msgstr ""
+msgstr "Παρακλάδι του CherryTree"
 
 msgid "This format cannot store password protected areas. Unlock them first."
 msgstr ""
+"Αυτή η μορφή δεν μπορεί να αποθηκεύσει περιοχές που προστατεύονται με "
+"κωδικό. Ξεκλειδώστε τις πρώτα."
 
 #, c-format
 msgid "AI agent deletions allowed until %s"
@@ -3372,7 +3374,7 @@ msgid "Show Password"
 msgstr "Εμφάνιση κωδικού"
 
 msgid "Copied"
-msgstr ""
+msgstr "Αντιγράφηκε"
 
 msgid "AI Agent"
 msgstr "Πράκτορας ΤΝ"
@@ -3414,25 +3416,25 @@ msgid "Timeline"
 msgstr "Χρονολόγιο"
 
 msgid "Enable Node Size in Statusbar"
-msgstr ""
+msgstr "Ενεργοποίηση μεγέθους κόμβου στη γραμμή κατάστασης"
 
 msgid "Enable Subnodes Count in Statusbar"
-msgstr ""
+msgstr "Ενεργοποίηση πλήθους υποκόμβων στη γραμμή κατάστασης"
 
 msgid "Show Node Name Header"
-msgstr ""
+msgstr "Εμφάνιση επικεφαλίδας ονόματος κόμβου"
 
 msgid "Show Node Name in Header"
-msgstr ""
+msgstr "Εμφάνιση ονόματος κόμβου στην επικεφαλίδα"
 
 msgid "Auto-Size Last Visited Node Buttons to Fit Name"
-msgstr ""
+msgstr "Αυτόματο μέγεθος κουμπιών πρόσφατων κόμβων ανάλογα με το όνομα"
 
 msgid "Last Visited Nodes as History (Allow Duplicates)"
-msgstr ""
+msgstr "Πρόσφατοι κόμβοι ως ιστορικό (με επαναλήψεις)"
 
 msgid "Header Bar Full Window Width"
-msgstr ""
+msgstr "Επικεφαλίδα σε όλο το πλάτος του παραθύρου"
 
 msgid "Enable Timeline"
 msgstr "Ενεργοποίηση χρονολογίου"
@@ -3444,6 +3446,8 @@ msgid ""
 "Entries are kept for this many days that CherryTree is actually used, not "
 "calendar days. 0 = unlimited."
 msgstr ""
+"Οι εγγραφές διατηρούνται για τόσες ημέρες κατά τις οποίες χρησιμοποιείται "
+"πραγματικά το CherryTree, όχι ημερολογιακές ημέρες. 0 = χωρίς όριο."
 
 msgid "Retention"
 msgstr "Διατήρηση"
@@ -3463,6 +3467,8 @@ msgstr "Χρώμα επισήμανσης"
 
 msgid "Color of the area highlighted while a timeline entry is replayed."
 msgstr ""
+"Χρώμα της περιοχής που επισημαίνεται κατά την αναπαραγωγή μιας καταχώρισης "
+"του χρονολογίου."
 
 msgid "Replay"
 msgstr "Αναπαραγωγή"
@@ -3520,18 +3526,22 @@ msgstr "Ο κόμβος '%s' δεν βρέθηκε"
 
 msgid "This format cannot store password protected areas."
 msgstr ""
+"Αυτή η μορφή δεν μπορεί να αποθηκεύσει περιοχές που προστατεύονται με κωδικό."
 
 msgid "Unlock these areas first, or save as a SQLite document:"
-msgstr ""
+msgstr "Ξεκλειδώστε πρώτα αυτές τις περιοχές ή αποθηκεύστε ως έγγραφο SQLite:"
 
 msgid "Save the Protected Content Unencrypted?"
-msgstr ""
+msgstr "Αποθήκευση του προστατευμένου περιεχομένου χωρίς κρυπτογράφηση;"
 
 msgid ""
 "This format cannot store password protected areas. The content of every "
 "protected area will be written to the new document unencrypted, and the "
 "protection will not carry over."
 msgstr ""
+"Αυτή η μορφή δεν μπορεί να αποθηκεύσει περιοχές που προστατεύονται με "
+"κωδικό. Το περιεχόμενο κάθε προστατευμένης περιοχής θα γραφτεί στο νέο "
+"έγγραφο χωρίς κρυπτογράφηση και η προστασία δεν θα μεταφερθεί."
 
 msgid "This node is already password protected."
 msgstr "Αυτός ο κόμβος προστατεύεται ήδη με κωδικό."
@@ -3541,6 +3551,7 @@ msgstr "Αυτός ο κόμβος βρίσκεται ήδη σε περιοχή
 
 msgid "Password protected areas require the SQLite document format."
 msgstr ""
+"Οι περιοχές που προστατεύονται με κωδικό απαιτούν τη μορφή εγγράφου SQLite."
 
 msgid "This node is not password protected."
 msgstr "Αυτός ο κόμβος δεν προστατεύεται με κωδικό."
@@ -3570,6 +3581,7 @@ msgstr "Δεν υποστηρίζεται η εισαγωγή πίνακα σε 
 
 msgid "Inserting a CodeBox inside a Rich Table Cell is not supported."
 msgstr ""
+"Δεν υποστηρίζεται η εισαγωγή πλαισίου κώδικα σε κελί μορφοποιημένου πίνακα."
 
 msgid ""
 "Inserting a Table of Contents inside a Rich Table Cell is not supported."
@@ -3668,7 +3680,7 @@ msgid "Line Style"
 msgstr "Στυλ γραμμής"
 
 msgid "Choose Color"
-msgstr ""
+msgstr "Επιλογή χρώματος"
 
 msgid "Stroke Color"
 msgstr "Χρώμα γραμμής"
@@ -3698,10 +3710,10 @@ msgid "Insert Text"
 msgstr "Εισαγωγή κειμένου"
 
 msgid "Text:"
-msgstr ""
+msgstr "Κείμενο:"
 
 msgid "Font:"
-msgstr ""
+msgstr "Γραμματοσειρά:"
 
 msgid "Cut Strokes"
 msgstr "Αποκοπή γραμμών"
@@ -3741,17 +3753,20 @@ msgid "To connect an agent, do this once:"
 msgstr "Για να συνδέσετε έναν πράκτορα, κάντε αυτό μία φορά:"
 
 msgid "<b>Claude Code</b>, in a terminal:"
-msgstr ""
+msgstr "<b>Claude Code</b>, σε τερματικό:"
 
 msgid "<b>Codex CLI</b>, in a terminal:"
-msgstr ""
+msgstr "<b>Codex CLI</b>, σε τερματικό:"
 
 msgid "<b>Gemini CLI</b>, in ~/.gemini/settings.json under \"mcpServers\":"
 msgstr ""
+"<b>Gemini CLI</b>, στο ~/.gemini/settings.json κάτω από το \"mcpServers\":"
 
 msgid ""
 "<b>GitHub Copilot</b>, in ~/.copilot/mcp-config.json under \"mcpServers\":"
 msgstr ""
+"<b>GitHub Copilot</b>, στο ~/.copilot/mcp-config.json κάτω από το "
+"\"mcpServers\":"
 
 msgid ""
 "Deletions by an agent ask you first, and every change an agent makes can be "
@@ -3767,9 +3782,12 @@ msgid ""
 "The Text in this Table cannot be Formatted.\n"
 "To Format it, select \"Rich Table\" in \"Edit Table Properties\"."
 msgstr ""
+"Το κείμενο σε αυτόν τον πίνακα δεν μπορεί να μορφοποιηθεί.\n"
+"Για να το μορφοποιήσετε, επιλέξτε \"Μορφοποιημένος πίνακας\" στο "
+"\"Επεξεργασία ιδιοτήτων πίνακα\"."
 
 msgid "The Text in a CodeBox cannot be Formatted."
-msgstr ""
+msgstr "Το κείμενο σε πλαίσιο κώδικα δεν μπορεί να μορφοποιηθεί."
 
 msgid "Node"
 msgstr "Κόμβος"
@@ -3794,7 +3812,7 @@ msgid "%s actions"
 msgstr "%s ενέργειες"
 
 msgid "Move to "
-msgstr ""
+msgstr "Μετακίνηση σε "
 
 msgid "Image"
 msgstr "Εικόνα"
@@ -3809,13 +3827,13 @@ msgid "Embedded File"
 msgstr "Ενσωματωμένο αρχείο"
 
 msgid "Terminal"
-msgstr ""
+msgstr "Τερματικό"
 
 msgid "Link"
 msgstr "Σύνδεσμος"
 
 msgid "Codebox"
-msgstr ""
+msgstr "Πλαίσιο κώδικα"
 
 msgid "Table Cell"
 msgstr "Κελί πίνακα"
@@ -3824,7 +3842,7 @@ msgid "Context Menu:"
 msgstr "Μενού περιβάλλοντος:"
 
 msgid "Use Line Wrapping (CodeBoxes and Tables)"
-msgstr ""
+msgstr "Χρήση αναδίπλωσης γραμμής (πλαίσια κώδικα και πίνακες)"
 
 msgid "Lock Password Protected Areas After"
 msgstr "Κλείδωμα περιοχών μετά από"
@@ -3836,7 +3854,7 @@ msgid "Ask Before AI Agents Delete"
 msgstr "Ερώτηση πριν διαγράψουν πράκτορες ΤΝ"
 
 msgid "Edit"
-msgstr ""
+msgstr "Επεξεργασία"
 
 msgid "Insert"
 msgstr "Εισαγωγή"
@@ -3854,7 +3872,7 @@ msgid "Menu:"
 msgstr "Μενού:"
 
 msgid "end submenu"
-msgstr ""
+msgstr "τέλος υπομενού"
 
 msgid "New Submenu..."
 msgstr "Νέο υπομενού..."
@@ -3878,6 +3896,9 @@ msgid ""
 "This area contains a shared node whose other instances are outside it.\n"
 "Move them in or out before protecting the area."
 msgstr ""
+"Αυτή η περιοχή περιέχει έναν κοινό κόμβο, του οποίου άλλα αντίγραφα "
+"βρίσκονται εκτός αυτής.\n"
+"Μετακινήστε τα μέσα ή έξω πριν προστατεύσετε την περιοχή."
 
 msgid "Failed to read the content of the area."
 msgstr "Δεν ήταν δυνατή η ανάγνωση του περιεχομένου της περιοχής."
@@ -3898,10 +3919,10 @@ msgid "Failed to restore the content of the area."
 msgstr "Δεν ήταν δυνατή η επαναφορά του περιεχομένου της περιοχής."
 
 msgid "Created:"
-msgstr ""
+msgstr "Δημιουργήθηκε:"
 
 msgid "Modified:"
-msgstr ""
+msgstr "Τροποποιήθηκε:"
 
 msgid "Pixels"
 msgstr "Εικονοστοιχεία"
@@ -3928,19 +3949,19 @@ msgid "Rescan OCR"
 msgstr "Επανάληψη OCR"
 
 msgid "Queue full, try later"
-msgstr ""
+msgstr "Η ουρά είναι πλήρης, δοκιμάστε αργότερα"
 
 msgid "Scanning..."
 msgstr "Σάρωση..."
 
 msgid "Follow Preferences"
-msgstr ""
+msgstr "Σύμφωνα με τις ιδιότητες"
 
 msgid "Fit Content"
-msgstr ""
+msgstr "Προσαρμογή στο περιεχόμενο"
 
 msgid "Fixed"
-msgstr ""
+msgstr "Σταθερό"
 
 msgid "Color"
 msgstr "Χρώμα"
@@ -3964,7 +3985,7 @@ msgid "Min Height"
 msgstr "Ελάχιστο ύψος"
 
 msgid "Rich Table (supports bold, italic, images, etc.)"
-msgstr ""
+msgstr "Μορφοποιημένος πίνακας (υποστηρίζει έντονα, πλάγια, εικόνες κ.λπ.)"
 
 msgid "Border Width"
 msgstr "Πάχος περιγράμματος"
@@ -4068,10 +4089,10 @@ msgid "OCR Scanned"
 msgstr "Διαβάστηκαν με OCR"
 
 msgid "Undo Multiple Actions"
-msgstr ""
+msgstr "Αναίρεση πολλών ενεργειών"
 
 msgid "Redo Multiple Actions"
-msgstr ""
+msgstr "Επαναφορά πολλών ενεργειών"
 
 msgid "No actions to undo"
 msgstr "Δεν υπάρχουν ενέργειες για αναίρεση"

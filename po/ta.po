@@ -3198,10 +3198,12 @@ msgid "Are you sure to Reset to Default?"
 msgstr "இயல்புநிலைக்கு மீட்டமைக்க உறுதியாக உள்ளீர்களா?"
 
 msgid "A Fork of CherryTree"
-msgstr ""
+msgstr "CherryTree-இன் ஒரு கிளைப் பதிப்பு"
 
 msgid "This format cannot store password protected areas. Unlock them first."
 msgstr ""
+"இந்த வடிவத்தில் கடவுச்சொல்லால் பாதுகாக்கப்பட்ட பகுதிகளைச் சேமிக்க முடியாது. முதலில் "
+"அவற்றின் பூட்டைத் திறக்கவும்."
 
 #, c-format
 msgid "AI agent deletions allowed until %s"
@@ -3337,7 +3339,7 @@ msgid "Show Password"
 msgstr "கடவுச்சொல்லைக் காட்டு"
 
 msgid "Copied"
-msgstr ""
+msgstr "நகலெடுக்கப்பட்டது"
 
 msgid "AI Agent"
 msgstr "AI முகவர்"
@@ -3378,25 +3380,25 @@ msgid "Timeline"
 msgstr "காலவரிசை"
 
 msgid "Enable Node Size in Statusbar"
-msgstr ""
+msgstr "நிலைப்பட்டியில் முனையின் அளவைக் காட்டவும்"
 
 msgid "Enable Subnodes Count in Statusbar"
-msgstr ""
+msgstr "நிலைப்பட்டியில் துணை முனைகளின் எண்ணிக்கையைக் காட்டவும்"
 
 msgid "Show Node Name Header"
-msgstr ""
+msgstr "முனை பெயர் தலைப்பைக் காட்டு"
 
 msgid "Show Node Name in Header"
-msgstr ""
+msgstr "தலைப்பில் முனையின் பெயரைக் காட்டு"
 
 msgid "Auto-Size Last Visited Node Buttons to Fit Name"
-msgstr ""
+msgstr "கடைசியாகப் பார்த்த முனைகளின் பொத்தான்களைப் பெயருக்கு ஏற்ப அமை"
 
 msgid "Last Visited Nodes as History (Allow Duplicates)"
-msgstr ""
+msgstr "கடைசியாகப் பார்த்த முனைகள் வரலாறாக (மீண்டும் வர அனுமதி)"
 
 msgid "Header Bar Full Window Width"
-msgstr ""
+msgstr "தலைப்புப் பட்டி சாளரத்தின் முழு அகலத்தில்"
 
 msgid "Enable Timeline"
 msgstr "காலவரிசையை இயக்கு"
@@ -3408,6 +3410,8 @@ msgid ""
 "Entries are kept for this many days that CherryTree is actually used, not "
 "calendar days. 0 = unlimited."
 msgstr ""
+"CherryTree உண்மையில் பயன்படுத்தப்படும் இத்தனை நாட்களுக்குப் பதிவுகள் வைக்கப்படும், "
+"நாட்காட்டி நாட்களுக்கு அல்ல. 0 = வரம்பற்றது."
 
 msgid "Retention"
 msgstr "வைத்திருத்தல்"
@@ -3426,7 +3430,7 @@ msgid "Highlight Color"
 msgstr "முன்னிலைப்படுத்தும் நிறம்"
 
 msgid "Color of the area highlighted while a timeline entry is replayed."
-msgstr ""
+msgstr "காலவரிசைப் பதிவை மீண்டும் இயக்கும்போது முன்னிலைப்படுத்தப்படும் பகுதியின் நிறம்."
 
 msgid "Replay"
 msgstr "மறு இயக்கம்"
@@ -3482,19 +3486,22 @@ msgid "Node '%s' not found"
 msgstr "'%s' முனை கிடைக்கவில்லை"
 
 msgid "This format cannot store password protected areas."
-msgstr ""
+msgstr "இந்த வடிவத்தில் கடவுச்சொல்லால் பாதுகாக்கப்பட்ட பகுதிகளைச் சேமிக்க முடியாது."
 
 msgid "Unlock these areas first, or save as a SQLite document:"
-msgstr ""
+msgstr "முதலில் இந்தப் பகுதிகளின் பூட்டைத் திறக்கவும், அல்லது SQLite ஆவணமாகச் சேமிக்கவும்:"
 
 msgid "Save the Protected Content Unencrypted?"
-msgstr ""
+msgstr "பாதுகாக்கப்பட்ட உள்ளடக்கத்தை மறைகுறியாக்கம் இல்லாமல் சேமிக்கவா?"
 
 msgid ""
 "This format cannot store password protected areas. The content of every "
 "protected area will be written to the new document unencrypted, and the "
 "protection will not carry over."
 msgstr ""
+"இந்த வடிவத்தில் கடவுச்சொல்லால் பாதுகாக்கப்பட்ட பகுதிகளைச் சேமிக்க முடியாது. "
+"பாதுகாக்கப்பட்ட ஒவ்வொரு பகுதியின் உள்ளடக்கமும் புதிய ஆவணத்தில் மறைகுறியாக்கம் இல்லாமல் "
+"எழுதப்படும், பாதுகாப்பும் தொடராது."
 
 msgid "This node is already password protected."
 msgstr "இந்த முனை ஏற்கனவே கடவுச்சொல்லால் பாதுகாக்கப்பட்டுள்ளது."
@@ -3503,7 +3510,7 @@ msgid "This node is already inside a password protected area."
 msgstr "இந்த முனை ஏற்கனவே கடவுச்சொல்லால் பாதுகாக்கப்பட்ட பகுதிக்குள் உள்ளது."
 
 msgid "Password protected areas require the SQLite document format."
-msgstr ""
+msgstr "கடவுச்சொல்லால் பாதுகாக்கப்பட்ட பகுதிகளுக்கு SQLite ஆவண வடிவம் தேவை."
 
 msgid "This node is not password protected."
 msgstr "இந்த முனை கடவுச்சொல்லால் பாதுகாக்கப்படவில்லை."
@@ -3531,7 +3538,7 @@ msgid "Inserting a Table inside a Rich Table Cell is not supported."
 msgstr "வடிவமைத்த அட்டவணையின் கலத்தில் அட்டவணையைச் செருக முடியாது."
 
 msgid "Inserting a CodeBox inside a Rich Table Cell is not supported."
-msgstr ""
+msgstr "வடிவமைத்த அட்டவணையின் கலத்தில் குறியீட்டுப்பெட்டியைச் செருக முடியாது."
 
 msgid ""
 "Inserting a Table of Contents inside a Rich Table Cell is not supported."
@@ -3628,7 +3635,7 @@ msgid "Line Style"
 msgstr "கோட்டின் பாணி"
 
 msgid "Choose Color"
-msgstr ""
+msgstr "நிறத்தைத் தேர்ந்தெடு"
 
 msgid "Stroke Color"
 msgstr "கோட்டின் நிறம்"
@@ -3658,10 +3665,10 @@ msgid "Insert Text"
 msgstr "உரையைச் செருகு"
 
 msgid "Text:"
-msgstr ""
+msgstr "உரை:"
 
 msgid "Font:"
-msgstr ""
+msgstr "எழுத்துரு:"
 
 msgid "Cut Strokes"
 msgstr "கோடுகளை வெட்டு"
@@ -3700,17 +3707,18 @@ msgid "To connect an agent, do this once:"
 msgstr "ஒரு முகவரை இணைக்க, இதை ஒரு முறை செய்யவும்:"
 
 msgid "<b>Claude Code</b>, in a terminal:"
-msgstr ""
+msgstr "<b>Claude Code</b>, முனையத்தில்:"
 
 msgid "<b>Codex CLI</b>, in a terminal:"
-msgstr ""
+msgstr "<b>Codex CLI</b>, முனையத்தில்:"
 
 msgid "<b>Gemini CLI</b>, in ~/.gemini/settings.json under \"mcpServers\":"
-msgstr ""
+msgstr "<b>Gemini CLI</b>, ~/.gemini/settings.json இல் \"mcpServers\" கீழ்:"
 
 msgid ""
 "<b>GitHub Copilot</b>, in ~/.copilot/mcp-config.json under \"mcpServers\":"
 msgstr ""
+"<b>GitHub Copilot</b>, ~/.copilot/mcp-config.json இல் \"mcpServers\" கீழ்:"
 
 msgid ""
 "Deletions by an agent ask you first, and every change an agent makes can be "
@@ -3726,9 +3734,12 @@ msgid ""
 "The Text in this Table cannot be Formatted.\n"
 "To Format it, select \"Rich Table\" in \"Edit Table Properties\"."
 msgstr ""
+"இந்த அட்டவணையின் உரையை வடிவமைக்க முடியாது.\n"
+"அதை வடிவமைக்க, \"அட்டவணை பண்புகளைத் திருத்தவும்\" என்பதில் \"வடிவமைத்த அட்டவணை\" "
+"என்பதைத் தேர்ந்தெடுக்கவும்."
 
 msgid "The Text in a CodeBox cannot be Formatted."
-msgstr ""
+msgstr "குறியீட்டுப்பெட்டியின் உரையை வடிவமைக்க முடியாது."
 
 msgid "Node"
 msgstr "முனை"
@@ -3753,7 +3764,7 @@ msgid "%s actions"
 msgstr "%s செயல்கள்"
 
 msgid "Move to "
-msgstr ""
+msgstr "இங்கு நகர்த்து: "
 
 msgid "Image"
 msgstr "படம்"
@@ -3768,13 +3779,13 @@ msgid "Embedded File"
 msgstr "உட்பொதித்த கோப்பு"
 
 msgid "Terminal"
-msgstr ""
+msgstr "முனையம்"
 
 msgid "Link"
 msgstr "இணைப்பு"
 
 msgid "Codebox"
-msgstr ""
+msgstr "குறியீட்டுப்பெட்டி"
 
 msgid "Table Cell"
 msgstr "அட்டவணைக் கலம்"
@@ -3783,7 +3794,7 @@ msgid "Context Menu:"
 msgstr "சூழல் பட்டி:"
 
 msgid "Use Line Wrapping (CodeBoxes and Tables)"
-msgstr ""
+msgstr "வரி மடிப்பு வசதியைப் பயன்படுத்தவும் (குறியீட்டுப்பெட்டிகள் மற்றும் அட்டவணைகள்)"
 
 msgid "Lock Password Protected Areas After"
 msgstr "பகுதிகளைப் பூட்டு:"
@@ -3795,7 +3806,7 @@ msgid "Ask Before AI Agents Delete"
 msgstr "AI முகவர்கள் நீக்கும் முன் கேள்"
 
 msgid "Edit"
-msgstr ""
+msgstr "தொகு"
 
 msgid "Insert"
 msgstr "செருகவும்"
@@ -3813,7 +3824,7 @@ msgid "Menu:"
 msgstr "பட்டி:"
 
 msgid "end submenu"
-msgstr ""
+msgstr "துணைப்பட்டியின் முடிவு"
 
 msgid "New Submenu..."
 msgstr "புதிய துணைப்பட்டி..."
@@ -3837,6 +3848,8 @@ msgid ""
 "This area contains a shared node whose other instances are outside it.\n"
 "Move them in or out before protecting the area."
 msgstr ""
+"இந்தப் பகுதியில் உள்ள பகிரப்பட்ட முனையின் மற்ற பிரதிகள் இதற்கு வெளியே உள்ளன.\n"
+"பகுதியைப் பாதுகாக்கும் முன் அவற்றை உள்ளே அல்லது வெளியே நகர்த்தவும்."
 
 msgid "Failed to read the content of the area."
 msgstr "பகுதியின் உள்ளடக்கத்தைப் படிக்க முடியவில்லை."
@@ -3857,10 +3870,10 @@ msgid "Failed to restore the content of the area."
 msgstr "பகுதியின் உள்ளடக்கத்தை மீட்டெடுக்க முடியவில்லை."
 
 msgid "Created:"
-msgstr ""
+msgstr "உருவாக்கப்பட்டது:"
 
 msgid "Modified:"
-msgstr ""
+msgstr "மாற்றப்பட்டது:"
 
 msgid "Pixels"
 msgstr "படப்புள்ளிகள்"
@@ -3887,19 +3900,19 @@ msgid "Rescan OCR"
 msgstr "OCR ஐ மீண்டும் செய்"
 
 msgid "Queue full, try later"
-msgstr ""
+msgstr "வரிசை நிரம்பியுள்ளது, பிறகு முயற்சிக்கவும்"
 
 msgid "Scanning..."
 msgstr "வருடப்படுகிறது..."
 
 msgid "Follow Preferences"
-msgstr ""
+msgstr "விருப்பத்தேர்வுகளின்படி"
 
 msgid "Fit Content"
-msgstr ""
+msgstr "உள்ளடக்கத்திற்கு ஏற்ப"
 
 msgid "Fixed"
-msgstr ""
+msgstr "நிலையானது"
 
 msgid "Color"
 msgstr "நிறம்"
@@ -3923,7 +3936,7 @@ msgid "Min Height"
 msgstr "குறைந்தபட்ச உயரம்"
 
 msgid "Rich Table (supports bold, italic, images, etc.)"
-msgstr ""
+msgstr "வடிவமைத்த அட்டவணை (தடிமன், சாய்வு, படங்கள் போன்றவை)"
 
 msgid "Border Width"
 msgstr "கரையின் அகலம்"
@@ -4027,10 +4040,10 @@ msgid "OCR Scanned"
 msgstr "OCR ஆல் படிக்கப்பட்டவை"
 
 msgid "Undo Multiple Actions"
-msgstr ""
+msgstr "பல செயல்களைச் செயல்தவிர்"
 
 msgid "Redo Multiple Actions"
-msgstr ""
+msgstr "பல செயல்களை மீண்டும் செய்"
 
 msgid "No actions to undo"
 msgstr "செயல்தவிர்க்க எதுவும் இல்லை"

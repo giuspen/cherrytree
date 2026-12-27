@@ -3192,10 +3192,12 @@ msgid "Are you sure to Reset to Default?"
 msgstr "Վերականգնե՞լ սկզբնադիր տարբերակը։"
 
 msgid "A Fork of CherryTree"
-msgstr ""
+msgstr "CherryTree-ի ճյուղավորված տարբերակ"
 
 msgid "This format cannot store password protected areas. Unlock them first."
 msgstr ""
+"Այս ձևաչափը չի կարող պահել գաղտնաբառով պաշտպանված տիրույթներ։ Նախ ապակողպեք "
+"դրանք։"
 
 #, c-format
 msgid "AI agent deletions allowed until %s"
@@ -3331,7 +3333,7 @@ msgid "Show Password"
 msgstr "Ցուցադրել գաղտնաբառը"
 
 msgid "Copied"
-msgstr ""
+msgstr "Պատճենվեց"
 
 msgid "AI Agent"
 msgstr "ԱԲ գործակալ"
@@ -3373,25 +3375,25 @@ msgid "Timeline"
 msgstr "Պատմություն"
 
 msgid "Enable Node Size in Statusbar"
-msgstr ""
+msgstr "Ցույց տալ ճյուղի չափը վիճակագոտում"
 
 msgid "Enable Subnodes Count in Statusbar"
-msgstr ""
+msgstr "Ցույց տալ ենթաճյուղերի քանակը վիճակագոտում"
 
 msgid "Show Node Name Header"
-msgstr ""
+msgstr "Ցուցադրել ճյուղի վերնագիրը"
 
 msgid "Show Node Name in Header"
-msgstr ""
+msgstr "Ցուցադրել ճյուղի անունը վերնագրում"
 
 msgid "Auto-Size Last Visited Node Buttons to Fit Name"
-msgstr ""
+msgstr "Վերջին ճյուղերի կոճակների չափը հարմարեցնել անվանը"
 
 msgid "Last Visited Nodes as History (Allow Duplicates)"
-msgstr ""
+msgstr "Վերջին ճյուղերը որպես պատմություն (թույլատրել կրկնություններ)"
 
 msgid "Header Bar Full Window Width"
-msgstr ""
+msgstr "Վերնագրի գոտին պատուհանի ամբողջ լայնությամբ"
 
 msgid "Enable Timeline"
 msgstr "Միացնել պատմությունը"
@@ -3403,6 +3405,8 @@ msgid ""
 "Entries are kept for this many days that CherryTree is actually used, not "
 "calendar days. 0 = unlimited."
 msgstr ""
+"Գրառումները պահվում են այնքան օր, որքան CherryTree-ն իրականում օգտագործվում "
+"է, ոչ թե օրացուցային օրեր։ 0 = առանց սահմանափակման։"
 
 msgid "Retention"
 msgstr "Պահպանում"
@@ -3420,7 +3424,7 @@ msgid "Highlight Color"
 msgstr "Ընդգծման գույնը"
 
 msgid "Color of the area highlighted while a timeline entry is replayed."
-msgstr ""
+msgstr "Պատմության գրառումը վերարտադրելիս ընդգծվող տիրույթի գույնը։"
 
 msgid "Replay"
 msgstr "Վերարտադրում"
@@ -3476,19 +3480,22 @@ msgid "Node '%s' not found"
 msgstr "'%s' ճյուղը չի գտնվել"
 
 msgid "This format cannot store password protected areas."
-msgstr ""
+msgstr "Այս ձևաչափը չի կարող պահել գաղտնաբառով պաշտպանված տիրույթներ։"
 
 msgid "Unlock these areas first, or save as a SQLite document:"
-msgstr ""
+msgstr "Նախ ապակողպեք այս տիրույթները կամ պահեք որպես SQLite փաստաթուղթ՝"
 
 msgid "Save the Protected Content Unencrypted?"
-msgstr ""
+msgstr "Պահպանե՞լ պաշտպանված բովանդակությունն առանց գաղտնագրման։"
 
 msgid ""
 "This format cannot store password protected areas. The content of every "
 "protected area will be written to the new document unencrypted, and the "
 "protection will not carry over."
 msgstr ""
+"Այս ձևաչափը չի կարող պահել գաղտնաբառով պաշտպանված տիրույթներ։ Յուրաքանչյուր "
+"պաշտպանված տիրույթի բովանդակությունը նոր փաստաթղթում կգրվի առանց "
+"գաղտնագրման, և պաշտպանությունը չի փոխանցվի։"
 
 msgid "This node is already password protected."
 msgstr "Այս ճյուղն արդեն պաշտպանված է գաղտնաբառով։"
@@ -3498,6 +3505,7 @@ msgstr "Այս ճյուղն արդեն գաղտնաբառով պաշտպանվա
 
 msgid "Password protected areas require the SQLite document format."
 msgstr ""
+"Գաղտնաբառով պաշտպանված տիրույթները պահանջում են SQLite փաստաթղթի ձևաչափ։"
 
 msgid "This node is not password protected."
 msgstr "Այս ճյուղը պաշտպանված չէ գաղտնաբառով։"
@@ -3526,7 +3534,7 @@ msgid "Inserting a Table inside a Rich Table Cell is not supported."
 msgstr "Ձևավորված աղյուսակի բջիջում աղյուսակ տեղադրել հնարավոր չէ։"
 
 msgid "Inserting a CodeBox inside a Rich Table Cell is not supported."
-msgstr ""
+msgstr "Ձևավորված աղյուսակի բջիջում այլագրատուփ տեղադրել հնարավոր չէ։"
 
 msgid ""
 "Inserting a Table of Contents inside a Rich Table Cell is not supported."
@@ -3623,7 +3631,7 @@ msgid "Line Style"
 msgstr "Գծի ոճը"
 
 msgid "Choose Color"
-msgstr ""
+msgstr "Ընտրել գույնը"
 
 msgid "Stroke Color"
 msgstr "Գծի գույնը"
@@ -3653,10 +3661,10 @@ msgid "Insert Text"
 msgstr "Տեղադրել տեքստ"
 
 msgid "Text:"
-msgstr ""
+msgstr "Տեքստ:"
 
 msgid "Font:"
-msgstr ""
+msgstr "Տառատեսակ:"
 
 msgid "Cut Strokes"
 msgstr "Կտրել գծերը"
@@ -3695,17 +3703,20 @@ msgid "To connect an agent, do this once:"
 msgstr "Գործակալ միացնելու համար մեկ անգամ արեք սա՝"
 
 msgid "<b>Claude Code</b>, in a terminal:"
-msgstr ""
+msgstr "<b>Claude Code</b>, տերմինալում՝"
 
 msgid "<b>Codex CLI</b>, in a terminal:"
-msgstr ""
+msgstr "<b>Codex CLI</b>, տերմինալում՝"
 
 msgid "<b>Gemini CLI</b>, in ~/.gemini/settings.json under \"mcpServers\":"
 msgstr ""
+"<b>Gemini CLI</b>, ~/.gemini/settings.json նիշքում, \"mcpServers\" բաժնում՝"
 
 msgid ""
 "<b>GitHub Copilot</b>, in ~/.copilot/mcp-config.json under \"mcpServers\":"
 msgstr ""
+"<b>GitHub Copilot</b>, ~/.copilot/mcp-config.json նիշքում, \"mcpServers\" "
+"բաժնում՝"
 
 msgid ""
 "Deletions by an agent ask you first, and every change an agent makes can be "
@@ -3721,9 +3732,12 @@ msgid ""
 "The Text in this Table cannot be Formatted.\n"
 "To Format it, select \"Rich Table\" in \"Edit Table Properties\"."
 msgstr ""
+"Այս աղյուսակի տեքստը հնարավոր չէ ձևավորել։\n"
+"Ձևավորելու համար ընտրեք «Ձևավորված աղյուսակ» «Խմբագրել աղյուսակի "
+"հատկությունները» պատուհանում։"
 
 msgid "The Text in a CodeBox cannot be Formatted."
-msgstr ""
+msgstr "Այլագրատուփի տեքստը հնարավոր չէ ձևավորել։"
 
 msgid "Node"
 msgstr "Ճյուղ"
@@ -3748,7 +3762,7 @@ msgid "%s actions"
 msgstr "%s գործողություն"
 
 msgid "Move to "
-msgstr ""
+msgstr "Տեղափոխել այստեղ: "
 
 msgid "Image"
 msgstr "Պատկեր"
@@ -3763,13 +3777,13 @@ msgid "Embedded File"
 msgstr "Ներդրված նիշք"
 
 msgid "Terminal"
-msgstr ""
+msgstr "Տերմինալ"
 
 msgid "Link"
 msgstr "Հղում"
 
 msgid "Codebox"
-msgstr ""
+msgstr "Այլագրատուփ"
 
 msgid "Table Cell"
 msgstr "Աղյուսակի բջիջ"
@@ -3778,7 +3792,7 @@ msgid "Context Menu:"
 msgstr "Համատեքստային ցանկ՝"
 
 msgid "Use Line Wrapping (CodeBoxes and Tables)"
-msgstr ""
+msgstr "Գործածել տողանցում (այլագրատուփեր և աղյուսակներ)"
 
 msgid "Lock Password Protected Areas After"
 msgstr "Տիրույթները կողպել"
@@ -3790,7 +3804,7 @@ msgid "Ask Before AI Agents Delete"
 msgstr "Հարցնել, նախքան ԱԲ գործակալները կջնջեն"
 
 msgid "Edit"
-msgstr ""
+msgstr "Խմբագրում"
 
 msgid "Insert"
 msgstr "Ներմուծել"
@@ -3808,7 +3822,7 @@ msgid "Menu:"
 msgstr "Ցանկ՝"
 
 msgid "end submenu"
-msgstr ""
+msgstr "ենթացանկի վերջ"
 
 msgid "New Submenu..."
 msgstr "Նոր ենթացանկ..."
@@ -3832,6 +3846,9 @@ msgid ""
 "This area contains a shared node whose other instances are outside it.\n"
 "Move them in or out before protecting the area."
 msgstr ""
+"Այս տիրույթը պարունակում է համօգտագործվող ճյուղ, որի մյուս օրինակները դրանից "
+"դուրս են։\n"
+"Տիրույթը պաշտպանելուց առաջ տեղափոխեք դրանք ներս կամ դուրս։"
 
 msgid "Failed to read the content of the area."
 msgstr "Հնարավոր չեղավ կարդալ տիրույթի պարունակությունը։"
@@ -3852,10 +3869,10 @@ msgid "Failed to restore the content of the area."
 msgstr "Հնարավոր չեղավ վերականգնել տիրույթի պարունակությունը։"
 
 msgid "Created:"
-msgstr ""
+msgstr "Ստեղծվել է:"
 
 msgid "Modified:"
-msgstr ""
+msgstr "Փոփոխվել է:"
 
 msgid "Pixels"
 msgstr "Պիքսելներ"
@@ -3882,19 +3899,19 @@ msgid "Rescan OCR"
 msgstr "Կրկնել OCR-ը"
 
 msgid "Queue full, try later"
-msgstr ""
+msgstr "Հերթը լի է, փորձեք ավելի ուշ"
 
 msgid "Scanning..."
 msgstr "Սկանավորում..."
 
 msgid "Follow Preferences"
-msgstr ""
+msgstr "Ըստ ընտրանքների"
 
 msgid "Fit Content"
-msgstr ""
+msgstr "Ըստ բովանդակության"
 
 msgid "Fixed"
-msgstr ""
+msgstr "Հաստատուն"
 
 msgid "Color"
 msgstr "Գույն"
@@ -3918,7 +3935,7 @@ msgid "Min Height"
 msgstr "Նվազագույն բարձրություն"
 
 msgid "Rich Table (supports bold, italic, images, etc.)"
-msgstr ""
+msgstr "Ձևավորված աղյուսակ (թավ, շեղ, պատկերներ և այլն)"
 
 msgid "Border Width"
 msgstr "Եզրագծի հաստությունը"
@@ -4022,10 +4039,10 @@ msgid "OCR Scanned"
 msgstr "Կարդացված է OCR-ով"
 
 msgid "Undo Multiple Actions"
-msgstr ""
+msgstr "Հետարկել մի քանի գործողություն"
 
 msgid "Redo Multiple Actions"
-msgstr ""
+msgstr "Վերականգնել մի քանի գործողություն"
 
 msgid "No actions to undo"
 msgstr "Հետարկելու գործողություններ չկան"

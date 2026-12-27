@@ -3222,10 +3222,12 @@ msgid "Are you sure to Reset to Default?"
 msgstr "Sei sicuro di voler ripristinare i valori predefiniti?"
 
 msgid "A Fork of CherryTree"
-msgstr ""
+msgstr "Un fork di CherryTree"
 
 msgid "This format cannot store password protected areas. Unlock them first."
 msgstr ""
+"Questo formato non può memorizzare aree protette da password. Sbloccarle "
+"prima."
 
 #, c-format
 msgid "AI agent deletions allowed until %s"
@@ -3361,7 +3363,7 @@ msgid "Show Password"
 msgstr "Mostra password"
 
 msgid "Copied"
-msgstr ""
+msgstr "Copiato"
 
 msgid "AI Agent"
 msgstr "Agente IA"
@@ -3402,25 +3404,25 @@ msgid "Timeline"
 msgstr "Cronologia"
 
 msgid "Enable Node Size in Statusbar"
-msgstr ""
+msgstr "Abilita dimensione del nodo nella barra di stato"
 
 msgid "Enable Subnodes Count in Statusbar"
-msgstr ""
+msgstr "Abilita conteggio dei sottonodi nella barra di stato"
 
 msgid "Show Node Name Header"
-msgstr ""
+msgstr "Mostra intestazione nome nodo"
 
 msgid "Show Node Name in Header"
-msgstr ""
+msgstr "Mostra nome del nodo nell'intestazione"
 
 msgid "Auto-Size Last Visited Node Buttons to Fit Name"
-msgstr ""
+msgstr "Adatta al nome i pulsanti dei nodi visitati di recente"
 
 msgid "Last Visited Nodes as History (Allow Duplicates)"
-msgstr ""
+msgstr "Nodi visitati di recente come cronologia (consenti duplicati)"
 
 msgid "Header Bar Full Window Width"
-msgstr ""
+msgstr "Intestazione a tutta larghezza della finestra"
 
 msgid "Enable Timeline"
 msgstr "Attiva la cronologia"
@@ -3432,6 +3434,8 @@ msgid ""
 "Entries are kept for this many days that CherryTree is actually used, not "
 "calendar days. 0 = unlimited."
 msgstr ""
+"Le voci sono conservate per questo numero di giorni in cui CherryTree viene "
+"davvero usato, non giorni di calendario. 0 = senza limite."
 
 msgid "Retention"
 msgstr "Conservazione"
@@ -3451,6 +3455,8 @@ msgstr "Colore di evidenziazione"
 
 msgid "Color of the area highlighted while a timeline entry is replayed."
 msgstr ""
+"Colore dell'area evidenziata durante la riproduzione di una voce della "
+"cronologia."
 
 msgid "Replay"
 msgstr "Riproduzione"
@@ -3506,19 +3512,22 @@ msgid "Node '%s' not found"
 msgstr "Nodo '%s' non trovato"
 
 msgid "This format cannot store password protected areas."
-msgstr ""
+msgstr "Questo formato non può memorizzare aree protette da password."
 
 msgid "Unlock these areas first, or save as a SQLite document:"
-msgstr ""
+msgstr "Sbloccare prima queste aree, o salvare come documento SQLite:"
 
 msgid "Save the Protected Content Unencrypted?"
-msgstr ""
+msgstr "Salvare il contenuto protetto senza crittografia?"
 
 msgid ""
 "This format cannot store password protected areas. The content of every "
 "protected area will be written to the new document unencrypted, and the "
 "protection will not carry over."
 msgstr ""
+"Questo formato non può memorizzare aree protette da password. Il contenuto "
+"di ogni area protetta sarà scritto nel nuovo documento senza crittografia, e "
+"la protezione non sarà mantenuta."
 
 msgid "This node is already password protected."
 msgstr "Questo nodo è già protetto da password."
@@ -3528,6 +3537,7 @@ msgstr "Questo nodo è già dentro un'area protetta da password."
 
 msgid "Password protected areas require the SQLite document format."
 msgstr ""
+"Le aree protette da password richiedono il formato di documento SQLite."
 
 msgid "This node is not password protected."
 msgstr "Questo nodo non è protetto da password."
@@ -3556,6 +3566,8 @@ msgstr "Non è possibile inserire una tabella in una cella di tabella avanzata."
 
 msgid "Inserting a CodeBox inside a Rich Table Cell is not supported."
 msgstr ""
+"Non è possibile inserire un blocco di codice in una cella di tabella "
+"avanzata."
 
 msgid ""
 "Inserting a Table of Contents inside a Rich Table Cell is not supported."
@@ -3652,7 +3664,7 @@ msgid "Line Style"
 msgstr "Stile della linea"
 
 msgid "Choose Color"
-msgstr ""
+msgstr "Scegli colore"
 
 msgid "Stroke Color"
 msgstr "Colore del tratto"
@@ -3682,10 +3694,10 @@ msgid "Insert Text"
 msgstr "Inserisci testo"
 
 msgid "Text:"
-msgstr ""
+msgstr "Testo:"
 
 msgid "Font:"
-msgstr ""
+msgstr "Carattere:"
 
 msgid "Cut Strokes"
 msgstr "Taglia i tratti"
@@ -3724,17 +3736,18 @@ msgid "To connect an agent, do this once:"
 msgstr "Per collegare un agente, fare questo una sola volta:"
 
 msgid "<b>Claude Code</b>, in a terminal:"
-msgstr ""
+msgstr "<b>Claude Code</b>, in un terminale:"
 
 msgid "<b>Codex CLI</b>, in a terminal:"
-msgstr ""
+msgstr "<b>Codex CLI</b>, in un terminale:"
 
 msgid "<b>Gemini CLI</b>, in ~/.gemini/settings.json under \"mcpServers\":"
-msgstr ""
+msgstr "<b>Gemini CLI</b>, in ~/.gemini/settings.json sotto \"mcpServers\":"
 
 msgid ""
 "<b>GitHub Copilot</b>, in ~/.copilot/mcp-config.json under \"mcpServers\":"
 msgstr ""
+"<b>GitHub Copilot</b>, in ~/.copilot/mcp-config.json sotto \"mcpServers\":"
 
 msgid ""
 "Deletions by an agent ask you first, and every change an agent makes can be "
@@ -3750,9 +3763,12 @@ msgid ""
 "The Text in this Table cannot be Formatted.\n"
 "To Format it, select \"Rich Table\" in \"Edit Table Properties\"."
 msgstr ""
+"Il testo in questa tabella non può essere formattato.\n"
+"Per formattarlo, selezionare \"Tabella avanzata\" in \"Modifica proprietà "
+"tabella\"."
 
 msgid "The Text in a CodeBox cannot be Formatted."
-msgstr ""
+msgstr "Il testo in un blocco di codice non può essere formattato."
 
 msgid "Node"
 msgstr "Nodo"
@@ -3777,7 +3793,7 @@ msgid "%s actions"
 msgstr "%s azioni"
 
 msgid "Move to "
-msgstr ""
+msgstr "Sposta in "
 
 msgid "Image"
 msgstr "Immagine"
@@ -3792,13 +3808,13 @@ msgid "Embedded File"
 msgstr "File incorporato"
 
 msgid "Terminal"
-msgstr ""
+msgstr "Terminale"
 
 msgid "Link"
 msgstr "Link"
 
 msgid "Codebox"
-msgstr ""
+msgstr "Blocco di codice"
 
 msgid "Table Cell"
 msgstr "Cella di tabella"
@@ -3807,7 +3823,7 @@ msgid "Context Menu:"
 msgstr "Menu contestuale:"
 
 msgid "Use Line Wrapping (CodeBoxes and Tables)"
-msgstr ""
+msgstr "Usa a capo automatico (blocchi di codice e tabelle)"
 
 msgid "Lock Password Protected Areas After"
 msgstr "Blocca le aree protette da password dopo"
@@ -3819,7 +3835,7 @@ msgid "Ask Before AI Agents Delete"
 msgstr "Chiedi prima che gli agenti IA eliminino"
 
 msgid "Edit"
-msgstr ""
+msgstr "Modifica"
 
 msgid "Insert"
 msgstr "Inserisci"
@@ -3837,7 +3853,7 @@ msgid "Menu:"
 msgstr "Menu:"
 
 msgid "end submenu"
-msgstr ""
+msgstr "fine del sottomenu"
 
 msgid "New Submenu..."
 msgstr "Nuovo sottomenu..."
@@ -3861,6 +3877,9 @@ msgid ""
 "This area contains a shared node whose other instances are outside it.\n"
 "Move them in or out before protecting the area."
 msgstr ""
+"Quest'area contiene un nodo condiviso che ha altre istanze al di fuori di "
+"essa.\n"
+"Spostarle dentro o fuori prima di proteggere l'area."
 
 msgid "Failed to read the content of the area."
 msgstr "Impossibile leggere il contenuto dell'area."
@@ -3881,10 +3900,10 @@ msgid "Failed to restore the content of the area."
 msgstr "Impossibile ripristinare il contenuto dell'area."
 
 msgid "Created:"
-msgstr ""
+msgstr "Creato:"
 
 msgid "Modified:"
-msgstr ""
+msgstr "Modificato:"
 
 msgid "Pixels"
 msgstr "Pixel"
@@ -3911,19 +3930,19 @@ msgid "Rescan OCR"
 msgstr "Ripeti OCR"
 
 msgid "Queue full, try later"
-msgstr ""
+msgstr "Coda piena, riprovare più tardi"
 
 msgid "Scanning..."
 msgstr "Scansione in corso..."
 
 msgid "Follow Preferences"
-msgstr ""
+msgstr "Come nelle preferenze"
 
 msgid "Fit Content"
-msgstr ""
+msgstr "Adatta al contenuto"
 
 msgid "Fixed"
-msgstr ""
+msgstr "Fissa"
 
 msgid "Color"
 msgstr "Colore"
@@ -3947,7 +3966,7 @@ msgid "Min Height"
 msgstr "Altezza minima"
 
 msgid "Rich Table (supports bold, italic, images, etc.)"
-msgstr ""
+msgstr "Tabella avanzata (supporta grassetto, corsivo, immagini, ecc.)"
 
 msgid "Border Width"
 msgstr "Spessore bordo"
@@ -4051,10 +4070,10 @@ msgid "OCR Scanned"
 msgstr "Lette con OCR"
 
 msgid "Undo Multiple Actions"
-msgstr ""
+msgstr "Annulla più azioni"
 
 msgid "Redo Multiple Actions"
-msgstr ""
+msgstr "Ripeti più azioni"
 
 msgid "No actions to undo"
 msgstr "Nessuna azione da annullare"

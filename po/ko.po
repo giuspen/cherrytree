@@ -3182,10 +3182,11 @@ msgid "Are you sure to Reset to Default?"
 msgstr "기본값으로 초기화 하겠습니까?"
 
 msgid "A Fork of CherryTree"
-msgstr ""
+msgstr "CherryTree의 포크"
 
 msgid "This format cannot store password protected areas. Unlock them first."
 msgstr ""
+"이 형식은 비밀번호로 보호된 영역을 저장할 수 없습니다. 먼저 잠금을 푸세요."
 
 #, c-format
 msgid "AI agent deletions allowed until %s"
@@ -3321,7 +3322,7 @@ msgid "Show Password"
 msgstr "비밀번호 표시"
 
 msgid "Copied"
-msgstr ""
+msgstr "복사됨"
 
 msgid "AI Agent"
 msgstr "AI 에이전트"
@@ -3362,25 +3363,25 @@ msgid "Timeline"
 msgstr "타임라인"
 
 msgid "Enable Node Size in Statusbar"
-msgstr ""
+msgstr "상태표시줄에 노트 크기를 표시"
 
 msgid "Enable Subnodes Count in Statusbar"
-msgstr ""
+msgstr "상태표시줄에 하위 노트 개수를 표시"
 
 msgid "Show Node Name Header"
-msgstr ""
+msgstr "노트 이름 헤더를 표시"
 
 msgid "Show Node Name in Header"
-msgstr ""
+msgstr "헤더에 노트 이름을 표시"
 
 msgid "Auto-Size Last Visited Node Buttons to Fit Name"
-msgstr ""
+msgstr "최근 노트 버튼의 크기를 이름에 맞게 자동 조정"
 
 msgid "Last Visited Nodes as History (Allow Duplicates)"
-msgstr ""
+msgstr "최근 노트를 기록으로 표시 (중복 허용)"
 
 msgid "Header Bar Full Window Width"
-msgstr ""
+msgstr "헤더를 창의 전체 너비로 표시"
 
 msgid "Enable Timeline"
 msgstr "타임라인 켜기"
@@ -3392,6 +3393,8 @@ msgid ""
 "Entries are kept for this many days that CherryTree is actually used, not "
 "calendar days. 0 = unlimited."
 msgstr ""
+"항목은 달력의 날짜가 아니라 CherryTree를 실제로 사용한 일수만큼 보관됩니다. "
+"0 = 제한 없음."
 
 msgid "Retention"
 msgstr "보관"
@@ -3410,7 +3413,7 @@ msgid "Highlight Color"
 msgstr "강조 색"
 
 msgid "Color of the area highlighted while a timeline entry is replayed."
-msgstr ""
+msgstr "타임라인 항목을 재생하는 동안 강조되는 영역의 색입니다."
 
 msgid "Replay"
 msgstr "재생"
@@ -3465,19 +3468,21 @@ msgid "Node '%s' not found"
 msgstr "노트 '%s'을(를) 찾을 수 없습니다"
 
 msgid "This format cannot store password protected areas."
-msgstr ""
+msgstr "이 형식은 비밀번호로 보호된 영역을 저장할 수 없습니다."
 
 msgid "Unlock these areas first, or save as a SQLite document:"
-msgstr ""
+msgstr "먼저 이 영역들의 잠금을 풀거나 SQLite 문서로 저장하세요:"
 
 msgid "Save the Protected Content Unencrypted?"
-msgstr ""
+msgstr "보호된 내용을 암호화하지 않고 저장할까요?"
 
 msgid ""
 "This format cannot store password protected areas. The content of every "
 "protected area will be written to the new document unencrypted, and the "
 "protection will not carry over."
 msgstr ""
+"이 형식은 비밀번호로 보호된 영역을 저장할 수 없습니다. 보호된 모든 영역의 내"
+"용이 새 문서에 암호화되지 않은 채로 기록되며, 보호는 유지되지 않습니다."
 
 msgid "This node is already password protected."
 msgstr "이 노트는 이미 비밀번호로 보호되어 있습니다."
@@ -3486,7 +3491,7 @@ msgid "This node is already inside a password protected area."
 msgstr "이 노트는 이미 비밀번호로 보호된 영역 안에 있습니다."
 
 msgid "Password protected areas require the SQLite document format."
-msgstr ""
+msgstr "비밀번호로 보호된 영역에는 SQLite 문서 형식이 필요합니다."
 
 msgid "This node is not password protected."
 msgstr "이 노트는 비밀번호로 보호되어 있지 않습니다."
@@ -3514,7 +3519,7 @@ msgid "Inserting a Table inside a Rich Table Cell is not supported."
 msgstr "서식 있는 표의 셀 안에는 표를 넣을 수 없습니다."
 
 msgid "Inserting a CodeBox inside a Rich Table Cell is not supported."
-msgstr ""
+msgstr "서식 있는 표의 셀 안에는 코드 상자를 넣을 수 없습니다."
 
 msgid ""
 "Inserting a Table of Contents inside a Rich Table Cell is not supported."
@@ -3611,7 +3616,7 @@ msgid "Line Style"
 msgstr "선 모양"
 
 msgid "Choose Color"
-msgstr ""
+msgstr "색 선택"
 
 msgid "Stroke Color"
 msgstr "선 색"
@@ -3641,10 +3646,10 @@ msgid "Insert Text"
 msgstr "텍스트 넣기"
 
 msgid "Text:"
-msgstr ""
+msgstr "텍스트:"
 
 msgid "Font:"
-msgstr ""
+msgstr "글꼴:"
 
 msgid "Cut Strokes"
 msgstr "선 잘라내기"
@@ -3683,17 +3688,18 @@ msgid "To connect an agent, do this once:"
 msgstr "에이전트를 연결하려면 다음을 한 번만 하세요:"
 
 msgid "<b>Claude Code</b>, in a terminal:"
-msgstr ""
+msgstr "<b>Claude Code</b>, 터미널에서:"
 
 msgid "<b>Codex CLI</b>, in a terminal:"
-msgstr ""
+msgstr "<b>Codex CLI</b>, 터미널에서:"
 
 msgid "<b>Gemini CLI</b>, in ~/.gemini/settings.json under \"mcpServers\":"
-msgstr ""
+msgstr "<b>Gemini CLI</b>, ~/.gemini/settings.json의 \"mcpServers\" 아래에:"
 
 msgid ""
 "<b>GitHub Copilot</b>, in ~/.copilot/mcp-config.json under \"mcpServers\":"
 msgstr ""
+"<b>GitHub Copilot</b>, ~/.copilot/mcp-config.json의 \"mcpServers\" 아래에:"
 
 msgid ""
 "Deletions by an agent ask you first, and every change an agent makes can be "
@@ -3709,9 +3715,11 @@ msgid ""
 "The Text in this Table cannot be Formatted.\n"
 "To Format it, select \"Rich Table\" in \"Edit Table Properties\"."
 msgstr ""
+"이 표의 텍스트에는 서식을 지정할 수 없습니다.\n"
+"서식을 지정하려면 \"표 속성 수정\"에서 \"서식 있는 표\"를 선택하세요."
 
 msgid "The Text in a CodeBox cannot be Formatted."
-msgstr ""
+msgstr "코드 상자의 텍스트에는 서식을 지정할 수 없습니다."
 
 msgid "Node"
 msgstr "노트"
@@ -3736,7 +3744,7 @@ msgid "%s actions"
 msgstr "동작 %s개"
 
 msgid "Move to "
-msgstr ""
+msgstr "옮길 위치: "
 
 msgid "Image"
 msgstr "그림"
@@ -3751,13 +3759,13 @@ msgid "Embedded File"
 msgstr "포함된 파일"
 
 msgid "Terminal"
-msgstr ""
+msgstr "터미널"
 
 msgid "Link"
 msgstr "링크"
 
 msgid "Codebox"
-msgstr ""
+msgstr "코드 상자"
 
 msgid "Table Cell"
 msgstr "표의 셀"
@@ -3766,7 +3774,7 @@ msgid "Context Menu:"
 msgstr "상황에 맞는 메뉴:"
 
 msgid "Use Line Wrapping (CodeBoxes and Tables)"
-msgstr ""
+msgstr "줄 바꿈을 사용 (코드 상자와 표)"
 
 msgid "Lock Password Protected Areas After"
 msgstr "비밀번호로 보호된 영역을 잠글 때까지의 시간"
@@ -3778,7 +3786,7 @@ msgid "Ask Before AI Agents Delete"
 msgstr "AI 에이전트가 삭제하기 전에 묻기"
 
 msgid "Edit"
-msgstr ""
+msgstr "편집"
 
 msgid "Insert"
 msgstr "삽입"
@@ -3796,7 +3804,7 @@ msgid "Menu:"
 msgstr "메뉴:"
 
 msgid "end submenu"
-msgstr ""
+msgstr "하위 메뉴 끝"
 
 msgid "New Submenu..."
 msgstr "새 하위 메뉴..."
@@ -3820,6 +3828,8 @@ msgid ""
 "This area contains a shared node whose other instances are outside it.\n"
 "Move them in or out before protecting the area."
 msgstr ""
+"이 영역에는 다른 인스턴스가 영역 밖에 있는 공유 노트가 있습니다.\n"
+"영역을 보호하기 전에 그것들을 안이나 밖으로 옮기세요."
 
 msgid "Failed to read the content of the area."
 msgstr "영역의 내용을 읽을 수 없습니다."
@@ -3840,10 +3850,10 @@ msgid "Failed to restore the content of the area."
 msgstr "영역의 내용을 되살릴 수 없습니다."
 
 msgid "Created:"
-msgstr ""
+msgstr "만든 날짜:"
 
 msgid "Modified:"
-msgstr ""
+msgstr "수정한 날짜:"
 
 msgid "Pixels"
 msgstr "픽셀"
@@ -3870,19 +3880,19 @@ msgid "Rescan OCR"
 msgstr "OCR 다시 실행"
 
 msgid "Queue full, try later"
-msgstr ""
+msgstr "대기열이 가득 찼습니다. 나중에 다시 시도하세요"
 
 msgid "Scanning..."
 msgstr "스캔 중..."
 
 msgid "Follow Preferences"
-msgstr ""
+msgstr "설정에 따름"
 
 msgid "Fit Content"
-msgstr ""
+msgstr "내용에 맞춤"
 
 msgid "Fixed"
-msgstr ""
+msgstr "고정"
 
 msgid "Color"
 msgstr "색"
@@ -3906,7 +3916,7 @@ msgid "Min Height"
 msgstr "최소 높이"
 
 msgid "Rich Table (supports bold, italic, images, etc.)"
-msgstr ""
+msgstr "서식 있는 표 (굵게, 기울임, 그림 등 지원)"
 
 msgid "Border Width"
 msgstr "테두리 두께"
@@ -4009,10 +4019,10 @@ msgid "OCR Scanned"
 msgstr "OCR로 읽음"
 
 msgid "Undo Multiple Actions"
-msgstr ""
+msgstr "여러 작업 취소"
 
 msgid "Redo Multiple Actions"
-msgstr ""
+msgstr "여러 작업 다시 실행"
 
 msgid "No actions to undo"
 msgstr "실행 취소할 작업이 없습니다"

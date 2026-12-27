@@ -3318,10 +3318,12 @@ msgid "Are you sure to Reset to Default?"
 msgstr "Êtes-vous sûr de vouloir restaurer les valeurs par défaut ?"
 
 msgid "A Fork of CherryTree"
-msgstr ""
+msgstr "Un fork de CherryTree"
 
 msgid "This format cannot store password protected areas. Unlock them first."
 msgstr ""
+"Ce format ne peut pas enregistrer les zones protégées par mot de passe. "
+"Déverrouillez-les d'abord."
 
 #, c-format
 msgid "AI agent deletions allowed until %s"
@@ -3457,7 +3459,7 @@ msgid "Show Password"
 msgstr "Afficher le mot de passe"
 
 msgid "Copied"
-msgstr ""
+msgstr "Copié"
 
 msgid "AI Agent"
 msgstr "Agent IA"
@@ -3499,25 +3501,25 @@ msgid "Timeline"
 msgstr "Chronologie"
 
 msgid "Enable Node Size in Statusbar"
-msgstr ""
+msgstr "Activer la taille du nœud dans la barre d'état"
 
 msgid "Enable Subnodes Count in Statusbar"
-msgstr ""
+msgstr "Activer le nombre de sous-nœuds dans la barre d'état"
 
 msgid "Show Node Name Header"
-msgstr ""
+msgstr "Afficher la barre de nom de nœud"
 
 msgid "Show Node Name in Header"
-msgstr ""
+msgstr "Afficher le nom du nœud dans la barre"
 
 msgid "Auto-Size Last Visited Node Buttons to Fit Name"
-msgstr ""
+msgstr "Ajuster les boutons des derniers nœuds consultés à la taille du nom"
 
 msgid "Last Visited Nodes as History (Allow Duplicates)"
-msgstr ""
+msgstr "Derniers nœuds consultés sous forme d'historique (doublons autorisés)"
 
 msgid "Header Bar Full Window Width"
-msgstr ""
+msgstr "Barre de nom sur toute la largeur de la fenêtre"
 
 msgid "Enable Timeline"
 msgstr "Activer la chronologie"
@@ -3529,6 +3531,8 @@ msgid ""
 "Entries are kept for this many days that CherryTree is actually used, not "
 "calendar days. 0 = unlimited."
 msgstr ""
+"Les entrées sont conservées pendant ce nombre de jours où CherryTree est "
+"réellement utilisé, et non des jours du calendrier. 0 = sans limite."
 
 msgid "Retention"
 msgstr "Conservation"
@@ -3548,6 +3552,8 @@ msgstr "Couleur de surlignage"
 
 msgid "Color of the area highlighted while a timeline entry is replayed."
 msgstr ""
+"Couleur de la zone surlignée pendant la relecture d'une entrée de la "
+"chronologie."
 
 msgid "Replay"
 msgstr "Relecture"
@@ -3604,18 +3610,23 @@ msgstr "Nœud '%s' introuvable"
 
 msgid "This format cannot store password protected areas."
 msgstr ""
+"Ce format ne peut pas enregistrer les zones protégées par mot de passe."
 
 msgid "Unlock these areas first, or save as a SQLite document:"
 msgstr ""
+"Déverrouillez d'abord ces zones, ou enregistrez en tant que document SQLite :"
 
 msgid "Save the Protected Content Unencrypted?"
-msgstr ""
+msgstr "Enregistrer le contenu protégé sans chiffrement ?"
 
 msgid ""
 "This format cannot store password protected areas. The content of every "
 "protected area will be written to the new document unencrypted, and the "
 "protection will not carry over."
 msgstr ""
+"Ce format ne peut pas enregistrer les zones protégées par mot de passe. Le "
+"contenu de chaque zone protégée sera écrit sans chiffrement dans le nouveau "
+"document, et la protection ne sera pas conservée."
 
 msgid "This node is already password protected."
 msgstr "Ce nœud est déjà protégé par mot de passe."
@@ -3625,6 +3636,8 @@ msgstr "Ce nœud est déjà dans une zone protégée par mot de passe."
 
 msgid "Password protected areas require the SQLite document format."
 msgstr ""
+"Les zones protégées par mot de passe nécessitent le format de document "
+"SQLite."
 
 msgid "This node is not password protected."
 msgstr "Ce nœud n'est pas protégé par mot de passe."
@@ -3653,7 +3666,7 @@ msgid "Inserting a Table inside a Rich Table Cell is not supported."
 msgstr "Impossible d'insérer un tableau dans une cellule de tableau enrichi."
 
 msgid "Inserting a CodeBox inside a Rich Table Cell is not supported."
-msgstr ""
+msgstr "Impossible d'insérer une CodeBox dans une cellule de tableau enrichi."
 
 msgid ""
 "Inserting a Table of Contents inside a Rich Table Cell is not supported."
@@ -3752,7 +3765,7 @@ msgid "Line Style"
 msgstr "Style de ligne"
 
 msgid "Choose Color"
-msgstr ""
+msgstr "Choisir une couleur"
 
 msgid "Stroke Color"
 msgstr "Couleur du trait"
@@ -3782,10 +3795,10 @@ msgid "Insert Text"
 msgstr "Insérer du texte"
 
 msgid "Text:"
-msgstr ""
+msgstr "Texte :"
 
 msgid "Font:"
-msgstr ""
+msgstr "Police :"
 
 msgid "Cut Strokes"
 msgstr "Couper les traits"
@@ -3824,17 +3837,18 @@ msgid "To connect an agent, do this once:"
 msgstr "Pour connecter un agent, faites ceci une seule fois :"
 
 msgid "<b>Claude Code</b>, in a terminal:"
-msgstr ""
+msgstr "<b>Claude Code</b>, dans un terminal :"
 
 msgid "<b>Codex CLI</b>, in a terminal:"
-msgstr ""
+msgstr "<b>Codex CLI</b>, dans un terminal :"
 
 msgid "<b>Gemini CLI</b>, in ~/.gemini/settings.json under \"mcpServers\":"
-msgstr ""
+msgstr "<b>Gemini CLI</b>, dans ~/.gemini/settings.json sous \"mcpServers\" :"
 
 msgid ""
 "<b>GitHub Copilot</b>, in ~/.copilot/mcp-config.json under \"mcpServers\":"
 msgstr ""
+"<b>GitHub Copilot</b>, dans ~/.copilot/mcp-config.json sous \"mcpServers\" :"
 
 msgid ""
 "Deletions by an agent ask you first, and every change an agent makes can be "
@@ -3850,9 +3864,12 @@ msgid ""
 "The Text in this Table cannot be Formatted.\n"
 "To Format it, select \"Rich Table\" in \"Edit Table Properties\"."
 msgstr ""
+"Le texte de ce tableau ne peut pas être mis en forme.\n"
+"Pour le mettre en forme, sélectionnez \"Tableau enrichi\" dans \"Éditer les "
+"propriétés du tableau\"."
 
 msgid "The Text in a CodeBox cannot be Formatted."
-msgstr ""
+msgstr "Le texte d'une CodeBox ne peut pas être mis en forme."
 
 msgid "Node"
 msgstr "Nœud"
@@ -3877,7 +3894,7 @@ msgid "%s actions"
 msgstr "%s actions"
 
 msgid "Move to "
-msgstr ""
+msgstr "Déplacer vers "
 
 msgid "Image"
 msgstr "Image"
@@ -3892,13 +3909,13 @@ msgid "Embedded File"
 msgstr "Fichier intégré"
 
 msgid "Terminal"
-msgstr ""
+msgstr "Terminal"
 
 msgid "Link"
 msgstr "Lien"
 
 msgid "Codebox"
-msgstr ""
+msgstr "CodeBox"
 
 msgid "Table Cell"
 msgstr "Cellule de tableau"
@@ -3907,7 +3924,7 @@ msgid "Context Menu:"
 msgstr "Menu contextuel :"
 
 msgid "Use Line Wrapping (CodeBoxes and Tables)"
-msgstr ""
+msgstr "Utiliser le repli de ligne (CodeBox et tableaux)"
 
 msgid "Lock Password Protected Areas After"
 msgstr "Verrouiller les zones protégées après"
@@ -3919,7 +3936,7 @@ msgid "Ask Before AI Agents Delete"
 msgstr "Demander avant que les agents IA suppriment"
 
 msgid "Edit"
-msgstr ""
+msgstr "Edition"
 
 msgid "Insert"
 msgstr "Insertion"
@@ -3937,7 +3954,7 @@ msgid "Menu:"
 msgstr "Menu :"
 
 msgid "end submenu"
-msgstr ""
+msgstr "fin du sous-menu"
 
 msgid "New Submenu..."
 msgstr "Nouveau sous-menu..."
@@ -3961,6 +3978,9 @@ msgid ""
 "This area contains a shared node whose other instances are outside it.\n"
 "Move them in or out before protecting the area."
 msgstr ""
+"Cette zone contient un nœud partagé dont d'autres instances se trouvent à "
+"l'extérieur.\n"
+"Déplacez-les à l'intérieur ou à l'extérieur avant de protéger la zone."
 
 msgid "Failed to read the content of the area."
 msgstr "Impossible de lire le contenu de la zone."
@@ -3981,10 +4001,10 @@ msgid "Failed to restore the content of the area."
 msgstr "Impossible de restaurer le contenu de la zone."
 
 msgid "Created:"
-msgstr ""
+msgstr "Créé :"
 
 msgid "Modified:"
-msgstr ""
+msgstr "Modifié :"
 
 msgid "Pixels"
 msgstr "Pixels"
@@ -4011,19 +4031,19 @@ msgid "Rescan OCR"
 msgstr "Refaire l'OCR"
 
 msgid "Queue full, try later"
-msgstr ""
+msgstr "File d'attente pleine, réessayez plus tard"
 
 msgid "Scanning..."
 msgstr "Numérisation..."
 
 msgid "Follow Preferences"
-msgstr ""
+msgstr "Selon les préférences"
 
 msgid "Fit Content"
-msgstr ""
+msgstr "Ajuster au contenu"
 
 msgid "Fixed"
-msgstr ""
+msgstr "Fixe"
 
 msgid "Color"
 msgstr "Couleur"
@@ -4048,6 +4068,7 @@ msgstr "Hauteur minimale"
 
 msgid "Rich Table (supports bold, italic, images, etc.)"
 msgstr ""
+"Tableau enrichi (prend en charge le gras, l'italique, les images, etc.)"
 
 msgid "Border Width"
 msgstr "Largeur de bordure"
@@ -4151,10 +4172,10 @@ msgid "OCR Scanned"
 msgstr "Lues par OCR"
 
 msgid "Undo Multiple Actions"
-msgstr ""
+msgstr "Annuler plusieurs actions"
 
 msgid "Redo Multiple Actions"
-msgstr ""
+msgstr "Rétablir plusieurs actions"
 
 msgid "No actions to undo"
 msgstr "Aucune action à annuler"

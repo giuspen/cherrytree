@@ -3188,10 +3188,10 @@ msgid "Are you sure to Reset to Default?"
 msgstr "Varsayılana sıfırlamak istediğinizden emin misiniz?"
 
 msgid "A Fork of CherryTree"
-msgstr ""
+msgstr "CherryTree'nin bir çatalı (fork)"
 
 msgid "This format cannot store password protected areas. Unlock them first."
-msgstr ""
+msgstr "Bu biçim parola korumalı alanları saklayamaz. Önce kilitlerini açın."
 
 #, c-format
 msgid "AI agent deletions allowed until %s"
@@ -3328,7 +3328,7 @@ msgid "Show Password"
 msgstr "Parolayı Göster"
 
 msgid "Copied"
-msgstr ""
+msgstr "Kopyalandı"
 
 msgid "AI Agent"
 msgstr "Yapay Zekâ Aracısı"
@@ -3369,25 +3369,25 @@ msgid "Timeline"
 msgstr "Zaman çizelgesi"
 
 msgid "Enable Node Size in Statusbar"
-msgstr ""
+msgstr "Not Boyutunu Durum Çubuğunda Göster"
 
 msgid "Enable Subnodes Count in Statusbar"
-msgstr ""
+msgstr "Alt Not Sayısını Durum Çubuğunda Göster"
 
 msgid "Show Node Name Header"
-msgstr ""
+msgstr "Not Adı Başlığını Göster"
 
 msgid "Show Node Name in Header"
-msgstr ""
+msgstr "Not Adını Başlıkta Göster"
 
 msgid "Auto-Size Last Visited Node Buttons to Fit Name"
-msgstr ""
+msgstr "Son Ziyaret Edilen Not Düğmelerini Ada Göre Boyutlandır"
 
 msgid "Last Visited Nodes as History (Allow Duplicates)"
-msgstr ""
+msgstr "Son Ziyaret Edilen Notlar Geçmiş Olarak (Yinelenenlere İzin Ver)"
 
 msgid "Header Bar Full Window Width"
-msgstr ""
+msgstr "Başlık Çubuğu Tam Pencere Genişliğinde"
 
 msgid "Enable Timeline"
 msgstr "Zaman Çizelgesini Etkinleştir"
@@ -3399,6 +3399,8 @@ msgid ""
 "Entries are kept for this many days that CherryTree is actually used, not "
 "calendar days. 0 = unlimited."
 msgstr ""
+"Kayıtlar takvim günü değil, CherryTree'nin gerçekten kullanıldığı gün sayısı "
+"kadar saklanır. 0 = sınırsız."
 
 msgid "Retention"
 msgstr "Saklama"
@@ -3417,7 +3419,7 @@ msgid "Highlight Color"
 msgstr "Vurgu Rengi"
 
 msgid "Color of the area highlighted while a timeline entry is replayed."
-msgstr ""
+msgstr "Zaman çizelgesindeki bir kayıt oynatılırken vurgulanan alanın rengi."
 
 msgid "Replay"
 msgstr "Oynatma"
@@ -3473,19 +3475,21 @@ msgid "Node '%s' not found"
 msgstr "'%s' notu bulunamadı"
 
 msgid "This format cannot store password protected areas."
-msgstr ""
+msgstr "Bu biçim parola korumalı alanları saklayamaz."
 
 msgid "Unlock these areas first, or save as a SQLite document:"
-msgstr ""
+msgstr "Önce bu alanların kilidini açın veya SQLite belgesi olarak kaydedin:"
 
 msgid "Save the Protected Content Unencrypted?"
-msgstr ""
+msgstr "Korumalı İçerik Şifrelenmeden Kaydedilsin mi?"
 
 msgid ""
 "This format cannot store password protected areas. The content of every "
 "protected area will be written to the new document unencrypted, and the "
 "protection will not carry over."
 msgstr ""
+"Bu biçim parola korumalı alanları saklayamaz. Her korumalı alanın içeriği "
+"yeni belgeye şifrelenmeden yazılacak ve koruma aktarılmayacak."
 
 msgid "This node is already password protected."
 msgstr "Bu not zaten parola korumalı."
@@ -3494,7 +3498,7 @@ msgid "This node is already inside a password protected area."
 msgstr "Bu not zaten parola korumalı bir alanın içinde."
 
 msgid "Password protected areas require the SQLite document format."
-msgstr ""
+msgstr "Parola korumalı alanlar SQLite belge biçimini gerektirir."
 
 msgid "This node is not password protected."
 msgstr "Bu not parola korumalı değil."
@@ -3522,7 +3526,7 @@ msgid "Inserting a Table inside a Rich Table Cell is not supported."
 msgstr "Biçimli tablo hücresinin içine tablo eklenemez."
 
 msgid "Inserting a CodeBox inside a Rich Table Cell is not supported."
-msgstr ""
+msgstr "Biçimli tablo hücresinin içine kod kutusu eklenemez."
 
 msgid ""
 "Inserting a Table of Contents inside a Rich Table Cell is not supported."
@@ -3619,7 +3623,7 @@ msgid "Line Style"
 msgstr "Çizgi Stili"
 
 msgid "Choose Color"
-msgstr ""
+msgstr "Renk Seç"
 
 msgid "Stroke Color"
 msgstr "Çizgi Rengi"
@@ -3649,10 +3653,10 @@ msgid "Insert Text"
 msgstr "Metin Ekle"
 
 msgid "Text:"
-msgstr ""
+msgstr "Metin:"
 
 msgid "Font:"
-msgstr ""
+msgstr "Yazı Tipi:"
 
 msgid "Cut Strokes"
 msgstr "Çizgileri Kes"
@@ -3691,17 +3695,20 @@ msgid "To connect an agent, do this once:"
 msgstr "Bir aracı bağlamak için şunu bir kez yapın:"
 
 msgid "<b>Claude Code</b>, in a terminal:"
-msgstr ""
+msgstr "<b>Claude Code</b>, bir terminalde:"
 
 msgid "<b>Codex CLI</b>, in a terminal:"
-msgstr ""
+msgstr "<b>Codex CLI</b>, bir terminalde:"
 
 msgid "<b>Gemini CLI</b>, in ~/.gemini/settings.json under \"mcpServers\":"
 msgstr ""
+"<b>Gemini CLI</b>, ~/.gemini/settings.json içinde \"mcpServers\" altında:"
 
 msgid ""
 "<b>GitHub Copilot</b>, in ~/.copilot/mcp-config.json under \"mcpServers\":"
 msgstr ""
+"<b>GitHub Copilot</b>, ~/.copilot/mcp-config.json içinde \"mcpServers\" "
+"altında:"
 
 msgid ""
 "Deletions by an agent ask you first, and every change an agent makes can be "
@@ -3717,9 +3724,12 @@ msgid ""
 "The Text in this Table cannot be Formatted.\n"
 "To Format it, select \"Rich Table\" in \"Edit Table Properties\"."
 msgstr ""
+"Bu tablodaki metin biçimlendirilemez.\n"
+"Biçimlendirmek için \"Tablo Özelliklerini Düzenle\" penceresinde \"Biçimli "
+"tablo\" seçeneğini seçin."
 
 msgid "The Text in a CodeBox cannot be Formatted."
-msgstr ""
+msgstr "Kod kutusundaki metin biçimlendirilemez."
 
 msgid "Node"
 msgstr "Not"
@@ -3744,7 +3754,7 @@ msgid "%s actions"
 msgstr "%s eylem"
 
 msgid "Move to "
-msgstr ""
+msgstr "Buraya taşı: "
 
 msgid "Image"
 msgstr "Resim"
@@ -3759,13 +3769,13 @@ msgid "Embedded File"
 msgstr "Gömülü Dosya"
 
 msgid "Terminal"
-msgstr ""
+msgstr "Terminal"
 
 msgid "Link"
 msgstr "Bağlantı"
 
 msgid "Codebox"
-msgstr ""
+msgstr "Kod Kutusu"
 
 msgid "Table Cell"
 msgstr "Tablo Hücresi"
@@ -3774,7 +3784,7 @@ msgid "Context Menu:"
 msgstr "Bağlam Menüsü:"
 
 msgid "Use Line Wrapping (CodeBoxes and Tables)"
-msgstr ""
+msgstr "Satır Girintisi Kullan (Kod Kutuları ve Tablolar)"
 
 msgid "Lock Password Protected Areas After"
 msgstr "Parola Korumalı Alanları Kilitleme Süresi"
@@ -3786,7 +3796,7 @@ msgid "Ask Before AI Agents Delete"
 msgstr "Yapay Zekâ Aracıları Silmeden Önce Sor"
 
 msgid "Edit"
-msgstr ""
+msgstr "Düzen"
 
 msgid "Insert"
 msgstr "Ekle"
@@ -3804,7 +3814,7 @@ msgid "Menu:"
 msgstr "Menü:"
 
 msgid "end submenu"
-msgstr ""
+msgstr "alt menü sonu"
 
 msgid "New Submenu..."
 msgstr "Yeni Alt Menü..."
@@ -3828,6 +3838,8 @@ msgid ""
 "This area contains a shared node whose other instances are outside it.\n"
 "Move them in or out before protecting the area."
 msgstr ""
+"Bu alan, diğer örnekleri alanın dışında olan bir paylaşılan not içeriyor.\n"
+"Alanı korumadan önce onları içeri veya dışarı taşıyın."
 
 msgid "Failed to read the content of the area."
 msgstr "Alanın içeriği okunamadı."
@@ -3848,10 +3860,10 @@ msgid "Failed to restore the content of the area."
 msgstr "Alanın içeriği geri yüklenemedi."
 
 msgid "Created:"
-msgstr ""
+msgstr "Oluşturulma:"
 
 msgid "Modified:"
-msgstr ""
+msgstr "Değiştirilme:"
 
 msgid "Pixels"
 msgstr "Piksel"
@@ -3878,19 +3890,19 @@ msgid "Rescan OCR"
 msgstr "OCR'yi Yinele"
 
 msgid "Queue full, try later"
-msgstr ""
+msgstr "Sıra dolu, daha sonra deneyin"
 
 msgid "Scanning..."
 msgstr "Taranıyor..."
 
 msgid "Follow Preferences"
-msgstr ""
+msgstr "Seçeneklere Göre"
 
 msgid "Fit Content"
-msgstr ""
+msgstr "İçeriğe Sığdır"
 
 msgid "Fixed"
-msgstr ""
+msgstr "Sabit"
 
 msgid "Color"
 msgstr "Renk"
@@ -3914,7 +3926,7 @@ msgid "Min Height"
 msgstr "En Az Yükseklik"
 
 msgid "Rich Table (supports bold, italic, images, etc.)"
-msgstr ""
+msgstr "Biçimli tablo (kalın, italik, resim vb. destekler)"
 
 msgid "Border Width"
 msgstr "Kenarlık kalınlığı"
@@ -4018,10 +4030,10 @@ msgid "OCR Scanned"
 msgstr "OCR ile Okunan"
 
 msgid "Undo Multiple Actions"
-msgstr ""
+msgstr "Birden Fazla İşlemi Geri Al"
 
 msgid "Redo Multiple Actions"
-msgstr ""
+msgstr "Birden Fazla İşlemi Yinele"
 
 msgid "No actions to undo"
 msgstr "Geri alınacak işlem yok"

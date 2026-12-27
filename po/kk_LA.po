@@ -4020,10 +4020,12 @@ msgid "Are you sure to Reset to Default?"
 msgstr "Úndemeý boıynshaǵa maǵyna qalpyna keledi me?"
 
 msgid "A Fork of CherryTree"
-msgstr ""
+msgstr "CherryTree negizindegi nusqa (fork)"
 
 msgid "This format cannot store password protected areas. Unlock them first."
 msgstr ""
+"Bul pishim qupıa sózben qorǵalǵan aımaqtardy saqtaı almaıdy. Aldymen olardyń "
+"qulpyn ashyńyz."
 
 #, c-format
 msgid "AI agent deletions allowed until %s"
@@ -4160,7 +4162,7 @@ msgid "Show Password"
 msgstr "Qupıa sózdi kórsetý"
 
 msgid "Copied"
-msgstr ""
+msgstr "Kóshirildi"
 
 msgid "AI Agent"
 msgstr "JI agenti"
@@ -4201,25 +4203,25 @@ msgid "Timeline"
 msgstr "Uaqyt şkalasy"
 
 msgid "Enable Node Size in Statusbar"
-msgstr ""
+msgstr "Tarmaq ólshemin qalyp-kúı jolynda kórsetý"
 
 msgid "Enable Subnodes Count in Statusbar"
-msgstr ""
+msgstr "Ishki tarmaqtar sanyn qalyp-kúı jolynda kórsetý"
 
 msgid "Show Node Name Header"
-msgstr ""
+msgstr "Tarmaq ataýynyń taqyrybyn kórsetý"
 
 msgid "Show Node Name in Header"
-msgstr ""
+msgstr "Tarmaq ataýyn taqyrypta kórsetý"
 
 msgid "Auto-Size Last Visited Node Buttons to Fit Name"
-msgstr ""
+msgstr "Sońǵy ashylǵan tarmaq túımelerin ataýyna sáıkestendirý"
 
 msgid "Last Visited Nodes as History (Allow Duplicates)"
-msgstr ""
+msgstr "Sońǵy ashylǵan tarmaqtar tarıh retinde (qaıtalanýǵa ruqsat)"
 
 msgid "Header Bar Full Window Width"
-msgstr ""
+msgstr "Taqyryp jolaǵy terezeniń tolyq enimen"
 
 msgid "Enable Timeline"
 msgstr "Ýaqyt shkalasyn qosý"
@@ -4231,6 +4233,8 @@ msgid ""
 "Entries are kept for this many days that CherryTree is actually used, not "
 "calendar days. 0 = unlimited."
 msgstr ""
+"Jazbalar kúntizbelik kún emes, CherryTree shynymen paıdalanylǵan kún sany "
+"boıynsha saqtalady. 0 = shekteýsiz."
 
 msgid "Retention"
 msgstr "Saqtaý"
@@ -4249,7 +4253,7 @@ msgid "Highlight Color"
 msgstr "Belgileý túsi"
 
 msgid "Color of the area highlighted while a timeline entry is replayed."
-msgstr ""
+msgstr "Uaqyt şkalasynyń jazbasyn qaıta oınatqanda belgilenetin aımaqtyń túsi."
 
 msgid "Replay"
 msgstr "Qaıta oınatý"
@@ -4305,19 +4309,22 @@ msgid "Node '%s' not found"
 msgstr "'%s' tarmaǵy tabylmady"
 
 msgid "This format cannot store password protected areas."
-msgstr ""
+msgstr "Bul pishim qupıa sózben qorǵalǵan aımaqtardy saqtaı almaıdy."
 
 msgid "Unlock these areas first, or save as a SQLite document:"
 msgstr ""
+"Aldymen osy aımaqtardyń qulpyn ashyńyz nemese SQLite qujaty retinde saqtańyz:"
 
 msgid "Save the Protected Content Unencrypted?"
-msgstr ""
+msgstr "Qorǵalǵan mazmun shıfrlanbaı saqtalsyn ba?"
 
 msgid ""
 "This format cannot store password protected areas. The content of every "
 "protected area will be written to the new document unencrypted, and the "
 "protection will not carry over."
 msgstr ""
+"Bul pishim qupıa sózben qorǵalǵan aımaqtardy saqtaı almaıdy. Ár qorǵalǵan "
+"aımaqtyń mazmuny jańa qujatqa shıfrlanbaı jazylady, al qorǵaý kóshirilmeıdi."
 
 msgid "This node is already password protected."
 msgstr "Bul tarmaq qupıa sózben qorǵalyp qoıǵan."
@@ -4326,7 +4333,7 @@ msgid "This node is already inside a password protected area."
 msgstr "Bul tarmaq qupıa sózben qorǵalǵan aımaqtyń ishinde tur."
 
 msgid "Password protected areas require the SQLite document format."
-msgstr ""
+msgstr "Qupıa sózben qorǵalǵan aımaqtar SQLite qujat pishimin qajet etedi."
 
 msgid "This node is not password protected."
 msgstr "Bul tarmaq qupıa sózben qorǵalmaǵan."
@@ -4355,7 +4362,7 @@ msgid "Inserting a Table inside a Rich Table Cell is not supported."
 msgstr "Pishimdelgen kesteniń uıashyǵyna keste kiristirýge bolmaıdy."
 
 msgid "Inserting a CodeBox inside a Rich Table Cell is not supported."
-msgstr ""
+msgstr "Pishimdelgen kesteniń uıashyǵyna CodeBox kiristirýge bolmaıdy."
 
 msgid ""
 "Inserting a Table of Contents inside a Rich Table Cell is not supported."
@@ -4452,7 +4459,7 @@ msgid "Line Style"
 msgstr "Syzyq stıli"
 
 msgid "Choose Color"
-msgstr ""
+msgstr "Tústi tańdaý"
 
 msgid "Stroke Color"
 msgstr "Syzyq túsi"
@@ -4482,10 +4489,10 @@ msgid "Insert Text"
 msgstr "Mátin kiristirý"
 
 msgid "Text:"
-msgstr ""
+msgstr "Mátin:"
 
 msgid "Font:"
-msgstr ""
+msgstr "Qarip:"
 
 msgid "Cut Strokes"
 msgstr "Syzyqtardy qıyp alý"
@@ -4524,17 +4531,20 @@ msgid "To connect an agent, do this once:"
 msgstr "Agentti qosý úshin muny bir ret oryndańyz:"
 
 msgid "<b>Claude Code</b>, in a terminal:"
-msgstr ""
+msgstr "<b>Claude Code</b>, termınalda:"
 
 msgid "<b>Codex CLI</b>, in a terminal:"
-msgstr ""
+msgstr "<b>Codex CLI</b>, termınalda:"
 
 msgid "<b>Gemini CLI</b>, in ~/.gemini/settings.json under \"mcpServers\":"
 msgstr ""
+"<b>Gemini CLI</b>, ~/.gemini/settings.json ishinde \"mcpServers\" astynda:"
 
 msgid ""
 "<b>GitHub Copilot</b>, in ~/.copilot/mcp-config.json under \"mcpServers\":"
 msgstr ""
+"<b>GitHub Copilot</b>, ~/.copilot/mcp-config.json ishinde \"mcpServers\" "
+"astynda:"
 
 msgid ""
 "Deletions by an agent ask you first, and every change an agent makes can be "
@@ -4550,9 +4560,12 @@ msgid ""
 "The Text in this Table cannot be Formatted.\n"
 "To Format it, select \"Rich Table\" in \"Edit Table Properties\"."
 msgstr ""
+"Bul kestedegi mátindi pishimdeýge bolmaıdy.\n"
+"Pishimdeý úshin \"Kesteniń qasıeti\" terezesinde \"Pishimdelgen keste\" "
+"tańdańyz."
 
 msgid "The Text in a CodeBox cannot be Formatted."
-msgstr ""
+msgstr "CodeBox ishindegi mátindi pishimdeýge bolmaıdy."
 
 msgid "Node"
 msgstr "Tarmaq"
@@ -4577,7 +4590,7 @@ msgid "%s actions"
 msgstr "%s áreket"
 
 msgid "Move to "
-msgstr ""
+msgstr "Jyljytý orny: "
 
 msgid "Image"
 msgstr "Sýret"
@@ -4592,13 +4605,13 @@ msgid "Embedded File"
 msgstr "Endirilgen faıl"
 
 msgid "Terminal"
-msgstr ""
+msgstr "Termınal"
 
 msgid "Link"
 msgstr "Sılteme"
 
 msgid "Codebox"
-msgstr ""
+msgstr "CodeBox"
 
 msgid "Table Cell"
 msgstr "Keste uıashyǵy"
@@ -4607,7 +4620,7 @@ msgid "Context Menu:"
 msgstr "Mátinmándik mázir:"
 
 msgid "Use Line Wrapping (CodeBoxes and Tables)"
-msgstr ""
+msgstr "Jol aýystyrylý (CodeBox jáne kesteler)"
 
 msgid "Lock Password Protected Areas After"
 msgstr "Aımaqtardy qulyptaý:"
@@ -4619,7 +4632,7 @@ msgid "Ask Before AI Agents Delete"
 msgstr "JI agentteri joımas buryn suraý"
 
 msgid "Edit"
-msgstr ""
+msgstr "Túzetý"
 
 msgid "Insert"
 msgstr "Qystyrma"
@@ -4637,7 +4650,7 @@ msgid "Menu:"
 msgstr "Mázir:"
 
 msgid "end submenu"
-msgstr ""
+msgstr "ishki mázirdiń sońy"
 
 msgid "New Submenu..."
 msgstr "Jańa ishki mázir..."
@@ -4661,6 +4674,8 @@ msgid ""
 "This area contains a shared node whose other instances are outside it.\n"
 "Move them in or out before protecting the area."
 msgstr ""
+"Bul aımaqta basqa danalary aımaqtan tys ornalasqan ortaq tarmaq bar.\n"
+"Aımaqty qorǵamas buryn olardy ishke nemese syrtqa jyljytyńyz."
 
 msgid "Failed to read the content of the area."
 msgstr "Aımaq mazmunyn oqý múmkin bolmady."
@@ -4681,10 +4696,10 @@ msgid "Failed to restore the content of the area."
 msgstr "Aımaq mazmunyn qalpyna keltirý múmkin bolmady."
 
 msgid "Created:"
-msgstr ""
+msgstr "Jasalǵan:"
 
 msgid "Modified:"
-msgstr ""
+msgstr "Ózgertilgen:"
 
 msgid "Pixels"
 msgstr "Pıksel"
@@ -4711,19 +4726,19 @@ msgid "Rescan OCR"
 msgstr "OCR qaıtalaý"
 
 msgid "Queue full, try later"
-msgstr ""
+msgstr "Kezek toly, keıinirek kórińiz"
 
 msgid "Scanning..."
 msgstr "Skanerlenude..."
 
 msgid "Follow Preferences"
-msgstr ""
+msgstr "Parametrlerge sáıkes"
 
 msgid "Fit Content"
-msgstr ""
+msgstr "Mazmunǵa sáıkes"
 
 msgid "Fixed"
-msgstr ""
+msgstr "Bekitilgen"
 
 msgid "Color"
 msgstr "Tüs"
@@ -4747,7 +4762,7 @@ msgid "Min Height"
 msgstr "Eń az bıiktik"
 
 msgid "Rich Table (supports bold, italic, images, etc.)"
-msgstr ""
+msgstr "Pishimdelgen keste (qalyń, kólbeý, sýretter jáne t.b.)"
 
 msgid "Border Width"
 msgstr "Jiek qalyñdyğy"
@@ -4851,10 +4866,10 @@ msgid "OCR Scanned"
 msgstr "OCR arqyly oqylǵan"
 
 msgid "Undo Multiple Actions"
-msgstr ""
+msgstr "Birneshe áreketti boldyrmaý"
 
 msgid "Redo Multiple Actions"
-msgstr ""
+msgstr "Birneshe áreketti qaıtarý"
 
 msgid "No actions to undo"
 msgstr "Boldyrmaıtyn áreket joq"

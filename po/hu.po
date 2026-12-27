@@ -3203,10 +3203,12 @@ msgid "Are you sure to Reset to Default?"
 msgstr "Biztosan visszaállítod az alapértelmezett beállításokat?"
 
 msgid "A Fork of CherryTree"
-msgstr ""
+msgstr "A CherryTree egyik változata (fork)"
 
 msgid "This format cannot store password protected areas. Unlock them first."
 msgstr ""
+"Ez a formátum nem tud jelszóval védett területeket tárolni. Előbb oldja fel "
+"őket."
 
 #, c-format
 msgid "AI agent deletions allowed until %s"
@@ -3344,7 +3346,7 @@ msgid "Show Password"
 msgstr "Jelszó megjelenítése"
 
 msgid "Copied"
-msgstr ""
+msgstr "Másolva"
 
 msgid "AI Agent"
 msgstr "MI-ügynök"
@@ -3386,25 +3388,25 @@ msgid "Timeline"
 msgstr "Idővonal"
 
 msgid "Enable Node Size in Statusbar"
-msgstr ""
+msgstr "Csomópont méretének megjelenítése az állapotsávban"
 
 msgid "Enable Subnodes Count in Statusbar"
-msgstr ""
+msgstr "Alcsomópontok számának megjelenítése az állapotsávban"
 
 msgid "Show Node Name Header"
-msgstr ""
+msgstr "Navigációs sáv megjelenítése"
 
 msgid "Show Node Name in Header"
-msgstr ""
+msgstr "Csomópont nevének megjelenítése a navigációs sávban"
 
 msgid "Auto-Size Last Visited Node Buttons to Fit Name"
-msgstr ""
+msgstr "Az előzménygombok méretének igazítása a névhez"
 
 msgid "Last Visited Nodes as History (Allow Duplicates)"
-msgstr ""
+msgstr "Legutóbbi csomópontok előzményként (ismétlődés engedélyezése)"
 
 msgid "Header Bar Full Window Width"
-msgstr ""
+msgstr "Navigációs sáv az ablak teljes szélességében"
 
 msgid "Enable Timeline"
 msgstr "Idővonal bekapcsolása"
@@ -3416,6 +3418,8 @@ msgid ""
 "Entries are kept for this many days that CherryTree is actually used, not "
 "calendar days. 0 = unlimited."
 msgstr ""
+"A bejegyzések annyi napig maradnak meg, ahány napon a CherryTree-t "
+"ténylegesen használják, nem naptári napokig. 0 = korlátlan."
 
 msgid "Retention"
 msgstr "Megőrzés"
@@ -3434,7 +3438,7 @@ msgid "Highlight Color"
 msgstr "Kiemelés színe"
 
 msgid "Color of the area highlighted while a timeline entry is replayed."
-msgstr ""
+msgstr "Az idővonal egy bejegyzésének visszajátszásakor kiemelt terület színe."
 
 msgid "Replay"
 msgstr "Visszajátszás"
@@ -3490,19 +3494,23 @@ msgid "Node '%s' not found"
 msgstr "A(z) '%s' csomópont nem található"
 
 msgid "This format cannot store password protected areas."
-msgstr ""
+msgstr "Ez a formátum nem tud jelszóval védett területeket tárolni."
 
 msgid "Unlock these areas first, or save as a SQLite document:"
 msgstr ""
+"Előbb oldja fel ezeket a területeket, vagy mentse SQLite dokumentumként:"
 
 msgid "Save the Protected Content Unencrypted?"
-msgstr ""
+msgstr "Menti a védett tartalmat titkosítás nélkül?"
 
 msgid ""
 "This format cannot store password protected areas. The content of every "
 "protected area will be written to the new document unencrypted, and the "
 "protection will not carry over."
 msgstr ""
+"Ez a formátum nem tud jelszóval védett területeket tárolni. Minden védett "
+"terület tartalma titkosítás nélkül kerül az új dokumentumba, és a védelem "
+"nem marad meg."
 
 msgid "This node is already password protected."
 msgstr "Ez a csomópont már jelszóval védett."
@@ -3511,7 +3519,7 @@ msgid "This node is already inside a password protected area."
 msgstr "Ez a csomópont már egy jelszóval védett területen van."
 
 msgid "Password protected areas require the SQLite document format."
-msgstr ""
+msgstr "A jelszóval védett területekhez SQLite dokumentumformátum szükséges."
 
 msgid "This node is not password protected."
 msgstr "Ez a csomópont nincs jelszóval védve."
@@ -3539,7 +3547,7 @@ msgid "Inserting a Table inside a Rich Table Cell is not supported."
 msgstr "Táblázat beszúrása formázott táblázat cellájába nem támogatott."
 
 msgid "Inserting a CodeBox inside a Rich Table Cell is not supported."
-msgstr ""
+msgstr "CodeBox beszúrása formázott táblázat cellájába nem támogatott."
 
 msgid ""
 "Inserting a Table of Contents inside a Rich Table Cell is not supported."
@@ -3636,7 +3644,7 @@ msgid "Line Style"
 msgstr "Vonalstílus"
 
 msgid "Choose Color"
-msgstr ""
+msgstr "Szín kiválasztása"
 
 msgid "Stroke Color"
 msgstr "Vonal színe"
@@ -3666,10 +3674,10 @@ msgid "Insert Text"
 msgstr "Szöveg beszúrása"
 
 msgid "Text:"
-msgstr ""
+msgstr "Szöveg:"
 
 msgid "Font:"
-msgstr ""
+msgstr "Betűtípus:"
 
 msgid "Cut Strokes"
 msgstr "Vonalak kivágása"
@@ -3709,17 +3717,20 @@ msgid "To connect an agent, do this once:"
 msgstr "Egy ügynök csatlakoztatásához egyszer tegye meg ezt:"
 
 msgid "<b>Claude Code</b>, in a terminal:"
-msgstr ""
+msgstr "<b>Claude Code</b>, terminálban:"
 
 msgid "<b>Codex CLI</b>, in a terminal:"
-msgstr ""
+msgstr "<b>Codex CLI</b>, terminálban:"
 
 msgid "<b>Gemini CLI</b>, in ~/.gemini/settings.json under \"mcpServers\":"
 msgstr ""
+"<b>Gemini CLI</b>, itt: ~/.gemini/settings.json, a \"mcpServers\" alatt:"
 
 msgid ""
 "<b>GitHub Copilot</b>, in ~/.copilot/mcp-config.json under \"mcpServers\":"
 msgstr ""
+"<b>GitHub Copilot</b>, itt: ~/.copilot/mcp-config.json, a \"mcpServers\" "
+"alatt:"
 
 msgid ""
 "Deletions by an agent ask you first, and every change an agent makes can be "
@@ -3735,9 +3746,12 @@ msgid ""
 "The Text in this Table cannot be Formatted.\n"
 "To Format it, select \"Rich Table\" in \"Edit Table Properties\"."
 msgstr ""
+"A táblázat szövege nem formázható.\n"
+"A formázáshoz válassza a \"Formázott táblázat\" lehetőséget itt: \"Táblázat "
+"tulajdonságainak szerkesztése\"."
 
 msgid "The Text in a CodeBox cannot be Formatted."
-msgstr ""
+msgstr "A CodeBox szövege nem formázható."
 
 msgid "Node"
 msgstr "Csomópont"
@@ -3762,7 +3776,7 @@ msgid "%s actions"
 msgstr "%s művelet"
 
 msgid "Move to "
-msgstr ""
+msgstr "Áthelyezés ide: "
 
 msgid "Image"
 msgstr "Kép"
@@ -3777,13 +3791,13 @@ msgid "Embedded File"
 msgstr "Beágyazott fájl"
 
 msgid "Terminal"
-msgstr ""
+msgstr "Terminál"
 
 msgid "Link"
 msgstr "Hivatkozás"
 
 msgid "Codebox"
-msgstr ""
+msgstr "CodeBox"
 
 msgid "Table Cell"
 msgstr "Táblázatcella"
@@ -3792,7 +3806,7 @@ msgid "Context Menu:"
 msgstr "Helyi menü:"
 
 msgid "Use Line Wrapping (CodeBoxes and Tables)"
-msgstr ""
+msgstr "Hosszú sorok tördelése (CodeBoxok és táblázatok)"
 
 msgid "Lock Password Protected Areas After"
 msgstr "Jelszóval védett területek zárolása ennyi idő után"
@@ -3804,7 +3818,7 @@ msgid "Ask Before AI Agents Delete"
 msgstr "Kérdezzen, mielőtt az MI-ügynökök törölnek"
 
 msgid "Edit"
-msgstr ""
+msgstr "Szerkesztés"
 
 msgid "Insert"
 msgstr "Beszúrás"
@@ -3822,7 +3836,7 @@ msgid "Menu:"
 msgstr "Menü:"
 
 msgid "end submenu"
-msgstr ""
+msgstr "almenü vége"
 
 msgid "New Submenu..."
 msgstr "Új almenü..."
@@ -3846,6 +3860,9 @@ msgid ""
 "This area contains a shared node whose other instances are outside it.\n"
 "Move them in or out before protecting the area."
 msgstr ""
+"Ez a terület olyan megosztott csomópontot tartalmaz, amelynek más példányai "
+"a területen kívül vannak.\n"
+"A terület védelme előtt helyezze őket belülre vagy kívülre."
 
 msgid "Failed to read the content of the area."
 msgstr "A terület tartalmát nem sikerült beolvasni."
@@ -3866,10 +3883,10 @@ msgid "Failed to restore the content of the area."
 msgstr "A terület tartalmát nem sikerült visszaállítani."
 
 msgid "Created:"
-msgstr ""
+msgstr "Létrehozva:"
 
 msgid "Modified:"
-msgstr ""
+msgstr "Módosítva:"
 
 msgid "Pixels"
 msgstr "Képpont"
@@ -3896,19 +3913,19 @@ msgid "Rescan OCR"
 msgstr "OCR ismétlése"
 
 msgid "Queue full, try later"
-msgstr ""
+msgstr "A várólista megtelt, próbálja később"
 
 msgid "Scanning..."
 msgstr "Beolvasás..."
 
 msgid "Follow Preferences"
-msgstr ""
+msgstr "A beállítások szerint"
 
 msgid "Fit Content"
-msgstr ""
+msgstr "Tartalomhoz igazítás"
 
 msgid "Fixed"
-msgstr ""
+msgstr "Rögzített"
 
 msgid "Color"
 msgstr "Szín"
@@ -3932,7 +3949,7 @@ msgid "Min Height"
 msgstr "Legkisebb magasság"
 
 msgid "Rich Table (supports bold, italic, images, etc.)"
-msgstr ""
+msgstr "Formázott táblázat (félkövér, dőlt, képek stb. támogatása)"
 
 msgid "Border Width"
 msgstr "Szegély vastagsága"
@@ -4036,10 +4053,10 @@ msgid "OCR Scanned"
 msgstr "OCR-rel beolvasva"
 
 msgid "Undo Multiple Actions"
-msgstr ""
+msgstr "Több művelet visszavonása"
 
 msgid "Redo Multiple Actions"
-msgstr ""
+msgstr "Több művelet ismétlése"
 
 msgid "No actions to undo"
 msgstr "Nincs visszavonható művelet"

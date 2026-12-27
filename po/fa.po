@@ -3183,10 +3183,12 @@ msgid "Are you sure to Reset to Default?"
 msgstr "آیا از بازگرداندن به حالت پیش فرض اطمینان دارید؟"
 
 msgid "A Fork of CherryTree"
-msgstr ""
+msgstr "انشعابی از CherryTree"
 
 msgid "This format cannot store password protected areas. Unlock them first."
 msgstr ""
+"این قالب نمی‌تواند بخش‌های محافظت‌شده با رمز عبور را ذخیره کند. ابتدا قفل آن‌ها "
+"را باز کنید."
 
 #, c-format
 msgid "AI agent deletions allowed until %s"
@@ -3322,7 +3324,7 @@ msgid "Show Password"
 msgstr "نمایش رمز عبور"
 
 msgid "Copied"
-msgstr ""
+msgstr "رونوشت شد"
 
 msgid "AI Agent"
 msgstr "عامل هوش مصنوعی"
@@ -3363,25 +3365,25 @@ msgid "Timeline"
 msgstr "خط زمان"
 
 msgid "Enable Node Size in Statusbar"
-msgstr ""
+msgstr "نمایش اندازهٔ گره در نوار وضعیت"
 
 msgid "Enable Subnodes Count in Statusbar"
-msgstr ""
+msgstr "نمایش تعداد زیرگره‌ها در نوار وضعیت"
 
 msgid "Show Node Name Header"
-msgstr ""
+msgstr "نمایش سرصفحهٔ نام گره"
 
 msgid "Show Node Name in Header"
-msgstr ""
+msgstr "نمایش نام گره در سرصفحه"
 
 msgid "Auto-Size Last Visited Node Buttons to Fit Name"
-msgstr ""
+msgstr "تنظیم خودکار اندازهٔ دکمه‌های آخرین گره‌های بازدیدشده با نام"
 
 msgid "Last Visited Nodes as History (Allow Duplicates)"
-msgstr ""
+msgstr "آخرین گره‌های بازدیدشده به صورت تاریخچه (تکرار مجاز)"
 
 msgid "Header Bar Full Window Width"
-msgstr ""
+msgstr "نوار سرصفحه به پهنای کامل پنجره"
 
 msgid "Enable Timeline"
 msgstr "فعال کردن خط زمان"
@@ -3393,6 +3395,8 @@ msgid ""
 "Entries are kept for this many days that CherryTree is actually used, not "
 "calendar days. 0 = unlimited."
 msgstr ""
+"موردها به تعداد روزهایی که CherryTree واقعاً استفاده می‌شود نگه داشته می‌شوند، "
+"نه روزهای تقویمی. 0 = بدون محدودیت."
 
 msgid "Retention"
 msgstr "نگهداری"
@@ -3411,7 +3415,7 @@ msgid "Highlight Color"
 msgstr "رنگ برجسته‌سازی"
 
 msgid "Color of the area highlighted while a timeline entry is replayed."
-msgstr ""
+msgstr "رنگ بخشی که هنگام بازپخش یک مورد از خط زمان برجسته می‌شود."
 
 msgid "Replay"
 msgstr "بازپخش"
@@ -3467,19 +3471,22 @@ msgid "Node '%s' not found"
 msgstr "گره '%s' پیدا نشد"
 
 msgid "This format cannot store password protected areas."
-msgstr ""
+msgstr "این قالب نمی‌تواند بخش‌های محافظت‌شده با رمز عبور را ذخیره کند."
 
 msgid "Unlock these areas first, or save as a SQLite document:"
-msgstr ""
+msgstr "ابتدا قفل این بخش‌ها را باز کنید، یا به صورت سند SQLite ذخیره کنید:"
 
 msgid "Save the Protected Content Unencrypted?"
-msgstr ""
+msgstr "محتوای محافظت‌شده بدون رمزنگاری ذخیره شود؟"
 
 msgid ""
 "This format cannot store password protected areas. The content of every "
 "protected area will be written to the new document unencrypted, and the "
 "protection will not carry over."
 msgstr ""
+"این قالب نمی‌تواند بخش‌های محافظت‌شده با رمز عبور را ذخیره کند. محتوای همهٔ "
+"بخش‌های محافظت‌شده بدون رمزنگاری در سند جدید نوشته می‌شود و محافظت منتقل نخواهد "
+"شد."
 
 msgid "This node is already password protected."
 msgstr "این گره از پیش با رمز عبور محافظت شده است."
@@ -3488,7 +3495,7 @@ msgid "This node is already inside a password protected area."
 msgstr "این گره از پیش درون یک بخش محافظت‌شده با رمز عبور است."
 
 msgid "Password protected areas require the SQLite document format."
-msgstr ""
+msgstr "بخش‌های محافظت‌شده با رمز عبور به قالب سند SQLite نیاز دارند."
 
 msgid "This node is not password protected."
 msgstr "این گره با رمز عبور محافظت نشده است."
@@ -3516,7 +3523,7 @@ msgid "Inserting a Table inside a Rich Table Cell is not supported."
 msgstr "درج جدول در خانهٔ جدول قالب‌دار پشتیبانی نمی‌شود."
 
 msgid "Inserting a CodeBox inside a Rich Table Cell is not supported."
-msgstr ""
+msgstr "درج جعبه کد در خانهٔ جدول قالب‌دار پشتیبانی نمی‌شود."
 
 msgid ""
 "Inserting a Table of Contents inside a Rich Table Cell is not supported."
@@ -3613,7 +3620,7 @@ msgid "Line Style"
 msgstr "سبک خط"
 
 msgid "Choose Color"
-msgstr ""
+msgstr "انتخاب رنگ"
 
 msgid "Stroke Color"
 msgstr "رنگ خط"
@@ -3643,10 +3650,10 @@ msgid "Insert Text"
 msgstr "درج متن"
 
 msgid "Text:"
-msgstr ""
+msgstr "متن:"
 
 msgid "Font:"
-msgstr ""
+msgstr "قلم:"
 
 msgid "Cut Strokes"
 msgstr "بریدن خط‌ها"
@@ -3685,17 +3692,18 @@ msgid "To connect an agent, do this once:"
 msgstr "برای اتصال یک عامل، یک بار این کار را انجام دهید:"
 
 msgid "<b>Claude Code</b>, in a terminal:"
-msgstr ""
+msgstr "<b>Claude Code</b>، در پایانه:"
 
 msgid "<b>Codex CLI</b>, in a terminal:"
-msgstr ""
+msgstr "<b>Codex CLI</b>، در پایانه:"
 
 msgid "<b>Gemini CLI</b>, in ~/.gemini/settings.json under \"mcpServers\":"
-msgstr ""
+msgstr "<b>Gemini CLI</b>، در ~/.gemini/settings.json زیر \"mcpServers\":"
 
 msgid ""
 "<b>GitHub Copilot</b>, in ~/.copilot/mcp-config.json under \"mcpServers\":"
 msgstr ""
+"<b>GitHub Copilot</b>، در ~/.copilot/mcp-config.json زیر \"mcpServers\":"
 
 msgid ""
 "Deletions by an agent ask you first, and every change an agent makes can be "
@@ -3711,9 +3719,11 @@ msgid ""
 "The Text in this Table cannot be Formatted.\n"
 "To Format it, select \"Rich Table\" in \"Edit Table Properties\"."
 msgstr ""
+"متن این جدول را نمی‌توان قالب‌بندی کرد.\n"
+"برای قالب‌بندی آن، «جدول قالب‌دار» را در «ویرایش مشخصات جدول» انتخاب کنید."
 
 msgid "The Text in a CodeBox cannot be Formatted."
-msgstr ""
+msgstr "متن جعبه کد را نمی‌توان قالب‌بندی کرد."
 
 msgid "Node"
 msgstr "گره"
@@ -3738,7 +3748,7 @@ msgid "%s actions"
 msgstr "%s کار"
 
 msgid "Move to "
-msgstr ""
+msgstr "انتقال به "
 
 msgid "Image"
 msgstr "تصویر"
@@ -3753,13 +3763,13 @@ msgid "Embedded File"
 msgstr "فایل جاسازی‌شده"
 
 msgid "Terminal"
-msgstr ""
+msgstr "ترمینال"
 
 msgid "Link"
 msgstr "پیوند"
 
 msgid "Codebox"
-msgstr ""
+msgstr "جعبه کد"
 
 msgid "Table Cell"
 msgstr "خانهٔ جدول"
@@ -3768,7 +3778,7 @@ msgid "Context Menu:"
 msgstr "منوی زمینه:"
 
 msgid "Use Line Wrapping (CodeBoxes and Tables)"
-msgstr ""
+msgstr "استفاده از دسته بندی خط (جعبه‌های کد و جدول‌ها)"
 
 msgid "Lock Password Protected Areas After"
 msgstr "قفل کردن بخش‌های محافظت‌شده با رمز عبور پس از"
@@ -3780,7 +3790,7 @@ msgid "Ask Before AI Agents Delete"
 msgstr "پرسیدن پیش از حذف توسط عامل‌های هوش مصنوعی"
 
 msgid "Edit"
-msgstr ""
+msgstr "ویرایش"
 
 msgid "Insert"
 msgstr "درج"
@@ -3798,7 +3808,7 @@ msgid "Menu:"
 msgstr "منو:"
 
 msgid "end submenu"
-msgstr ""
+msgstr "پایان زیرمنو"
 
 msgid "New Submenu..."
 msgstr "زیرمنوی جدید..."
@@ -3822,6 +3832,8 @@ msgid ""
 "This area contains a shared node whose other instances are outside it.\n"
 "Move them in or out before protecting the area."
 msgstr ""
+"این بخش یک گره مشترک دارد که نمونه‌های دیگر آن بیرون از این بخش هستند.\n"
+"پیش از محافظت از بخش، آن‌ها را به داخل یا بیرون منتقل کنید."
 
 msgid "Failed to read the content of the area."
 msgstr "خواندن محتوای بخش ممکن نشد."
@@ -3842,10 +3854,10 @@ msgid "Failed to restore the content of the area."
 msgstr "بازگرداندن محتوای بخش ممکن نشد."
 
 msgid "Created:"
-msgstr ""
+msgstr "ایجاد:"
 
 msgid "Modified:"
-msgstr ""
+msgstr "تغییر:"
 
 msgid "Pixels"
 msgstr "پیکسل"
@@ -3872,19 +3884,19 @@ msgid "Rescan OCR"
 msgstr "تکرار OCR"
 
 msgid "Queue full, try later"
-msgstr ""
+msgstr "صف پر است، بعداً دوباره امتحان کنید"
 
 msgid "Scanning..."
 msgstr "در حال پویش..."
 
 msgid "Follow Preferences"
-msgstr ""
+msgstr "مطابق تنظیمات"
 
 msgid "Fit Content"
-msgstr ""
+msgstr "متناسب با محتوا"
 
 msgid "Fixed"
-msgstr ""
+msgstr "ثابت"
 
 msgid "Color"
 msgstr "رنگ"
@@ -3908,7 +3920,7 @@ msgid "Min Height"
 msgstr "کمترین ارتفاع"
 
 msgid "Rich Table (supports bold, italic, images, etc.)"
-msgstr ""
+msgstr "جدول قالب‌دار (پشتیبانی از پررنگ، کج، تصویر و غیره)"
 
 msgid "Border Width"
 msgstr "ضخامت حاشیه"
@@ -4012,10 +4024,10 @@ msgid "OCR Scanned"
 msgstr "خوانده‌شده با OCR"
 
 msgid "Undo Multiple Actions"
-msgstr ""
+msgstr "برگشت چند عملیات"
 
 msgid "Redo Multiple Actions"
-msgstr ""
+msgstr "انجام مجدد چند عملیات"
 
 msgid "No actions to undo"
 msgstr "کاری برای واگرد نیست"

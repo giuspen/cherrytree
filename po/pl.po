@@ -3188,10 +3188,12 @@ msgid "Are you sure to Reset to Default?"
 msgstr "Jesteś pewien, że chcesz przywrócić ustawienia do wartości domyślnych?"
 
 msgid "A Fork of CherryTree"
-msgstr ""
+msgstr "Odgałęzienie (fork) programu CherryTree"
 
 msgid "This format cannot store password protected areas. Unlock them first."
 msgstr ""
+"Ten format nie może przechowywać obszarów chronionych hasłem. Najpierw je "
+"odblokuj."
 
 #, c-format
 msgid "AI agent deletions allowed until %s"
@@ -3327,7 +3329,7 @@ msgid "Show Password"
 msgstr "Pokaż hasło"
 
 msgid "Copied"
-msgstr ""
+msgstr "Skopiowano"
 
 msgid "AI Agent"
 msgstr "Agent AI"
@@ -3368,25 +3370,25 @@ msgid "Timeline"
 msgstr "Oś czasu"
 
 msgid "Enable Node Size in Statusbar"
-msgstr ""
+msgstr "Włącz rozmiar gałęzi w pasku statusu"
 
 msgid "Enable Subnodes Count in Statusbar"
-msgstr ""
+msgstr "Włącz liczbę podgałęzi w pasku statusu"
 
 msgid "Show Node Name Header"
-msgstr ""
+msgstr "Wyświetl nagłówek nazwy gałęzi"
 
 msgid "Show Node Name in Header"
-msgstr ""
+msgstr "Wyświetl nazwę gałęzi w nagłówku"
 
 msgid "Auto-Size Last Visited Node Buttons to Fit Name"
-msgstr ""
+msgstr "Dopasuj przyciski ostatnio odwiedzonych gałęzi do nazwy"
 
 msgid "Last Visited Nodes as History (Allow Duplicates)"
-msgstr ""
+msgstr "Ostatnio odwiedzone gałęzie jako historia (zezwalaj na powtórzenia)"
 
 msgid "Header Bar Full Window Width"
-msgstr ""
+msgstr "Pasek nagłówka na całą szerokość okna"
 
 msgid "Enable Timeline"
 msgstr "Włącz oś czasu"
@@ -3398,6 +3400,8 @@ msgid ""
 "Entries are kept for this many days that CherryTree is actually used, not "
 "calendar days. 0 = unlimited."
 msgstr ""
+"Wpisy są przechowywane przez tyle dni, w których CherryTree jest naprawdę "
+"używane, a nie dni kalendarzowych. 0 = bez ograniczeń."
 
 msgid "Retention"
 msgstr "Przechowywanie"
@@ -3416,7 +3420,7 @@ msgid "Highlight Color"
 msgstr "Kolor podświetlenia"
 
 msgid "Color of the area highlighted while a timeline entry is replayed."
-msgstr ""
+msgstr "Kolor obszaru podświetlanego podczas odtwarzania wpisu osi czasu."
 
 msgid "Replay"
 msgstr "Odtwarzanie"
@@ -3472,19 +3476,22 @@ msgid "Node '%s' not found"
 msgstr "Nie znaleziono gałęzi '%s'"
 
 msgid "This format cannot store password protected areas."
-msgstr ""
+msgstr "Ten format nie może przechowywać obszarów chronionych hasłem."
 
 msgid "Unlock these areas first, or save as a SQLite document:"
-msgstr ""
+msgstr "Najpierw odblokuj te obszary lub zapisz jako dokument SQLite:"
 
 msgid "Save the Protected Content Unencrypted?"
-msgstr ""
+msgstr "Zapisać chronioną zawartość bez szyfrowania?"
 
 msgid ""
 "This format cannot store password protected areas. The content of every "
 "protected area will be written to the new document unencrypted, and the "
 "protection will not carry over."
 msgstr ""
+"Ten format nie może przechowywać obszarów chronionych hasłem. Zawartość "
+"każdego chronionego obszaru zostanie zapisana w nowym dokumencie bez "
+"szyfrowania, a ochrona nie zostanie przeniesiona."
 
 msgid "This node is already password protected."
 msgstr "Ta gałąź jest już chroniona hasłem."
@@ -3493,7 +3500,7 @@ msgid "This node is already inside a password protected area."
 msgstr "Ta gałąź jest już w obszarze chronionym hasłem."
 
 msgid "Password protected areas require the SQLite document format."
-msgstr ""
+msgstr "Obszary chronione hasłem wymagają formatu dokumentu SQLite."
 
 msgid "This node is not password protected."
 msgstr "Ta gałąź nie jest chroniona hasłem."
@@ -3524,6 +3531,7 @@ msgstr ""
 
 msgid "Inserting a CodeBox inside a Rich Table Cell is not supported."
 msgstr ""
+"Wstawianie pola kodu do komórki tabeli z formatowaniem nie jest obsługiwane."
 
 msgid ""
 "Inserting a Table of Contents inside a Rich Table Cell is not supported."
@@ -3622,7 +3630,7 @@ msgid "Line Style"
 msgstr "Styl linii"
 
 msgid "Choose Color"
-msgstr ""
+msgstr "Wybierz kolor"
 
 msgid "Stroke Color"
 msgstr "Kolor linii"
@@ -3652,10 +3660,10 @@ msgid "Insert Text"
 msgstr "Wstaw tekst"
 
 msgid "Text:"
-msgstr ""
+msgstr "Tekst:"
 
 msgid "Font:"
-msgstr ""
+msgstr "Czcionka:"
 
 msgid "Cut Strokes"
 msgstr "Wytnij linie"
@@ -3694,17 +3702,20 @@ msgid "To connect an agent, do this once:"
 msgstr "Aby połączyć agenta, zrób to jeden raz:"
 
 msgid "<b>Claude Code</b>, in a terminal:"
-msgstr ""
+msgstr "<b>Claude Code</b>, w terminalu:"
 
 msgid "<b>Codex CLI</b>, in a terminal:"
-msgstr ""
+msgstr "<b>Codex CLI</b>, w terminalu:"
 
 msgid "<b>Gemini CLI</b>, in ~/.gemini/settings.json under \"mcpServers\":"
 msgstr ""
+"<b>Gemini CLI</b>, w pliku ~/.gemini/settings.json w sekcji \"mcpServers\":"
 
 msgid ""
 "<b>GitHub Copilot</b>, in ~/.copilot/mcp-config.json under \"mcpServers\":"
 msgstr ""
+"<b>GitHub Copilot</b>, w pliku ~/.copilot/mcp-config.json w sekcji "
+"\"mcpServers\":"
 
 msgid ""
 "Deletions by an agent ask you first, and every change an agent makes can be "
@@ -3720,9 +3731,12 @@ msgid ""
 "The Text in this Table cannot be Formatted.\n"
 "To Format it, select \"Rich Table\" in \"Edit Table Properties\"."
 msgstr ""
+"Tekstu w tej tabeli nie można formatować.\n"
+"Aby go sformatować, wybierz \"Tabela z formatowaniem\" w \"Edytuj "
+"właściwości tabeli\"."
 
 msgid "The Text in a CodeBox cannot be Formatted."
-msgstr ""
+msgstr "Tekstu w polu kodu nie można formatować."
 
 msgid "Node"
 msgstr "Gałąź"
@@ -3747,7 +3761,7 @@ msgid "%s actions"
 msgstr "Akcje: %s"
 
 msgid "Move to "
-msgstr ""
+msgstr "Przenieś do "
 
 msgid "Image"
 msgstr "Obraz"
@@ -3762,13 +3776,13 @@ msgid "Embedded File"
 msgstr "Osadzony plik"
 
 msgid "Terminal"
-msgstr ""
+msgstr "Terminal"
 
 msgid "Link"
 msgstr "Odnośnik"
 
 msgid "Codebox"
-msgstr ""
+msgstr "Pole kodu"
 
 msgid "Table Cell"
 msgstr "Komórka tabeli"
@@ -3777,7 +3791,7 @@ msgid "Context Menu:"
 msgstr "Menu kontekstowe:"
 
 msgid "Use Line Wrapping (CodeBoxes and Tables)"
-msgstr ""
+msgstr "Użyj zawijania wierszy (pola kodu i tabele)"
 
 msgid "Lock Password Protected Areas After"
 msgstr "Blokuj obszary chronione hasłem po"
@@ -3789,7 +3803,7 @@ msgid "Ask Before AI Agents Delete"
 msgstr "Pytaj, zanim agenci AI coś usuną"
 
 msgid "Edit"
-msgstr ""
+msgstr "Edycja"
 
 msgid "Insert"
 msgstr "Dodaj"
@@ -3807,7 +3821,7 @@ msgid "Menu:"
 msgstr "Menu:"
 
 msgid "end submenu"
-msgstr ""
+msgstr "koniec podmenu"
 
 msgid "New Submenu..."
 msgstr "Nowe podmenu..."
@@ -3831,6 +3845,8 @@ msgid ""
 "This area contains a shared node whose other instances are outside it.\n"
 "Move them in or out before protecting the area."
 msgstr ""
+"Ten obszar zawiera gałąź wspólną, której inne wystąpienia są poza nim.\n"
+"Przenieś je do środka lub na zewnątrz przed włączeniem ochrony obszaru."
 
 msgid "Failed to read the content of the area."
 msgstr "Nie udało się odczytać zawartości obszaru."
@@ -3851,10 +3867,10 @@ msgid "Failed to restore the content of the area."
 msgstr "Nie udało się przywrócić zawartości obszaru."
 
 msgid "Created:"
-msgstr ""
+msgstr "Utworzono:"
 
 msgid "Modified:"
-msgstr ""
+msgstr "Zmodyfikowano:"
 
 msgid "Pixels"
 msgstr "Piksele"
@@ -3881,19 +3897,19 @@ msgid "Rescan OCR"
 msgstr "Powtórz OCR"
 
 msgid "Queue full, try later"
-msgstr ""
+msgstr "Kolejka pełna, spróbuj później"
 
 msgid "Scanning..."
 msgstr "Skanowanie..."
 
 msgid "Follow Preferences"
-msgstr ""
+msgstr "Zgodnie z ustawieniami"
 
 msgid "Fit Content"
-msgstr ""
+msgstr "Dopasuj do zawartości"
 
 msgid "Fixed"
-msgstr ""
+msgstr "Stały"
 
 msgid "Color"
 msgstr "Kolor"
@@ -3917,7 +3933,7 @@ msgid "Min Height"
 msgstr "Minimalna wysokość"
 
 msgid "Rich Table (supports bold, italic, images, etc.)"
-msgstr ""
+msgstr "Tabela z formatowaniem (obsługuje pogrubienie, kursywę, obrazy itp.)"
 
 msgid "Border Width"
 msgstr "Szerokość obramowania"
@@ -4021,10 +4037,10 @@ msgid "OCR Scanned"
 msgstr "Odczytane przez OCR"
 
 msgid "Undo Multiple Actions"
-msgstr ""
+msgstr "Cofnij wiele działań"
 
 msgid "Redo Multiple Actions"
-msgstr ""
+msgstr "Ponów wiele działań"
 
 msgid "No actions to undo"
 msgstr "Nie ma czego cofnąć"

@@ -3206,10 +3206,12 @@ msgid "Are you sure to Reset to Default?"
 msgstr "Jeste li sigurni da želite resetirati na defaultne vrijednosti?"
 
 msgid "A Fork of CherryTree"
-msgstr ""
+msgstr "Izdvojena inačica (fork) programa CherryTree"
 
 msgid "This format cannot store password protected areas. Unlock them first."
 msgstr ""
+"Ovaj format ne može spremiti područja zaštićena lozinkom. Prvo ih "
+"otključajte."
 
 #, c-format
 msgid "AI agent deletions allowed until %s"
@@ -3345,7 +3347,7 @@ msgid "Show Password"
 msgstr "Prikaži lozinku"
 
 msgid "Copied"
-msgstr ""
+msgstr "Kopirano"
 
 msgid "AI Agent"
 msgstr "AI agent"
@@ -3386,25 +3388,25 @@ msgid "Timeline"
 msgstr "Vremenska crta"
 
 msgid "Enable Node Size in Statusbar"
-msgstr ""
+msgstr "Omogući veličinu čvora na statusnoj traci"
 
 msgid "Enable Subnodes Count in Statusbar"
-msgstr ""
+msgstr "Omogući broj podčvorova na statusnoj traci"
 
 msgid "Show Node Name Header"
-msgstr ""
+msgstr "Prikaži zaglavlje s imenom čvora"
 
 msgid "Show Node Name in Header"
-msgstr ""
+msgstr "Prikaži ime čvora u zaglavlju"
 
 msgid "Auto-Size Last Visited Node Buttons to Fit Name"
-msgstr ""
+msgstr "Automatski prilagodi gumbe zadnjih posjećenih čvorova imenu"
 
 msgid "Last Visited Nodes as History (Allow Duplicates)"
-msgstr ""
+msgstr "Zadnji posjećeni čvorovi kao povijest (dopusti ponavljanja)"
 
 msgid "Header Bar Full Window Width"
-msgstr ""
+msgstr "Zaglavlje preko cijele širine prozora"
 
 msgid "Enable Timeline"
 msgstr "Uključi vremensku crtu"
@@ -3416,6 +3418,8 @@ msgid ""
 "Entries are kept for this many days that CherryTree is actually used, not "
 "calendar days. 0 = unlimited."
 msgstr ""
+"Unosi se čuvaju onoliko dana koliko se CherryTree stvarno koristi, a ne "
+"kalendarskih dana. 0 = neograničeno."
 
 msgid "Retention"
 msgstr "Čuvanje"
@@ -3435,6 +3439,7 @@ msgstr "Boja isticanja"
 
 msgid "Color of the area highlighted while a timeline entry is replayed."
 msgstr ""
+"Boja područja koje se ističe tijekom reprodukcije unosa vremenske crte."
 
 msgid "Replay"
 msgstr "Reprodukcija"
@@ -3490,19 +3495,22 @@ msgid "Node '%s' not found"
 msgstr "Čvor '%s' nije pronađen"
 
 msgid "This format cannot store password protected areas."
-msgstr ""
+msgstr "Ovaj format ne može spremiti područja zaštićena lozinkom."
 
 msgid "Unlock these areas first, or save as a SQLite document:"
-msgstr ""
+msgstr "Prvo otključajte ova područja ili spremite kao SQLite dokument:"
 
 msgid "Save the Protected Content Unencrypted?"
-msgstr ""
+msgstr "Spremiti zaštićeni sadržaj nešifriran?"
 
 msgid ""
 "This format cannot store password protected areas. The content of every "
 "protected area will be written to the new document unencrypted, and the "
 "protection will not carry over."
 msgstr ""
+"Ovaj format ne može spremiti područja zaštićena lozinkom. Sadržaj svakog "
+"zaštićenog područja bit će zapisan u novi dokument nešifriran, a zaštita se "
+"neće prenijeti."
 
 msgid "This node is already password protected."
 msgstr "Ovaj čvor je već zaštićen lozinkom."
@@ -3511,7 +3519,7 @@ msgid "This node is already inside a password protected area."
 msgstr "Ovaj čvor je već unutar područja zaštićenog lozinkom."
 
 msgid "Password protected areas require the SQLite document format."
-msgstr ""
+msgstr "Područja zaštićena lozinkom zahtijevaju format dokumenta SQLite."
 
 msgid "This node is not password protected."
 msgstr "Ovaj čvor nije zaštićen lozinkom."
@@ -3539,7 +3547,7 @@ msgid "Inserting a Table inside a Rich Table Cell is not supported."
 msgstr "Umetanje tablice u ćeliju oblikovane tablice nije podržano."
 
 msgid "Inserting a CodeBox inside a Rich Table Cell is not supported."
-msgstr ""
+msgstr "Umetanje CodeBoxa u ćeliju oblikovane tablice nije podržano."
 
 msgid ""
 "Inserting a Table of Contents inside a Rich Table Cell is not supported."
@@ -3636,7 +3644,7 @@ msgid "Line Style"
 msgstr "Stil crte"
 
 msgid "Choose Color"
-msgstr ""
+msgstr "Odaberi boju"
 
 msgid "Stroke Color"
 msgstr "Boja crte"
@@ -3666,10 +3674,10 @@ msgid "Insert Text"
 msgstr "Umetni tekst"
 
 msgid "Text:"
-msgstr ""
+msgstr "Tekst:"
 
 msgid "Font:"
-msgstr ""
+msgstr "Font:"
 
 msgid "Cut Strokes"
 msgstr "Izreži poteze"
@@ -3708,17 +3716,18 @@ msgid "To connect an agent, do this once:"
 msgstr "Za povezivanje agenta učinite ovo jednom:"
 
 msgid "<b>Claude Code</b>, in a terminal:"
-msgstr ""
+msgstr "<b>Claude Code</b>, u terminalu:"
 
 msgid "<b>Codex CLI</b>, in a terminal:"
-msgstr ""
+msgstr "<b>Codex CLI</b>, u terminalu:"
 
 msgid "<b>Gemini CLI</b>, in ~/.gemini/settings.json under \"mcpServers\":"
-msgstr ""
+msgstr "<b>Gemini CLI</b>, u ~/.gemini/settings.json pod \"mcpServers\":"
 
 msgid ""
 "<b>GitHub Copilot</b>, in ~/.copilot/mcp-config.json under \"mcpServers\":"
 msgstr ""
+"<b>GitHub Copilot</b>, u ~/.copilot/mcp-config.json pod \"mcpServers\":"
 
 msgid ""
 "Deletions by an agent ask you first, and every change an agent makes can be "
@@ -3734,9 +3743,12 @@ msgid ""
 "The Text in this Table cannot be Formatted.\n"
 "To Format it, select \"Rich Table\" in \"Edit Table Properties\"."
 msgstr ""
+"Tekst u ovoj tablici ne može se oblikovati.\n"
+"Da biste ga oblikovali, odaberite \"Oblikovana tablica\" u \"Uređivanje "
+"svojstava tablice\"."
 
 msgid "The Text in a CodeBox cannot be Formatted."
-msgstr ""
+msgstr "Tekst u CodeBoxu ne može se oblikovati."
 
 msgid "Node"
 msgstr "Čvor"
@@ -3761,7 +3773,7 @@ msgid "%s actions"
 msgstr "Radnje: %s"
 
 msgid "Move to "
-msgstr ""
+msgstr "Premjesti u "
 
 msgid "Image"
 msgstr "Slika"
@@ -3776,13 +3788,13 @@ msgid "Embedded File"
 msgstr "Ugrađena datoteka"
 
 msgid "Terminal"
-msgstr ""
+msgstr "Terminal"
 
 msgid "Link"
 msgstr "Poveznica"
 
 msgid "Codebox"
-msgstr ""
+msgstr "CodeBox"
 
 msgid "Table Cell"
 msgstr "Ćelija tablice"
@@ -3791,7 +3803,7 @@ msgid "Context Menu:"
 msgstr "Kontekstni izbornik:"
 
 msgid "Use Line Wrapping (CodeBoxes and Tables)"
-msgstr ""
+msgstr "Koristite Line Wrapping (CodeBoxovi i tablice)"
 
 msgid "Lock Password Protected Areas After"
 msgstr "Zaključaj područja zaštićena lozinkom nakon"
@@ -3803,7 +3815,7 @@ msgid "Ask Before AI Agents Delete"
 msgstr "Pitaj prije nego što AI agenti brišu"
 
 msgid "Edit"
-msgstr ""
+msgstr "Uredi"
 
 msgid "Insert"
 msgstr "Umetni"
@@ -3821,7 +3833,7 @@ msgid "Menu:"
 msgstr "Izbornik:"
 
 msgid "end submenu"
-msgstr ""
+msgstr "kraj podizbornika"
 
 msgid "New Submenu..."
 msgstr "Novi podizbornik..."
@@ -3845,6 +3857,8 @@ msgid ""
 "This area contains a shared node whose other instances are outside it.\n"
 "Move them in or out before protecting the area."
 msgstr ""
+"Ovo područje sadrži dijeljeni čvor čije su druge instance izvan njega.\n"
+"Premjestite ih unutra ili van prije zaštite područja."
 
 msgid "Failed to read the content of the area."
 msgstr "Sadržaj područja nije bilo moguće pročitati."
@@ -3865,10 +3879,10 @@ msgid "Failed to restore the content of the area."
 msgstr "Sadržaj područja nije bilo moguće vratiti."
 
 msgid "Created:"
-msgstr ""
+msgstr "Stvoreno:"
 
 msgid "Modified:"
-msgstr ""
+msgstr "Izmijenjeno:"
 
 msgid "Pixels"
 msgstr "Pikseli"
@@ -3895,19 +3909,19 @@ msgid "Rescan OCR"
 msgstr "Ponovi OCR"
 
 msgid "Queue full, try later"
-msgstr ""
+msgstr "Red čekanja je pun, pokušajte kasnije"
 
 msgid "Scanning..."
 msgstr "Skeniranje..."
 
 msgid "Follow Preferences"
-msgstr ""
+msgstr "Prema postavkama"
 
 msgid "Fit Content"
-msgstr ""
+msgstr "Prilagodi sadržaju"
 
 msgid "Fixed"
-msgstr ""
+msgstr "Fiksno"
 
 msgid "Color"
 msgstr "Boja"
@@ -3931,7 +3945,7 @@ msgid "Min Height"
 msgstr "Najmanja visina"
 
 msgid "Rich Table (supports bold, italic, images, etc.)"
-msgstr ""
+msgstr "Oblikovana tablica (podržava podebljano, kurziv, slike itd.)"
 
 msgid "Border Width"
 msgstr "Širina obruba"
@@ -4035,10 +4049,10 @@ msgid "OCR Scanned"
 msgstr "Pročitano OCR-om"
 
 msgid "Undo Multiple Actions"
-msgstr ""
+msgstr "Poništi više radnji"
 
 msgid "Redo Multiple Actions"
-msgstr ""
+msgstr "Vrati više radnji"
 
 msgid "No actions to undo"
 msgstr "Nema radnji za poništavanje"

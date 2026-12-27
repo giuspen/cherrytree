@@ -3211,10 +3211,12 @@ msgid "Are you sure to Reset to Default?"
 msgstr "Zeker dat u wilt teruggaan naar de standaardwaarde?"
 
 msgid "A Fork of CherryTree"
-msgstr ""
+msgstr "Een fork van CherryTree"
 
 msgid "This format cannot store password protected areas. Unlock them first."
 msgstr ""
+"Dit formaat kan geen met een wachtwoord beveiligde gebieden opslaan. "
+"Ontgrendel ze eerst."
 
 #, c-format
 msgid "AI agent deletions allowed until %s"
@@ -3351,7 +3353,7 @@ msgid "Show Password"
 msgstr "Wachtwoord tonen"
 
 msgid "Copied"
-msgstr ""
+msgstr "Gekopieerd"
 
 msgid "AI Agent"
 msgstr "AI-agent"
@@ -3392,25 +3394,25 @@ msgid "Timeline"
 msgstr "Tijdlijn"
 
 msgid "Enable Node Size in Statusbar"
-msgstr ""
+msgstr "Toon knoopgrootte in statusbalk"
 
 msgid "Enable Subnodes Count in Statusbar"
-msgstr ""
+msgstr "Toon aantal subknopen in statusbalk"
 
 msgid "Show Node Name Header"
-msgstr ""
+msgstr "Knoopnaambalk weergeven"
 
 msgid "Show Node Name in Header"
-msgstr ""
+msgstr "Knoopnaam in de balk weergeven"
 
 msgid "Auto-Size Last Visited Node Buttons to Fit Name"
-msgstr ""
+msgstr "Knoppen van laatst bezochte knopen aanpassen aan de naam"
 
 msgid "Last Visited Nodes as History (Allow Duplicates)"
-msgstr ""
+msgstr "Laatst bezochte knopen als geschiedenis (dubbele toestaan)"
 
 msgid "Header Bar Full Window Width"
-msgstr ""
+msgstr "Knoopnaambalk over de volledige vensterbreedte"
 
 msgid "Enable Timeline"
 msgstr "Tijdlijn inschakelen"
@@ -3422,6 +3424,8 @@ msgid ""
 "Entries are kept for this many days that CherryTree is actually used, not "
 "calendar days. 0 = unlimited."
 msgstr ""
+"Items worden zoveel dagen bewaard als CherryTree echt gebruikt wordt, geen "
+"kalenderdagen. 0 = onbeperkt."
 
 msgid "Retention"
 msgstr "Bewaren"
@@ -3441,6 +3445,8 @@ msgstr "Markeerkleur"
 
 msgid "Color of the area highlighted while a timeline entry is replayed."
 msgstr ""
+"Kleur van het gebied dat wordt gemarkeerd tijdens het afspelen van een item "
+"van de tijdlijn."
 
 msgid "Replay"
 msgstr "Afspelen"
@@ -3496,19 +3502,22 @@ msgid "Node '%s' not found"
 msgstr "Knoop '%s' niet gevonden"
 
 msgid "This format cannot store password protected areas."
-msgstr ""
+msgstr "Dit formaat kan geen met een wachtwoord beveiligde gebieden opslaan."
 
 msgid "Unlock these areas first, or save as a SQLite document:"
-msgstr ""
+msgstr "Ontgrendel eerst deze gebieden, of sla op als SQLite-document:"
 
 msgid "Save the Protected Content Unencrypted?"
-msgstr ""
+msgstr "De beveiligde inhoud onversleuteld opslaan?"
 
 msgid ""
 "This format cannot store password protected areas. The content of every "
 "protected area will be written to the new document unencrypted, and the "
 "protection will not carry over."
 msgstr ""
+"Dit formaat kan geen met een wachtwoord beveiligde gebieden opslaan. De "
+"inhoud van elk beveiligd gebied wordt onversleuteld in het nieuwe document "
+"geschreven, en de beveiliging wordt niet overgenomen."
 
 msgid "This node is already password protected."
 msgstr "Deze knoop is al met een wachtwoord beveiligd."
@@ -3518,6 +3527,7 @@ msgstr "Deze knoop staat al in een met een wachtwoord beveiligd gebied."
 
 msgid "Password protected areas require the SQLite document format."
 msgstr ""
+"Met een wachtwoord beveiligde gebieden vereisen het SQLite-documentformaat."
 
 msgid "This node is not password protected."
 msgstr "Deze knoop is niet met een wachtwoord beveiligd."
@@ -3549,6 +3559,8 @@ msgstr ""
 
 msgid "Inserting a CodeBox inside a Rich Table Cell is not supported."
 msgstr ""
+"Een codevak invoegen in een cel van een uitgebreide tabel wordt niet "
+"ondersteund."
 
 msgid ""
 "Inserting a Table of Contents inside a Rich Table Cell is not supported."
@@ -3647,7 +3659,7 @@ msgid "Line Style"
 msgstr "Lijnstijl"
 
 msgid "Choose Color"
-msgstr ""
+msgstr "Kleur kiezen"
 
 msgid "Stroke Color"
 msgstr "Lijnkleur"
@@ -3677,10 +3689,10 @@ msgid "Insert Text"
 msgstr "Tekst invoegen"
 
 msgid "Text:"
-msgstr ""
+msgstr "Tekst:"
 
 msgid "Font:"
-msgstr ""
+msgstr "Lettertype:"
 
 msgid "Cut Strokes"
 msgstr "Lijnen knippen"
@@ -3719,17 +3731,18 @@ msgid "To connect an agent, do this once:"
 msgstr "Doe dit één keer om een agent te verbinden:"
 
 msgid "<b>Claude Code</b>, in a terminal:"
-msgstr ""
+msgstr "<b>Claude Code</b>, in een terminal:"
 
 msgid "<b>Codex CLI</b>, in a terminal:"
-msgstr ""
+msgstr "<b>Codex CLI</b>, in een terminal:"
 
 msgid "<b>Gemini CLI</b>, in ~/.gemini/settings.json under \"mcpServers\":"
-msgstr ""
+msgstr "<b>Gemini CLI</b>, in ~/.gemini/settings.json onder \"mcpServers\":"
 
 msgid ""
 "<b>GitHub Copilot</b>, in ~/.copilot/mcp-config.json under \"mcpServers\":"
 msgstr ""
+"<b>GitHub Copilot</b>, in ~/.copilot/mcp-config.json onder \"mcpServers\":"
 
 msgid ""
 "Deletions by an agent ask you first, and every change an agent makes can be "
@@ -3745,9 +3758,12 @@ msgid ""
 "The Text in this Table cannot be Formatted.\n"
 "To Format it, select \"Rich Table\" in \"Edit Table Properties\"."
 msgstr ""
+"De tekst in deze tabel kan niet worden opgemaakt.\n"
+"Selecteer \"Uitgebreide tabel\" in \"Wijzig tabeleigenschappen\" om de tekst "
+"op te maken."
 
 msgid "The Text in a CodeBox cannot be Formatted."
-msgstr ""
+msgstr "De tekst in een codevak kan niet worden opgemaakt."
 
 msgid "Node"
 msgstr "Knoop"
@@ -3772,7 +3788,7 @@ msgid "%s actions"
 msgstr "%s acties"
 
 msgid "Move to "
-msgstr ""
+msgstr "Verplaatsen naar "
 
 msgid "Image"
 msgstr "Afbeelding"
@@ -3787,13 +3803,13 @@ msgid "Embedded File"
 msgstr "Ingesloten bestand"
 
 msgid "Terminal"
-msgstr ""
+msgstr "Terminal"
 
 msgid "Link"
 msgstr "Link"
 
 msgid "Codebox"
-msgstr ""
+msgstr "Codevak"
 
 msgid "Table Cell"
 msgstr "Tabelcel"
@@ -3802,7 +3818,7 @@ msgid "Context Menu:"
 msgstr "Contextmenu:"
 
 msgid "Use Line Wrapping (CodeBoxes and Tables)"
-msgstr ""
+msgstr "Regelterugloop gebruiken (codevakken en tabellen)"
 
 msgid "Lock Password Protected Areas After"
 msgstr "Beveiligde gebieden vergrendelen na"
@@ -3814,7 +3830,7 @@ msgid "Ask Before AI Agents Delete"
 msgstr "Vragen voordat AI-agenten verwijderen"
 
 msgid "Edit"
-msgstr ""
+msgstr "Bewerken"
 
 msgid "Insert"
 msgstr "Invoegen"
@@ -3832,7 +3848,7 @@ msgid "Menu:"
 msgstr "Menu:"
 
 msgid "end submenu"
-msgstr ""
+msgstr "einde submenu"
 
 msgid "New Submenu..."
 msgstr "Nieuw submenu..."
@@ -3856,6 +3872,9 @@ msgid ""
 "This area contains a shared node whose other instances are outside it.\n"
 "Move them in or out before protecting the area."
 msgstr ""
+"Dit gebied bevat een gedeelde knoop waarvan andere exemplaren zich erbuiten "
+"bevinden.\n"
+"Verplaats ze naar binnen of naar buiten voordat u het gebied beveiligt."
 
 msgid "Failed to read the content of the area."
 msgstr "De inhoud van het gebied kon niet worden gelezen."
@@ -3876,10 +3895,10 @@ msgid "Failed to restore the content of the area."
 msgstr "De inhoud van het gebied kon niet worden hersteld."
 
 msgid "Created:"
-msgstr ""
+msgstr "Aangemaakt:"
 
 msgid "Modified:"
-msgstr ""
+msgstr "Gewijzigd:"
 
 msgid "Pixels"
 msgstr "Pixels"
@@ -3906,19 +3925,19 @@ msgid "Rescan OCR"
 msgstr "OCR opnieuw uitvoeren"
 
 msgid "Queue full, try later"
-msgstr ""
+msgstr "Wachtrij vol, probeer het later opnieuw"
 
 msgid "Scanning..."
 msgstr "Bezig met scannen..."
 
 msgid "Follow Preferences"
-msgstr ""
+msgstr "Volgens instellingen"
 
 msgid "Fit Content"
-msgstr ""
+msgstr "Aanpassen aan inhoud"
 
 msgid "Fixed"
-msgstr ""
+msgstr "Vast"
 
 msgid "Color"
 msgstr "Kleur"
@@ -3942,7 +3961,7 @@ msgid "Min Height"
 msgstr "Minimale hoogte"
 
 msgid "Rich Table (supports bold, italic, images, etc.)"
-msgstr ""
+msgstr "Uitgebreide tabel (ondersteunt vet, cursief, afbeeldingen, enz.)"
 
 msgid "Border Width"
 msgstr "Randbreedte"
@@ -4046,10 +4065,10 @@ msgid "OCR Scanned"
 msgstr "Met OCR gelezen"
 
 msgid "Undo Multiple Actions"
-msgstr ""
+msgstr "Meerdere acties ongedaan maken"
 
 msgid "Redo Multiple Actions"
-msgstr ""
+msgstr "Meerdere acties opnieuw uitvoeren"
 
 msgid "No actions to undo"
 msgstr "Er is niets om ongedaan te maken"
