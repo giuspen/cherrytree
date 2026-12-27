@@ -292,16 +292,54 @@ TEST(ImportsGroup, MarkdownLists)
     EXPECT_EQ("1. one\n   " + bullet1 + " two\n2. three", import_markdown("1. one\n   - two\n2. three"));
     EXPECT_EQ(std::string(pCtConfig->charsTodo[0]) + " one\n" + std::string(pCtConfig->charsTodo[1]) + " two",
               import_markdown("- [ ] one\n- [x] two"));
+    // only 1. / 1) may interrupt a paragraph
+    EXPECT_EQ("in year\n1984. was great", import_markdown("in year\n1984. was great"));
+    EXPECT_EQ("3. third\n4. fourth", import_markdown("3. third\n4. fourth"));
 }
 
 TEST(ImportsGroup, MarkdownWidgets)
 {
     Glib::init();
 
+    const CtConfig* const pCtConfig = CtConfig::GetCtConfig();
+    const std::string bullet0 = pCtConfig->charsListbul[0];
+
     // the offsets are in characters, not in bytes
     EXPECT_EQ("però\n<codebox 5 cpp:int a;\n\n  int b;>\nend", import_markdown("però\n```cpp\nint a;\n\n  int b;\n```\nend"));
+    // leading blank lines inside fenced code blocks are preserved
+    EXPECT_EQ("<codebox 0 py:\nprint(1)>\nend", import_markdown("```py\n\nprint(1)\n```\nend"));
+    // unclosed fenced code block does not gain a trailing newline from the final document newline
     EXPECT_EQ("<codebox 0 :not closed>", import_markdown("~~~\nnot closed"));
+    EXPECT_EQ("<codebox 0 :not closed>\n", import_markdown("~~~\nnot closed\n"));
+    // indented code starting with fence characters stays indented monospace code
+    EXPECT_EQ("monospace|    ```sh\nmonospace|    echo hi", import_markdown("    ```sh\n    echo hi"));
+    // fenced code block starting on a list item line strips the marker indentation
+    EXPECT_EQ(bullet0 + " <codebox 2 cpp:int x;>\n" + bullet0 + " after",
+              import_markdown("- ```cpp\n  int x;\n  ```\n- after"));
     // the header is the last row
     EXPECT_EQ("<table 0 / 1 2|3 / 4  / a b>\n\nend",
               import_markdown("| a | b |\n|---|:-:|\n| 1 | 2\\|3 |\n| 4 |\n\nend"));
+    // table offset after multi-byte UTF-8 text is counted in characters
+    EXPECT_EQ("caffè\n<table 6 / 1 / a>", import_markdown("caffè\n| a |\n|---|\n| 1 |"));
+}
+
+TEST(ImportsGroup, DocBuilderClosesTagBeforeTable)
+{
+    Glib::init();
+
+    CtDocumentBuilder builder{CtConfig::GetCtConfig()};
+    builder.add_weight_tag(CtConst::TAG_PROP_VAL_HEAVY, "head");
+    builder.add_table({{"H"}, {"C"}});
+    builder.add_text("tail");
+
+    std::vector<std::string> childNames;
+    std::string tableOffset;
+    for (xmlpp::Node* pNode : builder.root_node()->get_first_child("slot")->get_children()) {
+        auto pElement = static_cast<xmlpp::Element*>(pNode);
+        if (pElement->get_name() == "rich_text" and not CT_XML_GET_CHILD_TEXT(pElement)) continue;
+        childNames.push_back(pElement->get_name());
+        if (pElement->get_name() == "table") tableOffset = pElement->get_attribute_value("char_offset");
+    }
+    EXPECT_EQ((std::vector<std::string>{"rich_text", "table", "rich_text"}), childNames);
+    EXPECT_EQ("4", tableOffset);
 }

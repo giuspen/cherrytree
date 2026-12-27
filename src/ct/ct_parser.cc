@@ -146,7 +146,7 @@ void CtDocumentBuilder::add_strikethrough_tag(std::optional<std::string> data)
 void CtDocumentBuilder::add_text(std::string text, bool close_tag /* = true */)
 {
     if (!text.empty()) {
-        _currOffset += g_utf8_strlen(text.c_str(), -1); // the offsets of the widgets are in characters
+        _currOffset += g_utf8_strlen(text.data(), static_cast<gssize>(text.size())); // the offsets of the widgets are in characters
         //spdlog::debug("_currOffset {} '{}'", _currOffset, text);
         if (close_tag) close_current_tag();
 
@@ -223,6 +223,7 @@ void CtDocumentBuilder::add_tag_data(std::string_view tag, std::string data)
 
 void CtDocumentBuilder::add_table(const std::vector<std::vector<Glib::ustring>>& table_matrix)
 {
+    close_current_tag();
     const bool is_light = table_matrix.size() > 0 and table_matrix.size() * table_matrix.front().size() > static_cast<unsigned>(_pCtConfig->tableCellsGoLight);
     CtXmlHelper::table_to_xml(_current_element->get_parent(), table_matrix, _currOffset, CtConst::TAG_PROP_VAL_LEFT, _pCtConfig->tableColWidthDefault, "", is_light);
     _start_new_tag();

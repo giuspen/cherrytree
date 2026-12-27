@@ -166,12 +166,175 @@ else
   EXTRA_CMAKE_FLAGS="${EXTRA_CMAKE_FLAGS} -DWITH_LIBXMLPP5='OFF'"
 fi
 
+f_map_pkg_for_distro () {
+  local mod="$1"
+  if command -v apt >/dev/null 2>&1 && { [ "${DISTRIB_ID}" == "Ubuntu" ] || [ "${DISTRIB_ID}" == "Debian" ] || [ "${DISTRIB_ID}" == "LinuxMint" ]; }
+  then
+    case "${mod}" in
+      gtkmm-4.0)       echo "libgtkmm-4.0-dev" ;;
+      gtksourceview-5) echo "libgtksourceview-5-dev" ;;
+      glibmm-2.68)     echo "libglibmm-2.68-dev" ;;
+      pangomm-2.48)    echo "libpangomm-2.48-dev" ;;
+      libspelling-1)   echo "libspelling-1-dev" ;;
+      vte-2.91-gtk4)   echo "libvte-2.91-gtk4-dev" ;;
+      gtkmm-3.0)       echo "libgtkmm-3.0-dev" ;;
+      gtksourceview-4) echo "libgtksourceview-4-dev" ;;
+      gtksourceview-3.0) echo "libgtksourceview-3.0-dev" ;;
+      glibmm-2.4)      echo "libglibmm-2.4-dev" ;;
+      pangomm-1.4)     echo "libpangomm-1.4-dev" ;;
+      gspell-1)        echo "libgspell-1-dev" ;;
+      libxml++-5.0)    echo "libxml++-5.0-dev" ;;
+      libxml++-2.6)    echo "libxml++2.6-dev" ;;
+      libxml-2.0)      echo "libxml2-dev" ;;
+      sqlite3)         echo "libsqlite3-dev" ;;
+      libcurl)         echo "libcurl4-openssl-dev" ;;
+      uchardet)        echo "libuchardet-dev" ;;
+      fribidi)         echo "libfribidi-dev" ;;
+      fmt)             echo "libfmt-dev" ;;
+      spdlog)          echo "libspdlog-dev" ;;
+      vte-2.91)        echo "libvte-2.91-dev" ;;
+    esac
+  elif command -v dnf >/dev/null 2>&1 && [ "${DISTRIB_ID}" == "Fedora" ]
+  then
+    case "${mod}" in
+      gtkmm-4.0)       echo "gtkmm4.0-devel" ;;
+      gtksourceview-5) echo "gtksourceview5-devel" ;;
+      libspelling-1)   echo "libspelling-devel" ;;
+      vte-2.91-gtk4)   echo "vte291-gtk4-devel" ;;
+      gtkmm-3.0)       echo "gtkmm30-devel" ;;
+      gtksourceview-4) echo "gtksourceview4-devel" ;;
+      gspell-1)        echo "gspell-devel" ;;
+      libxml++-5.0)    echo "libxml++50-devel" ;;
+      libxml++-2.6)    echo "libxml++-devel" ;;
+      sqlite3)         echo "sqlite-devel" ;;
+      libcurl)         echo "libcurl-devel" ;;
+      uchardet)        echo "uchardet-devel" ;;
+      fmt)             echo "fmt-devel" ;;
+      spdlog)          echo "spdlog-devel" ;;
+      vte-2.91)        echo "vte291-devel" ;;
+    esac
+  elif [ -n "${MINGW_PACKAGE_PREFIX}" ] && command -v pacman >/dev/null 2>&1
+  then
+    case "${mod}" in
+      gtkmm-4.0)       echo "${MINGW_PACKAGE_PREFIX}-gtkmm-4.0" ;;
+      gtksourceview-5) echo "${MINGW_PACKAGE_PREFIX}-gtksourceview5" ;;
+      libspelling-1)   echo "${MINGW_PACKAGE_PREFIX}-libspelling" ;;
+      gtkmm-3.0)       echo "${MINGW_PACKAGE_PREFIX}-gtkmm3" ;;
+      gtksourceview-4) echo "${MINGW_PACKAGE_PREFIX}-gtksourceview4" ;;
+      gspell-1)        echo "${MINGW_PACKAGE_PREFIX}-gspell" ;;
+      libxml++-5.0)    echo "${MINGW_PACKAGE_PREFIX}-libxml++" ;;
+      sqlite3)         echo "${MINGW_PACKAGE_PREFIX}-sqlite3" ;;
+      libcurl)         echo "${MINGW_PACKAGE_PREFIX}-curl" ;;
+      uchardet)        echo "${MINGW_PACKAGE_PREFIX}-uchardet" ;;
+      fribidi)         echo "${MINGW_PACKAGE_PREFIX}-fribidi" ;;
+      fmt)             echo "${MINGW_PACKAGE_PREFIX}-fmt" ;;
+      spdlog)          echo "${MINGW_PACKAGE_PREFIX}-spdlog" ;;
+    esac
+  fi
+}
+
+f_run_cmake_with_dep_help () {
+  local cmake_log
+  cmake_log="$(mktemp)"
+  local attempt=0
+  local max_attempts=5
+  local status=0
+
+  while true
+  do
+    attempt=$((attempt + 1))
+    set +e
+    cmake .. -DCMAKE_C_COMPILER=gcc \
+             -DCMAKE_CXX_COMPILER=g++ \
+             -DCMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE} \
+             ${EXTRA_CMAKE_FLAGS} -GNinja 2>&1 | tee "${cmake_log}"
+    status=${PIPESTATUS[0]}
+    set -e
+    [ "${status}" -eq 0 ] && break
+
+    local missing_mods
+    missing_mods="$(awk '
+      /The following required packages were not found:/ { in_list=1; seen=0; next }
+      in_list && /^[[:space:]]*-[[:space:]]+/ {
+        mod=$2
+        sub(/[<>=!].*$/, "", mod)
+        print mod
+        seen=1
+        next
+      }
+      in_list && seen && /^$/ { in_list=0 }
+    ' "${cmake_log}")"
+
+    if [ -z "${missing_mods}" ]
+    then
+      break
+    fi
+
+    local install_pkgs=()
+    local unmapped_mods=()
+    local mod pkg
+    while IFS= read -r mod
+    do
+      [ -z "${mod}" ] && continue
+      pkg="$(f_map_pkg_for_distro "${mod}")"
+      if [ -n "${pkg}" ]
+      then
+        install_pkgs+=("${pkg}")
+      else
+        unmapped_mods+=("${mod}")
+      fi
+    done <<< "${missing_mods}"
+
+    local install_cmd=()
+    if [ "${#install_pkgs[@]}" -gt 0 ]
+    then
+      if command -v apt >/dev/null 2>&1 && { [ "${DISTRIB_ID}" == "Ubuntu" ] || [ "${DISTRIB_ID}" == "Debian" ] || [ "${DISTRIB_ID}" == "LinuxMint" ]; }
+      then
+        install_cmd=(sudo apt install "${install_pkgs[@]}")
+      elif command -v dnf >/dev/null 2>&1 && [ "${DISTRIB_ID}" == "Fedora" ]
+      then
+        install_cmd=(sudo dnf install "${install_pkgs[@]}")
+      elif [ -n "${MINGW_PACKAGE_PREFIX}" ] && command -v pacman >/dev/null 2>&1
+      then
+        install_cmd=(pacman -S "${install_pkgs[@]}")
+      fi
+    fi
+
+    echo "" >&2
+    if [ "${#install_cmd[@]}" -gt 0 ]
+    then
+      echo "Missing dependency detected. Suggested install command:" >&2
+      echo "  ${install_cmd[*]}" >&2
+      if [ "${#unmapped_mods[@]}" -gt 0 ]
+      then
+        echo "Unmapped pkg-config module(s): ${unmapped_mods[*]} (see BUILDING.md)" >&2
+      fi
+      echo "See BUILDING.md for full dependency instructions." >&2
+      if [ -t 0 ] && [ "${attempt}" -lt "${max_attempts}" ]
+      then
+        local reply=""
+        read -r -p "Install missing dependencies now? [y/N] " reply || true
+        if [[ "${reply}" =~ ^[Yy]([Ee][Ss])?$ ]]
+        then
+          "${install_cmd[@]}"
+          echo "Retrying CMake configure..." >&2
+          continue
+        fi
+      fi
+    else
+      echo "Missing pkg-config module(s): $(echo ${missing_mods})" >&2
+      echo "See BUILDING.md for platform-specific package names." >&2
+    fi
+    break
+  done
+
+  rm -f "${cmake_log}"
+  return "${status}"
+}
+
 git submodule update --init --recursive
 cd "${BUILD_DIR}"
-cmake .. -DCMAKE_C_COMPILER=gcc \
-         -DCMAKE_CXX_COMPILER=g++ \
-         -DCMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE} \
-         ${EXTRA_CMAKE_FLAGS} -GNinja
+f_run_cmake_with_dep_help
 if [[ "$OSTYPE" == "darwin"* ]]
 then
   CPU_COUNT="$(sysctl -n hw.ncpu)"
@@ -208,8 +371,8 @@ fi
 
 if [ -n "${AVAILABLE_MEMORY_MIB}" ]
 then
-  MEMORY_RESERVE_MIB=2048
-  MEMORY_PER_JOB_MIB=2048
+  MEMORY_RESERVE_MIB=1024
+  MEMORY_PER_JOB_MIB=1280
   MEMORY_JOBS="$(((AVAILABLE_MEMORY_MIB - MEMORY_RESERVE_MIB) / MEMORY_PER_JOB_MIB))"
   if [ "${MEMORY_JOBS}" -lt 1 ]
   then

@@ -1,7 +1,7 @@
 /*
  * ct_parser_md.cc
  *
- * Copyright 2009-2022
+ * Copyright 2009-2026
  * Giuseppe Penone <giuspen@gmail.com>
  * Evgenii Gurianov <https://github.com/txe>
  *
@@ -557,18 +557,20 @@ void CtMDParser::feed(const Glib::ustring& buffer)
 
     std::vector<size_t> listIndents; // indentation of the marker for every level of the current list
     std::string itemIndent;          // aligns with the text of the current list item
-    const auto is_block_start = [](const std::string& line) {
+    const auto is_block_start = [&listIndents](const std::string& line) {
         std::string unused;
+        const MdListItem item = md_list_item(line);
+        const bool starts_list_item = item and (not listIndents.empty() or item.number.empty() or "1." == item.number or "1)" == item.number);
         return md_is_blank(line) or md_heading_level(line, unused) > 0 or md_is_horizontal_rule(line) or
-            md_fence(line) or md_list_item(line);
+            md_fence(line) or starts_list_item;
     };
     const auto end_line = [&](const size_t nextLine) {
         if (nextLine < lines.size()) _add_plain(CtConst::CHAR_NEWLINE);
     };
     // the first line of a fenced code block may follow the marker of a list item
-    const auto add_fenced_code = [&](const MdFence& fence, size_t i) {
-        const size_t indentation = md_indentation(lines[i]);
+    const auto add_fenced_code = [&](const MdFence& fence, size_t i, const size_t contentIndent) {
         std::string code;
+        bool firstLine{true};
         for (++i; i < lines.size(); ++i) {
             const MdFence closing = md_fence(lines[i]);
             if (closing and closing.mark == fence.mark and closing.len >= fence.len and
@@ -577,8 +579,13 @@ void CtMDParser::feed(const Glib::ustring& buffer)
                 ++i;
                 break;
             }
-            if (not code.empty()) code += CtConst::CHAR_NEWLINE;
-            code += md_unindent(lines[i], indentation);
+            if (i + 1 == lines.size() and lines[i].empty()) {
+                // trailing empty element from the final newline of the document
+                break;
+            }
+            if (not firstLine) code += CtConst::CHAR_NEWLINE;
+            firstLine = false;
+            code += md_unindent(lines[i], contentIndent);
         }
         _add_codebox(fence.language, code);
         end_line(i);
@@ -598,17 +605,17 @@ void CtMDParser::feed(const Glib::ustring& buffer)
         if (0 == md_indentation(line) and wasAfterBlank and not md_list_item(line)) {
             listIndents.clear();
         }
-        if (const MdFence fence = md_fence(line)) {
-            i = add_fenced_code(fence, i);
-            continue;
-        }
         if (listIndents.empty() and wasAfterBlank and md_indentation(line) >= 4) {
-            // indented code
+            // indented code (takes precedence over fenced code blocks at top level)
             doc_builder().close_current_tag();
             doc_builder().add_monospace_tag(std::nullopt);
             doc_builder().add_text(line);
             end_line(++i);
             afterBlank = true; // the next line may be code too
+            continue;
+        }
+        if (const MdFence fence = md_fence(line)) {
+            i = add_fenced_code(fence, i, md_indentation(line));
             continue;
         }
         std::string headingText;
@@ -661,7 +668,7 @@ void CtMDParser::feed(const Glib::ustring& buffer)
             itemIndent = levelIndent + std::string(g_utf8_strlen(marker.c_str(), -1) + 1, ' ');
             _add_plain(levelIndent + marker + CtConst::CHAR_SPACE);
             if (const MdFence fence = md_fence(text)) {
-                i = add_fenced_code(fence, i);
+                i = add_fenced_code(fence, i, md_indentation(line) + item.markerLen + 1);
                 continue;
             }
             paragraph = text;
