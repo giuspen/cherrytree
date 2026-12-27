@@ -688,6 +688,25 @@ void CtActions::current_node_scroll_to_anchor(Glib::ustring anchor_name)
     }
 }
 
+// Leave a table or codebox of the page before it is removed, and place the cursor of the page on it.
+// With the focus still inside, removing it would make its focus-out read the page in the middle of the change.
+Gtk::TextIter CtActions::_leave_object(CtAnchoredWidget* pObject)
+{
+    _pCtMainWin->get_text_view().mm().grab_focus();
+    auto pBridge = _pCtMainWin->get_command_bridge();
+    if (pBridge and pBridge->isActive()) pBridge->endWidgetEdit();
+    _curr_buffer()->place_cursor(_curr_buffer()->get_iter_at_child_anchor(pObject->getTextChildAnchor()));
+    return _curr_buffer()->get_iter_at_child_anchor(pObject->getTextChildAnchor());
+}
+
+void CtActions::_leave_and_erase_object(CtAnchoredWidget* pObject)
+{
+    Gtk::TextIter iter = _leave_object(pObject);
+    Gtk::TextIter iter_b = iter;
+    iter_b.forward_char();
+    _curr_buffer()->erase_interactive(iter, iter_b, _pCtMainWin->get_text_view().mm().get_editable());
+}
+
 void CtActions::codebox_cut()
 {
     if (not _is_there_anch_widg_selection_or_error('c')) return;
@@ -720,18 +739,15 @@ void CtActions::codebox_delete()
 {
     if (not _is_there_anch_widg_selection_or_error('c')) return;
 
-    // Same beginCut/endCut guard as codebox_delete_keeping_text — prevents
-    // the focus-out re-entrancy during erase_selection.
+    // one undo step
     auto pBridge = _pCtMainWin->get_command_bridge();
     gint64 nodeId = _pCtMainWin->curr_tree_iter().get_node_id();
     if (pBridge && pBridge->isActive()) {
         pBridge->beginCut(nodeId);
     }
 
-    object_set_selection(curr_codebox_anchor);
-    _curr_buffer()->erase_selection(true, _pCtMainWin->get_text_view().mm().get_editable());
+    _leave_and_erase_object(curr_codebox_anchor);
     curr_codebox_anchor = nullptr;
-    _pCtMainWin->get_text_view().mm().grab_focus();
 
     if (pBridge && pBridge->isActive()) {
         pBridge->endCut();
@@ -744,20 +760,15 @@ void CtActions::codebox_delete_keeping_text()
     if (not _is_curr_node_not_read_only_or_error()) return;
     Glib::ustring content = curr_codebox_anchor->get_text_content();
 
-    // Wrap in beginCut/endCut so the widget edit session is properly ended
-    // before the codebox is destroyed.  Without this, erase_selection triggers
-    // the codebox's focus-out signal which re-enters endWidgetEdit →
-    // beginTextEditSession mid-buffer-modification, freezing indefinitely.
+    // one undo step
     auto pBridge = _pCtMainWin->get_command_bridge();
     gint64 nodeId = _pCtMainWin->curr_tree_iter().get_node_id();
     if (pBridge && pBridge->isActive()) {
         pBridge->beginCut(nodeId);
     }
 
-    object_set_selection(curr_codebox_anchor);
-    _curr_buffer()->erase_selection(true, _pCtMainWin->get_text_view().mm().get_editable());
+    _leave_and_erase_object(curr_codebox_anchor);
     curr_codebox_anchor = nullptr;
-    _pCtMainWin->get_text_view().mm().grab_focus();
     _curr_buffer()->insert_at_cursor(content);
 
     if (pBridge && pBridge->isActive()) {
@@ -996,10 +1007,11 @@ void CtActions::codebox_decrease_height()
 void CtActions::table_cut()
 {
     if (not _is_there_anch_widg_selection_or_error('t')) return;
-    Gtk::TextIter iter = _curr_buffer()->get_iter_at_child_anchor(curr_table_anchor->getTextChildAnchor());
+    Gtk::TextIter iter = _leave_object(curr_table_anchor);
     Gtk::TextIter iter_b = iter;
     iter_b.forward_char();
     _curr_buffer()->select_range(iter, iter_b);
+    curr_table_anchor = nullptr;
     g_signal_emit_by_name(G_OBJECT(_pCtMainWin->get_text_view().gobj()), "cut-clipboard");
 }
 
@@ -1016,13 +1028,20 @@ void CtActions::table_copy()
 void CtActions::table_delete()
 {
     if (not _is_there_anch_widg_selection_or_error('t')) return;
-    Gtk::TextIter iter = _curr_buffer()->get_iter_at_child_anchor(curr_table_anchor->getTextChildAnchor());
-    Gtk::TextIter iter_b = iter;
-    iter_b.forward_char();
-    _curr_buffer()->select_range(iter, iter_b);
-    _curr_buffer()->erase_selection(true/*interactive*/, _pCtMainWin->get_text_view().mm().get_editable());
+    _leave_object(curr_table_anchor); // the text typed in the cell is its own undo step
+    auto pBridge = _pCtMainWin->get_command_bridge();
+    const bool isTracking = pBridge and pBridge->isActive();
+    const gint64 nodeId = _pCtMainWin->curr_tree_iter().get_node_id();
+    if (isTracking) {
+        pBridge->endTextEditSession();
+        pBridge->beginTextEditSession(nodeId);
+    }
+    _leave_and_erase_object(curr_table_anchor);
     curr_table_anchor = nullptr;
-    _pCtMainWin->get_text_view().mm().grab_focus();
+    if (isTracking) {
+        pBridge->endTextEditSession();
+        pBridge->beginTextEditSession(nodeId);
+    }
 }
 
 void CtActions::table_column_add()
@@ -1636,7 +1655,8 @@ void CtActions::table_edit_properties()
         const std::string justification = curr_table_anchor->getJustification();
         const gint64 oldTsCr = curr_table_anchor->getTsCreation();
 
-        table_delete();
+        _leave_and_erase_object(curr_table_anchor);
+        curr_table_anchor = nullptr;
 
         CtTableCommon* pCtTable{nullptr};
         if (is_rich) {

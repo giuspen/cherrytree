@@ -513,6 +513,7 @@ void CtActions::embfile_insert()
 void CtActions::apply_tag_link()
 {
     if (not _is_curr_node_not_read_only_or_error()) return;
+    if (_is_plain_widget_in_use_error()) return;
 
     // RT-5: Route to cell buffer when a rich table cell is focused.
     auto pBridge = _pCtMainWin->get_command_bridge();

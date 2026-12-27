@@ -488,6 +488,8 @@ private:
     void _change_in_rich_cell(const char* description, const std::function<void()>& f_change);
     void _object_cut_or_copy(CtAnchoredWidget* pObject, const bool isCut);
     void _object_delete(CtAnchoredWidget* pObject, const char* description);
+    Gtk::TextIter _leave_object(CtAnchoredWidget* pObject);
+    void _leave_and_erase_object(CtAnchoredWidget* pObject);
     void _image_link_set(const Glib::ustring& link, const char* description);
     bool _on_embfiles_sentinel_timeout();
     void _exec_code(const bool is_all);

@@ -7368,7 +7368,8 @@ static void _test_format_in_plain_widget_leaves_node_text(CtMainWin* pWin)
         {"foreground", [&]{ pActions->apply_tag_foreground(); }},
         {"h1", [&]{ pActions->apply_tag_h1(); }},
         {"remove", [&]{ pActions->remove_text_formatting(); }},
-        {"latest", [&]{ pActions->apply_tags_latest(); }}
+        {"latest", [&]{ pActions->apply_tags_latest(); }},
+        {"link", [&]{ pActions->apply_tag_link(); }}
     };
 
     for (const std::string kind : {"light", "heavy", "codebox"}) {
@@ -11968,4 +11969,216 @@ TEST(CommandGuiSimulationTests, PasteImagePixels)
 {
     runCellMenusTests({_test_image_pixbuf_for_screen, _test_paste_image_keeps_pixels, _test_image_dialog_changes_full_image,
                        _test_capture_scale_without_gnome, _test_draw_image_at_window_scale});
+}
+
+// ─── Remove a table or codebox while it is in use ─────────────────────────────
+
+// The page in the window, with a table as its cell in brackets; the same as in the document model
+static std::string pageWithObjects(CtMainWin* pWin, const gint64 nodeId)
+{
+    auto f_describe = [](const CtNodeContent& content){
+        std::string result = content.getText().raw();
+        for (int offset = static_cast<int>(content.length()) - 1; offset >= 0; --offset) {
+            const CtWidgetDesc desc = content.getWidgetDescAt(offset);
+            if (desc.type == CtAnchWidgType::TableRich and not desc.richTableData.empty()) {
+                result += " [";
+                for (const CtTextSpan& span : desc.richTableData.at(0).at(0).textSpans) result += span.text.raw();
+                result += "]";
+            }
+            else if (desc.type == CtAnchWidgType::TableHeavy or desc.type == CtAnchWidgType::TableLight) {
+                result += " [" + (desc.tableData.empty() ? std::string{"?"} : desc.tableData.at(0).at(0).raw()) + "]";
+            }
+            else if (desc.type == CtAnchWidgType::CodeBox) {
+                result += " {" + desc.contentData + "}";
+            }
+        }
+        return result;
+    };
+    const std::string inWindow = f_describe(buildContentFromBuffer(pWin->curr_buffer(), pWin->curr_tree_iter().get_anchored_widgets()));
+    const std::string inModel = f_describe(pWin->get_command_bridge()->getDocumentModel()->getNodeById(nodeId)->getContent());
+    return inWindow == inModel ? inWindow : inWindow + " but in the model " + inModel;
+}
+
+// Insert an object with the text "abc" at the end of the page, or before the last text of the page
+static CtAnchoredWidget* insertObjectInPage(CtMainWin* pWin, const std::string& kind, const bool isLast)
+{
+    auto pBridge = pWin->get_command_bridge();
+    auto pBuffer = pWin->curr_buffer();
+    const gint64 nodeId = pWin->curr_tree_iter().get_node_id();
+    pBridge->endTextEditSession();
+    const int offset = pBuffer->get_char_count() - (isLast ? 0 : 3);
+    pBuffer->place_cursor(pBuffer->get_iter_at_offset(offset));
+    CtAnchoredWidget* pObject{nullptr};
+    if (kind == "codebox") {
+        pObject = new CtCodebox{pWin, "abc", CtConst::PLAIN_TEXT_ID, 200, 50, offset, "", true, false, false};
+    }
+    else if (kind == "rich") {
+        std::vector<std::vector<CtCellContent>> richData(2, std::vector<CtCellContent>(2));
+        richData[0][0].textSpans.push_back(CtTextSpan{"abc"});
+        pObject = new CtTableRich{pWin, richData, 60, offset, "", CtTableColWidths{}};
+    }
+    else {
+        CtTableMatrix matrix;
+        for (const char* text : {"abc", "x"}) {
+            matrix.push_back(CtTableRow{});
+            for (int c = 0; c < 2; ++c) {
+                if (kind == "light") matrix.back().push_back(new Glib::ustring{text});
+                else matrix.back().push_back(new CtTextCell{pWin, text, CtConst::TABLE_CELL_TEXT_ID});
+            }
+        }
+        if (kind == "light") pObject = new CtTableLight{pWin, matrix, 60, offset, "", CtTableColWidths{}};
+        else pObject = new CtTableHeavy{pWin, matrix, 60, offset, "", CtTableColWidths{}};
+    }
+    pObject->insertInTextBuffer(pBuffer);
+    pWin->get_tree_store().addAnchoredWidgets(pWin->curr_tree_iter(), {pObject}, &pWin->get_text_view().mm());
+    auto pNode = pBridge->getDocumentModel()->getNodeById(nodeId);
+    const CtWidgetDesc desc = extractWidgetDesc(pObject, offset);
+    pBridge->addCommandToStack(std::make_unique<InsertWidgetDeltaCommand>(pBridge->getDocumentModel(), nodeId, offset, desc, "Insert object"));
+    pNode->getContent().insertWidget(offset, desc);
+    GuiEventSimulator::process_pending_events();
+    return pObject;
+}
+
+static void focusInObject(CtMainWin* pWin, CtAnchoredWidget* pObject)
+{
+    const gint64 nodeId = pWin->curr_tree_iter().get_node_id();
+    const bool isCodebox = pObject->get_type() == CtAnchWidgType::CodeBox;
+    if (auto pCodebox = dynamic_cast<CtCodebox*>(pObject)) pCodebox->get_text_view().mm().grab_focus();
+    else if (auto pRich = dynamic_cast<CtTableRich*>(pObject)) pRich->getRichCell(0, 0)->get_text_view().mm().grab_focus();
+    else if (auto pHeavy = dynamic_cast<CtTableHeavy*>(pObject)) pHeavy->curr_cell_text_view().mm().grab_focus();
+    else static_cast<CtTableLight*>(pObject)->grab_focus();
+    GuiEventSimulator::process_pending_events();
+    auto pBridge = pWin->get_command_bridge();
+    if (not pBridge->isTrackingRichCell() and not pBridge->isTrackingPlainWidget()) {
+        pBridge->beginWidgetEdit(nodeId, pObject, isCodebox ? -1 : 0, isCodebox ? -1 : 0);
+    }
+    ASSERT_TRUE(pBridge->isTrackingRichCell() or pBridge->isTrackingPlainWidget());
+}
+
+// A table that was the last thing of the page could not be removed from its own menu: the program stopped answering
+static void _test_remove_object_in_use(CtMainWin* pWin)
+{
+    auto pBridge = pWin->get_command_bridge();
+    auto pActions = pWin->get_ct_actions();
+    struct Action { std::string name; std::function<void()> remove; std::string after; };
+    const std::vector<Action> tableActions{
+        {"delete", [&]{ pActions->table_delete(); }, ""},
+        {"cut",    [&]{ pActions->table_cut(); },    ""}};
+    const std::vector<Action> codeboxActions{
+        {"delete",           [&]{ pActions->codebox_delete(); },              ""},
+        {"delete keep text", [&]{ pActions->codebox_delete_keeping_text(); }, "abc"},
+        {"cut",              [&]{ pActions->codebox_cut(); },                 ""}};
+    for (const std::string kind : {"rich", "heavy", "light", "codebox"}) {
+        for (const bool isLast : {true, false}) {
+            for (const Action& action : kind == "codebox" ? codeboxActions : tableActions) {
+                SCOPED_TRACE(kind + " " + action.name + (isLast ? ", last in the page" : ", before text"));
+                const gint64 nodeId = prepareFormatTestNode(pWin).nodeId;
+                const std::string page = pageWithObjects(pWin, nodeId);
+                ASSERT_EQ(std::string::npos, page.find(" but in the model ")) << page;
+                CtAnchoredWidget* pObject = insertObjectInPage(pWin, kind, isLast);
+                const std::string before = pageWithObjects(pWin, nodeId);
+                ASSERT_NE(page, before);
+                ASSERT_EQ(std::string::npos, before.find(" but in the model ")) << before;
+                focusInObject(pWin, pObject);
+                pWin->curr_buffer()->place_cursor(pWin->curr_buffer()->get_iter_at_child_anchor(pObject->getTextChildAnchor()));
+                if (kind == "codebox") pActions->curr_codebox_anchor = static_cast<CtCodebox*>(pObject);
+                else pActions->curr_table_anchor = static_cast<CtTableCommon*>(pObject);
+                const size_t undoSteps = pBridge->getUndoStackDescriptions().size();
+
+                action.remove();
+                GuiEventSimulator::process_pending_events();
+
+                std::string after = page;
+                after.insert(page.size() - (isLast ? 0 : 3), action.after);
+                EXPECT_EQ(after, pageWithObjects(pWin, nodeId));
+                EXPECT_FALSE(pBridge->isTrackingRichCell());
+                EXPECT_FALSE(pBridge->isTrackingPlainWidget());
+                pBridge->endTextEditSession();
+                ASSERT_EQ(undoSteps + 1, pBridge->getUndoStackDescriptions().size());
+                pActions->requested_step_back();
+                GuiEventSimulator::process_pending_events();
+                EXPECT_EQ(before, pageWithObjects(pWin, nodeId)) << "after undo";
+                pActions->requested_step_ahead();
+                GuiEventSimulator::process_pending_events();
+                EXPECT_EQ(after, pageWithObjects(pWin, nodeId)) << "after redo";
+                cleanupRichCellTest(pWin);
+            }
+        }
+    }
+}
+
+// Text typed in the cell before the table is removed is an undo step of its own
+static void _test_remove_table_after_typing(CtMainWin* pWin)
+{
+    auto pActions = pWin->get_ct_actions();
+    for (const std::string kind : {"rich", "heavy"}) {
+        SCOPED_TRACE(kind);
+        const gint64 nodeId = prepareFormatTestNode(pWin).nodeId;
+        const std::string page = pageWithObjects(pWin, nodeId);
+        auto pTable = static_cast<CtTableCommon*>(insertObjectInPage(pWin, kind, true/*isLast*/));
+        focusInObject(pWin, pTable);
+        pWin->curr_buffer()->place_cursor(pWin->curr_buffer()->get_iter_at_child_anchor(pTable->getTextChildAnchor()));
+        pActions->curr_table_anchor = pTable;
+        auto pCellBuffer = kind == "rich" ? static_cast<CtTableRich*>(pTable)->get_buffer(0, 0) : static_cast<CtTableHeavy*>(pTable)->get_buffer(0, 0);
+        pCellBuffer->insert(pCellBuffer->end(), "def");
+        pActions->table_delete();
+        GuiEventSimulator::process_pending_events();
+        EXPECT_EQ(page, pageWithObjects(pWin, nodeId));
+        for (const std::string cell : {"abcdef", "abc"}) {
+            pActions->requested_step_back();
+            GuiEventSimulator::process_pending_events();
+            const std::string current = pageWithObjects(pWin, nodeId);
+            EXPECT_NE(std::string::npos, current.find("[" + cell + "]")) << current;
+            EXPECT_EQ(std::string::npos, current.find(" but in the model ")) << current;
+        }
+        cleanupRichCellTest(pWin);
+    }
+}
+
+// The entries of the menu of a cell work on the table of the menu, also when other text of the page is selected
+static void _test_table_menu_with_other_text_selected(CtMainWin* pWin)
+{
+    auto pActions = pWin->get_ct_actions();
+    for (const std::string kind : {"rich", "heavy", "light"}) {
+        SCOPED_TRACE(kind);
+        const gint64 nodeId = prepareFormatTestNode(pWin).nodeId;
+        const std::string page = pageWithObjects(pWin, nodeId);
+        auto pTable = static_cast<CtTableCommon*>(insertObjectInPage(pWin, kind, false/*isLast*/));
+        focusInObject(pWin, pTable);
+        auto pBuffer = pWin->curr_buffer();
+        pBuffer->select_range(pBuffer->begin(), pBuffer->get_iter_at_offset(3));
+        Gtk::Menu menu;
+        pTable->on_cell_populate_popup(&menu);
+        const size_t numRows = pTable->get_num_rows();
+        bool hasDialog{false};
+        sigc::connection timer = Glib::signal_timeout().connect([&](){
+            for (Gtk::Window* pWindow : Gtk::Window::list_toplevels()) {
+                auto pDialog = dynamic_cast<Gtk::Dialog*>(pWindow);
+                if (not pDialog or not pDialog->get_visible()) continue;
+                hasDialog = true;
+                pDialog->response(Gtk::RESPONSE_CLOSE);
+            }
+            return true;
+        }, 10);
+        pActions->table_row_add();
+        GuiEventSimulator::process_pending_events();
+        EXPECT_EQ(numRows + 1, pTable->get_num_rows());
+        pTable->on_cell_populate_popup(&menu);
+        pActions->table_delete();
+        GuiEventSimulator::process_pending_events();
+        timer.disconnect();
+        EXPECT_FALSE(hasDialog) << "No Table is Selected";
+        EXPECT_EQ(page, pageWithObjects(pWin, nodeId));
+        cleanupRichCellTest(pWin);
+    }
+}
+
+TEST(CommandGuiSimulationTests, RemoveObjectInUse)
+{
+    runCellMenusTests({_test_remove_object_in_use, _test_remove_table_after_typing});
+}
+
+TEST(CommandGuiSimulationTests, TableMenuWithOtherTextSelected)
+{
+    runCellMenusTests({_test_table_menu_with_other_text_selected});
 }

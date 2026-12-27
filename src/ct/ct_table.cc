@@ -369,6 +369,11 @@ void CtTableCommon::on_cell_populate_popup(Gtk::Menu* menu)
         }
         if (on_link) _pCtMainWin->place_cursor_on_hovering_link(pCellBuffer);
     }
+    if (get_type() != CtAnchWidgType::TableRich) {
+        // the entries of the menu work on the table at the cursor of the page
+        auto pPageBuffer = _pCtMainWin->curr_buffer();
+        pPageBuffer->place_cursor(pPageBuffer->get_iter_at_child_anchor(getTextChildAnchor()));
+    }
     _pCtMainWin->get_ct_menu().build_popup_menu_table_cell(menu, first_row, first_col, last_row, last_col, on_link);
 }
 

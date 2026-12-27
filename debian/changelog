@@ -15,6 +15,12 @@ cherrytree-docmodel (1.7.4+docmodel24-1) plucky; urgency=low
   * Windows: the toolbar icons follow the scale of the screen
   * Lightweight tables: the lines between the cells were almost white, and
     the last row was cut
+  * Tables: deleting a table at the end of a page stopped the program. The
+    menu entry "Delete Table" always deletes the table of the menu
+  * Plain and lightweight tables, codeboxes: the link button put the link in
+    the page. A message says that a rich table is needed
+  * Codeboxes: "Delete CodeBox" and "Delete CodeBox Keep Content" did not
+    remove the codebox
   * Rich tables: the right-click menu of a link in a cell has the link
     entries (edit, cut, copy, dismiss, delete). The menu entries of anchors,
     files, formulas and images in a cell change that object, with undo
