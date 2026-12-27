@@ -200,3 +200,108 @@ TEST(ImportsGroup, HtmlWhitespaceCollapsing)
     EXPECT_NE(tableXml.find(">Cell one text<"), std::string::npos) << tableXml;
     EXPECT_NE(tableXml.find(">A  B<"), std::string::npos) << tableXml;
 }
+
+namespace {
+
+/// One line for every element of the imported document: "attributes|text"
+std::string import_markdown(const std::string& markdown)
+{
+    CtMDParser parser{CtConfig::GetCtConfig()};
+    parser.feed(markdown);
+    std::string result;
+    for (xmlpp::Node* pNode : parser.doc().root_node()->get_first_child("slot")->get_children()) {
+        auto pElement = static_cast<xmlpp::Element*>(pNode);
+        const xmlpp::TextNode* pText = CT_XML_GET_CHILD_TEXT(pElement);
+        if (pElement->get_name() == "rich_text") {
+            if (not pText) continue;
+            for (const char* pName : {"scale", "weight", "style", "strikethrough", "family", "link"}) {
+                const std::string value = pElement->get_attribute_value(pName);
+                if (not value.empty()) result += value + "|";
+            }
+            result += pText->get_content();
+        }
+        else {
+            result += "<" + std::string(pElement->get_name()) + " " + std::string(pElement->get_attribute_value("char_offset"));
+            for (xmlpp::Node* pRow : pElement->get_children("row")) {
+                result += " /";
+                for (xmlpp::Node* pCell : pRow->get_children("cell")) {
+                    const xmlpp::TextNode* pCellText = CT_XML_GET_CHILD_TEXT(static_cast<xmlpp::Element*>(pCell));
+                    result += " " + (pCellText ? std::string(pCellText->get_content()) : "");
+                }
+            }
+            if (pElement->get_name() == "codebox") {
+                result += " " + std::string(pElement->get_attribute_value("syntax_highlighting"));
+                result += ":" + (pText ? std::string(pText->get_content()) : "");
+            }
+            result += ">";
+        }
+    }
+    return result;
+}
+
+} // namespace
+
+TEST(ImportsGroup, MarkdownKeepsTheText)
+{
+    Glib::init();
+
+    for (const std::string text : {
+        "It's an all-consuming sensation, destroying every coherent thought.\n\nIt is a long-overgrown pathway.\n",
+        "And vice-versa, the text goes on",
+        "A * that is alone, 2*3 and 4 * 5",
+        "One - two - three",
+        "The snake_case_name and __init",
+        "[ ] and [note] and [text] (more)",
+        "a < b and c > d",
+        "`not closed",
+        "**not closed\n\nNext paragraph",
+        "a | b",
+        "C:\\Users\\name",
+        "",
+    }) {
+        EXPECT_EQ(text, import_markdown(text));
+    }
+}
+
+TEST(ImportsGroup, MarkdownStyles)
+{
+    Glib::init();
+
+    EXPECT_EQ("a italic|b c", import_markdown("a *b* c"));
+    EXPECT_EQ("(italic|like this)", import_markdown("(*like this*)"));
+    EXPECT_EQ("heavy|a heavy|italic|bheavy| c", import_markdown("**a *b* c**"));
+    EXPECT_EQ("heavy|italic|a", import_markdown("***a***"));
+    EXPECT_EQ("heavy|a true|b", import_markdown("__a__ ~~b~~"));
+    EXPECT_EQ("heavy|two\nlines", import_markdown("**two\nlines**"));
+    EXPECT_EQ("monospace|a*b* *c*", import_markdown("`a*b*` \\*c\\*"));
+    EXPECT_EQ("h1|One\nh4|Four\nh2|Two\n", import_markdown("# One #\n#### Four\nTwo\n---\n"));
+    EXPECT_EQ("heavy|webs https://a.b/c_(d)|x", import_markdown("**[x](https://a.b/c_(d) \"title\")**"));
+    EXPECT_EQ("webs https://a.b|https://a.b", import_markdown("<https://a.b>"));
+    EXPECT_EQ("photo (missing.png) end", import_markdown("![photo](missing.png) end"));
+}
+
+TEST(ImportsGroup, MarkdownLists)
+{
+    Glib::init();
+
+    const CtConfig* const pCtConfig = CtConfig::GetCtConfig();
+    const std::string bullet0 = pCtConfig->charsListbul[0];
+    const std::string bullet1 = pCtConfig->charsListbul[1];
+    EXPECT_EQ(bullet0 + " one\n   " + bullet1 + " two\n     more\n" + bullet0 + " heavy|three\n\nend",
+              import_markdown("* one\n  * two\n    more\n* **three**\n\nend"));
+    EXPECT_EQ("1. one\n   " + bullet1 + " two\n2. three", import_markdown("1. one\n   - two\n2. three"));
+    EXPECT_EQ(std::string(pCtConfig->charsTodo[0]) + " one\n" + std::string(pCtConfig->charsTodo[1]) + " two",
+              import_markdown("- [ ] one\n- [x] two"));
+}
+
+TEST(ImportsGroup, MarkdownWidgets)
+{
+    Glib::init();
+
+    // the offsets are in characters, not in bytes
+    EXPECT_EQ("però\n<codebox 5 cpp:int a;\n\n  int b;>\nend", import_markdown("però\n```cpp\nint a;\n\n  int b;\n```\nend"));
+    EXPECT_EQ("<codebox 0 :not closed>", import_markdown("~~~\nnot closed"));
+    // the header is the last row
+    EXPECT_EQ("<table 0 / 1 2|3 / 4  / a b>\n\nend",
+              import_markdown("| a | b |\n|---|:-:|\n| 1 | 2\\|3 |\n| 4 |\n\nend"));
+}

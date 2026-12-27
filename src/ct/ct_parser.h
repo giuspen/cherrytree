@@ -94,7 +94,8 @@ public:
     void add_tag_data(std::string_view, std::string data);
     void add_codebox(const std::string& language, const std::string& text);
     void add_table(const std::vector<std::vector<Glib::ustring>>& table_matrix);
-    void add_image(const std::string& path);
+    /// Returns false if the image could not be loaded
+    bool add_image(const std::string& path);
     void add_hrule();
     void add_broken_link(const std::string& link);
 
@@ -119,6 +120,8 @@ private:
     std::unordered_map<std::string_view, bool> _open_tags;
 
     xmlpp::Element* _build_root_el();
+    /// Needed after a widget also if the current tag is empty, the next text must follow the widget
+    void _start_new_tag();
 
     // XML generation
     std::shared_ptr<xmlpp::Document> _document{std::make_unique<xmlpp::Document>()};
@@ -219,34 +222,25 @@ class CtMDParser : public CtDocBuildingParser
 {
 public:
     explicit CtMDParser(CtConfig* config);
-    CtMDParser(CtConfig* config, std::shared_ptr<CtTextParser> parser) : CtDocBuildingParser{config} , _text_parser{std::move(parser)}{}
 
+    /// Parse a whole document
     void feed(const Glib::ustring& stream) override;
 
     virtual ~CtMDParser() = default;
 
+#ifdef MD_AUTO_REPLACEMENT
     std::shared_ptr<CtTextParser> text_parser() const { return _text_parser; }
+#endif // MD_AUTO_REPLACEMENT
 
 private:
-    void _place_free_text();
-    void _add_scale_to_last(int level);
-    void _add_table_cell(const std::string& text);
-    /// Add the current table row to the table
-    void _pop_table_row();
-    /// Add the current table to the output xml
-    void _pop_table();
-    std::vector<CtTextParser::token_schema> _token_schemas();
+    void _add_inline(const std::string& text, int headingLevel = 0);
+    void _add_plain(const std::string& text);
+    void _add_codebox(const std::string& language, const std::string& text);
 
-    using TableRow = std::vector<Glib::ustring>;
-    using TableMatrix = std::vector<TableRow>;
-    TableRow _current_table_row;
-    TableMatrix _current_table;
-
-    const CtTextParser::token_schema* _last_encountered_token = nullptr;
-    Glib::ustring _free_text;
-
-    uint8_t _list_level = 0;
+    const CtConfig* const _pCtConfig;
+#ifdef MD_AUTO_REPLACEMENT
     std::shared_ptr<CtTextParser> _text_parser;
+#endif // MD_AUTO_REPLACEMENT
 };
 
 class CtTokenMatcher

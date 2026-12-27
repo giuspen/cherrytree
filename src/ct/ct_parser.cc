@@ -48,15 +48,17 @@ CtDocumentBuilder::CtDocumentBuilder(const CtConfig* pCtConfig)
  , _current_element{CT_XML_ADD_CHILD(CT_XML_ADD_CHILD(_document->create_root_node("root"), "slot"), "rich_text")}
 {}
 
-void CtDocumentBuilder::add_image(const std::string& path)
+bool CtDocumentBuilder::add_image(const std::string& path)
 {
     try {
         CtXML::image_to_xml(_current_element->get_parent(), path, _currOffset, CtConst::TAG_PROP_VAL_LEFT);
-        close_current_tag();
+        _start_new_tag();
         ++_currOffset;
+        return true;
     } catch(std::exception& e) {
         spdlog::error("Exception occured while adding image: {}", e.what());
     }
+    return false;
 }
 
 void CtDocumentBuilder::add_broken_link(const std::string& link)
@@ -83,7 +85,7 @@ void CtDocumentBuilder::add_codebox(const std::string& language, const std::stri
     close_current_tag();
     xmlpp::Element* p_codebox_node = CtXML::codebox_to_xml(_current_element->get_parent(), CtConst::TAG_PROP_VAL_LEFT, _currOffset, _pCtConfig->codeboxWidth, _pCtConfig->codeboxHeight, true, language, false, false);
     p_codebox_node->add_child_text(text);
-    close_current_tag();
+    _start_new_tag();
     ++_currOffset;
 }
 
@@ -144,7 +146,7 @@ void CtDocumentBuilder::add_strikethrough_tag(std::optional<std::string> data)
 void CtDocumentBuilder::add_text(std::string text, bool close_tag /* = true */)
 {
     if (!text.empty()) {
-        _currOffset += text.size();
+        _currOffset += g_utf8_strlen(text.c_str(), -1); // the offsets of the widgets are in characters
         //spdlog::debug("_currOffset {} '{}'", _currOffset, text);
         if (close_tag) close_current_tag();
 
@@ -180,11 +182,14 @@ void CtDocumentBuilder::add_hrule()
 
 void CtDocumentBuilder::close_current_tag()
 {
-    if (!tag_empty()) {
-        _current_element = CT_XML_ADD_CHILD(_current_element->get_parent(), "rich_text");
-        // Reset the tags
-        _open_tags.clear();
-    }
+    if (!tag_empty()) _start_new_tag();
+}
+
+void CtDocumentBuilder::_start_new_tag()
+{
+    _current_element = CT_XML_ADD_CHILD(_current_element->get_parent(), "rich_text");
+    // Reset the tags
+    _open_tags.clear();
 }
 
 void CtDocumentBuilder::add_newline()
@@ -220,7 +225,7 @@ void CtDocumentBuilder::add_table(const std::vector<std::vector<Glib::ustring>>&
 {
     const bool is_light = table_matrix.size() > 0 and table_matrix.size() * table_matrix.front().size() > static_cast<unsigned>(_pCtConfig->tableCellsGoLight);
     CtXmlHelper::table_to_xml(_current_element->get_parent(), table_matrix, _currOffset, CtConst::TAG_PROP_VAL_LEFT, _pCtConfig->tableColWidthDefault, "", is_light);
-    close_current_tag();
+    _start_new_tag();
     ++_currOffset;
 }
 
