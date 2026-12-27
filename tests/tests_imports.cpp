@@ -305,3 +305,48 @@ TEST(ImportsGroup, MarkdownWidgets)
     EXPECT_EQ("<table 0 / 1 2|3 / 4  / a b>\n\nend",
               import_markdown("| a | b |\n|---|:-:|\n| 1 | 2\\|3 |\n| 4 |\n\nend"));
 }
+
+TEST(ImportsGroup, HtmlNestedLists)
+{
+    Glib::init();
+
+    const CtConfig* const pCtConfig = CtConfig::GetCtConfig();
+    const std::string bullet0 = pCtConfig->charsListbul[0];
+    const std::string bullet1 = pCtConfig->charsListbul[1];
+    const std::string bullet2 = pCtConfig->charsListbul[2];
+    auto parse_html = [](const std::string& html) {
+        xmlpp::Document doc;
+        CtHtml2Xml parser{CtConfig::GetCtConfig()};
+        parser.set_outter_xml_doc(&doc);
+        parser.feed("<html><body>" + html + "</body></html>");
+        std::string text;
+        for (xmlpp::Node* pNode : doc.get_root_node()->get_first_child("slot")->get_children()) {
+            auto pElement = static_cast<xmlpp::Element*>(pNode);
+            for (xmlpp::Node* pRow : pElement->get_children("row")) {
+                for (xmlpp::Node* pCell : pRow->get_children("cell")) {
+                    if (auto pText = CT_XML_GET_CHILD_TEXT(static_cast<xmlpp::Element*>(pCell))) text += "|" + pText->get_content();
+                }
+            }
+            if (auto pText = CT_XML_GET_CHILD_TEXT(pElement)) text += pText->get_content();
+        }
+        return text;
+    };
+
+    EXPECT_EQ(bullet0 + " item 1\n" +
+              bullet0 + " item 2\n" +
+              "   " + bullet1 + " nested 1\n" +
+              "      " + bullet2 + " deep\n" +
+              "   " + bullet1 + " nested 2\n" +
+              bullet0 + " item 3\n\nend\n",
+              parse_html("<ul>\n<li>item 1</li>\n<li>item 2<ul>\n<li>nested 1<ul><li>deep</li></ul></li>\n<li>nested 2</li>\n</ul></li>\n"
+                         "<li>item 3</li>\n</ul>\n<p>end</p>"));
+    // every list has its own type and numbers
+    EXPECT_EQ("1. one\n   1. a\n   2. b\n2. two\n   " + bullet1 + " c\n3. three\n",
+              parse_html("<ol><li>one<ol><li>a</li><li>b</li></ol></li><li>two<ul><li>c</li></ul></li><li>three</li></ol>"));
+    EXPECT_EQ("3. three\n4. four\n", parse_html("<ol start=\"3\"><li>three</li><li>four</li></ol>"));
+    // no empty lines between the items
+    EXPECT_EQ("text\n1. one\n2. two\n", parse_html("text<ol><li><p>one</p></li><li><p>two</p></li></ol>"));
+    // in a table cell
+    EXPECT_EQ("|a|1. one\n   " + bullet1 + " two\n2. three\n",
+              parse_html("<table><tr><td>a</td><td><ol><li>one<ul><li>two</li></ul></li><li>three</li></ol></td></tr></table>"));
+}
