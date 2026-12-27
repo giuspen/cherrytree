@@ -330,6 +330,11 @@ private:
         int         rowspan;
         std::string text;
     };
+    struct list_level
+    {
+        char type; // 'o' or 'u'
+        int  num;  // of the next item, for the ordered lists
+    };
     struct slot_styles
     {
         int slot_style_id;
@@ -372,6 +377,11 @@ private:
     void        _insert_codebox();
     bool        _is_preserving_whitespace() const { return !_preserve_ws_stack.empty() && _preserve_ws_stack.back(); }
     void        _reset_whitespace_state(bool trim_trailing_space);
+    void        _list_start(const char type, const char** atts);
+    void        _list_end();
+    void        _list_item_start();
+    void        _list_append(const std::string& text);
+    void        _list_append_newline_if_needed();
     void        _rich_text_serialize(const std::string& text);
     void        _rich_text_save_pending();
 
@@ -392,9 +402,9 @@ private:
     bool                  _at_block_start;
     bool                  _last_was_space;
     bool                  _collapsible_trailing_space;
-    char                  _list_type;
-    int                   _list_num;
-    int                   _list_level;
+    std::vector<list_level> _list_levels;
+    size_t                _cell_list_base; // number of the lists opened outside of the current table cell
+    char                  _last_char;
     std::list<std::list<table_cell>> _table;
 
     // related to generating xml

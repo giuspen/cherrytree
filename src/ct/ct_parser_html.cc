@@ -164,9 +164,9 @@ void CtHtml2Xml::feed(const Glib::ustring& html)
     _at_block_start = true;
     _last_was_space = false;
     _collapsible_trailing_space = false;
-    _list_type = 'u';
-    _list_num = 0;
-    _list_level = -1;
+    _list_levels.clear();
+    _cell_list_base = 0;
+    _last_char = '\n';
     _table.clear();
 
     _slot_root = _xml_doc->create_root_node("root")->add_child("slot");
@@ -337,30 +337,8 @@ void CtHtml2Xml::handle_starttag(std::string_view tag, const char** atts)
             _reset_whitespace_state(true);
             _rich_text_serialize(CtConst::CHAR_NEWLINE);
         }
-        else if (tag == "ol")  { _reset_whitespace_state(true); _list_type = 'o'; _list_num = 1; }
-        else if (tag == "ul")  {
-            _reset_whitespace_state(true);
-            _list_type = 'u';
-            _list_num = 0;
-            if (_list_level < static_cast<int>(_pCtConfig->charsListbul.size()) - 1) _list_level++;
-        }
-        else if (tag == "li") {
-            _reset_whitespace_state(true);
-            if (_list_type == 'u') {
-                if (_list_level < 0) {
-                    // A <ul> _should_ have appeared before this
-                    // but ok, use just some default list
-                    _rich_text_serialize(_pCtConfig->charsListbul[0] + CtConst::CHAR_SPACE);
-                }
-                else {
-                    _rich_text_serialize(_pCtConfig->charsListbul[_list_level] + CtConst::CHAR_SPACE);
-                }
-            }
-            else {
-                _rich_text_serialize(std::to_string(_list_num) + ". ");
-                _list_num += 1;
-            }
-        }
+        else if (tag == "ol" || tag == "ul") { _list_start(tag[0], atts); }
+        else if (tag == "li") { _list_item_start(); }
         else if (tag  == "img" || tag == "v:imagedata") {
             for (auto& tag_attr: char2list_attrs(atts))
                 if (tag_attr.name == "src")
@@ -407,6 +385,7 @@ void CtHtml2Xml::handle_starttag(std::string_view tag, const char** atts)
                 if (tag_attr.name == "rowspan")
                     rowspan = std::atoi(tag_attr.value.begin());
             _table.back().push_back(table_cell{rowspan, ""});
+            _cell_list_base = _list_levels.size();
         }
         else if (tag == "img" || tag == "v:imagedata") {
             for (auto& tag_attr: char2list_attrs(atts))
@@ -415,16 +394,8 @@ void CtHtml2Xml::handle_starttag(std::string_view tag, const char** atts)
         }
         else if (tag == "br" && _html_td_tag_open) { _reset_whitespace_state(true); _table.back().back().text += CtConst::CHAR_NEWLINE; }
         else if (tag == "p" && _html_td_tag_open) { _reset_whitespace_state(true); }
-        else if (tag == "ol" && _html_td_tag_open) { _reset_whitespace_state(true); _list_type = 'o'; _list_num = 1; }
-        else if (tag == "ul" && _html_td_tag_open) { _reset_whitespace_state(true); _list_type = 'u'; _list_num = 0; }
-        else if (tag == "li" && _html_td_tag_open) {
-            _reset_whitespace_state(true);
-            if (_list_type == 'u') _table.back().back().text += _pCtConfig->charsListbul[0] + CtConst::CHAR_SPACE;
-            else {
-                _table.back().back().text += std::to_string(_list_num) + ". ";
-                _list_num += 1;
-            }
-        }
+        else if ((tag == "ol" || tag == "ul") && _html_td_tag_open) { _list_start(tag[0], atts); }
+        else if (tag == "li" && _html_td_tag_open) { _list_item_start(); }
     }
     _end_adding_tag_styles();
 }
@@ -449,13 +420,11 @@ void CtHtml2Xml::handle_endtag(std::string_view tag)
             _reset_whitespace_state(true);
             _rich_text_serialize(CtConst::CHAR_NEWLINE);
         }
-        else if (tag == "li") { _reset_whitespace_state(true); _rich_text_serialize(CtConst::CHAR_NEWLINE); }
-        else if (tag == "ol" || tag == "blockquote") { _reset_whitespace_state(true); }
-        else if (tag == "ul") {
-            _reset_whitespace_state(true);
-            // Move back up a list level
-            if (_list_level >= 0) _list_level--;
-            _rich_text_serialize(CtConst::CHAR_NEWLINE);
+        else if (tag == "li") { _reset_whitespace_state(true); _list_append_newline_if_needed(); }
+        else if (tag == "blockquote") { _reset_whitespace_state(true); }
+        else if (tag == "ol" || tag == "ul") {
+            _list_end();
+            if (tag == "ul" && _list_levels.empty()) _rich_text_serialize(CtConst::CHAR_NEWLINE);
         }
         else if (was_preserving_ws && !_is_preserving_whitespace()) {
             _reset_whitespace_state(false);
@@ -463,15 +432,19 @@ void CtHtml2Xml::handle_endtag(std::string_view tag)
     }
     else if (_state == ParserState::PARSING_TABLE)
     {
-        if (tag == "p" || tag == "li") {
+        if (tag == "p") {
             if (_html_td_tag_open) {
                 _reset_whitespace_state(true);
                 _table.back().back().text += CtConst::CHAR_NEWLINE;
             }
         }
+        else if (tag == "li" && _html_td_tag_open) { _reset_whitespace_state(true); _list_append_newline_if_needed(); }
+        else if ((tag == "ol" || tag == "ul") && _html_td_tag_open) { _list_end(); }
         else if (tag == "td" || tag == "th") {
             _reset_whitespace_state(true);
             _html_td_tag_open = false;
+            _list_levels.resize(std::min(_cell_list_base, _list_levels.size()));
+            _cell_list_base = 0;
         }
         else if (tag == "table") {
             _reset_whitespace_state(false);
@@ -662,6 +635,7 @@ void CtHtml2Xml::_insert_image(std::string img_path, std::string trailing_chars)
         p_image_node->set_attribute(CtConst::TAG_JUSTIFICATION, CtConst::TAG_PROP_VAL_LEFT);
         p_image_node->set_attribute("link", CtConst::LINK_TYPE_WEBS + CtConst::CHAR_SPACE + img_path);
         p_image_node->add_child_text(encodedBlob);
+        _last_char = 0;
     };
 
     if (_status_bar) {
@@ -852,10 +826,63 @@ void CtHtml2Xml::_reset_whitespace_state(bool trim_trailing_space)
     _collapsible_trailing_space = false;
 }
 
+void CtHtml2Xml::_list_start(const char type, const char** atts)
+{
+    _reset_whitespace_state(true);
+    _list_append_newline_if_needed();
+    int num{1};
+    for (const auto& tag_attr : char2list_attrs(atts)) {
+        if (tag_attr.name == "start") num = std::atoi(tag_attr.value.begin());
+    }
+    _list_levels.push_back(list_level{type, num});
+}
+
+void CtHtml2Xml::_list_end()
+{
+    _reset_whitespace_state(true);
+    if (_list_levels.size() > _cell_list_base) _list_levels.pop_back();
+}
+
+void CtHtml2Xml::_list_item_start()
+{
+    _reset_whitespace_state(true);
+    _list_append_newline_if_needed();
+    // A <ul> or <ol> _should_ have appeared before this
+    // but ok, use just some default list
+    const size_t level = _list_levels.size() > _cell_list_base ? _list_levels.size() - _cell_list_base - 1 : 0;
+    std::string marker = str::repeat(CtConst::CHAR_SPACE, 3 * static_cast<int>(level));
+    if (_list_levels.size() > _cell_list_base && _list_levels.back().type == 'o') {
+        marker += std::to_string(_list_levels.back().num++) + ". ";
+    }
+    else {
+        marker += _pCtConfig->charsListbul[level % _pCtConfig->charsListbul.size()] + CtConst::CHAR_SPACE;
+    }
+    _list_append(marker);
+}
+
+void CtHtml2Xml::_list_append(const std::string& text)
+{
+    if (_state == ParserState::PARSING_TABLE) _table.back().back().text += text;
+    else                                      _rich_text_serialize(text);
+}
+
+/// The items of a list start in a new line, but no empty lines are added
+void CtHtml2Xml::_list_append_newline_if_needed()
+{
+    if (_state == ParserState::PARSING_TABLE) {
+        const std::string& cell_text = _table.back().back().text;
+        if (!cell_text.empty() && cell_text.back() != '\n') _list_append(CtConst::CHAR_NEWLINE);
+    }
+    else if (_last_char != '\n') {
+        _list_append(CtConst::CHAR_NEWLINE);
+    }
+}
+
 // Appends a new part to the XML rich text
 void CtHtml2Xml::_rich_text_serialize(const std::string& text)
 {
     if (text.empty()) return;
+    _last_char = text.back();
 #if defined(DEBUG_HTML_PARSING)
     spdlog::debug("{}('{}')", __FUNCTION__, text);
 #endif /*DEBUG_HTML_PARSING*/
