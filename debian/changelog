@@ -21,6 +21,8 @@ cherrytree-docmodel (1.7.4+docmodel24-1) plucky; urgency=low
     the page. A message says that a rich table is needed
   * Codeboxes: "Delete CodeBox" and "Delete CodeBox Keep Content" did not
     remove the codebox
+  * Translations: the messages added by docmodel were only in English. They
+    are translated in all 33 languages now
   * Rich tables: the right-click menu of a link in a cell has the link
     entries (edit, cut, copy, dismiss, delete). The menu entries of anchors,
     files, formulas and images in a cell change that object, with undo
