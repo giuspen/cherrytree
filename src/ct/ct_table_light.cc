@@ -652,7 +652,7 @@ Glib::ustring CtTableLight::get_curr_cell_text() const
 bool CtTableLight::has_focus_or_active_edit() const
 {
     return (_pEditingCellEntry != nullptr) or
-           (_pManagedTreeView and _pManagedTreeView->has_focus());
+           (_pManagedTreeView and _pManagedTreeView->is_focus());
 }
 
 Glib::ustring CtTableLight::get_cell_text(const size_t rowIdx, const size_t colIdx) const

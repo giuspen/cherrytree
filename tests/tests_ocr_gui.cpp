@@ -738,6 +738,32 @@ TEST(OcrInTableGui, NewImageIsReadAndUndoKeepsTheText)
     }, write_document_no_images);
 }
 
+// Another window is the active one when the image arrives: the image belongs in the cell with the cursor.
+TEST(OcrInTableGui, NewImageGoesToTheCellInAnInactiveWindow)
+{
+    run_app([](CtMainWin* pWin) {
+        insert_table(pWin, false/*withImage*/);
+        CtTableRich* pTable = find_table(pWin);
+        pTable->set_current_row_column(1, 1);
+        pTable->grab_focus();
+        pWin->get_ct_actions()->curr_table_anchor = pTable;
+        pWin->get_command_bridge()->beginWidgetEdit(1, pTable, 1, 1);
+        run_events_for(50);
+
+        GdkEvent* pEvent = gdk_event_new(GDK_FOCUS_CHANGE);
+        pEvent->focus_change.window = GDK_WINDOW(g_object_ref(pWin->get_window()->gobj()));
+        pEvent->focus_change.in = FALSE;
+        gtk_widget_event(GTK_WIDGET(pWin->gobj()), pEvent);
+        gdk_event_free(pEvent);
+        ASSERT_FALSE(pTable->curr_cell_text_view().mm().has_focus());
+
+        const size_t widgetsInPage = pWin->curr_tree_iter().get_anchored_widgets_fast().size();
+        pWin->get_ct_actions()->image_insert_png(pTable->get_buffer(1, 1)->end(), invoice_pixbuf(), "", "");
+        EXPECT_EQ("", image_text(pWin)); // in the cell, not read yet
+        EXPECT_EQ(widgetsInPage, pWin->curr_tree_iter().get_anchored_widgets_fast().size());
+    }, write_document_no_images);
+}
+
 // ---- tables higher than the window
 
 namespace {

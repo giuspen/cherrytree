@@ -1120,14 +1120,15 @@ CtTableCommon* CtActions::_table_in_use()
     if (not tree_iter) return nullptr;
 
     const auto anchored_widgets = tree_iter.get_anchored_widgets_fast();
+    // is_focus() and not has_focus(): the cell stays in use while another window is the active one
     for (CtAnchoredWidget* pAnchoredWidget : anchored_widgets) {
         if (auto pTableRich = dynamic_cast<CtTableRich*>(pAnchoredWidget)) {
-            if (pTableRich->curr_cell_text_view().mm().has_focus()) {
+            if (pTableRich->curr_cell_text_view().mm().is_focus()) {
                 return pTableRich;
             }
         }
         else if (auto pTableHeavy = dynamic_cast<CtTableHeavy*>(pAnchoredWidget)) {
-            if (pTableHeavy->curr_cell_text_view().mm().has_focus()) {
+            if (pTableHeavy->curr_cell_text_view().mm().is_focus()) {
                 return pTableHeavy;
             }
         }
