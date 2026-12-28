@@ -1,4 +1,4 @@
-IDI_ICON1               ICON    DISCARDABLE     "cherrytree.ico"
+IDI_ICON1               ICON    DISCARDABLE     "cherrytree-docmodel.ico"
 
 #include "../config.h"
 

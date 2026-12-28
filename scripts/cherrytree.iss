@@ -31,7 +31,7 @@ LicenseFile=..\build\cherrytree_{#MyAppVersion}_win64_portable\license.txt
 ; Uncomment the following line to run in non administrative install mode (install for current user only.)
 ;PrivilegesRequired=lowest
 OutputBaseFilename=cherrytree-docmodel_{#MyAppVersion}_win64_setup
-SetupIconFile=..\icons\cherrytree.ico
+SetupIconFile=..\icons\cherrytree-docmodel.ico
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
