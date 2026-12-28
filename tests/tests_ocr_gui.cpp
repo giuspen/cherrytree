@@ -831,9 +831,12 @@ TEST_P(HighTableGui, UndoAndRedoStayAtTheCell)
         if (::testing::Test::HasFatalFailure()) return;
         run_events_for(500);
         CtCommandBridge* pBridge = pWin->get_command_bridge();
+        // the cell in the middle of the page: the end of the page can be far below it
+        auto vadj = pWin->getScrolledwindowText().get_vadjustment();
         scroll_page_to(pWin, 1e6);
+        scroll_page_to(pWin, vadj->get_value() + last_cell_y(pWin) - vadj->get_page_size() / 2);
         expect_last_cell_shown(pWin);
-        const double scrollPos = pWin->getScrolledwindowText().get_vadjustment()->get_value();
+        const double scrollPos = vadj->get_value();
         ASSERT_GT(scrollPos, 0);
 
         CtTableCommon* pTable = find_any_table(pWin);
