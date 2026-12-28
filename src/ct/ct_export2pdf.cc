@@ -333,7 +333,7 @@ void CtExport2Pango::_pango_text_serialize(const Gtk::TextIter& start_iter,
                 }
 
                 if (-1 == delta_inversion) {
-                    j = lines[i].size();
+                    j = lines[i].bytes();
                 }
                 else {
                     j += delta_inversion;
@@ -341,7 +341,7 @@ void CtExport2Pango::_pango_text_serialize(const Gtk::TextIter& start_iter,
                     pStart = lines[i].c_str() + j;
                 }
             }
-            while (j < lines[i].size());
+            while (j < lines[i].bytes());
         }
 
         // add '\n' between lines
