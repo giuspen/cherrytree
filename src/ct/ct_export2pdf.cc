@@ -56,12 +56,17 @@ void CtExport2Pango::pango_get_from_treestore_node(CtTreeIter node_iter, int sel
         _pango_process_slot(start_text_offset, widgetOffset, curr_buffer, out_slots);
 
         int widget_indent{0};
+        Glib::ustring widget_justification;
         CtCurrAttributesMap emtpy_attributes, iter_attributes;
         const Gtk::TextIter widgetTextIter = curr_buffer->get_iter_at_offset(widgetOffset);
         if (CtTextIterUtil::rich_text_attributes_update(widgetTextIter, emtpy_attributes, iter_attributes)) {
             auto attr_iter = iter_attributes.find(CtConst::TAG_INDENT);
             if (attr_iter != iter_attributes.end()) {
                 widget_indent = not attr_iter->second.empty() ? CtConst::INDENT_MARGIN * std::stoi(attr_iter->second) : 0;
+            }
+            attr_iter = iter_attributes.find(CtConst::TAG_JUSTIFICATION);
+            if (attr_iter != iter_attributes.end()) {
+                widget_justification = attr_iter->second;
             }
         }
         const PangoDirection pango_dir = CtTextIterUtil::get_pango_direction(widgetTextIter);
@@ -77,6 +82,7 @@ void CtExport2Pango::pango_get_from_treestore_node(CtTreeIter node_iter, int sel
         else {
             out_slots.emplace_back(std::make_shared<CtPangoWidget>(widget, widget_indent, pango_dir));
         }
+        out_slots.back()->justification = widget_justification;
         start_text_offset = widgetOffset;
     }
 
@@ -208,6 +214,7 @@ void CtExport2Pango::_pango_text_serialize(const Gtk::TextIter& start_iter,
 {
     Glib::ustring pango_attrs;
     int indent{0};
+    const size_t first_slot = out_slots.size();
     std::string link_url;
     for (auto tag_property : CtConst::TAG_PROPERTIES) {
         if (tag_property != CtConst::TAG_JUSTIFICATION and
@@ -339,6 +346,10 @@ void CtExport2Pango::_pango_text_serialize(const Gtk::TextIter& start_iter,
             out_slots.emplace_back(std::make_shared<CtPangoText>(CtConst::CHAR_NEWLINE, CtConst::RICH_TEXT_ID, indent, pango_dir));
             //spdlog::debug("PANGO nl indent={} pango_dir={}", indent, pango_dir);
         }
+    }
+
+    for (size_t i = first_slot; i < out_slots.size(); ++i) {
+        out_slots[i]->justification = curr_attributes.at(CtConst::TAG_JUSTIFICATION);
     }
 }
 
@@ -661,6 +672,8 @@ void CtPrint::_on_begin_print_text(const Glib::RefPtr<Gtk::PrintContext>& contex
 
     bool any_image_resized{false};
     for (auto slot : print_data->slots) {
+        const int first_page = print_data->pages.size() - 1;
+        const size_t first_line = print_data->pages.last_page().lines.size() - 1;
         if (dynamic_cast<CtPangoNewPage*>(slot.get())) {
             print_data->pages.new_page();
         }
@@ -677,6 +690,11 @@ void CtPrint::_on_begin_print_text(const Glib::RefPtr<Gtk::PrintContext>& contex
             else if (auto table = dynamic_cast<const CtTableCommon*>(pango_widget->widget)) {
                 _process_pango_table(print_data, table, pango_widget);
             }
+        }
+        auto pango_text = dynamic_cast<CtPangoText*>(slot.get());
+        if (not pango_text or Glib::ustring(CtConst::CHAR_NEWLINE) != pango_text->text) {
+            // a newline also adds an empty element to the next line, that may have another justification
+            print_data->pages.set_justification(first_page, first_line, slot->justification);
         }
     }
 
@@ -724,6 +742,8 @@ void CtPrint::_on_draw_page_text(const Glib::RefPtr<Gtk::PrintContext>& context,
 
     auto& page = print_data->pages.get_page(page_nr);
     for (auto& line : page.lines) {
+        cairo_context->save();
+        cairo_context->translate(line.get_justification_offset(_page_width), 0);
         for (CtPageElementPtr element : line.elements) {
             if (auto page_text = dynamic_cast<CtPageText*>(element.get())) {
                 cairo_context->set_source_rgb(0, 0, 0);
@@ -777,6 +797,7 @@ void CtPrint::_on_draw_page_text(const Glib::RefPtr<Gtk::PrintContext>& context,
                 _draw_table_text(cairo_context, rows_h, cols_w, page_table->layouts, page_table->x, line.y - table_height);
             }
         }
+        cairo_context->restore();
     }
 }
 
@@ -897,6 +918,7 @@ void CtPrint::_process_pango_text(CtPrintData* print_data, CtPangoText* text_slo
         else {
             pages.last_line().elements.push_back(std::make_shared<CtPageTag>(pages.last_line().cur_x, layout_line, tag_name, tag_attr));
         }
+        pages.last_line().set_end_x(pages.last_line().cur_x + size.width);
         if (i < (layout_count - 1)) { // the paragragh was wrapped, so it's multiline
             pages.new_line();
         }
@@ -998,6 +1020,7 @@ void CtPrint::_process_pango_image(CtPrintData* print_data, const CtImage* image
             int prev_y = pages.last_line().y;
             pages.last_line().set_max_height(label_size.height);
             pages.last_line().elements.push_back(std::make_shared<CtPageText>(pages.last_line().cur_x, label_layout->get_line(0)));
+            pages.last_line().set_end_x(prev_x + std::max(pixbuf_width, label_size.width));
             pages.new_line();
             pages.last_line().cur_x = prev_x;
             pages.last_line().y = prev_y - (CtConst::WHITE_SPACE_BETW_PIXB_AND_TEXT * _page_dpi_scale); // this removes additional 2px;
@@ -1006,6 +1029,7 @@ void CtPrint::_process_pango_image(CtPrintData* print_data, const CtImage* image
         // insert image
         pages.last_line().set_max_height(pixbuf_height);
         pages.last_line().elements.push_back(std::make_shared<CtPageImage>(pages.last_line().cur_x, image, scale));
+        pages.last_line().set_end_x(pages.last_line().cur_x + std::max(pixbuf_width, label_size.width));
 
         if (PANGO_DIRECTION_RTL != pango_widget->pango_dir) {
             // increase x after if not RTL
@@ -1081,6 +1105,7 @@ void CtPrint::_process_pango_codebox(CtPrintData* print_data, const CtCodebox* c
 
             pages.last_line().set_max_height(codebox_height + (BOX_OFFSET * _page_dpi_scale));
             pages.last_line().elements.push_back(std::make_shared<CtPageCodebox>(pages.last_line().cur_x, codebox_layout));
+            pages.last_line().set_end_x(pages.last_line().cur_x + _get_width_from_layout(codebox_layout));
 
             if (PANGO_DIRECTION_RTL != pango_widget->pango_dir) {
                 // increase x after if not RTL
@@ -1106,6 +1131,7 @@ void CtPrint::_process_pango_codebox(CtPrintData* print_data, const CtCodebox* c
 
             pages.last_line().set_max_height(codebox_height + (BOX_OFFSET * _page_dpi_scale));
             pages.last_line().elements.push_back(std::make_shared<CtPageCodebox>(pages.last_line().cur_x, first_split_layout));
+            pages.last_line().set_end_x(pages.last_line().cur_x + _get_width_from_layout(first_split_layout));
 
             // no need to increase x after if not RTL as we will move to a new page
             pages.new_page();
@@ -1255,6 +1281,7 @@ void CtPrint::_process_pango_table(CtPrintData *print_data,
 
             pages.last_line().set_max_height(table_height + (BOX_OFFSET * _page_dpi_scale));
             pages.last_line().elements.push_back(std::make_shared<CtPageTable>(pages.last_line().cur_x, table_layouts, table->get_col_widths(), _page_dpi_scale));
+            pages.last_line().set_end_x(pages.last_line().cur_x + _table_get_width_height(cols_w));
 
             if (PANGO_DIRECTION_RTL != pango_widget->pango_dir) {
                 // increase x after if not RTL
@@ -1280,6 +1307,7 @@ void CtPrint::_process_pango_table(CtPrintData *print_data,
 
             pages.last_line().set_max_height(table_height + (BOX_OFFSET * _page_dpi_scale));
             pages.last_line().elements.push_back(std::make_shared<CtPageTable>(pages.last_line().cur_x, split_layouts, table->get_col_widths(), _page_dpi_scale));
+            pages.last_line().set_end_x(pages.last_line().cur_x + _table_get_width_height(cols_w));
 
             // no need to increase x after if not RTL as we will move to a new page
             pages.new_page();
