@@ -242,7 +242,7 @@ struct CtPrintPages
                 max_height = el_height;
             }
         }
-        void set_end_x(int x) {
+        void set_end_x(double x) {
             end_x = std::max(end_x, x);
         }
         // how far the line has to be moved, as the elements are placed from the left (or from the right if RTL)
@@ -270,7 +270,7 @@ struct CtPrintPages
         int max_height{0}; // height of the line
         int y{0};      // bottom y of the line
         int cur_x{-1};
-        int end_x{0};  // right x of the elements
+        double end_x{0.};  // right x of the elements
         Glib::ustring justification;
         bool evaluated_justification{false};
         bool evaluated_pango_dir{false};

@@ -196,13 +196,19 @@ TEST_P(ExportsMultipleParametersTests, ChecksExports)
 #endif
         }
         else if (Glib::path_get_basename(inDocPath) == "test_pdf_justification.ctd") {
-            // the same text to the left, in the center and to the right
+            // page number "1/1", node title, 3 lines of the same text (left, center, right),
+            // and a right-justified codebox sharing the preceding justification tag
             const std::vector<double> positions = pdf_text_positions(pdf_with_inflated_streams(resultPdf));
-            ASSERT_FALSE(positions.empty());
-            const auto minmax = std::minmax_element(positions.begin(), positions.end());
-            const double center = (*minmax.first + *minmax.second) / 2;
-            EXPECT_GT(*minmax.second - *minmax.first, 200);
-            EXPECT_TRUE(std::any_of(positions.begin(), positions.end(), [center](double x){ return std::abs(x - center) < 2; }));
+            ASSERT_EQ(6u, positions.size());
+            const double left_x = positions[2];
+            const double center_x = positions[3];
+            const double right_x = positions[4];
+            const double codebox_x = positions[5];
+            EXPECT_NEAR(positions[1], left_x, 1);
+            EXPECT_GT(right_x - left_x, 200);
+            EXPECT_NEAR(center_x, (left_x + right_x) / 2, 2);
+            // the 150px right-justified codebox must start far to the right of left_x
+            EXPECT_GT(codebox_x - left_x, 200);
         }
     }
     else if (ExportType::Html == exportType) {

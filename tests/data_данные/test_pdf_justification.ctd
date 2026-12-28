@@ -8,5 +8,6 @@
 </rich_text>
     <rich_text justification="right">The same text
 </rich_text>
+    <codebox char_offset="42" justification="right" frame_width="150" frame_height="40" width_in_pixels="1" syntax_highlighting="plain-text" highlight_brackets="0" show_line_numbers="0">box</codebox>
   </node>
 </cherrytree>

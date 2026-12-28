@@ -64,9 +64,12 @@ void CtExport2Pango::pango_get_from_treestore_node(CtTreeIter node_iter, int sel
             if (attr_iter != iter_attributes.end()) {
                 widget_indent = not attr_iter->second.empty() ? CtConst::INDENT_MARGIN * std::stoi(attr_iter->second) : 0;
             }
-            attr_iter = iter_attributes.find(CtConst::TAG_JUSTIFICATION);
-            if (attr_iter != iter_attributes.end()) {
-                widget_justification = attr_iter->second;
+        }
+        // get_tags() also sees justification tags that started before widgetOffset and span onto it
+        for (const auto& r_curr_tag : widgetTextIter.get_tags()) {
+            const Glib::ustring tag_name = r_curr_tag->property_name();
+            if (str::startswith(tag_name, CtConst::TAG_JUSTIFICATION_PREFIX)) {
+                widget_justification = tag_name.substr(CtConst::TAG_JUSTIFICATION_PREFIX.size());
             }
         }
         const PangoDirection pango_dir = CtTextIterUtil::get_pango_direction(widgetTextIter);
@@ -1022,6 +1025,8 @@ void CtPrint::_process_pango_image(CtPrintData* print_data, const CtImage* image
             pages.last_line().elements.push_back(std::make_shared<CtPageText>(pages.last_line().cur_x, label_layout->get_line(0)));
             pages.last_line().set_end_x(prev_x + std::max(pixbuf_width, label_size.width));
             pages.new_line();
+            pages.last_line().evaluated_pango_dir = true;
+            pages.last_line().pango_dir = pango_widget->pango_dir;
             pages.last_line().cur_x = prev_x;
             pages.last_line().y = prev_y - (CtConst::WHITE_SPACE_BETW_PIXB_AND_TEXT * _page_dpi_scale); // this removes additional 2px;
         }
