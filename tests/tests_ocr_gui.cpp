@@ -809,9 +809,10 @@ TEST_P(HighTableGui, SearchShowsTheCell)
 {
     TestOcrScanApp app{[&](CtMainWin* pWin) {
         insert_high_table(pWin, GetParam());
-        for (const char* range : {"First in All Range", "All, List Matches"}) {
+        // Windows does not replace a file that is open: another name for each one
+        for (const auto& [range, fileName] : {std::make_pair("First in All Range", "high1.ctbx"), std::make_pair("All, List Matches", "high2.ctbx")}) {
             SCOPED_TRACE(range);
-            save_as_and_open(pWin, FileType{"high.ctbx", CtDocType::SQLite}, "other");
+            save_as_and_open(pWin, FileType{fileName, CtDocType::SQLite}, "other");
             if (::testing::Test::HasFatalFailure()) return;
             search(kWord, pWin, _(range));
             if (::testing::Test::HasFatalFailure()) return;
