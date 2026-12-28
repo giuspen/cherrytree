@@ -412,6 +412,9 @@ public:
 
     CtTextView& curr_cell_text_view() const;
     Glib::RefPtr<Gtk::TextBuffer> get_buffer(const size_t rowIdx, const size_t colIdx) const;
+    // The cells of a CSV file, with as many columns as its first row has
+    static std::vector<std::vector<CtCellContent>> cells_from_csv(const std::string& filepath);
+
     CtRichCell* getRichCell(size_t row, size_t col) const;
     CtTextCell* getCellAt(size_t row, size_t col) override {
         return static_cast<CtTextCell*>(_tableMatrix.at(row).at(col));

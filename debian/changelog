@@ -9,6 +9,8 @@ cherrytree-docmodel (1.7.4+docmodel24-1) plucky; urgency=low
   * New default settings: white page with black text, light theme icons,
     larger toolbar icons, maximized window, no line wrapping, timeline on,
     autosave every 10 minutes, protected areas lock after 1 minute
+  * A new table is a rich table, unless "Rich Table" is unticked. A CSV file
+    can be imported as a rich table too
   * AppImage: it did not find its data, so it did not read the text in
     images, and had no styles for the HTML export and no guide for AI agents
   * AppImage: spell checking works on newer Linux distributions

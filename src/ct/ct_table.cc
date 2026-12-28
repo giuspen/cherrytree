@@ -2110,6 +2110,20 @@ void CtTableRich::set_modified_false()
     }
 }
 
+/*static*/std::vector<std::vector<CtCellContent>> CtTableRich::cells_from_csv(const std::string& filepath)
+{
+    const CtCSV::CtStringTable strTable = CtCSV::table_from_csv(filepath);
+    if (strTable.empty() or strTable.front().empty()) return {};
+    std::vector<std::vector<CtCellContent>> cells(strTable.size(), std::vector<CtCellContent>(strTable.front().size()));
+    for (size_t row = 0; row < cells.size(); ++row) {
+        const size_t numColumns = std::min(cells[row].size(), strTable[row].size());
+        for (size_t col = 0; col < numColumns; ++col) {
+            if (not strTable[row][col].empty()) cells[row][col].textSpans.push_back(CtTextSpan{strTable[row][col]});
+        }
+    }
+    return cells;
+}
+
 CtTextView& CtTableRich::curr_cell_text_view() const
 {
     return static_cast<CtRichCell*>(_tableMatrix.at(current_row()).at(current_column()))->get_text_view();

@@ -13,7 +13,7 @@ A cell of a rich table works like a small page. It can hold formatted text, list
 
 1. Choose **Insert > Insert Table** (`Shift+Alt+H`).
 2. Set the number of rows and columns.
-3. Tick **Rich Table**.
+3. Leave **Rich Table** ticked.
 4. Press **OK**.
 
 ![The Insert Table window with Rich Table ticked](images/insert-rich-table.png)
@@ -25,6 +25,10 @@ If you select something before you insert the table, it goes into the first cell
 ### Turn a normal table into a rich table
 
 Right-click the table, choose **Edit Table Properties**, tick **Rich Table** and press **OK**.
+
+### Import a CSV file
+
+Tick **Import from CSV File** in the same window and press **OK**, then choose the file. The size of the table comes from the file.
 
 ## Edit the cells
 

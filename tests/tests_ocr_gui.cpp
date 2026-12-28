@@ -862,4 +862,96 @@ TEST_P(HighTableGui, UndoAndRedoStayAtTheCell)
     app.run(0, nullptr);
 }
 
+// ---- the window for a new table
+
+namespace {
+
+// Insert > Insert Table: f_choose changes the choices in the window before OK
+CtTableCommon* insert_table_with_window(CtMainWin* pWin, std::function<void()> f_choose)
+{
+    bool closed{false};
+    Glib::signal_timeout().connect([&]{
+        auto pRich = find_button_in_dialogs<Gtk::CheckButton>(_("Rich Table (supports bold, italic, images, etc.)"));
+        if (not pRich) return true; // not open yet
+        f_choose();
+        dynamic_cast<Gtk::Dialog*>(pRich->get_toplevel())->response(Gtk::RESPONSE_ACCEPT);
+        closed = true;
+        return false;
+    }, 50);
+    pWin->get_ct_actions()->table_insert();
+    EXPECT_TRUE(closed);
+    run_events_for(100);
+    return find_any_table(pWin);
+}
+
+Gtk::CheckButton* check_button(const char* label)
+{
+    auto pButton = find_button_in_dialogs<Gtk::CheckButton>(_(label));
+    EXPECT_TRUE(pButton) << label;
+    return pButton;
+}
+
+constexpr char kRich[]{"Rich Table (supports bold, italic, images, etc.)"};
+constexpr char kLight[]{"Lightweight Interface (much faster for large tables)"};
+constexpr char kCsv[]{"Import from CSV File"};
+
+} // namespace
+
+class NewTableGui : public ::testing::TestWithParam<std::tuple<int/*rows*/, bool/*untick rich*/, CtAnchWidgType>> {};
+
+INSTANTIATE_TEST_SUITE_P(Choices, NewTableGui, ::testing::Values(
+    std::make_tuple(3, false, CtAnchWidgType::TableRich),
+    std::make_tuple(20, false, CtAnchWidgType::TableRich),
+    std::make_tuple(3, true, CtAnchWidgType::TableHeavy),
+    std::make_tuple(20, true, CtAnchWidgType::TableLight)));
+
+TEST_P(NewTableGui, TypeOfTheTable)
+{
+    const auto [numRows, untickRich, type] = GetParam();
+    TestOcrScanApp app{[numRows=numRows, untickRich=untickRich, type=type](CtMainWin* pWin) {
+        pWin->get_ct_config()->tableRows = numRows;
+        pWin->get_ct_config()->tableColumns = 3;
+        CtTableCommon* pTable = insert_table_with_window(pWin, [untickRich]{
+            EXPECT_TRUE(check_button(kRich)->get_active());
+            EXPECT_FALSE(check_button(kLight)->get_active());
+            check_button(kCsv)->set_active(true);
+            EXPECT_TRUE(check_button(kRich)->get_sensitive());
+            check_button(kCsv)->set_active(false);
+            if (untickRich) check_button(kRich)->set_active(false);
+        });
+        ASSERT_TRUE(pTable);
+        EXPECT_EQ(type, pTable->get_type());
+        EXPECT_EQ(static_cast<size_t>(numRows), pTable->get_num_rows());
+        EXPECT_EQ(3u, pTable->get_num_columns());
+        ASSERT_TRUE(pWin->get_command_bridge()->canUndo());
+        pWin->get_ct_actions()->requested_step_back();
+        run_events_for(100);
+        EXPECT_FALSE(find_any_table(pWin));
+    }, write_document_no_images};
+    app.run(0, nullptr);
+}
+
+TEST(NewTableCsv, CellsOfRichTable)
+{
+    g_autofree gchar* pDir = g_dir_make_tmp("ct_csv_XXXXXX", nullptr);
+    const fs::path dir{pDir};
+    const std::string filepath = (dir / "table.csv").string();
+    Glib::file_set_contents(filepath, "\"name\",\"a, b\",\"\"\n\"one\"\n\"è\",\"two\",\"three\",\"out\"\n");
+    const auto cells = CtTableRich::cells_from_csv(filepath);
+    Glib::file_set_contents(filepath, "");
+    EXPECT_TRUE(CtTableRich::cells_from_csv(filepath).empty());
+    fs::remove_all(dir);
+
+    std::vector<std::vector<std::string>> texts;
+    for (const auto& row : cells) {
+        texts.emplace_back();
+        for (const CtCellContent& cell : row) {
+            texts.back().emplace_back();
+            for (const auto& span : cell.textSpans) texts.back().back() += span.text;
+        }
+    }
+    const std::vector<std::vector<std::string>> expected{{"name", "a, b", ""}, {"one", "", ""}, {"è", "two", "three"}};
+    EXPECT_EQ(expected, texts);
+}
+
 #endif // HAVE_NCNN

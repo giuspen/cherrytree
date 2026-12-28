@@ -1599,9 +1599,7 @@ CtDialogs::TableHandleResp CtDialogs::table_handle_dialog(CtMainWin* pCtMainWin,
     });
 
     checkbutton_table_ins_from_file.signal_toggled().connect([&](){
-        const bool from_file = checkbutton_table_ins_from_file.get_active();
-        grid.set_sensitive(not from_file);
-        checkbutton_is_rich.set_sensitive(not from_file and not checkbutton_is_light.get_active());
+        grid.set_sensitive(not checkbutton_table_ins_from_file.get_active());
     });
 
     if (is_insert) {
@@ -1613,6 +1611,7 @@ CtDialogs::TableHandleResp CtDialogs::table_handle_dialog(CtMainWin* pCtMainWin,
         };
         spinbutton_rows.signal_value_changed().connect([f_reeval_is_light](){ f_reeval_is_light(); });
         spinbutton_columns.signal_value_changed().connect([f_reeval_is_light](){ f_reeval_is_light(); });
+        checkbutton_is_rich.signal_toggled().connect([f_reeval_is_light](){ f_reeval_is_light(); });
     }
 
     auto on_key_press_dialog = [&](GdkEventKey* pEventKey)->bool{

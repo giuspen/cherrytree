@@ -134,10 +134,10 @@ void CtActions::table_insert()
     }
     // Capture selection before the dialog (for prefilling cell 0,0 in rich tables).
     Gtk::TextIter iter_sel_start, iter_sel_end;
-    const bool has_selection = _curr_buffer()->get_selection_bounds(iter_sel_start, iter_sel_end);
+    bool has_selection = _curr_buffer()->get_selection_bounds(iter_sel_start, iter_sel_end);
 
-    bool is_light{_pCtConfig->tableColumns*_pCtConfig->tableRows > _pCtConfig->tableCellsGoLight};
-    bool is_rich{false};
+    bool is_light{false};
+    bool is_rich{true};
     CtDialogs::TableHandleResp res = CtDialogs::table_handle_dialog(
         _pCtMainWin,
         _("Insert Table"),
@@ -149,7 +149,28 @@ void CtActions::table_insert()
     int col_width = _pCtConfig->tableColWidthDefault;
     auto pBridge = _pCtMainWin->get_command_bridge();
 
+    std::string csvFilepath;
+    if (res == CtDialogs::TableHandleResp::OkFromFile) {
+        CtDialogs::CtFileSelectArgs args{};
+        args.curr_folder = _pCtConfig->pickDirCsv;
+        args.curr_file_name.clear();
+        args.filter_name = _("CSV File");
+        args.filter_pattern = {"*.csv"};
+
+        csvFilepath = CtDialogs::file_select_dialog(_pCtMainWin, args);
+        if (csvFilepath.empty()) return;
+        _pCtConfig->pickDirCsv = Glib::path_get_dirname(csvFilepath);
+        col_width = 60;
+        // the selected text goes in the first cell of an empty table only
+        has_selection = false;
+    }
+
     if (is_rich) {
+        std::vector<std::vector<CtCellContent>> richData;
+        if (not csvFilepath.empty()) {
+            richData = CtTableRich::cells_from_csv(csvFilepath);
+            if (richData.empty()) return;
+        }
         if (pBridge && pBridge->isActive()) {
             pBridge->endTextEditSession();
         }
@@ -201,10 +222,9 @@ void CtActions::table_insert()
 
         const auto charOffset = _curr_buffer()->get_insert()->get_iter().get_offset();
 
-        // Build rich table: rows×columns of empty CtCellContent
-        std::vector<std::vector<CtCellContent>> richData;
-        for (int r = 0; r < _pCtConfig->tableRows; ++r) {
-            richData.push_back(std::vector<CtCellContent>(_pCtConfig->tableColumns, CtCellContent{}));
+        // Build rich table: the cells of the file, or rows×columns of empty CtCellContent
+        if (richData.empty()) {
+            richData.assign(_pCtConfig->tableRows, std::vector<CtCellContent>(_pCtConfig->tableColumns));
         }
         if (!selContent.textSpans.empty() || !selContent.embeddedWidgets.empty()) {
             richData[0][0] = std::move(selContent);
@@ -265,17 +285,7 @@ void CtActions::table_insert()
     }
     CtTableMatrix tbl_matrix;
     if (res == CtDialogs::TableHandleResp::OkFromFile) {
-        CtDialogs::CtFileSelectArgs args{};
-        args.curr_folder = _pCtConfig->pickDirCsv;
-        args.curr_file_name.clear();
-        args.filter_name = _("CSV File");
-        args.filter_pattern = {"*.csv"};
-
-        std::string filepath = CtDialogs::file_select_dialog(_pCtMainWin, args);
-        if (filepath.empty()) return;
-        _pCtConfig->pickDirCsv = Glib::path_get_dirname(filepath);
-        CtTableCommon::populate_table_matrix_from_csv(filepath, _pCtMainWin, is_light, tbl_matrix);
-        col_width = 60;
+        CtTableCommon::populate_table_matrix_from_csv(csvFilepath, _pCtMainWin, is_light, tbl_matrix);
     }
     else {
         for (auto& row : rows) {
