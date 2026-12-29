@@ -13,6 +13,10 @@ on:
         default: 'false'
         type: boolean
 
+permissions:
+  actions: read # SignPath reads the run and downloads the unsigned artifact
+  contents: read
+
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
   BUILD_NOLATEX: ${{ github.event.inputs.build_nolatex }}
@@ -26,6 +30,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+        with:
+          persist-credentials: false
       - name: Setup MSYS2
         uses: msys2/setup-msys2@v2
         with:
