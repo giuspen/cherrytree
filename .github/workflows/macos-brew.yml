@@ -12,11 +12,11 @@ jobs:
     runs-on: macos-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v5.1.0
         with:
           persist-credentials: false
       - name: Cache Homebrew downloads
-        uses: actions/cache@v5
+        uses: actions/cache@v5.1.0
         with:
           path: ~/Library/Caches/Homebrew/downloads
           key: homebrew-${{ runner.os }}-${{ hashFiles('.github/parameters/setup-brew.txt') }}
@@ -57,7 +57,7 @@ jobs:
           otool -L artifact/cherrytree > artifact/cherrytree.otool.txt
           pip3 install --break-system-packages pyobjc-framework-Cocoa
       - name: Upload cherrytree artifact
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: cherrytree-macos-brew-${{ github.sha }}
           path: |
