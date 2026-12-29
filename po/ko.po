@@ -177,7 +177,7 @@ msgid "Automatic"
 msgstr "자동"
 
 msgid "Select Text Encoding (applies to all imported files)"
-msgstr "텍스트 인코딩 선택( 가져온 모든 파일에 적용)"
+msgstr "텍스트 인코딩 선택(가져올 모든 파일에 적용)"
 
 msgid "Encoding"
 msgstr "인코딩"

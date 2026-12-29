@@ -293,7 +293,7 @@ msgstr "Biztosan <b>törlöd a következőt: \"%s\"?</b>"
 
 #, c-format
 msgid "Are you sure to <b>Delete %s selected nodes?</b>"
-msgstr "Biztosan töröl <b>%s kijelölt csomópontot?</b>"
+msgstr "Biztosan törlöd <b>%s kijelölt csomópontot?</b>"
 
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "A csomópont <b>alcsomópontjai is törlődni fognak!</b>"
@@ -1141,7 +1141,7 @@ msgstr "Letöltés"
 
 #, c-format
 msgid "Failed to decode the text file '%s'. Try another encoding."
-msgstr "Nem sikerült dekódolni a(z) '%s' szövegfájlt. Próbáljon meg másik kódolást."
+msgstr "Nem sikerült dekódolni a(z) '%s' szövegfájlt. Próbálj meg másik kódolást."
 
 #, c-format
 msgid "The Path %s does Not Exist"
@@ -2266,7 +2266,7 @@ msgid "Replace into the Selected Node Content"
 msgstr "Csere a kijelölt csomópont tartalmában"
 
 msgid "Replace in _Multiple Nodes..."
-msgstr "Csere az _összes (keresésből nem kizárt) csomópontban..."
+msgstr "Csere _több csomópontban..."
 
 msgid "Replace A_gain"
 msgstr "Csere _újra"
@@ -3036,7 +3036,7 @@ msgid "Small"
 msgstr "Apró"
 
 msgid "Scalable Tags"
-msgstr "Méretezhető címkék"
+msgstr "Méretezhető formázási elemek"
 
 msgid "Chars for Bulleted List"
 msgstr "Felsorolás karakterei"

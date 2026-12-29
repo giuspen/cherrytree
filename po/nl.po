@@ -271,7 +271,7 @@ msgid "No CodeBox is Selected."
 msgstr "Geen codevak geselecteerd."
 
 msgid "The Source Tree Node is No Longer Available."
-msgstr "The bron boom knoop is niet langer beschikbaar."
+msgstr "De bronboomknoop is niet langer beschikbaar."
 
 msgid "New Child Node Properties"
 msgstr "Nieuwe subknoop eigenschappen"
@@ -1023,7 +1023,7 @@ msgid "Underline"
 msgstr "Onderstreept"
 
 msgid "Strikethrough"
-msgstr "Doorhalen"
+msgstr "Doorgehaald"
 
 msgid "Use Selected Color"
 msgstr "Gebruik de geselecteerde kleur"
@@ -2735,7 +2735,7 @@ msgid "Copy the Selected Link"
 msgstr "Geselecteerde koppeling kopiëren"
 
 msgid "Dismiss the Selected Link"
-msgstr "De opmaak van de geselecteerde koppeling verwijderen"
+msgstr "De geselecteerde koppeling opheffen"
 
 msgid "_Delete Link"
 msgstr "Koppeling verwijderen"

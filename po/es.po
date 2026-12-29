@@ -1019,7 +1019,7 @@ msgid "Underline"
 msgstr "Subrayado"
 
 msgid "Strikethrough"
-msgstr "Activar texto _tachado"
+msgstr "Tachado"
 
 msgid "Use Selected Color"
 msgstr "Usar el color seleccionado"
@@ -1584,7 +1584,7 @@ msgid "Mo_ve Down Row"
 msgstr "Mover fila a_bajo"
 
 msgid "Move Down the Current Row/Selected Rows"
-msgstr "Mover la fila actual/las filas seleccionadas hacia a_bajo"
+msgstr "Mover la fila actual/las filas seleccionadas hacia abajo"
 
 msgid "C_ut Table"
 msgstr "Cor_tar tabla"
@@ -2750,7 +2750,7 @@ msgid "Copy the Selected Link"
 msgstr "Copiar el enlace seleccionado"
 
 msgid "Dismiss the Selected Link"
-msgstr "Quitar el formato del enlace seleccionado"
+msgstr "Quitar el enlace seleccionado"
 
 msgid "_Delete Link"
 msgstr "E_liminar enlace"

@@ -289,7 +289,7 @@ msgstr "Sei sicuro di voler <b>eliminare il nodo '%s'?</b>"
 
 #, c-format
 msgid "Are you sure to <b>Delete %s selected nodes?</b>"
-msgstr "Vuoi davvero eliminare <b>%s nodi selezionati?</b>"
+msgstr "Vuoi davvero <b>eliminare %s nodi selezionati?</b>"
 
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "Il nodo <b>ha figli che saranno eliminati!</b>"
@@ -2715,7 +2715,7 @@ msgid "Edit the Link Associated to the Image"
 msgstr "Modifica il collegamento associato all'immagine"
 
 msgid "D_ismiss Link"
-msgstr "_Annulla collegamento"
+msgstr "_Rimuovi collegamento"
 
 msgid "Dismiss the Link Associated to the Image"
 msgstr "Rimuovi il collegamento associato all'immagine"
@@ -2742,7 +2742,7 @@ msgid "Copy the Selected Link"
 msgstr "Copia il collegamento selezionato"
 
 msgid "Dismiss the Selected Link"
-msgstr "Rimuovi la formattazione del collegamento selezionato"
+msgstr "Rimuovi il collegamento selezionato"
 
 msgid "_Delete Link"
 msgstr "_Elimina collegamento"
@@ -2760,7 +2760,7 @@ msgid "Plain Text and Code"
 msgstr "Testo semplice e codice"
 
 msgid "Tree Explorer"
-msgstr "Esplora l'albero"
+msgstr "Albero"
 
 msgid "Theme"
 msgstr "Tema"
@@ -3054,7 +3054,7 @@ msgid "Small"
 msgstr "Piccolo"
 
 msgid "Scalable Tags"
-msgstr "Etichette scalabili"
+msgstr "Formati scalabili"
 
 msgid "Chars for Bulleted List"
 msgstr "Caratteri per l'elenco puntato"
@@ -3234,7 +3234,7 @@ msgid "Expand Node at Mouse Click"
 msgstr "Espandi nodo al clic del mouse"
 
 msgid "Show Node Titles in Multi-Node Selection"
-msgstr "Mostra i titoli dei nodi nella selezione multinode"
+msgstr "Mostra i titoli dei nodi nella selezione multi-nodo"
 
 #, c-format
 msgid "'%s' is Not a Valid Archive"

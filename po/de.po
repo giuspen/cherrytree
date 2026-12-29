@@ -1030,7 +1030,7 @@ msgid "Underline"
 msgstr "Unterstrichen"
 
 msgid "Strikethrough"
-msgstr "_Durchgestrichen"
+msgstr "Durchgestrichen"
 
 msgid "Use Selected Color"
 msgstr "Ausgewählte Farbe verwenden"
@@ -1251,10 +1251,10 @@ msgstr ""
 "geladen."
 
 msgid "Previous"
-msgstr "Vorheriger"
+msgstr "Zurück"
 
 msgid "Next"
-msgstr "Nächster"
+msgstr "Weiter"
 
 #, c-format
 msgid "Showing selected nodes %s-%s of %s"

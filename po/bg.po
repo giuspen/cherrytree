@@ -1021,7 +1021,7 @@ msgid "Underline"
 msgstr "Подчертан"
 
 msgid "Strikethrough"
-msgstr "Зачеркване"
+msgstr "Зачеркнат"
 
 msgid "Use Selected Color"
 msgstr "Използвайте избрания цвят"
@@ -1323,7 +1323,7 @@ msgid "_Recent Documents"
 msgstr "_Скорошни документи"
 
 msgid "C_hange Case"
-msgstr "Промяна _регистър на символите"
+msgstr "Промяна на _регистъра на символите"
 
 msgid "L_ist"
 msgstr "Списък"
@@ -2732,7 +2732,7 @@ msgid "Copy the Selected Link"
 msgstr "Копиране на избраната връзка"
 
 msgid "Dismiss the Selected Link"
-msgstr "Премахване на форматирането на избраната връзка"
+msgstr "Премахване на избраната връзка"
 
 msgid "_Delete Link"
 msgstr "Изтриване на връзка"
@@ -3025,7 +3025,7 @@ msgid "Enable Markdown Auto Replacement (Experimental)"
 msgstr "Активиране на замяна на текст Markdown(експериментално)"
 
 msgid "Scale"
-msgstr "Размер"
+msgstr "Мащаб"
 
 msgid "Text Color Foreground"
 msgstr "Цвят на текста"

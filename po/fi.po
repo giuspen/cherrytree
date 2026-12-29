@@ -48,7 +48,7 @@ msgid "Tabs Replaced"
 msgstr "Sarkaimia korvattu"
 
 msgid "Lines Stripped"
-msgstr "Rivien lopusta poistetut välilyönnit"
+msgstr "Rivejä siistitty (lopun välilyönnit poistettu)"
 
 msgid "No Text is Selected."
 msgstr "Tekstiä ei ole valittu."
@@ -1015,7 +1015,7 @@ msgid "Underline"
 msgstr "Alleviivaus"
 
 msgid "Strikethrough"
-msgstr "Vaihda _yliviivaus"
+msgstr "Yliviivaus"
 
 msgid "Use Selected Color"
 msgstr "Käytä valittua väriä"
@@ -2728,7 +2728,7 @@ msgid "Copy the Selected Link"
 msgstr "Kopioi valittu linkki"
 
 msgid "Dismiss the Selected Link"
-msgstr "Poista valitun linkin muotoilu"
+msgstr "Poista valittu linkki"
 
 msgid "_Delete Link"
 msgstr "_Poista linkki"
@@ -3034,7 +3034,7 @@ msgid "Small"
 msgstr "Pieni"
 
 msgid "Scalable Tags"
-msgstr "Skaalautuvat tunnisteet"
+msgstr "Skaalautuvat muotoilutunnisteet"
 
 msgid "Chars for Bulleted List"
 msgstr "Merkit luetteloon"

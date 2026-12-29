@@ -295,7 +295,7 @@ msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "Gałąź <b>posiada gałęzie podrzędne, one także zostaną usunięte!</b>"
 
 msgid "Selected nodes with children will be deleted too."
-msgstr "Podgałęzie zaznaczonych gałęzi także zostaną usunięte."
+msgstr "Zaznaczone gałęzie wraz z podgałęziami również zostaną usunięte."
 
 msgid "Select the New Parent"
 msgstr "Wybierz nową gałąź nadrzędną"
@@ -1623,13 +1623,13 @@ msgid "Delete the Selected Table Column"
 msgstr "Usuń zaznaczoną kolumnę tabeli"
 
 msgid "Move Column _Left"
-msgstr "Przenieś kolumnę w lewo"
+msgstr "Przenieś kolumnę w _lewo"
 
 msgid "Move the Selected Column Left"
 msgstr "Przenieś zaznaczoną kolumnę w lewo"
 
 msgid "Move Column _Right"
-msgstr "Przenieś kolumnę w prawo"
+msgstr "Przenieś kolumnę w _prawo"
 
 msgid "Move the Selected Column Right"
 msgstr "Przenieś zaznaczoną kolumnę w prawo"
@@ -2716,7 +2716,7 @@ msgid "Copy the Selected Link"
 msgstr "Kopiuj zaznaczony link"
 
 msgid "Dismiss the Selected Link"
-msgstr "Usuń formatowanie zaznaczonego linku"
+msgstr "Odłącz zaznaczony link"
 
 msgid "_Delete Link"
 msgstr "_Usuń link"

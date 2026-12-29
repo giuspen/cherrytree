@@ -1000,10 +1000,10 @@ msgid "Bold"
 msgstr "Pastorinti"
 
 msgid "Italic"
-msgstr "Pasvirusiai"
+msgstr "Pasviręs"
 
 msgid "Underline"
-msgstr "Pabraukti"
+msgstr "Pabrauktas"
 
 msgid "Strikethrough"
 msgstr "Perbrauktas"
@@ -1747,7 +1747,7 @@ msgid "Delete the Selected CodeBox"
 msgstr "Ištrinti pažymėtą kodo laukelį"
 
 msgid "Delete CodeBox _Keep Content"
-msgstr "Ištrinti kodo laukelį, paliekant turinį"
+msgstr "Ištrinti kodo laukelį, _paliekant turinį"
 
 msgid "Delete the Selected CodeBox But Keep Its Content"
 msgstr "Ištrinti pažymėtą kodo laukelį, bet palikti jo turinį"
@@ -2726,7 +2726,7 @@ msgid "Copy the Selected Link"
 msgstr "Kopijuoti pasirinktą nuorodą"
 
 msgid "Dismiss the Selected Link"
-msgstr "Atšaukti pasirinktą nuorodos formatavimą"
+msgstr "Pašalinti pasirinktą nuorodą"
 
 msgid "_Delete Link"
 msgstr "Ištrinti nuorodą"

@@ -296,7 +296,7 @@ msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "الفرع <b>له أغصان، وسيتم حذفها أيضًا!</b>"
 
 msgid "Selected nodes with children will be deleted too."
-msgstr "سيتم أيضًا حذف أغصان الفروع المحددة."
+msgstr "سيتم أيضًا حذف الفروع المحددة وأغصانها."
 
 msgid "Select the New Parent"
 msgstr "اختر الفرع الأم الجديد"
@@ -1044,7 +1044,7 @@ msgid "Pick a Color"
 msgstr "إختر لون"
 
 msgid "Select Node Icon"
-msgstr "إختر أيقونة الفرع"
+msgstr "اختر أيقونة الفرع"
 
 msgid "Involved Nodes"
 msgstr "الأفرع ذات صلة"
@@ -1169,7 +1169,7 @@ msgid ""
 msgstr "لم يتم نسخ أي فرع سابق خلال هذه الجلسة أو لم تعد الشجرة المصدر متاحة."
 
 msgid "Show Menubar:"
-msgstr "إظهار _شريط القوائم:"
+msgstr "إظهار شريط القوائم:"
 
 #, c-format
 msgid "\"%s\" is Not a CherryTree File"
@@ -2700,7 +2700,7 @@ msgid "Copy the Selected Link"
 msgstr "انسخ الرابط المحدد"
 
 msgid "Dismiss the Selected Link"
-msgstr "إزالة تنسيق الارتباط المحدد"
+msgstr "إزالة الارتباط المحدد"
 
 msgid "_Delete Link"
 msgstr "_حذف الإرتباط"
@@ -2846,7 +2846,7 @@ msgid "Do you want to steal the shortcut?"
 msgstr "هل تريد أخد الاختصار؟"
 
 msgid "Edit Keyboard Shortcut"
-msgstr "تعديل اختصارات لوحة المفاتيح"
+msgstr "تعديل اختصار لوحة المفاتيح"
 
 msgid "No Keyboard Shortcut"
 msgstr "بدون إختصارات"

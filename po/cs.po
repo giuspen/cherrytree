@@ -300,7 +300,7 @@ msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "Uzel má <b>podřízené uzly, které budou rovněž smazány!</b>"
 
 msgid "Selected nodes with children will be deleted too."
-msgstr "Podřízené uzly vybraných uzlů budou také smazány."
+msgstr "Vybrané uzly s podřízenými uzly budou také smazány."
 
 msgid "Select the New Parent"
 msgstr "Vybrat nový nadřízený uzel"
@@ -1236,7 +1236,7 @@ msgstr "Další"
 
 #, c-format
 msgid "Showing selected nodes %s-%s of %s"
-msgstr "Zobrazeno vybraných uzlů %s-%s z %s"
+msgstr "Zobrazeny vybrané uzly %s–%s z %s"
 
 msgid "Copy Selection or All"
 msgstr "Kopírovat výběr nebo vše"
@@ -1374,7 +1374,7 @@ msgid "Save File"
 msgstr "Uložit soubor"
 
 msgid "Save and _Vacuum"
-msgstr "Uložit a _vysát"
+msgstr "Uložit a _optimalizovat databázi"
 
 msgid "Save File and Vacuum"
 msgstr "Uložit soubor a optimalizovat databázi"
@@ -1473,7 +1473,7 @@ msgid "Insert/Edit _Link..."
 msgstr "Vložit/Upravit o_dkaz..."
 
 msgid "Insert a Link/Edit the Underlying Link"
-msgstr "Vložit odkaz/Upravit cílový odkaz"
+msgstr "Vložit odkaz/Upravit odkaz pod kurzorem"
 
 msgid "Insert _Anchor..."
 msgstr "Vložit _kotvu..."
@@ -2711,7 +2711,7 @@ msgid "Toggle Show/Hide CherryTree"
 msgstr "Ukázat/Skrýt CherryTree"
 
 msgid "Edit the Underlying Link"
-msgstr "Upravit cílový odkaz"
+msgstr "Upravit odkaz pod kurzorem"
 
 msgid "C_ut Link"
 msgstr "V_yjmout odkaz"
@@ -2726,7 +2726,7 @@ msgid "Copy the Selected Link"
 msgstr "Kopírovat vybraný odkaz"
 
 msgid "Dismiss the Selected Link"
-msgstr "Odstranit formátování vybraného odkazu, zachovat text"
+msgstr "Odstranit vybraný odkaz, zachovat text"
 
 msgid "_Delete Link"
 msgstr "_Smazat odkaz"

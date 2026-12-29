@@ -48,7 +48,7 @@ msgid "Tabs Replaced"
 msgstr "Tabbar ersatta"
 
 msgid "Lines Stripped"
-msgstr "rader där efterföljande blanksteg rensats"
+msgstr "Rader där efterföljande blanksteg rensats"
 
 msgid "No Text is Selected."
 msgstr "Ingen text markerad."
@@ -1010,7 +1010,7 @@ msgid "Italic"
 msgstr "Kursiv"
 
 msgid "Underline"
-msgstr "Stryk under"
+msgstr "Understruken"
 
 msgid "Strikethrough"
 msgstr "Genomstruken"
@@ -1875,7 +1875,7 @@ msgid "Toggle h6 Property of the Selected Text"
 msgstr "Växla H6-egenskap för markerad text"
 
 msgid "Toggle _Small Property"
-msgstr "Liten stil på/av (_S)"
+msgstr "Liten _stil på/av"
 
 msgid "Toggle Small Property of the Selected Text"
 msgstr "Liten stil på/av för markerad text"

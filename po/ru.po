@@ -338,7 +338,7 @@ msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "<b> Также будут удалены следующие дочерние ветви!</b>"
 
 msgid "Selected nodes with children will be deleted too."
-msgstr "У выбранных ветвей есть дочерние ветви, которые также будут удалены."
+msgstr "Дочерние ветви выбранных ветвей также будут удалены."
 
 msgid "Select the New Parent"
 msgstr "Выберите родителя..."
@@ -350,7 +350,7 @@ msgid "The new parent can't be one of the nodes to move."
 msgstr "Новая родительская ветвь не может быть одной из перемещаемых ветвей."
 
 msgid "The new parent can't be a descendant of a node to move."
-msgstr "Новая родительская ветвь не может быть дочерней ветвью перемещаемой ветви."
+msgstr "Новая родительская ветвь не может быть потомком перемещаемой ветви."
 
 msgid "The new parent can't be the very node to move!"
 msgstr "Нельзя назначить перемещаемую ветвь её же родительской ветвью!"
@@ -3695,8 +3695,7 @@ msgstr "Изменить комбинацию клавиш"
 
 #, c-format
 msgid "The Keyboard Shortcut '%s' is already in use."
-msgstr ""
-"_Комбинация клавиш '%s' уже используется!"
+msgstr "Комбинация клавиш '%s' уже используется!"
 
 #, c-format
 msgid "The current associated action is '%s'"

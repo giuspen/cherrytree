@@ -2210,7 +2210,7 @@ msgid "Sort all the Siblings of the Selected Node Ascending"
 msgstr "Ordena todos os irmãos do nó selecionado por ordem crescente"
 
 msgid "Sort Siblings D_escending"
-msgstr "Ordenar irmãos por ordem D_ecrescente"
+msgstr "Ordenar irmãos por ordem d_ecrescente"
 
 msgid "Sort all the Siblings of the Selected Node Descending"
 msgstr "Ordena todos os irmãos do nó selecionado por ordem decrescente"
@@ -2729,7 +2729,7 @@ msgid "Copy the Selected Link"
 msgstr "Copia o link selecionado"
 
 msgid "Dismiss the Selected Link"
-msgstr "Remove a formatação do link selecionado"
+msgstr "Remove o link selecionado"
 
 msgid "_Delete Link"
 msgstr "_Apagar link"

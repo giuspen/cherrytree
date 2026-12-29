@@ -300,10 +300,10 @@ msgid "The new parent can't be one of the nodes to move."
 msgstr "新的父節點不能是要移動的節點之一。"
 
 msgid "The new parent can't be a descendant of a node to move."
-msgstr "新的父節點不能是要移動節點的子節點。"
+msgstr "新的父節點不能是要移動節點的後代節點。"
 
 msgid "The new parent can't be the very node to move!"
-msgstr "新的父節點不能隨意移動！"
+msgstr "新的父節點不能是要移動的節點本身！"
 
 msgid "The new parent can't be one of his children!"
 msgstr "新的父節點不能是要移動節點的後代節點！"
@@ -2696,7 +2696,7 @@ msgid "Copy the Selected Link"
 msgstr "複製已選擇連結"
 
 msgid "Dismiss the Selected Link"
-msgstr "移除所選連結的格式"
+msgstr "移除所選連結"
 
 msgid "_Delete Link"
 msgstr "刪除連結(_D)"

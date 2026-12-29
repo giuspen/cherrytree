@@ -2504,7 +2504,7 @@ msgid "Add Nodes of a NoteCase HTML File to the Current Tree"
 msgstr "Εισαγωγή κόμβων από αρχείο NoteCase HTML στο τρέχων δένδρο"
 
 msgid "From _RedNotebook HTML File"
-msgstr "Από αρχείο RedNotebook HTML"
+msgstr "Από αρχείο _RedNotebook HTML"
 
 msgid "Add Nodes of a RedNotebook HTML file to the Current Tree"
 msgstr "Εισαγωγή κόμβων από αρχείο RedNotebook HTML στο τρέχον δέντρο"
@@ -2994,7 +2994,7 @@ msgid "Command per Node/CodeBox Type"
 msgstr "Εντολή ανά τύπο Κόμβου / Πλαισίου κώδικα"
 
 msgid "Terminal Command"
-msgstr "Τερματική εντολή"
+msgstr "Εντολή τερματικού"
 
 msgid "Code Execution"
 msgstr "Εκτέλεση Κώδικα"

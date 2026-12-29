@@ -307,7 +307,7 @@ msgid "The new parent can't be one of the nodes to move."
 msgstr "நகர்த்தப்படும் முனைகளில் ஒன்றை புதிய பெற்றோராக அமைக்க முடியாது."
 
 msgid "The new parent can't be a descendant of a node to move."
-msgstr "நகர்த்தப்படும் முனையில் ஒன்றின் கீழ் முனையை புதிய பெற்றோராக அமைக்க முடியாது."
+msgstr "நகர்த்தப்படும் முனைகளில் ஒன்றின் கீழ் முனையை புதிய பெற்றோராக அமைக்க முடியாது."
 
 msgid "The new parent can't be the very node to move!"
 msgstr "நகர்த்தப்படும் அதே முனையை புதிய பெற்றோராக அமைக்க முடியாது!"
@@ -2141,7 +2141,7 @@ msgid "Add the Current Node to the Bookmarks List"
 msgstr "புத்தகக்குறிகள் பட்டியலில் தற்போதைய முனையைச் சேர்க்கவும்"
 
 msgid "Remove from Boo_kmarks"
-msgstr "_புத்தக்குறிகளிலிருந்து அகற்று"
+msgstr "_புத்தகக்குறிகளிலிருந்து அகற்று"
 
 msgid "Remove the Current Node from the Bookmarks List"
 msgstr "புத்தக்குறிகள் பட்டியலில் இருந்து தற்போதைய முனையை அகற்றவும்"
@@ -3235,7 +3235,7 @@ msgstr ""
 "கோப்பு -> இவ்வாறு சேமி என்பதை முயற்சிக்கவும்"
 
 msgid "Failed to encrypt the file"
-msgstr "கோப்பைக் குறியாக்கம் செய்வதில் தோல்வி"
+msgstr "கோப்பை மறைகுறியாக்கம் செய்வதில் தோல்வி"
 
 msgid "A Restore From Backup Was Necessary For:"
 msgstr "இதற்கு காப்புப்பிரதியிலிருந்து மீட்டமைத்தல் அவசியமாக இருந்தது:"

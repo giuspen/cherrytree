@@ -309,7 +309,7 @@ msgid "The new parent can't be one of the nodes to move."
 msgstr "والد جدید نمی‌تواند یکی از گره‌هایی باشد که جابه‌جا می‌شوند."
 
 msgid "The new parent can't be a descendant of a node to move."
-msgstr "والد جدید نمی‌تواند نوادهٔ یکی از گره‌های قابل جابه‌جایی باشد."
+msgstr "والد جدید نمی‌تواند نوادهٔ یکی از گره‌هایی باشد که جابه‌جا می‌شوند."
 
 msgid "The new parent can't be the very node to move!"
 msgstr "والد جدید نمی‌تواند خود همان گره‌ای باشد که جابه‌جا می‌شود!"
@@ -1089,10 +1089,10 @@ msgid "Subnodes in Subfolders"
 msgstr "زیرگره‌ها در زیرپوشه‌ها"
 
 msgid "Exclude Node ID from File Names"
-msgstr "شناسه گره را از نام فایل‌ها حذف کن"
+msgstr "حذف شناسهٔ گره از نام فایل‌ها"
 
 msgid "Include Empty Parent Nodes"
-msgstr "گره‌های والد خالی را شامل شود"
+msgstr "افزودن گره‌های والد خالی"
 
 msgid "Index"
 msgstr "اندیس"
@@ -1273,7 +1273,7 @@ msgid "_View"
 msgstr "نما"
 
 msgid "_Bookmarks"
-msgstr "نشانک‌ها"
+msgstr "_نشانک‌ها"
 
 msgid "_Help"
 msgstr "کمک"
@@ -1459,7 +1459,7 @@ msgid "Insert File"
 msgstr "درج فایل"
 
 msgid "Insert/Edit _Link..."
-msgstr "درج/ویرایش پیوند..."
+msgstr "درج/ویرایش _پیوند..."
 
 msgid "Insert a Link/Edit the Underlying Link"
 msgstr "درج یک لینک/ویرایش زیرلینک"
@@ -1795,7 +1795,7 @@ msgid "Remove the Formatting from the Selected Text"
 msgstr "حذف قالب بندی از متن انتخاب شده"
 
 msgid "Text _Color Foreground"
-msgstr "رنگ پیش‌زمینهٔ متن"
+msgstr "_رنگ پیش‌زمینهٔ متن"
 
 msgid "Change the Color of the Selected Text Foreground"
 msgstr "تغییر رنگ پیش‌زمینه متن انتخاب‌شده"
@@ -1825,7 +1825,7 @@ msgid "Toggle Underline Property of the Selected Text"
 msgstr "تغییر وضعیت مشخصه زیر خط برای متن انتخاب شده"
 
 msgid "Toggle Stri_kethrough Property"
-msgstr "تغییر وضعیت ویژگی خط‌خورده"
+msgstr "تغییر وضعیت ویژگی _خط‌خورده"
 
 msgid "Toggle Strikethrough Property of the Selected Text"
 msgstr "تغییر وضعیت مشخصه ضربه برای متن انتخاب شده"
@@ -2115,7 +2115,7 @@ msgstr ""
 "تغییر رنگ‌آمیزی نحوی فرزندان گره انتخاب‌شده به رنگ‌آمیزی نحوی گره والد"
 
 msgid "_Handle Bookmarks..."
-msgstr "مدیریت نشانک‌ها..."
+msgstr "_مدیریت نشانک‌ها..."
 
 msgid "Add to Boo_kmarks"
 msgstr "اضافه کردن به نشان ها"
@@ -2337,7 +2337,7 @@ msgid "Decrease the Size of the Toolbar Icons"
 msgstr "کاهش سایز نمادهای نوار ابزار"
 
 msgid "More Last _Visited Nodes on Node Name Header"
-msgstr "افزایش تعداد گره‌های اخیراً بازدیدشده در سرصفحه نام گره"
+msgstr "افزایش تعداد گره‌های اخیراً _بازدیدشده در سرصفحه نام گره"
 
 msgid "Increase the Number of Last Visited Nodes on Node Name Header"
 msgstr "افزایش تعداد آخرین گره های بازدید شده در سرصفحه نام گره"
@@ -2682,7 +2682,7 @@ msgid "Edit the Link Associated to the Image"
 msgstr "ویرایش پیوند مرتبط با تصویر"
 
 msgid "D_ismiss Link"
-msgstr "_حذف پیوند"
+msgstr "_لغو پیوند"
 
 msgid "Dismiss the Link Associated to the Image"
 msgstr "رد کردن پیوند مرتبط با تصویر"
@@ -3194,7 +3194,7 @@ msgid "Expand Node at Mouse Click"
 msgstr "بسط گره با کلیک"
 
 msgid "Show Node Titles in Multi-Node Selection"
-msgstr "عنوان گره‌ها را در انتخاب چندگره‌ای نمایش بده"
+msgstr "نمایش عنوان گره‌ها در انتخاب چندگره‌ای"
 
 #, c-format
 msgid "'%s' is Not a Valid Archive"

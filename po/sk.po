@@ -48,7 +48,7 @@ msgid "Tabs Replaced"
 msgstr "Tabulátory boli nahradené"
 
 msgid "Lines Stripped"
-msgstr "riadkov s odstránenými koncovými medzerami"
+msgstr "Riadkov s odstránenými koncovými medzerami"
 
 msgid "No Text is Selected."
 msgstr "Nie je vybraný žiadny text."
@@ -301,7 +301,7 @@ msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "Uzol <b>má podriadené uzly, ktoré budú tiež odstránené!</b>"
 
 msgid "Selected nodes with children will be deleted too."
-msgstr "Podriadené uzly vybraných uzlov budú tiež odstránené."
+msgstr "Vybrané uzly s podriadenými uzlami budú tiež odstránené."
 
 msgid "Select the New Parent"
 msgstr "Vybrať nový nadradený uzol"
@@ -313,7 +313,7 @@ msgid "The new parent can't be one of the nodes to move."
 msgstr "Nový nadradený uzol nemôže byť jedným z presúvaných uzlov."
 
 msgid "The new parent can't be a descendant of a node to move."
-msgstr "Nový nadradený uzol nemôže byť podradeným uzlom presúvaného uzla."
+msgstr "Nový nadradený uzol nemôže byť podriadeným uzlom presúvaného uzla."
 
 msgid "The new parent can't be the very node to move!"
 msgstr "Nový nadradený uzol nemôže byť ten samotný uzol, ktorý sa má presunúť!"
@@ -2177,7 +2177,7 @@ msgid "Move the Selected Node Left"
 msgstr "Posunúť vybraný uzol vľavo"
 
 msgid "Node _Right"
-msgstr "Posunúť uzol vpravo"
+msgstr "Posunúť uzol vp_ravo"
 
 msgid "Move the Selected Node Right"
 msgstr "Posunúť vybraný uzol vpravo"
@@ -2288,7 +2288,7 @@ msgid "View"
 msgstr "Zobraziť"
 
 msgid "Show/Hide _Tree Explorer"
-msgstr "Ukázať/Skryť _stromového priezkumníka"
+msgstr "Ukázať/Skryť _stromového prieskumníka"
 
 msgid "Toggle Show/Hide Tree"
 msgstr "Ukázať/Skryť strom"
@@ -2348,7 +2348,7 @@ msgid "Increase the Size of the Toolbar Icons"
 msgstr "Zväčšiť veľkosť ikon na paneli nástrojov"
 
 msgid "_Decrease Toolbar Icons Size"
-msgstr "Zmenšiť veľkosť ikon na paneli nástrojov"
+msgstr "_Zmenšiť veľkosť ikon na paneli nástrojov"
 
 msgid "Decrease the Size of the Toolbar Icons"
 msgstr "Zmenšiť veľkosť ikon na paneli nástrojov"
@@ -2726,7 +2726,7 @@ msgid "Copy the Selected Link"
 msgstr "Kopírovať označený odkaz"
 
 msgid "Dismiss the Selected Link"
-msgstr "Odstrániť formátovanie vybraného odkazu"
+msgstr "Zrušiť vybraný odkaz"
 
 msgid "_Delete Link"
 msgstr "Odstrániť odkaz"

@@ -303,7 +303,7 @@ msgid "The new chosen parent is still the old parent!"
 msgstr "नया चुना हुआ पॆरॆंटअभी भी पुराना पॆरॆंट है!"
 
 msgid "The new parent can't be one of the nodes to move."
-msgstr "नया पैरेंट स्थानांतरित किए जाने वाले नोड में से कोई नहीं हो सकता।"
+msgstr "नया पैरेंट स्थानांतरित किए जाने वाले नोडों में से कोई नहीं हो सकता।"
 
 msgid "The new parent can't be a descendant of a node to move."
 msgstr "नया पैरेंट किसी स्थानांतरित किए जाने वाले नोड का वंशज नहीं हो सकता।"
@@ -2444,7 +2444,7 @@ msgid "From _Leo File"
 msgstr "_Leo फ़ाइल से"
 
 msgid "Add Nodes of a Leo File to the Current Tree"
-msgstr "_Leo फ़ाइल के नोड्स को वर्तमान ट्री में जोड़ें"
+msgstr "Leo फ़ाइल के नोड्स को वर्तमान ट्री में जोड़ें"
 
 msgid "From _Mempad File"
 msgstr "_Mempad फ़ाइल से"
@@ -2681,7 +2681,7 @@ msgid "Edit the Link Associated to the Image"
 msgstr "छवि से संबद्ध लिंक संपादित करें"
 
 msgid "D_ismiss Link"
-msgstr "लिंक _हटाएँ"
+msgstr "लिंक _निरस्त करें"
 
 msgid "Dismiss the Link Associated to the Image"
 msgstr "छवि से संबद्ध लिंक को खारिज करें"
@@ -2708,7 +2708,7 @@ msgid "Copy the Selected Link"
 msgstr "चयनित लिंक को कॉपी करें"
 
 msgid "Dismiss the Selected Link"
-msgstr "चयनित लिंक की फ़ॉर्मेटिंग हटाएँ"
+msgstr "चयनित लिंक हटाएँ"
 
 msgid "_Delete Link"
 msgstr "_लिंक हटाएँ"

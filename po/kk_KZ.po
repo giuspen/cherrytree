@@ -1044,7 +1044,7 @@ msgid "The pattern '%s' was not found"
 msgstr ""
 "Құжатта іздеу аяқталды.\n"
 "\n"
-"Қажетті элемент <b>' %s '</b > табылмады!"
+"Қажетті элемент <b>' %s '</b> табылмады!"
 
 msgid "Bold"
 msgstr "Жартылай семiз"
@@ -1602,7 +1602,7 @@ msgstr ""
 "автоматты түрде жаңартылады"
 
 msgid "Insert T_OC and Headers Collapsors..."
-msgstr "T_OC және тақырыптарын жию басқару элементтерін кірістіру..."
+msgstr "_Мазмұнды және тақырыптарды жию элементтерін кірістіру..."
 
 msgid "Insert Table of Contents and Headers Collapsors/Expanders"
 msgstr ""
@@ -1819,7 +1819,7 @@ msgstr ""
 "Бағанды алмасу буферінен кестеге салыңыз"
 
 msgid "De_lete Column"
-msgstr "Бағанды жою"
+msgstr "Бағанды _жою"
 
 msgid "Delete the Selected Table Column"
 msgstr ""
@@ -3035,7 +3035,7 @@ msgstr ""
 "Файл Markdown сыртқы деректерiн болып шығу"
 
 msgid "From _Folder of Markdown Files"
-msgstr "_Қалтадан Markdown файлдары"
+msgstr "Markdown файлдары бар _қалтадан"
 
 msgid "Add Nodes from a Folder of Markdown Files to the Current Tree"
 msgstr ""
@@ -3107,7 +3107,7 @@ msgstr ""
 "Мұқаба Tomboy сыртқы деректерiн болып шығу"
 
 msgid "From T_reepad Lite File"
-msgstr "T_reepad Lite файлы"
+msgstr "T_reepad Lite файлынан"
 
 msgid "Add Nodes of a Treepad Lite File to the Current Tree"
 msgstr ""

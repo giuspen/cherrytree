@@ -345,7 +345,7 @@ msgid "The Size of the Toolbar Icons is already at the Minimum Value."
 msgstr "Araç Çubuğu Simge Boyutu Zaten En Küçük Değerinde Seçili Durumda."
 
 msgid "Print CherryTree version"
-msgstr "CherryTree sürümünü yazdır"
+msgstr "CherryTree sürümünü göster"
 
 msgid "Numeric node ID to select"
 msgstr "Seçilecek notun sayısal kimliği"
@@ -1012,7 +1012,7 @@ msgid "Underline"
 msgstr "Altı Çizili"
 
 msgid "Strikethrough"
-msgstr "Üstü çizili"
+msgstr "Üstü Çizili"
 
 msgid "Use Selected Color"
 msgstr "Seçili Rengi Kullan"
@@ -1418,7 +1418,7 @@ msgid "Copy Document Path to Clipboard"
 msgstr "Belge Yolunu Panoya Kopyala"
 
 msgid "E_xit CherryTree"
-msgstr "CherryTreeyi Kapat (_x)"
+msgstr "CherryTree'yi Kapat (_x)"
 
 msgid "Exit from CherryTree"
 msgstr "CherryTreeden Çıkış"
@@ -2190,7 +2190,7 @@ msgid "Sort the Tree Descending"
 msgstr "Ağacı Ters-Alfabetik Sırala (Z-A)"
 
 msgid "Sort Siblings A_scending"
-msgstr "_Alt Notları Sırala (A-Z)"
+msgstr "_Kardeş Notları Sırala (A-Z)"
 
 msgid "Sort all the Siblings of the Selected Node Ascending"
 msgstr "Seçili Notun Alt Notlarını Alfabetik Sırala (A-Z)"

@@ -295,7 +295,7 @@ msgstr "Ești sigur că vrei să <b>ștergi nodul '%s'?</b>"
 
 #, c-format
 msgid "Are you sure to <b>Delete %s selected nodes?</b>"
-msgstr "Sigur doriți să <b>ștergeți %s noduri selectate?</b>"
+msgstr "Sigur vrei să <b>ștergi %s noduri selectate?</b>"
 
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "Acest nod <b>are copii, se vor șterge de asemenea!</b>"
@@ -1011,10 +1011,10 @@ msgid "Italic"
 msgstr "Italic"
 
 msgid "Underline"
-msgstr "Subliniază"
+msgstr "Subliniat"
 
 msgid "Strikethrough"
-msgstr "Tăiere"
+msgstr "Tăiat"
 
 msgid "Use Selected Color"
 msgstr "Utilizează culoarea selectată"
@@ -2732,7 +2732,7 @@ msgid "Copy the Selected Link"
 msgstr "Copiază linkul selectat"
 
 msgid "Dismiss the Selected Link"
-msgstr "Elimină formatarea linkului selectat"
+msgstr "Elimină linkul selectat"
 
 msgid "_Delete Link"
 msgstr "_Șterge link"

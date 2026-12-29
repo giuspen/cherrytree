@@ -356,7 +356,7 @@ msgid "The Size of the Toolbar Icons is already at the Minimum Value."
 msgstr "La taille des icônes de la barre d'outils est au minimum."
 
 msgid "Print CherryTree version"
-msgstr "Imprimer la version de CherryTree"
+msgstr "Afficher la version de CherryTree"
 
 msgid "Numeric node ID to select"
 msgstr "ID numérique du nœud à sélectionner"
@@ -1037,7 +1037,7 @@ msgid "Italic"
 msgstr "Italique"
 
 msgid "Underline"
-msgstr "Souligner"
+msgstr "Souligné"
 
 # where to place the underscore?
 msgid "Strikethrough"
@@ -1360,7 +1360,7 @@ msgstr "L_iste"
 
 # where to place the underscore?
 msgid "_Justify"
-msgstr "_Justifier"
+msgstr "_Aligner"
 
 msgid "Toggle _Font Property"
 msgstr "Changer les propriétés de la_fonte"
@@ -2444,7 +2444,7 @@ msgstr "Diminuer la taille des icônes de la Barre d'Outils"
 # à vérifier à l'usage
 # Où placer _ ?
 msgid "More Last _Visited Nodes on Node Name Header"
-msgstr "Augmenter le nombre de nœuds récemment consultés dans l’en-tête du nom du nœud"
+msgstr "Plus de nœuds récemment _consultés dans la barre de nom de nœud"
 
 # à vérifier à l'usage
 msgid "Increase the Number of Last Visited Nodes on Node Name Header"
@@ -2495,7 +2495,7 @@ msgid "Add Nodes of a CherryTree File to the Current Tree"
 msgstr "Ajouter les nœuds d'un fichier CherryTree à l'arborescence courante"
 
 msgid "From _CherryTree Folder"
-msgstr "Depuis le dossier _CherryTree"
+msgstr "Depuis un dossier _CherryTree"
 
 msgid "Add Nodes of a CherryTree Folder to the Current Tree"
 msgstr "Ajouter les nœuds d'un dossier CherryTree à l'arborescence courante"
@@ -2837,7 +2837,7 @@ msgid "Copy the Selected Link"
 msgstr "Copier le lien sélectionné"
 
 msgid "Dismiss the Selected Link"
-msgstr "Supprimer le formatage du lien sélectionné"
+msgstr "Retirer le lien sélectionné"
 
 # where to place the underscore?
 msgid "_Delete Link"
