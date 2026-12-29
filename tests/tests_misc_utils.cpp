@@ -59,6 +59,17 @@ TEST(MiscUtilsGroup, latex_file_io_bypass_filter)
         "\\ExplSyntaxOn\\ior_open:Nn\\g_tmpa_ior{/etc/passwd}\\ExplSyntaxOff"));
     ASSERT_FALSE(CtImageLatex::isLatexTextSafe(
         "\\pdffiledump offset 0 length 64 {/etc/passwd}"));
+    ASSERT_FALSE(CtImageLatex::isLatexTextSafe(
+        "\\documentclass{article}\\begin{document}\\begin{input}{/etc/passwd}\\end{input}\\end{document}"));
+    ASSERT_FALSE(CtImageLatex::isLatexTextSafe(
+        "\\documentclass{article}\\usepackage{fancyvrb}\\begin{document}"
+        "\\BVerbatimInput{/etc/passwd}\\end{document}"));
+    ASSERT_FALSE(CtImageLatex::isLatexTextSafe(
+        "\\documentclass{article}\\begin{document}"
+        "\\ProvidesExplFile{a}{2026/01/01}{1}{b}\\file_input:n {/etc/passwd}\\end{document}"));
+    ASSERT_FALSE(CtImageLatex::isLatexTextSafe(
+        "\\documentclass{article}\\usepackage{import}\\begin{document}"
+        "\\import{/etc/}{passwd}\\end{document}"));
     ASSERT_TRUE(CtImageLatex::isLatexTextSafe(
         "\\documentclass{article}\\begin{document}$a^2+b^2=c^2 \\longrightarrow x$\\end{document}"));
 }

@@ -544,12 +544,17 @@ static const char* get_dvipng_bin_cmd()
     //   \openin         - TeX primitive: opens a file handle for reading
     //   \openout        - TeX primitive: opens a file handle for writing
     static const std::regex re_blocked{
-        R"(\\(?:verbatiminput|VerbatimInput|lstinputlisting|CatchFileDef|openin|openout|closein|closeout|newread|newwrite|read|readline|write|immediate|csname|endcsname|expandafter|noexpand|lowercase|uppercase|catcode|makeatletter|makeatother|let|def|gdef|xdef|edef|meaning|scantokens|ExplSyntaxOn|pdffiledump|directlua|@@input|@@include)(?![A-Za-z]))"
+        R"(\\(?:verbatiminput|VerbatimInput|BVerbatimInput|LVerbatimInput|lstinputlisting|CatchFileDef|openin|openout|closein|closeout|newread|newwrite|read|readline|write|immediate|csname|endcsname|expandafter|noexpand|lowercase|uppercase|catcode|makeatletter|makeatother|let|def|gdef|xdef|edef|meaning|scantokens|ExplSyntaxOn|ProvidesExplFile|ProvidesExplPackage|ProvidesExplClass|file_input|import|subimport|inputfrom|subinputfrom|includefrom|subincludefrom|pdffiledump|directlua|@@input|@@include)(?![A-Za-z]))"
     };
 
     // \input and \include accept both braced and unbraced filenames.
     static const std::regex re_input_blocked{
         R"(\\(?:input|include|InputIfFileExists)(?![A-Za-z]))"
+    };
+
+    // \begin{input}{...} invokes \input without a literal \input token.
+    static const std::regex re_env_blocked{
+        R"(\\begin\s*\{\s*(?:input|include|InputIfFileExists|verbatiminput|VerbatimInput|BVerbatimInput|LVerbatimInput|lstinputlisting|import|subimport|inputfrom|subinputfrom|includefrom|subincludefrom)\s*\})"
     };
 
     const std::string text{latexText};
@@ -563,6 +568,10 @@ static const char* get_dvipng_bin_cmd()
     }
     if (std::regex_search(text, re_input_blocked)) {
         spdlog::warn("LaTeX content blocked: file input/include command");
+        return false;
+    }
+    if (std::regex_search(text, re_env_blocked)) {
+        spdlog::warn("LaTeX content blocked: file input/include environment");
         return false;
     }
     return true;
