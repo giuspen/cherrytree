@@ -210,6 +210,11 @@ TEST_P(ExportsMultipleParametersTests, ChecksExports)
             // the 150px right-justified codebox must start far to the right of left_x
             EXPECT_GT(codebox_x - left_x, 200);
         }
+        else if (Glib::path_get_basename(inDocPath) == "test_pdf_mixed_directions.ctd") {
+            // page number "1/1", node title, and one line with a right to left word followed by a left to right one
+            const std::vector<double> positions = pdf_text_positions(pdf_with_inflated_streams(resultPdf));
+            EXPECT_EQ(4u, positions.size());
+        }
     }
     else if (ExportType::Html == exportType) {
         std::string expectHtml_path{Glib::build_filename(UT::unitTestsDataDir, "test.export.html")};
@@ -238,6 +243,7 @@ INSTANTIATE_TEST_CASE_P(
             std::make_tuple(UT::testCtdDocPath, "--export_to_pdf_dir"),
             std::make_tuple(Glib::build_filename(UT::unitTestsDataDir, "test_pdf_unicode_link.ctd"), "--export_to_pdf_dir"),
             std::make_tuple(Glib::build_filename(UT::unitTestsDataDir, "test_pdf_justification.ctd"), "--export_to_pdf_dir"),
+            std::make_tuple(Glib::build_filename(UT::unitTestsDataDir, "test_pdf_mixed_directions.ctd"), "--export_to_pdf_dir"),
             std::make_tuple(UT::testCtbDocPath, "--export_to_html_dir"),
             std::make_tuple(UT::testCtdDocPath, "--export_to_html_dir"),
             std::make_tuple(UT::testMultiFileSourCherry, "--export_to_txt_dir"))
