@@ -887,6 +887,7 @@ TEST(MiscUtilsGroup, rgb_contrast_and_luminance)
 TEST(MiscUtilsGroup, table_from_to_csv)
 {
     const std::string csvPath = Glib::build_filename(Glib::get_tmp_dir(), "ct_test_table.csv");
+    auto on_scope_exit = scope_guard([&](void*) { (void)g_remove(csvPath.c_str()); });
     auto f_read = [&](const std::string& content) {
         EXPECT_TRUE(g_file_set_contents(csvPath.c_str(), content.c_str(), (gssize)content.size(), nullptr));
         return CtCSV::table_from_csv(csvPath);
@@ -909,10 +910,17 @@ TEST(MiscUtilsGroup, table_from_to_csv)
                             "C:\\notes\\,\"she said \"\"hi\"\", twice\",\"\\\"\"{o}\"\r\n"
                             ",\"two\nlines\",\"\"\"\""));
 
+    // single empty quoted cell with no trailing newline
+    const CtCSV::CtStringTable singleEmpty{{""}};
+    ASSERT_EQ(singleEmpty, f_read("\"\""));
+
+    // closing quote followed by windows newline
+    const CtCSV::CtStringTable singleRow{{"foo", "bar"}};
+    ASSERT_EQ(singleRow, f_read("\"foo\",\"bar\"\r\n"));
+
     // quotes escaped with a backslash by older versions
     const CtCSV::CtStringTable tableOld{{"C:\\notes", "she said \"hi\", twice"}, {"\"", "5\""}};
     ASSERT_EQ(tableOld, f_read("\"C:\\notes\",\"she said \\\"hi\\\", twice\"\n\"\\\"\",\"5\\\"\"\n"));
 
     ASSERT_TRUE(f_read("").empty());
-    ASSERT_EQ(0, g_remove(csvPath.c_str()));
 }

@@ -58,6 +58,7 @@ static bool parse_csv(const std::string& input, const bool backslash_quotes, CtC
     constexpr char cell_sep = ',';
     constexpr char esc = '\\';
     bool in_string = false;
+    bool quoted_cell = false;
     bool is_valid = true;
 
     std::vector<std::string> tbl_row;
@@ -74,19 +75,23 @@ static bool parse_csv(const std::string& input, const bool backslash_quotes, CtC
             }
             else if (ch == cell_tag) {
                 in_string = false;
-                if (ch_next != cell_sep and ch_next != '\n' and ch_next != '\r') is_valid = false;
+                const bool is_crlf = ch_next == '\r' and i + 2 < input.size() and input[i + 2] == '\n';
+                if (ch_next != cell_sep and ch_next != '\n' and not is_crlf) is_valid = false;
             }
             else {
                 cell_buff += ch;
             }
         }
         else if (ch == cell_tag) {
+            if (not cell_buff.empty()) is_valid = false;
             in_string = true;
+            quoted_cell = true;
         }
         else if (ch == cell_sep or ch == '\n') {
             // Close the cell
             tbl_row.emplace_back(cell_buff);
             cell_buff.clear();
+            quoted_cell = false;
 
             if (ch == '\n') {
                 tbl_matrix.emplace_back(tbl_row);
@@ -97,7 +102,7 @@ static bool parse_csv(const std::string& input, const bool backslash_quotes, CtC
             cell_buff += ch;
         }
     }
-    if (not cell_buff.empty() or not tbl_row.empty()) {
+    if (not cell_buff.empty() or not tbl_row.empty() or quoted_cell) {
         // the last row may not end with a newline
         tbl_row.emplace_back(cell_buff);
         tbl_matrix.emplace_back(tbl_row);
