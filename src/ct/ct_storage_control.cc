@@ -299,21 +299,22 @@ static bool _move_dir_with_fallback(const fs::path& dir_from, const fs::path& di
         }
     }
 
-    // a password protected area that cannot be encrypted stops the save: find it out
-    // before the file that is replaced is deleted
-    if (CtDocType::SQLite == doc_type and
-        (CtExporting::NONESAVEAS == export_type or CtExporting::ALL_TREE == export_type) and
-        fs::exists(file_path))
-    {
-        try {
-            (void)pCtMainWin->get_protected_areas().records_for_save();
-        }
-        catch (std::exception& e) {
-            spdlog::error(e.what());
-            error = e.what();
+    // the file or folder that is replaced waits next to the new one, and comes back if the new one cannot be written
+    fs::path replaced_path;
+    if (fs::exists(file_path)) {
+        replaced_path = file_path;
+        replaced_path += (std::to_string(g_get_monotonic_time()) + file_path.extension());
+        if (not fs::move_file(file_path, replaced_path)) {
+            error = str::format(_("You Have No Write Access to %s"), file_path.parent_path().string());
             return nullptr;
         }
     }
+    auto f_failed = [&](const std::string& message){
+        f_cleanup();
+        if (not replaced_path.empty()) (void)fs::move_file(replaced_path, file_path);
+        spdlog::error(message);
+        error = message;
+    };
 
     try {
         if (fs::get_doc_encrypt_from_file_ext(file_path) == CtDocEncrypt::True) {
@@ -346,7 +347,7 @@ static bool _move_dir_with_fallback(const fs::path& dir_from, const fs::path& di
         }
 
         // it's ready
-        CtStorageControl* doc = new CtStorageControl(pCtMainWin);
+        std::unique_ptr<CtStorageControl> doc{new CtStorageControl(pCtMainWin)};
         doc->_file_path = file_path;
         doc->_mod_time = fs::getmtime(file_path);
         doc->_password = password;
@@ -362,15 +363,16 @@ static bool _move_dir_with_fallback(const fs::path& dir_from, const fs::path& di
             }
         }
 
-        return doc;
+        if (not replaced_path.empty()) (void)fs::remove_all(replaced_path);
+        return doc.release();
     }
     catch (std::exception& e) {
-        f_cleanup();
-
-        spdlog::error(e.what());
-        error = e.what();
-        return nullptr;
+        f_failed(e.what());
     }
+    catch (Glib::Error& e) { // not a std::exception in GTK3
+        f_failed(e.what());
+    }
+    return nullptr;
 }
 
 /*static*/std::list<std::pair<CtTreeIter, CtStorageNodeState>> CtStorageControl::get_sorted_by_level_nodes_to_write(

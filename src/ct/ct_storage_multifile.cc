@@ -219,6 +219,10 @@ bool CtStorageMultiFile::save_treestore(const fs::path& dir_path,
         error = e.what();
         return false;
     }
+    catch (Glib::Error& e) { // e.g. the disk is full; not a std::exception in GTK3
+        error = e.what();
+        return false;
+    }
 }
 
 void CtStorageMultiFile::_verify_update_hierarchy(const CtTreeIter* ct_tree_iter_parent, const fs::path& dir_path)

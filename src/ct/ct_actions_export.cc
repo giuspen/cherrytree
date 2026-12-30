@@ -150,10 +150,6 @@ void CtActions::export_to_ct()
             if (not CtDialogs::question_dialog(message, *_pCtMainWin)) {
                 return;
             }
-            // a file, or a folder when the document is one, is replaced by the save itself, after the checks that can stop it
-            if (Glib::file_test(new_filepath, Glib::FILE_TEST_IS_DIR) != (CtDocType::MultiFile == storageSelArgs.ctDocType)) {
-                (void)fs::remove_all(new_filepath);
-            }
         }
     }
     Glib::ustring error;

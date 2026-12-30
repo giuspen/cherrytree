@@ -26,6 +26,8 @@
 #include "ct_const.h"
 #include "ct_misc_utils.h"
 #include <type_traits>
+#include <glib/gstdio.h>
+#include <cerrno>
 #include <libxml++/libxml++.h>
 #include <libxml2/libxml/parser.h>
 #include "ct_image.h"
@@ -118,6 +120,18 @@ bool CtStorageXml::populate_treestore(const fs::path& file_path, Glib::ustring& 
     }
 }
 
+// The functions of libxml++ that write a file do not notice when the disk is full
+static void _write_file(const fs::path& file_path, const std::string& content)
+{
+    FILE* const pFile = g_fopen(file_path.c_str(), "wb");
+    if (not pFile) throw std::runtime_error(file_path.string() + ": " + g_strerror(errno));
+    const bool isWritten = content.size() == fwrite(content.data(), 1, content.size(), pFile) and 0 == fflush(pFile);
+    const int writeErrno = errno;
+    if (0 != fclose(pFile) or not isWritten) {
+        throw std::runtime_error(file_path.string() + ": " + g_strerror(isWritten ? errno : writeErrno));
+    }
+}
+
 bool CtStorageXml::save_treestore(const fs::path& file_path,
                                   const CtStorageSyncPending&,
                                   Glib::ustring& error,
@@ -185,7 +199,7 @@ bool CtStorageXml::save_treestore(const fs::path& file_path,
         }
 
         // write file
-        xml_doc.write_to_file_formatted(file_path.string());
+        _write_file(file_path, xml_doc.write_to_string_formatted());
 
         return true;
     }

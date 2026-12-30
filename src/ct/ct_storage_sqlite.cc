@@ -1510,7 +1510,7 @@ void CtStorageSqlite::_write_drawing_canvases_to_db(gint64 nodeId, const std::ve
         sqlite3_bind_int(cIns, 11, canvas.showBorderWhenInactive ? 1 : 0);
         sqlite3_bind_int64(cIns, 12, canvas.tsCreation);
         sqlite3_bind_int64(cIns, 13, canvas.tsLastSave);
-        sqlite3_step(cIns);
+        if (sqlite3_step(cIns) != SQLITE_DONE) throw std::runtime_error(ERR_SQLITE_STEP + sqlite3_errmsg(_pDb));
 
         for (size_t si = 0; si < canvas.strokes.size(); ++si) {
             const auto& stroke = canvas.strokes[si];
@@ -1547,7 +1547,7 @@ void CtStorageSqlite::_write_drawing_canvases_to_db(gint64 nodeId, const std::ve
             sqlite3_bind_double(sIns, 19, stroke.fontTransform.b);
             sqlite3_bind_double(sIns, 20, stroke.fontTransform.c);
             sqlite3_bind_double(sIns, 21, stroke.fontTransform.d);
-            sqlite3_step(sIns);
+            if (sqlite3_step(sIns) != SQLITE_DONE) throw std::runtime_error(ERR_SQLITE_STEP + sqlite3_errmsg(_pDb));
         }
     }
 }

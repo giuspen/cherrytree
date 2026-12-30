@@ -44,6 +44,10 @@
 #include <map>
 #include <algorithm>
 #include <iterator>
+#if !defined(_WIN32)
+#include <csignal>
+#include <sys/resource.h>
+#endif
 
 // ── protecting a node is persisted, and marked in the level bitfield ───────
 
@@ -1869,6 +1873,68 @@ TEST_F(ProtectedAreaSaves, AreaThatCannotBeEncryptedStopsTheSave)
         ASSERT_TRUE(pWin->file_save(false/*need_vacuum*/));
         EXPECT_FALSE(needs_save());
         EXPECT_NE(std::string::npos, rows_in_file().find("typed outside"));
+    });
+}
+
+// "Save As" and an export write over a file or a folder: it comes back when the new document cannot be written
+TEST_F(ProtectedAreaSaves, SaveAsThatFailsKeepsTheOldDocument)
+{
+    run([this]() {
+        const fs::path dir = pWin->get_ct_tmp()->getHiddenDirPath("UT_REPLACED");
+        struct Format { CtDocType type; const char* name; const char* password; };
+        const std::vector<Format> formats{
+            {CtDocType::SQLite, "sqlite.ctb", ""}, {CtDocType::SQLite, "sqlite.ctx", "pass"},
+            {CtDocType::XML, "xml.ctd", ""}, {CtDocType::XML, "xml.ctz", "pass"},
+            {CtDocType::MultiFile, "folder_CTD", ""}};
+        // a save over a file and over a folder with files, that has to fail or to pass
+        auto f_save_over = [&](const Format& format, const CtExporting exporting, const bool isFailure) {
+            for (const bool overFolder : {false, true}) {
+                SCOPED_TRACE(std::string{format.name} + (overFolder ? " over a folder" : " over a file"));
+                const fs::path path = dir / format.name;
+                const fs::path oldFile = overFolder ? path / "sub" / "old" : path;
+                if (overFolder) { ASSERT_EQ(0, g_mkdir_with_parents((path / "sub").c_str(), 0755)); }
+                std::ofstream{oldFile.string(), std::ios::binary} << "old document";
+                error.clear();
+                std::unique_ptr<CtStorageControl> pCopy{CtStorageControl::save_as(pWin, path, format.type, format.password, error, exporting)};
+                EXPECT_EQ(isFailure, not pCopy) << error.raw();
+                EXPECT_EQ(isFailure, not error.empty()) << error.raw();
+                pCopy.reset();
+                if (isFailure) { EXPECT_EQ("old document", read_whole_file(oldFile)); }
+                else {
+                    EXPECT_EQ(CtDocType::MultiFile == format.type, fs::is_directory(path));
+                    EXPECT_FALSE(fs::exists(path / "sub"));
+                    if (fs::is_regular_file(path)) { EXPECT_NE("old document", read_whole_file(path)); }
+                }
+                for (const fs::path& entry : fs::get_dir_entries(dir)) { // the old one is not left next to it
+                    EXPECT_TRUE(entry == path or str::endswith(entry.string(), ".timeline")) << entry.string();
+                }
+                (void)fs::remove_all(path);
+            }
+        };
+        #if !defined(_WIN32)
+        // the files cannot grow over a size, as if the disk was full; the ones in a folder are small
+        {
+            auto* const oldHandler = signal(SIGXFSZ, SIG_IGN);
+            struct rlimit oldLimit;
+            ASSERT_EQ(0, getrlimit(RLIMIT_FSIZE, &oldLimit));
+            struct rlimit limit{oldLimit};
+            for (const Format& format : formats) {
+                limit.rlim_cur = CtDocType::MultiFile == format.type ? 300 : 6000;
+                for (const CtExporting exporting : {CtExporting::NONESAVEAS, CtExporting::ALL_TREE}) {
+                    std::cout << std::flush;
+                    ASSERT_EQ(0, setrlimit(RLIMIT_FSIZE, &limit));
+                    f_save_over(format, exporting, true/*isFailure*/);
+                    ASSERT_EQ(0, setrlimit(RLIMIT_FSIZE, &oldLimit));
+                }
+            }
+            signal(SIGXFSZ, oldHandler);
+        }
+        #endif
+        for (const Format& format : formats) f_save_over(format, CtExporting::NONESAVEAS, false/*isFailure*/);
+
+        // the formats that cannot store a locked area
+        ASSERT_TRUE(pWin->get_protected_areas().lock(rootId, error)) << error.raw();
+        for (const Format& format : formats) f_save_over(format, CtExporting::ALL_TREE, CtDocType::SQLite != format.type);
     });
 }
 
