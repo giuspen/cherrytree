@@ -4056,6 +4056,15 @@ msgstr "Ei kumottavia toimintoja"
 msgid "No actions to redo"
 msgstr "Ei uudelleen tehtäviä toimintoja"
 
+msgid "Another program has changed the file of this document, and you have changes here that are not saved. One of the two will be lost."
+msgstr "Toinen ohjelma on muuttanut tämän asiakirjan tiedostoa, ja sinulla on täällä tallentamattomia muutoksia. Toinen näistä menetetään."
+
+msgid "Load the File Again"
+msgstr "Lataa tiedosto uudelleen"
+
+msgid "Save My Changes"
+msgstr "Tallenna omat muutokseni"
+
 #~ msgid "Who is the Parent?"
 #~ msgstr "Mikä on vanhempi?"
 

@@ -4060,6 +4060,15 @@ msgstr "Ni dejanj za razveljavitev"
 msgid "No actions to redo"
 msgstr "Ni dejanj za ponovitev"
 
+msgid "Another program has changed the file of this document, and you have changes here that are not saved. One of the two will be lost."
+msgstr "Drug program je spremenil datoteko tega dokumenta, tukaj pa imate neshranjene spremembe. Eno od obojega bo izgubljeno."
+
+msgid "Load the File Again"
+msgstr "Znova naloži datoteko"
+
+msgid "Save My Changes"
+msgstr "Shrani moje spremembe"
+
 #~ msgid "Who is the Parent?"
 #~ msgstr "Kdo je nadrejeni?"
 

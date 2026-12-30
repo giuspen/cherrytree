@@ -72,6 +72,15 @@ cherrytree-docmodel (1.7.4+docmodel24-1) plucky; urgency=low
     - undo brought back the readable text of nodes that were deleted from an
       area, or moved out of it, after the area was locked; and of a whole area
       deleted while it was unlocked
+    - a copy of a locked area was empty. The password is asked first now
+  * CSV files: the last row was lost when the file did not end with a new
+    line, and so were backslashes, and quotes written as other programs do.
+    Quotes are written in the usual way too, so that others can read them
+  * "Reload After External Update": with changes that are not saved, the
+    question says now that another program has changed the file, and it comes
+    once for each change. It came every 5 seconds
+  * Folder documents: a save could fail, or report a missing write access,
+    while the backups of the pages were still being made
   * Short texts with accents pasted as HTML could get wrong letters
   * Save As and exports over an existing document deleted it first: it was lost
     when the new one could not be written, for example on a full disk. It

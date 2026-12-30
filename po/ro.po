@@ -4067,6 +4067,15 @@ msgstr "Nu există acțiuni de anulat"
 msgid "No actions to redo"
 msgstr "Nu există acțiuni de refăcut"
 
+msgid "Another program has changed the file of this document, and you have changes here that are not saved. One of the two will be lost."
+msgstr "Un alt program a modificat fișierul acestui document, iar aici aveți modificări nesalvate. Una dintre cele două se va pierde."
+
+msgid "Load the File Again"
+msgstr "Încarcă fișierul din nou"
+
+msgid "Save My Changes"
+msgstr "Salvează modificările mele"
+
 #~ msgid "Who is the Parent?"
 #~ msgstr "Cine este părintele?"
 

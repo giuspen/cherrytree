@@ -4051,6 +4051,15 @@ msgstr "செயல்தவிர்க்க எதுவும் இல்�
 msgid "No actions to redo"
 msgstr "மீண்டும் செய்ய எதுவும் இல்லை"
 
+msgid "Another program has changed the file of this document, and you have changes here that are not saved. One of the two will be lost."
+msgstr "வேறொரு நிரல் இந்த ஆவணத்தின் கோப்பை மாற்றியுள்ளது, மேலும் இங்கே சேமிக்கப்படாத உங்கள் மாற்றங்கள் உள்ளன. இரண்டில் ஒன்று இழக்கப்படும்."
+
+msgid "Load the File Again"
+msgstr "கோப்பை மீண்டும் ஏற்று"
+
+msgid "Save My Changes"
+msgstr "எனது மாற்றங்களைச் சேமி"
+
 #~ msgid "Who is the Parent?"
 #~ msgstr "பெற்றோர் யார்?"
 

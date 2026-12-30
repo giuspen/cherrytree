@@ -27,6 +27,7 @@
 #include <pangomm.h>
 #include <iostream>
 #include <algorithm>
+#include <optional>
 #include <cstring>
 #include <cmath>
 #include "ct_const.h"
@@ -54,54 +55,62 @@
 #include <sys/wait.h> // WEXITSTATUS __FreeBSD__ (#1550)
 #endif // !_WIN32
 
-CtCSV::CtStringTable CtCSV::table_from_csv(const std::string& filepath)
+// Rows end with a new line, also the one of Windows, and the last one may have none. In a cell with quotes a quote
+// is written twice. The files that older versions wrote have \" for a quote and nothing else written in another way.
+// Without a value when a quote is not where the format has it
+static std::optional<CtCSV::CtStringTable> _csv_rows(const std::string& text, const bool backslashQuotes, const bool strict)
 {
-    CtStringTable tbl_matrix;
-
-    std::vector<std::string> tbl_row;
-    constexpr char cell_tag = '"';
-    constexpr char cell_sep = ',';
-    constexpr char esc = '\\';
-    bool in_string = false;
-    bool escape_next = false;
-
-    std::string input = Glib::file_get_contents(filepath);
-    std::string cell_buff;
-
-    for (auto ch : input) {
-
-        if (ch == '\0') break;
-        if (escape_next) {
-            escape_next = false;
-            cell_buff += ch;
-            continue;
+    CtCSV::CtStringTable rows;
+    std::vector<std::string> row;
+    std::string cell;
+    enum class In { Start, Plain, Quotes, AfterQuotes } in{In::Start};
+    const auto f_end_cell = [&]() {
+        row.push_back(std::move(cell));
+        cell.clear();
+        in = In::Start;
+    };
+    for (size_t i = 0u; i < text.size(); ++i) {
+        const char c = text[i];
+        const char next = i + 1u < text.size() ? text[i + 1u] : '\0';
+        if ('\r' == c and '\n' == next) continue;
+        if (backslashQuotes and '\\' == c and '"' == next) {
+            cell += next;
+            ++i;
+            if (In::Start == in) in = In::Plain;
         }
-        if (ch == esc ) {
-            // `\` escapes anything `"` escapes a quote
-            escape_next = true;
-            continue;
+        else if (In::Quotes == in) {
+            if ('"' != c) cell += c;
+            else if ('"' == next and not backslashQuotes) { cell += c; ++i; }
+            else in = In::AfterQuotes;
         }
-        bool is_newline = ch == '\n';
-        if ((ch == cell_sep || is_newline) && !in_string) {
-            // Close the cell
-            tbl_row.emplace_back(cell_buff);
-            cell_buff.clear();
-
-            if (is_newline) {
-                tbl_matrix.emplace_back(tbl_row);
-                tbl_row.clear();
-                continue;
-            }
+        else if (',' == c) f_end_cell();
+        else if ('\n' == c) {
+            f_end_cell();
+            rows.push_back(std::move(row));
+            row.clear();
         }
-        else if (ch == cell_tag) {
-            in_string = !in_string;
-        }
+        else if ('"' == c and In::Start == in) in = In::Quotes;
         else {
-            cell_buff += ch;
+            if (strict and ('"' == c or In::AfterQuotes == in)) return std::nullopt;
+            cell += c;
+            if (In::Start == in) in = In::Plain;
         }
     }
+    if (strict and In::Quotes == in) return std::nullopt;
+    if (In::Start != in or not row.empty()) {
+        f_end_cell();
+        rows.push_back(std::move(row));
+    }
+    return rows;
+}
 
-    return tbl_matrix;
+CtCSV::CtStringTable CtCSV::table_from_csv(const std::string& filepath)
+{
+    std::string text = Glib::file_get_contents(filepath);
+    if (str::startswith(text, "\xEF\xBB\xBF")) text.erase(0, 3); // the mark that some programs put for UTF-8
+    if (const auto rows = _csv_rows(text, false/*backslashQuotes*/, true/*strict*/)) return *rows;
+    const bool backslashQuotes = std::string::npos != text.find("\\\"");
+    return _csv_rows(text, backslashQuotes, false/*strict*/).value_or(CtStringTable{});
 }
 
 std::string CtCSV::table_to_csv(const CtStringTable& table)
@@ -110,7 +119,7 @@ std::string CtCSV::table_to_csv(const CtStringTable& table)
     for (const auto& row : table) {
         const size_t numCols = row.size();
         for (size_t i = 0u; i < numCols; ++i) {
-            ret_str += fmt::format("\"{}\"", str::replace(row.at(i), std::string{"\""}, std::string{"\\\""}));
+            ret_str += fmt::format("\"{}\"", str::replace(row.at(i), std::string{"\""}, std::string{"\"\""}));
 
             if (i < (numCols - 1u)) ret_str += ",";
         }

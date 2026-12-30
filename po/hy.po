@@ -4050,6 +4050,15 @@ msgstr "Հետարկելու գործողություններ չկան"
 msgid "No actions to redo"
 msgstr "Կրկնելու գործողություններ չկան"
 
+msgid "Another program has changed the file of this document, and you have changes here that are not saved. One of the two will be lost."
+msgstr "Մեկ այլ ծրագիր փոխել է այս փաստաթղթի ֆայլը, իսկ դուք այստեղ ունեք չպահված փոփոխություններ։ Երկուսից մեկը կկորչի։"
+
+msgid "Load the File Again"
+msgstr "Կրկին բեռնել ֆայլը"
+
+msgid "Save My Changes"
+msgstr "Պահել իմ փոփոխությունները"
+
 #~ msgid "Who is the Parent?"
 #~ msgstr "Ո՞րն է ծնողը"
 

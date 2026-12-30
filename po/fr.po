@@ -4183,6 +4183,15 @@ msgstr "Aucune action à annuler"
 msgid "No actions to redo"
 msgstr "Aucune action à rétablir"
 
+msgid "Another program has changed the file of this document, and you have changes here that are not saved. One of the two will be lost."
+msgstr "Un autre programme a modifié le fichier de ce document, et vous avez ici des modifications non enregistrées. L'une des deux versions sera perdue."
+
+msgid "Load the File Again"
+msgstr "Recharger le fichier"
+
+msgid "Save My Changes"
+msgstr "Enregistrer mes modifications"
+
 #~ msgid "Who is the Parent?"
 #~ msgstr "Qui est le parent ?"
 

@@ -256,6 +256,17 @@ void CtActions::node_subnodes_paste()
 void CtActions::node_subnodes_paste2(CtTreeIter& other_ct_tree_iter,
                                      CtMainWin* pWinToCopyFrom)
 {
+    // what is in a locked area would be missing in the copy
+    std::vector<gint64> lockedIds;
+    std::function<void(const CtTreeIter&)> f_find_locked = [&](const CtTreeIter& treeIter) {
+        if (pWinToCopyFrom->get_protected_areas().is_locked(treeIter.get_node_id())) lockedIds.push_back(treeIter.get_node_id());
+        for (CtTreeIter child = treeIter.first_child(); child; ++child) f_find_locked(child);
+    };
+    f_find_locked(other_ct_tree_iter);
+    for (const gint64 nodeId : lockedIds) {
+        if (not pWinToCopyFrom->unlock_for_action(pWinToCopyFrom->get_tree_store().get_node_from_node_id(nodeId))) return;
+    }
+
     CtTreeStore& ct_treestore = _pCtMainWin->get_tree_store();
     auto pBridge = _pCtMainWin->get_command_bridge();
     auto* pModel = (pBridge && pBridge->isActive()) ? pBridge->getDocumentModel().get() : nullptr;
@@ -389,6 +400,8 @@ Gtk::TreeModel::iterator CtActions::_node_add(const CtDuplicateShared duplicate_
         }
     }
     else {
+        // the copy of a locked area would be empty
+        if (CtDuplicateShared::Duplicate == duplicate_shared and not pWinToCopyFrom->unlock_for_action(*pCtTreeIterFrom)) return Gtk::TreeModel::iterator{};
         pWinToCopyFrom->get_tree_store().get_node_data(*pCtTreeIterFrom, nodeData, true/*loadTextBuffer*/);
         if (CtDuplicateShared::Duplicate == duplicate_shared) {
             // Text buffer is already loaded with all content (command pattern handles undo/redo now)

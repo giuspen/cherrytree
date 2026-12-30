@@ -148,6 +148,35 @@ TEST(MiscUtilsGroup, get_encoding)
 }
 
 // uchardet takes the short ones for WINDOWS-1250 or ISO-8859-13
+TEST(CsvGroup, ReadAndWrite)
+{
+    g_autofree gchar* pDir = g_dir_make_tmp("ct_csv_XXXXXX", nullptr);
+    const fs::path path = fs::path{pDir} / "table.csv";
+    using Rows = CtCSV::CtStringTable;
+    const auto f_read = [&path](const std::string& text) {
+        Glib::file_set_contents(path.string(), text);
+        return CtCSV::table_from_csv(path.string());
+    };
+    EXPECT_EQ((Rows{{"a", "b"}, {"c", "d"}}), f_read("a,b\nc,d\n"));
+    EXPECT_EQ((Rows{{"a", "b"}, {"c", "d"}}), f_read("a,b\nc,d")) << "without a new line at the end";
+    EXPECT_EQ((Rows{{"a", "b"}, {"c", "d"}}), f_read("a,b\r\nc,d\r\n")) << "the lines of Windows";
+    EXPECT_EQ((Rows{{"a", "b"}, {"c", "d"}}), f_read("\xEF\xBB\xBF" "a,b\nc,d\n")) << "with a mark at the start";
+    EXPECT_EQ((Rows{{"say \"hi\"", "b"}}), f_read("\"say \"\"hi\"\"\",b\n"));
+    EXPECT_EQ((Rows{{"a", ""}, {"", ""}}), f_read("a,\n\"\",\"\""));
+    EXPECT_EQ((Rows{{"a\nb", "c,d"}}), f_read("\"a\r\nb\",\"c,d\"\n"));
+    EXPECT_EQ((Rows{{"C:\\new\\", "b"}}), f_read("C:\\new\\,b\n"));
+    EXPECT_EQ((Rows{{"5\" pipe", "b"}}), f_read("5\" pipe,b\n"));
+    EXPECT_TRUE(f_read("").empty());
+    // written by older versions
+    EXPECT_EQ((Rows{{"say \"hi\"", "C:\\new"}}), f_read("\"say \\\"hi\\\"\",\"C:\\new\"\n"));
+    EXPECT_EQ((Rows{{"a\",b", "\"\""}}), f_read("\"a\\\",b\",\"\\\"\\\"\"\n"));
+    // and what is written now
+    const Rows rows{{"C:\\new\\", "\\\"", "\"\""}, {"a\nb", "", "\\\\"}};
+    EXPECT_EQ("\"C:\\new\\\",\"\\\"\"\",\"\"\"\"\"\"\n\"a\nb\",\"\",\"\\\\\"\n", CtCSV::table_to_csv(rows));
+    EXPECT_EQ(rows, f_read(CtCSV::table_to_csv(rows)));
+    (void)fs::remove_all(pDir);
+}
+
 TEST(MiscUtilsGroup, Utf8TextStaysAsItIs)
 {
     for (const char* const text : {"caf\xC3\xA9", "<b>caf\xC3\xA9</b>", "<p>ma\xC3\xB1" "ana</p>", "\xF0\x9F\x98\x80", "plain", ""}) {

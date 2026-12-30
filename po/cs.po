@@ -4053,6 +4053,15 @@ msgstr "Není co vrátit zpět"
 msgid "No actions to redo"
 msgstr "Není co zopakovat"
 
+msgid "Another program has changed the file of this document, and you have changes here that are not saved. One of the two will be lost."
+msgstr "Soubor tohoto dokumentu změnil jiný program a vy zde máte neuložené změny. Jedno z toho bude ztraceno."
+
+msgid "Load the File Again"
+msgstr "Načíst soubor znovu"
+
+msgid "Save My Changes"
+msgstr "Uložit mé změny"
+
 #~ msgid "Who is the Parent?"
 #~ msgstr "Který je nadřízený uzel?"
 

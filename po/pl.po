@@ -4048,6 +4048,15 @@ msgstr "Nie ma czego cofnąć"
 msgid "No actions to redo"
 msgstr "Nie ma czego ponowić"
 
+msgid "Another program has changed the file of this document, and you have changes here that are not saved. One of the two will be lost."
+msgstr "Inny program zmienił plik tego dokumentu, a tutaj są niezapisane zmiany. Jedno z dwojga zostanie utracone."
+
+msgid "Load the File Again"
+msgstr "Wczytaj plik ponownie"
+
+msgid "Save My Changes"
+msgstr "Zapisz moje zmiany"
+
 #~ msgid "Who is the Parent?"
 #~ msgstr "Kto jest rodzicem?"
 

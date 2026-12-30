@@ -4050,6 +4050,15 @@ msgstr "元に戻す操作はありません"
 msgid "No actions to redo"
 msgstr "やり直す操作はありません"
 
+msgid "Another program has changed the file of this document, and you have changes here that are not saved. One of the two will be lost."
+msgstr "別のプログラムがこのドキュメントのファイルを変更しました。ここにも保存されていない変更があります。どちらか一方は失われます。"
+
+msgid "Load the File Again"
+msgstr "ファイルを読み込み直す"
+
+msgid "Save My Changes"
+msgstr "自分の変更を保存"
+
 #~ msgid "Who is the Parent?"
 #~ msgstr "親ノードを選択"
 

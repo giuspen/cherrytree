@@ -4900,6 +4900,15 @@ msgstr "Нет действий для отмены"
 msgid "No actions to redo"
 msgstr "Нет действий для повтора"
 
+msgid "Another program has changed the file of this document, and you have changes here that are not saved. One of the two will be lost."
+msgstr "Другая программа изменила файл этого документа, а у вас здесь есть несохранённые изменения. Одно из двух будет потеряно."
+
+msgid "Load the File Again"
+msgstr "Загрузить файл заново"
+
+msgid "Save My Changes"
+msgstr "Сохранить мои изменения"
+
 #~ msgid "Who is the Parent?"
 #~ msgstr "Добавить в..."
 

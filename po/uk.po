@@ -4050,6 +4050,15 @@ msgstr "Немає дій для скасування"
 msgid "No actions to redo"
 msgstr "Немає дій для повторення"
 
+msgid "Another program has changed the file of this document, and you have changes here that are not saved. One of the two will be lost."
+msgstr "Інша програма змінила файл цього документа, а у вас тут є незбережені зміни. Одне з двох буде втрачено."
+
+msgid "Load the File Again"
+msgstr "Завантажити файл знову"
+
+msgid "Save My Changes"
+msgstr "Зберегти мої зміни"
+
 #~ msgid "Who is the Parent?"
 #~ msgstr "Вкажіть батьківську гілку?"
 

@@ -3957,3 +3957,12 @@ msgstr ""
 
 msgid "No actions to redo"
 msgstr ""
+
+msgid "Another program has changed the file of this document, and you have changes here that are not saved. One of the two will be lost."
+msgstr ""
+
+msgid "Load the File Again"
+msgstr ""
+
+msgid "Save My Changes"
+msgstr ""

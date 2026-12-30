@@ -192,8 +192,8 @@ bool CtMainWin::file_open(const fs::path& filepath,
         CtDialogs::error_dialog(str::format(_("\"%s\" is Not a CherryTree File"), str::xml_escape(filepath.string())), *this);
         return false;
     }
-    // check if there is a previous open file with unsaved changes
-    if (not file_save_ask_user()) {
+    // check if there is a previous open file with unsaved changes; before a reload the user was asked already
+    if (not file_save_ask_user(is_reload/*isDiscard*/)) {
         return false;
     }
 
@@ -372,7 +372,7 @@ bool CtMainWin::file_open(const fs::path& filepath,
     return true;
 }
 
-bool CtMainWin::file_save_ask_user()
+bool CtMainWin::file_save_ask_user(const bool isDiscard/*= false*/)
 {
     if (_uCtActions->get_were_embfiles_opened()) {
         const Glib::ustring message = Glib::ustring{"<b>"} +
@@ -384,7 +384,7 @@ bool CtMainWin::file_save_ask_user()
         }
     }
 
-    if (get_file_save_needed()) {
+    if (not isDiscard and get_file_save_needed()) {
         const CtYesNoCancel yesNoCancel = [this]() {
             if (_pCtConfig->autosaveOnQuit && !_uCtStorage->get_file_path().empty())
                 return CtYesNoCancel::Yes;
@@ -536,18 +536,31 @@ void CtMainWin::mod_time_sentinel_restart()
 
     spdlog::debug("mod time sentinel is started");
     _mod_time_sentinel_timout_connection = Glib::signal_timeout().connect_seconds([this]() {
-        if (user_active() and _uCtStorage->get_mod_time() > 0) {
-            const time_t currModTime = fs::getmtime(_uCtStorage->get_file_path());
-            if (currModTime > _uCtStorage->get_mod_time()) {
-                spdlog::debug("mod time was {} now {}", _uCtStorage->get_mod_time(), currModTime);
-                fs::path file_path = _uCtStorage->get_file_path();
-                if (file_open(file_path, ""/*node*/, ""/*anchor*/, ""/*password*/, true/*is_reload*/)) {
-                    _ctStatusBar.update_status(_("The Document was Reloaded After External Update to CT* File."));
-                }
-            }
-        }
+        mod_time_check();
         return true;
     }, 5/*sec*/);
+}
+
+void CtMainWin::mod_time_check()
+{
+    if (not user_active() or _uCtStorage->get_mod_time() <= 0) return;
+    const fs::path file_path = _uCtStorage->get_file_path();
+    const time_t currModTime = fs::getmtime(file_path);
+    if (currModTime <= _uCtStorage->get_mod_time()) return;
+    // the question comes once for each time that another program writes the file
+    if (currModTime == _modTimeAsked) return;
+    _modTimeAsked = currModTime;
+    spdlog::debug("mod time was {} now {}", _uCtStorage->get_mod_time(), currModTime);
+    if (get_file_save_needed()) {
+        switch (CtDialogs::changed_outside_dialog(*this)) {
+            case CtYesNoCancel::Yes: (void)file_save(false/*need_vacuum*/); return;
+            case CtYesNoCancel::No: break;
+            case CtYesNoCancel::Cancel: return;
+        }
+    }
+    if (file_open(file_path, ""/*node*/, ""/*anchor*/, ""/*password*/, true/*is_reload*/)) {
+        _ctStatusBar.update_status(_("The Document was Reloaded After External Update to CT* File."));
+    }
 }
 
 bool CtMainWin::file_insert_plain_text(const fs::path& filepath)

@@ -4057,6 +4057,15 @@ msgstr "Nėra ko atšaukti"
 msgid "No actions to redo"
 msgstr "Nėra ko grąžinti"
 
+msgid "Another program has changed the file of this document, and you have changes here that are not saved. One of the two will be lost."
+msgstr "Kita programa pakeitė šio dokumento failą, o čia turite neįrašytų pakeitimų. Vienas iš dviejų bus prarastas."
+
+msgid "Load the File Again"
+msgstr "Įkelti failą iš naujo"
+
+msgid "Save My Changes"
+msgstr "Įrašyti mano pakeitimus"
+
 #~ msgid "Who is the Parent?"
 #~ msgstr "Kas yra tėvas?"
 

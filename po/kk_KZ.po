@@ -4872,6 +4872,15 @@ msgstr "Болдырмайтын әрекет жоқ"
 msgid "No actions to redo"
 msgstr "Қайталайтын әрекет жоқ"
 
+msgid "Another program has changed the file of this document, and you have changes here that are not saved. One of the two will be lost."
+msgstr "Басқа бағдарлама осы құжаттың файлын өзгертті, ал мұнда сақталмаған өзгерістеріңіз бар. Екеуінің бірі жоғалады."
+
+msgid "Load the File Again"
+msgstr "Файлды қайта жүктеу"
+
+msgid "Save My Changes"
+msgstr "Менің өзгерістерімді сақтау"
+
 #~ msgid "Who is the Parent?"
 #~ msgstr "Қосылу..."
 

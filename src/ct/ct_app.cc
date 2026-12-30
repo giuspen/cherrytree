@@ -482,7 +482,7 @@ int CtApp::on_command_line(const Glib::RefPtr<Gio::ApplicationCommandLine>& comm
         else {
             new_id = win->get_ct_actions()->node_duplicate_cli(source_id, rename ? &new_name : nullptr);
             if (new_id <= 0) {
-                error = "Source node ID not found";
+                error = win->get_protected_areas().is_locked(source_id) ? "Source node is a locked protected area" : "Source node ID not found";
             }
             else if (not win->get_ct_storage()->save(false/*need_vacuum*/, error)) {
                 // On save failure, an already-open GUI may still contain an unsaved copy.

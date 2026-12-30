@@ -4076,6 +4076,15 @@ msgstr "Er is niets om ongedaan te maken"
 msgid "No actions to redo"
 msgstr "Er is niets om opnieuw uit te voeren"
 
+msgid "Another program has changed the file of this document, and you have changes here that are not saved. One of the two will be lost."
+msgstr "Een ander programma heeft het bestand van dit document gewijzigd, en u hebt hier wijzigingen die niet zijn opgeslagen. Een van de twee gaat verloren."
+
+msgid "Load the File Again"
+msgstr "Het bestand opnieuw laden"
+
+msgid "Save My Changes"
+msgstr "Mijn wijzigingen opslaan"
+
 #~ msgid "Who is the Parent?"
 #~ msgstr "Wie is de ouder?"
 

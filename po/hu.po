@@ -4064,6 +4064,15 @@ msgstr "Nincs visszavonható művelet"
 msgid "No actions to redo"
 msgstr "Nincs megismételhető művelet"
 
+msgid "Another program has changed the file of this document, and you have changes here that are not saved. One of the two will be lost."
+msgstr "Egy másik program módosította a dokumentum fájlját, és itt nem mentett változtatásai vannak. A kettő közül az egyik elvész."
+
+msgid "Load the File Again"
+msgstr "A fájl újratöltése"
+
+msgid "Save My Changes"
+msgstr "Saját változtatások mentése"
+
 #~ msgid "Who is the Parent?"
 #~ msgstr "Importálás helye"
 

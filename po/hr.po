@@ -4060,6 +4060,15 @@ msgstr "Nema radnji za poništavanje"
 msgid "No actions to redo"
 msgstr "Nema radnji za ponavljanje"
 
+msgid "Another program has changed the file of this document, and you have changes here that are not saved. One of the two will be lost."
+msgstr "Drugi program promijenio je datoteku ovog dokumenta, a ovdje imate nespremljene promjene. Jedno od toga bit će izgubljeno."
+
+msgid "Load the File Again"
+msgstr "Ponovno učitaj datoteku"
+
+msgid "Save My Changes"
+msgstr "Spremi moje promjene"
+
 #~ msgid "Who is the Parent?"
 #~ msgstr "Tko je parent?"
 

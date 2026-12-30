@@ -42,6 +42,12 @@
 
 #include <sqlite3.h>
 #include <fstream>
+#include <glib/gstdio.h>
+#if defined(_WIN32)
+#include <sys/utime.h>
+#else
+#include <utime.h>
+#endif
 #include <map>
 #include <algorithm>
 #include <iterator>
@@ -1954,6 +1960,7 @@ TEST_F(ProtectedAreaSaves, NothingGoesInALockedArea)
         f_add();
         pWin->get_ct_actions()->move_to_parent("b");
         EXPECT_FALSE(f_with_id(rootId).first_child());
+        EXPECT_EQ(0, pWin->get_ct_actions()->node_duplicate_cli(rootId, nullptr)) << "the copy would be empty";
         ASSERT_TRUE(f_with_id(movedId));
 
         // with somebody that answers the question, or cancels it
@@ -2020,6 +2027,23 @@ TEST_F(ProtectedAreaSaves, NothingGoesInALockedArea)
             EXPECT_EQ(not password.empty(), static_cast<bool>(node("imported")));
         }
         EXPECT_EQ(6, numQuestions);
+        // a copy of the area
+        for (const char* const typed : {"", "swordfish"}) {
+            ASSERT_TRUE(pWin->get_protected_areas().lock(rootId, error)) << error.raw();
+            password = typed;
+            pWin->get_tree_view().set_cursor_safe(node("e"));
+            CtTreeIter source = f_with_id(rootId);
+            pWin->get_ct_actions()->node_subnodes_paste2(source, pWin);
+            pump();
+            if (password.empty()) { EXPECT_EQ("e", pWin->curr_tree_iter().get_node_name().raw()); }
+        }
+        EXPECT_EQ(8, numQuestions);
+        const CtTreeIter copyIter = pWin->curr_tree_iter();
+        EXPECT_NE(rootId, copyIter.get_node_id());
+        EXPECT_EQ(f_with_id(rootId).get_node_text_buffer()->get_text(), copyIter.get_node_text_buffer()->get_text());
+        EXPECT_FALSE(copyIter.get_node_text_buffer()->get_text().empty());
+        EXPECT_EQ(f_with_id(rootId)->children().size(), copyIter->children().size());
+        pWin->get_command_bridge()->pushNodeCommand(pWin->get_ct_actions()->node_delete_build_command(copyIter));
         ASSERT_TRUE(pWin->file_save(false/*need_vacuum*/));
         ASSERT_TRUE(pWin->get_protected_areas().lock(rootId, error)) << error.raw();
         ASSERT_TRUE(pWin->file_open(otherDoc, "e", "", "", true/*is_reload*/));
@@ -2029,6 +2053,110 @@ TEST_F(ProtectedAreaSaves, NothingGoesInALockedArea)
             EXPECT_EQ(rootId, pWin->get_protected_areas().enclosing_area_id(node(name))) << name;
         }
         answers.disconnect();
+    });
+}
+
+// Another program writes the file of the open document
+TEST_F(ProtectedAreaSaves, FileChangedOutside)
+{
+    run([this]() {
+        const fs::path doc = tmpDoc.parent_path() / "outside.ctbx";
+        ASSERT_TRUE(fs::copy_file(tmpDoc, doc));
+        pWin->force_exit() = true;
+        pWin->hide();
+        pWin = f_newWindowWithDialogs();
+        pWin->show_all();
+        auto f_change_outside = [&doc](const std::string& name, const int seconds) {
+            sqlite3* pDb{nullptr};
+            ASSERT_EQ(SQLITE_OK, sqlite3_open(doc.c_str(), &pDb));
+            EXPECT_EQ(SQLITE_OK, sqlite3_exec(pDb, ("UPDATE node SET name='" + name + "' WHERE node_id=(SELECT MAX(node_id) FROM node WHERE name<>'e')").c_str(), nullptr, nullptr, nullptr));
+            sqlite3_close(pDb);
+            struct utimbuf times;
+            times.actime = times.modtime = std::time(nullptr) + seconds;
+            ASSERT_EQ(0, g_utime(doc.c_str(), &times));
+        };
+        // the number of questions, all of them answered in this way
+        auto f_check = [this](const int response) {
+            int numQuestions{0};
+            sigc::connection answers = Glib::signal_timeout().connect([&]() {
+                for (Gtk::Window* pWindow : Gtk::Window::list_toplevels()) {
+                    auto pDialog = dynamic_cast<Gtk::Dialog*>(pWindow);
+                    if (not pDialog or not pDialog->get_visible()) continue;
+                    ++numQuestions;
+                    pDialog->response(response);
+                }
+                return true;
+            }, 50);
+            pWin->mod_time_check();
+            pump();
+            answers.disconnect();
+            return numQuestions;
+        };
+        ASSERT_TRUE(pWin->file_open(doc, "e", ""));
+        pump();
+        EXPECT_EQ(0, f_check(Gtk::RESPONSE_CANCEL));
+        // without changes here
+        f_change_outside("theirs_1", 10);
+        EXPECT_EQ(0, f_check(Gtk::RESPONSE_CANCEL));
+        EXPECT_TRUE(node("theirs_1"));
+        // with changes here: the question comes once for each change of the file
+        type("e", "mine");
+        f_change_outside("theirs_2", 20);
+        EXPECT_EQ(1, f_check(Gtk::RESPONSE_CANCEL));
+        EXPECT_EQ(0, f_check(Gtk::RESPONSE_CANCEL));
+        EXPECT_FALSE(node("theirs_2"));
+        EXPECT_NE(std::string::npos, node("e").get_node_text_buffer()->get_text().raw().find("mine"));
+        EXPECT_TRUE(needs_save());
+        // the file is loaded
+        f_change_outside("theirs_3", 30);
+        EXPECT_EQ(1, f_check(Gtk::RESPONSE_NO));
+        EXPECT_TRUE(node("theirs_3"));
+        EXPECT_EQ(std::string::npos, node("e").get_node_text_buffer()->get_text().raw().find("mine"));
+        EXPECT_FALSE(needs_save());
+        // the changes are saved
+        type("e", "mine");
+        f_change_outside("theirs_4", 40);
+        EXPECT_EQ(1, f_check(Gtk::RESPONSE_YES));
+        EXPECT_FALSE(needs_save());
+        EXPECT_EQ(0, f_check(Gtk::RESPONSE_CANCEL));
+        tmpDoc = doc;
+        EXPECT_NE(std::string::npos, rows_in_file().find("mine"));
+    });
+}
+
+// A folder document is saved again while the backups of the save before are still made
+TEST_F(ProtectedAreaSaves, FolderDocumentSavedManyTimes)
+{
+    run([this]() {
+        ASSERT_TRUE(pWin->file_open(UT::testCtbDocPath, ""/*node*/, ""/*anchor*/));
+        const fs::path dir = tmpDoc.parent_path() / "folder";
+        pWin->file_save_as(dir.string(), CtDocType::MultiFile, ""/*password*/);
+        ASSERT_TRUE(fs::is_directory(dir));
+        // the names and sizes of the attached files in the folder of the document
+        auto f_attached = [&dir]() {
+            std::set<std::string> found;
+            std::function<void(const fs::path&)> f_walk = [&](const fs::path& parent) {
+                for (const fs::path& entry : fs::get_dir_entries(parent)) {
+                    const std::string name = entry.filename().string();
+                    if (str::startswith(name, ".")) continue;
+                    if (fs::is_directory(entry)) f_walk(entry);
+                    else if (entry.extension() != ".xml" and entry.extension() != ".lst") found.insert(name + " " + std::to_string(fs::file_size(entry)));
+                }
+            };
+            f_walk(dir);
+            return found;
+        };
+        const std::set<std::string> attached = f_attached();
+        EXPECT_FALSE(attached.empty());
+        for (int i = 0; i < 40; ++i) {
+            pWin->get_tree_store().get_store()->foreach_iter([this](const Gtk::TreeModel::iterator& iter) {
+                CtTreeIter treeIter = pWin->get_tree_store().to_ct_tree_iter(iter);
+                pWin->update_window_save_needed(CtSaveNeededUpdType::nbuf, false/*new_machine_state*/, &treeIter);
+                return false;
+            });
+            ASSERT_TRUE(pWin->file_save(false/*need_vacuum*/)) << i;
+        }
+        EXPECT_EQ(attached, f_attached());
     });
 }
 

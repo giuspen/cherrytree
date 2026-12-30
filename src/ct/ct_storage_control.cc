@@ -446,6 +446,10 @@ bool CtStorageControl::save(bool need_vacuum, Glib::ustring& error)
         // sqlite could lose connection
         _storage->test_connection();
 
+        if (CtDocType::MultiFile == doc_type) {
+            // the backups of the previous save move folders that this save writes in, with the attached files of the pages
+            _wait_backups_done();
+        }
         if (need_main_backup) {
             if (CtDocType::SQLite == doc_type and not need_encrypt) {
                 _storage->close_connect(); // temporary, because of sqlite keepig the file
@@ -657,6 +661,15 @@ CtStorageControl::~CtStorageControl()
     }
 }
 
+void CtStorageControl::_wait_backups_done()
+{
+    auto pBackupEncryptData = std::make_shared<CtBackupEncryptData>();
+    pBackupEncryptData->pDone = std::make_shared<std::promise<void>>();
+    std::future<void> done = pBackupEncryptData->pDone->get_future();
+    while (not backupEncryptDEQueue.push_back(pBackupEncryptData)) g_usleep(1000); // the queue is full
+    done.wait();
+}
+
 void CtStorageControl::_backupEncryptThread()
 {
     while (_backupEncryptKeepGoing) {
@@ -664,6 +677,10 @@ void CtStorageControl::_backupEncryptThread()
         if (not pBackupEncryptData) {
             // a nullptr is passed on purpose in order to exit the loop at app quit
             break;
+        }
+        if (pBackupEncryptData->pDone) {
+            pBackupEncryptData->pDone->set_value();
+            continue;
         }
 
         // encrypt the file

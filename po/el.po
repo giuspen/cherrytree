@@ -4100,6 +4100,15 @@ msgstr "Δεν υπάρχουν ενέργειες για αναίρεση"
 msgid "No actions to redo"
 msgstr "Δεν υπάρχουν ενέργειες για επανάληψη"
 
+msgid "Another program has changed the file of this document, and you have changes here that are not saved. One of the two will be lost."
+msgstr "Ένα άλλο πρόγραμμα άλλαξε το αρχείο αυτού του εγγράφου και έχετε εδώ αλλαγές που δεν έχουν αποθηκευτεί. Ένα από τα δύο θα χαθεί."
+
+msgid "Load the File Again"
+msgstr "Φόρτωση του αρχείου ξανά"
+
+msgid "Save My Changes"
+msgstr "Αποθήκευση των αλλαγών μου"
+
 #~ msgid "Who is the Parent?"
 #~ msgstr "Ποιος είναι ο γονέας ;"
 

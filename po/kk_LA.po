@@ -4877,6 +4877,15 @@ msgstr "Boldyrmaıtyn áreket joq"
 msgid "No actions to redo"
 msgstr "Qaıtalaıtyn áreket joq"
 
+msgid "Another program has changed the file of this document, and you have changes here that are not saved. One of the two will be lost."
+msgstr "Basqa baǵdarlama osy qujattyń faılyn ózgertti, al munda saqtalmaǵan ózgeristerińiz bar. Ekeýiniń biri joǵalady."
+
+msgid "Load the File Again"
+msgstr "Faıldy qaıta júkteý"
+
+msgid "Save My Changes"
+msgstr "Meniń ózgeristerimdi saqtaý"
+
 #~ msgid "Who is the Parent?"
 #~ msgstr "Qosylý..."
 

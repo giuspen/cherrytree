@@ -4021,6 +4021,15 @@ msgstr "पूर्ववत करने को कुछ नहीं है"
 msgid "No actions to redo"
 msgstr "फिर से करने को कुछ नहीं है"
 
+msgid "Another program has changed the file of this document, and you have changes here that are not saved. One of the two will be lost."
+msgstr "किसी दूसरे प्रोग्राम ने इस दस्तावेज़ की फ़ाइल बदल दी है, और यहाँ आपके कुछ बदलाव सहेजे नहीं गए हैं। दोनों में से एक खो जाएगा।"
+
+msgid "Load the File Again"
+msgstr "फ़ाइल फिर से लोड करें"
+
+msgid "Save My Changes"
+msgstr "मेरे बदलाव सहेजें"
+
 #~ msgid "Who is the Parent?"
 #~ msgstr "पॆरॆंट कौन है ?"
 

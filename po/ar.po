@@ -4014,6 +4014,15 @@ msgstr "لا توجد إجراءات للتراجع عنها"
 msgid "No actions to redo"
 msgstr "لا توجد إجراءات لإعادتها"
 
+msgid "Another program has changed the file of this document, and you have changes here that are not saved. One of the two will be lost."
+msgstr "غيّر برنامج آخر ملف هذا المستند، ولديك هنا تغييرات غير محفوظة. سيضيع أحد الاثنين."
+
+msgid "Load the File Again"
+msgstr "تحميل الملف من جديد"
+
+msgid "Save My Changes"
+msgstr "حفظ تغييراتي"
+
 #~ msgid "Who is the Parent?"
 #~ msgstr "من هي الشجرة الأم؟"
 

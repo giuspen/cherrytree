@@ -4005,6 +4005,15 @@ msgstr "没有可撤销的操作"
 msgid "No actions to redo"
 msgstr "没有可重做的操作"
 
+msgid "Another program has changed the file of this document, and you have changes here that are not saved. One of the two will be lost."
+msgstr "另一个程序更改了此文档的文件，而您在这里也有未保存的更改。两者之一将会丢失。"
+
+msgid "Load the File Again"
+msgstr "重新加载文件"
+
+msgid "Save My Changes"
+msgstr "保存我的更改"
+
 #~ msgid "Who is the Parent?"
 #~ msgstr "哪个是父节点？"
 

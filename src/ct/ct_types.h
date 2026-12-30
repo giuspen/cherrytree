@@ -30,6 +30,7 @@
 #include <unordered_map>
 #include <deque>
 #include <mutex>
+#include <future>
 #include <optional>
 #include <condition_variable>
 #include <type_traits>
@@ -335,6 +336,7 @@ struct CtBackupEncryptData
     std::string password;
     std::string extracted_copy;
     time_t* p_mod_time;
+    std::shared_ptr<std::promise<void>> pDone; // only tells that everything before it is done
 };
 
 struct CtStockIcon

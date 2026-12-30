@@ -4035,6 +4035,15 @@ msgstr "کاری برای واگرد نیست"
 msgid "No actions to redo"
 msgstr "کاری برای انجام دوباره نیست"
 
+msgid "Another program has changed the file of this document, and you have changes here that are not saved. One of the two will be lost."
+msgstr "برنامهٔ دیگری پروندهٔ این سند را تغییر داده است و شما اینجا تغییرات ذخیره‌نشده دارید. یکی از این دو از دست می‌رود."
+
+msgid "Load the File Again"
+msgstr "بارگذاری دوبارهٔ پرونده"
+
+msgid "Save My Changes"
+msgstr "ذخیرهٔ تغییرات من"
+
 #~ msgid "Who is the Parent?"
 #~ msgstr "والد کدام است؟"
 

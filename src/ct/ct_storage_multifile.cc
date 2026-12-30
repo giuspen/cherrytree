@@ -254,9 +254,21 @@ void CtStorageMultiFile::_verify_update_hierarchy(const CtTreeIter* ct_tree_iter
     }
 }
 
+// The backups of this save are made at the same time and move folders away, none of them with a page that is searched
+static std::list<fs::path> _dir_entries_if_still_there(const fs::path& dir_path)
+{
+    try {
+        return fs::get_dir_entries(dir_path);
+    }
+    catch (Glib::Error&) {
+        if (fs::is_directory(dir_path)) throw;
+        return {};
+    }
+}
+
 bool CtStorageMultiFile::_found_node_dirpath(const fs::path& node_id, const fs::path parent_path, fs::path& hierarchical_path) const
 {
-    const std::list<fs::path> dir_entries = fs::get_dir_entries(parent_path);
+    const std::list<fs::path> dir_entries = _dir_entries_if_still_there(parent_path);
     for (const fs::path& curr_path : dir_entries) {
         if (Glib::file_test(curr_path.string(), Glib::FILE_TEST_IS_SYMLINK)) {
             continue;
@@ -336,7 +348,7 @@ void CtStorageMultiFile::_hier_try_move_existing_node_to_path(const fs::path& di
     const fs::path dir_name = dir_path_to.filename();
     fs::path dir_path_from;
     std::function<void(const fs::path parent_path)> f_find_dir_from = [&](const fs::path parent_path){
-        for (const fs::path& p : fs::get_dir_entries(parent_path)) {
+        for (const fs::path& p : _dir_entries_if_still_there(parent_path)) {
             if (not dir_path_from.empty()) {
                 return;
             }

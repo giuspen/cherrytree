@@ -118,6 +118,7 @@ private:
 
     std::unique_ptr<std::thread> _pThreadBackupEncrypt;
     void _backupEncryptThread();
+    void _wait_backups_done();
     bool _backupEncryptKeepGoing{true};
 };
 

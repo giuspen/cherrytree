@@ -4045,6 +4045,15 @@ msgstr "Det finns inget att ångra"
 msgid "No actions to redo"
 msgstr "Det finns inget att göra om"
 
+msgid "Another program has changed the file of this document, and you have changes here that are not saved. One of the two will be lost."
+msgstr "Ett annat program har ändrat filen för det här dokumentet, och du har ändringar här som inte är sparade. Det ena av de två går förlorat."
+
+msgid "Load the File Again"
+msgstr "Läs in filen igen"
+
+msgid "Save My Changes"
+msgstr "Spara mina ändringar"
+
 #~ msgid "Who is the Parent?"
 #~ msgstr "Vilken är den överordnade?"
 

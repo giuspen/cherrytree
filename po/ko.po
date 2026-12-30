@@ -4030,6 +4030,15 @@ msgstr "실행 취소할 작업이 없습니다"
 msgid "No actions to redo"
 msgstr "다시 실행할 작업이 없습니다"
 
+msgid "Another program has changed the file of this document, and you have changes here that are not saved. One of the two will be lost."
+msgstr "다른 프로그램이 이 문서의 파일을 변경했고, 여기에도 저장하지 않은 변경 사항이 있습니다. 둘 중 하나는 사라집니다."
+
+msgid "Load the File Again"
+msgstr "파일 다시 불러오기"
+
+msgid "Save My Changes"
+msgstr "내 변경 사항 저장"
+
 #~ msgid "Who is the Parent?"
 #~ msgstr "부모 노트 어떤것입니까?"
 

@@ -794,26 +794,33 @@ bool CtDialogs::choose_data_storage_dialog(CtMainWin* pCtMainWin, CtStorageSelec
 #endif
 }
 
-CtYesNoCancel CtDialogs::exit_save_dialog(CtMainWin& ct_main_win)
+static CtYesNoCancel _save_or_discard_dialog(CtMainWin& ct_main_win,
+                                             const Glib::ustring& message,
+                                             const Glib::ustring& discardLabel,
+                                             const Glib::ustring& saveLabel,
+                                             const bool isSaveDefault)
 {
 #if GTK_MAJOR_VERSION >= 4
-    (void)ct_main_win;
+    (void)ct_main_win; (void)message; (void)discardLabel; (void)saveLabel; (void)isSaveDefault;
     return CtYesNoCancel::Cancel;
 #else
     Gtk::Dialog dialog = Gtk::Dialog(_("Warning"),
                                      ct_main_win,
                                      Gtk::DialogFlags::DIALOG_MODAL | Gtk::DialogFlags::DIALOG_DESTROY_WITH_PARENT);
 
-    (void)CtMiscUtil::dialog_add_button(&dialog, _("Discard"), Gtk::RESPONSE_NO, "ct_clear");
-    Gtk::Button* pButtonCancel = CtMiscUtil::dialog_add_button(&dialog, _("Cancel"), Gtk::RESPONSE_CANCEL, "ct_cancel");
-    Gtk::Button* pButtonSave = CtMiscUtil::dialog_add_button(&dialog, _("Save"), Gtk::RESPONSE_YES, "ct_save", true/*isDefault*/);
+    (void)CtMiscUtil::dialog_add_button(&dialog, discardLabel.c_str(), Gtk::RESPONSE_NO, "ct_clear");
+    Gtk::Button* pButtonCancel = CtMiscUtil::dialog_add_button(&dialog, _("Cancel"), Gtk::RESPONSE_CANCEL, "ct_cancel", not isSaveDefault);
+    Gtk::Button* pButtonSave = CtMiscUtil::dialog_add_button(&dialog, saveLabel.c_str(), Gtk::RESPONSE_YES, "ct_save", isSaveDefault);
+    Gtk::Button* pButtonDefault = isSaveDefault ? pButtonSave : pButtonCancel;
 
     dialog.set_default_size(350, 150);
     dialog.set_position(Gtk::WindowPosition::WIN_POS_CENTER_ON_PARENT);
     Gtk::Image image;
     image.set_from_icon_name("ct_warning", Gtk::ICON_SIZE_DIALOG);
-    Gtk::Label label(Glib::ustring("<b>")+_("The Current Document was Updated.")+"</b>\n\n<b>"+_("Do you want to Save the Changes?")+"</b>");
+    Gtk::Label label{message};
     label.set_use_markup(true);
+    label.set_line_wrap(true);
+    label.set_max_width_chars(60);
     Gtk::Box hbox{Gtk::ORIENTATION_HORIZONTAL, 5/*spacing*/};
     hbox.pack_start(image);
     hbox.pack_start(label);
@@ -821,8 +828,8 @@ CtYesNoCancel CtDialogs::exit_save_dialog(CtMainWin& ct_main_win)
     pContentArea->pack_start(hbox);
     auto on_key_press_dialog = [&](GdkEventKey* pEventKey)->bool{
         if (GDK_KEY_Return == pEventKey->keyval or GDK_KEY_KP_Enter == pEventKey->keyval) {
-            pButtonSave->grab_focus();
-            pButtonSave->clicked();
+            pButtonDefault->grab_focus();
+            pButtonDefault->clicked();
             return true;
         }
         if (GDK_KEY_Escape == pEventKey->keyval) {
@@ -844,6 +851,20 @@ CtYesNoCancel CtDialogs::exit_save_dialog(CtMainWin& ct_main_win)
     }
     return CtYesNoCancel::Cancel;
 #endif
+}
+
+CtYesNoCancel CtDialogs::exit_save_dialog(CtMainWin& ct_main_win)
+{
+    return _save_or_discard_dialog(ct_main_win,
+                                   Glib::ustring{"<b>"} + _("The Current Document was Updated.") + "</b>\n\n<b>" + _("Do you want to Save the Changes?") + "</b>",
+                                   _("Discard"), _("Save"), true/*isSaveDefault*/);
+}
+
+CtYesNoCancel CtDialogs::changed_outside_dialog(CtMainWin& ct_main_win)
+{
+    return _save_or_discard_dialog(ct_main_win,
+                                   _("Another program has changed the file of this document, and you have changes here that are not saved. One of the two will be lost."),
+                                   _("Load the File Again"), _("Save My Changes"), false/*isSaveDefault*/);
 }
 
 bool CtDialogs::exec_code_confirm_dialog(CtMainWin& ct_main_win,

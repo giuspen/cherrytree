@@ -289,6 +289,9 @@ bool node_prop_dialog(const Glib::ustring &title,
 
 CtYesNoCancel exit_save_dialog(CtMainWin& ct_main_win);
 
+// Another program has changed the file, and there are changes that are not saved. Yes: save them, No: load the file
+CtYesNoCancel changed_outside_dialog(CtMainWin& ct_main_win);
+
 bool exec_code_confirm_dialog(CtMainWin& ct_main_win,
                               const std::string& syntax_highl,
                               const Glib::ustring& code_txt);

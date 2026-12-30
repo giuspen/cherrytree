@@ -152,13 +152,14 @@ public:
                    const std::string& anchor_to_focus,
                    const Glib::ustring password = "",
                    const bool is_reload = false);
-    bool file_save_ask_user();
+    bool file_save_ask_user(const bool isDiscard = false);
     bool file_save(const bool need_vacuum);
     void file_save_as(const std::string& new_filepath, const CtDocType doc_type, const Glib::ustring& password);
     void file_autosave_restart();
     // the autosave interval has passed: save now, or once a timeline replay has finished
     void file_autosave_due();
     void mod_time_sentinel_restart();
+    void mod_time_check(); // of the file of the document
     bool file_insert_plain_text(const fs::path& filepath);
 
     void reset();
@@ -491,6 +492,7 @@ private:
     sigc::connection    _autosave_timout_connection;
     sigc::connection    _autosave_after_replay_connection;
     sigc::connection    _mod_time_sentinel_timout_connection;
+    time_t              _modTimeAsked{0}; // of a change of the file by another program that the user knows about
     sigc::connection    _startDialogShowConn;
     bool                _tree_just_auto_expanded{false};
     bool                _treeRestoreInProgress{false};

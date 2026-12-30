@@ -4041,6 +4041,15 @@ msgstr "Geri alınacak işlem yok"
 msgid "No actions to redo"
 msgstr "Yinelenecek işlem yok"
 
+msgid "Another program has changed the file of this document, and you have changes here that are not saved. One of the two will be lost."
+msgstr "Başka bir program bu belgenin dosyasını değiştirdi ve burada kaydedilmemiş değişiklikleriniz var. İkisinden biri kaybolacak."
+
+msgid "Load the File Again"
+msgstr "Dosyayı Yeniden Yükle"
+
+msgid "Save My Changes"
+msgstr "Değişikliklerimi Kaydet"
+
 #~ msgid "Who is the Parent?"
 #~ msgstr "Üst Not Hangisi?"
 

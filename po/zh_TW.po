@@ -4003,6 +4003,15 @@ msgstr "沒有可復原的動作"
 msgid "No actions to redo"
 msgstr "沒有可重做的動作"
 
+msgid "Another program has changed the file of this document, and you have changes here that are not saved. One of the two will be lost."
+msgstr "另一個程式變更了此文件的檔案，而您在這裡也有未儲存的變更。兩者之一將會遺失。"
+
+msgid "Load the File Again"
+msgstr "重新載入檔案"
+
+msgid "Save My Changes"
+msgstr "儲存我的變更"
+
 #~ msgid "Who is the Parent?"
 #~ msgstr "哪個是父節點？"
 

@@ -4083,6 +4083,15 @@ msgstr "No hay acciones que deshacer"
 msgid "No actions to redo"
 msgstr "No hay acciones que rehacer"
 
+msgid "Another program has changed the file of this document, and you have changes here that are not saved. One of the two will be lost."
+msgstr "Otro programa ha cambiado el archivo de este documento, y aquí tienes cambios sin guardar. Una de las dos cosas se perderá."
+
+msgid "Load the File Again"
+msgstr "Cargar el archivo de nuevo"
+
+msgid "Save My Changes"
+msgstr "Guardar mis cambios"
+
 #~ msgid "Who is the Parent?"
 #~ msgstr "¿Quién es el padre?"
 

@@ -4101,6 +4101,15 @@ msgstr "Nichts rückgängig zu machen"
 msgid "No actions to redo"
 msgstr "Nichts zu wiederholen"
 
+msgid "Another program has changed the file of this document, and you have changes here that are not saved. One of the two will be lost."
+msgstr "Ein anderes Programm hat die Datei dieses Dokuments geändert, und hier gibt es Änderungen, die nicht gespeichert sind. Eines von beiden geht verloren."
+
+msgid "Load the File Again"
+msgstr "Datei neu laden"
+
+msgid "Save My Changes"
+msgstr "Meine Änderungen speichern"
+
 #~ msgid "Who is the Parent?"
 #~ msgstr "Welcher Knoten ist übergeordnet?"
 

@@ -4063,6 +4063,15 @@ msgstr "Няма действия за отмяна"
 msgid "No actions to redo"
 msgstr "Няма действия за повтаряне"
 
+msgid "Another program has changed the file of this document, and you have changes here that are not saved. One of the two will be lost."
+msgstr "Друга програма е променила файла на този документ, а тук имате незапазени промени. Едното от двете ще бъде загубено."
+
+msgid "Load the File Again"
+msgstr "Зареждане на файла отново"
+
+msgid "Save My Changes"
+msgstr "Запазване на моите промени"
+
 #~ msgid "Who is the Parent?"
 #~ msgstr "Задайте папка източник?"
 
