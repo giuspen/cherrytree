@@ -1,0 +1,12 @@
+{%- comment -%}
+  The search of the theme scrolls the page to its start with each letter. In a wide window the field is always in view, and the page stays where it is.
+  The theme writes the page in one line, so the script can have no comments.
+{%- endcomment -%}
+<script>
+  (function () {
+    var scroll = window.scroll;
+    window.scroll = function () {
+      if (!window.matchMedia('(min-width: 50rem)').matches) scroll.apply(window, arguments);
+    };
+  })();
+</script>

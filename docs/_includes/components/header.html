@@ -1,0 +1,10 @@
+{%- comment -%}
+  Replaces the file of the theme: the search field is in components/sidebar.html.
+{%- endcomment -%}
+<div id="main-header" class="main-header">
+  <div></div>
+  {% include header_custom.html %}
+  {% if site.aux_links %}
+    {% include components/aux_nav.html %}
+  {% endif %}
+</div>

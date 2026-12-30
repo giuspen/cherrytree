@@ -1,0 +1,89 @@
+// The search field, below the title in the side bar
+
+.side-bar .search {
+  flex: 0 0 auto;
+  width: 100%;
+  height: auto;
+  padding: 0.75rem 1rem;
+}
+
+.side-bar .search-input-wrap {
+  height: 2.25rem;
+  border: 1px solid #d5d2d9;
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+.side-bar .search-input {
+  background-color: #fff;
+}
+
+// In front of the page while it shows the matches
+.search-active .side-bar {
+  z-index: 3;
+}
+
+// In a narrow window the matches take all of it
+@media (max-width: 49.99rem) {
+  .search-active .side-bar .search {
+    height: 100%;
+    padding: 0;
+  }
+
+  .search-active .side-bar .search-input-wrap {
+    height: 2.5rem;
+    border-radius: 0;
+  }
+
+  .search-active .main-header {
+    padding-top: 0;
+  }
+}
+
+@media (min-width: 50rem) {
+  .side-bar .search {
+    width: 15.5rem !important;
+    height: auto !important;
+    padding: 0.75rem 1rem 0.75rem 1.5rem;
+  }
+
+  .side-bar .search-input-wrap {
+    position: relative;
+    width: 100%;
+    max-width: none;
+    height: 2.25rem !important;
+  }
+
+  .side-bar .search-input {
+    padding-left: 2.1rem;
+  }
+
+  .side-bar .search-label {
+    padding-left: 0.6rem;
+  }
+
+  .side-bar .search-results {
+    top: 3.25rem;
+    left: 1.5rem;
+    width: 33.5rem;
+    max-height: calc(100vh - 8rem) !important;
+    border-radius: 6px;
+  }
+
+  .side-bar .site-nav {
+    padding-top: 0.5rem;
+  }
+
+  // The page behind the matches does not move
+  .search-active .main {
+    position: relative;
+    right: auto;
+    left: auto;
+  }
+}
+
+@media (min-width: 66.5rem) {
+  .side-bar .search {
+    width: 16.5rem !important;
+  }
+}
