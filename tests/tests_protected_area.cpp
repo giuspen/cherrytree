@@ -33,6 +33,7 @@
 #include "ct_menu.h"
 #include "ct_const.h"
 #include "ct_actions.h"
+#include "ct_imports.h"
 #include "ct_codebox.h"
 #include "ct_table.h"
 #include "tests_common.h"
@@ -1635,6 +1636,7 @@ protected:
             _on_startup();
             auto quitGuard = scope_guard([this](void*) { quit(); });
             _rTest.f_newWindow = [this]() { return _create_window(true/*start_hidden*/); };
+            _rTest.f_newWindowWithDialogs = [this]() { return _create_window(false/*no_gui*/); };
             _rTest.pWin = _create_window(true/*start_hidden*/);
             _rTest.prepare();
             if (not ::testing::Test::HasFatalFailure()) _steps();
@@ -1749,7 +1751,7 @@ protected:
     }
 
     CtMainWin* pWin{nullptr};
-    std::function<CtMainWin*()> f_newWindow;
+    std::function<CtMainWin*()> f_newWindow, f_newWindowWithDialogs;
     fs::path tmpDoc;
     gint64 rootId{0};
     Glib::ustring error;
@@ -1935,6 +1937,182 @@ TEST_F(ProtectedAreaSaves, SaveAsThatFailsKeepsTheOldDocument)
         // the formats that cannot store a locked area
         ASSERT_TRUE(pWin->get_protected_areas().lock(rootId, error)) << error.raw();
         for (const Format& format : formats) f_save_over(format, CtExporting::ALL_TREE, CtDocType::SQLite != format.type);
+    });
+}
+
+// It would be in no file: only the encrypted text of a locked area is written
+TEST_F(ProtectedAreaSaves, NothingGoesInALockedArea)
+{
+    run([this]() {
+        const gint64 movedId = node("d").get_node_id();
+        pWin->get_tree_view().set_cursor_safe(node("d"));
+        ASSERT_TRUE(pWin->get_protected_areas().lock(rootId, error)) << error.raw();
+        auto f_with_id = [this](const gint64 nodeId) { return pWin->get_tree_store().get_node_from_node_id(nodeId); };
+        auto f_move = [&]() { pWin->get_ct_actions()->node_move_after(f_with_id(movedId), f_with_id(rootId)); };
+        auto f_add = [&]() { (void)pWin->get_ct_actions()->node_child_exist_or_create(f_with_id(rootId), "new"); };
+        f_move();
+        f_add();
+        pWin->get_ct_actions()->move_to_parent("b");
+        EXPECT_FALSE(f_with_id(rootId).first_child());
+        ASSERT_TRUE(f_with_id(movedId));
+
+        // with somebody that answers the question, or cancels it
+        ASSERT_TRUE(pWin->file_save(true/*need_vacuum*/));
+        const fs::path otherDoc = tmpDoc.parent_path() / "other.ctbx"; // the document of a window opens in no other one
+        ASSERT_TRUE(fs::copy_file(tmpDoc, otherDoc));
+        pWin->force_exit() = true;
+        pWin->hide();
+        pWin = f_newWindowWithDialogs();
+        pWin->show_all();
+        int numQuestions{0};
+        std::string password;
+        auto f_answer = [&]() {
+            for (Gtk::Window* pWindow : Gtk::Window::list_toplevels()) {
+                auto pDialog = dynamic_cast<Gtk::Dialog*>(pWindow);
+                if (not pDialog or not pDialog->get_visible()) continue;
+                Gtk::Entry* pEntry{nullptr};
+                std::function<void(Gtk::Widget*)> f_find_entry = [&](Gtk::Widget* pWidget) {
+                    if (auto pFound = dynamic_cast<Gtk::Entry*>(pWidget)) pEntry = pFound;
+                    else if (auto pContainer = dynamic_cast<Gtk::Container*>(pWidget)) for (Gtk::Widget* pChild : pContainer->get_children()) f_find_entry(pChild);
+                };
+                f_find_entry(pDialog);
+                if (not pEntry) { // the import asks where to
+                    ASSERT_EQ("Who is the Parent?", pDialog->get_title().raw());
+                    for (Gtk::Widget* pWidget : pDialog->get_content_area()->get_children()) {
+                        auto pRadio = dynamic_cast<Gtk::RadioButton*>(pWidget);
+                        if (pRadio and "The Selected Node" == pRadio->get_label().raw()) pRadio->set_active(true);
+                    }
+                    pDialog->response(Gtk::RESPONSE_ACCEPT);
+                    continue;
+                }
+                ++numQuestions;
+                pEntry->set_text(password);
+                pDialog->response(password.empty() ? Gtk::RESPONSE_REJECT : Gtk::RESPONSE_OK);
+            }
+        };
+        sigc::connection answers = Glib::signal_timeout().connect([&f_answer]() { f_answer(); return true; }, 50);
+        ASSERT_TRUE(pWin->file_open(otherDoc, "e", ""));
+        pump();
+        ASSERT_TRUE(pWin->get_protected_areas().is_locked(rootId));
+        numQuestions = 0;
+        f_move();
+        EXPECT_EQ(1, numQuestions);
+        f_add();
+        EXPECT_EQ(2, numQuestions);
+        EXPECT_FALSE(f_with_id(rootId).first_child());
+        password = "swordfish";
+        f_move();
+        EXPECT_EQ(3, numQuestions);
+        EXPECT_EQ(rootId, f_with_id(movedId).parent().get_node_id());
+        EXPECT_TRUE(node("c")) << "the ones that were in the area";
+        ASSERT_TRUE(pWin->get_protected_areas().lock(rootId, error)) << error.raw();
+        f_add();
+        EXPECT_EQ(4, numQuestions);
+        // an import below the selected page, that was locked meanwhile
+        pWin->get_tree_view().set_cursor_safe(node("b"));
+        for (const char* const typed : {"", "swordfish"}) {
+            ASSERT_TRUE(pWin->get_protected_areas().lock(rootId, error)) << error.raw();
+            pump();
+            password = typed;
+            CtImportedNode imported{"imported.txt", "imported"};
+            imported.xml_content->create_root_node("root");
+            pWin->get_ct_actions()->_create_imported_nodes(&imported);
+            EXPECT_EQ(not password.empty(), static_cast<bool>(node("imported")));
+        }
+        EXPECT_EQ(6, numQuestions);
+        ASSERT_TRUE(pWin->file_save(false/*need_vacuum*/));
+        ASSERT_TRUE(pWin->get_protected_areas().lock(rootId, error)) << error.raw();
+        ASSERT_TRUE(pWin->file_open(otherDoc, "e", "", "", true/*is_reload*/));
+        ASSERT_TRUE(pWin->get_protected_areas().unlock(rootId, "swordfish", error)) << error.raw();
+        for (const char* const name : {"c", "html", "d", "new", "imported"}) {
+            EXPECT_TRUE(node(name)) << name;
+            EXPECT_EQ(rootId, pWin->get_protected_areas().enclosing_area_id(node(name))) << name;
+        }
+        answers.disconnect();
+    });
+}
+
+// What was in a locked area cannot come back with undo or redo
+class ProtectedAreaHistory : public ProtectedAreaSaves
+{
+protected:
+    void delete_node(const Glib::ustring& name) { pWin->get_command_bridge()->pushNodeCommand(pWin->get_ct_actions()->node_delete_build_command(node(name))); }
+    // from a page that can be changed
+    void undo_all() { pWin->get_tree_view().set_cursor_safe(node("e")); for (int i = 0; i < 20; ++i) { pump(); pWin->get_ct_actions()->requested_step_back(); } pump(); }
+    void redo_all() { pWin->get_tree_view().set_cursor_safe(node("e")); for (int i = 0; i < 20; ++i) { pump(); pWin->get_ct_actions()->requested_step_ahead(); } pump(); }
+    CtTreeIter root() { return pWin->get_tree_store().get_node_from_node_id(rootId); }
+};
+
+TEST_F(ProtectedAreaHistory, NodesThatLeftTheArea)
+{
+    run([this]() {
+        auto* pBridge = pWin->get_command_bridge();
+        type("e", "outside");
+        type("c", "secret");
+        const gint64 outId = pWin->get_tree_store().to_ct_tree_iter(pWin->get_ct_actions()->node_child_exist_or_create(root(), "out")).get_node_id();
+        (void)pWin->get_ct_actions()->node_child_exist_or_create(node("c"), "below");
+        type("below", "secret");
+        delete_node("below"); // its parent is deleted too
+        delete_node("c");
+        pBridge->pushNodeCommand(std::make_unique<MoveNodeCommand>(pBridge->getDocumentModel().get(), outId, rootId, 2, 0, 0));
+        type("out", "after the move");
+        // without the lock all of it comes back
+        undo_all();
+        EXPECT_TRUE(node("c"));
+        redo_all();
+        ASSERT_FALSE(node("c"));
+        ASSERT_TRUE(node("out"));
+        EXPECT_FALSE(node("out").parent());
+
+        pWin->get_protected_areas().lock_all();
+        ASSERT_TRUE(pWin->get_protected_areas().is_locked(rootId));
+        undo_all();
+        EXPECT_FALSE(root().first_child());
+        EXPECT_FALSE(node("c"));
+        EXPECT_FALSE(node("below"));
+        ASSERT_TRUE(node("out"));
+        EXPECT_FALSE(node("out").parent());
+        // what was done outside can still be undone
+        EXPECT_EQ(std::string::npos, node("out").get_node_text_buffer()->get_text().raw().find("after the move"));
+        EXPECT_EQ(std::string::npos, node("e").get_node_text_buffer()->get_text().raw().find("outside"));
+        redo_all();
+        EXPECT_FALSE(root().first_child());
+        EXPECT_NE(std::string::npos, node("e").get_node_text_buffer()->get_text().raw().find("outside"));
+    });
+}
+
+TEST_F(ProtectedAreaHistory, NodeThatWasNotAddedInTheEnd)
+{
+    run([this]() {
+        (void)pWin->get_ct_actions()->node_child_exist_or_create(root(), "new");
+        undo_all();
+        ASSERT_FALSE(node("new"));
+        pWin->get_protected_areas().lock_all();
+        redo_all();
+        EXPECT_FALSE(root().first_child());
+    });
+}
+
+TEST_F(ProtectedAreaHistory, DeletedAreaLocks)
+{
+    run([this]() {
+        CtProtectedAreas& areas = pWin->get_protected_areas();
+        type("e", "outside");
+        type("c", "secret");
+        delete_node("b");
+        ASSERT_FALSE(root());
+        EXPECT_TRUE(areas.is_unlocked(rootId));
+        areas.lock_all();
+        EXPECT_FALSE(areas.is_unlocked(rootId));
+        undo_all();
+        EXPECT_FALSE(root());
+        EXPECT_FALSE(node("c"));
+        EXPECT_EQ(std::string::npos, node("e").get_node_text_buffer()->get_text().raw().find("outside"));
+        redo_all();
+        EXPECT_FALSE(root());
+        pWin->update_window_save_needed(CtSaveNeededUpdType::book);
+        ASSERT_TRUE(pWin->file_save(false/*need_vacuum*/));
+        EXPECT_EQ(0, num_areas_in_file());
     });
 }
 

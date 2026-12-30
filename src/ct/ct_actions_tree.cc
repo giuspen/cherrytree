@@ -378,6 +378,7 @@ Gtk::TreeModel::iterator CtActions::_node_add(const CtDuplicateShared duplicate_
                           const Glib::ustring* pNewName/*=nullptr*/,
                           bool select_new/*=true*/)
 {
+    if (add_as_child and not _pCtMainWin->unlock_for_action(_pCtMainWin->curr_tree_iter())) return Gtk::TreeModel::iterator{};
     CtNodeData nodeData{};
     if (CtDuplicateShared::None == duplicate_shared) {
         std::string title = add_as_child ? _("New Child Node Properties") : _("New Node Properties");
@@ -522,6 +523,7 @@ Gtk::TreeModel::iterator CtActions::_node_add_with_data(Gtk::TreeModel::iterator
 
 Gtk::TreeModel::iterator CtActions::node_child_exist_or_create(Gtk::TreeModel::iterator parentIter, const std::string& nodeName, const bool focusIfExisting)
 {
+    if (parentIter and not _pCtMainWin->unlock_for_action(_pCtMainWin->get_tree_store().to_ct_tree_iter(parentIter))) return Gtk::TreeModel::iterator{};
     #if GTKMM_MAJOR_VERSION >= 4
     auto children = parentIter ? parentIter->children() : _pCtMainWin->get_tree_store().get_store()->children();
     Gtk::TreeModel::iterator childIter = children.begin();
@@ -586,6 +588,7 @@ bool CtActions::_node_move_protected_check(Gtk::TreeModel::iterator iter_to_move
             return false;
         }
     }
+    if (0 != targetAreaId) return _pCtMainWin->unlock_for_action(ctTreeStore.get_node_from_node_id(targetAreaId));
     return true;
 }
 
@@ -1223,6 +1226,7 @@ void CtActions::_node_date(const bool from_sel_not_root, const int days_offset)
         nodeParent = _pCtMainWin->curr_tree_iter();
     }
     Gtk::TreeModel::iterator treeIterYear = node_child_exist_or_create(nodeParent, year, false/*focusIfExisting*/);
+    if (not treeIterYear) return;
     Gtk::TreeModel::iterator treeIterMonth = node_child_exist_or_create(treeIterYear, month, false/*focusIfExisting*/);
     (void)node_child_exist_or_create(treeIterMonth, day, true/*focusIfExisting*/);
 }

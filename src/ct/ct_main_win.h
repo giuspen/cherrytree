@@ -191,6 +191,9 @@ public:
     CtStorageControl*                 get_ct_storage()  { return _uCtStorage.get(); }
     CtProtectedAreas&                 get_protected_areas() { return *_uCtProtectedAreas; }
     bool                              prompt_unlock_if_locked(CtTreeIter& treeIter);
+    // Before an action puts nodes below treeIter: in a locked area they would be in no file.
+    // Asks for the password; false when the area stays locked
+    bool                              unlock_for_action(CtTreeIter treeIter);
     CtActions*                        get_ct_actions()  { return _uCtActions.get(); }
     CtTmp*                            get_ct_tmp()      { return _pCtTmp; }
     Gtk::IconTheme*                   get_icon_theme()  { return _pGtkIconTheme; }

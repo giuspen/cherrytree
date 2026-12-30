@@ -180,6 +180,12 @@ std::string AddNodeCommand::getDescription() const
     return "[" + std::to_string(_nodeId) + "] Add node";
 }
 
+void AddNodeCommand::collectNeededNodeIds(std::set<gint64>& rNodeIds) const
+{
+    rNodeIds.insert({_nodeId, _parentId});
+    rNodeIds.erase(0); // the root of the tree
+}
+
 // ─── DeleteNodeCommand ────────────────────────────────────────────────────────
 
 DeleteNodeCommand::DeleteNodeCommand(CtDocumentModel* model,
@@ -302,6 +308,12 @@ std::string DeleteNodeCommand::getDescription() const
     return "[" + std::to_string(_snap.entries.empty() ? -1 : _snap.entries.front().nodeId) + "] Delete node";
 }
 
+void DeleteNodeCommand::collectNeededNodeIds(std::set<gint64>& rNodeIds) const
+{
+    for (const auto& entry : _snap.entries) rNodeIds.insert({entry.nodeId, entry.parentId});
+    rNodeIds.erase(0);
+}
+
 // ─── MoveNodeCommand ──────────────────────────────────────────────────────────
 
 MoveNodeCommand::MoveNodeCommand(CtDocumentModel* model,
@@ -330,5 +342,11 @@ void MoveNodeCommand::undo()
 std::string MoveNodeCommand::getDescription() const
 {
     return "[" + std::to_string(_nodeId) + "] Move node";
+}
+
+void MoveNodeCommand::collectNeededNodeIds(std::set<gint64>& rNodeIds) const
+{
+    rNodeIds.insert({_nodeId, _oldParentId, _newParentId});
+    rNodeIds.erase(0);
 }
 

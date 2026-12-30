@@ -25,6 +25,7 @@
 
 #include <cstdint>
 #include <deque>
+#include <functional>
 #include <memory>
 #include <vector>
 #include <string>
@@ -70,6 +71,8 @@ public:
         const gint64 nodeId = getNodeId();
         if (nodeId > 0) rNodeIds.insert(nodeId);
     }
+    // Also the parents and the subnodes: all the nodes that it puts back or removes, and where
+    virtual void collectNeededNodeIds(std::set<gint64>& rNodeIds) const { collectNodeIds(rNodeIds); }
     // Timeline position accessors
     virtual std::string getActionType() const { return ""; }
     virtual int getRegionOffset() const { return -1; }
@@ -115,6 +118,7 @@ public:
     double getNewScrollPos() const override { return _newScrollPos; }
     int getDrawingCanvasIdx() const override { return _drawingCanvasIdx; }
     void collectNodeIds(std::set<gint64>& rNodeIds) const override;
+    void collectNeededNodeIds(std::set<gint64>& rNodeIds) const override;
 
     // Document model for notification suppression during delta replay
     void setDocumentModel(std::shared_ptr<CtDocumentModel> model) { _docModel = model; }
@@ -186,8 +190,10 @@ public:
     // Drop every entry that touches one of these nodes, from both stacks.
     // Used when a password protected area locks: undo must not be able to
     // resurrect the plaintext of nodes that are no longer in the tree.
+    // f_isInTree tells whether a node is in the tree now: the entries of the nodes that a
+    // dropped entry would have brought back are dropped too.
     // Returns how many entries were dropped.
-    size_t purgeCommandsForNodes(const std::set<gint64>& nodeIds);
+    size_t purgeCommandsForNodes(std::set<gint64> nodeIds, const std::function<bool(gint64)>& f_isInTree);
 
     // Set maximum undo stack depth (0 = unlimited)
     void setMaxUndoDepth(size_t depth);

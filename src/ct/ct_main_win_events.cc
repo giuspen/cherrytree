@@ -49,6 +49,12 @@ bool CtMainWin::prompt_unlock_if_locked(CtTreeIter& treeIter)
     return true;
 }
 
+bool CtMainWin::unlock_for_action(CtTreeIter treeIter)
+{
+    (void)prompt_unlock_if_locked(treeIter);
+    return not treeIter or not _uCtProtectedAreas->is_locked(treeIter.get_node_id());
+}
+
 void CtMainWin::_on_treeview_cursor_changed()
 {
     _uCtProtectedAreas->note_activity();

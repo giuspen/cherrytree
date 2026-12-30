@@ -584,6 +584,7 @@ private:
     // helper for import actions
     void _import_from_file(CtImporterInterface* importer, const bool dummy_root = false);
     void _import_from_dir(CtImporterInterface* importer, const std::string& custom_dir);
+public: // for the tests
     void _create_imported_nodes(CtImportedNode* imported_nodes, const bool dummy_root = false);
 
 public:

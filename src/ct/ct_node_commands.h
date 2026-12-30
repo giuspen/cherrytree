@@ -102,6 +102,7 @@ public:
     void undo() override;
     std::string getDescription() const override;
     gint64 getNodeId() const override { return _nodeId; }
+    void collectNeededNodeIds(std::set<gint64>& rNodeIds) const override;
     std::string getActionType() const override { return "NAd"; }
 
 private:
@@ -136,6 +137,7 @@ public:
     gint64 getNodeId() const override {
         return _snap.entries.empty() ? -1 : _snap.entries.front().nodeId;
     }
+    void collectNeededNodeIds(std::set<gint64>& rNodeIds) const override;
     std::string getActionType() const override { return "NDe"; }
 
 private:
@@ -165,6 +167,7 @@ public:
     void undo() override;
     std::string getDescription() const override;
     gint64 getNodeId() const override { return _nodeId; }
+    void collectNeededNodeIds(std::set<gint64>& rNodeIds) const override;
     std::string getActionType() const override { return "NMv"; }
 
 private:

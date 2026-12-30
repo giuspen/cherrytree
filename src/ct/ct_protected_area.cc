@@ -557,26 +557,41 @@ bool CtProtectedAreas::lock(const gint64 nodeId, Glib::ustring& rError)
     if (not is_protected_root(nodeId)) { rError = _("This node is not password protected."); return false; }
     if (not is_unlocked(nodeId)) return true; // already locked, nothing to do
 
-    CtTreeIter rootIter = _pCtMainWin->get_tree_store().get_node_from_node_id(nodeId);
-    if (not rootIter) { rError = _("Invalid node."); return false; }
+    CtTreeStore& ctTreeStore = _pCtMainWin->get_tree_store();
+    CtTreeIter rootIter = ctTreeStore.get_node_from_node_id(nodeId);
+    auto* pBridge = _pCtMainWin->get_command_bridge();
 
     // Typing in progress ends here, while its node is still in the tree
-    if (auto* pBridge = _pCtMainWin->get_command_bridge()) pBridge->endTextEditSession();
+    if (pBridge) pBridge->endTextEditSession();
+
+    // Undo must not be able to resurrect the plaintext of nodes that are about
+    // to leave the tree, or have left it, so every entry touching them goes off both stacks.
+    auto f_purge = [&](const std::set<gint64>& nodeIds) {
+        if (pBridge and pBridge->isActive()) {
+            pBridge->getCommandManager().purgeCommandsForNodes(nodeIds, [&ctTreeStore](const gint64 id) {
+                return static_cast<bool>(ctTreeStore.get_node_from_node_id(id));
+            });
+        }
+    };
+    if (not rootIter) {
+        // the area was deleted while it was unlocked: only undo could bring it back
+        f_purge({nodeId});
+        CtCrypto::wipe(_derivedKeys[nodeId]);
+        _derivedKeys.erase(nodeId);
+        _sealedChecksums.erase(nodeId);
+        _records.erase(nodeId);
+        return true;
+    }
 
     const bool wasSaveNeeded = _pCtMainWin->get_file_save_needed();
     bool isChanged{false};
     if (not _reseal_from_tree(nodeId, isChanged, rError)) return false;
 
-    // Undo must not be able to resurrect the plaintext of nodes that are about
-    // to leave the tree, so every entry touching them goes off both stacks.
     {
         std::set<gint64> purgeIds;
         purgeIds.insert(nodeId); // the root's own content is cleared too
         for (const gint64 descendantId : _descendant_ids(rootIter)) purgeIds.insert(descendantId);
-        auto* pBridge = _pCtMainWin->get_command_bridge();
-        if (pBridge and pBridge->isActive()) {
-            pBridge->getCommandManager().purgeCommandsForNodes(purgeIds);
-        }
+        f_purge(purgeIds);
     }
 
     // Was the cursor inside the area, the root included? If so it has to leave
@@ -595,7 +610,6 @@ bool CtProtectedAreas::lock(const gint64 nodeId, Glib::ustring& rError)
     // there, so leaving them in place would keep the drawings on screen and
     // save them outside the encrypted blob.
     {
-        auto* pBridge = _pCtMainWin->get_command_bridge();
         if (pBridge and pBridge->isActive()) {
             auto pDocModel = pBridge->getDocumentModel();
             auto pNodeModel = pDocModel->getNodeById(nodeId);
