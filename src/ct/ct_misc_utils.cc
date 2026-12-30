@@ -51,53 +51,72 @@
 #include <sys/wait.h> // WEXITSTATUS __FreeBSD__ (#1550)
 #endif // !_WIN32
 
-CtCSV::CtStringTable CtCSV::table_from_csv(const std::string& filepath)
+// returns false if there is text next to a quoted cell or a missing closing quote
+static bool parse_csv(const std::string& input, const bool backslash_quotes, CtCSV::CtStringTable& tbl_matrix)
 {
-    CtStringTable tbl_matrix;
-
-    std::vector<std::string> tbl_row;
     constexpr char cell_tag = '"';
     constexpr char cell_sep = ',';
     constexpr char esc = '\\';
     bool in_string = false;
-    bool escape_next = false;
+    bool is_valid = true;
 
-    std::string input = Glib::file_get_contents(filepath);
+    std::vector<std::string> tbl_row;
     std::string cell_buff;
+    tbl_matrix.clear();
 
-    for (auto ch : input) {
-
-        if (ch == '\0') break;
-        if (escape_next) {
-            escape_next = false;
-            cell_buff += ch;
-            continue;
+    for (size_t i = 0u; i < input.size(); ++i) {
+        const char ch = input[i];
+        const char ch_next = i + 1 < input.size() ? input[i + 1] : '\n';
+        if (in_string) {
+            if (ch_next == cell_tag and ch == (backslash_quotes ? esc : cell_tag)) {
+                cell_buff += cell_tag;
+                ++i;
+            }
+            else if (ch == cell_tag) {
+                in_string = false;
+                if (ch_next != cell_sep and ch_next != '\n' and ch_next != '\r') is_valid = false;
+            }
+            else {
+                cell_buff += ch;
+            }
         }
-        if (ch == esc ) {
-            // `\` escapes anything `"` escapes a quote
-            escape_next = true;
-            continue;
+        else if (ch == cell_tag) {
+            in_string = true;
         }
-        bool is_newline = ch == '\n';
-        if ((ch == cell_sep || is_newline) && !in_string) {
+        else if (ch == cell_sep or ch == '\n') {
             // Close the cell
             tbl_row.emplace_back(cell_buff);
             cell_buff.clear();
 
-            if (is_newline) {
+            if (ch == '\n') {
                 tbl_matrix.emplace_back(tbl_row);
                 tbl_row.clear();
-                continue;
             }
         }
-        else if (ch == cell_tag) {
-            in_string = !in_string;
-        }
-        else {
+        else if (ch != '\r' or ch_next != '\n') {
             cell_buff += ch;
         }
     }
+    if (not cell_buff.empty() or not tbl_row.empty()) {
+        // the last row may not end with a newline
+        tbl_row.emplace_back(cell_buff);
+        tbl_matrix.emplace_back(tbl_row);
+    }
+    return is_valid and not in_string;
+}
 
+CtCSV::CtStringTable CtCSV::table_from_csv(const std::string& filepath)
+{
+    std::string input = Glib::file_get_contents(filepath);
+    input.resize(std::min(input.find('\0'), input.size()));
+    if (str::startswith(input, "\xEF\xBB\xBF")) input.erase(0, 3); // utf-8 bom
+
+    CtStringTable tbl_matrix;
+    if (not parse_csv(input, false/*backslash_quotes*/, tbl_matrix)) {
+        // older versions exported a quote as `\"` instead of `""`
+        CtStringTable tbl_backslash;
+        if (parse_csv(input, true/*backslash_quotes*/, tbl_backslash)) return tbl_backslash;
+    }
     return tbl_matrix;
 }
 
@@ -107,7 +126,7 @@ std::string CtCSV::table_to_csv(const CtStringTable& table)
     for (const auto& row : table) {
         const size_t numCols = row.size();
         for (size_t i = 0u; i < numCols; ++i) {
-            ret_str += fmt::format("\"{}\"", str::replace(row.at(i), std::string{"\""}, std::string{"\\\""}));
+            ret_str += fmt::format("\"{}\"", str::replace(row.at(i), std::string{"\""}, std::string{"\"\""}));
 
             if (i < (numCols - 1u)) ret_str += ",";
         }
