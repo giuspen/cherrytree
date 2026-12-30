@@ -131,6 +131,15 @@ if(USE_VTE)
   )
 endif()
 
+if(CMAKE_VERSION VERSION_GREATER_EQUAL 3.16)
+  target_precompile_headers(cherrytree_shared PRIVATE
+    <gtkmm.h>
+    <gtksourceview/gtksource.h>
+    <libxml++/libxml++.h>
+    "${CMAKE_CURRENT_SOURCE_DIR}/ct_logging.h"
+  )
+endif()
+
 add_executable(cherrytree ct_main.cc icons.gresource.cc ${CHERRY_EXE_RC})
 target_link_libraries(cherrytree cherrytree_shared)
 

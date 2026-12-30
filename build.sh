@@ -166,6 +166,31 @@ else
   EXTRA_CMAKE_FLAGS="${EXTRA_CMAKE_FLAGS} -DWITH_LIBXMLPP5='OFF'"
 fi
 
+if command -v ccache >/dev/null 2>&1
+then
+  echo "Detected ccache: enabling compiler caching."
+  EXTRA_CMAKE_FLAGS="${EXTRA_CMAKE_FLAGS} -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache"
+  if [ -z "${CCACHE_SLOPPINESS}" ]
+  then
+    export CCACHE_SLOPPINESS="pch_defines,time_macros"
+  fi
+else
+  echo "ccache not found: compiler caching disabled (installing ccache can speed up rebuilds)."
+  if command -v apt >/dev/null 2>&1 && { [ "${DISTRIB_ID}" == "Ubuntu" ] || [ "${DISTRIB_ID}" == "Debian" ] || [ "${DISTRIB_ID}" == "LinuxMint" ]; }
+  then
+    echo "  Suggested install command: sudo apt install ccache"
+  elif command -v dnf >/dev/null 2>&1 && [ "${DISTRIB_ID}" == "Fedora" ]
+  then
+    echo "  Suggested install command: sudo dnf install ccache"
+  elif [ -n "${MINGW_PACKAGE_PREFIX}" ] && command -v pacman >/dev/null 2>&1
+  then
+    echo "  Suggested install command: pacman -S ${MINGW_PACKAGE_PREFIX}-ccache"
+  elif [[ "$OSTYPE" == "darwin"* ]] && command -v brew >/dev/null 2>&1
+  then
+    echo "  Suggested install command: brew install ccache"
+  fi
+fi
+
 f_map_pkg_for_distro () {
   local mod="$1"
   if command -v apt >/dev/null 2>&1 && { [ "${DISTRIB_ID}" == "Ubuntu" ] || [ "${DISTRIB_ID}" == "Debian" ] || [ "${DISTRIB_ID}" == "LinuxMint" ]; }
