@@ -5,6 +5,7 @@ Source: https://www.giuspen.net/cherrytree/
 Files: *
 Copyright: 2009-2025 Giuseppe Penone <giuspen@gmail.com>
                      Evgenii Gurianov <https://github.com/txe>
+           2026 Martin Tosas <https://github.com/martinakos>
 License: GPL-3.0+
 
 Files: src/7za/*

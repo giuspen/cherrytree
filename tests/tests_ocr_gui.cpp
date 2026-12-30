@@ -4,8 +4,7 @@
  * Tests of the application while it reads the text in images: the reading is background
  * work and must leave the user interface as fluid as without it, on every system.
  *
- * Copyright 2009-2026
- * Giuseppe Penone <giuspen@gmail.com>
+ * Copyright 2026 Martin Tosas <https://github.com/martinakos>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by

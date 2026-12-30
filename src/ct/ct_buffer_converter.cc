@@ -4,9 +4,10 @@
  * Buffer <-> Content conversion functions
  * Handles the circular dependency between CtNodeContent and CtMainWin
  *
- * Copyright 2009-2025
- * Giuseppe Penone <giuspen@gmail.com>
- * Evgenii Gurianov <https://github.com/txe>
+ * Copyright 2009-2025 Giuseppe Penone <giuspen@gmail.com>
+ * Copyright 2009-2025 Evgenii Gurianov <https://github.com/txe>
+ * Copyright 2026 Martin Tosas <https://github.com/martinakos>
+ * Changed for CherryTree DocModel in 2026
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
