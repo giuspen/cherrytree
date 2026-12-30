@@ -5,7 +5,7 @@
 ; In the list of installed programs. The installer of the original CherryTree uninstalls the
 ; programs whose name there starts with "CherryTree", so this one starts with another word.
 #define MyAppUninstallName "DocModel (CherryTree fork)"
-#define MyAppPublisher "martinakos"
+#define MyAppPublisher "Martin Tosas"
 #define MyAppURL "https://github.com/martinakos/cherrytree-docmodel"
 #define MyAppExeName "cherrytree-docmodel.exe"
 #define MyAppVersion GetFileVersion('..\build\cherrytree-docmodel.exe')
