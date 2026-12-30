@@ -28,10 +28,12 @@
 #include "ct_storage_control.h"
 #include "ct_timeline_panel.h"
 #include "ct_misc_utils.h"
+#include "ct_drawing.h"
 
 #include <functional>
 #include <optional>
 #include <ctime>
+#include <glibmm/checksum.h>
 #include <glibmm/main.h>
 
 namespace CtProtectedAreaSerial {
@@ -154,7 +156,8 @@ bool subtree_from_xml(CtMainWin* pCtMainWin, const std::string& xmlText, CtTreeI
         }
         rootIter.set_node_text_buffer(pRootBuffer, rootSyntax);
         if (not rootWidgets.empty()) {
-            ctTreeStore.addAnchoredWidgets(rootIter, rootWidgets, &pCtMainWin->get_text_view().mm());
+            // the text view gets them with the page: it still shows another buffer now
+            ctTreeStore.addAnchoredWidgets(rootIter, rootWidgets, nullptr/*pTextView*/);
         }
         auto* pBridge = pCtMainWin->get_command_bridge();
         if (pBridge and pBridge->isActive()) {
@@ -222,6 +225,15 @@ bool subtree_from_xml(CtMainWin* pCtMainWin, const std::string& xmlText, CtTreeI
 
 // ── CtProtectedAreas ───────────────────────────────────────────────────────
 
+static std::string _checksum(const std::string& text)
+{
+    #if GTKMM_MAJOR_VERSION >= 4
+    return Glib::Checksum::compute_checksum(Glib::Checksum::Type::SHA256, text);
+    #else
+    return Glib::Checksum::compute_checksum(Glib::Checksum::CHECKSUM_SHA256, text);
+    #endif
+}
+
 void CtProtectedAreas::load_records(std::vector<CtProtectedAreaRecord> records,
                                     const std::vector<gint64>& staleAreaIds)
 {
@@ -260,6 +272,7 @@ void CtProtectedAreas::clear()
     }
     _derivedKeys.clear();
     _records.clear();
+    _sealedChecksums.clear();
 }
 
 std::vector<gint64> CtProtectedAreas::area_ids() const
@@ -491,6 +504,7 @@ bool CtProtectedAreas::protect(CtTreeIter rootIter, const std::string& password,
 
     _records[rootNodeId] = std::move(record);
     _derivedKeys[rootNodeId] = std::move(derivedKey);
+    _sealedChecksums[rootNodeId] = _checksum(payloadXml);
     _pCtMainWin->get_tree_store().update_node_aux_icon(rootIter);
 
     // the descendants keep living in the tree while the area is unlocked, but
@@ -509,8 +523,9 @@ bool CtProtectedAreas::protect(CtTreeIter rootIter, const std::string& password,
     return true;
 }
 
-bool CtProtectedAreas::_reseal_from_tree(const gint64 nodeId, Glib::ustring& rError)
+bool CtProtectedAreas::_reseal_from_tree(const gint64 nodeId, bool& rChanged, Glib::ustring& rError)
 {
+    rChanged = false;
     auto itRecord = _records.find(nodeId);
     auto itKey = _derivedKeys.find(nodeId);
     if (_records.end() == itRecord or _derivedKeys.end() == itKey) {
@@ -522,6 +537,10 @@ bool CtProtectedAreas::_reseal_from_tree(const gint64 nodeId, Glib::ustring& rEr
 
     const std::string payloadXml = CtProtectedAreaSerial::subtree_to_xml(_pCtMainWin, rootIter);
     if (payloadXml.empty()) { rError = _("Failed to read the content of the area."); return false; }
+    const std::string checksum = _checksum(payloadXml);
+    const auto itChecksum = _sealedChecksums.find(nodeId);
+    if (_sealedChecksums.end() != itChecksum and checksum == itChecksum->second) return true;
+    rChanged = true;
     // seal_with_key keeps the salt, so the derived key stays valid and the
     // expensive derivation is not repeated; only the iv is fresh
     if (not CtCrypto::seal_with_key(payloadXml, itKey->second, itRecord->second.envelope)) {
@@ -529,6 +548,7 @@ bool CtProtectedAreas::_reseal_from_tree(const gint64 nodeId, Glib::ustring& rEr
         return false;
     }
     itRecord->second.tsLastSave = std::time(nullptr);
+    _sealedChecksums[nodeId] = checksum;
     return true;
 }
 
@@ -543,7 +563,9 @@ bool CtProtectedAreas::lock(const gint64 nodeId, Glib::ustring& rError)
     // Typing in progress ends here, while its node is still in the tree
     if (auto* pBridge = _pCtMainWin->get_command_bridge()) pBridge->endTextEditSession();
 
-    if (not _reseal_from_tree(nodeId, rError)) return false;
+    const bool wasSaveNeeded = _pCtMainWin->get_file_save_needed();
+    bool isChanged{false};
+    if (not _reseal_from_tree(nodeId, isChanged, rError)) return false;
 
     // Undo must not be able to resurrect the plaintext of nodes that are about
     // to leave the tree, so every entry touching them goes off both stacks.
@@ -580,7 +602,9 @@ bool CtProtectedAreas::lock(const gint64 nodeId, Glib::ustring& rError)
             if (pNodeModel) {
                 pNodeModel->setContent(CtNodeContent{});
                 pNodeModel->getDrawingCanvasesMut().clear();
-                pDocModel->notifyNodeDrawingChanged(nodeId);
+                // without the notification of the model, which says that the document has changed
+                rootIter.set_drawing_canvases({});
+                if (auto* pOverlay = _pCtMainWin->get_drawing_overlay()) pOverlay->refresh();
             }
         }
     }
@@ -603,7 +627,10 @@ bool CtProtectedAreas::lock(const gint64 nodeId, Glib::ustring& rError)
         _pCtMainWin->get_tree_store().text_view_apply_textbuffer(currIterAfter, &_pCtMainWin->get_text_view());
     }
 
-    _pCtMainWin->update_window_save_needed(CtSaveNeededUpdType::npro, false/*new_machine_state*/, &rootIter);
+    // an area that was only read is already in the file as it is
+    if (isChanged or wasSaveNeeded) {
+        _pCtMainWin->update_window_save_needed(CtSaveNeededUpdType::npro, false/*new_machine_state*/, &rootIter);
+    }
     return true;
 }
 
@@ -661,7 +688,16 @@ bool CtProtectedAreas::unlock(const gint64 nodeId, const std::string& password, 
         }
     }
     _derivedKeys[nodeId] = std::move(derivedKey);
+    // without a checksum the area counts as changed
+    _sealedChecksums.erase(nodeId);
+    const std::string unlockedXml = CtProtectedAreaSerial::subtree_to_xml(_pCtMainWin, rootIter);
+    if (not unlockedXml.empty()) _sealedChecksums[nodeId] = _checksum(unlockedXml);
     _pCtMainWin->get_tree_store().update_node_aux_icon(rootIter);
+    // the text view still has the empty page of the locked area
+    CtTreeIter currIter = _pCtMainWin->curr_tree_iter();
+    if (currIter and currIter.get_node_id() == nodeId) {
+        _pCtMainWin->get_tree_store().text_view_apply_textbuffer(currIter, &_pCtMainWin->get_text_view());
+    }
     // now that its nodes are in the tree, every entry an earlier version wrote on them
     // can be recognised
     if (auto* pPanel = _pCtMainWin->get_timeline_panel()) pPanel->hide_protected_content();
@@ -709,12 +745,16 @@ std::vector<CtProtectedAreaRecord> CtProtectedAreas::records_for_save()
 {
     std::vector<CtProtectedAreaRecord> records;
     records.reserve(_records.size());
-    Glib::ustring error;
+    CtTreeStore& ctTreeStore = _pCtMainWin->get_tree_store();
     for (auto& recordPair : _records) {
+        // deleted: its record stays here only for the undo
+        if (not ctTreeStore.get_node_from_node_id(recordPair.first)) continue;
         // an unlocked area is re-sealed from what is currently in the tree; a
         // locked one already holds the bytes that must be written
-        if (is_unlocked(recordPair.first) and not _reseal_from_tree(recordPair.first, error)) {
-            spdlog::error("!! {} node {}: {}", __FUNCTION__, recordPair.first, error.raw());
+        bool isChanged{false};
+        Glib::ustring error;
+        if (is_unlocked(recordPair.first) and not _reseal_from_tree(recordPair.first, isChanged, error)) {
+            throw std::runtime_error(error.raw());
         }
         records.push_back(recordPair.second);
     }
@@ -777,6 +817,7 @@ bool CtProtectedAreas::change_password(const gint64 nodeId, const std::string& n
     auto itKey = _derivedKeys.find(nodeId);
     if (_derivedKeys.end() != itKey) CtCrypto::wipe(itKey->second);
     _derivedKeys[nodeId] = std::move(derivedKey);
+    _sealedChecksums[nodeId] = _checksum(payloadXml);
     _records[nodeId].envelope = std::move(envelope);
     _records[nodeId].tsLastSave = std::time(nullptr);
     return true;

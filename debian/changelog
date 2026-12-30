@@ -61,6 +61,13 @@ cherrytree-docmodel (1.7.4+docmodel24-1) plucky; urgency=low
     - removing the protection or changing the password of an unlocked area
       accepted any text as the current password
     - the icon of an area stayed as unlocked after locking it
+    - locking an area that was only read marked the document as changed
+    - an area that could not be encrypted was saved with its old content, and
+      without a message. The save stops now with an error, and the file stays
+      as it was
+    - unlocking the area of the open page left the page empty until another
+      page was opened
+  * Short texts with accents pasted as HTML could get wrong letters
   * Text formats in a cell of a plain table or in a CodeBox were applied to
     the text of the node next to them; now a message says that a Rich Table
     is needed

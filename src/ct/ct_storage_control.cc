@@ -299,6 +299,22 @@ static bool _move_dir_with_fallback(const fs::path& dir_from, const fs::path& di
         }
     }
 
+    // a password protected area that cannot be encrypted stops the save: find it out
+    // before the file that is replaced is deleted
+    if (CtDocType::SQLite == doc_type and
+        (CtExporting::NONESAVEAS == export_type or CtExporting::ALL_TREE == export_type) and
+        fs::exists(file_path))
+    {
+        try {
+            (void)pCtMainWin->get_protected_areas().records_for_save();
+        }
+        catch (std::exception& e) {
+            spdlog::error(e.what());
+            error = e.what();
+            return nullptr;
+        }
+    }
+
     try {
         if (fs::get_doc_encrypt_from_file_ext(file_path) == CtDocEncrypt::True) {
             extracted_file_path = pCtMainWin->get_ct_tmp()->getHiddenFilePath(file_path);

@@ -32,6 +32,9 @@
 #include "ct_timeline_storage.h"
 #include "ct_menu.h"
 #include "ct_const.h"
+#include "ct_actions.h"
+#include "ct_codebox.h"
+#include "ct_table.h"
 #include "tests_common.h"
 
 #include "gtest/gtest.h"
@@ -1286,7 +1289,7 @@ void LockedRootCanvasApp::on_activate()
     EXPECT_TRUE(pNodeModel->getDrawingCanvases().empty()) << "locked: the model must not keep the drawings";
     EXPECT_TRUE(pNodeModel->getContent().isEmpty()) << "locked: the model must not keep the text";
     EXPECT_TRUE(ctTreeStore.get_node_from_node_id(rootNodeId).get_drawing_canvases().empty());
-    ASSERT_TRUE(pWin->file_save(false/*need_vacuum*/));
+    ASSERT_TRUE(pWin->file_save(true/*need_vacuum*/)); // the lock of an area without changes needs no save
     EXPECT_EQ(0, f_countCanvasRows(rootNodeId));
 
     ASSERT_TRUE(areas.unlock(rootNodeId, "swordfish", error)) << error.raw();
@@ -1606,4 +1609,287 @@ TEST(ProtectedAreaLock, IconFollowsLockAndUnlock)
 {
     LockIconApp app;
     app.run(0, nullptr);
+}
+
+// ── what a lock and a save do to the document ──────────────────────────────
+
+// Opens a copy of the test document, saved with the area "b" in it, and runs the steps
+class ProtectedAreaSaves : public ::testing::Test
+{
+protected:
+    class App : public CtApp
+    {
+    public:
+        App(ProtectedAreaSaves& rTest, std::function<void()> steps)
+         : CtApp{"_test_area_saves", Gio::APPLICATION_NON_UNIQUE}
+         , _rTest{rTest}
+         , _steps{std::move(steps)}
+        { _no_gui = true; }
+    private:
+        void on_activate() override
+        {
+            _on_startup();
+            auto quitGuard = scope_guard([this](void*) { quit(); });
+            _rTest.f_newWindow = [this]() { return _create_window(true/*start_hidden*/); };
+            _rTest.pWin = _create_window(true/*start_hidden*/);
+            _rTest.prepare();
+            if (not ::testing::Test::HasFatalFailure()) _steps();
+            _rTest.pWin->force_exit() = true;
+            remove_window(*_rTest.pWin);
+        }
+        ProtectedAreaSaves& _rTest;
+        std::function<void()> _steps;
+    };
+
+    void run(std::function<void()> steps)
+    {
+        App app{*this, std::move(steps)};
+        app.run(0, nullptr);
+    }
+
+    void prepare()
+    {
+        pWin->show_all();
+        ASSERT_TRUE(pWin->file_open(UT::testCtbDocPath, ""/*node*/, ""/*anchor*/));
+        tmpDoc = pWin->get_ct_tmp()->getHiddenDirPath("UT_AREA_SAVES") / "saves.ctb";
+        pWin->file_save_as(tmpDoc.string(), CtDocType::SQLite, ""/*password*/);
+
+        // one object of each kind that is changed inside the page, next to the image of "b"
+        const std::vector<std::vector<Glib::ustring>> matrix{{"head", "two"}, {"caf\xC3\xA9", "four"}};
+        CtTableMatrix lightMatrix;
+        std::vector<std::vector<CtCellContent>> richCells;
+        for (const auto& row : matrix) {
+            lightMatrix.emplace_back();
+            richCells.emplace_back();
+            for (const Glib::ustring& text : row) {
+                lightMatrix.back().push_back(new Glib::ustring{text});
+                CtCellContent cell;
+                cell.textSpans.push_back(CtTextSpan{text.raw()});
+                richCells.back().push_back(cell);
+            }
+        }
+        CtTreeIter childIter = node("c");
+        auto rBuffer = childIter.get_node_text_buffer();
+        std::list<CtAnchoredWidget*> widgets{
+            new CtTableRich{pWin, richCells, 200, 0, "", CtTableColWidths{}},
+            new CtTableLight{pWin, lightMatrix, 200, 1, "", CtTableColWidths{}},
+            new CtCodebox{pWin, "int a;", "cpp", 300, 100, 2, "", true, true, false}};
+        for (CtAnchoredWidget* pWidget : widgets) pWidget->insertInTextBuffer(rBuffer);
+        pWin->get_tree_store().addAnchoredWidgets(childIter, widgets, nullptr/*not on the screen*/);
+        pWin->update_window_save_needed(CtSaveNeededUpdType::nbuf, false/*new_machine_state*/, &childIter);
+
+        rootId = node("b").get_node_id();
+        CtDrawingCanvas canvas;
+        canvas.x = 5.3; canvas.width = 70.0; canvas.height = 80.1;
+        CtDrawingStroke stroke;
+        stroke.points = {{1.1, 2.0}, {3.0, 4.7}};
+        canvas.strokes.push_back(std::move(stroke));
+        pWin->get_command_bridge()->getDocumentModel()->getNodeById(rootId)->getDrawingCanvasesMut().push_back(std::move(canvas));
+
+        pWin->get_tree_view().set_cursor_safe(node("b"));
+        ASSERT_TRUE(pWin->get_protected_areas().protect(node("b"), "swordfish", error)) << error.raw();
+        ASSERT_TRUE(pWin->file_save(false/*need_vacuum*/));
+        pump();
+        ASSERT_FALSE(needs_save());
+    }
+
+    CtTreeIter node(const Glib::ustring& name) { return pWin->get_tree_store().get_node_from_node_name(name); }
+    void pump() { while (gtk_events_pending()) gtk_main_iteration_do(false); }
+    bool needs_save() { return pWin->get_file_save_needed() or str::startswith(pWin->get_title(), "*"); }
+    void type(const Glib::ustring& name, const Glib::ustring& text)
+    {
+        pWin->get_tree_view().set_cursor_safe(node(name));
+        pWin->curr_buffer()->insert_at_cursor(text);
+        pWin->get_command_bridge()->endTextEditSession();
+    }
+    // all the rows of all the tables; the bytes of the file change also when a save only tests the connection
+    std::string rows_in_file()
+    {
+        sqlite3* pDb{nullptr};
+        if (SQLITE_OK != sqlite3_open_v2(tmpDoc.c_str(), &pDb, SQLITE_OPEN_READONLY, nullptr)) return "";
+        auto f_rows = [pDb](const std::string& sql) {
+            std::vector<std::string> rows;
+            sqlite3_stmt* pStmt{nullptr};
+            if (SQLITE_OK != sqlite3_prepare_v2(pDb, sql.c_str(), -1, &pStmt, nullptr)) return rows;
+            while (SQLITE_ROW == sqlite3_step(pStmt)) {
+                std::string row;
+                for (int col = 0; col < sqlite3_column_count(pStmt); ++col) {
+                    const void* pBlob = sqlite3_column_blob(pStmt, col);
+                    if (pBlob) row.append(static_cast<const char*>(pBlob), sqlite3_column_bytes(pStmt, col));
+                    if (col + 1 < sqlite3_column_count(pStmt)) row += '|';
+                }
+                rows.push_back(row);
+            }
+            sqlite3_finalize(pStmt);
+            return rows;
+        };
+        std::string all;
+        for (const std::string& table : f_rows("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name")) {
+            all += "\n== " + table;
+            for (const std::string& row : f_rows("SELECT * FROM " + table)) all += "\n" + row;
+        }
+        sqlite3_close(pDb);
+        return all;
+    }
+    int num_areas_in_file()
+    {
+        sqlite3* pDb{nullptr};
+        int count{-1};
+        sqlite3_stmt* pStmt{nullptr};
+        if (SQLITE_OK == sqlite3_open_v2(tmpDoc.c_str(), &pDb, SQLITE_OPEN_READONLY, nullptr) and
+            SQLITE_OK == sqlite3_prepare_v2(pDb, "SELECT COUNT(*) FROM protected_area", -1, &pStmt, nullptr) and
+            SQLITE_ROW == sqlite3_step(pStmt)) count = sqlite3_column_int(pStmt, 0);
+        sqlite3_finalize(pStmt);
+        sqlite3_close(pDb);
+        return count;
+    }
+
+    CtMainWin* pWin{nullptr};
+    std::function<CtMainWin*()> f_newWindow;
+    fs::path tmpDoc;
+    gint64 rootId{0};
+    Glib::ustring error;
+};
+
+// Reading an area changes nothing in the document
+TEST_F(ProtectedAreaSaves, LockWithoutChangesNeedsNoSave)
+{
+    run([this]() {
+        CtProtectedAreas& areas = pWin->get_protected_areas();
+        for (const char* const name : {"b", "c", "html", "d"}) { // the page that is shown when it is locked
+            SCOPED_TRACE(name);
+            pWin->get_tree_view().set_cursor_safe(node(name));
+            pump();
+            ASSERT_TRUE(areas.lock(rootId, error)) << error.raw();
+            pump();
+            EXPECT_FALSE(needs_save());
+            EXPECT_TRUE(pWin->get_tree_store().get_node_from_node_id(rootId).get_node_text_buffer()->get_text().empty());
+            ASSERT_TRUE(areas.unlock(rootId, "swordfish", error)) << error.raw();
+            pump();
+            EXPECT_FALSE(needs_save());
+        }
+    });
+}
+
+// With the page of the area on the screen, as when its password is changed while it is locked
+TEST_F(ProtectedAreaSaves, UnlockShowsThePageOnTheScreen)
+{
+    run([this]() {
+        CtProtectedAreas& areas = pWin->get_protected_areas();
+        const Glib::ustring text = pWin->curr_buffer()->get_text();
+        ASSERT_FALSE(text.empty());
+        for (int i = 0; i < 2; ++i) {
+            ASSERT_TRUE(areas.lock(rootId, error)) << error.raw();
+            pump();
+            EXPECT_TRUE(pWin->get_text_view().get_buffer()->get_text().empty());
+            ASSERT_TRUE(areas.unlock(rootId, "swordfish", error)) << error.raw();
+            pump();
+            EXPECT_EQ(text, pWin->get_text_view().get_buffer()->get_text());
+            pWin->get_tree_view().set_cursor_safe(node("d"));
+            pump();
+            pWin->get_tree_view().set_cursor_safe(node("b"));
+            pump();
+        }
+    });
+}
+
+// each change inside an area is still there after a lock, a save and opening the document again
+TEST_F(ProtectedAreaSaves, ChangesAreSavedAfterTheLock)
+{
+    run([this]() {
+        CtProtectedAreas& areas = pWin->get_protected_areas();
+        type("html", "typed inside");
+        const gint64 childId = node("html").get_node_id();
+        ASSERT_TRUE(areas.lock(rootId, error)) << error.raw();
+        EXPECT_TRUE(needs_save());
+        ASSERT_TRUE(pWin->file_save(false/*need_vacuum*/));
+        EXPECT_FALSE(needs_save());
+
+        // a change that nothing else marks as one is noticed too
+        ASSERT_TRUE(areas.unlock(rootId, "swordfish", error)) << error.raw();
+        ASSERT_TRUE(pWin->get_tree_store().bookmarks_add(childId));
+        pWin->get_tree_view().set_cursor_safe(node("d"));
+        ASSERT_TRUE(areas.lock(rootId, error)) << error.raw();
+        EXPECT_TRUE(needs_save());
+        ASSERT_TRUE(pWin->file_save(false/*need_vacuum*/));
+
+        CtMainWin* pWin2 = f_newWindow();
+        pWin2->show_all();
+        ASSERT_TRUE(pWin2->file_open(tmpDoc, ""/*node*/, ""/*anchor*/));
+        ASSERT_TRUE(pWin2->get_protected_areas().unlock(rootId, "swordfish", error)) << error.raw();
+        CtTreeStore& ctTreeStore = pWin2->get_tree_store();
+        EXPECT_NE(std::string::npos, ctTreeStore.get_node_from_node_id(childId).get_node_text_buffer()->get_text().raw().find("typed inside"));
+        EXPECT_TRUE(ctTreeStore.is_node_bookmarked(childId));
+        EXPECT_EQ(3u, ctTreeStore.get_node_from_node_name("c").get_anchored_widgets_fast().size());
+        pWin2->force_exit() = true;
+        pWin2->get_application()->remove_window(*pWin2);
+    });
+}
+
+// The save stops with an error, and no file changes
+TEST_F(ProtectedAreaSaves, AreaThatCannotBeEncryptedStopsTheSave)
+{
+    run([this]() {
+        const fs::path otherDoc = tmpDoc.parent_path() / "other.ctb";
+        std::ofstream{otherDoc.string(), std::ios::binary} << "another document";
+
+        // the page of a node of the area that cannot be read
+        Gtk::TreeModel::iterator childIter = node("html");
+        const auto& columns = pWin->get_tree_store().get_columns();
+        const Glib::RefPtr<Gtk::TextBuffer> rBuffer = childIter->get_value(columns.rColTextBuffer);
+        type("d", "typed outside");
+        childIter->set_value(columns.rColTextBuffer, Glib::RefPtr<Gtk::TextBuffer>{});
+
+        for (const bool backupCopy : {true, false}) {
+            SCOPED_TRACE(backupCopy);
+            pWin->get_ct_config()->backupCopy = backupCopy;
+            const std::string before = rows_in_file();
+            ASSERT_NE(std::string::npos, before.find("== protected_area\n"));
+            EXPECT_FALSE(pWin->file_save(false/*need_vacuum*/));
+            EXPECT_TRUE(needs_save());
+            EXPECT_TRUE(before == rows_in_file()) << "the file was changed by a save that stopped";
+            pWin->file_autosave_due();
+            EXPECT_TRUE(needs_save());
+            EXPECT_TRUE(before == rows_in_file()) << "the file was changed by an autosave that stopped";
+        }
+        for (const CtExporting exporting : {CtExporting::NONESAVEAS, CtExporting::ALL_TREE}) {
+            error.clear();
+            std::unique_ptr<CtStorageControl> pCopy{CtStorageControl::save_as(pWin, otherDoc, CtDocType::SQLite, "", error, exporting)};
+            EXPECT_FALSE(pCopy);
+            EXPECT_FALSE(error.empty());
+            EXPECT_EQ("another document", read_whole_file(otherDoc));
+            const fs::path newDoc = tmpDoc.parent_path() / "new.ctb";
+            pCopy.reset(CtStorageControl::save_as(pWin, newDoc, CtDocType::SQLite, "", error, exporting));
+            EXPECT_FALSE(pCopy);
+            EXPECT_FALSE(fs::exists(newDoc));
+        }
+
+        // everything is written once the page can be read again
+        childIter->set_value(columns.rColTextBuffer, rBuffer);
+        ASSERT_TRUE(pWin->file_save(false/*need_vacuum*/));
+        EXPECT_FALSE(needs_save());
+        EXPECT_NE(std::string::npos, rows_in_file().find("typed outside"));
+    });
+}
+
+TEST_F(ProtectedAreaSaves, DeletedAreaDoesNotStopTheSave)
+{
+    run([this]() {
+        ASSERT_EQ(1, num_areas_in_file());
+        auto* pBridge = pWin->get_command_bridge();
+        pBridge->pushNodeCommand(pWin->get_ct_actions()->node_delete_build_command(node("b")));
+        ASSERT_FALSE(node("b"));
+        pWin->update_window_save_needed(CtSaveNeededUpdType::book);
+        ASSERT_TRUE(pWin->file_save(false/*need_vacuum*/));
+        EXPECT_EQ(0, num_areas_in_file());
+
+        pWin->get_ct_actions()->requested_step_back();
+        ASSERT_TRUE(node("b"));
+        pWin->update_window_save_needed(CtSaveNeededUpdType::book);
+        ASSERT_TRUE(pWin->file_save(false/*need_vacuum*/));
+        EXPECT_EQ(1, num_areas_in_file());
+        ASSERT_TRUE(pWin->get_protected_areas().lock(rootId, error)) << error.raw();
+        ASSERT_TRUE(pWin->get_protected_areas().unlock(rootId, "swordfish", error)) << error.raw();
+        EXPECT_TRUE(node("html"));
+    });
 }

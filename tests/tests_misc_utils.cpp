@@ -147,6 +147,20 @@ TEST(MiscUtilsGroup, get_encoding)
     ASSERT_STREQ("UTF-16LE", _get_file_encoding(UT::testBomUtf16LEPath).c_str());
 }
 
+// uchardet takes the short ones for WINDOWS-1250 or ISO-8859-13
+TEST(MiscUtilsGroup, Utf8TextStaysAsItIs)
+{
+    for (const char* const text : {"caf\xC3\xA9", "<b>caf\xC3\xA9</b>", "<p>ma\xC3\xB1" "ana</p>", "\xF0\x9F\x98\x80", "plain", ""}) {
+        std::string converted{text};
+        CtStrUtil::convert_if_not_utf8(converted, false/*sanitise*/);
+        EXPECT_EQ(text, converted);
+    }
+    // another encoding is still converted
+    std::string latin{"Le caf\xE9 est tr\xE8s bon, d\xE9j\xE0 pr\xEAt \xE0 \xEAtre servi \xE0 la fen\xEAtre du ch\xE2teau"};
+    CtStrUtil::convert_if_not_utf8(latin, false/*sanitise*/);
+    EXPECT_EQ("Le caf\xC3\xA9 est tr\xC3\xA8s bon, d\xC3\xA9j\xC3\xA0 pr\xC3\xAAt \xC3\xA0 \xC3\xAAtre servi \xC3\xA0 la fen\xC3\xAAtre du ch\xC3\xA2teau", latin);
+}
+
 TEST(MiscUtilsGroup, convert_if_not_utf8)
 {
     auto _get_file_converted = [](const std::string& inFilepath)->std::string{

@@ -378,6 +378,15 @@ bool CtStorageSqlite::save_treestore(const fs::path& file_path,
                                      const int end_offset/*= -1*/)
 {
     try {
+        // the encrypted areas: an unlocked one is re-sealed from the tree, a locked one
+        // already holds its bytes. Before anything is written, because it stops the save
+        // when an area cannot be encrypted
+        const bool withProtectedAreas = CtExporting::NONESAVE == export_type or
+                                        CtExporting::NONESAVEAS == export_type or
+                                        CtExporting::ALL_TREE == export_type;
+        std::vector<CtProtectedAreaRecord> areaRecords;
+        if (withProtectedAreas) areaRecords = _pCtMainWin->get_protected_areas().records_for_save();
+
         // it's the first time (or an export), a new file will be created
         if (_pDb == nullptr) {
             _open_db(file_path);
@@ -484,16 +493,12 @@ bool CtStorageSqlite::save_treestore(const fs::path& file_path,
                 _remove_db_node_with_children(node_id);
             }
         }
-        // the encrypted areas, written whole on every save: an unlocked one is
-        // re-sealed from the tree, a locked one already holds its bytes
-        if ( CtExporting::NONESAVE == export_type or
-             CtExporting::NONESAVEAS == export_type or
-             CtExporting::ALL_TREE == export_type )
-        {
+        // the encrypted areas, written whole on every save
+        if (withProtectedAreas) {
             for (const gint64 removedNodeId : _pCtMainWin->get_protected_areas().take_area_ids_to_remove()) {
                 remove_protected_area(removedNodeId);
             }
-            for (const CtProtectedAreaRecord& record : _pCtMainWin->get_protected_areas().records_for_save()) {
+            for (const CtProtectedAreaRecord& record : areaRecords) {
                 write_protected_area(record);
             }
         }

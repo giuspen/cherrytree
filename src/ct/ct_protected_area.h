@@ -126,7 +126,8 @@ public:
     bool lock(const gint64 nodeId, Glib::ustring& rError);
     void lock_all();
 
-    // storage integration: re-seals the areas that are unlocked
+    // storage integration: re-seals the areas that are unlocked. Throws when that fails,
+    // because the bytes it holds are then older than what is in the tree
     std::vector<CtProtectedAreaRecord> records_for_save();
     // Areas whose blob must be deleted from the document, because the protection
     // was removed or the record turned out to be stale. Cleared once consumed.
@@ -151,7 +152,8 @@ private:
     // drops the descendants from the model, which makes the observer tear down
     // the GTK rows, the nav history, the bookmarks and the pending db state
     void _drop_descendants(CtTreeIter rootIter);
-    bool _reseal_from_tree(const gint64 nodeId, Glib::ustring& rError);
+    // rChanged is false when nothing changed since the area was sealed or unlocked: the bytes stay as they are
+    bool _reseal_from_tree(const gint64 nodeId, bool& rChanged, Glib::ustring& rError);
 
     inline static bool _hitLockedArea{false};
 
@@ -162,4 +164,7 @@ private:
     int _idleMinutes{0};
     std::map<gint64, CtProtectedAreaRecord> _records;
     std::map<gint64, std::string>           _derivedKeys; // unlocked areas only
+    // The checksum of the XML of an unlocked area when it was sealed or unlocked. It is made
+    // from the tree and not from the sealed XML, that can differ in the form of the same content
+    std::map<gint64, std::string>           _sealedChecksums;
 };

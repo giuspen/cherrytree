@@ -139,7 +139,10 @@ void CtActions::file_save_as()
             if (not CtDialogs::question_dialog(message, *_pCtMainWin)) {
                 return;
             }
-            (void)fs::remove_all(filepath);
+            // a file, or a folder when the document is one, is replaced by the save itself, after the checks that can stop it
+            if (Glib::file_test(filepath, Glib::FILE_TEST_IS_DIR) != (CtDocType::MultiFile == storageSelArgs.ctDocType)) {
+                (void)fs::remove_all(filepath);
+            }
         }
     }
     _pCtMainWin->file_save_as(filepath, storageSelArgs.ctDocType, storageSelArgs.password);

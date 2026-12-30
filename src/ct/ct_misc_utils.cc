@@ -26,6 +26,7 @@
 #include "ct_misc_utils.h"
 #include <pangomm.h>
 #include <iostream>
+#include <algorithm>
 #include <cstring>
 #include <cmath>
 #include "ct_const.h"
@@ -1358,6 +1359,14 @@ std::string CtStrUtil::get_internal_link_from_http_url(std::string link_url)
     else                                            return "webs http://" + link_url;
 }
 
+// UTF-8 text with characters outside of ASCII. Text in other encodings almost never has such
+// bytes in an order that is right for UTF-8. NUL, only in UTF-16 and UTF-32, is not valid here
+static bool _is_utf8_beyond_ascii(const char* const pData, const size_t dataLen)
+{
+    return std::any_of(pData, pData + dataLen, [](const char c) { return static_cast<unsigned char>(c) >= 0x80u; }) and
+           g_utf8_validate(pData, static_cast<gssize>(dataLen), nullptr);
+}
+
 std::string CtStrUtil::get_encoding(const char* const pData, const size_t dataLen)
 {
     std::string charset;
@@ -1374,6 +1383,7 @@ std::string CtStrUtil::get_encoding(const char* const pData, const size_t dataLe
     else if (g_str_has_prefix(pData,             "\x0E\xFE\xFF"))        { charset = "SCSU"; }
     else if (g_str_has_prefix(pData,             "\xFB\xEE\x28"))        { charset = "BOCU-1"; }
     else if (g_str_has_prefix(pData,             "\x84\x31\x95\x33"))    { charset = "GB-18030"; }
+    else if (_is_utf8_beyond_ascii(pData, dataLen))                      { charset = "UTF-8"; } // uchardet can take a short text for another one
     else {
         // no BOM, try with uchardet
         uchardet_t handle = uchardet_new();
