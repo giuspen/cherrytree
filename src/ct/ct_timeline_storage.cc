@@ -152,26 +152,26 @@ void CtTimelineStorage::_create_table()
     }
 }
 
-void CtTimelineStorage::writeEntries(const std::vector<CtTimelineEntry>& entries)
+bool CtTimelineStorage::writeEntries(const std::vector<CtTimelineEntry>& entries)
 {
-    if (!_pDb) return;
+    if (!_pDb) return false;
 
-    char* errMsg = nullptr;
-    sqlite3_exec(_pDb, "BEGIN TRANSACTION", nullptr, nullptr, &errMsg);
-    if (errMsg) { sqlite3_free(errMsg); errMsg = nullptr; }
-
-    sqlite3_exec(_pDb, TABLE_DELETE, nullptr, nullptr, &errMsg);
-    if (errMsg) { sqlite3_free(errMsg); errMsg = nullptr; }
+    auto f_exec = [this](const char* sql) {
+        if (sqlite3_exec(_pDb, sql, nullptr, nullptr, nullptr) == SQLITE_OK) return true;
+        spdlog::error("CtTimelineStorage: {} failed: {}", sql, sqlite3_errmsg(_pDb));
+        return false;
+    };
+    if (!f_exec("BEGIN IMMEDIATE")) return false;
+    bool written = f_exec(TABLE_DELETE);
 
     sqlite3_stmt* stmt = nullptr;
-    int rc = sqlite3_prepare_v2(_pDb, TABLE_INSERT, -1, &stmt, nullptr);
-    if (rc != SQLITE_OK) {
+    if (written && sqlite3_prepare_v2(_pDb, TABLE_INSERT, -1, &stmt, nullptr) != SQLITE_OK) {
         spdlog::error("CtTimelineStorage: prepare insert failed: {}", sqlite3_errmsg(_pDb));
-        sqlite3_exec(_pDb, "ROLLBACK", nullptr, nullptr, nullptr);
-        return;
+        written = false;
     }
 
     for (const auto& e : entries) {
+        if (!written) break;
         sqlite3_bind_int64(stmt, 1, e.nodeId);
         sqlite3_bind_int64(stmt, 2, e.timestamp);
         sqlite3_bind_int(stmt, 3, e.useDay);
@@ -192,18 +192,22 @@ void CtTimelineStorage::writeEntries(const std::vector<CtTimelineEntry>& entries
         sqlite3_bind_text(stmt, 13, e.nodePath.c_str(), -1, SQLITE_TRANSIENT);
         if (sqlite3_step(stmt) != SQLITE_DONE) {
             spdlog::error("CtTimelineStorage: insert step failed: {}", sqlite3_errmsg(_pDb));
+            written = false;
         }
         sqlite3_reset(stmt);
     }
     sqlite3_finalize(stmt);
 
-    sqlite3_exec(_pDb, "COMMIT", nullptr, nullptr, &errMsg);
-    if (errMsg) sqlite3_free(errMsg);
+    written = written && f_exec("COMMIT");
+    // the entries that were in the file stay
+    if (!written) sqlite3_exec(_pDb, "ROLLBACK", nullptr, nullptr, nullptr);
+    return written;
 }
 
-std::vector<CtTimelineEntry> CtTimelineStorage::readEntries()
+std::vector<CtTimelineEntry> CtTimelineStorage::readEntries(bool* pIsRead/*= nullptr*/)
 {
     std::vector<CtTimelineEntry> entries;
+    if (pIsRead) *pIsRead = false;
     if (!_pDb) return entries;
 
     sqlite3_stmt* stmt = nullptr;
@@ -213,7 +217,7 @@ std::vector<CtTimelineEntry> CtTimelineStorage::readEntries()
         return entries;
     }
 
-    while (sqlite3_step(stmt) == SQLITE_ROW) {
+    while ((rc = sqlite3_step(stmt)) == SQLITE_ROW) {
         CtTimelineEntry e;
         e.nodeId = sqlite3_column_int64(stmt, 0);
         e.timestamp = sqlite3_column_int64(stmt, 1);
@@ -237,6 +241,8 @@ std::vector<CtTimelineEntry> CtTimelineStorage::readEntries()
         entries.push_back(std::move(e));
     }
     sqlite3_finalize(stmt);
+    if (rc != SQLITE_DONE) spdlog::error("CtTimelineStorage: select failed: {}", sqlite3_errmsg(_pDb));
+    if (pIsRead) *pIsRead = rc == SQLITE_DONE;
     return entries;
 }
 

@@ -251,6 +251,20 @@ msgstr "Datotek za branje besedila s slik ni v %s"
 msgid "The files to read the text of images in %s do not work"
 msgstr "Datoteke za branje besedila s slik v %s ne delujejo"
 
+msgid "The content of these password protected areas will be left out of the import:"
+msgstr "Vsebina teh območij, zaščitenih z geslom, ne bo uvožena:"
+
+#, c-format
+msgid "The file '%s' could not be imported."
+msgstr "Datoteke '%s' ni bilo mogoče uvoziti."
+
+#, c-format
+msgid "The file as it was before is now in %s"
+msgstr "Datoteka, kakršna je bila prej, je zdaj v %s"
+
+msgid "The document was saved, but the file could not be made smaller."
+msgstr "Dokument je shranjen, vendar datoteke ni bilo mogoče zmanjšati."
+
 msgid "No Table is Selected."
 msgstr "Ni izbranega besedila."
 

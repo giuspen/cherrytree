@@ -251,6 +251,20 @@ msgstr "فایل‌های خواندن متن تصویرها در %s نیستن�
 msgid "The files to read the text of images in %s do not work"
 msgstr "فایل‌های خواندن متن تصویرها در %s کار نمی‌کنند"
 
+msgid "The content of these password protected areas will be left out of the import:"
+msgstr "محتوای این بخش‌های محافظت‌شده با رمز عبور وارد نمی‌شود:"
+
+#, c-format
+msgid "The file '%s' could not be imported."
+msgstr "وارد کردن فایل '%s' ممکن نشد."
+
+#, c-format
+msgid "The file as it was before is now in %s"
+msgstr "فایل به شکل قبلی اکنون در %s است"
+
+msgid "The document was saved, but the file could not be made smaller."
+msgstr "سند ذخیره شد، اما فایل کوچک‌تر نشد."
+
 msgid "No Table is Selected."
 msgstr "جدولی انتخاب نشده است."
 

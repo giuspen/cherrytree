@@ -54,6 +54,7 @@ public:
     void try_reopen() override;
 
     bool populate_treestore(const fs::path& file_path, Glib::ustring& error) override;
+    // When it fails, a file that was there stays as it was
     bool save_treestore(const fs::path& file_path,
                         const CtStorageSyncPending& syncPending,
                         Glib::ustring& error,
@@ -62,6 +63,9 @@ public:
                         const int start_offset = 0,
                         const int end_offset = -1) override;
     void vacuum() override;
+    // The names of the nodes of a file that are protected with a password
+    std::vector<Glib::ustring> read_protected_node_names(const fs::path& path);
+    // The content of the protected areas is not imported
     void import_nodes(const fs::path& path, const Gtk::TreeModel::iterator& parent_iter) override;
 
     Glib::RefPtr<Gtk::TextBuffer> get_delayed_text_buffer(const gint64 node_id,
@@ -72,7 +76,8 @@ public:
     std::optional<std::vector<gint64>> get_nodes_with_images_missing_ocr() const override;
 
 private:
-    void _open_db(const fs::path& path);
+    // Throws when the file is not there, unless it has to be created
+    void _open_db(const fs::path& path, const bool create = false);
     void _close_db();
     bool _check_database_integrity();
 

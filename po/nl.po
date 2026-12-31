@@ -254,6 +254,20 @@ msgstr "De bestanden om tekst in afbeeldingen te lezen staan niet in %s"
 msgid "The files to read the text of images in %s do not work"
 msgstr "De bestanden om tekst in afbeeldingen te lezen in %s werken niet"
 
+msgid "The content of these password protected areas will be left out of the import:"
+msgstr "De inhoud van deze met een wachtwoord beveiligde gebieden wordt niet geïmporteerd:"
+
+#, c-format
+msgid "The file '%s' could not be imported."
+msgstr "Het bestand '%s' kon niet worden geïmporteerd."
+
+#, c-format
+msgid "The file as it was before is now in %s"
+msgstr "Het bestand zoals het eerder was, staat nu in %s"
+
+msgid "The document was saved, but the file could not be made smaller."
+msgstr "Het document is opgeslagen, maar het bestand kon niet kleiner worden gemaakt."
+
 msgid "No Table is Selected."
 msgstr "Geen tabel geselecteerd."
 

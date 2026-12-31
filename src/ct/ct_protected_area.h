@@ -136,8 +136,10 @@ public:
     // because the bytes it holds are then older than what is in the tree
     std::vector<CtProtectedAreaRecord> records_for_save();
     // Areas whose blob must be deleted from the document, because the protection
-    // was removed or the record turned out to be stale. Cleared once consumed.
-    std::vector<gint64> take_area_ids_to_remove();
+    // was removed or the record turned out to be stale. They stay until note_saved
+    const std::set<gint64>& area_ids_to_remove() const { return _areaIdsToRemove; }
+    // the document has what records_for_save gave, and not the areas to remove
+    void note_saved() { _areaIdsToRemove.clear(); }
 
     // Set when a search or an export walks past a locked area, so the user can
     // be told that something was skipped. Mirrors CtTreeIter's exclusion flag.

@@ -222,6 +222,8 @@ public:
     void          update_node_aux_icon(const Gtk::TreeModel::iterator& treeIter);
 
     Gtk::TreeModel::iterator append_node(CtNodeData* pNodeData, const Gtk::TreeModel::iterator* pParentIter=nullptr);
+    // Takes out the last children of a node, after the ones to keep, that were added and are nowhere else yet
+    void erase_appended_nodes(const Gtk::TreeModel::iterator& parentIter, const size_t numKept);
     Gtk::TreeModel::iterator insert_node(CtNodeData* pNodeData, const Gtk::TreeModel::iterator& afterIter);
 
     void addAnchoredWidgets(CtTreeIter ctTreeIter, std::list<CtAnchoredWidget*> anchoredWidgetList, Gtk::TextView* pTextView);

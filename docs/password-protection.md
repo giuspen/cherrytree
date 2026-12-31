@@ -54,6 +54,8 @@ Use **Change Subtree Password** or **Remove Password Protection** in the same su
 
 An area cannot contain another protected area. If you move a node out of an area, you are asked to confirm, because the node is no longer encrypted.
 
+When you add the nodes of another CherryTree document with **File > Import**, the content of its protected areas is left out. You are warned first and can cancel.
+
 ## Protected areas in the timeline
 
 If the [timeline](undo-and-timeline.md#timeline) is on, it lists what you do in an area under the name of the protected node, as **Protected** for changes and **Visited** for pages you opened. It does not store the text or the names of the subnodes, and there is nothing to replay.

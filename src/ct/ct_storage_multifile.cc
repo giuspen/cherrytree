@@ -424,7 +424,20 @@ bool CtStorageMultiFile::_nodes_to_multifile(const CtTreeIter* ct_tree_iter,
                 }
             }
         }
-        {
+        const std::string xml_filepath = Glib::build_filename(dir_path.string(), NODE_XML);
+        auto f_failed = [&](const std::string& reason) {
+            error = fmt::format("{}: {}", xml_filepath, reason);
+            if (CtExporting::NONESAVE == export_type) {
+                // restore from BEFORE_SAVE
+                bool all_restored{true};
+                for (const fs::path& file_from : fs::get_dir_entries(dir_before_save)) {
+                    if (not fs::move_file(file_from, dir_path / file_from.filename())) all_restored = false;
+                }
+                if (all_restored) (void)fs::remove(dir_before_save);
+            }
+            return false;
+        };
+        try {
             xmlpp::Document xml_doc_node;
             xml_doc_node.create_root_node(CtConst::APP_NAME);
 
@@ -440,27 +453,16 @@ bool CtStorageMultiFile::_nodes_to_multifile(const CtTreeIter* ct_tree_iter,
             );
 
             // write file
-            const std::string xml_filepath = Glib::build_filename(dir_path.string(), NODE_XML);
             xml_doc_node.write_to_file_formatted(xml_filepath);
 
             // parse back
-            try {
-                std::unique_ptr<xmlpp::DomParser> parser = CtStorageXml::get_parser(xml_filepath);
-            }
-            catch (std::exception& ex) {
-                error = fmt::format("parse {} after write: {}", xml_filepath, ex.what());
-                if (CtExporting::NONESAVE == export_type) {
-                    // restore from BEFORE_SAVE
-                    for (const fs::path& file_from : fs::get_dir_entries(dir_before_save)) {
-                        if (fs::is_regular_file(file_from)) {
-                            const fs::path name_from = file_from.filename();
-                            const fs::path file_to = dir_path / name_from;
-                            fs::move_file(file_from, file_to);
-                        }
-                    }
-                }
-                return false;
-            }
+            std::unique_ptr<xmlpp::DomParser> parser = CtStorageXml::get_parser(xml_filepath);
+        }
+        catch (std::exception& ex) {
+            return f_failed(ex.what());
+        }
+        catch (Glib::Error& ex) { // e.g. the disk is full; not a std::exception in GTK3
+            return f_failed(ex.what());
         }
         if (CtExporting::NONESAVE == export_type) {
             auto pBackupEncryptData = std::make_shared<CtBackupEncryptData>();

@@ -270,6 +270,12 @@ void CtStorageSqlite::test_connection()
 {
     if (_file_path.empty()) return;
 
+    const auto f_missing = [this]() {
+        return std::runtime_error(str::format(_("%s write failed - file is missing. Reattach USB drive or shared resource."), _file_path.string()));
+    };
+    // The connection stays: with it the pages that are not in memory yet can still be read, to save them in another file
+    if (not fs::exists(_file_path)) throw f_missing();
+
     auto test_readwrite = [&]() {
         try {
             _exec_no_callback("CREATE TABLE IF NOT EXISTS test_table (id)");
@@ -294,7 +300,7 @@ void CtStorageSqlite::test_connection()
     }
     catch(std::exception& e) {
         spdlog::debug("{} {}", __FUNCTION__, e.what());
-        throw std::runtime_error(str::format(_("%s write failed - file is missing. Reattach USB drive or shared resource."), _file_path.string()));
+        throw f_missing();
     }
     if (not test_readwrite())
         throw std::runtime_error(str::format(_("%s write failed - is file blocked by a sync program?"), _file_path.string()));
@@ -303,6 +309,10 @@ void CtStorageSqlite::test_connection()
 
 void CtStorageSqlite::try_reopen()
 {
+    const auto f_missing = [this]() {
+        return std::runtime_error(str::format(_("%s reopen failed - file is missing. Reattach USB drive or shared resource."), _file_path.string()));
+    };
+    if (not fs::exists(_file_path)) throw f_missing(); // the connection stays, see test_connection
     _close_db();
     g_usleep(500000); // wait 0.5 sec, file can be block by sync program like Dropbox
     try {
@@ -310,7 +320,7 @@ void CtStorageSqlite::try_reopen()
     }
     catch(std::exception& e) {
         spdlog::debug("{} {}", __FUNCTION__, e.what());
-        throw std::runtime_error(str::format(_("%s reopen failed - file is missing. Reattach USB drive or shared resource."), _file_path.string()));
+        throw f_missing();
     }
     (void)_check_database_integrity();
 }
@@ -393,10 +403,14 @@ bool CtStorageSqlite::save_treestore(const fs::path& file_path,
         if (withProtectedAreas) areaRecords = _pCtMainWin->get_protected_areas().records_for_save();
 
         // it's the first time (or an export), a new file will be created
-        if (_pDb == nullptr) {
-            _open_db(file_path);
+        const bool is_new_file = _pDb == nullptr;
+        if (is_new_file) {
+            _open_db(file_path, true/*create*/);
             _file_path = file_path;
-
+        }
+        // everything is written, or nothing
+        _exec_no_callback("BEGIN IMMEDIATE");
+        if (is_new_file) {
             _create_all_tables_in_db();
             if ( CtExporting::NONESAVEAS == export_type or
                  CtExporting::ALL_TREE == export_type )
@@ -505,36 +519,52 @@ bool CtStorageSqlite::save_treestore(const fs::path& file_path,
             for (const gint64 node_id : onlyInBlob) {
                 _remove_db_node_with_children(node_id);
             }
+            for (const gint64 removedNodeId : _pCtMainWin->get_protected_areas().area_ids_to_remove()) {
+                remove_protected_area(removedNodeId);
+            }
         }
         // the encrypted areas, written whole on every save
         if (withProtectedAreas) {
-            for (const gint64 removedNodeId : _pCtMainWin->get_protected_areas().take_area_ids_to_remove()) {
-                remove_protected_area(removedNodeId);
-            }
             for (const CtProtectedAreaRecord& record : areaRecords) {
                 write_protected_area(record);
             }
             _write_protected_max_id(areaRecords.empty() ? 0 : _pCtMainWin->get_protected_areas().max_node_id());
         }
+        _exec_no_callback("COMMIT");
         return true;
     }
     catch (std::exception& e) {
         error = e.what();
-        return false;
     }
+    catch (Glib::Error& e) { // not a std::exception in GTK3
+        error = e.what();
+    }
+    if (_pDb) {
+        (void)sqlite3_exec(_pDb, "ROLLBACK", nullptr, nullptr, nullptr);
+        // after an error of the disk, sqlite puts the old content back the next time that it reads
+        (void)sqlite3_exec(_pDb, "SELECT count(*) FROM sqlite_master", nullptr, nullptr, nullptr);
+    }
+    return false;
 }
 
 void CtStorageSqlite::vacuum()
 {
     spdlog::debug("VACUUM");
-    _exec_no_callback("VACUUM");
-    _exec_no_callback("REINDEX");
+    try {
+        _exec_no_callback("VACUUM");
+        _exec_no_callback("REINDEX");
+    }
+    catch (std::exception&) {
+        // after an error of the disk, sqlite puts the content back the next time that it reads
+        (void)sqlite3_exec(_pDb, "SELECT count(*) FROM sqlite_master", nullptr, nullptr, nullptr);
+        throw;
+    }
 }
 
-void CtStorageSqlite::_open_db(const fs::path& path)
+void CtStorageSqlite::_open_db(const fs::path& path, const bool create/*= false*/)
 {
     if (_pDb) return;
-    if (sqlite3_open(path.c_str(), &_pDb) != SQLITE_OK) {
+    if (sqlite3_open_v2(path.c_str(), &_pDb, SQLITE_OPEN_READWRITE | (create ? SQLITE_OPEN_CREATE : 0), nullptr) != SQLITE_OK) {
         std::string error = sqlite3_errmsg(_pDb);
         sqlite3_close(_pDb); // even after error, _pDb is initialized
         _pDb = nullptr;
@@ -1316,6 +1346,16 @@ void CtStorageSqlite::_exec_bind_int64(const char* sqlCmd, const gint64 bind_int
     if (sqlite3_step(stmt) != SQLITE_DONE) {
         throw std::runtime_error(ERR_SQLITE_STEP + sqlite3_errmsg(_pDb));
     }
+}
+
+std::vector<Glib::ustring> CtStorageSqlite::read_protected_node_names(const fs::path& path)
+{
+    _open_db(path);
+    std::vector<Glib::ustring> names;
+    // a file without areas may not have the table
+    Sqlite3StmtAuto stmt{_pDb, "SELECT n.name FROM protected_area p JOIN node n ON n.node_id = p.node_id WHERE n.level & 8 ORDER BY n.name"};
+    while (not stmt.is_bad() and SQLITE_ROW == sqlite3_step(stmt)) names.push_back(safe_sqlite3_column_text(stmt, 0));
+    return names;
 }
 
 void CtStorageSqlite::import_nodes(const fs::path& path, const Gtk::TreeModel::iterator& parent_iter)

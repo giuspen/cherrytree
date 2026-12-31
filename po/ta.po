@@ -248,6 +248,20 @@ msgstr "படங்களின் உரையைப் படிக்கு�
 msgid "The files to read the text of images in %s do not work"
 msgstr "%s இல் உள்ள படங்களின் உரையைப் படிக்கும் கோப்புகள் வேலை செய்யவில்லை"
 
+msgid "The content of these password protected areas will be left out of the import:"
+msgstr "கடவுச்சொல்லால் பாதுகாக்கப்பட்ட இந்தப் பகுதிகளின் உள்ளடக்கம் இறக்குமதியில் சேராது:"
+
+#, c-format
+msgid "The file '%s' could not be imported."
+msgstr "'%s' கோப்பை இறக்குமதி செய்ய முடியவில்லை."
+
+#, c-format
+msgid "The file as it was before is now in %s"
+msgstr "முன்பு இருந்தபடியான கோப்பு இப்போது இங்கே உள்ளது: %s"
+
+msgid "The document was saved, but the file could not be made smaller."
+msgstr "ஆவணம் சேமிக்கப்பட்டது, ஆனால் கோப்பைச் சிறிதாக்க முடியவில்லை."
+
 msgid "No Table is Selected."
 msgstr "எந்த அட்டவணையும் தேர்ந்தெடுக்கப்படவில்லை."
 

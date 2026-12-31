@@ -254,6 +254,20 @@ msgstr "Súbory na čítanie textu z obrázkov nie sú v %s"
 msgid "The files to read the text of images in %s do not work"
 msgstr "Súbory na čítanie textu z obrázkov v %s nefungujú"
 
+msgid "The content of these password protected areas will be left out of the import:"
+msgstr "Obsah týchto oblastí chránených heslom sa neimportuje:"
+
+#, c-format
+msgid "The file '%s' could not be imported."
+msgstr "Súbor '%s' sa nepodarilo importovať."
+
+#, c-format
+msgid "The file as it was before is now in %s"
+msgstr "Súbor v predchádzajúcej podobe je teraz v %s"
+
+msgid "The document was saved, but the file could not be made smaller."
+msgstr "Dokument bol uložený, ale súbor sa nepodarilo zmenšiť."
+
 msgid "No Table is Selected."
 msgstr "Nie je vybraná žiadna tabuľka."
 

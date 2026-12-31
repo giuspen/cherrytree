@@ -252,6 +252,20 @@ msgstr "Kuvien tekstin lukemiseen tarvittavat tiedostot eivät ole kansiossa %s"
 msgid "The files to read the text of images in %s do not work"
 msgstr "Kuvien tekstin lukemiseen tarvittavat tiedostot kansiossa %s eivät toimi"
 
+msgid "The content of these password protected areas will be left out of the import:"
+msgstr "Näiden salasanalla suojattujen alueiden sisältö jätetään pois tuonnista:"
+
+#, c-format
+msgid "The file '%s' could not be imported."
+msgstr "Tiedostoa '%s' ei voitu tuoda."
+
+#, c-format
+msgid "The file as it was before is now in %s"
+msgstr "Tiedosto aiemmassa muodossaan on nyt täällä: %s"
+
+msgid "The document was saved, but the file could not be made smaller."
+msgstr "Asiakirja tallennettiin, mutta tiedostoa ei voitu pienentää."
+
 msgid "No Table is Selected."
 msgstr "Taulukkoa ei ole valittu."
 

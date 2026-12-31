@@ -253,6 +253,20 @@ msgstr "Файлів для читання тексту із зображень 
 msgid "The files to read the text of images in %s do not work"
 msgstr "Файли для читання тексту із зображень у %s не працюють"
 
+msgid "The content of these password protected areas will be left out of the import:"
+msgstr "Вміст цих областей, захищених паролем, не буде імпортовано:"
+
+#, c-format
+msgid "The file '%s' could not be imported."
+msgstr "Не вдалося імпортувати файл '%s'."
+
+#, c-format
+msgid "The file as it was before is now in %s"
+msgstr "Файл у попередньому вигляді тепер у %s"
+
+msgid "The document was saved, but the file could not be made smaller."
+msgstr "Документ збережено, але зменшити файл не вдалося."
+
 msgid "No Table is Selected."
 msgstr "Таблиця не виділена."
 

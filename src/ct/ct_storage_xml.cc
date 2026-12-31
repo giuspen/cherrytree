@@ -121,7 +121,7 @@ bool CtStorageXml::populate_treestore(const fs::path& file_path, Glib::ustring& 
 }
 
 // The functions of libxml++ that write a file do not notice when the disk is full
-static void _write_file(const fs::path& file_path, const std::string& content)
+static void _write_content(const fs::path& file_path, const std::string& content)
 {
     FILE* const pFile = g_fopen(file_path.c_str(), "wb");
     if (not pFile) throw std::runtime_error(file_path.string() + ": " + g_strerror(errno));
@@ -129,6 +129,38 @@ static void _write_file(const fs::path& file_path, const std::string& content)
     const int writeErrno = errno;
     if (0 != fclose(pFile) or not isWritten) {
         throw std::runtime_error(file_path.string() + ": " + g_strerror(isWritten ? errno : writeErrno));
+    }
+}
+
+// A file that is there is replaced when the new one is complete
+static void _write_file(const fs::path& file_path, const std::string& content)
+{
+    if (not fs::is_regular_file(file_path)) {
+        _write_content(file_path, content);
+        return;
+    }
+    fs::path target = file_path;
+#ifndef _WIN32
+    g_autofree char* pRealPath = ::realpath(file_path.c_str(), nullptr); // a symbolic link stays
+    if (pRealPath) target = pRealPath;
+#endif // !_WIN32
+    const fs::path temporary = CtStorageControl::get_temporary_path(target);
+    FILE* const pFile = g_fopen(temporary.c_str(), "wb");
+    if (not pFile) {
+        // the folder does not accept new files
+        _write_content(target, content);
+        return;
+    }
+    fclose(pFile);
+    try {
+        GStatBuf info;
+        if (0 == g_stat(target.c_str(), &info)) (void)g_chmod(temporary.c_str(), info.st_mode & 0777);
+        _write_content(temporary, content);
+        if (not fs::move_file(temporary, target)) throw std::runtime_error(str::format(_("You Have No Write Access to %s"), target.string()));
+    }
+    catch (std::exception&) {
+        (void)fs::remove(temporary);
+        throw;
     }
 }
 

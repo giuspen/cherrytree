@@ -247,6 +247,20 @@ msgstr "छवियों का पाठ पढ़ने वाली फ़�
 msgid "The files to read the text of images in %s do not work"
 msgstr "%s में छवियों का पाठ पढ़ने वाली फ़ाइलें काम नहीं करतीं"
 
+msgid "The content of these password protected areas will be left out of the import:"
+msgstr "पासवर्ड से सुरक्षित इन क्षेत्रों की सामग्री आयात में शामिल नहीं होगी:"
+
+#, c-format
+msgid "The file '%s' could not be imported."
+msgstr "फ़ाइल '%s' आयात नहीं हो सकी।"
+
+#, c-format
+msgid "The file as it was before is now in %s"
+msgstr "फ़ाइल जैसी पहले थी, अब यहाँ है: %s"
+
+msgid "The document was saved, but the file could not be made smaller."
+msgstr "दस्तावेज़ सहेजा गया, लेकिन फ़ाइल को छोटा नहीं किया जा सका।"
+
 msgid "No Table is Selected."
 msgstr "कोई तालिका चयनित नहीं है।"
 

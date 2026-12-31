@@ -55,6 +55,8 @@ public:
     static void get_first_backup_file_or_dir(std::string& out_first_backup_file_or_dir,
                                              const std::string& file_or_dir_path,
                                              const CtConfig* pCtConfig);
+    // For a copy in the same folder. With only the start of the name, because a file system limits its length
+    static fs::path get_temporary_path(const fs::path& file_path);
 
     static std::list<std::pair<CtTreeIter, CtStorageNodeState>> get_sorted_by_level_nodes_to_write(
         CtTreeStore* pCtTreeStore,
@@ -64,6 +66,7 @@ public:
 
     ThreadSafeDEQueue<std::shared_ptr<CtBackupEncryptData>,1000> backupEncryptDEQueue;
 
+    // Also true, with an error, when the document was saved and only the vacuum failed
     bool save(bool need_vacuum, Glib::ustring& error);
     bool try_reopen(Glib::ustring& error);
     Glib::RefPtr<Gtk::TextBuffer> get_delayed_text_buffer(const gint64 node_id,
@@ -88,13 +91,14 @@ public:
     void pending_hide_timeline_nodes(const std::vector<gint64>& node_ids, const gint64 area_id);
     // Replaces in the timeline file the entries on nodes inside password protected areas
     // and on the given nodes. Also with the timeline off, when the document has a file
-    // from when it was on.
-    void hide_protected_content_in_timeline_file(const std::unordered_map<gint64, gint64>& area_by_node = {});
+    // from when it was on. False when the file could not be read or written.
+    bool hide_protected_content_in_timeline_file(const std::unordered_map<gint64, gint64>& area_by_node = {});
 
     /**
      * @brief Add the nodes from an external CT file to the current tree
      * Operates on all CT files, uses the appropraite StorageEntity derivative and extracts
-     * encrypted files
+     * encrypted files. All the nodes are added or, when one cannot be read, none.
+     * The content of password protected areas is not added, and the user is asked before
      * @param path: The path to the external CT file
      */
     void add_nodes_from_storage(const fs::path& fpath, Gtk::TreeModel::iterator parent_iter, const bool is_folder);
@@ -102,7 +106,8 @@ public:
 private:
     static std::unique_ptr<CtStorageEntity> _get_entity_by_type(CtMainWin* pCtMainWin, CtDocType file_type);
     static fs::path _extract_file(CtMainWin* pCtMainWin, const fs::path& file_path, Glib::ustring& password);
-    static bool     _package_file(const fs::path& file_from, const fs::path& file_to, const Glib::ustring& password);
+    // When it fails the previous file_to comes back, or the error says where it is
+    static bool     _package_file(const fs::path& file_from, const fs::path& file_to, const Glib::ustring& password, Glib::ustring& error);
 
     CtStorageControl(CtMainWin* pCtMainWin);
 
@@ -115,6 +120,10 @@ private:
     std::unique_ptr<CtStorageEntity>  _storage;
     std::unique_ptr<CtTimelineStorage> _timelineStorage;
     CtStorageSyncPending             _syncPending;
+    bool                             _isTimelineRead{false};
+
+    // Puts the entries of the timeline file in the panel, below the ones that are there
+    bool _read_timeline();
 
     std::unique_ptr<std::thread> _pThreadBackupEncrypt;
     void _backupEncryptThread();

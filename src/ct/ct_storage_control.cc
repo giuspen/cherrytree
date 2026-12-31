@@ -89,6 +89,28 @@ static bool _move_dir_with_fallback(const fs::path& dir_from, const fs::path& di
     return true;
 }
 
+/*static*/fs::path CtStorageControl::get_temporary_path(const fs::path& file_path)
+{
+    const std::string path = file_path.string(), name = file_path.filename().string();
+    const Glib::ustring name_utf8{name};
+    return path.substr(0, path.size() - name.size()) + (name_utf8.validate() ? name_utf8.substr(0, 40).raw() : name.substr(0, 40)) +
+           std::to_string(g_get_monotonic_time()) + file_path.extension();
+}
+
+// Puts a document back in the place of one that could not be written. When it cannot, the error says where the document is
+static void restore_document(const fs::path& saved_path, const fs::path& file_path, Glib::ustring& error)
+{
+    if (CtDocType::SQLite == fs::get_doc_type_from_file_ext(file_path)) {
+        // sqlite would put the content that this file is the journal of into the document
+        fs::path journal = file_path;
+        journal += "-journal";
+        (void)fs::remove(journal);
+    }
+    if (not fs::move_file(saved_path, file_path)) {
+        error += Glib::ustring{"\n\n"} + str::format(_("The file as it was before is now in %s"), saved_path.string());
+    }
+}
+
 /*static*/std::unique_ptr<CtStorageEntity> CtStorageControl::_get_entity_by_type(CtMainWin* pCtMainWin, CtDocType file_type)
 {
     if (CtDocType::SQLite == file_type) {
@@ -152,18 +174,10 @@ static bool _move_dir_with_fallback(const fs::path& dir_from, const fs::path& di
         doc->_extracted_file_path = extracted_file_path;
         doc->_storage.swap(pStorage);
 
-        doc->hide_protected_content_in_timeline_file();
+        (void)doc->hide_protected_content_in_timeline_file();
 
         // Open the separate timeline storage if enabled and not encrypted
-        if (doc->_pCtConfig->timelineEnabled and doc->_password.empty()) {
-            doc->_timelineStorage = CtTimelineStorage::open(extracted_file_path, doc_type);
-            if (doc->_timelineStorage) {
-                auto entries = doc->_timelineStorage->readEntries();
-                if (!entries.empty()) {
-                    pCtMainWin->get_timeline_panel()->load_entries(entries);
-                }
-            }
-        }
+        if (doc->_pCtConfig->timelineEnabled and doc->_password.empty()) (void)doc->_read_timeline();
 
         return doc;
     }
@@ -302,18 +316,19 @@ static bool _move_dir_with_fallback(const fs::path& dir_from, const fs::path& di
     // the file or folder that is replaced waits next to the new one, and comes back if the new one cannot be written
     fs::path replaced_path;
     if (fs::exists(file_path)) {
-        replaced_path = file_path;
-        replaced_path += (std::to_string(g_get_monotonic_time()) + file_path.extension());
+        replaced_path = get_temporary_path(file_path);
         if (not fs::move_file(file_path, replaced_path)) {
+            // the file stays, without the copy that may have been made of it
+            if (fs::is_regular_file(file_path) and fs::is_regular_file(replaced_path)) (void)fs::remove(replaced_path);
             error = str::format(_("You Have No Write Access to %s"), file_path.parent_path().string());
             return nullptr;
         }
     }
     auto f_failed = [&](const std::string& message){
         f_cleanup();
-        if (not replaced_path.empty()) (void)fs::move_file(replaced_path, file_path);
-        spdlog::error(message);
         error = message;
+        if (not replaced_path.empty()) restore_document(replaced_path, file_path, error);
+        spdlog::error("{}", error.raw());
     };
 
     try {
@@ -340,8 +355,9 @@ static bool _move_dir_with_fallback(const fs::path& dir_from, const fs::path& di
         // encrypt the file
         if (file_path != extracted_file_path) {
             storage->close_connect(); // temporary, because of sqlite keeping the file
-            if (not _package_file(extracted_file_path, file_path, password)) {
-                throw std::runtime_error("couldn't encrypt the file");
+            Glib::ustring package_error;
+            if (not _package_file(extracted_file_path, file_path, password, package_error)) {
+                throw std::runtime_error("couldn't encrypt the file" + package_error.raw());
             }
             storage->reopen_connect();
         }
@@ -359,7 +375,7 @@ static bool _move_dir_with_fallback(const fs::path& dir_from, const fs::path& di
             doc->_timelineStorage = CtTimelineStorage::open(extracted_file_path, doc_type);
             if (doc->_timelineStorage) {
                 // also when there are none: the file may be there, from a document overwritten
-                doc->_timelineStorage->writeEntries(pCtMainWin->get_timeline_panel()->get_all_entries());
+                doc->_isTimelineRead = doc->_timelineStorage->writeEntries(pCtMainWin->get_timeline_panel()->get_all_entries());
             }
         }
 
@@ -423,13 +439,12 @@ bool CtStorageControl::save(bool need_vacuum, Glib::ustring& error)
     // then write changes (and encrypt) into the original. If it's OK, then put the main backup to backup rotate
     // if it's not, copy file.ext! back;
 
-    const std::string str_timestamp = std::to_string(g_get_monotonic_time());
-    fs::path main_backup = _file_path;
-    main_backup += (str_timestamp + _file_path.extension());
+    const fs::path main_backup = get_temporary_path(_file_path);
     const CtDocType doc_type = fs::is_directory(_file_path) ? CtDocType::MultiFile : fs::get_doc_type_from_file_ext(_file_path);
     // CtDocType::MultiFile backups are elsewhere, at node (folder) level rather than whole tree level (file)
     const bool need_main_backup = CtDocType::MultiFile != doc_type and _pCtConfig->backupCopy and _pCtConfig->backupNum > 0;
     const bool need_encrypt = _file_path != _extracted_file_path;
+    bool is_connected{false};
 
     auto on_scope_exit = scope_guard([this, need_encrypt](void*) {
         _pCtMainWin->get_status_bar().pop();
@@ -445,6 +460,7 @@ bool CtStorageControl::save(bool need_vacuum, Glib::ustring& error)
 
         // sqlite could lose connection
         _storage->test_connection();
+        is_connected = true;
 
         if (CtDocType::MultiFile == doc_type) {
             // the backups of the previous save move folders that this save writes in, with the attached files of the pages
@@ -471,13 +487,13 @@ bool CtStorageControl::save(bool need_vacuum, Glib::ustring& error)
             }
         }
         // write the timeline to its separate storage if available
-        if (_timelineStorage and _syncPending.timeline_to_write) {
-            auto entries = _pCtMainWin->get_timeline_panel()->get_all_entries();
-            _timelineStorage->writeEntries(entries);
-            _syncPending.timeline_to_write = false;
+        // The panel does not have the entries of a file that could not be read, and they would be lost
+        if (_timelineStorage and _syncPending.timeline_to_write and (_isTimelineRead or _read_timeline())) {
+            if (_timelineStorage->writeEntries(_pCtMainWin->get_timeline_panel()->get_all_entries())) _syncPending.timeline_to_write = false;
         }
+        bool is_timeline_hidden = not _timelineStorage or not _syncPending.timeline_to_write;
         if (not _timelineStorage and not _syncPending.timeline_nodes_to_hide.empty()) {
-            hide_protected_content_in_timeline_file(_syncPending.timeline_nodes_to_hide);
+            is_timeline_hidden = hide_protected_content_in_timeline_file(_syncPending.timeline_nodes_to_hide);
         }
         // save changes
         if (not _storage->save_treestore(_extracted_file_path,
@@ -490,8 +506,16 @@ bool CtStorageControl::save(bool need_vacuum, Glib::ustring& error)
 #if defined(DEBUG_BACKUP_ENCRYPT)
         spdlog::debug("saved {}", _extracted_file_path.string());
 #endif // DEBUG_BACKUP_ENCRYPT
+        // The document is in the file from here on: a vacuum that fails may not put the old one back
+        Glib::ustring vacuum_error;
         if (need_vacuum) {
-            _storage->vacuum();
+            try {
+                _storage->vacuum();
+            }
+            catch (std::exception& e) {
+                spdlog::error(e.what());
+                vacuum_error = Glib::ustring{_("The document was saved, but the file could not be made smaller.")} + "\n\n" + e.what();
+            }
         }
         if (need_main_backup or need_encrypt) {
             auto pBackupEncryptData = std::make_shared<CtBackupEncryptData>();
@@ -500,7 +524,7 @@ bool CtStorageControl::save(bool need_vacuum, Glib::ustring& error)
             pBackupEncryptData->file_path = _file_path.string();
             pBackupEncryptData->main_backup = main_backup.string();
             if (need_encrypt) {
-                pBackupEncryptData->extracted_copy = _extracted_file_path.string() + (str_timestamp + _extracted_file_path.extension());
+                pBackupEncryptData->extracted_copy = get_temporary_path(_extracted_file_path).string();
                 _storage->close_connect(); // temporary, because of sqlite keepig the file
                 if (not fs::copy_file(_extracted_file_path, pBackupEncryptData->extracted_copy)) {
                     throw std::runtime_error(str::format(_("You Have No Write Access to %s"), _extracted_file_path.parent_path().string()));
@@ -516,24 +540,29 @@ bool CtStorageControl::save(bool need_vacuum, Glib::ustring& error)
         }
         _syncPending.fix_db_tables = false;
         _syncPending.bookmarks_to_write = false;
-        _syncPending.timeline_to_write = false;
-        _syncPending.timeline_nodes_to_hide.clear();
+        // what could not go into the timeline file waits for the next time
+        if (is_timeline_hidden) _syncPending.timeline_nodes_to_hide.clear();
         _syncPending.nodes_to_rm_set.clear();
         _syncPending.nodes_to_write_dict.clear();
+        _pCtMainWin->get_protected_areas().note_saved();
 
+        error = vacuum_error;
         return true;
     }
     catch (std::exception& e) {
+        error = e.what();
         // recover from backup
         try {
-            _storage->close_connect();
-            if (need_main_backup and fs::is_regular_file(main_backup)) fs::move_file(main_backup, _file_path);
-            _storage->reopen_connect();
+            // without the file, the connection is the only way to the pages that are not in memory
+            if (is_connected) {
+                _storage->close_connect();
+                if (need_main_backup and fs::is_regular_file(main_backup)) restore_document(main_backup, _file_path, error);
+                _storage->reopen_connect();
+            }
         }
         catch (std::exception& e2) { spdlog::error(e2.what()); }
 
-        spdlog::error(e.what());
-        error = e.what();
+        spdlog::error("{}", error.raw());
         return false;
     }
 }
@@ -614,29 +643,28 @@ fs::path CtStorageControl::get_embedded_filepath(const CtTreeIter& ct_tree_iter,
     }
 }
 
-/*static*/bool CtStorageControl::_package_file(const fs::path& file_from, const fs::path& file_to, const Glib::ustring& password)
+/*static*/bool CtStorageControl::_package_file(const fs::path& file_from, const fs::path& file_to, const Glib::ustring& password, Glib::ustring& error)
 {
     fs::path tmp_prev_archive;
     if (fs::is_regular_file(file_to)) {
-        tmp_prev_archive = file_to;
-        tmp_prev_archive += (std::to_string(g_get_monotonic_time()) + file_to.extension());
+        tmp_prev_archive = get_temporary_path(file_to);
         if (not fs::move_file(file_to, tmp_prev_archive)) {
             spdlog::debug("!! {} {} -> {}", __FUNCTION__, file_to.c_str(), tmp_prev_archive.c_str());
+            // the file stays, without the copy that may have been made of it
+            if (fs::is_regular_file(file_to)) (void)fs::remove(tmp_prev_archive);
+            error = Glib::ustring{"\n\n"} + str::format(_("You Have No Write Access to %s"), file_to.parent_path().string());
+            return false;
         }
     }
     if (0 != CtP7zaIface::p7za_archive(file_from.c_str(), file_to.c_str(), password.c_str())) {
         spdlog::debug("!! p7za_archive {} -> {}", file_from.c_str(), file_to.c_str());
-        if (not tmp_prev_archive.empty()) {
-            (void)fs::copy_file(tmp_prev_archive, file_to);
-            (void)fs::remove(tmp_prev_archive);
-        }
+        (void)fs::remove(file_to); // what was written of it
+        if (not tmp_prev_archive.empty()) restore_document(tmp_prev_archive, file_to, error);
         return false;
     }
     if (not fs::is_regular_file(file_to)) {
         spdlog::debug("!! is_regular_file {}", file_to.string());
-        if (not tmp_prev_archive.empty()) {
-            (void)fs::move_file(tmp_prev_archive, file_to);
-        }
+        if (not tmp_prev_archive.empty()) restore_document(tmp_prev_archive, file_to, error);
         return false;
     }
     if (not tmp_prev_archive.empty()) {
@@ -686,30 +714,32 @@ void CtStorageControl::_backupEncryptThread()
         // encrypt the file
         if (pBackupEncryptData->needEncrypt) {
             Glib::ustring error;
+            // The previous archive comes back in its place when there is no new one
+            auto f_restore_main_backup = [&pBackupEncryptData](Glib::ustring message) {
+                if (fs::is_regular_file(pBackupEncryptData->main_backup)) {
+                    restore_document(pBackupEncryptData->main_backup, pBackupEncryptData->file_path, message);
+                    if (pBackupEncryptData->p_mod_time) {
+                        *pBackupEncryptData->p_mod_time = fs::getmtime(pBackupEncryptData->file_path);
+                    }
+                }
+                return message;
+            };
             if (not CtStorageControl::document_integrity_check_pass(_pCtMainWin, pBackupEncryptData->extracted_copy, error)) {
                 spdlog::error("{} {}", __FUNCTION__, error.raw());
-                _pCtMainWin->errorsDEQueue.push_back(_("Failed integrity check of the saved document. Try File-->Save As"));
+                _pCtMainWin->errorsDEQueue.push_back(f_restore_main_backup(_("Failed integrity check of the saved document. Try File-->Save As")));
                 _pCtMainWin->dispatcherErrorMsg.emit();
                 continue;
             }
 #if defined(DEBUG_BACKUP_ENCRYPT)
             spdlog::debug("{} integrity check ok", pBackupEncryptData->extracted_copy);
 #endif // DEBUG_BACKUP_ENCRYPT
-            const bool retValEncrypt = _package_file(pBackupEncryptData->extracted_copy, pBackupEncryptData->file_path, pBackupEncryptData->password);
+            Glib::ustring package_error;
+            const bool retValEncrypt = _package_file(pBackupEncryptData->extracted_copy, pBackupEncryptData->file_path, pBackupEncryptData->password, package_error);
             if (not fs::remove(pBackupEncryptData->extracted_copy)) {
                 spdlog::debug("!! rm {}", pBackupEncryptData->extracted_copy);
             }
             if (not retValEncrypt) {
-                // move back the latest file version
-                if (fs::move_file(pBackupEncryptData->main_backup, pBackupEncryptData->file_path)) {
-                    if (pBackupEncryptData->p_mod_time) {
-                        *pBackupEncryptData->p_mod_time = fs::getmtime(pBackupEncryptData->file_path);
-                    }
-#if defined(DEBUG_BACKUP_ENCRYPT)
-                    spdlog::debug("{} -> {}", pBackupEncryptData->main_backup, pBackupEncryptData->file_path.string());
-#endif // DEBUG_BACKUP_ENCRYPT
-                }
-                _pCtMainWin->errorsDEQueue.push_back(_("Failed to encrypt the file"));
+                _pCtMainWin->errorsDEQueue.push_back(f_restore_main_backup(_("Failed to encrypt the file") + package_error));
                 _pCtMainWin->dispatcherErrorMsg.emit();
                 continue;
             }
@@ -923,23 +953,44 @@ void CtStorageControl::pending_hide_timeline_nodes(const std::vector<gint64>& no
     for (const gint64 node_id : node_ids) _syncPending.timeline_nodes_to_hide[node_id] = area_id;
 }
 
-void CtStorageControl::hide_protected_content_in_timeline_file(const std::unordered_map<gint64, gint64>& area_by_node)
+bool CtStorageControl::_read_timeline()
+{
+    const CtDocType doc_type = fs::is_directory(_extracted_file_path) ?
+        CtDocType::MultiFile : fs::get_doc_type_from_file_ext(_extracted_file_path);
+    auto pTimelineStorage = CtTimelineStorage::open(_extracted_file_path, doc_type);
+    if (not pTimelineStorage) return false;
+    _timelineStorage = std::move(pTimelineStorage);
+    std::vector<CtTimelineEntry> entries = _timelineStorage->readEntries(&_isTimelineRead);
+    if (not _isTimelineRead) return false;
+    // Not in the panel either, when the file could not be changed
+    if (_pCtMainWin->get_protected_areas().hide_timeline_content(entries, _syncPending.timeline_nodes_to_hide)) pending_edit_db_timeline();
+    if (entries.empty()) return true;
+    CtTimelinePanel* const pPanel = _pCtMainWin->get_timeline_panel();
+    const std::vector<CtTimelineEntry> newer = pPanel->get_all_entries();
+    entries.insert(entries.begin(), newer.begin(), newer.end());
+    pPanel->load_entries(entries);
+    return true;
+}
+
+bool CtStorageControl::hide_protected_content_in_timeline_file(const std::unordered_map<gint64, gint64>& area_by_node)
 {
     const CtProtectedAreas& areas = _pCtMainWin->get_protected_areas();
-    if (not _password.empty() or (not areas.has_any() and area_by_node.empty())) return;
+    if (not _password.empty() or (not areas.has_any() and area_by_node.empty())) return true;
 
     std::unique_ptr<CtTimelineStorage> pOpenedHere;
     CtTimelineStorage* pTimelineStorage = _timelineStorage.get();
     if (not pTimelineStorage) {
         const CtDocType doc_type = fs::is_directory(_extracted_file_path) ?
             CtDocType::MultiFile : fs::get_doc_type_from_file_ext(_extracted_file_path);
-        if (not fs::is_regular_file(CtTimelineStorage::get_timeline_file_path(_extracted_file_path, doc_type))) return;
+        if (not fs::is_regular_file(CtTimelineStorage::get_timeline_file_path(_extracted_file_path, doc_type))) return true;
         pOpenedHere = CtTimelineStorage::open(_extracted_file_path, doc_type);
         pTimelineStorage = pOpenedHere.get();
-        if (not pTimelineStorage) return;
+        if (not pTimelineStorage) return false;
     }
-    std::vector<CtTimelineEntry> entries = pTimelineStorage->readEntries();
-    if (areas.hide_timeline_content(entries, area_by_node)) pTimelineStorage->writeEntries(entries);
+    bool is_read{false};
+    std::vector<CtTimelineEntry> entries = pTimelineStorage->readEntries(&is_read);
+    if (not is_read) return false;
+    return not areas.hide_timeline_content(entries, area_by_node) or pTimelineStorage->writeEntries(entries);
 }
 
 void CtStorageControl::add_nodes_from_storage(const fs::path& file_path,
@@ -980,9 +1031,30 @@ void CtStorageControl::add_nodes_from_storage(const fs::path& file_path,
 
     if (not pStorage) throw std::runtime_error("no storage");
 
-    pStorage->import_nodes(extracted_file_path, parent_iter);
+    if (auto pSqlite = dynamic_cast<CtStorageSqlite*>(pStorage.get())) {
+        const std::vector<Glib::ustring> names = pSqlite->read_protected_node_names(extracted_file_path);
+        if (not names.empty() and not _pCtMainWin->no_gui()) {
+            Glib::ustring message = Glib::ustring{_("The content of these password protected areas will be left out of the import:")} + "\n";
+            for (const Glib::ustring& name : names) message += "\n\t\u2022 " + str::xml_escape(name);
+            message += Glib::ustring{"\n\n"} + _("Continue anyway?");
+            if (not CtDialogs::question_dialog(message, *_pCtMainWin)) return;
+        }
+    }
 
-    _pCtMainWin->get_tree_store().nodes_sequences_fix(parent_iter, false);
+    CtTreeStore& ct_tree_store = _pCtMainWin->get_tree_store();
+    const size_t num_before = (parent_iter ? parent_iter->children() : ct_tree_store.get_store()->children()).size();
+    const auto nodes_to_write_before = _syncPending.nodes_to_write_dict;
+    try {
+        pStorage->import_nodes(extracted_file_path, parent_iter);
+    }
+    catch (...) {
+        // the nodes that were read before the one that failed
+        ct_tree_store.erase_appended_nodes(parent_iter, num_before);
+        _syncPending.nodes_to_write_dict = nodes_to_write_before;
+        throw;
+    }
+
+    ct_tree_store.nodes_sequences_fix(parent_iter, false);
     // import_nodes created GTK rows only; register them in the document model
     if (auto* pBridge = _pCtMainWin->get_command_bridge()) {
         pBridge->registerNewChildrenInModel(parent_iter);

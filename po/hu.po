@@ -251,6 +251,20 @@ msgstr "A képek szövegének olvasásához szükséges fájlok nincsenek itt: %
 msgid "The files to read the text of images in %s do not work"
 msgstr "A képek szövegének olvasásához szükséges fájlok nem működnek itt: %s"
 
+msgid "The content of these password protected areas will be left out of the import:"
+msgstr "Ezeknek a jelszóval védett területeknek a tartalma kimarad az importálásból:"
+
+#, c-format
+msgid "The file '%s' could not be imported."
+msgstr "A(z) '%s' fájlt nem sikerült importálni."
+
+#, c-format
+msgid "The file as it was before is now in %s"
+msgstr "A fájl korábbi állapota most itt van: %s"
+
+msgid "The document was saved, but the file could not be made smaller."
+msgstr "A dokumentum mentve, de a fájlt nem sikerült kisebbé tenni."
+
 msgid "No Table is Selected."
 msgstr "Nincs kijelölt szöveg."
 

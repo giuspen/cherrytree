@@ -239,6 +239,20 @@ msgstr ""
 msgid "The files to read the text of images in %s do not work"
 msgstr ""
 
+msgid "The content of these password protected areas will be left out of the import:"
+msgstr ""
+
+#, c-format
+msgid "The file '%s' could not be imported."
+msgstr ""
+
+#, c-format
+msgid "The file as it was before is now in %s"
+msgstr ""
+
+msgid "The document was saved, but the file could not be made smaller."
+msgstr ""
+
 msgid "No Table is Selected."
 msgstr ""
 

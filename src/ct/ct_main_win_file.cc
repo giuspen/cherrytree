@@ -210,9 +210,13 @@ bool CtMainWin::file_open(const fs::path& filepath,
         if (not error_or_warning.empty() and CtDocType::MultiFile != doc_type) {
             // NOTE: MultiFile storage has a different recover mechanism from the backups
             if (CtDialogs::question_dialog(_("Do you want to Open the Last Backup?"), *this)) {
-                fs::path filepath_parked{filepath};
-                filepath_parked += (std::to_string(g_get_monotonic_time()) + filepath.extension());
-                fs::move_file(filepath, filepath_parked);
+                const fs::path filepath_parked = CtStorageControl::get_temporary_path(filepath);
+                if (not fs::move_file(filepath, filepath_parked)) {
+                    // the damaged file stays, without the copy that may have been made of it
+                    if (fs::is_regular_file(filepath)) (void)fs::remove(filepath_parked);
+                    CtDialogs::error_dialog(str::format(_("You Have No Write Access to %s"), str::xml_escape(filepath.parent_path().string())), *this);
+                    return false;
+                }
                 spdlog::debug("parked {} -> {}", filepath.string(), filepath_parked.string());
                 std::string first_backup_file;
                 CtStorageControl::get_first_backup_file_or_dir(first_backup_file, filepath.string(), _pCtConfig);
@@ -427,6 +431,7 @@ bool CtMainWin::file_save(const bool need_vacuum)
     if (_uCtStorage->save(need_vacuum, error)) {
         update_window_save_not_needed();
         // Command pattern handles state tracking automatically
+        if (not error.empty()) CtDialogs::warning_dialog(str::xml_escape(error), *this);
         return true;
     }
     CtDialogs::error_dialog(str::xml_escape(error), *this);

@@ -249,6 +249,20 @@ msgstr "그림의 글자를 읽는 파일이 %s에 없습니다"
 msgid "The files to read the text of images in %s do not work"
 msgstr "%s에 있는 그림의 글자를 읽는 파일이 작동하지 않습니다"
 
+msgid "The content of these password protected areas will be left out of the import:"
+msgstr "비밀번호로 보호된 다음 영역의 내용은 가져오기에서 빠집니다:"
+
+#, c-format
+msgid "The file '%s' could not be imported."
+msgstr "파일 '%s'을(를) 가져올 수 없습니다."
+
+#, c-format
+msgid "The file as it was before is now in %s"
+msgstr "이전 상태의 파일은 이제 %s에 있습니다"
+
+msgid "The document was saved, but the file could not be made smaller."
+msgstr "문서는 저장되었지만 파일 크기를 줄이지 못했습니다."
+
 msgid "No Table is Selected."
 msgstr "텍스트가 선택되어 있지 않습니다."
 

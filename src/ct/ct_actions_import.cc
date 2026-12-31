@@ -122,6 +122,23 @@ void CtActions::import_node_from_html_directory()
     _import_from_dir(&importer, "");
 }
 
+void CtActions::_add_nodes_of_document(const std::string& path, const Gtk::TreeModel::iterator& parent_iter, const bool is_folder)
+{
+    Glib::ustring error;
+    try {
+        _pCtMainWin->get_ct_storage()->add_nodes_from_storage(path, parent_iter, is_folder);
+        return;
+    }
+    catch (std::exception& e) {
+        error = e.what();
+    }
+    catch (Glib::Error& e) { // not a std::exception in GTK3
+        error = e.what();
+    }
+    spdlog::error("{}: {}", __FUNCTION__, error.raw());
+    CtDialogs::error_dialog(str::xml_escape(str::format(_("The file '%s' could not be imported."), path) + "\n\n" + error.raw()), *_pCtMainWin);
+}
+
 void CtActions::import_nodes_from_ct_folder()
 {
     try {
@@ -135,7 +152,7 @@ void CtActions::import_nodes_from_ct_folder()
         }
 
         // Add the nodes through the storage type
-        _pCtMainWin->get_ct_storage()->add_nodes_from_storage(folder_path, parent_iter.value(), true/*is_folder*/);
+        _add_nodes_of_document(folder_path, parent_iter.value(), true/*is_folder*/);
     }
     catch(std::exception& e) {
         spdlog::error("{}: {}", __FUNCTION__, e.what());
@@ -167,7 +184,7 @@ void CtActions::import_nodes_from_ct_file()
         }
 
         // Add the nodes through the storage type
-        _pCtMainWin->get_ct_storage()->add_nodes_from_storage(file_path, parent_iter.value(), false/*is_folder*/);
+        _add_nodes_of_document(file_path, parent_iter.value(), false/*is_folder*/);
     }
     catch(std::exception& e) {
         spdlog::error("{}: {}", __FUNCTION__, e.what());

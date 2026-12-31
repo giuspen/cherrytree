@@ -1044,6 +1044,21 @@ void CtTreeStore::_iter_delete_anchored_widgets(const Gtk::TreeModel::Children& 
     }
 }
 
+void CtTreeStore::erase_appended_nodes(const Gtk::TreeModel::iterator& parentIter, const size_t numKept)
+{
+    Gtk::TreeModel::iterator treeIter = (parentIter ? parentIter->children() : _rTreeStore->children()).begin();
+    for (size_t i = 0u; treeIter and i < numKept; ++i) ++treeIter;
+    while (treeIter) {
+        Gtk::TreeRow row = *treeIter;
+        // only the master deletes the widgets
+        if (row.get_value(_columns.colSharedNodesMasterId) <= 0) {
+            for (CtAnchoredWidget* pCtAnchoredWidget : row.get_value(_columns.colAnchoredWidgets)) delete pCtAnchoredWidget;
+        }
+        _iter_delete_anchored_widgets(row.children());
+        treeIter = _rTreeStore->erase(treeIter);
+    }
+}
+
 void CtTreeStore::treeview_set_tree_path_n_text_cursor(CtTreeView* pTreeView,
                                                        const std::string& node_path,
                                                        const int cursor_pos,

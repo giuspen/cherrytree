@@ -321,13 +321,6 @@ void CtProtectedAreas::load_records(std::vector<CtProtectedAreaRecord> records,
     }
 }
 
-std::vector<gint64> CtProtectedAreas::take_area_ids_to_remove()
-{
-    std::vector<gint64> ids{_areaIdsToRemove.begin(), _areaIdsToRemove.end()};
-    _areaIdsToRemove.clear();
-    return ids;
-}
-
 void CtProtectedAreas::clear()
 {
     timer_stop();
@@ -337,6 +330,7 @@ void CtProtectedAreas::clear()
     _derivedKeys.clear();
     _records.clear();
     _sealedChecksums.clear();
+    _areaIdsToRemove.clear();
     _maxNodeId = 0;
 }
 

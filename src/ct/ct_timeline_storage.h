@@ -34,8 +34,10 @@ public:
 
     ~CtTimelineStorage();
 
-    void writeEntries(const std::vector<CtTimelineEntry>& entries);
-    std::vector<CtTimelineEntry> readEntries();
+    // Replaces the entries of the file. False when it fails, and the file stays as it was
+    bool writeEntries(const std::vector<CtTimelineEntry>& entries);
+    // pIsRead: whether all the entries could be read, to tell a file without entries from one that is locked
+    std::vector<CtTimelineEntry> readEntries(bool* pIsRead = nullptr);
     void close();
 
 private:

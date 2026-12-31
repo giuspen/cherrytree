@@ -256,6 +256,20 @@ msgstr "Fișierele pentru citirea textului din imagini nu sunt în %s"
 msgid "The files to read the text of images in %s do not work"
 msgstr "Fișierele pentru citirea textului din imagini din %s nu funcționează"
 
+msgid "The content of these password protected areas will be left out of the import:"
+msgstr "Conținutul acestor zone protejate cu parolă nu va fi importat:"
+
+#, c-format
+msgid "The file '%s' could not be imported."
+msgstr "Fișierul '%s' nu a putut fi importat."
+
+#, c-format
+msgid "The file as it was before is now in %s"
+msgstr "Fișierul așa cum era înainte este acum în %s"
+
+msgid "The document was saved, but the file could not be made smaller."
+msgstr "Documentul a fost salvat, dar fișierul nu a putut fi micșorat."
+
 msgid "No Table is Selected."
 msgstr "Niciun text nu a fost selectat."
 

@@ -251,6 +251,20 @@ msgstr "Failų paveikslėlių tekstui skaityti nėra čia: %s"
 msgid "The files to read the text of images in %s do not work"
 msgstr "Failai paveikslėlių tekstui skaityti neveikia čia: %s"
 
+msgid "The content of these password protected areas will be left out of the import:"
+msgstr "Šių slaptažodžiu apsaugotų sričių turinys nebus importuotas:"
+
+#, c-format
+msgid "The file '%s' could not be imported."
+msgstr "Failo '%s' nepavyko importuoti."
+
+#, c-format
+msgid "The file as it was before is now in %s"
+msgstr "Ankstesnės būsenos failas dabar yra čia: %s"
+
+msgid "The document was saved, but the file could not be made smaller."
+msgstr "Dokumentas išsaugotas, bet failo sumažinti nepavyko."
+
 msgid "No Table is Selected."
 msgstr "Nepasirinkta lentelė."
 

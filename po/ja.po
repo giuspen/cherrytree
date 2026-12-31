@@ -251,6 +251,20 @@ msgstr "画像の文字を読み取るためのファイルが %s にありま�
 msgid "The files to read the text of images in %s do not work"
 msgstr "%s にある、画像の文字を読み取るためのファイルが機能しません"
 
+msgid "The content of these password protected areas will be left out of the import:"
+msgstr "パスワードで保護された次の領域の内容はインポートされません:"
+
+#, c-format
+msgid "The file '%s' could not be imported."
+msgstr "ファイル '%s' をインポートできませんでした。"
+
+#, c-format
+msgid "The file as it was before is now in %s"
+msgstr "以前の状態のファイルは現在 %s にあります"
+
+msgid "The document was saved, but the file could not be made smaller."
+msgstr "ドキュメントは保存されましたが、ファイルを小さくできませんでした。"
+
 msgid "No Table is Selected."
 msgstr "表が選択されていません。"
 
