@@ -96,7 +96,8 @@ private:
 
 const char ALL_ROWS[]{"SELECT node_id, name, txt, level FROM node ORDER BY node_id"};
 
-#ifndef _WIN32
+#if !defined(_WIN32) && !defined(__APPLE__)
+#define CAN_REPLACE_PWRITE // macOS stops a program that writes in a file of its sqlite with another function
 off_t diskFullAt{0};       // sqlite cannot write after this place of a file
 off_t diskSpace{0};        // what sqlite can still write
 std::string folderToClose; // it cannot be changed any more once sqlite writes far in a file
@@ -133,6 +134,9 @@ void set_pwrite(sqlite3_syscall_ptr pFunction)
     sqlite3_vfs* const pVfs = sqlite3_vfs_find(nullptr);
     for (const char* const name : {"pwrite", "pwrite64"}) (void)pVfs->xSetSystemCall(pVfs, name, pFunction);
 }
+#endif // !_WIN32 && !__APPLE__
+
+#ifndef _WIN32
 
 // No file can grow over a size, as if the disk was full, for all the functions that write
 class FileSizeLimit
@@ -428,6 +432,7 @@ TEST_P(FailedSaveTest, NothingIsWritten)
 }
 
 #ifndef _WIN32
+#ifdef CAN_REPLACE_PWRITE
 TEST_P(FailedSaveTest, DiskFull)
 {
     run([this]() {
@@ -458,6 +463,7 @@ TEST_P(FailedSaveTest, DiskFull)
         EXPECT_TRUE(opens(path));
     });
 }
+#endif // CAN_REPLACE_PWRITE
 
 // The formats that are written again from the start
 TEST_P(FailedSaveTest, DiskFullInTheOtherFormats)
@@ -562,6 +568,7 @@ TEST_P(FailedSaveTest, DiskFullInAFolder)
     });
 }
 
+#ifdef CAN_REPLACE_PWRITE
 // ── a vacuum that fails, after the document was written ────────────────────
 
 TEST_P(FailedSaveTest, VacuumWithTheDiskFull)
@@ -626,6 +633,8 @@ TEST_P(NotRestoredTest, TheErrorSaysWhereItIs)
     });
 }
 
+#endif // CAN_REPLACE_PWRITE
+
 // ── a file that is not there any more ──────────────────────────────────────
 
 TEST_P(FailedSaveTest, FileIsMissing) // not in Windows, where a file that is open cannot be moved
@@ -653,9 +662,15 @@ TEST_P(FailedSaveTest, FileIsMissing) // not in Windows, where a file that is op
         fs::remove(path);
         type("d", "rescued ");
         EXPECT_FALSE(save(error));
+#ifndef __APPLE__
         EXPECT_TRUE(save_as(rescued, error)) << error.raw();
         EXPECT_EQ(before, query(rescued, "SELECT count(*) FROM node"));
         EXPECT_NE(std::string::npos, query(rescued, ALL_ROWS).find("rescued "));
+#else // __APPLE__: its sqlite does not read a file that was deleted
+        EXPECT_FALSE(save_as(rescued, error));
+        EXPECT_NE("", error.raw());
+        EXPECT_FALSE(fs::exists(rescued));
+#endif // __APPLE__
         EXPECT_FALSE(fs::exists(path));
     });
 }
