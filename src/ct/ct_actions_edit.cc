@@ -61,6 +61,9 @@ void CtActions::requested_step_back()
         spdlog::debug("Undo: Current node is read-only or error");
         return;
     }
+    // What is half drawn is not a step yet
+    auto pOverlay = _pCtMainWin->get_drawing_overlay();
+    if (pOverlay and pOverlay->cancelDrag()) return;
 
     auto pBridge = _pCtMainWin->get_command_bridge();
     if (pBridge && pBridge->canUndo()) {
@@ -78,6 +81,8 @@ void CtActions::requested_step_ahead()
     CtTreeIter currTreeIter = _pCtMainWin->curr_tree_iter();
     if (not currTreeIter) return;
     if (not _is_curr_node_not_read_only_or_error()) return;
+    auto pOverlay = _pCtMainWin->get_drawing_overlay();
+    if (pOverlay and pOverlay->cancelDrag()) return;
 
     auto pBridge = _pCtMainWin->get_command_bridge();
     if (pBridge && pBridge->canRedo()) {

@@ -27,9 +27,11 @@
 #include <set>
 #include <map>
 #include <functional>
+#include <memory>
 #include <gtkmm.h>
 
 class CtMainWin;
+class CtNodeModel;
 
 enum class CtDrawingElementType {
     Freehand,
@@ -157,6 +159,8 @@ public:
 
     void setDrawingMode(bool on);
     bool isDrawingMode() const { return _drawingMode; }
+    // False when nothing is being dragged
+    bool cancelDrag();
 
     void setDeleteStrokeMode(bool on) { _deleteStrokeMode = on; }
     bool isDeleteStrokeMode() const { return _deleteStrokeMode; }
@@ -293,6 +297,8 @@ private:
     Gtk::DrawingArea _drawingArea;
 
     bool _drawingMode{false};
+    std::optional<CtDrawingCanvas> _canvasBeforeDrag;
+    std::weak_ptr<CtNodeModel> _dragNode; // the page of _canvasBeforeDrag
     int _selectedCanvasIdx{-1};
     bool _deleteStrokeMode{false};
     bool _createCanvasMode{false};

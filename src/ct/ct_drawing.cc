@@ -29,9 +29,10 @@
 #include <algorithm>
 #include <map>
 
+// Black when it is not a colour, as can be in a damaged document
 static void parseColor(const std::string& hex, double& r, double& g, double& b)
 {
-    if (hex.size() == 7 && hex[0] == '#') {
+    if (hex.size() == 7 && hex[0] == '#' && std::string::npos == hex.find_first_not_of("0123456789abcdefABCDEF", 1)) {
         r = std::stoi(hex.substr(1, 2), nullptr, 16) / 255.0;
         g = std::stoi(hex.substr(3, 2), nullptr, 16) / 255.0;
         b = std::stoi(hex.substr(5, 2), nullptr, 16) / 255.0;
@@ -303,7 +304,7 @@ void CtDrawingOverlay::setDrawingMode(bool on)
     if (!on) {
         _deleteStrokeMode = false;
         _createCanvasMode = false;
-        _dragType = CtDrawingDragType::None;
+        (void)cancelDrag();
         _previewActive = false;
         _hideToolbar();
     }
@@ -326,6 +327,25 @@ void CtDrawingOverlay::setDrawingMode(bool on)
         _drawingArea.grab_focus();
         updateScrollableExtent();
     }
+}
+
+// What is being dragged or drawn is left as it was before
+bool CtDrawingOverlay::cancelDrag()
+{
+    if (CtDrawingDragType::None == _dragType) return false;
+    const bool changesCanvas = CtDrawingDragType::CreateCanvas != _dragType and CtDrawingDragType::SelectBand != _dragType;
+    if (changesCanvas and _canvasBeforeDrag and _selectedCanvasIdx >= 0) {
+        // The page that is shown can be another one already
+        const auto pNode = _dragNode.lock();
+        if (pNode and static_cast<size_t>(_selectedCanvasIdx) < pNode->getDrawingCanvases().size()) {
+            pNode->getDrawingCanvasesMut()[static_cast<size_t>(_selectedCanvasIdx)] = *_canvasBeforeDrag;
+        }
+    }
+    if (CtDrawingDragType::Draw == _dragType) _previewActive = false;
+    _dragType = CtDrawingDragType::None;
+    _canvasBeforeDrag.reset();
+    _drawingArea.queue_draw();
+    return true;
 }
 
 void CtDrawingOverlay::setCurrentTool(CtDrawingTool tool)
@@ -2611,6 +2631,8 @@ bool CtDrawingOverlay::_onButtonPress(GdkEventButton* event)
     const auto& canvas = nodeModel->getDrawingCanvases()[ci];
     auto zone = _hitTest(event->x, event->y, canvas, hScroll, vScroll, zoom);
 
+    _canvasBeforeDrag = canvas;
+    _dragNode = nodeModel;
     _dragStartX = event->x;
     _dragStartY = event->y;
     _dragCanvasOrigX = canvas.x;
@@ -3824,6 +3846,12 @@ bool CtDrawingOverlay::_onButtonRelease(GdkEventButton* event)
         compound->setDrawingCanvasIdx(static_cast<int>(ci));
         compound->setDocumentModel(bridge->getDocumentModel());
         bool anyChanged = false;
+
+        // A click on the handle: the press has already written the rotation into the points
+        if (event->x == _dragStartX && event->y == _dragStartY && _canvasBeforeDrag) {
+            canvas = *_canvasBeforeDrag;
+            _scaleOrigPoints.clear();
+        }
 
         for (auto& [idx, origPts] : _scaleOrigPoints) {
             if (static_cast<size_t>(idx) >= canvas.strokes.size()) continue;
