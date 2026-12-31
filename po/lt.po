@@ -243,6 +243,14 @@ msgid "This Feature is Not Available in Automatic Syntax Highlighting Nodes."
 msgstr ""
 "Ši savybė yra negalima Automatinės Sintaksės Pažymėjimo tipo užrašuose."
 
+#, c-format
+msgid "The files to read the text of images are not in %s"
+msgstr "Failų paveikslėlių tekstui skaityti nėra čia: %s"
+
+#, c-format
+msgid "The files to read the text of images in %s do not work"
+msgstr "Failai paveikslėlių tekstui skaityti neveikia čia: %s"
+
 msgid "No Table is Selected."
 msgstr "Nepasirinkta lentelė."
 

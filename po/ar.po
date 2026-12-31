@@ -241,6 +241,14 @@ msgstr "هذه الميزة متاحة فقط في أفرع النص المنس�
 msgid "This Feature is Not Available in Automatic Syntax Highlighting Nodes."
 msgstr "هذه الميزة غير متوفرة في الأفرع ذات التنسيق التلقائي."
 
+#, c-format
+msgid "The files to read the text of images are not in %s"
+msgstr "ملفات قراءة نص الصور غير موجودة في %s"
+
+#, c-format
+msgid "The files to read the text of images in %s do not work"
+msgstr "ملفات قراءة نص الصور في %s لا تعمل"
+
 msgid "No Table is Selected."
 msgstr "لم يتم تحديد أي نص."
 

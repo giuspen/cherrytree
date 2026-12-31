@@ -307,6 +307,7 @@ void CtDialogs::image_handle_dialog(Gtk::Window& parent_win,
         Gtk::SpinButton* pSpinW{nullptr};
         Gtk::SpinButton* pSpinH{nullptr};
         sigc::connection ocrPollTimer;
+        std::function<void()> ocr_restore; // the text of the image as it was before the scan
     };
     auto s = std::make_shared<State>();
     s->width = rOriginalPixbuf->get_width();
@@ -419,7 +420,7 @@ void CtDialogs::image_handle_dialog(Gtk::Window& parent_win,
         const gint64 imageNodeId = pCtMainWin ? pCtMainWin->curr_tree_iter().get_node_id() : 0;
         pButtonOcrRescan->signal_clicked().connect([s, pCtMainWin, imageNodeId, pImagePng, pLabelOcrStatus, pButtonOcrShow](){
             if (not pCtMainWin) return;
-            auto* pOcr = pCtMainWin->get_ocr_manager();
+            auto* pOcr = pCtMainWin->get_ocr_manager_or_tell();
             if (not pOcr) return;
             if (not pOcr->enqueue(pImagePng->get_raw_blob(),
                                   imageNodeId,
@@ -430,8 +431,15 @@ void CtDialogs::image_handle_dialog(Gtk::Window& parent_win,
                     Glib::ustring::compose("<b>%1:</b> %2", _("OCR"), _("Queue full, try later")));
                 return;
             }
+            const Glib::ustring oldText = pImagePng->get_ocr_text();
+            const std::string oldBoxes = pImagePng->get_ocr_boxes();
             pImagePng->set_ocr_text("");
             pImagePng->set_ocr_boxes("");
+            s->ocr_restore = [pImagePng, oldText, oldBoxes]() {
+                if (not pImagePng->get_ocr_boxes().empty()) return;
+                pImagePng->set_ocr_text(oldText);
+                pImagePng->set_ocr_boxes(oldBoxes);
+            };
             const size_t total = pOcr->total_enqueued();
             pCtMainWin->get_status_bar().ocrLabel.set_markup(
                 Glib::ustring::compose(" <small>OCR: %1/%2</small> ",
@@ -441,13 +449,16 @@ void CtDialogs::image_handle_dialog(Gtk::Window& parent_win,
                 Glib::ustring::compose("<b>%1:</b> %2", _("OCR"), _("Scanning...")));
             pButtonOcrShow->set_sensitive(false);
             s->ocrPollTimer.disconnect();
-            s->ocrPollTimer = Glib::signal_timeout().connect([pOcr, pImagePng, pLabelOcrStatus, pButtonOcrShow](){
+            s->ocrPollTimer = Glib::signal_timeout().connect([ocr_restore = s->ocr_restore, pOcr, pImagePng, pLabelOcrStatus, pButtonOcrShow](){
                 if (pImagePng->get_ocr_boxes().empty()) {
                     if (pOcr->pending_count() > 0 or not pOcr->resultQueue.empty()) return true;
                     // the image could not be read
-                    pLabelOcrStatus->set_markup(
-                        Glib::ustring::compose("<b>%1:</b> %2", _("OCR"), _("Not scanned")));
-                    return false;
+                    ocr_restore();
+                    if (pImagePng->get_ocr_boxes().empty()) {
+                        pLabelOcrStatus->set_markup(
+                            Glib::ustring::compose("<b>%1:</b> %2", _("OCR"), _("Not scanned")));
+                        return false;
+                    }
                 }
                 pLabelOcrStatus->set_markup(
                     Glib::ustring::compose("<b>%1:</b> %2", _("OCR"), _("Scanned")));
@@ -595,6 +606,7 @@ void CtDialogs::image_handle_dialog(Gtk::Window& parent_win,
 
     pDialog->signal_response().connect([pDialog, s, pImagePng, onAccept](int response) {
         s->ocrPollTimer.disconnect();
+        if (s->ocr_restore) s->ocr_restore();
         if (pImagePng) pImagePng->clear_ocr_highlight();
         if (Gtk::RESPONSE_ACCEPT == response && onAccept) {
             double x, y, w, h;

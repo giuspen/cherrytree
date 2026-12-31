@@ -246,6 +246,14 @@ msgstr ""
 "Esta característica no está disponible en nodos con resaltado automático de "
 "sintaxis."
 
+#, c-format
+msgid "The files to read the text of images are not in %s"
+msgstr "Los archivos para leer el texto de las imágenes no están en %s"
+
+#, c-format
+msgid "The files to read the text of images in %s do not work"
+msgstr "Los archivos para leer el texto de las imágenes que están en %s no funcionan"
+
 msgid "No Table is Selected."
 msgstr "No hay texto seleccionado."
 

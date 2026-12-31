@@ -204,6 +204,10 @@ public:
     GtkSourceLanguageManager*         get_language_manager() { return _pGtkSourceLanguageManager; }
 #ifdef HAVE_NCNN
     CtOcrManager*                     get_ocr_manager() { _init_ocr_manager(); return _pOcrManager.get(); }
+    // For a command of the user, who is told when the models are missing or do not work
+    CtOcrManager*                     get_ocr_manager_or_tell();
+    // For the tests, before the first image is read
+    void                              set_ocr_model_dir(const std::string& modelDir) { _ocrModelDir = modelDir; }
 #else
     CtOcrManager*                     get_ocr_manager() { return nullptr; }
 #endif
@@ -461,7 +465,9 @@ private:
     std::unique_ptr<CtDrawingOverlay> _pDrawingOverlay;
 #ifdef HAVE_NCNN
     std::unique_ptr<CtOcrManager> _pOcrManager;
+    std::string _ocrModelDir{CtOcrManager::model_dir()};
     bool _ocrAvailable{false};
+    bool _ocrAskedByUser{false};
     std::vector<gint64> _ocrNodeIds;
     size_t _ocrNodeIdx{0};
     int _ocrImgSkip{0};
@@ -470,6 +476,8 @@ private:
     void _ocr_enqueue_incremental();
     void _ocr_enqueue_next_node();
     void _on_ocr_result_ready();
+    void _on_ocr_failed();
+    void _ocr_failed_dialog();
     void _process_one_ocr_result();
 #endif
     std::unique_ptr<CtTimelinePanel>   _uCtTimelinePanel;

@@ -239,6 +239,14 @@ msgstr "यह सुविधा केवल रिच टेक्स्ट �
 msgid "This Feature is Not Available in Automatic Syntax Highlighting Nodes."
 msgstr "यह सुविधा स्वचालित सिंटैक्स हाइलाइटिंग नोड्स में उपलब्ध नहीं है।"
 
+#, c-format
+msgid "The files to read the text of images are not in %s"
+msgstr "छवियों का पाठ पढ़ने वाली फ़ाइलें %s में नहीं हैं"
+
+#, c-format
+msgid "The files to read the text of images in %s do not work"
+msgstr "%s में छवियों का पाठ पढ़ने वाली फ़ाइलें काम नहीं करतीं"
+
 msgid "No Table is Selected."
 msgstr "कोई तालिका चयनित नहीं है।"
 

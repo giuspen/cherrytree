@@ -246,6 +246,14 @@ msgstr ""
 "Deze eigenschap is niet beschikbaar voor knopen met automatische syntax "
 "markering."
 
+#, c-format
+msgid "The files to read the text of images are not in %s"
+msgstr "De bestanden om tekst in afbeeldingen te lezen staan niet in %s"
+
+#, c-format
+msgid "The files to read the text of images in %s do not work"
+msgstr "De bestanden om tekst in afbeeldingen te lezen in %s werken niet"
+
 msgid "No Table is Selected."
 msgstr "Geen tabel geselecteerd."
 

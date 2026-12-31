@@ -240,6 +240,14 @@ msgstr "Ta funkcja jest dostępna tylko w gałęziach z formatowaniem."
 msgid "This Feature is Not Available in Automatic Syntax Highlighting Nodes."
 msgstr "Ta funkcja nie jest dostępna w gałęzi z kolorowaniem składni."
 
+#, c-format
+msgid "The files to read the text of images are not in %s"
+msgstr "Plików do odczytu tekstu z obrazów nie ma w %s"
+
+#, c-format
+msgid "The files to read the text of images in %s do not work"
+msgstr "Pliki do odczytu tekstu z obrazów w %s nie działają"
+
 msgid "No Table is Selected."
 msgstr "Nie zaznaczono tabeli."
 

@@ -253,6 +253,14 @@ msgstr ""
 "Αυτή η ιδιότητα ΔΕΝ είναι διαθέσιμη στους κόμβους με σύνταξη αυτόματης "
 "επισήμανσης."
 
+#, c-format
+msgid "The files to read the text of images are not in %s"
+msgstr "Τα αρχεία για την ανάγνωση κειμένου από εικόνες δεν βρίσκονται στο %s"
+
+#, c-format
+msgid "The files to read the text of images in %s do not work"
+msgstr "Τα αρχεία για την ανάγνωση κειμένου από εικόνες στο %s δεν λειτουργούν"
+
 msgid "No Table is Selected."
 msgstr "Δεν έχει επιλεγεί πίνακας."
 

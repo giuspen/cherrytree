@@ -62,7 +62,13 @@ public:
     void enqueue_all_missing(CtTreeStore& treeStore);
     void enqueue_all(CtTreeStore& treeStore);
 
-    static bool is_available();
+    static std::string model_dir();
+    // The models are installed
+    static bool is_available(const std::string& modelDir = model_dir());
+    // The models do not work: no image is waiting any more and none will be read
+    bool has_failed() const { return _hasFailed; }
+    // After has_failed(): load the models again, the files may have been repaired
+    void try_again();
     // Keep the work of the calling thread out of the way of the user interface: it uses one
     // core at most, and gives way to the threads of the user interface
     static void make_current_thread_background();
@@ -70,6 +76,7 @@ public:
     size_t total_enqueued() const;
 
     Glib::Dispatcher dispatcherOcrResult;
+    Glib::Dispatcher dispatcherFailed;
     ThreadSafeDEQueue<CtOcrResult, 256> resultQueue;
 
     struct OcrData {
@@ -79,12 +86,14 @@ public:
 
 private:
     void _worker_func();
+    void _drop_waiting();
     OcrData _run_ocr(const std::string& pngBlob);
 
     ThreadSafeDEQueue<CtOcrWorkItem*, 1024> _workQueue;
     std::thread _workerThread;
     std::atomic<bool> _shutDown{false};
     std::atomic<bool> _hasWork{false};
+    std::atomic<bool> _hasFailed{false};
     std::mutex _workerMutex;
     std::condition_variable _workerCv;
     std::atomic<size_t> _pendingCount{0};

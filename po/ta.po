@@ -240,6 +240,14 @@ msgstr "இந்த அம்சம் செழுமையான உரை �
 msgid "This Feature is Not Available in Automatic Syntax Highlighting Nodes."
 msgstr "இந்த அம்சம் தானியங்கி தொடரியல் சிறப்பம்ச முனைகளில் கிடைக்காது."
 
+#, c-format
+msgid "The files to read the text of images are not in %s"
+msgstr "படங்களின் உரையைப் படிக்கும் கோப்புகள் %s இல் இல்லை"
+
+#, c-format
+msgid "The files to read the text of images in %s do not work"
+msgstr "%s இல் உள்ள படங்களின் உரையைப் படிக்கும் கோப்புகள் வேலை செய்யவில்லை"
+
 msgid "No Table is Selected."
 msgstr "எந்த அட்டவணையும் தேர்ந்தெடுக்கப்படவில்லை."
 

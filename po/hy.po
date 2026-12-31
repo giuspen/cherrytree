@@ -243,6 +243,14 @@ msgid "This Feature is Not Available in Automatic Syntax Highlighting Nodes."
 msgstr ""
 "Այս հատկությունը հասանելի չէ շարահյուսական ինքնաշխատ գունանշմամբ ճյուղերում։"
 
+#, c-format
+msgid "The files to read the text of images are not in %s"
+msgstr "Պատկերների տեքստը կարդալու նիշքերը %s-ում չեն"
+
+#, c-format
+msgid "The files to read the text of images in %s do not work"
+msgstr "Պատկերների տեքստը կարդալու նիշքերը %s-ում չեն աշխատում"
+
 msgid "No Table is Selected."
 msgstr "Որևէ աղյուսակ չի ընտրված"
 

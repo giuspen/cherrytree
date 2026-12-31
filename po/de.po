@@ -250,6 +250,14 @@ msgstr ""
 "Diese Eigenschaft ist nicht in Knoten mit automatischer Syntaxhervorhebung "
 "verfügbar."
 
+#, c-format
+msgid "The files to read the text of images are not in %s"
+msgstr "Die Dateien zum Lesen von Text in Bildern sind nicht in %s"
+
+#, c-format
+msgid "The files to read the text of images in %s do not work"
+msgstr "Die Dateien zum Lesen von Text in Bildern in %s funktionieren nicht"
+
 msgid "No Table is Selected."
 msgstr "Es ist keine Tabelle ausgewählt."
 

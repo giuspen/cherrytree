@@ -248,6 +248,14 @@ msgstr ""
 "Această caracteristică nu este disponibilă în noduri cu subliniere a "
 "sintaxei automata."
 
+#, c-format
+msgid "The files to read the text of images are not in %s"
+msgstr "Fișierele pentru citirea textului din imagini nu sunt în %s"
+
+#, c-format
+msgid "The files to read the text of images in %s do not work"
+msgstr "Fișierele pentru citirea textului din imagini din %s nu funcționează"
+
 msgid "No Table is Selected."
 msgstr "Niciun text nu a fost selectat."
 

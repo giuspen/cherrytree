@@ -241,6 +241,14 @@ msgstr "이 기능은 서식있는 텍스트 노트에서만 사용할 수 있�
 msgid "This Feature is Not Available in Automatic Syntax Highlighting Nodes."
 msgstr "이 기능은 자동 구문 강조 노트에서는 사용할 수 없습니다."
 
+#, c-format
+msgid "The files to read the text of images are not in %s"
+msgstr "그림의 글자를 읽는 파일이 %s에 없습니다"
+
+#, c-format
+msgid "The files to read the text of images in %s do not work"
+msgstr "%s에 있는 그림의 글자를 읽는 파일이 작동하지 않습니다"
+
 msgid "No Table is Selected."
 msgstr "텍스트가 선택되어 있지 않습니다."
 

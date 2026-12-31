@@ -239,6 +239,14 @@ msgstr "此功能仅在富文本节点中有效"
 msgid "This Feature is Not Available in Automatic Syntax Highlighting Nodes."
 msgstr "此功能在代码自动高亮的节点中无效"
 
+#, c-format
+msgid "The files to read the text of images are not in %s"
+msgstr "用于识别图片文字的文件不在 %s 中"
+
+#, c-format
+msgid "The files to read the text of images in %s do not work"
+msgstr "%s 中用于识别图片文字的文件无法使用"
+
 msgid "No Table is Selected."
 msgstr "没有表格被选择"
 

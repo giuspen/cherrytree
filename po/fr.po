@@ -250,6 +250,14 @@ msgstr ""
 "Cette option n'est pas disponible pour les nœuds en coloration syntaxique "
 "automatique."
 
+#, c-format
+msgid "The files to read the text of images are not in %s"
+msgstr "Les fichiers pour lire le texte des images ne sont pas dans %s"
+
+#, c-format
+msgid "The files to read the text of images in %s do not work"
+msgstr "Les fichiers pour lire le texte des images dans %s ne fonctionnent pas"
+
 msgid "No Table is Selected."
 msgstr "Aucun tableau n'est sélectionné."
 

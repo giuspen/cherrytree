@@ -409,6 +409,148 @@ TEST(OcrScanGui, ModelsInAFolderWithLettersOfOtherLanguages)
     });
 }
 
+namespace {
+
+const std::vector<std::string> MODEL_FILES{"PP_LCNet_x0_25_textline_ori.bin", "PP_LCNet_x0_25_textline_ori.param",
+                                           "PP_OCRv6_tiny_det.bin", "PP_OCRv6_tiny_det.param",
+                                           "PP_OCRv6_tiny_rec.bin", "PP_OCRv6_tiny_rec.param", "ppocr_keys_v6_tiny.txt"};
+
+// A copy of the models, to damage it
+class ModelsCopy
+{
+public:
+    ModelsCopy()
+    {
+        g_autofree gchar* pDir = g_dir_make_tmp("ct_models_XXXXXX", nullptr);
+        _dir = pDir;
+        for (const std::string& name : MODEL_FILES) repair(name);
+    }
+    ~ModelsCopy() { fs::remove_all(_dir); }
+    std::string dir() const { return _dir.string(); }
+    void remove(const std::string& name) { EXPECT_TRUE(fs::remove(_dir / name)); }
+    void cut_in_half(const std::string& name)
+    {
+        const std::string content = Glib::file_get_contents((_dir / name).string());
+        g_file_set_contents((_dir / name).c_str(), content.data(), content.size() / 2, nullptr);
+    }
+    void repair(const std::string& name)
+    {
+        if (fs::exists(_dir / name)) remove(name);
+        EXPECT_TRUE(fs::copy_file(fs::get_cherrytree_datadir() / "data" / "ocr_models" / name, _dir / name));
+    }
+
+private:
+    fs::path _dir;
+};
+
+CtImagePng* first_image(CtMainWin* pWin)
+{
+    for (auto* pWidget : pWin->get_tree_store().get_node_from_node_id(2).get_anchored_widgets_fast()) {
+        if (auto* pImage = dynamic_cast<CtImagePng*>(pWidget)) return pImage;
+    }
+    return nullptr;
+}
+
+} // namespace
+
+TEST(OcrScanGui, DamagedFilesGiveAnErrorAndNoResult)
+{
+    run_app([](CtMainWin* pWin) {
+        CtImagePng* pImage = first_image(pWin);
+        ASSERT_TRUE(pImage);
+        ModelsCopy models;
+        for (const std::string& name : MODEL_FILES) {
+            SCOPED_TRACE(name);
+            models.cut_in_half(name);
+            CtOcrManager ocrManager{models.dir()};
+            (void)ocrManager.enqueue(pImage->get_raw_blob(), 2, pImage);
+            EXPECT_TRUE(run_events_until(10000, [&]{ return ocrManager.has_failed(); }));
+            run_events_for(200);
+            EXPECT_TRUE(ocrManager.resultQueue.empty()) << "read: '" << ocrManager.resultQueue.pop_front().ocrText << "'";
+            models.repair(name);
+        }
+    });
+}
+
+TEST(OcrScanGui, NotAvailableWithoutOneOfTheFiles)
+{
+    run_app([](CtMainWin*) {
+        ModelsCopy models;
+        EXPECT_TRUE(CtOcrManager::is_available(models.dir()));
+        for (const std::string& name : MODEL_FILES) {
+            models.remove(name);
+            EXPECT_FALSE(CtOcrManager::is_available(models.dir())) << name;
+            models.repair(name);
+        }
+        EXPECT_TRUE(CtOcrManager::is_available(models.dir()));
+    });
+}
+
+// Closes the dialogs that open, and keeps their texts
+class DialogTexts
+{
+public:
+    DialogTexts()
+    {
+        _timer = Glib::signal_timeout().connect([this]() {
+            for (Gtk::Window* pWindow : Gtk::Window::list_toplevels()) {
+                auto* pDialog = dynamic_cast<Gtk::MessageDialog*>(pWindow);
+                if (not pDialog or not pDialog->is_visible()) continue;
+                if (auto* pLabel = dynamic_cast<Gtk::Label*>(pDialog->get_message_area()->get_children().front())) {
+                    texts.push_back(pLabel->get_text());
+                }
+                pDialog->response(Gtk::RESPONSE_CLOSE);
+            }
+            return true;
+        }, 50);
+    }
+    ~DialogTexts() { _timer.disconnect(); }
+    std::vector<std::string> texts;
+
+private:
+    sigc::connection _timer;
+};
+
+TEST(OcrScanGui, DamagedModelsAreToldToTheUserOnly)
+{
+    run_app([](CtMainWin* pWin) {
+        CtImagePng* pImage = first_image(pWin);
+        ASSERT_TRUE(pImage);
+        ModelsCopy models;
+        models.cut_in_half("ppocr_keys_v6_tiny.txt");
+        pWin->set_ocr_model_dir(models.dir());
+        DialogTexts dialogs;
+
+        // the scan that starts alone: no dialog, no text and nothing in the status bar
+        CtOcrManager* pOcr = pWin->get_ocr_manager();
+        ASSERT_TRUE(pOcr);
+        ASSERT_TRUE(run_events_until(10000, [&]{ return pOcr->has_failed(); }));
+        run_events_for(4000);
+        EXPECT_EQ(0u, dialogs.texts.size());
+        EXPECT_EQ(0u, pOcr->pending_count());
+        EXPECT_EQ(0, count_read(pWin));
+        EXPECT_FALSE(pWin->get_status_bar().ocrLabel.is_visible());
+
+        // a command of the user: an error, and the text that was read before stays
+        pImage->set_ocr_text("before");
+        pImage->set_ocr_boxes("10,10");
+        pWin->get_ct_actions()->reocr_all_images();
+        ASSERT_TRUE(run_events_until(10000, [&]{ return not dialogs.texts.empty(); }));
+        run_events_for(300);
+        ASSERT_EQ(1u, dialogs.texts.size());
+        EXPECT_NE(std::string::npos, dialogs.texts.front().find(models.dir())) << dialogs.texts.front();
+        EXPECT_FALSE(pWin->get_status_bar().ocrLabel.is_visible());
+        EXPECT_EQ("before", pImage->get_ocr_text().raw());
+
+        // the files are repaired
+        models.repair("ppocr_keys_v6_tiny.txt");
+        pWin->get_ct_actions()->reocr_all_images();
+        EXPECT_TRUE(run_events_until(120000, [&]{ return pOcr->pending_count() == 0 and pOcr->resultQueue.empty(); }));
+        EXPECT_EQ(kImages, count_read(pWin));
+        EXPECT_EQ(1u, dialogs.texts.size());
+    });
+}
+
 TEST(OcrScanGui, ClosingBeforeTheScanStarts)
 {
 #if defined(__GLIBC__)

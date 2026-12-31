@@ -244,6 +244,14 @@ msgstr "Bu Özellik Sadece Zengin Metin Biçimindeki Notlarda Kullanılabilir."
 msgid "This Feature is Not Available in Automatic Syntax Highlighting Nodes."
 msgstr "Bu Özellik Otomatik Söz Dizimi Kurallı Notlarda Kullanılamaz."
 
+#, c-format
+msgid "The files to read the text of images are not in %s"
+msgstr "Resimlerdeki metni okuma dosyaları burada değil: %s"
+
+#, c-format
+msgid "The files to read the text of images in %s do not work"
+msgstr "Resimlerdeki metni okuma dosyaları burada çalışmıyor: %s"
+
 msgid "No Table is Selected."
 msgstr "Seçili Tablo Yok."
 

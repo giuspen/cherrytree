@@ -243,6 +243,14 @@ msgstr "Ez a funkció csak Rich Text csomópontokon érhető el."
 msgid "This Feature is Not Available in Automatic Syntax Highlighting Nodes."
 msgstr "Ez a funkció nem elérhető szintaxiskiemelt csomópontokon."
 
+#, c-format
+msgid "The files to read the text of images are not in %s"
+msgstr "A képek szövegének olvasásához szükséges fájlok nincsenek itt: %s"
+
+#, c-format
+msgid "The files to read the text of images in %s do not work"
+msgstr "A képek szövegének olvasásához szükséges fájlok nem működnek itt: %s"
+
 msgid "No Table is Selected."
 msgstr "Nincs kijelölt szöveg."
 

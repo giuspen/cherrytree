@@ -243,6 +243,14 @@ msgstr "Ta možnost je na voljo le v vozliščih z bogatim besedilom."
 msgid "This Feature is Not Available in Automatic Syntax Highlighting Nodes."
 msgstr "Ta možnost ni na voljo v vozliščih s samodejnim poudarjanjem sintakse."
 
+#, c-format
+msgid "The files to read the text of images are not in %s"
+msgstr "Datotek za branje besedila s slik ni v %s"
+
+#, c-format
+msgid "The files to read the text of images in %s do not work"
+msgstr "Datoteke za branje besedila s slik v %s ne delujejo"
+
 msgid "No Table is Selected."
 msgstr "Ni izbranega besedila."
 

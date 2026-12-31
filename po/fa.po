@@ -243,6 +243,14 @@ msgstr "این قابلیت فقط در گره های متن غنی وجود د�
 msgid "This Feature is Not Available in Automatic Syntax Highlighting Nodes."
 msgstr "این قابلیت در گره های رنگ آمیخته نوشتاری خودکار وجود ندارد."
 
+#, c-format
+msgid "The files to read the text of images are not in %s"
+msgstr "فایل‌های خواندن متن تصویرها در %s نیستند"
+
+#, c-format
+msgid "The files to read the text of images in %s do not work"
+msgstr "فایل‌های خواندن متن تصویرها در %s کار نمی‌کنند"
+
 msgid "No Table is Selected."
 msgstr "جدولی انتخاب نشده است."
 

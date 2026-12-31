@@ -244,6 +244,14 @@ msgstr ""
 "Denna funktion finns inte tillgänglig i poster med automatisk "
 "syntaxmarkering."
 
+#, c-format
+msgid "The files to read the text of images are not in %s"
+msgstr "Filerna för att läsa text i bilder finns inte i %s"
+
+#, c-format
+msgid "The files to read the text of images in %s do not work"
+msgstr "Filerna för att läsa text i bilder i %s fungerar inte"
+
 msgid "No Table is Selected."
 msgstr "Ingen tabell markerad."
 

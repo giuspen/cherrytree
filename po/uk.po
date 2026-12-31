@@ -245,6 +245,14 @@ msgstr "Ця функція доступна лише в режимі форма
 msgid "This Feature is Not Available in Automatic Syntax Highlighting Nodes."
 msgstr "Ця функція не доступна в режимі підсвічування синтаксису."
 
+#, c-format
+msgid "The files to read the text of images are not in %s"
+msgstr "Файлів для читання тексту із зображень немає в %s"
+
+#, c-format
+msgid "The files to read the text of images in %s do not work"
+msgstr "Файли для читання тексту із зображень у %s не працюють"
+
 msgid "No Table is Selected."
 msgstr "Таблиця не виділена."
 

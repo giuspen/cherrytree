@@ -283,6 +283,14 @@ msgstr "Formattalǵan mátin úshin túsinikti tek qana mynaý fýnksıa"
 msgid "This Feature is Not Available in Automatic Syntax Highlighting Nodes."
 msgstr "Mynaý fýnksıa sıntaksıstiń kómeski jaryǵy úshin jetispedi"
 
+#, c-format
+msgid "The files to read the text of images are not in %s"
+msgstr "Sýretterdegi mátindi oqıtyn faıldar %s ishinde joq"
+
+#, c-format
+msgid "The files to read the text of images in %s do not work"
+msgstr "%s ishindegi sýretterdegi mátindi oqıtyn faıldar jumys istemeıdi"
+
 msgid "No Table is Selected."
 msgstr "Mátin erekshelengen emes"
 

@@ -247,7 +247,7 @@ CtMainWin::CtMainWin(bool                            no_gui,
     _uCtTimelinePanel.reset(new CtTimelinePanel{this});
 
 #ifdef HAVE_NCNN
-    _ocrAvailable = not _no_gui and CtOcrManager::is_available();
+    _ocrAvailable = not _no_gui and CtOcrManager::is_available(_ocrModelDir);
 #endif
 
     _scrolledwindowTree.set_policy(Gtk::POLICY_AUTOMATIC, Gtk::POLICY_AUTOMATIC);
@@ -2167,9 +2167,21 @@ void CtMainWin::ocr_enqueue_new_in_cell(const gint64 nodeId, const CtRichCell& c
 void CtMainWin::_init_ocr_manager()
 {
     if (_pOcrManager or not _ocrAvailable) return;
-    const std::string modelDir = fs::get_cherrytree_datadir().string() + "/data/ocr_models";
-    _pOcrManager.reset(new CtOcrManager{modelDir});
+    _pOcrManager.reset(new CtOcrManager{_ocrModelDir});
     _pOcrManager->dispatcherOcrResult.connect(sigc::mem_fun(*this, &CtMainWin::_on_ocr_result_ready));
+    _pOcrManager->dispatcherFailed.connect(sigc::mem_fun(*this, &CtMainWin::_on_ocr_failed));
+}
+
+CtOcrManager* CtMainWin::get_ocr_manager_or_tell()
+{
+    _init_ocr_manager();
+    if (not _pOcrManager) {
+        CtDialogs::error_dialog(str::format(_("The files to read the text of images are not in %s"), str::xml_escape(_ocrModelDir)), *this);
+        return nullptr;
+    }
+    _pOcrManager->try_again();
+    _ocrAskedByUser = true;
+    return _pOcrManager.get();
 }
 
 void CtMainWin::_ocr_start_scan()
@@ -2241,6 +2253,22 @@ void CtMainWin::_ocr_enqueue_next_node()
         _ocrNodeIds.clear();
         spdlog::info("CtOcrManager: incremental enqueue complete, {} images queued", _pOcrManager->total_enqueued());
     }
+}
+
+void CtMainWin::_on_ocr_failed()
+{
+    if (not _pOcrManager->has_failed()) return; // the user has asked again in the meantime
+    _ocrNodeIds.clear();
+    _ctStatusBar.ocrLabel.hide();
+    if (not _ocrAskedByUser) return;
+    _ocrAskedByUser = false;
+    // later: a dialog runs the event loop
+    Glib::signal_idle().connect_once(sigc::mem_fun(*this, &CtMainWin::_ocr_failed_dialog));
+}
+
+void CtMainWin::_ocr_failed_dialog()
+{
+    CtDialogs::error_dialog(str::format(_("The files to read the text of images in %s do not work"), str::xml_escape(_ocrModelDir)), *this);
 }
 
 void CtMainWin::_on_ocr_result_ready()

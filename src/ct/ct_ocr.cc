@@ -51,6 +51,27 @@
 
 namespace {
 
+// All the files that the engine loads
+constexpr const char* MODEL_FILES[]{"PP_OCRv6_tiny_det.param", "PP_OCRv6_tiny_det.bin",
+                                    "PP_LCNet_x0_25_textline_ori.param", "PP_LCNet_x0_25_textline_ori.bin",
+                                    "PP_OCRv6_tiny_rec.param", "PP_OCRv6_tiny_rec.bin", "ppocr_keys_v6_tiny.txt"};
+
+// The characters that PP_OCRv6_tiny_rec tells apart, one in each line of ppocr_keys_v6_tiny.txt. With
+// another number of lines the engine starts, and finds no text in any image
+constexpr int NUM_CHARACTERS{6906};
+
+bool has_all_characters(const std::string& keysPath)
+{
+    std::string keys;
+    try {
+        keys = Glib::file_get_contents(keysPath);
+    }
+    catch (Glib::Error&) {
+        return false;
+    }
+    return NUM_CHARACTERS == std::count(keys.begin(), keys.end(), '\n') + (keys.empty() or '\n' == keys.back() ? 0 : 1);
+}
+
 // Hides what the OCR libraries write to the standard error
 class StderrSilencer
 {
@@ -84,6 +105,7 @@ CtOcrManager::CtOcrManager(const std::string& modelDir)
  : _modelDir{modelDir}
 {
     spdlog::info("CtOcrManager: loading models from {}", _modelDir);
+    dispatcherFailed.connect([this]() { if (_hasFailed) _drop_waiting(); });
     _workerThread = std::thread(&CtOcrManager::_worker_func, this);
 }
 
@@ -98,16 +120,33 @@ CtOcrManager::~CtOcrManager()
     if (_workerThread.joinable()) {
         _workerThread.join();
     }
-    while (auto optItem = _workQueue.try_pop_front()) {
-        delete *optItem;
-    }
+    _drop_waiting();
     if (not _runtimeConfigPath.empty()) {
         fs::remove(_runtimeConfigPath);
     }
 }
 
+void CtOcrManager::_drop_waiting()
+{
+    while (auto optItem = _workQueue.try_pop_front()) {
+        delete *optItem;
+    }
+    _pendingCount = 0;
+    _totalEnqueued = 0;
+}
+
+void CtOcrManager::try_again()
+{
+    if (not _hasFailed) return;
+    _workerThread.join(); // it has ended
+    _drop_waiting();
+    _hasFailed = false;
+    _workerThread = std::thread(&CtOcrManager::_worker_func, this);
+}
+
 bool CtOcrManager::enqueue(const std::string& pngBlob, gint64 nodeId, CtImagePng* pImagePng, bool priority)
 {
+    if (_hasFailed) return true; // nothing to wait for
     auto* pItem = new CtOcrWorkItem{pngBlob, nodeId, pImagePng->getOffset(), priority};
     const bool pushed = priority ? _workQueue.push_front(pItem, true/*force*/) : _workQueue.push_back(pItem);
     if (not pushed) {
@@ -153,21 +192,21 @@ void CtOcrManager::enqueue_all(CtTreeStore& treeStore)
     spdlog::info("CtOcrManager: re-enqueued {} images for OCR", count);
 }
 
-/*static*/bool CtOcrManager::is_available()
+/*static*/std::string CtOcrManager::model_dir()
 {
-    const std::string modelDir = fs::get_cherrytree_datadir().string() + "/data/ocr_models";
-    bool isDir = fs::is_directory(modelDir);
-    bool hasDet = fs::exists(modelDir + "/PP_OCRv6_tiny_det.param")
-              and fs::exists(modelDir + "/PP_OCRv6_tiny_det.bin");
-    bool hasRec = fs::exists(modelDir + "/PP_OCRv6_tiny_rec.param")
-              and fs::exists(modelDir + "/PP_OCRv6_tiny_rec.bin");
-    bool hasKeys = fs::exists(modelDir + "/ppocr_keys_v6_tiny.txt");
-    bool result = isDir and hasDet and hasRec and hasKeys;
-    if (not result) {
-        spdlog::info("CtOcrManager::is_available: dir={} det={} rec={} keys={} path={}",
-                     isDir, hasDet, hasRec, hasKeys, modelDir);
+    return fs::get_cherrytree_datadir().string() + "/data/ocr_models";
+}
+
+/*static*/bool CtOcrManager::is_available(const std::string& modelDir)
+{
+    for (const char* name : MODEL_FILES) {
+        const std::string filepath = modelDir + "/" + name;
+        if (not fs::is_regular_file(filepath)) {
+            spdlog::info("CtOcrManager::is_available: no {}", filepath);
+            return false;
+        }
     }
-    return result;
+    return true;
 }
 
 size_t CtOcrManager::pending_count() const
@@ -254,17 +293,19 @@ void CtOcrManager::_worker_func()
 
     _pOcrEngine = std::make_unique<OCR::OCREngine>();
     {
-        bool ok{false};
-        {
+        bool ok{has_all_characters(_modelDir + "/ppocr_keys_v6_tiny.txt")};
+        if (ok) {
             StderrSilencer stderrSilencer;
             ok = _pOcrEngine->Initialize(_runtimeConfigPath);
         }
         if (not ok) {
             spdlog::error("CtOcrManager: failed to initialize OCR engine from {}", _modelDir);
             _pOcrEngine.reset();
-        } else {
-            spdlog::info("CtOcrManager: OCR engine initialized");
+            _hasFailed = true;
+            dispatcherFailed.emit();
+            return;
         }
+        spdlog::info("CtOcrManager: OCR engine initialized");
     }
 
     while (not _shutDown) {

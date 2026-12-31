@@ -283,6 +283,14 @@ msgstr "Форматталған мәтiн үшiн түсiнiктi тек қан
 msgid "This Feature is Not Available in Automatic Syntax Highlighting Nodes."
 msgstr "Мынау функция синтаксистiң көмескi жарығы үшiн жетiспедi"
 
+#, c-format
+msgid "The files to read the text of images are not in %s"
+msgstr "Суреттердегі мәтінді оқитын файлдар %s ішінде жоқ"
+
+#, c-format
+msgid "The files to read the text of images in %s do not work"
+msgstr "%s ішіндегі суреттердегі мәтінді оқитын файлдар жұмыс істемейді"
+
 msgid "No Table is Selected."
 msgstr "Мәтiн ерекшеленген емес"
 

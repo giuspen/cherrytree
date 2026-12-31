@@ -247,6 +247,14 @@ msgid "This Feature is Not Available in Automatic Syntax Highlighting Nodes."
 msgstr ""
 "Ova značajka nije dostupna u čvorovima koji automatski ističu sintaksu."
 
+#, c-format
+msgid "The files to read the text of images are not in %s"
+msgstr "Datoteke za čitanje teksta sa slika nisu u %s"
+
+#, c-format
+msgid "The files to read the text of images in %s do not work"
+msgstr "Datoteke za čitanje teksta sa slika u %s ne rade"
+
 msgid "No Table is Selected."
 msgstr "Nije odabrana nikakva tablica."
 

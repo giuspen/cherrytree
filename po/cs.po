@@ -245,6 +245,14 @@ msgstr "Tato funkce je dostupná jen u uzlů s formátovaným textem."
 msgid "This Feature is Not Available in Automatic Syntax Highlighting Nodes."
 msgstr "Tato funkce není dostupná u uzlů s automatickým zvýrazňováním skladby."
 
+#, c-format
+msgid "The files to read the text of images are not in %s"
+msgstr "Soubory pro čtení textu z obrázků nejsou v %s"
+
+#, c-format
+msgid "The files to read the text of images in %s do not work"
+msgstr "Soubory pro čtení textu z obrázků v %s nefungují"
+
 msgid "No Table is Selected."
 msgstr "Není vybrána žádná tabulka."
 

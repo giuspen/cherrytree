@@ -505,7 +505,7 @@ void CtActions::image_link_dismiss()
 void CtActions::image_ocr()
 {
     if (not curr_image_anchor) return;
-    auto* pOcr = _pCtMainWin->get_ocr_manager();
+    auto* pOcr = _pCtMainWin->get_ocr_manager_or_tell();
     if (not pOcr) return;
     pOcr->enqueue(curr_image_anchor->get_raw_blob(),
                   _pCtMainWin->curr_tree_iter().get_node_id(),
@@ -520,7 +520,7 @@ void CtActions::image_ocr()
 
 void CtActions::ocr_all_images()
 {
-    auto* pOcr = _pCtMainWin->get_ocr_manager();
+    auto* pOcr = _pCtMainWin->get_ocr_manager_or_tell();
     if (not pOcr) return;
     pOcr->enqueue_all_missing(_pCtMainWin->get_tree_store());
     const size_t total = pOcr->total_enqueued();
@@ -534,7 +534,7 @@ void CtActions::ocr_all_images()
 
 void CtActions::reocr_all_images()
 {
-    auto* pOcr = _pCtMainWin->get_ocr_manager();
+    auto* pOcr = _pCtMainWin->get_ocr_manager_or_tell();
     if (not pOcr) return;
     pOcr->enqueue_all(_pCtMainWin->get_tree_store());
     const size_t total = pOcr->total_enqueued();

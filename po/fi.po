@@ -244,6 +244,14 @@ msgstr ""
 "Tämä ominaisuus ei ole käytettävissä automaattisen syntaksin korostuksen "
 "solmuissa."
 
+#, c-format
+msgid "The files to read the text of images are not in %s"
+msgstr "Kuvien tekstin lukemiseen tarvittavat tiedostot eivät ole kansiossa %s"
+
+#, c-format
+msgid "The files to read the text of images in %s do not work"
+msgstr "Kuvien tekstin lukemiseen tarvittavat tiedostot kansiossa %s eivät toimi"
+
 msgid "No Table is Selected."
 msgstr "Taulukkoa ei ole valittu."
 
