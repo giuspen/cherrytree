@@ -73,6 +73,9 @@ void TestCtApp::on_activate()
     if (std::find(_pVecArgs->begin(), _pVecArgs->end(), "--export_single_file") != _pVecArgs->end()) {
         _export_single_file = true;
     }
+    if (std::find(_pVecArgs->begin(), _pVecArgs->end(), "--export_overwrite") != _pVecArgs->end()) {
+        _export_overwrite = true;
+    }
     Glib::RefPtr<Gio::File> rFile =  Gio::File::create_for_path(_pVecArgs->at(1));
     Gio::Application::type_vec_files files{rFile};
     on_open(files, "");
@@ -199,6 +202,43 @@ TEST_P(ExportsMissingFolderTests, EndsWhenTheFolderCannotBeCreated)
     runExport(testCtApp, notDirpath / "folder");
     EXPECT_EQ("not a folder", Glib::file_get_contents(notDirpath.string()));
 }
+
+#if !defined(_WIN32)
+// The old files that cannot be deleted are not mixed with the new ones
+TEST(ExportsOverwriteTests, FilesThatCannotBeDeleted)
+{
+    for (const auto& [option, suffix] : std::vector<std::pair<std::string, std::string>>{{"--export_to_html_dir", "_HTML"}, {"--export_to_txt_dir", "_TXT"}}) {
+        SCOPED_TRACE(option);
+        const auto f_export = [&option=option](TestCtApp& testCtApp, const fs::path& outDirpath) {
+            const std::vector<std::string> vec_args{"cherrytree", UT::testCtbDocPath, option, outDirpath.string(), "--export_overwrite"};
+            testCtApp.register_args(&vec_args);
+            gchar** pp_args = CtStrUtil::vector_to_array(vec_args);
+            testCtApp.run(vec_args.size(), pp_args);
+            g_strfreev(pp_args);
+        };
+        g_autofree gchar* pDir = g_dir_make_tmp("ct_exports_XXXXXX", nullptr);
+        const fs::path outDirpath{pDir};
+        const fs::path folder = outDirpath / (Glib::path_get_basename(UT::testCtbDocPath) + suffix);
+        const fs::path oldFolder = folder / "old";
+        ASSERT_EQ(0, g_mkdir_with_parents(oldFolder.c_str(), 0755));
+        Glib::file_set_contents((oldFolder / "page.html").string(), "old");
+        ASSERT_EQ(0, g_chmod(oldFolder.c_str(), 0555));
+        const bool canWrite = 0 == g_access(oldFolder.c_str(), W_OK); // the administrator can always
+        if (not canWrite) {
+            TestCtApp testCtApp{};
+            f_export(testCtApp, outDirpath);
+            EXPECT_EQ(1u, fs::get_dir_entries(folder).size()) << "new files among the old ones";
+        }
+        // and when they can be deleted again, only the new ones are there
+        ASSERT_EQ(0, g_chmod(oldFolder.c_str(), 0755));
+        TestCtApp testCtApp{};
+        f_export(testCtApp, outDirpath);
+        EXPECT_FALSE(fs::exists(oldFolder));
+        EXPECT_FALSE(fs::get_dir_entries(folder).empty());
+        fs::remove_all(outDirpath);
+    }
+}
+#endif
 
 INSTANTIATE_TEST_CASE_P(
         ExportsTests,

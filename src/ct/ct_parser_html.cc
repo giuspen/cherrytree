@@ -168,6 +168,7 @@ void CtHtml2Xml::feed(const Glib::ustring& html)
     _html_pre_tag_open = false;
     _html_td_tag_open = false;
     _parsing_valid_tag = true;
+    _head_open = false;
     _html_a_tag_counter = 0;
     _list_type = 'u';
     _list_num = 0;
@@ -229,18 +230,14 @@ void CtHtml2Xml::_parse_style_attribute(const Glib::ustring& style_data)
             if (attr_value == CtConst::TAG_PROP_VAL_ITALIC)
                 _add_tag_style(CtConst::TAG_STYLE, CtConst::TAG_PROP_VAL_ITALIC);
         } else if (attr_name == "font-size") {
-            try {
-                attr_value = str::replace(attr_value, "pt", "");
-                // Can throw std::invalid_argument or std::out_of_range
-                int font_size = std::stoi(attr_value, nullptr);
-                if (font_size > 0 && font_size < 11)
-                    _add_tag_style(CtConst::TAG_SCALE, CtConst::TAG_PROP_VAL_SMALL);
-                else if (font_size > 13 && font_size < 19)
-                    _add_tag_style(CtConst::TAG_SCALE, CtConst::TAG_PROP_VAL_H3);
-                else if (font_size >= 19)
-                    _add_tag_style(CtConst::TAG_SCALE, CtConst::TAG_PROP_VAL_H2);
-
-            } catch (std::invalid_argument&) {}
+            // A size that is no number, or a too large one, is ignored
+            const int font_size = CtStrUtil::stoi_or_default(attr_value, 0);
+            if (font_size > 0 && font_size < 11)
+                _add_tag_style(CtConst::TAG_SCALE, CtConst::TAG_PROP_VAL_SMALL);
+            else if (font_size > 13 && font_size < 19)
+                _add_tag_style(CtConst::TAG_SCALE, CtConst::TAG_PROP_VAL_H3);
+            else if (font_size >= 19)
+                _add_tag_style(CtConst::TAG_SCALE, CtConst::TAG_PROP_VAL_H2);
         }
     }
 }
@@ -251,6 +248,7 @@ void CtHtml2Xml::handle_starttag(std::string_view tag, const char** atts)
 
     if (vec::exists(CtConst::INVALID_HTML_TAGS, tag)) {
         _parsing_valid_tag = false;
+        if (tag == "head") _head_open = true;
         return;
     }
     _parsing_valid_tag = true;
@@ -442,6 +440,9 @@ void CtHtml2Xml::handle_starttag(std::string_view tag, const char** atts)
 void CtHtml2Xml::handle_endtag(std::string_view tag)
 {
     _pop_tag_styles();
+    // The text after a script is a part of the page, but not the spaces between the tags of the head
+    if (tag == "head") _head_open = false;
+    else if ((tag == "script" or tag == "title") and not _head_open) _parsing_valid_tag = true;
     if (HTML_A_TAGS.count(tag.begin())) _html_a_tag_counter -= 1;
     if (_state == ParserState::WAIT_BODY) {
         if (tag == CtConst::TAG_STYLE)

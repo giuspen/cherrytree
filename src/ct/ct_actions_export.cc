@@ -350,7 +350,7 @@ void CtActions::_export_to_html(const fs::path& auto_path, bool auto_overwrite)
     }
     catch (std::exception& e) {
         spdlog::error(e.what());
-        CtDialogs::error_dialog(e.what(), *_pCtMainWin);
+        CtDialogs::error_dialog(str::xml_escape(e.what()), *_pCtMainWin);
     }
 }
 
@@ -418,7 +418,7 @@ void CtActions::_export_to_txt(const fs::path& auto_path, bool auto_overwrite)
     }
     catch (std::exception& e) {
         spdlog::error(e.what());
-        CtDialogs::error_dialog(e.what(), *_pCtMainWin);
+        CtDialogs::error_dialog(str::xml_escape(e.what()), *_pCtMainWin);
     }
 }
 

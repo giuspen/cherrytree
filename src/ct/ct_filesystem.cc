@@ -497,6 +497,10 @@ path prepare_export_folder(const path& dir_place, path new_folder, bool overwrit
         if (overwrite_existing) {
             spdlog::debug("fs::prepare_export_folder: removing dir {}", dir_place_new_folder.string());
             remove_all(dir_place_new_folder);
+            // The old files would be mixed with the new ones
+            if (fs::is_directory(dir_place_new_folder) and not get_dir_entries(dir_place_new_folder).empty()) {
+                throw std::runtime_error{"Could not delete the old files in '" + dir_place_new_folder.string() + "'"};
+            }
         }
         else {
             int n = 2;

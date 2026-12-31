@@ -602,3 +602,64 @@ TEST(HtmlParseGroup, BrInCellPreservesNewline)
     ASSERT_NE(std::string::npos, all_text.find("line1"));
     ASSERT_NE(std::string::npos, all_text.find("line2"));
 }
+
+namespace {
+
+// The text of a page outside of its tables
+std::string text_of_html(const std::string& html)
+{
+    CtHtml2Xml parser{CtConfig::GetCtConfig()};
+    parser.feed(html);
+    std::string text;
+    if (auto* slot = find_slot_element(parser.doc())) {
+        for (auto* el : get_child_elements(slot, "rich_text")) text += get_text_content(el);
+    }
+    return text;
+}
+
+} // namespace
+
+TEST(HtmlParseGroup, FontSizeTooLargeIsIgnored)
+{
+    for (const char* size : {"99999999999px", "10000000000%", "-99999999999pt", "large", ""}) {
+        const std::string style = std::string{" style=\"font-size: "} + size + "\"";
+        for (const std::string tag : {"p", "span", "font"}) {
+            CtHtml2Xml parser{CtConfig::GetCtConfig()};
+            ASSERT_NO_THROW(parser.feed("<html><body>one <" + tag + style + ">two</" + tag + "> three</body></html>")) << tag << size;
+            const std::string xml = parser.to_string();
+            EXPECT_NE(std::string::npos, xml.find("one two")) << xml;
+            EXPECT_NE(std::string::npos, xml.find("three")) << xml;
+            EXPECT_EQ(std::string::npos, xml.find("scale=")) << xml;
+        }
+        CtHtml2Xml parser{CtConfig::GetCtConfig()};
+        ASSERT_NO_THROW(parser.feed("<table><tr><td" + style + ">cell</td></tr></table>")) << size;
+        EXPECT_NE(std::string::npos, parser.to_string().find("cell"));
+    }
+    // The other sizes work as always
+    for (const auto& [size, scale] : std::map<std::string, std::string>{{"8pt", "small"}, {"16px", "h3"}, {"20 pt", "h2"}}) {
+        CtHtml2Xml parser{CtConfig::GetCtConfig()};
+        parser.feed("<p style=\"font-size: " + size + "\">text</p>");
+        EXPECT_NE(std::string::npos, parser.to_string().find("scale=\"" + scale + "\"")) << size;
+    }
+}
+
+TEST(HtmlParseGroup, TextAfterScriptIsKept)
+{
+    EXPECT_EQ("beforeafter\nnext\n", text_of_html("<html><body><div>before<script>var a=1;</script>after</div><p>next</p></body></html>"));
+    EXPECT_EQ("beforeafter\n", text_of_html("<div>before<script>var a=1;</script>after</div>")); // a part of a page
+    EXPECT_EQ("before after bold end\n", text_of_html("<html><body><p>before <script>var a=1;</script>after <b>bold</b> end</p></body></html>"));
+    EXPECT_EQ("onetwothree", text_of_html("<html><body>one<script>a</script>two<script>b</script>three</body></html>"));
+    EXPECT_EQ("one two\n", text_of_html("<html><body><p>one <svg><title>T</title></svg>two</p></body></html>"));
+
+    CtHtml2Xml parser{CtConfig::GetCtConfig()};
+    parser.feed("<html><body><table><tr><td>before<script>var a=1;</script>after</td></tr></table></body></html>");
+    EXPECT_NE(std::string::npos, parser.to_string().find("beforeafter")) << parser.to_string();
+}
+
+TEST(HtmlParseGroup, HeadGivesNoText)
+{
+    const std::string body = "<body><p>text</p></body></html>";
+    EXPECT_EQ("text\n", text_of_html("<html><head><title>T</title><script>a</script></head>" + body));
+    // The spaces between the tags of the head are not text, also after a <style>
+    EXPECT_EQ("text\n", text_of_html("<html>\n <head>\n  <style>p{}</style><title>T</title>\n  <script>a</script>\n </head>\n" + body));
+}

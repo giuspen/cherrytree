@@ -28,6 +28,11 @@
 #include "ct_export2html.h"
 #include "ct_logging.h"
 #include <libxml2/libxml/SAX.h>
+#include <algorithm>
+#include <cstdlib>
+#ifdef _WIN32
+#include "ct_agent_win32.h"
+#endif
 
 namespace {
 
@@ -170,19 +175,40 @@ std::vector<std::pair<size_t, size_t>> CtImports::get_web_links_offsets_from_pla
     return web_links;
 }
 
-std::unique_ptr<CtImportedNode> CtImports::traverse_dir(const fs::path& dir, CtImporterInterface* importer)
+// Without links
+static std::string real_dir_path(const fs::path& dir)
 {
+#ifdef _WIN32
+    return CtAgentWin32::real_path(dir.string());
+#else
+    char* pPath = realpath(dir.c_str(), nullptr);
+    const std::string path{pPath ? pPath : ""};
+    free(pPath);
+    return path;
+#endif
+}
+
+// parent_dirs: the real paths of the folders that this one is inside of
+static std::unique_ptr<CtImportedNode> traverse_dir_in(const fs::path& dir, CtImporterInterface* importer, std::vector<std::string>& parent_dirs)
+{
+    // A link to one of them would never end
+    const std::string real_path = real_dir_path(dir);
+    if (not real_path.empty() and parent_dirs.end() != std::find(parent_dirs.begin(), parent_dirs.end(), real_path)) return nullptr;
+    parent_dirs.push_back(real_path);
+
     auto dir_node = std::make_unique<CtImportedNode>(dir, dir.filename().string());
     for (const auto& dir_item: fs::get_dir_entries(dir))
     {
         if (fs::is_directory(dir_item))
         {
-            if (auto node = traverse_dir(dir_item, importer))
+            if (auto node = traverse_dir_in(dir_item, importer, parent_dirs))
                 dir_node->children.emplace_back(std::move(node));
         }
         else if (auto node = importer->import_file(dir_item))
             dir_node->children.emplace_back(std::move(node));
     }
+
+    parent_dirs.pop_back();
 
     // skip empty dirs
     if (dir_node->children.empty())
@@ -240,6 +266,12 @@ std::unique_ptr<CtImportedNode> CtImports::traverse_dir(const fs::path& dir, CtI
     join_parent_dir_subnote(dir_node);
 
     return dir_node;
+}
+
+std::unique_ptr<CtImportedNode> CtImports::traverse_dir(const fs::path& dir, CtImporterInterface* importer)
+{
+    std::vector<std::string> parent_dirs;
+    return traverse_dir_in(dir, importer, parent_dirs);
 }
 
 CtHtmlImport::CtHtmlImport(CtConfig* config) : _config{config}
