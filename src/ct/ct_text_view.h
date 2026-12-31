@@ -176,6 +176,7 @@ private:
     GtkSourceView* const _pGtkSourceView;
     Gtk::TextView* _pTextView;
     CtColumnEdit _columnEdit;
+    std::vector<sigc::connection> _columnEditConnections;
     guint32      _todoRotateTime{0};
     std::string  _syntaxHighlighting;
 };

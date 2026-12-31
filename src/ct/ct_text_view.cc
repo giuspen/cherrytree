@@ -77,7 +77,7 @@ CtTextView::CtTextView(CtMainWin* pCtMainWin)
     }
 
     // column edit signals
-    _pTextView->signal_event_after().connect([this](GdkEvent* pEvent){
+    _columnEditConnections.push_back(_pTextView->signal_event_after().connect([this](GdkEvent* pEvent){
         switch (pEvent->type) {
             case GDK_KEY_PRESS: {
                 if (pEvent->key.keyval == GDK_KEY_Control_L) {
@@ -103,17 +103,17 @@ CtTextView::CtTextView(CtMainWin* pCtMainWin)
             default:
                 break;
         }
-    }, false);
-    _pTextView->signal_focus_out_event().connect([this](GdkEventFocus*/*gdk_event*/){
+    }, false));
+    _columnEditConnections.push_back(_pTextView->signal_focus_out_event().connect([this](GdkEventFocus*/*gdk_event*/){
         _columnEdit.column_mode_off();
         _set_highlight_current_line_enabled(false);
         return false; /*propagate event*/
-    }, false);
-    _pTextView->signal_focus_in_event().connect([this](GdkEventFocus*/*gdk_event*/){
+    }, false));
+    _columnEditConnections.push_back(_pTextView->signal_focus_in_event().connect([this](GdkEventFocus*/*gdk_event*/){
         _set_highlight_current_line_enabled(true);
         _columnEdit.focus_in();
         return false; /*propagate event*/
-    }, false);
+    }, false));
 #endif
 
     #if GTKMM_MAJOR_VERSION < 4 && !defined(GTKMM_DISABLE_DEPRECATED)
@@ -140,6 +140,8 @@ CtTextView::CtTextView(CtMainWin* pCtMainWin)
 
 CtTextView::~CtTextView()
 {
+    // the widget of a cell with the focus loses it later, when it is taken out of the page
+    for (sigc::connection& connection : _columnEditConnections) connection.disconnect();
 #ifdef HAVE_LIBSPELLING
     g_clear_object(&_spellingAdapter);
     g_clear_object(&_spellingChecker);
