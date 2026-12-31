@@ -30,7 +30,9 @@
 #include "ct_misc_utils.h"
 #include "ct_drawing.h"
 
+#include <algorithm>
 #include <functional>
+#include <map>
 #include <optional>
 #include <ctime>
 #include <glibmm/checksum.h>
@@ -42,6 +44,60 @@ namespace {
 
 const char PAYLOAD_ROOT_ELEMENT[]{"cherrytree_protected_area"};
 const char PAYLOAD_VERSION[]{"1"};
+
+void for_each_element(xmlpp::Element* pElement, const std::function<void(xmlpp::Element*)>& f_element)
+{
+    f_element(pElement);
+    for (xmlpp::Node* pChild : pElement->get_children()) {
+        if (auto pChildElement = dynamic_cast<xmlpp::Element*>(pChild)) for_each_element(pChildElement, f_element);
+    }
+}
+
+// Older versions may have given the number of a node of a locked area to a new node: here these nodes of
+// the area get a new number, also in the links of the texts, images and cells. Returns the new numbers
+std::map<gint64, gint64> renumber_taken_nodes(CtMainWin* pCtMainWin, xmlpp::Element* pAreaElement, const gint64 rootNodeId)
+{
+    CtTreeStore& ctTreeStore = pCtMainWin->get_tree_store();
+    auto f_id = [](xmlpp::Element* pElement, const char* attribute) {
+        return CtStrUtil::gint64_from_gstring(pElement->get_attribute_value(attribute).c_str());
+    };
+    std::set<gint64> ids;
+    for_each_element(pAreaElement, [&](xmlpp::Element* pElement) {
+        if (pElement->get_name() == "node") ids.insert(f_id(pElement, "unique_id"));
+    });
+    ids.erase(rootNodeId);
+    // Undo can bring back a deleted node. No step is about the nodes of the area: they went away with the lock
+    std::set<gint64> inHistory;
+    auto* pBridge = pCtMainWin->get_command_bridge();
+    if (pBridge and pBridge->isActive()) inHistory = pBridge->getCommandManager().nodesInCommandsOf(ids);
+
+    gint64 nextId = ctTreeStore.node_id_get();
+    if (not ids.empty()) nextId = std::max(nextId, *ids.rbegin() + 1);
+    if (not inHistory.empty()) nextId = std::max(nextId, *inHistory.rbegin() + 1);
+    std::map<gint64, gint64> newIds;
+    for (const gint64 nodeId : ids) {
+        if (ctTreeStore.get_node_from_node_id(nodeId) or 0u != inHistory.count(nodeId)) newIds[nodeId] = nextId++;
+    }
+    if (newIds.empty()) return newIds;
+
+    const std::string linkStart = CtConst::LINK_TYPE_NODE + CtConst::CHAR_SPACE;
+    for_each_element(pAreaElement, [&](xmlpp::Element* pElement) {
+        if (pElement->get_name() == "node") {
+            for (const char* const attribute : {"unique_id", "master_id"}) {
+                const auto it = newIds.find(f_id(pElement, attribute));
+                if (newIds.end() != it) pElement->set_attribute(attribute, std::to_string(it->second));
+            }
+        }
+        // "node 12", or "node 12 name of the anchor"
+        const std::string link = Glib::ustring{pElement->get_attribute_value(CtConst::TAG_LINK)}.raw();
+        if (str::startswith(link, linkStart)) {
+            const size_t end = std::min(link.find(CtConst::CHAR_SPACE, linkStart.size()), link.size());
+            const auto it = newIds.find(CtStrUtil::gint64_from_gstring(link.substr(linkStart.size(), end - linkStart.size()).c_str()));
+            if (newIds.end() != it) pElement->set_attribute(CtConst::TAG_LINK, linkStart + std::to_string(it->second) + link.substr(end));
+        }
+    });
+    return newIds;
+}
 
 } // anonymous namespace
 
@@ -110,7 +166,7 @@ std::string subtree_to_xml(CtMainWin* pCtMainWin, CtTreeIter& rootIter)
     }
 }
 
-bool subtree_from_xml(CtMainWin* pCtMainWin, const std::string& xmlText, CtTreeIter& rootIter)
+bool subtree_from_xml(CtMainWin* pCtMainWin, const std::string& xmlText, CtTreeIter& rootIter, bool* pRenumbered/*= nullptr*/)
 {
     if (not rootIter) {
         spdlog::error("!! {} invalid root iter", __FUNCTION__);
@@ -141,6 +197,9 @@ bool subtree_from_xml(CtMainWin* pCtMainWin, const std::string& xmlText, CtTreeI
             return false;
         }
 
+        const std::map<gint64, gint64> newIds = renumber_taken_nodes(pCtMainWin, pProtectedRootNodeElement, rootIter.get_node_id());
+        if (pRenumbered) *pRenumbered = not newIds.empty();
+
         CtStorageXmlHelper xmlHelper{pCtMainWin};
         CtTreeStore& ctTreeStore = pCtMainWin->get_tree_store();
 
@@ -159,15 +218,17 @@ bool subtree_from_xml(CtMainWin* pCtMainWin, const std::string& xmlText, CtTreeI
             // the text view gets them with the page: it still shows another buffer now
             ctTreeStore.addAnchoredWidgets(rootIter, rootWidgets, nullptr/*pTextView*/);
         }
+        const std::vector<CtDrawingCanvas> canvases = CtXmlHelper::drawing_canvases_from_xml(pProtectedRootNodeElement);
+        rootIter.set_drawing_canvases(canvases);
         auto* pBridge = pCtMainWin->get_command_bridge();
         if (pBridge and pBridge->isActive()) {
             auto pNodeModel = pBridge->getDocumentModel()->getNodeById(rootIter.get_node_id());
             if (pNodeModel) {
-                pNodeModel->getDrawingCanvasesMut() = CtXmlHelper::drawing_canvases_from_xml(pProtectedRootNodeElement);
+                pNodeModel->getDrawingCanvasesMut() = canvases;
             }
         }
 
-        // and the descendants are appended back under it, keeping their ids;
+        // and the descendants are appended back under it, with their ids;
         // a new_id other than -1 also makes the buffers build eagerly, which is
         // what we want because the decrypted payload is thrown away right after
         CtDelayedTextBufferMap unusedDelayedBuffers;
@@ -205,7 +266,8 @@ bool subtree_from_xml(CtMainWin* pCtMainWin, const std::string& xmlText, CtTreeI
             bool anyAdded{false};
             for (const std::string& idStr : str::split(bookmarksAttr.raw(), ",")) {
                 if (idStr.empty()) continue;
-                const gint64 bookmarkNodeId = CtStrUtil::gint64_from_gstring(idStr.c_str());
+                gint64 bookmarkNodeId = CtStrUtil::gint64_from_gstring(idStr.c_str());
+                if (const auto it = newIds.find(bookmarkNodeId); newIds.end() != it) bookmarkNodeId = it->second;
                 if (ctTreeStore.bookmarks_add(bookmarkNodeId)) anyAdded = true;
             }
             if (anyAdded) {
@@ -235,9 +297,11 @@ static std::string _checksum(const std::string& text)
 }
 
 void CtProtectedAreas::load_records(std::vector<CtProtectedAreaRecord> records,
-                                    const std::vector<gint64>& staleAreaIds)
+                                    const std::vector<gint64>& staleAreaIds,
+                                    const gint64 maxNodeId)
 {
     clear();
+    _maxNodeId = maxNodeId;
     for (CtProtectedAreaRecord& record : records) {
         _records[record.nodeId] = std::move(record);
     }
@@ -273,6 +337,7 @@ void CtProtectedAreas::clear()
     _derivedKeys.clear();
     _records.clear();
     _sealedChecksums.clear();
+    _maxNodeId = 0;
 }
 
 std::vector<gint64> CtProtectedAreas::area_ids() const
@@ -422,6 +487,11 @@ std::set<gint64> CtProtectedAreas::node_ids_owned_by_areas() const
     return ids;
 }
 
+void CtProtectedAreas::_note_max_node_id(CtTreeIter rootIter)
+{
+    for (const gint64 nodeId : _descendant_ids(rootIter)) _maxNodeId = std::max(_maxNodeId, nodeId);
+}
+
 void CtProtectedAreas::_drop_descendants(CtTreeIter rootIter)
 {
     auto* pBridge = _pCtMainWin->get_command_bridge();
@@ -505,6 +575,7 @@ bool CtProtectedAreas::protect(CtTreeIter rootIter, const std::string& password,
     _records[rootNodeId] = std::move(record);
     _derivedKeys[rootNodeId] = std::move(derivedKey);
     _sealedChecksums[rootNodeId] = _checksum(payloadXml);
+    _note_max_node_id(rootIter);
     _pCtMainWin->get_tree_store().update_node_aux_icon(rootIter);
 
     // the descendants keep living in the tree while the area is unlocked, but
@@ -534,6 +605,7 @@ bool CtProtectedAreas::_reseal_from_tree(const gint64 nodeId, bool& rChanged, Gl
     }
     CtTreeIter rootIter = _pCtMainWin->get_tree_store().get_node_from_node_id(nodeId);
     if (not rootIter) { rError = _("Invalid node."); return false; }
+    _note_max_node_id(rootIter);
 
     const std::string payloadXml = CtProtectedAreaSerial::subtree_to_xml(_pCtMainWin, rootIter);
     if (payloadXml.empty()) { rError = _("Failed to read the content of the area."); return false; }
@@ -684,7 +756,8 @@ bool CtProtectedAreas::unlock(const gint64 nodeId, const std::string& password, 
         rError = _("Wrong Password");
         return false;
     }
-    const bool restored = CtProtectedAreaSerial::subtree_from_xml(_pCtMainWin, payloadXml, rootIter);
+    bool isRenumbered{false};
+    const bool restored = CtProtectedAreaSerial::subtree_from_xml(_pCtMainWin, payloadXml, rootIter, &isRenumbered);
     CtCrypto::wipe(payloadXml);
     if (not restored) {
         CtCrypto::wipe(derivedKey);
@@ -704,8 +777,15 @@ bool CtProtectedAreas::unlock(const gint64 nodeId, const std::string& password, 
     _derivedKeys[nodeId] = std::move(derivedKey);
     // without a checksum the area counts as changed
     _sealedChecksums.erase(nodeId);
-    const std::string unlockedXml = CtProtectedAreaSerial::subtree_to_xml(_pCtMainWin, rootIter);
-    if (not unlockedXml.empty()) _sealedChecksums[nodeId] = _checksum(unlockedXml);
+    _note_max_node_id(rootIter);
+    if (isRenumbered) {
+        // the encrypted text has the old numbers
+        _pCtMainWin->update_window_save_needed(CtSaveNeededUpdType::npro, false/*new_machine_state*/, &rootIter);
+    }
+    else {
+        const std::string unlockedXml = CtProtectedAreaSerial::subtree_to_xml(_pCtMainWin, rootIter);
+        if (not unlockedXml.empty()) _sealedChecksums[nodeId] = _checksum(unlockedXml);
+    }
     _pCtMainWin->get_tree_store().update_node_aux_icon(rootIter);
     // the text view still has the empty page of the locked area
     CtTreeIter currIter = _pCtMainWin->curr_tree_iter();

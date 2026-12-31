@@ -2265,3 +2265,439 @@ TEST_F(ProtectedAreaSaves, DeletedAreaDoesNotStopTheSave)
         EXPECT_TRUE(node("html"));
     });
 }
+
+// ── nodes that go in or out of an area, and what is then in the file ───────
+
+class ProtectedAreaMoves : public ProtectedAreaSaves
+{
+protected:
+    void run_moves(std::function<void()> steps)
+    {
+        run([this, steps]() {
+            // an error that is shown would wait for ever
+            sigc::connection dialogs = Glib::signal_timeout().connect([]() {
+                for (Gtk::Window* pWindow : Gtk::Window::list_toplevels()) {
+                    auto pDialog = dynamic_cast<Gtk::MessageDialog*>(pWindow);
+                    if (not pDialog or not pDialog->get_visible()) continue;
+                    auto pLabel = dynamic_cast<Gtk::Label*>(pDialog->get_message_area()->get_children().front());
+                    ADD_FAILURE() << "dialog: " << (pLabel ? pLabel->get_text().raw() : "");
+                    pDialog->response(Gtk::RESPONSE_CLOSE);
+                }
+                return true;
+            }, 50);
+            auto dialogsGuard = scope_guard([&dialogs](void*) { dialogs.disconnect(); });
+            // a second area with a page below another one, saved without protection
+            topId = add(0, "top", "toptext");
+            rootId2 = add(topId, "area", "areatext");
+            insideId = add(rootId2, "inside", "puma");
+            belowId = add(insideId, "below", "puma below");
+            outsideId = add(0, "outside", "outsidetext");
+            set_up_more();
+            ASSERT_TRUE(save());
+            if (not ::testing::Test::HasFatalFailure()) steps();
+        });
+    }
+    virtual void set_up_more() {}
+    CtTreeIter with_id(const gint64 nodeId) { return pWin->get_tree_store().get_node_from_node_id(nodeId); }
+    CtActions* actions() { return pWin->get_ct_actions(); }
+    gint64 add(const gint64 parentId, const char* name, const char* text)
+    {
+        const Gtk::TreeModel::iterator parentIter = 0 != parentId ? Gtk::TreeModel::iterator{with_id(parentId)} : Gtk::TreeModel::iterator{};
+        const gint64 nodeId = pWin->get_tree_store().to_ct_tree_iter(actions()->node_child_exist_or_create(parentIter, name)).get_node_id();
+        type(name, text);
+        return nodeId;
+    }
+    void protect() { ASSERT_TRUE(pWin->get_protected_areas().protect(with_id(rootId2), "swordfish", error)) << error.raw(); }
+    void lock() { ASSERT_TRUE(pWin->get_protected_areas().lock(rootId2, error)) << error.raw(); }
+    void unlock() { ASSERT_TRUE(pWin->get_protected_areas().unlock(rootId2, "swordfish", error)) << error.raw(); }
+    bool save()
+    {
+        pWin->update_window_save_needed(CtSaveNeededUpdType::book);
+        return pWin->file_save(false/*need_vacuum*/);
+    }
+    void reopen() { ASSERT_TRUE(pWin->file_open(tmpDoc, "", "", "", true/*is_reload*/)) << "the document does not open"; }
+    std::string text(const gint64 nodeId)
+    {
+        const CtTreeIter treeIter = with_id(nodeId);
+        return treeIter ? treeIter.get_node_text_buffer()->get_text().raw() : "no node";
+    }
+    gint64 parent_of(const gint64 nodeId)
+    {
+        const CtTreeIter parentIter = with_id(nodeId).parent();
+        return parentIter ? parentIter.get_node_id() : 0;
+    }
+    void move(const gint64 nodeId, const gint64 newParentId)
+    {
+        auto pModel = pWin->get_command_bridge()->getDocumentModel();
+        const gint64 oldParentId = parent_of(nodeId);
+        const auto& oldSiblings = pModel->getNodeById(oldParentId)->getChildren();
+        const auto it = std::find_if(oldSiblings.begin(), oldSiblings.end(), [nodeId](const auto& pNode) { return pNode->getNodeId() == nodeId; });
+        ASSERT_TRUE(oldSiblings.end() != it);
+        const int oldPos = static_cast<int>(std::distance(oldSiblings.begin(), it));
+        pWin->get_command_bridge()->pushNodeCommand(std::make_unique<MoveNodeCommand>(pModel.get(), nodeId, oldParentId, oldPos, newParentId, 0));
+        ASSERT_EQ(newParentId, parent_of(nodeId));
+    }
+    void delete_node(const gint64 nodeId)
+    {
+        pWin->get_command_bridge()->pushNodeCommand(actions()->node_delete_build_command(with_id(nodeId)));
+        ASSERT_FALSE(with_id(nodeId));
+    }
+    std::string sql(const std::string& query)
+    {
+        sqlite3* pDb{nullptr};
+        EXPECT_EQ(SQLITE_OK, sqlite3_open_v2(tmpDoc.c_str(), &pDb, SQLITE_OPEN_READWRITE, nullptr));
+        std::string ret;
+        auto f_add = [](void* pRet, int, char** values, char**) {
+            *static_cast<std::string*>(pRet) += std::string{values[0] ? values[0] : "NULL"} + "|";
+            return 0;
+        };
+        EXPECT_EQ(SQLITE_OK, sqlite3_exec(pDb, query.c_str(), f_add, &ret, nullptr)) << sqlite3_errmsg(pDb);
+        sqlite3_close(pDb);
+        return ret;
+    }
+    // The pages below the root have no rows, and come back once with the password
+    void expect_encrypted_in_file()
+    {
+        EXPECT_EQ("", sql("SELECT name FROM node WHERE name IN ('inside', 'below') OR txt LIKE '%puma%'"));
+        EXPECT_EQ("0|", sql("SELECT count(*) FROM children WHERE father_id IN (" + std::to_string(rootId2) + "," + std::to_string(insideId) + ")"));
+        reopen();
+        EXPECT_FALSE(with_id(rootId2).first_child());
+        unlock();
+        EXPECT_EQ(1u, with_id(rootId2)->children().size());
+        EXPECT_EQ(1u, with_id(insideId)->children().size());
+        EXPECT_EQ("puma", text(insideId));
+        EXPECT_EQ("puma below", text(belowId));
+    }
+    gint64 topId{0}, rootId2{0}, insideId{0}, belowId{0}, outsideId{0};
+};
+
+TEST_F(ProtectedAreaMoves, ANodeLeaves)
+{
+    run_moves([this]() {
+        protect();
+        ASSERT_TRUE(save());
+        move(insideId, 0);
+        ASSERT_TRUE(save());
+        reopen();
+        ASSERT_TRUE(with_id(insideId));
+        EXPECT_EQ(0, parent_of(insideId));
+        EXPECT_EQ("puma", text(insideId));
+        EXPECT_EQ(insideId, parent_of(belowId));
+        EXPECT_EQ("puma below", text(belowId));
+        unlock();
+        EXPECT_FALSE(with_id(rootId2).first_child());
+    });
+}
+
+TEST_F(ProtectedAreaMoves, ANodeLeavesBeforeTheFirstSaveOfTheArea)
+{
+    run_moves([this]() {
+        protect();
+        move(belowId, 0);
+        ASSERT_TRUE(save());
+        reopen();
+        EXPECT_EQ("puma below", text(belowId));
+        EXPECT_FALSE(with_id(insideId));
+        unlock();
+        EXPECT_EQ("puma", text(insideId));
+    });
+}
+
+TEST_F(ProtectedAreaMoves, ANodeGoesInAndUndo)
+{
+    run_moves([this]() {
+        protect();
+        ASSERT_TRUE(save());
+        for (const bool isSavedInside : {false, true}) {
+            SCOPED_TRACE(isSavedInside);
+            move(outsideId, rootId2);
+            if (isSavedInside) {
+                ASSERT_TRUE(save());
+                EXPECT_EQ("", sql("SELECT name FROM node WHERE name = 'outside'"));
+            }
+            actions()->requested_step_back();
+            ASSERT_EQ(0, parent_of(outsideId));
+            ASSERT_TRUE(save());
+            reopen();
+            ASSERT_TRUE(with_id(outsideId));
+            EXPECT_EQ(0, parent_of(outsideId));
+            EXPECT_EQ("outsidetext", text(outsideId));
+            unlock();
+        }
+    });
+}
+
+TEST_F(ProtectedAreaMoves, TheAreaMovesBeforeItsFirstSave)
+{
+    run_moves([this]() {
+        protect();
+        move(rootId2, outsideId);
+        ASSERT_TRUE(save());
+        expect_encrypted_in_file();
+        EXPECT_EQ(outsideId, parent_of(rootId2));
+    });
+}
+
+TEST_F(ProtectedAreaMoves, TheParentOfTheAreaMovesBeforeItsFirstSave)
+{
+    run_moves([this]() {
+        protect();
+        move(topId, outsideId);
+        ASSERT_TRUE(save());
+        expect_encrypted_in_file();
+        EXPECT_EQ("toptext", text(topId));
+    });
+}
+
+TEST_F(ProtectedAreaMoves, TheAreaIsDeletedAndBackBeforeItsFirstSave)
+{
+    run_moves([this]() {
+        protect();
+        delete_node(rootId2);
+        actions()->requested_step_back();
+        ASSERT_TRUE(with_id(rootId2));
+        ASSERT_TRUE(save());
+        expect_encrypted_in_file();
+    });
+}
+
+// ── the drawings in the page of the root, after it was locked and unlocked ──
+
+class ProtectedAreaRootDrawing : public ProtectedAreaMoves
+{
+protected:
+    void set_up_more() override
+    {
+        CtDrawingCanvas canvas;
+        canvas.width = 70.0;
+        canvas.height = 80.0;
+        canvas.name = "sketch";
+        CtDrawingStroke stroke;
+        stroke.points = {{1.0, 2.0}, {3.0, 4.0}};
+        canvas.strokes.push_back(stroke);
+        const auto pModel = pWin->get_command_bridge()->getDocumentModel();
+        pModel->getNodeById(rootId2)->getDrawingCanvasesMut().push_back(canvas);
+        pModel->notifyNodeDrawingChanged(rootId2);
+        protect();
+        ASSERT_TRUE(save());
+        lock();
+        unlock();
+    }
+    static std::string names(const std::vector<CtDrawingCanvas>& canvases)
+    {
+        std::string ret;
+        for (const CtDrawingCanvas& canvas : canvases) ret += canvas.name + ":" + std::to_string(canvas.strokes.size()) + "|";
+        return ret;
+    }
+    // in the document, and in the tree, where the exports, the copies and the AI agents read them
+    void expect_drawing(const gint64 nodeId, const std::string& expected)
+    {
+        EXPECT_EQ(expected, names(pWin->get_command_bridge()->getDocumentModel()->getNodeById(nodeId)->getDrawingCanvases()));
+        EXPECT_EQ(expected, names(with_id(nodeId).get_drawing_canvases()));
+    }
+};
+
+TEST_F(ProtectedAreaRootDrawing, IsInTheTreeAndInACopy)
+{
+    run_moves([this]() {
+        expect_drawing(rootId2, "sketch:1|");
+        const gint64 copyId = actions()->node_duplicate_cli(rootId2, nullptr);
+        ASSERT_GT(copyId, 0);
+        expect_drawing(copyId, "sketch:1|");
+    });
+}
+
+TEST_F(ProtectedAreaRootDrawing, SurvivesADeletionThatIsUndone)
+{
+    run_moves([this]() {
+        delete_node(rootId2);
+        actions()->requested_step_back();
+        ASSERT_TRUE(with_id(rootId2));
+        expect_drawing(rootId2, "sketch:1|");
+        ASSERT_TRUE(save());
+        reopen();
+        expect_drawing(rootId2, "");
+        unlock();
+        expect_drawing(rootId2, "sketch:1|");
+    });
+}
+
+// ── the numbers of the nodes in a locked area ──────────────────────────────
+
+class ProtectedAreaNumbers : public ProtectedAreaMoves
+{
+protected:
+    void set_up_more() override
+    {
+        // the highest numbers of the document: a page, and another one that shares its content
+        sharedId = add(rootId2, "last", "lasttext");
+        pWin->get_tree_view().set_cursor_safe(with_id(sharedId));
+        actions()->node_make_shared();
+        lastId = pWin->curr_tree_iter().get_node_id();
+        ASSERT_EQ(sharedId, pWin->curr_tree_iter().get_node_shared_master_id());
+        ASSERT_EQ(sharedId + 1, lastId);
+        ASSERT_EQ(lastId + 1, pWin->get_tree_store().node_id_get());
+        // with links to it from inside and from outside
+        const std::string link{"node " + std::to_string(sharedId)};
+        add_link(insideId, link);
+        add_link(belowId, link + " the anchor");
+        add_link(outsideId, link);
+        pWin->get_tree_store().bookmarks_add(sharedId);
+        protect();
+        ASSERT_TRUE(save());
+    }
+    void add_link(const gint64 nodeId, const std::string& link)
+    {
+        pWin->get_tree_view().set_cursor_safe(node("e"));
+        CtTreeIter treeIter = with_id(nodeId);
+        auto rBuffer = treeIter.get_node_text_buffer();
+        rBuffer->insert_with_tag(rBuffer->end(), "link", pWin->get_text_tag_name_exist_or_create(CtConst::TAG_LINK, link));
+        auto* pImage = new CtImagePng{pWin, Gdk::Pixbuf::create(Gdk::COLORSPACE_RGB, false, 8, 4, 4), link, static_cast<int>(rBuffer->end().get_offset()), ""};
+        std::list<CtAnchoredWidget*> widgets{pImage};
+        pImage->insertInTextBuffer(rBuffer);
+        pWin->get_tree_store().addAnchoredWidgets(treeIter, widgets, nullptr/*not on the screen*/);
+        pWin->update_window_save_needed(CtSaveNeededUpdType::nbuf, false/*new_machine_state*/, &treeIter);
+    }
+    std::string links(const gint64 nodeId)
+    {
+        std::string ret;
+        CtTreeIter treeIter = with_id(nodeId);
+        const CtNodeContent content = buildContentFromBuffer(treeIter.get_node_text_buffer(), treeIter.get_anchored_widgets());
+        for (const CtContentElement& element : content.getElements()) {
+            if (element.isWidget()) ret += "picture " + element.widget.getLink() + "|";
+            else if (element.textSpan.attributes.count(CtConst::TAG_LINK)) ret += element.textSpan.attributes.at(CtConst::TAG_LINK) + "|";
+        }
+        return ret;
+    }
+    int num_with_id(const gint64 nodeId)
+    {
+        int num{0};
+        pWin->get_tree_store().get_store()->foreach_iter([&](const Gtk::TreeModel::iterator& iter) {
+            num += pWin->get_tree_store().to_ct_tree_iter(iter).get_node_id() == nodeId;
+            return false;
+        });
+        return num;
+    }
+    gint64 sharedId{0}, lastId{0};
+};
+
+TEST_F(ProtectedAreaNumbers, AreNotUsedAgain)
+{
+    run_moves([this]() {
+        auto f_next = [this]() { return pWin->get_tree_store().node_id_get(); };
+        lock();
+        EXPECT_EQ(lastId + 1, f_next()) << "locked";
+        ASSERT_TRUE(save());
+        EXPECT_EQ(lastId + 1, f_next()) << "locked and saved";
+        reopen();
+        EXPECT_EQ(lastId + 1, f_next()) << "opened";
+        const gint64 newId = add(0, "new", "newtext");
+        ASSERT_TRUE(save());
+        unlock();
+        EXPECT_EQ("lasttext", text(lastId));
+        EXPECT_EQ("newtext", text(newId));
+        EXPECT_FALSE(needs_save());
+        lock();
+        ASSERT_TRUE(save());
+        reopen();
+        EXPECT_EQ("newtext", text(newId));
+        // a new file has the number too
+        delete_node(newId);
+        tmpDoc = tmpDoc.parent_path() / "copy_numbers.ctbx";
+        pWin->file_save_as(tmpDoc.string(), CtDocType::SQLite, "");
+        EXPECT_EQ(lastId + 1, f_next()) << "saved as";
+        EXPECT_EQ(std::to_string(lastId) + "|", sql("SELECT node_id FROM protected_max_id"));
+    });
+}
+
+TEST_F(ProtectedAreaNumbers, AreInTheFileOnlyWithAnArea)
+{
+    run_moves([this]() {
+        const char* const NUM_TABLES = "SELECT count(*) FROM sqlite_master WHERE name = 'protected_max_id'";
+        ASSERT_EQ("1|", sql(NUM_TABLES));
+        EXPECT_EQ(std::to_string(lastId) + "|", sql("SELECT node_id FROM protected_max_id"));
+        ASSERT_TRUE(pWin->get_protected_areas().unprotect(rootId2, "swordfish", error)) << error.raw();
+        ASSERT_TRUE(save());
+        EXPECT_EQ("1|", sql(NUM_TABLES)) << "there is another area";
+        ASSERT_TRUE(pWin->get_protected_areas().unprotect(rootId, "swordfish", error)) << error.raw();
+        ASSERT_TRUE(save());
+        EXPECT_EQ("0|", sql(NUM_TABLES));
+        reopen();
+        EXPECT_EQ("lasttext", text(lastId));
+    });
+}
+
+// A document of an older version gets the number with the first save after the area was unlocked
+TEST_F(ProtectedAreaNumbers, OlderDocument)
+{
+    run_moves([this]() {
+        (void)sql("DROP TABLE IF EXISTS protected_max_id");
+        reopen();
+        EXPECT_FALSE(needs_save());
+        unlock();
+        EXPECT_FALSE(needs_save());
+        lock();
+        EXPECT_EQ(lastId + 1, pWin->get_tree_store().node_id_get());
+        ASSERT_TRUE(save());
+        EXPECT_EQ(std::to_string(lastId) + "|", sql("SELECT node_id FROM protected_max_id"));
+    });
+}
+
+// In a document of an older version a new node may have the number of one in the area.
+// The parameters: whether the new node is saved before the area is unlocked, and whether it is deleted
+class ProtectedAreaTakenNumber : public ProtectedAreaNumbers, public ::testing::WithParamInterface<std::tuple<bool, bool>> {};
+
+TEST_P(ProtectedAreaTakenNumber, TheNodeOfTheAreaGetsAnother)
+{
+    run_moves([this]() {
+        const bool isSaved = std::get<0>(GetParam()), isDeleted = std::get<1>(GetParam());
+        (void)sql("DROP TABLE IF EXISTS protected_max_id");
+        reopen();
+        const gint64 newId = add(0, "new", "newtext");
+        ASSERT_EQ(sharedId, newId) << "the number is not taken: nothing is tested";
+        if (isSaved) { ASSERT_TRUE(save()); }
+        if (isDeleted) delete_node(newId);
+        unlock();
+        EXPECT_TRUE(needs_save()) << "the area has other numbers now";
+        if (isDeleted) actions()->requested_step_back();
+
+        gint64 movedId{0}, copyId{0};
+        for (CtTreeIter child = with_id(rootId2).first_child(); child; ++child) {
+            if (child.get_node_name() != "last") continue;
+            (child.get_node_shared_master_id() > 0 ? copyId : movedId) = child.get_node_id();
+        }
+        const std::string link = "node " + std::to_string(movedId), oldLink = "node " + std::to_string(sharedId);
+        auto f_expect = [&](const char* when) {
+            SCOPED_TRACE(when);
+            EXPECT_NE(newId, movedId);
+            EXPECT_EQ(1, num_with_id(newId));
+            EXPECT_EQ(1, num_with_id(movedId));
+            EXPECT_EQ(1, num_with_id(copyId));
+            EXPECT_EQ("newtext", text(newId));
+            EXPECT_EQ("lasttext", text(movedId));
+            EXPECT_EQ("lasttext", text(copyId));
+            EXPECT_EQ(movedId, with_id(copyId).get_node_shared_master_id());
+            EXPECT_EQ(link + "|picture " + link + "|", links(insideId));
+            EXPECT_EQ(link + " the anchor|picture " + link + " the anchor|", links(belowId));
+            EXPECT_EQ(oldLink + "|picture " + oldLink + "|", links(outsideId)) << "a page outside of the area is not changed";
+            EXPECT_TRUE(pWin->get_tree_store().is_node_bookmarked(movedId));
+        };
+        ASSERT_NE(0, movedId);
+        ASSERT_NE(0, copyId);
+        f_expect("unlocked");
+        ASSERT_TRUE(save());
+        reopen();
+        EXPECT_EQ("newtext", text(newId));
+        EXPECT_FALSE(with_id(movedId));
+        unlock();
+        EXPECT_FALSE(needs_save());
+        f_expect("opened and unlocked");
+        lock();
+        EXPECT_EQ("newtext", text(newId)) << "it left with the area";
+        ASSERT_TRUE(save());
+        reopen();
+        EXPECT_EQ("newtext", text(newId));
+    });
+}
+
+INSTANTIATE_TEST_SUITE_P(SavedAndDeleted, ProtectedAreaTakenNumber, ::testing::Combine(::testing::Bool(), ::testing::Bool()));

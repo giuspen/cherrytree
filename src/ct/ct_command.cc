@@ -420,6 +420,21 @@ void CompoundCommand::collectNeededNodeIds(std::set<gint64>& rNodeIds) const
     }
 }
 
+std::set<gint64> CtCommandManager::nodesInCommandsOf(const std::set<gint64>& nodeIds) const
+{
+    std::set<gint64> ret;
+    for (const std::deque<std::unique_ptr<CtCommand>>* pStack : {&_undoStack, &_redoStack}) {
+        for (const std::unique_ptr<CtCommand>& pCommand : *pStack) {
+            std::set<gint64> ofCommand;
+            if (pCommand) pCommand->collectNeededNodeIds(ofCommand);
+            if (std::any_of(ofCommand.begin(), ofCommand.end(), [&nodeIds](const gint64 nodeId){ return 0u != nodeIds.count(nodeId); })) {
+                ret.insert(ofCommand.begin(), ofCommand.end());
+            }
+        }
+    }
+    return ret;
+}
+
 size_t CtCommandManager::purgeCommandsForNodes(std::set<gint64> nodeIds, const std::function<bool(gint64)>& f_isInTree)
 {
     if (nodeIds.empty()) return 0u;

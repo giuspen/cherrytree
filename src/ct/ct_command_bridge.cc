@@ -2942,9 +2942,9 @@ void CtCommandBridge::BridgeObserver::onNodeMoved(gint64 nodeId, gint64 newParen
                 }
             };
             f_collect(movedIter.first_child());
+            subtreeIds.push_back(movedIter.get_node_id());
             if (nowInsideArea) {
                 // from now on these live in the blob, so their rows must go
-                subtreeIds.push_back(movedIter.get_node_id());
                 treeStore.pending_rm_db_nodes(subtreeIds);
                 areas.hide_timeline_content_of(movedIter);
             }

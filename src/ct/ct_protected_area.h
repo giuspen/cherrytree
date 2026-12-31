@@ -59,7 +59,9 @@ std::string subtree_to_xml(CtMainWin* pCtMainWin, CtTreeIter& rootIter);
 
 // Rebuild from such a document: the root's own content is applied to rootIter and
 // the descendants are appended beneath it. rootIter must have no children.
-bool subtree_from_xml(CtMainWin* pCtMainWin, const std::string& xmlText, CtTreeIter& rootIter);
+// A descendant whose number another node has gets a new one, also in the links and the
+// bookmarks of the area; pRenumbered tells whether there was any.
+bool subtree_from_xml(CtMainWin* pCtMainWin, const std::string& xmlText, CtTreeIter& rootIter, bool* pRenumbered = nullptr);
 
 } // namespace CtProtectedAreaSerial
 
@@ -83,7 +85,8 @@ public:
     // document lifecycle
     // every area starts locked; staleAreaIds are blobs the storage found orphaned
     void load_records(std::vector<CtProtectedAreaRecord> records,
-                      const std::vector<gint64>& staleAreaIds = {});
+                      const std::vector<gint64>& staleAreaIds = {},
+                      const gint64 maxNodeId = 0);
     void clear();                                                  // wipes the derived keys
 
     // queries
@@ -94,6 +97,9 @@ public:
     // the protected root at or above this node, 0 when the node is not in an area
     gint64 enclosing_area_id(CtTreeIter iter) const;
     std::vector<gint64> area_ids() const;
+    // The highest number that is known of a node in the areas, also while they are locked. In a document of
+    // an older version it is not known until they are unlocked
+    gint64 max_node_id() const { return _maxNodeId; }
 
     // The timeline is kept in a file of its own without encryption, so for what happens
     // inside an area it only says "Visited" or "Protected", on the root of the area.
@@ -154,10 +160,13 @@ private:
     void _drop_descendants(CtTreeIter rootIter);
     // rChanged is false when nothing changed since the area was sealed or unlocked: the bytes stay as they are
     bool _reseal_from_tree(const gint64 nodeId, bool& rChanged, Glib::ustring& rError);
+    // the area has these nodes now
+    void _note_max_node_id(CtTreeIter rootIter);
 
     inline static bool _hitLockedArea{false};
 
     std::set<gint64> _areaIdsToRemove;
+    gint64 _maxNodeId{0};
 
     CtMainWin* const _pCtMainWin;
     sigc::connection _lockTimerConnection;

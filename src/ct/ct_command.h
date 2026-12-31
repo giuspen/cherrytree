@@ -188,6 +188,8 @@ public:
     // Clear all history
     void clear();
 
+    // The nodes of all the entries that touch one of these nodes, in both stacks
+    std::set<gint64> nodesInCommandsOf(const std::set<gint64>& nodeIds) const;
     // Drop every entry that touches one of these nodes, from both stacks.
     // Used when a password protected area locks: undo must not be able to
     // resurrect the plaintext of nodes that are no longer in the tree.

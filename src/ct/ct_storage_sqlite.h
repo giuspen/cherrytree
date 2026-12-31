@@ -101,6 +101,9 @@ private:
     void                _table_from_db(const gint64& nodeId, std::list<CtAnchoredWidget*>& anchoredWidgets) const;
 
     void                _create_all_tables_in_db();
+    // The highest number of a node in the protected areas, 0 when the file does not have it
+    gint64              _read_protected_max_id() const;
+    void                _write_protected_max_id(const gint64 max_id);
     void                _write_bookmarks_to_db(const std::list<gint64>& bookmarks);
     void                _write_node_to_db(const CtTreeIter* ct_tree_iter,
                                           const gint64 sequence,
@@ -133,6 +136,7 @@ public:
 private:
 
 public:
+    static const char TABLE_PROTECTED_MAX_ID_CREATE[];
     static const char TABLE_NODE_CREATE[];
     static const char TABLE_NODE_INSERT[];
     static const char TABLE_NODE_DELETE[];

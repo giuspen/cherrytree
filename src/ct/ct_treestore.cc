@@ -1678,7 +1678,8 @@ gint64 CtTreeStore::node_id_get(gint64 original_id/*=-1*/,
 
     // (@txe) this function works differently from python code
     // it's easer to find max than check every id is not used through all tree
-    gint64 max_node_id{0};
+    // the nodes of a locked area are not in the tree
+    gint64 max_node_id = _pCtMainWin->get_protected_areas().max_node_id();
     _rTreeStore->foreach_iter([&max_node_id, this](const Gtk::TreeModel::iterator& iter){
         if (iter->get_value(_columns.colNodeUniqueId) > max_node_id) {
             max_node_id = iter->get_value(_columns.colNodeUniqueId);
