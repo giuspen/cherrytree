@@ -42,6 +42,7 @@
 #pragma once
 
 #include "ct_command.h"
+#include "ct_delta_engine.h"
 #include "ct_document_model.h"
 #include <glibmm/ustring.h>
 #include <glibmm/main.h>
@@ -79,7 +80,8 @@ public:
     int getOldCursorPos() const override { return _oldCursorPos; }
     int getNewCursorPos() const override { return _newCursorPos; }
     std::string getActionType() const override { return "TED"; }
-    int getRegionOffset() const override { return _newCursorPos >= 0 ? _newCursorPos : 0; }
+    int getRegionOffset() const override { return _change.start; }
+    int getRegionLength() const override { return _change.start < 0 ? 0 : _change.endAfter - _change.start; }
     std::string serializeDelta() const override;
     void appendShifts(std::vector<OffsetShift>& log, bool isUndo) const override;
 
@@ -88,6 +90,7 @@ private:
     gint64 _nodeId;
     CtNodeContent _oldContent;
     CtNodeContent _newContent;
+    CtContentChange _change; // what is different in the two contents
     int _oldCursorPos;
     int _newCursorPos;
     std::string _description;

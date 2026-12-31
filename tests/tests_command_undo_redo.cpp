@@ -22,14 +22,20 @@
  */
 
 #include "tests_common.h"
+#include "ct_actions.h"
 #include "ct_app.h"
 #include "ct_clipboard.h"
 #include "ct_command_bridge.h"
 #include "ct_const.h"
+#include "ct_table.h"
 #include "ct_text_commands.h"
 #include "ct_node_commands.h"
 #include <gtest/gtest.h>
 #include <fstream>
+#include <functional>
+#ifdef __GLIBC__
+#include <malloc.h>
+#endif
 
 class TestUndoRedoApp : public CtApp
 {
@@ -606,4 +612,238 @@ TEST(CommandUndoRedoTests, PasteRichTextPreservesFormattingAfterRedo)
     const int ret_val = app.run(vecArgs.size(), pp_args);
     g_strfreev(pp_args);
     ASSERT_EQ(0, ret_val);
+}
+
+// ─── A test document with the page "b" on the screen ─────────────────────────
+
+class TestPageApp : public CtApp
+{
+public:
+    TestPageApp(std::function<void(CtMainWin*)> steps)
+     : CtApp{"_test_page_steps", Gio::APPLICATION_NON_UNIQUE}
+     , _steps{std::move(steps)}
+    { _no_gui = true; }
+    CtMainWin* new_window() { return _create_window(true/*start_hidden*/); }
+    void close_window(CtMainWin* pWin) { pWin->force_exit() = true; remove_window(*pWin); }
+
+private:
+    void on_activate() final
+    {
+        _on_startup();
+        auto quitGuard = scope_guard([this](void*) { quit(); });
+        CtMainWin* pWin = _create_window(true/*start_hidden*/);
+        auto windowGuard = scope_guard([&](void*) {
+            pWin->force_exit() = true;
+            remove_window(*pWin);
+        });
+        ASSERT_TRUE(pWin->file_open(fs::path(UT::unitTestsDataDir) / "test_документ.ctb", "b"/*node*/, ""/*anchor*/, UT::testPassword));
+        pWin->show_all();
+        pWin->hide();
+        while (gtk_events_pending()) gtk_main_iteration_do(false);
+        ASSERT_TRUE(pWin->curr_tree_iter());
+        ASSERT_EQ("b", pWin->curr_tree_iter().get_node_name());
+        _steps(pWin);
+    }
+    std::function<void(CtMainWin*)> _steps;
+};
+
+// ─── A node command that fails ───────────────────────────────────────────────
+// The command is deleted when it fails, so nothing may use it afterwards.
+
+TEST(CommandUndoRedoTests, PushNodeCommand_FailedCommandLeavesNothing)
+{
+#ifdef __GLIBC__
+    mallopt(M_PERTURB, 0xA5); // freed memory is overwritten, so that using it is noticed
+#endif
+    TestPageApp app{[](CtMainWin* pWin) {
+        auto pBridge = pWin->get_command_bridge();
+        const gint64 nodeId = pWin->curr_tree_iter().get_node_id();
+        pBridge->endTextEditSession();
+        const size_t numUndo = pBridge->getUndoStackDescriptions().size();
+
+        // The second step fails: there is no such place in the text
+        const auto docModel = pBridge->getDocumentModel();
+        const gint64 newId{9999};
+        CtNodeProps props;
+        props.name = "new";
+        props.syntax = CtConst::RICH_TEXT_ID;
+        auto compound = std::make_unique<CompoundCommand>("two steps");
+        compound->setNodeId(nodeId);
+        compound->addCommand(std::make_unique<AddNodeCommand>(docModel.get(), newId, nodeId, -1, props, CtNodeContent{}));
+        compound->addCommand(std::make_unique<InsertTextCommand>(docModel, nodeId, 1000000, "x", std::map<std::string, std::string>{}));
+        pBridge->pushNodeCommand(std::move(compound));
+
+        EXPECT_EQ(numUndo, pBridge->getUndoStackDescriptions().size());
+        EXPECT_FALSE(docModel->getNodeById(newId));
+        EXPECT_FALSE(pWin->get_tree_store().get_node_from_node_id(newId));
+
+        // What is typed next can be undone
+        auto buffer = pWin->curr_buffer();
+        buffer->insert(buffer->end(), "tracked");
+        pBridge->endTextEditSession();
+        EXPECT_EQ(numUndo + 1, pBridge->getUndoStackDescriptions().size());
+        pBridge->undo();
+        EXPECT_TRUE(Glib::ustring::npos == pWin->curr_buffer()->get_text().find("tracked"));
+    }};
+    app.run(0, nullptr);
+#ifdef __GLIBC__
+    mallopt(M_PERTURB, 0);
+#endif
+}
+
+// ─── A link set during a text edit session ───────────────────────────────────
+
+TEST(CommandUndoRedoTests, TagSetDuringSessionIsInTheModel)
+{
+    TestPageApp app{[](CtMainWin* pWin) {
+        auto pBridge = pWin->get_command_bridge();
+        CtTreeIter ctIter = pWin->curr_tree_iter();
+        const gint64 nodeId = ctIter.get_node_id();
+        auto buffer = pWin->curr_buffer();
+        const auto f_has_link = [](const CtNodeContent& content) { return content.toXml().find("webs https://example.com") != Glib::ustring::npos; };
+        const auto f_page_has_link = [&]() { return f_has_link(buildContentFromBuffer(pWin->curr_buffer(), ctIter.get_anchored_widgets())); };
+        const auto f_model_has_link = [&]() { return f_has_link(pBridge->getDocumentModel()->getNodeById(nodeId)->getContent()); };
+
+        pBridge->endTextEditSession();
+        pBridge->beginTextEditSession(nodeId);
+        const int start = buffer->get_char_count();
+        buffer->insert(buffer->end(), "mylink");
+        buffer->apply_tag_by_name(pWin->get_text_tag_name_exist_or_create(CtConst::TAG_LINK, "webs https://example.com"),
+                                  buffer->get_iter_at_offset(start), buffer->end());
+        pBridge->endTextEditSession();
+        EXPECT_TRUE(f_page_has_link());
+        EXPECT_TRUE(f_model_has_link());
+
+        // The undo of what is typed later builds the page from the model
+        pBridge->beginTextEditSession(nodeId);
+        buffer->insert(buffer->begin(), "typed");
+        pBridge->endTextEditSession();
+        pBridge->undo();
+        EXPECT_TRUE(Glib::ustring::npos == pWin->curr_buffer()->get_text().find("typed"));
+        EXPECT_TRUE(f_page_has_link());
+
+        // The link itself
+        pBridge->undo();
+        EXPECT_FALSE(f_page_has_link());
+        EXPECT_FALSE(f_model_has_link());
+        EXPECT_TRUE(Glib::ustring::npos == pWin->curr_buffer()->get_text().find("mylink"));
+        pBridge->redo();
+        EXPECT_TRUE(f_page_has_link());
+        EXPECT_TRUE(f_model_has_link());
+    }};
+    app.run(0, nullptr);
+}
+
+// ─── A session that was cancelled or destroyed does not listen to the page any more ───
+
+TEST(CommandUndoRedoTests, CancelStopsTheCaptureOfTags)
+{
+    TestPageApp app{[](CtMainWin* pWin) {
+        auto model = std::make_shared<CtDocumentModel>();
+        auto node = model->createNode(1);
+        node->getContent().insertText(0, "some text", {});
+        model->addNode(node, 0);
+        auto buffer = Gtk::TextBuffer::create(pWin->get_text_tag_table());
+        buffer->set_text("some text");
+        const std::string tag = pWin->get_text_tag_name_exist_or_create(CtConst::TAG_WEIGHT, CtConst::TAG_PROP_VAL_HEAVY);
+        const auto f_apply = [&]() { buffer->apply_tag_by_name(tag, buffer->begin(), buffer->end()); };
+        auto pSession = std::make_unique<CtTextEditSession>(model);
+
+        pSession->startTagCapture(buffer);
+        f_apply();
+        EXPECT_EQ(1u, pSession->drainAndCoalesceTagChanges().size());
+
+        for (const bool isActive : {true, false}) {
+            if (isActive) pSession->begin(1, buffer);
+            pSession->startTagCapture(buffer);
+            f_apply();
+            pSession->cancel();
+            f_apply();
+            EXPECT_TRUE(pSession->drainAndCoalesceTagChanges().empty()) << isActive;
+        }
+
+        for (const bool isActive : {true, false}) {
+            pSession = std::make_unique<CtTextEditSession>(model);
+            if (isActive) pSession->begin(1, buffer);
+            pSession->startTagCapture(buffer);
+            pSession.reset();
+            f_apply(); // must not reach the session
+        }
+    }};
+    app.run(0, nullptr);
+}
+
+// ─── A change of only the format is saved ────────────────────────────────────
+
+TEST(CommandUndoRedoTests, ChangesOfTheFormatAreSaved)
+{
+    TestPageApp* pApp{nullptr};
+    TestPageApp app{[&pApp](CtMainWin* pWin) {
+        const fs::path path = pWin->get_ct_tmp()->getHiddenDirPath("UT_FORMAT_SAVED") / "format.ctb";
+        pWin->file_save_as(path.string(), CtDocType::SQLite, ""/*password*/);
+        pWin->get_tree_view().set_cursor_safe(pWin->get_tree_store().get_node_from_node_name("b"));
+        while (gtk_events_pending()) gtk_main_iteration_do(false);
+        ASSERT_TRUE(pWin->curr_tree_iter());
+        pWin->curr_buffer()->set_text("hello world");
+        const auto f_select = [&](const int start, const int end) {
+            auto buffer = pWin->curr_buffer();
+            buffer->select_range(buffer->get_iter_at_offset(start), buffer->get_iter_at_offset(end));
+        };
+        const auto f_xml = [](CtTreeIter iter) {
+            return buildContentFromBuffer(iter.get_node_text_buffer(), iter.get_anchored_widgets()).toXml();
+        };
+        // Between two saves, and then read from the file
+        const auto f_expect_saved = [&](const char* name, const std::function<void()>& f_change) {
+            SCOPED_TRACE(name);
+            (void)pWin->file_save(false/*need_vacuum*/); // false when there is nothing to save
+            EXPECT_FALSE(pWin->get_file_save_needed());
+            const Glib::ustring before = f_xml(pWin->curr_tree_iter());
+            f_change();
+            while (gtk_events_pending()) gtk_main_iteration_do(false);
+            const Glib::ustring after = f_xml(pWin->curr_tree_iter());
+            EXPECT_NE(before, after);
+            EXPECT_TRUE(pWin->get_file_save_needed());
+            EXPECT_TRUE(pWin->file_save(false/*need_vacuum*/));
+            CtMainWin* const pOther = pApp->new_window();
+            ASSERT_TRUE(pOther->file_open(path, ""/*node*/, ""/*anchor*/));
+            EXPECT_EQ(after, f_xml(pOther->get_tree_store().get_node_from_node_name("b")));
+            pApp->close_window(pOther);
+        };
+        CtActions* const pActions = pWin->get_ct_actions();
+        f_expect_saved("bold", [&]() { f_select(0, 5); pActions->apply_tag_bold(); });
+        f_expect_saved("latest", [&]() { f_select(6, 11); pActions->apply_tags_latest(); });
+        f_expect_saved("remove", [&]() { f_select(0, 5); pActions->remove_text_formatting(); });
+        f_expect_saved("heading", [&]() { pActions->apply_tag_h1(); });
+        f_expect_saved("centre", [&]() { pActions->apply_tag_justify_center(); });
+        f_expect_saved("indent", [&]() { pActions->apply_tag_indent(); });
+        f_expect_saved("unindent", [&]() { pActions->reduce_tag_indent(); });
+        f_expect_saved("undo", [&]() { pActions->requested_step_back(); });
+        f_expect_saved("redo", [&]() { pActions->requested_step_ahead(); });
+
+        // In a cell of a table
+        std::vector<std::vector<CtCellContent>> cells(1, std::vector<CtCellContent>(1));
+        cells[0][0].textSpans.push_back(CtTextSpan{"in a cell"});
+        const int tableOffset = pWin->curr_buffer()->get_char_count();
+        auto pTable = new CtTableRich{pWin, cells, 120, tableOffset, "", CtTableColWidths{}};
+        pTable->insertInTextBuffer(pWin->curr_buffer());
+        pWin->get_tree_store().addAnchoredWidgets(pWin->curr_tree_iter(), {pTable}, &pWin->get_text_view().mm());
+        pWin->get_command_bridge()->syncModelFromTree();
+        const auto f_expect_cell_saved = [&](const char* name, const std::function<void()>& f_change) {
+            f_expect_saved(name, [&]() {
+                pActions->curr_table_anchor = pTable;
+                pWin->curr_buffer()->place_cursor(pWin->curr_buffer()->get_iter_at_offset(tableOffset));
+                pWin->get_command_bridge()->beginWidgetEdit(pWin->curr_tree_iter().get_node_id(), pTable, 0, 0);
+                auto cellBuffer = pTable->get_buffer(0, 0);
+                cellBuffer->select_range(cellBuffer->begin(), cellBuffer->end());
+                f_change();
+                pWin->get_command_bridge()->endWidgetEdit();
+            });
+        };
+        f_expect_cell_saved("cell bold", [&]() { pActions->apply_tag_bold(); });
+        f_expect_cell_saved("cell remove", [&]() { pActions->remove_text_formatting(); });
+        f_expect_cell_saved("cell indent", [&]() { pActions->apply_tag_indent(); });
+        f_expect_cell_saved("cell unindent", [&]() { pActions->reduce_tag_indent(); });
+    }};
+    pApp = &app;
+    app.run(0, nullptr);
 }

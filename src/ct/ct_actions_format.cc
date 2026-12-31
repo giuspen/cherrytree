@@ -475,6 +475,7 @@ void CtActions::reduce_tag_indent()
     if (newMargin < 1) {
         // just remove prev indent tag
         _curr_buffer()->remove_tag_by_name("indent_1", range.iter_start, range.iter_end);
+        _pCtMainWin->update_window_save_needed(CtSaveNeededUpdType::nbuf, true/*new_machine_state*/);
     }
     else {
         apply_tag(CtConst::TAG_INDENT, std::to_string(newMargin), range.iter_start, range.iter_end);

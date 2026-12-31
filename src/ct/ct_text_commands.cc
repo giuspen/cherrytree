@@ -25,6 +25,7 @@
 #include "ct_logging.h"
 #include "ct_const.h"
 #include <glibmm/base64.h>
+#include <algorithm>
 
 // TextEditCommand implementation
 
@@ -40,6 +41,7 @@ TextEditCommand::TextEditCommand(
     , _nodeId(nodeId)
     , _oldContent(std::move(oldContent))
     , _newContent(std::move(newContent))
+    , _change(CtDeltaEngine::changedRange(_oldContent, _newContent))
     , _oldCursorPos(oldCursorPos)
     , _newCursorPos(newCursorPos)
     , _description(description)
@@ -268,6 +270,10 @@ std::unique_ptr<CtCommand> CtTextEditSession::end(const Glib::RefPtr<Gtk::TextBu
 
 void CtTextEditSession::cancel()
 {
+    // tags are also captured without an active session
+    stopTagCapture();
+    _pendingTagChanges.clear();
+
     if (!_active) {
         return;
     }
@@ -877,16 +883,10 @@ std::string RemoveFormatCommand::getDescription() const
 
 void TextEditCommand::appendShifts(std::vector<OffsetShift>& log, bool isUndo) const
 {
-    int oldLen = static_cast<int>(_oldContent.length());
-    int newLen = static_cast<int>(_newContent.length());
-    int delta = newLen - oldLen;
+    // What is after the changed text moves. An offset inside it stays inside
+    const int delta = _change.endAfter - _change.endBefore;
     if (delta == 0) return;
-    int pos = _newCursorPos >= 0 ? _newCursorPos : 0;
-    if (isUndo) {
-        log.push_back({pos, -delta});
-    } else {
-        log.push_back({pos, delta});
-    }
+    log.push_back({std::min(_change.endBefore, _change.endAfter), isUndo ? -delta : delta});
 }
 
 void InsertTextCommand::appendShifts(std::vector<OffsetShift>& log, bool isUndo) const

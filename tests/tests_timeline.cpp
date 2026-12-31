@@ -259,6 +259,59 @@ TEST_F(ShiftExtractTest, RemoveFormatCommand)
     EXPECT_TRUE(log.empty());
 }
 
+// What a change of the whole content does to the older places, and its undo. Letters of
+// other languages and emoji are one character each
+TEST(ShiftExtract, ChangedContent)
+{
+    auto f_make = [](const Glib::ustring& text) { CtNodeContent content; content.insertText(0, text, {}); return content; };
+    struct Case { Glib::ustring before, after; std::vector<std::pair<int, int>> places; int start; int length; };
+    const std::vector<Case> cases{
+        {"😀abcd", "😀a😀XYbcd", {{0, 0}, {1, 1}, {2, 5}, {4, 7}}, 2, 3},            // added
+        {"😀aXYZbcd", "😀abcd", {{1, 1}, {5, 2}, {7, 4}}, 2, 0},                     // deleted
+        {"éa123bcd", "éaXYZTUbcd", {{1, 1}, {2, 2}, {5, 7}, {7, 9}}, 2, 5},          // pasted over a selection
+        {"éa123bcd", "éaXbcd", {{1, 1}, {2, 2}, {5, 3}, {7, 5}}, 2, 1},              // the same, with a shorter text
+        {"éa123bcd", "éaXYZbcd", {{2, 2}, {5, 5}}, 2, 3},                            // the same length
+    };
+    for (const Case& test : cases) {
+        for (const int cursor : {-1, 0, 7}) { // it does not count
+            const TextEditCommand cmd{nullptr, 1, f_make(test.before), f_make(test.after), cursor, cursor};
+            const std::string trace = test.before + " -> " + test.after + " " + std::to_string(cursor);
+            EXPECT_EQ(test.start, cmd.getRegionOffset()) << trace;
+            EXPECT_EQ(test.length, cmd.getRegionLength()) << trace;
+            std::vector<CtCommand::OffsetShift> shifts, undoShifts;
+            cmd.appendShifts(shifts, false/*isUndo*/);
+            cmd.appendShifts(undoShifts, true/*isUndo*/);
+            for (const auto& [before, after] : test.places) {
+                EXPECT_EQ(after, applyShifts(before, shifts)) << trace << " " << before;
+                EXPECT_EQ(before, applyShifts(after, undoShifts)) << trace << " back " << after;
+            }
+        }
+    }
+    // Only the format is different
+    CtNodeContent bold = f_make("abcd");
+    bold.applyFormat(1, 2, "weight", "heavy");
+    const TextEditCommand cmd{nullptr, 1, f_make("abcd"), bold, 4, 4};
+    std::vector<CtCommand::OffsetShift> shifts;
+    cmd.appendShifts(shifts, false/*isUndo*/);
+    EXPECT_TRUE(shifts.empty());
+    EXPECT_EQ(1, cmd.getRegionOffset());
+    EXPECT_EQ(2, cmd.getRegionLength());
+}
+
+// An object is one character
+TEST(ShiftExtract, InsertedWidget)
+{
+    CtWidgetDesc desc;
+    desc.type = CtAnchWidgType::CodeBox;
+    const InsertWidgetDeltaCommand cmd{nullptr, 1, 5, desc, "Insert code box"};
+    std::vector<CtCommand::OffsetShift> shifts, undoShifts;
+    cmd.appendShifts(shifts, false/*isUndo*/);
+    cmd.appendShifts(undoShifts, true/*isUndo*/);
+    EXPECT_EQ(4, applyShifts(4, shifts));
+    EXPECT_EQ(9, applyShifts(8, shifts));
+    EXPECT_EQ(8, applyShifts(9, undoShifts));
+}
+
 // ─── Command Accessor Tests ────────────────────────────────────────────────
 
 TEST_F(ShiftExtractTest, InsertTextAccessors)

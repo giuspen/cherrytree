@@ -345,6 +345,11 @@ std::string InsertWidgetDeltaCommand::serializeDelta() const
     return "WIns|" + std::to_string(_charOffset) + "|" + Glib::Base64::encode(widgetXml);
 }
 
+void InsertWidgetDeltaCommand::appendShifts(std::vector<OffsetShift>& log, bool isUndo) const
+{
+    log.push_back({_charOffset, isUndo ? -1 : 1}); // an object is one character
+}
+
 std::string ModifyWidgetDeltaCommand::serializeDelta() const
 {
     std::string oldXml = _oldWidgetDesc.toXml(_charOffset).raw();

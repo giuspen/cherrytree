@@ -59,6 +59,7 @@ public:
     int getRegionOffset() const override { return _charOffset; }
     int getRegionLength() const override { return 1; }
     std::string serializeDelta() const override;
+    void appendShifts(std::vector<OffsetShift>& log, bool isUndo) const override;
 
 private:
     std::shared_ptr<CtDocumentModel> _docModel;

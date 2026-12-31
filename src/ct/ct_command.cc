@@ -198,11 +198,11 @@ CtCommandManager::~CtCommandManager()
     clear();
 }
 
-void CtCommandManager::executeCommand(std::unique_ptr<CtCommand> cmd)
+bool CtCommandManager::executeCommand(std::unique_ptr<CtCommand> cmd)
 {
     if (!cmd) {
         spdlog::warn("Attempted to execute null command");
-        return;
+        return false;
     }
 
     // Note: We don't log command description here to avoid expensive XML parsing on every keystroke
@@ -216,11 +216,13 @@ void CtCommandManager::executeCommand(std::unique_ptr<CtCommand> cmd)
         // Add to undo stack
         _undoStack.push_back(std::move(cmd));
         trimUndoStack();
+        return true;
     }
     catch (const std::exception& e) {
         // CompoundCommand::execute rolls back the steps it had applied before
         // rethrowing, so the model is not left half way; the command is dropped.
         spdlog::error("Command execution failed: {} - {}", cmd->getDescription(), e.what());
+        return false;
     }
 }
 

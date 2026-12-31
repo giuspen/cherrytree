@@ -150,7 +150,8 @@ public:
     ~CtCommandManager();
 
     // Execute a command and add it to the undo stack
-    void executeCommand(std::unique_ptr<CtCommand> cmd);
+    // Returns false if it failed: the command is deleted then.
+    bool executeCommand(std::unique_ptr<CtCommand> cmd);
 
     // Add a command to the undo stack without executing it
     // Used for commands that represent changes that already happened

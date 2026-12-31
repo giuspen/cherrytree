@@ -325,9 +325,10 @@ void CtCommandBridge::pushNodeCommand(std::unique_ptr<CtCommand> cmd)
     const gint64 areaIdBefore = _protectedAreaId(cmd->getNodeId());
     _currentOp = BridgeOp::ExecutingNodeOp;
     CtCommand* rawCmd = cmd.get();
-    _commandManager.executeCommand(std::move(cmd));
+    const bool isDone = _commandManager.executeCommand(std::move(cmd));
     _currentOp = BridgeOp::None;
-    createTimelineEntry(rawCmd, rawCmd->getNodeId(), TimelineStep::Run, nameBefore, pathBefore, areaIdBefore);
+    // a command that failed is deleted
+    if (isDone) createTimelineEntry(rawCmd, rawCmd->getNodeId(), TimelineStep::Run, nameBefore, pathBefore, areaIdBefore);
 
     // Restart an edit session so subsequent keystrokes are captured.
     // Without this, characters typed before the next cursor-change or
@@ -1668,6 +1669,8 @@ void CtCommandBridge::commitRichCellFormatChange(std::string description)
 
     if (!isInUndoRedo()) createTimelineEntry(cmd.get(), _widgetEditNodeId);
     _commandManager.addCommandToStack(std::move(cmd));
+    // the buffer does not mark a change of only the format
+    _pMainWin->update_window_save_needed(CtSaveNeededUpdType::nbuf, true/*new_machine_state*/, &treeIter);
 
     // Update baseline so subsequent edits in the same cell track from the new state.
     _widgetEditOldCellContent = newContent;
