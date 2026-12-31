@@ -73,6 +73,16 @@ cherrytree-docmodel (1.7.4+docmodel24-1) plucky; urgency=low
       area, or moved out of it, after the area was locked; and of a whole area
       deleted while it was unlocked
     - a copy of a locked area was empty. The password is asked first now
+    - after moving a node out of an area, the saved document did not open any
+      more; undoing the move of a node into an area lost the node
+    - the subnodes of a new area that was moved, or deleted and brought back,
+      before its first save stayed in the file without encryption
+    - the drawings on the first page of an area were lost after locking it
+    - a new node could get the number of a page in a locked area, and one of
+      the two was lost after unlocking
+    - an export to a SQLite document with the subnodes keeps the areas in it
+      encrypted. Their first page was empty and their subnodes were missing
+    - the import of a document says which protected areas are left out
   * CSV files: the last row was lost when the file did not end with a new
     line, and so were backslashes, and quotes written as other programs do.
     Quotes are written in the usual way too, so that others can read them
@@ -85,6 +95,27 @@ cherrytree-docmodel (1.7.4+docmodel24-1) plucky; urgency=low
   * Save As and exports over an existing document deleted it first: it was lost
     when the new one could not be written, for example on a full disk. It
     stays as it was now
+  * A save that failed in the middle, for example on a full disk, left a part
+    of the changes in the document, or damaged it. It stays as it was now
+  * A save when the file of the document was missing, for example on a USB
+    drive that was taken out, made an empty document in its place
+  * Documents with very long names could not be saved
+  * Unindent, and formats removed in a table cell, were not saved when there
+    was no other change
+  * Timeline: entries kept their old place after a paste or an inserted
+    object, and were lost when the timeline file could not be written
+  * Drawings: undo, redo or another page during a drag left the canvas wrong,
+    and a click on the scale handle of a rotated shape changed the shape. A
+    damaged colour stopped the program
+  * Import of HTML: the text after a script or a title was lost up to the
+    next tag, and a font size that was too large stopped the import
+  * Import of a folder: links to folders could make it repeat files or never
+    end. Import of a damaged document: a part of its nodes stayed, without a
+    message
+  * OCR: with damaged files of the text recognition, images were marked as
+    read without text, and the text that was read before was deleted
+  * AI agents: removing one format removed others too, such as a heading with
+    small text; and a note with every short marker froze the program
   * A drawing that could not be written to a SQLite document gave no message
   * Text formats in a cell of a plain table or in a CodeBox were applied to
     the text of the node next to them; now a message says that a Rich Table
@@ -97,6 +128,8 @@ cherrytree-docmodel (1.7.4+docmodel24-1) plucky; urgency=low
   * An ellipse drawn after a text in a canvas had a line joining it to the
     text
   * Fixed a crash when a window is closed soon after a document is opened
+  * Fixed a crash after undoing a new table with the cursor in one of its
+    cells
   * When LaTeX rejects a formula, its error message is printed too
   * Help menu: the online manual, website, source code, bug reports and the
     check for a newer version are those of DocModel; the About window
