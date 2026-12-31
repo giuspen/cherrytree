@@ -134,7 +134,8 @@ public:
 
     // storage integration: re-seals the areas that are unlocked. Throws when that fails,
     // because the bytes it holds are then older than what is in the tree
-    std::vector<CtProtectedAreaRecord> records_for_save();
+    // With a pTopIter, only the areas whose root is that node or is below it
+    std::vector<CtProtectedAreaRecord> records_for_save(const CtTreeIter* pTopIter = nullptr);
     // Areas whose blob must be deleted from the document, because the protection
     // was removed or the record turned out to be stale. They stay until note_saved
     const std::set<gint64>& area_ids_to_remove() const { return _areaIdsToRemove; }

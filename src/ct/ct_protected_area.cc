@@ -829,14 +829,19 @@ bool CtProtectedAreas::unprotect(const gint64 nodeId, const std::string& passwor
     return true;
 }
 
-std::vector<CtProtectedAreaRecord> CtProtectedAreas::records_for_save()
+std::vector<CtProtectedAreaRecord> CtProtectedAreas::records_for_save(const CtTreeIter* pTopIter/*= nullptr*/)
 {
     std::vector<CtProtectedAreaRecord> records;
     records.reserve(_records.size());
     CtTreeStore& ctTreeStore = _pCtMainWin->get_tree_store();
     for (auto& recordPair : _records) {
         // deleted: its record stays here only for the undo
-        if (not ctTreeStore.get_node_from_node_id(recordPair.first)) continue;
+        CtTreeIter iter = ctTreeStore.get_node_from_node_id(recordPair.first);
+        if (not iter) continue;
+        if (pTopIter) {
+            while (iter and iter.get_node_id() != pTopIter->get_node_id()) iter = iter.parent();
+            if (not iter) continue;
+        }
         // an unlocked area is re-sealed from what is currently in the tree; a
         // locked one already holds the bytes that must be written
         bool isChanged{false};

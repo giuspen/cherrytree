@@ -95,6 +95,13 @@ void CtActions::export_to_ct()
     if (not _protected_areas_allow_doc_type(storageSelArgs.ctDocType)) {
         return;
     }
+    // A SQLite document gets the area with its encryption, also when it is locked, but not the page of its root alone
+    if (CtDocType::SQLite == storageSelArgs.ctDocType and
+        (CtExporting::CURRENT_NODE == export_type or CtExporting::SELECTED_TEXT == export_type) and
+        not _protected_areas_warn_before_export(_pCtMainWin->curr_tree_iter().get_node_id()))
+    {
+        return;
+    }
     const std::string fileExtension = CtMiscUtil::get_doc_extension(storageSelArgs.ctDocType, storageSelArgs.ctDocEncrypt);
     std::string proposed_name;
     if (CtExporting::ALL_TREE == export_type) {
@@ -258,12 +265,12 @@ void CtActions::_export_print(bool save_to_pdf, const fs::path& auto_path, bool 
 // Export to HTML
 // True when the export may go ahead. Locked areas are simply not in the tree,
 // so nothing of them can leak, but the user should know they are being left out.
-bool CtActions::_protected_areas_warn_before_export()
+bool CtActions::_protected_areas_warn_before_export(const std::optional<gint64> onlyNodeId/*= std::nullopt*/)
 {
     CtProtectedAreas& areas = _pCtMainWin->get_protected_areas();
     std::vector<Glib::ustring> lockedNames;
     for (const gint64 nodeId : areas.area_ids()) {
-        if (not areas.is_unlocked(nodeId)) {
+        if (not areas.is_unlocked(nodeId) and (not onlyNodeId or *onlyNodeId == nodeId)) {
             CtTreeIter iter = _pCtMainWin->get_tree_store().get_node_from_node_id(nodeId);
             lockedNames.push_back(iter ? iter.get_node_name() : Glib::ustring{std::to_string(nodeId)});
         }

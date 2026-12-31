@@ -2701,3 +2701,163 @@ TEST_P(ProtectedAreaTakenNumber, TheNodeOfTheAreaGetsAnother)
 }
 
 INSTANTIATE_TEST_SUITE_P(SavedAndDeleted, ProtectedAreaTakenNumber, ::testing::Combine(::testing::Bool(), ::testing::Bool()));
+
+// ── exports to another SQLite document ─────────────────────────────────────
+
+class ProtectedAreaExport : public ProtectedAreaMoves
+{
+protected:
+    // The document, with its area unlocked and changes that are not saved
+    void start()
+    {
+        ASSERT_TRUE(pWin->file_open(original, "", "", "", true/*is_reload*/));
+        unlock();
+        type("area", "ocelot ");
+        type("inside", "lynx ");
+    }
+    // Opens the new file
+    void export_node(const gint64 nodeId, const CtExporting exporting, const int end = -1)
+    {
+        pWin->get_tree_view().set_cursor_safe(with_id(nodeId));
+        exported = original.parent_path() / "exported.ctbx";
+        const std::unique_ptr<CtStorageControl> pStorage{CtStorageControl::save_as(pWin, exported, CtDocType::SQLite, "", error, exporting, 0, end)};
+        ASSERT_TRUE(pStorage) << error.raw();
+        ASSERT_TRUE(pWin->file_open(exported, "", "", "", true/*is_reload*/));
+    }
+    size_t num_children(const gint64 nodeId) { return with_id(nodeId)->children().size(); }
+    // Only the password shows the content
+    void expect_encrypted()
+    {
+        const std::string content = Glib::file_get_contents(exported.string());
+        for (const char* secret : {"ocelot", "lynx", "puma"}) EXPECT_EQ(std::string::npos, content.find(secret)) << secret;
+        ASSERT_TRUE(with_id(rootId2));
+        EXPECT_EQ("", text(rootId2));
+        EXPECT_EQ(0u, num_children(rootId2));
+        ASSERT_TRUE(pWin->get_protected_areas().is_locked(rootId2));
+        unlock();
+        EXPECT_EQ("ocelot areatext", text(rootId2));
+        EXPECT_EQ("lynx puma", text(insideId));
+        EXPECT_EQ("puma below", text(belowId));
+    }
+    void expect_not_encrypted(const gint64 nodeId, const std::string& expectedText, const size_t numNodes)
+    {
+        ASSERT_TRUE(with_id(nodeId));
+        EXPECT_FALSE(pWin->get_protected_areas().has_any());
+        EXPECT_EQ(expectedText, text(nodeId));
+        EXPECT_EQ(numNodes, num_children(nodeId));
+    }
+    void run_exports(std::function<void()> steps)
+    {
+        run_moves([this, steps]() {
+            original = tmpDoc;
+            protect();
+            ASSERT_TRUE(save());
+            steps();
+        });
+    }
+
+    fs::path original, exported;
+};
+
+TEST_F(ProtectedAreaExport, WithTheSubnodesItStaysEncrypted)
+{
+    run_exports([this]() {
+        for (const bool isLocked : {false, true}) {
+            for (const auto& [nodeId, exporting] : {std::make_pair(rootId2, CtExporting::CURRENT_NODE_AND_SUBNODES),
+                                                    std::make_pair(topId, CtExporting::CURRENT_NODE_AND_SUBNODES),
+                                                    std::make_pair(rootId2, CtExporting::ALL_TREE)}) {
+                SCOPED_TRACE(std::to_string(isLocked) + " " + std::to_string(nodeId) + " " + std::to_string(static_cast<int>(exporting)));
+                start();
+                if (isLocked) lock();
+                export_node(nodeId, exporting);
+                expect_encrypted();
+                if (topId == nodeId) { EXPECT_EQ("toptext", text(topId)); }
+            }
+        }
+    });
+}
+
+TEST_F(ProtectedAreaExport, PartOfAnUnlockedArea)
+{
+    run_exports([this]() {
+        const auto f_export = [this](const gint64 nodeId, const CtExporting exporting, const std::string& expectedText, const size_t numNodes, const int end = -1) {
+            SCOPED_TRACE(std::to_string(nodeId) + " " + std::to_string(static_cast<int>(exporting)));
+            start();
+            export_node(nodeId, exporting, end);
+            expect_not_encrypted(nodeId, expectedText, numNodes);
+        };
+        f_export(rootId2, CtExporting::CURRENT_NODE, "ocelot areatext", 0u);
+        f_export(rootId2, CtExporting::SELECTED_TEXT, "ocelot", 0u, 6);
+        f_export(insideId, CtExporting::CURRENT_NODE, "lynx puma", 0u);
+        f_export(insideId, CtExporting::SELECTED_TEXT, "lynx", 0u, 4);
+        f_export(insideId, CtExporting::CURRENT_NODE_AND_SUBNODES, "lynx puma", 1u);
+        EXPECT_EQ("puma below", text(belowId));
+        // the areas of other nodes stay where they are
+        f_export(outsideId, CtExporting::CURRENT_NODE_AND_SUBNODES, "outsidetext", 0u);
+    });
+}
+
+#if !defined(_WIN32) && !defined(__APPLE__) // there the dialog to choose the file is not of GTK
+// The warning comes only when something is left out
+TEST_F(ProtectedAreaExport, Warning)
+{
+    run([this]() {
+        const fs::path document = tmpDoc;
+        CtMainWin* const pFirst = pWin;
+        pWin = f_newWindowWithDialogs();
+        auto windowGuard = scope_guard([this, pFirst](void*) {
+            pWin->force_exit() = true;
+            pWin->get_application()->remove_window(*pWin);
+            pWin = pFirst;
+        });
+        pWin->show_all();
+        // Chooses what to export, answers no to the warning, and cancels the choice of the file
+        std::string choice, seen;
+        std::function<void(Gtk::Widget*)> f_choose = [&](Gtk::Widget* pWidget) {
+            if (auto pRadio = dynamic_cast<Gtk::RadioButton*>(pWidget)) {
+                if (choice == pRadio->get_label().raw()) pRadio->set_active(true);
+            }
+            else if (auto pContainer = dynamic_cast<Gtk::Container*>(pWidget)) {
+                for (Gtk::Widget* pChild : pContainer->get_children()) f_choose(pChild);
+            }
+        };
+        sigc::connection answers = Glib::signal_timeout().connect([&]() {
+            for (Gtk::Window* pWindow : Gtk::Window::list_toplevels()) {
+                auto pDialog = dynamic_cast<Gtk::Dialog*>(pWindow);
+                if (not pDialog or not pDialog->get_visible()) continue;
+                if (dynamic_cast<Gtk::MessageDialog*>(pDialog)) {
+                    seen += "warning ";
+                    pDialog->response(Gtk::RESPONSE_NO);
+                }
+                else if (dynamic_cast<Gtk::FileChooserDialog*>(pDialog)) {
+                    seen += "file ";
+                    pDialog->response(Gtk::RESPONSE_CANCEL);
+                }
+                else {
+                    f_choose(pDialog->get_content_area());
+                    pDialog->response(Gtk::RESPONSE_ACCEPT);
+                }
+            }
+            return true;
+        }, 50);
+        auto answersGuard = scope_guard([&answers](void*) { answers.disconnect(); });
+        const auto f_export = [&](const char* what) {
+            choice = what;
+            seen.clear();
+            pWin->get_ct_actions()->export_to_ct();
+            return seen;
+        };
+        ASSERT_TRUE(pWin->file_open(document, "d", ""));
+        const char NODE[]{"Selected Node Only"}, NODE_AND_SUBNODES[]{"Selected Node and Subnodes"}, ALL_TREE[]{"All the Tree"};
+        ASSERT_TRUE(pWin->get_protected_areas().is_locked(rootId));
+        for (const char* what : {NODE, NODE_AND_SUBNODES, ALL_TREE}) EXPECT_EQ("file ", f_export(what)) << "a node outside of the area, " << what;
+        ASSERT_TRUE(pWin->get_protected_areas().unlock(rootId, "swordfish", error)) << error.raw();
+        pWin->get_tree_view().set_cursor_safe(node("b"));
+        for (const char* what : {NODE, NODE_AND_SUBNODES, ALL_TREE}) EXPECT_EQ("file ", f_export(what)) << "unlocked, " << what;
+        ASSERT_TRUE(pWin->get_protected_areas().lock(rootId, error)) << error.raw();
+        ASSERT_EQ(rootId, pWin->curr_tree_iter().get_node_id());
+        EXPECT_EQ("warning ", f_export(NODE));
+        for (const char* what : {NODE_AND_SUBNODES, ALL_TREE}) EXPECT_EQ("file ", f_export(what)) << "locked, " << what;
+    });
+}
+#endif // !_WIN32 && !__APPLE__

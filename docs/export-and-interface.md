@@ -19,6 +19,8 @@ You can also export to plain text, or to another CherryTree document.
 {: .note }
 The content of locked [password-protected areas](password-protection.md) is left out. Unlock them first if you need it.
 
+An export to a SQLite document (`.ctbx` or `.ctxx`) is different. An area that you export with its subnodes stays protected with the same password, also when it is locked. The page of an unlocked area on its own, or a node from inside the area, is exported **without encryption**.
+
 ### Export from the command line
 
 ```sh

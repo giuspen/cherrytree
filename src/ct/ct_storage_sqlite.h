@@ -118,7 +118,8 @@ private:
                                           const int end_offset,
                                           CtStorageCache* storage_cache,
                                           const CtExporting export_type,
-                                          const std::map<gint64, gint64>* pExpoMasterReassign);
+                                          const std::map<gint64, gint64>* pExpoMasterReassign,
+                                          const bool isProtectedRoot);
 
     std::list<std::pair<gint64,gint64>> _get_children_node_ids_from_db(const gint64 father_id);
     void                _remove_db_node_with_children(const gint64 node_id);

@@ -187,7 +187,8 @@ public:
     std::unique_ptr<CtCommand> node_delete_build_command(CtTreeIter topCtIter);
     void node_toggle_read_only();
     bool _protected_areas_allow_doc_type(const CtDocType targetDocType);
-    bool _protected_areas_warn_before_export();
+    // Locked areas are not in an export: all of them, or only this node. False when the user does not want to go on without them
+    bool _protected_areas_warn_before_export(const std::optional<gint64> onlyNodeId = std::nullopt);
     void node_protect();
     void node_unprotect();
     void node_change_password();

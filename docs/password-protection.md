@@ -47,7 +47,7 @@ Use **Change Subtree Password** or **Remove Password Protection** in the same su
 ## While an area is locked
 
 - **Search** skips it, and the results tell you so.
-- **Export** leaves its content out. You are warned first and can cancel.
+- **Export** leaves its content out. You are warned first and can cancel. In an [export to a SQLite document](export-and-interface.md#export-to-pdf-and-html) with the subnodes, the area is included and stays encrypted.
 - **Delete** is refused until you unlock it.
 - **AI agents** cannot read or change it.
 - **Save As** to XML or multiple files is refused. When every area is unlocked it is allowed, after a warning, because the new document will hold the content without encryption.

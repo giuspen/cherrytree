@@ -396,11 +396,14 @@ bool CtStorageSqlite::save_treestore(const fs::path& file_path,
         // the encrypted areas: an unlocked one is re-sealed from the tree, a locked one
         // already holds its bytes. Before anything is written, because it stops the save
         // when an area cannot be encrypted
-        const bool withProtectedAreas = CtExporting::NONESAVE == export_type or
-                                        CtExporting::NONESAVEAS == export_type or
-                                        CtExporting::ALL_TREE == export_type;
+        const bool withProtectedAreas = CtExporting::CURRENT_NODE != export_type and
+                                        CtExporting::SELECTED_TEXT != export_type;
         std::vector<CtProtectedAreaRecord> areaRecords;
-        if (withProtectedAreas) areaRecords = _pCtMainWin->get_protected_areas().records_for_save();
+        if (CtExporting::CURRENT_NODE_AND_SUBNODES == export_type) {
+            const CtTreeIter topIter = _pCtMainWin->curr_tree_iter();
+            areaRecords = _pCtMainWin->get_protected_areas().records_for_save(&topIter);
+        }
+        else if (withProtectedAreas) areaRecords = _pCtMainWin->get_protected_areas().records_for_save();
 
         // it's the first time (or an export), a new file will be created
         const bool is_new_file = _pDb == nullptr;
@@ -427,12 +430,14 @@ bool CtStorageSqlite::save_treestore(const fs::path& file_path,
             CtStorageCache storage_cache;
             storage_cache.generate_cache(_pCtMainWin, nullptr/*all nodes*/, false/*for_xml*/);
 
-            // the descendants of a protected root live in the blob, not in rows
-            const std::set<gint64> protectedNodeIds = _pCtMainWin->get_protected_areas().node_ids_owned_by_areas();
+            // What is exported without the root of its area, or without the subnodes of the root, is not encrypted
+            std::set<gint64> encryptedRootIds;
+            for (const CtProtectedAreaRecord& record : areaRecords) encryptedRootIds.insert(record.nodeId);
 
             // function to iterate through the tree
             std::function<void(CtTreeIter, const gint64, const gint64)> f_save_node;
             f_save_node = [&](CtTreeIter ct_tree_iter, const gint64 sequence, const gint64 father_id) {
+                const bool is_encrypted = 0u != encryptedRootIds.count(ct_tree_iter.get_node_id());
                 _write_node_to_db(&ct_tree_iter,
                                   sequence,
                                   father_id,
@@ -441,18 +446,17 @@ bool CtStorageSqlite::save_treestore(const fs::path& file_path,
                                   end_offset,
                                   &storage_cache,
                                   export_type,
-                                  pExpoMasterReassign);
+                                  pExpoMasterReassign,
+                                  is_encrypted);
+                if (is_encrypted) return; // the descendants live in the blob, not in rows
                 if ( CtExporting::CURRENT_NODE != export_type and
                      CtExporting::SELECTED_TEXT != export_type )
                 {
                     gint64 child_sequence{0};
                     CtTreeIter ct_tree_iter_child = ct_tree_iter.first_child();
                     while (ct_tree_iter_child) {
-                        // stop at the boundary of a password protected area
-                        if (0u == protectedNodeIds.count(ct_tree_iter_child.get_node_id())) {
-                            ++child_sequence;
-                            f_save_node(ct_tree_iter_child, child_sequence, ct_tree_iter.get_node_id());
-                        }
+                        ++child_sequence;
+                        f_save_node(ct_tree_iter_child, child_sequence, ct_tree_iter.get_node_id());
                         ++ct_tree_iter_child;
                     }
                 }
@@ -509,7 +513,8 @@ bool CtStorageSqlite::save_treestore(const fs::path& file_path,
                                   -1,
                                   &storage_cache,
                                   export_type,
-                                  pExpoMasterReassign);
+                                  pExpoMasterReassign,
+                                  _pCtMainWin->get_protected_areas().is_protected_root(node_pair.first.get_node_id()));
             }
             // remove nodes and their sub nodes
             for (const gint64 node_id : syncPending.nodes_to_rm_set) {
@@ -1051,7 +1056,8 @@ void CtStorageSqlite::_write_node_to_db(const CtTreeIter* ct_tree_iter,
                                         const int end_offset,
                                         CtStorageCache* storage_cache,
                                         const CtExporting export_type,
-                                        const std::map<gint64, gint64>* pExpoMasterReassign)
+                                        const std::map<gint64, gint64>* pExpoMasterReassign,
+                                        const bool isProtectedRoot)
 {
     const gint64 node_id = ct_tree_iter->get_node_id();
     gint64 master_id = ct_tree_iter->get_node_shared_master_id();
@@ -1120,11 +1126,6 @@ void CtStorageSqlite::_write_node_to_db(const CtTreeIter* ct_tree_iter,
         is_richtxt |= 0x04;
         is_richtxt |= CtRgbUtil::get_rgb24int_from_str_any(ct_tree_iter->get_node_foreground().c_str()+1) << 3;
     }
-    // The content of a protected root lives in its encrypted blob, never in the
-    // node row. Its widgets get no rows either, and any left from before it was
-    // protected are deleted below.
-    const bool isProtectedRoot = _pCtMainWin->get_protected_areas().is_protected_root(node_id);
-
     /* level is bitfield [ ... | hide_child_from_agent | hide_me_from_agent | is_protected_root | line_wrap | exclude_child_from_search | exclude_me_from_search ] */
     gint64 exclude_from_search = ct_tree_iter->get_node_is_excluded_from_search();
     if (ct_tree_iter->get_node_children_are_excluded_from_search()) {
@@ -1147,6 +1148,9 @@ void CtStorageSqlite::_write_node_to_db(const CtTreeIter* ct_tree_iter,
     }
 
     // write widgets
+    // The content of a protected root lives in its encrypted blob, never in the
+    // node row. Its widgets get no rows either, and any left from before it was
+    // protected are deleted here.
     bool has_codebox{false};
     bool has_table{false};
     bool has_image{false};
