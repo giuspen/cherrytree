@@ -3952,6 +3952,7 @@ void CtAgentServer::stop()
         close_socket(fdClient.first);
     }
     _clients.clear();
+    _ownAgent = std::make_shared<Agent>();
     if (_listenSourceId) {
         g_source_remove(_listenSourceId);
         _listenSourceId = 0;

@@ -105,5 +105,5 @@ private:
     guint                 _listenSourceId{0};
     std::string           _socketPath;
     std::map<int, Client> _clients;
-    const std::shared_ptr<Agent> _ownAgent;
+    std::shared_ptr<Agent> _ownAgent;
 };

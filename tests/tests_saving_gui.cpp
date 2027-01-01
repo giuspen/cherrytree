@@ -954,7 +954,9 @@ TEST_F(SavingTest, DocumentWithAPasswordAfterARestart)
             EXPECT_TRUE(pOther->file_open(copy, "", "", "pass"));
             EXPECT_EQ(0u, pOther->get_tree_store().get_node_from_node_name("d").get_node_text_buffer()->get_text().raw().find("one "));
             // the other window changes it, and this one reads it again
+#ifndef _WIN32 // there nobody can write a file that is open: both windows have the same extracted copy
             EXPECT_TRUE(pWin->file_open(copy, "", "", "pass"));
+#endif
             pOther->get_tree_view().set_cursor_safe(pOther->get_tree_store().get_node_from_node_name("d"));
             pOther->curr_buffer()->insert(pOther->curr_buffer()->begin(), "two ");
             EXPECT_TRUE(pOther->file_save(false));
@@ -1799,6 +1801,7 @@ TEST_F(RecoveryTest, EndOfTheSession)
     });
 }
 
+#ifndef _WIN32 // there an open file cannot be deleted
 // The file cannot take them: they go in a copy
 TEST_F(RecoveryTest, EndOfTheSessionWithoutTheFile)
 {
@@ -1814,17 +1817,16 @@ TEST_F(RecoveryTest, EndOfTheSessionWithoutTheFile)
         EXPECT_NE(std::string::npos, rescued.string().find("_rescued_"));
         EXPECT_EQ(path.string(), pConfig->get_original_of_rescued(rescued).value_or(""));
         EXPECT_EQ(1u, pConfig->rescuedUntold.count(rescued.string()));
-#ifndef _WIN32
         struct stat info;
         ASSERT_EQ(0, ::stat(rescued.c_str(), &info));
         EXPECT_EQ(0u, info.st_mode & 077u); // it can be a document of a private folder
-#endif
         EXPECT_EQ(0u, text_of(rescued, "d").find("logout first "));
         (void)fs::remove(rescued);
         pConfig->rescuedDocs.erase(rescued.string());
         pConfig->rescuedUntold.erase(rescued.string());
     });
 }
+#endif // !_WIN32
 
 // Another program has changed the file: a question before the save, and then the file is the complete document
 TEST_F(RecoveryTest, FileOfAnotherProgram)
