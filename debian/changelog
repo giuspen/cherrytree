@@ -9,7 +9,7 @@ cherrytree-docmodel (1.7.4+docmodel24-1) plucky; urgency=low
     one of the original CherryTree
   * New default settings: white page with black text, light theme icons,
     larger toolbar icons, maximized window, no line wrapping, timeline on,
-    autosave every 10 minutes, protected areas lock after 1 minute
+    autosave every 10 minutes, protected areas lock after 5 minutes
   * A new table is a rich table, unless "Rich Table" is unticked. A CSV file
     can be imported as a rich table too
   * AppImage: it did not find its data, so it did not read the text in
@@ -130,6 +130,58 @@ cherrytree-docmodel (1.7.4+docmodel24-1) plucky; urgency=low
   * Fixed a crash when a window is closed soon after a document is opened
   * Fixed a crash after undoing a new table with the cursor in one of its
     cells
+  * Documents with a password (.ctxx and .ctzx) could not be opened again
+    after a restart of the program
+  * Saves:
+    - some changes did not mark the document as changed, or were missing in
+      the file: a pasted branch, an import, undo and redo of several steps,
+      moved nodes, and what was typed right after a save
+    - when the system logs out or shuts down, the changes are saved without a
+      question, in the document or in a copy that opens at the next start
+    - a file that another program has changed is not overwritten without a
+      question, and both ways of the question give a complete document
+    - Save As and exports over the open document, also with another path or a
+      link to it, lost pages
+    - a page that cannot be read is no empty page: it is not saved, copied or
+      deleted. Nodes without a place in a damaged document are shown in
+      "Recovered Nodes"
+    - a document without nodes can be saved
+    - drawings were lost or damaged with a language that writes decimals with
+      a comma
+  * Undo:
+    - a step that does not fit the text any more is refused, and changes
+      nothing. It changed or deleted other text
+    - an import is one step that can be undone
+    - undo of the alignment of lines with images, tables and other objects
+    - the tick of a to-do item can be undone
+  * Protected areas:
+    - undo and redo of moved and deleted nodes after a lock lost nodes, or
+      put one area in another
+    - an area does not lock in the middle of an edit, a window, a drag or a
+      search. Scrolling and drawing count as activity
+    - after the first save with a new area, the program offers to delete the
+      backups that have the content without encryption
+    - exports with the content of an unlocked area, and copies out of an area,
+      ask before, because they are not encrypted
+    - a change to an attached file waits until its area is unlocked
+  * An attached file that is open in another program keeps its changes when
+    it was moved to another page, and when it is saved twice in one second
+  * Timeline: a page can be scrolled during a replay. Typing, clicks and
+    commands stop it. What was typed during a replay was lost. A timeline
+    file that is damaged or cannot be written is told
+  * AI agents: they stay with one document, and do not change the document of
+    another window. Wrong XML is refused, deletions in the cells of tables
+    ask before, changes wait while a window or a menu is open, and the cursor
+    of the user stays at its text
+  * Import: links between the nodes go to the imported nodes. Markdown keeps
+    links, formats and images in tables, and the order of the objects. HTML
+    keeps tables in tables, numbers of lists, cells over several rows, lines
+    of code and the spaces at the ends of lines. Files that are not UTF-8 are
+    read with their encoding. A message names what could not be read
+  * Export to HTML: attached files with the same name were one file, and
+    lists began with 1. An export with a full disk gives an error
+  * Export to PDF: one very large image stopped it
+  * Dates and long numbers at the start of a line are not items of a list
   * When LaTeX rejects a formula, its error message is printed too
   * Help menu: the online manual, website, source code, bug reports and the
     check for a newer version are those of DocModel; the About window
@@ -138,7 +190,7 @@ cherrytree-docmodel (1.7.4+docmodel24-1) plucky; urgency=low
   * Tests: they no longer use the settings of the user, that made two of
     them fail
 
- -- Giuseppe Penone <giuspen@gmail.com>  Thu, 24 Dec 2026 21:06:07 +0000
+ -- Giuseppe Penone <giuspen@gmail.com>  Fri, 01 Jan 2027 17:30:00 +0000
 
 cherrytree-docmodel (1.7.4+docmodel23-1) plucky; urgency=low
 
