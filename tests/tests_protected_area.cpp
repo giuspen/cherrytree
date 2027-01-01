@@ -3105,6 +3105,7 @@ TEST_F(ProtectedAreaExport, BackupsOfBeforeTheProtection)
                 type(isYes ? "yes" : "no", "x");
                 ASSERT_TRUE(save());
             }
+            pWin->get_ct_storage()->wait_backups_done();
             ASSERT_GT(f_plain_files(secret), 1u);
             ASSERT_TRUE(pWin->get_protected_areas().protect(with_id(nodeId), "swordfish", error)) << error.raw();
             questions.clear();

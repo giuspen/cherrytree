@@ -734,7 +734,8 @@ void expect_match_shown(CtMainWin* pWin)
     ASSERT_GE(highlightY, 0);
     int x{0}, y{-1};
     Gtk::TextView& textView = pWin->get_text_view().mm();
-    ASSERT_TRUE(pImage->translate_coordinates(textView, 0, highlightY, x, y));
+    // a slow computer may still be laying out the page
+    (void)run_events_until(5000, [&]{ return pImage->translate_coordinates(textView, 0, highlightY, x, y) and y >= 0 and y <= textView.get_allocated_height(); });
     EXPECT_GE(y, 0);
     EXPECT_LE(y, textView.get_allocated_height());
     EXPECT_EQ(1u, find_table(pWin)->current_row());
