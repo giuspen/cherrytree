@@ -956,6 +956,8 @@ double last_cell_y(CtMainWin* pWin)
 
 void expect_last_cell_shown(CtMainWin* pWin)
 {
+    // a slow computer may still be laying out the page
+    (void)run_events_until(5000, [&]{ return last_cell_y(pWin) >= 0 and last_cell_y(pWin) <= pWin->get_text_view().mm().get_allocated_height(); });
     EXPECT_GE(last_cell_y(pWin), 0);
     EXPECT_LE(last_cell_y(pWin), pWin->get_text_view().mm().get_allocated_height());
 }
