@@ -168,6 +168,18 @@ msgstr "Скасувати"
 msgid "OK"
 msgstr "Гаразд"
 
+msgid "Files and folders that could not be read:"
+msgstr "Файли й теки, які не вдалося прочитати:"
+
+msgid "Pictures that could not be read:"
+msgstr "Зображення, які не вдалося прочитати:"
+
+msgid "Not everything could be imported."
+msgstr "Не все вдалося імпортувати."
+
+msgid "There is nothing of this kind in it."
+msgstr "У ньому немає нічого такого типу."
+
 msgid "Rename"
 msgstr "Перейменувати"
 
@@ -177,6 +189,30 @@ msgstr "Зображення PNG"
 #, c-format
 msgid "Write to %s Failed"
 msgstr "Записати в %s не вдалося"
+
+#, c-format
+msgid ""
+"The attached file '%s' was changed in another program, but it is not in the "
+"document any more."
+msgstr "Вкладений файл '%s' змінено в іншій програмі, але його вже немає в документі."
+
+#, c-format
+msgid ""
+"The changed file is %s. Copy it to another folder if you need it: CherryTree "
+"deletes it when it closes."
+msgstr "Змінений файл: %s. Скопіюйте його в іншу теку, якщо він вам потрібен: CherryTree видаляє його під час закриття."
+
+#, c-format
+msgid ""
+"An attached file was changed in another program, but its password protected "
+"area '%s' is locked."
+msgstr "Вкладений файл змінено в іншій програмі, але його область '%s', захищену паролем, заблоковано."
+
+msgid "The change will be lost."
+msgstr "Зміну буде втрачено."
+
+msgid "Unlock the area, and the change goes into its page."
+msgstr "Розблокуйте область, і зміна потрапить на її сторінку."
 
 #, c-format
 msgid "The Folder Link '%s' is Not Valid."
@@ -264,6 +300,13 @@ msgstr "Не вдалося імпортувати файл '%s'."
 msgid "The file as it was before is now in %s"
 msgstr "Файл у попередньому вигляді тепер у %s"
 
+#, c-format
+msgid "The document was damaged. Nodes that had no place in the tree: %s. They are now in the node \"%s\" at its end, and stay there when you save."
+msgstr "Документ був пошкоджений. Гілки, які не мали місця в дереві: %s. Тепер вони в гілці \"%s\" у кінці дерева й залишаться там після збереження."
+
+msgid "Recovered Nodes"
+msgstr "Відновлені гілки"
+
 msgid "The document was saved, but the file could not be made smaller."
 msgstr "Документ збережено, але зменшити файл не вдалося."
 
@@ -295,6 +338,11 @@ msgstr "Ви впевнені, що хочете <b>видалити гілку 
 
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "Гілка <b>має дочірні гілки, які теж будуть видалені!</b>"
+
+msgid ""
+"These Password Protected Areas are Locked. The nodes that are hidden in them "
+"will be Deleted too:"
+msgstr "Ці області, захищені паролем, заблоковано. Приховані в них вузли також буде видалено:"
 
 msgid "Select the New Parent"
 msgstr "Виберіть нову батьківську гілку"
@@ -378,6 +426,14 @@ msgstr "Копіювати код"
 
 msgid "Change CodeBox Properties"
 msgstr "Змінити параметри блока коду"
+
+msgid ""
+"This step cannot be undone or redone, because the text of the page is "
+"different now. The page stays as it is."
+msgstr "Цей крок не можна скасувати або повернути, бо текст сторінки тепер інший. Сторінка залишається такою, як є."
+
+msgid "This step cannot be undone or redone. Nothing was changed."
+msgstr "Цей крок не можна скасувати або повернути. Нічого не змінено."
 
 msgid "Arabic"
 msgstr "Арабська"
@@ -1173,6 +1229,34 @@ msgstr "Ви завершили зовнішню програму?"
 #, c-format
 msgid "Cannot Save: \"%s\" is Read-Only"
 msgstr "Неможливо зберегти: \"%s\" лише для читання"
+
+msgid "The document is saved, and its protected area was checked."
+msgstr "Документ збережено, і його захищену область перевірено."
+
+msgid "However, the backups of the document still have the content of the area without encryption. Anyone who can open the files can read the text that you have just protected, without the password."
+msgstr "Однак ці резервні копії документа досі містять дані області без шифрування. Кожен, хто може відкрити ці файли, може без пароля прочитати текст, який ви щойно захистили."
+
+#, c-format
+msgid "Number of Backup Files: %s"
+msgstr "Кількість файлів резервних копій: %s"
+
+#, c-format
+msgid "Folder: %s"
+msgstr "Тека: %s"
+
+msgid "The backups also have older versions of the other nodes."
+msgstr "У них є також старіші версії інших гілок."
+
+msgid "Delete the Backups without Encryption?"
+msgstr "Видалити резервні копії без шифрування?"
+
+msgid "Deleted files cannot be brought back."
+msgstr "Видалені файли не можна повернути."
+
+msgid ""
+"These backups could not be read or deleted. They can have the content of the "
+"protected area without encryption:"
+msgstr "Ці резервні копії не вдалося прочитати або видалити. Вони можуть містити дані захищеної області без шифрування:"
 
 msgid "The Document was Reloaded After External Update to CT* File."
 msgstr "Документ було перезавантажено після оновлення файла іншою програмою."
@@ -3169,12 +3253,33 @@ msgstr ""
 msgid "Failed to encrypt the file"
 msgstr "Не вдалося зашифрувати файл"
 
+#, c-format
+msgid ""
+"The timeline file of this document is damaged. It is now in %s, and the "
+"timeline goes on in a new file."
+msgstr "Файл історії цього документа пошкоджено. Тепер він у %s, а історія продовжується в новому файлі."
+
+#, c-format
+msgid ""
+"The timeline file %s could not be read or written. The document itself is "
+"not affected. CherryTree tries it again at each save, and until then the new "
+"entries of the timeline are not in the file."
+msgstr "Не вдалося прочитати або записати файл історії %s. Самого документа це не стосується. CherryTree повторює спробу під час кожного збереження, а доти нових записів історії у файлі немає."
+
 msgid "A Restore From Backup Was Necessary For:"
 msgstr "Відновлення з резервної копії було необхідне для:"
 
 #, c-format
+msgid "The file %s could not be read or written: %s"
+msgstr "Не вдалося прочитати або записати файл %s: %s"
+
+#, c-format
 msgid "The database file %s is corrupt, see log for more details."
 msgstr "Файл бази даних %s пошкоджений, дивіться лог для інформації."
+
+#, c-format
+msgid "The file %s is in use by another program. Please try again."
+msgstr "Файл %s використовується іншою програмою. Спробуйте ще раз."
 
 #, c-format
 msgid ""
@@ -3228,6 +3333,46 @@ msgstr ""
 #, c-format
 msgid "AI agent deletions allowed until %s"
 msgstr "Вилучення агентами ШІ дозволено до %s"
+
+msgid ""
+"When you logged out or shut down the computer, this document had never been saved. CherryTree saved it in a file, which is open now:\n"
+"\n"
+"%s\n"
+"\n"
+"Use \"Save As\" to give it a name and a place."
+msgstr ""
+"Коли ви вийшли із системи або вимкнули комп'ютер, цей документ ще жодного разу не був збережений. CherryTree зберіг його у файлі, який зараз відкритий:\n"
+"\n"
+"%s\n"
+"\n"
+"Скористайтеся \"Зберегти як\", щоб дати йому назву та місце."
+
+#, c-format
+msgid ""
+"When you logged out or shut down the computer, your last changes were not "
+"saved in the document. CherryTree saved them in a copy, which is open now:\n"
+"\n"
+"%s\n"
+"\n"
+"The original file does not have these changes:\n"
+"\n"
+"%s\n"
+"\n"
+"Use \"Save As\" to give the copy a name and a place."
+msgstr "Коли ви вийшли із системи або вимкнули комп'ютер, останні зміни не були збережені в документі. CherryTree зберіг їх у копії, яка зараз відкрита:\n\n%s\n\nУ початковому файлі цих змін немає:\n\n%s\n\nСкористайтеся \"Зберегти як\", щоб дати копії назву та місце."
+
+msgid ""
+"CherryTree saved changes in these files when you logged out or shut down the computer. They are not open now:\n"
+"\n"
+"%s\n"
+"\n"
+"Open them to see the changes. This message names them only once."
+msgstr ""
+"CherryTree зберіг зміни в цих файлах, коли ви вийшли із системи або вимкнули комп'ютер. Зараз вони не відкриті:\n"
+"\n"
+"%s\n"
+"\n"
+"Відкрийте їх, щоб побачити зміни. Це повідомлення називає їх лише один раз."
 
 msgid "Password _Protection"
 msgstr "_Захист паролем"
@@ -3391,6 +3536,11 @@ msgstr "Цю гілку та всі її дочірні гілки буде за
 msgid "If you lose this password the content cannot be recovered."
 msgstr "Якщо ви втратите цей пароль, вміст не можна буде відновити."
 
+msgid ""
+"The backups of the document still have this content without encryption. "
+"After the next save, CherryTree asks whether to delete them."
+msgstr "Резервні копії документа досі містять ці дані без шифрування. Після наступного збереження CherryTree запитає, чи видалити їх."
+
 msgid "Menu Bar"
 msgstr "Рядок меню"
 
@@ -3486,11 +3636,23 @@ msgstr "Їхній вміст не потрапить до експорту:"
 msgid "Continue anyway?"
 msgstr "Усе одно продовжити?"
 
+msgid "These Password Protected Areas are Unlocked. Their content will be in the export:"
+msgstr "Ці області, захищені паролем, розблоковано. Їхній вміст потрапить до експорту:"
+
+msgid "The exported files will not be encrypted."
+msgstr "Експортовані файли не буде зашифровано."
+
 msgid "A password protected area cannot contain another one."
 msgstr "Область, захищена паролем, не може містити іншу."
 
 msgid "Move out of the Password Protected Area?"
 msgstr "Перемістити з області, захищеної паролем?"
+
+msgid "Copy out of the Password Protected Area?"
+msgstr "Скопіювати за межі області, захищеної паролем?"
+
+msgid "The copy will not be encrypted."
+msgstr "Копію не буде зашифровано."
 
 msgid "This node and its subnodes will no longer be encrypted."
 msgstr "Ця гілка та її дочірні гілки більше не будуть зашифровані."
@@ -3889,6 +4051,15 @@ msgstr "Неправильний пароль"
 
 msgid "Failed to restore the content of the area."
 msgstr "Не вдалося відновити вміст області."
+
+msgid ""
+"This file can still have old text of your protected nodes, without "
+"encryption. You can delete the file when you do not need its history."
+msgstr "У цьому файлі все ще може бути старий текст ваших захищених гілок без шифрування. Файл можна видалити, якщо його історія вам не потрібна."
+
+#, c-format
+msgid "Another program has changed the file %s."
+msgstr "Інша програма змінила файл %s."
 
 msgid "Created:"
 msgstr "Створено:"

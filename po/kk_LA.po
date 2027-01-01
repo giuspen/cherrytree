@@ -189,6 +189,18 @@ msgstr "Boldyrmaý"
 msgid "OK"
 msgstr "Jaraıdy"
 
+msgid "Files and folders that could not be read:"
+msgstr "Oqý múmkin bolmaǵan faıldar men býmalar:"
+
+msgid "Pictures that could not be read:"
+msgstr "Oqý múmkin bolmaǵan sýretter:"
+
+msgid "Not everything could be imported."
+msgstr "Barlyǵyn ımporttaý múmkin bolmady."
+
+msgid "There is nothing of this kind in it."
+msgstr "Onda mundaı eshteńe joq."
+
 msgid "Rename"
 msgstr "Qaıta atalý"
 
@@ -198,6 +210,30 @@ msgstr "PNG beıne"
 #, c-format
 msgid "Write to %s Failed"
 msgstr "Jazba %s sátti bolmady"
+
+#, c-format
+msgid ""
+"The attached file '%s' was changed in another program, but it is not in the "
+"document any more."
+msgstr "Tirkelgen '%s' faıly basqa baǵdarlamada ózgertildi, biraq ol endi qujatta joq."
+
+#, c-format
+msgid ""
+"The changed file is %s. Copy it to another folder if you need it: CherryTree "
+"deletes it when it closes."
+msgstr "Ózgertilgen faıl: %s. Qajet bolsa, ony basqa qaltaǵa kóshirińiz: CherryTree jabylǵanda ony joıady."
+
+#, c-format
+msgid ""
+"An attached file was changed in another program, but its password protected "
+"area '%s' is locked."
+msgstr "Tirkelgen faıl basqa baǵdarlamada ózgertildi, biraq onyń qupıa sózben qorǵalǵan '%s' aımaǵy qulyptaýly."
+
+msgid "The change will be lost."
+msgstr "Ózgeris joǵalady."
+
+msgid "Unlock the area, and the change goes into its page."
+msgstr "Aımaqtyń qulpyn ashyńyz, sonda ózgeris onyń betine enedi."
 
 #, c-format
 msgid "The Folder Link '%s' is Not Valid."
@@ -302,6 +338,13 @@ msgstr "'%s' faılyn ımporttaý múmkin bolmady."
 msgid "The file as it was before is now in %s"
 msgstr "Faıldyń burynǵy kúıi endi mynda: %s"
 
+#, c-format
+msgid "The document was damaged. Nodes that had no place in the tree: %s. They are now in the node \"%s\" at its end, and stay there when you save."
+msgstr "Qujat zaqymdanǵan edi. Aǵashta orny bolmaǵan butaqtar: %s. Olar endi aǵashtyń sońyndaǵy \"%s\" butaǵynda jáne saqtaǵanda sonda qalady."
+
+msgid "Recovered Nodes"
+msgstr "Qalpyna keltirilgen butaqtar"
+
 msgid "The document was saved, but the file could not be made smaller."
 msgstr "Qujat saqtaldy, biraq faıldy kishireıtý múmkin bolmady."
 
@@ -336,6 +379,11 @@ msgstr ""
 
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "<b> Da kelesi enshiles sylyn taral!</b>"
+
+msgid ""
+"These Password Protected Areas are Locked. The nodes that are hidden in them "
+"will be Deleted too:"
+msgstr "Qupıa sózben qorǵalǵan bul aımaqtar qulyptaýly. Olardaǵy jasyryn túıinder de joıylady:"
 
 msgid "Select the New Parent"
 msgstr "Atany tańdańyz..."
@@ -421,6 +469,14 @@ msgstr "Kodty kóshirý"
 
 msgid "Change CodeBox Properties"
 msgstr "CodeBox qasıet..."
+
+msgid ""
+"This step cannot be undone or redone, because the text of the page is "
+"different now. The page stays as it is."
+msgstr "Bul qadamdy boldyrmaý nemese qaıtarý múmkin emes, sebebi bettiń mátini qazir basqasha. Bet sol kúıinde qalady."
+
+msgid "This step cannot be undone or redone. Nothing was changed."
+msgstr "Bul qadamdy boldyrmaý nemese qaıtarý múmkin emes. Eshteńe ózgertilgen joq."
 
 msgid "Arabic"
 msgstr "Arab tili"
@@ -1233,6 +1289,34 @@ msgstr "Siz syrtqy qoldanba bitirdińiz be?"
 #, c-format
 msgid "Cannot Save: \"%s\" is Read-Only"
 msgstr "Saqtaý mümkin emes: \"%s\" tek oqýğa arnaldğan"
+
+msgid "The document is saved, and its protected area was checked."
+msgstr "Qujat saqtaldy, onyń qorǵalǵan aımaǵy tekserildi."
+
+msgid "However, the backups of the document still have the content of the area without encryption. Anyone who can open the files can read the text that you have just protected, without the password."
+msgstr "Alaıda qujattyń myna rezervtik kóshirmelerinde aımaqtyń mazmuny áli de shıfrlanbaǵan. Bul faıldardy asha alatyn kez kelgen adam siz jańa ǵana qorǵaǵan mátindi qupıasózsiz oqı alady."
+
+#, c-format
+msgid "Number of Backup Files: %s"
+msgstr "Rezervtik faıldar sany: %s"
+
+#, c-format
+msgid "Folder: %s"
+msgstr "Qalta: %s"
+
+msgid "The backups also have older versions of the other nodes."
+msgstr "Olarda basqa tarmaqtardyń eski nusqalary da bar."
+
+msgid "Delete the Backups without Encryption?"
+msgstr "Shıfrlanbaǵan rezervtik kóshirmelerdi joıý kerek pe?"
+
+msgid "Deleted files cannot be brought back."
+msgstr "Joıylǵan faıldardy qaıtarý múmkin emes."
+
+msgid ""
+"These backups could not be read or deleted. They can have the content of the "
+"protected area without encryption:"
+msgstr "Myna rezervtik kóshirmelerdi oqý nemese joıý múmkin bolmady. Olarda qorǵalǵan aımaqtyń mazmuny shıfrlanbaǵan kúıde bolýy múmkin:"
 
 msgid "The Document was Reloaded After External Update to CT* File."
 msgstr "Qujat basqa baǵdarlama jańartqannan keıin qaıta júkteldi"
@@ -3984,8 +4068,25 @@ msgstr ""
 msgid "Failed to encrypt the file"
 msgstr "Faıldy shıfrlaý múmkin bolmady"
 
+#, c-format
+msgid ""
+"The timeline file of this document is damaged. It is now in %s, and the "
+"timeline goes on in a new file."
+msgstr "Osy qujattyń ýaqyt shkalasynyń faıly zaqymdalǵan. Ol endi %s ishinde, al ýaqyt shkalasy jańa faılda jalǵasady."
+
+#, c-format
+msgid ""
+"The timeline file %s could not be read or written. The document itself is "
+"not affected. CherryTree tries it again at each save, and until then the new "
+"entries of the timeline are not in the file."
+msgstr "%s ýaqyt shkalasynyń faılyn oqý nemese jazý múmkin bolmady. Qujattyń ózine áser etpedi. CherryTree ár saqtaǵan saıyn qaıta áreket jasaıdy, oǵan deıin ýaqyt shkalasynyń jańa jazbalary faılda bolmaıdy."
+
 msgid "A Restore From Backup Was Necessary For:"
 msgstr "Saqtyq kóshirmeden qalpyna keltirý qajet:"
+
+#, c-format
+msgid "The file %s could not be read or written: %s"
+msgstr "%s faılyn oqý nemese jazý múmkin bolmady: %s"
 
 #, c-format
 msgid "The database file %s is corrupt, see log for more details."
@@ -3993,6 +4094,10 @@ msgstr ""
 "Faıl: <b>\"%s\"</b> - zaqymdanǵan.\n"
 "\n"
 "Tolyq aqparat úshin saıǵa qarańyz."
+
+#, c-format
+msgid "The file %s is in use by another program. Please try again."
+msgstr "%s faılyn basqa baǵdarlama paıdalanýda. Qaıtalap kórińiz."
 
 #, c-format
 msgid ""
@@ -4052,6 +4157,46 @@ msgstr ""
 #, c-format
 msgid "AI agent deletions allowed until %s"
 msgstr "JI agentterine %s deıin joıýǵa ruqsat berilgen"
+
+msgid ""
+"When you logged out or shut down the computer, this document had never been saved. CherryTree saved it in a file, which is open now:\n"
+"\n"
+"%s\n"
+"\n"
+"Use \"Save As\" to give it a name and a place."
+msgstr ""
+"Júıeden shyqqanda nemese kompıýterdi óshirgende bul qujat eshqashan saqtalmaǵan edi. CherryTree ony faılǵa saqtady, ol qazir ashyq:\n"
+"\n"
+"%s\n"
+"\n"
+"Oǵan ataý men oryn berý úshin \"Basqasha saqtaý\" komandasyn qoldanyńyz."
+
+#, c-format
+msgid ""
+"When you logged out or shut down the computer, your last changes were not "
+"saved in the document. CherryTree saved them in a copy, which is open now:\n"
+"\n"
+"%s\n"
+"\n"
+"The original file does not have these changes:\n"
+"\n"
+"%s\n"
+"\n"
+"Use \"Save As\" to give the copy a name and a place."
+msgstr "Júıeden shyqqanda nemese kompıýterdi óshirgende sońǵy ózgeristerińiz qujatta saqtalmaǵan edi. CherryTree olardy kóshirmede saqtady, ol qazir ashyq:\n\n%s\n\nBastapqy faılda bul ózgerister joq:\n\n%s\n\nKóshirmege ataý men oryn berý úshin \"Basqasha saqtaý\" komandasyn qoldanyńyz."
+
+msgid ""
+"CherryTree saved changes in these files when you logged out or shut down the computer. They are not open now:\n"
+"\n"
+"%s\n"
+"\n"
+"Open them to see the changes. This message names them only once."
+msgstr ""
+"Júıeden shyqqanda nemese kompıýterdi óshirgende CherryTree ózgeristerdi myna faıldarǵa saqtady. Olar qazir ashyq emes:\n"
+"\n"
+"%s\n"
+"\n"
+"Ózgeristerdi kórý úshin olardy ashyńyz. Bul habar olardy tek bir ret ataıdy."
 
 msgid "Password _Protection"
 msgstr "_Qupıa sózben qorǵaý"
@@ -4215,6 +4360,11 @@ msgstr "Bul tarmaq pen onyń barlyq ishki tarmaqtary qujatta shıfrlanady."
 msgid "If you lose this password the content cannot be recovered."
 msgstr "Bul qupıa sózdi joǵaltsańyz, mazmundy qalpyna keltirý múmkin bolmaıdy."
 
+msgid ""
+"The backups of the document still have this content without encryption. "
+"After the next save, CherryTree asks whether to delete them."
+msgstr "Qujattyń rezervtik kóshirmelerinde bul mazmun áli de shıfrlanbaǵan. Kelesi saqtaýdan keıin CherryTree olardy joıý kerek pe dep suraıdy."
+
 msgid "Menu Bar"
 msgstr "Mäzır jolağy"
 
@@ -4311,11 +4461,23 @@ msgstr "Olardyń mazmuny eksportqa kirmeıdi:"
 msgid "Continue anyway?"
 msgstr "Sonda da jalǵastyrý kerek pe?"
 
+msgid "These Password Protected Areas are Unlocked. Their content will be in the export:"
+msgstr "Qupıa sózben qorǵalǵan bul aımaqtardyń qulpy ashyq. Olardyń mazmuny eksportqa kiredi:"
+
+msgid "The exported files will not be encrypted."
+msgstr "Eksporttalǵan faıldar shıfrlanbaıdy."
+
 msgid "A password protected area cannot contain another one."
 msgstr "Qupıa sózben qorǵalǵan aımaqtyń ishinde basqasy bola almaıdy."
 
 msgid "Move out of the Password Protected Area?"
 msgstr "Qupıa sózben qorǵalǵan aımaqtan shyǵarý kerek pe?"
+
+msgid "Copy out of the Password Protected Area?"
+msgstr "Qupıa sózben qorǵalǵan aımaqtan tys kóshirý kerek pe?"
+
+msgid "The copy will not be encrypted."
+msgstr "Kóshirme shıfrlanbaıdy."
 
 msgid "This node and its subnodes will no longer be encrypted."
 msgstr "Bul tarmaq pen onyń ishki tarmaqtary endi shıfrlanbaıdy."
@@ -4716,6 +4878,15 @@ msgstr "Qupıa sóz qate"
 
 msgid "Failed to restore the content of the area."
 msgstr "Aımaq mazmunyn qalpyna keltirý múmkin bolmady."
+
+msgid ""
+"This file can still have old text of your protected nodes, without "
+"encryption. You can delete the file when you do not need its history."
+msgstr "Bul faılda qorǵalǵan tarmaqtaryńyzdyń eski mátini áli de shıfrlanbaǵan kúıde bolýy múmkin. Onyń tarıhy qajet bolmasa, faıldy joıýǵa bolady."
+
+#, c-format
+msgid "Another program has changed the file %s."
+msgstr "Basqa baǵdarlama %s faılyn ózgertti."
 
 msgid "Created:"
 msgstr "Jasalǵan:"

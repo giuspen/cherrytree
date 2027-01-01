@@ -165,6 +165,18 @@ msgstr "Atšaukti"
 msgid "OK"
 msgstr "Gerai"
 
+msgid "Files and folders that could not be read:"
+msgstr "Failai ir aplankai, kurių nepavyko perskaityti:"
+
+msgid "Pictures that could not be read:"
+msgstr "Paveikslėliai, kurių nepavyko perskaityti:"
+
+msgid "Not everything could be imported."
+msgstr "Ne viską pavyko importuoti."
+
+msgid "There is nothing of this kind in it."
+msgstr "Jame nėra nieko tokio tipo."
+
 msgid "Rename"
 msgstr "Pervadinti"
 
@@ -174,6 +186,30 @@ msgstr "PNG paveikslėlis"
 #, c-format
 msgid "Write to %s Failed"
 msgstr "Įrašymas į %s nepavyko"
+
+#, c-format
+msgid ""
+"The attached file '%s' was changed in another program, but it is not in the "
+"document any more."
+msgstr "Pridėtas failas '%s' buvo pakeistas kitoje programoje, bet jo dokumente nebėra."
+
+#, c-format
+msgid ""
+"The changed file is %s. Copy it to another folder if you need it: CherryTree "
+"deletes it when it closes."
+msgstr "Pakeistas failas yra %s. Jei jo reikia, nukopijuokite jį į kitą aplanką: užsidarydama CherryTree jį ištrina."
+
+#, c-format
+msgid ""
+"An attached file was changed in another program, but its password protected "
+"area '%s' is locked."
+msgstr "Pridėtas failas buvo pakeistas kitoje programoje, bet jo slaptažodžiu apsaugota sritis '%s' yra užrakinta."
+
+msgid "The change will be lost."
+msgstr "Pakeitimas bus prarastas."
+
+msgid "Unlock the area, and the change goes into its page."
+msgstr "Atrakinkite sritį, ir pakeitimas pateks į jos puslapį."
 
 #, c-format
 msgid "The Folder Link '%s' is Not Valid."
@@ -262,6 +298,13 @@ msgstr "Failo '%s' nepavyko importuoti."
 msgid "The file as it was before is now in %s"
 msgstr "Ankstesnės būsenos failas dabar yra čia: %s"
 
+#, c-format
+msgid "The document was damaged. Nodes that had no place in the tree: %s. They are now in the node \"%s\" at its end, and stay there when you save."
+msgstr "Dokumentas buvo sugadintas. Užrašai, neturėję vietos medyje: %s. Dabar jie yra užraše \"%s\" medžio gale ir įrašius ten lieka."
+
+msgid "Recovered Nodes"
+msgstr "Atkurti užrašai"
+
 msgid "The document was saved, but the file could not be made smaller."
 msgstr "Dokumentas išsaugotas, bet failo sumažinti nepavyko."
 
@@ -293,6 +336,11 @@ msgstr "Ar tikrai norite <b>ištrinti užrašą '%s'?</b>"
 
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "Užrašas <b> turi vaikų, jie taip pat bus ištrinti!</b>"
+
+msgid ""
+"These Password Protected Areas are Locked. The nodes that are hidden in them "
+"will be Deleted too:"
+msgstr "Šios slaptažodžiu apsaugotos sritys yra užrakintos. Jose paslėpti mazgai taip pat bus ištrinti:"
 
 msgid "Select the New Parent"
 msgstr "Pasirinkti naują tėvą"
@@ -380,6 +428,14 @@ msgstr "Kopijuoti kodą"
 
 msgid "Change CodeBox Properties"
 msgstr "Keisti kodo laukelio savybes"
+
+msgid ""
+"This step cannot be undone or redone, because the text of the page is "
+"different now. The page stays as it is."
+msgstr "Šio žingsnio negalima atšaukti ar grąžinti, nes puslapio tekstas dabar kitoks. Puslapis lieka toks, koks yra."
+
+msgid "This step cannot be undone or redone. Nothing was changed."
+msgstr "Šio žingsnio negalima atšaukti ar grąžinti. Niekas nepakeista."
 
 msgid "Arabic"
 msgstr "Arabų"
@@ -1165,6 +1221,34 @@ msgstr "Ar išėjai iš išorinių programų?"
 #, c-format
 msgid "Cannot Save: \"%s\" is Read-Only"
 msgstr "Nepavyko išsaugoti: \"%s\" yra tik skaitymas"
+
+msgid "The document is saved, and its protected area was checked."
+msgstr "Dokumentas įrašytas, o jo apsaugota sritis patikrinta."
+
+msgid "However, the backups of the document still have the content of the area without encryption. Anyone who can open the files can read the text that you have just protected, without the password."
+msgstr "Tačiau šiose dokumento atsarginėse kopijose srities turinys vis dar yra nešifruotas. Kiekvienas, kas gali atverti šiuos failus, gali be slaptažodžio perskaityti tekstą, kurį ką tik apsaugojote."
+
+#, c-format
+msgid "Number of Backup Files: %s"
+msgstr "Atsarginių kopijų failų skaičius: %s"
+
+#, c-format
+msgid "Folder: %s"
+msgstr "Aplankas: %s"
+
+msgid "The backups also have older versions of the other nodes."
+msgstr "Jose yra ir senesnės kitų užrašų versijos."
+
+msgid "Delete the Backups without Encryption?"
+msgstr "Ištrinti nešifruotas atsargines kopijas?"
+
+msgid "Deleted files cannot be brought back."
+msgstr "Ištrintų failų negalima sugrąžinti."
+
+msgid ""
+"These backups could not be read or deleted. They can have the content of the "
+"protected area without encryption:"
+msgstr "Šių atsarginių kopijų nepavyko perskaityti arba ištrinti. Jose gali būti nešifruotas apsaugotos srities turinys:"
 
 msgid "The Document was Reloaded After External Update to CT* File."
 msgstr "Dokumentas buvo perkrautas po išorinio atnaujinimo į CT* failą."
@@ -3170,13 +3254,34 @@ msgstr ""
 msgid "Failed to encrypt the file"
 msgstr "Nepavyko užšifruoti failo"
 
+#, c-format
+msgid ""
+"The timeline file of this document is damaged. It is now in %s, and the "
+"timeline goes on in a new file."
+msgstr "Šio dokumento laiko juostos failas sugadintas. Dabar jis yra %s, o laiko juosta tęsiama naujame faile."
+
+#, c-format
+msgid ""
+"The timeline file %s could not be read or written. The document itself is "
+"not affected. CherryTree tries it again at each save, and until then the new "
+"entries of the timeline are not in the file."
+msgstr "Laiko juostos failo %s nepavyko perskaityti arba įrašyti. Pats dokumentas nepaveiktas. CherryTree bando iš naujo kiekvieną kartą įrašant, o iki tol naujų laiko juostos įrašų faile nėra."
+
 msgid "A Restore From Backup Was Necessary For:"
 msgstr "Atstatymas iš atsarginės kopijos buvo būtinas, nes:"
+
+#, c-format
+msgid "The file %s could not be read or written: %s"
+msgstr "Failo %s nepavyko perskaityti arba įrašyti: %s"
 
 #, c-format
 msgid "The database file %s is corrupt, see log for more details."
 msgstr ""
 "Duomenų bazės failas %s sugadintas, daugiau informacijos ieškokite žurnale."
+
+#, c-format
+msgid "The file %s is in use by another program. Please try again."
+msgstr "Failą %s naudoja kita programa. Bandykite dar kartą."
 
 #, c-format
 msgid ""
@@ -3230,6 +3335,46 @@ msgstr ""
 #, c-format
 msgid "AI agent deletions allowed until %s"
 msgstr "DI agentams leidžiama trinti iki %s"
+
+msgid ""
+"When you logged out or shut down the computer, this document had never been saved. CherryTree saved it in a file, which is open now:\n"
+"\n"
+"%s\n"
+"\n"
+"Use \"Save As\" to give it a name and a place."
+msgstr ""
+"Kai atsijungėte arba išjungėte kompiuterį, šis dokumentas dar niekada nebuvo išsaugotas. CherryTree jį išsaugojo faile, kuris dabar atvertas:\n"
+"\n"
+"%s\n"
+"\n"
+"Naudokite \"Išsaugoti kaip\", kad suteiktumėte jam pavadinimą ir vietą."
+
+#, c-format
+msgid ""
+"When you logged out or shut down the computer, your last changes were not "
+"saved in the document. CherryTree saved them in a copy, which is open now:\n"
+"\n"
+"%s\n"
+"\n"
+"The original file does not have these changes:\n"
+"\n"
+"%s\n"
+"\n"
+"Use \"Save As\" to give the copy a name and a place."
+msgstr "Kai atsijungėte arba išjungėte kompiuterį, paskutiniai jūsų pakeitimai nebuvo išsaugoti dokumente. CherryTree juos išsaugojo kopijoje, kuri dabar atverta:\n\n%s\n\nPradiniame faile šių pakeitimų nėra:\n\n%s\n\nNaudokite \"Išsaugoti kaip\", kad suteiktumėte kopijai pavadinimą ir vietą."
+
+msgid ""
+"CherryTree saved changes in these files when you logged out or shut down the computer. They are not open now:\n"
+"\n"
+"%s\n"
+"\n"
+"Open them to see the changes. This message names them only once."
+msgstr ""
+"CherryTree išsaugojo pakeitimus šiuose failuose, kai atsijungėte arba išjungėte kompiuterį. Dabar jie neatverti:\n"
+"\n"
+"%s\n"
+"\n"
+"Atverkite juos, kad pamatytumėte pakeitimus. Šis pranešimas juos nurodo tik vieną kartą."
 
 msgid "Password _Protection"
 msgstr "_Apsauga slaptažodžiu"
@@ -3392,6 +3537,11 @@ msgstr "Šis užrašas ir visi jo antriniai užrašai dokumente bus užšifruoti
 msgid "If you lose this password the content cannot be recovered."
 msgstr "Jei prarasite šį slaptažodį, turinio atkurti nebus galima."
 
+msgid ""
+"The backups of the document still have this content without encryption. "
+"After the next save, CherryTree asks whether to delete them."
+msgstr "Dokumento atsarginėse kopijose šis turinys vis dar yra nešifruotas. Po kito įrašymo CherryTree paklaus, ar jas ištrinti."
+
 msgid "Menu Bar"
 msgstr "Meniu juosta"
 
@@ -3489,11 +3639,23 @@ msgstr "Jų turinys nebus eksportuotas:"
 msgid "Continue anyway?"
 msgstr "Vis tiek tęsti?"
 
+msgid "These Password Protected Areas are Unlocked. Their content will be in the export:"
+msgstr "Šios slaptažodžiu apsaugotos sritys yra atrakintos. Jų turinys bus eksportuotas:"
+
+msgid "The exported files will not be encrypted."
+msgstr "Eksportuoti failai nebus šifruojami."
+
 msgid "A password protected area cannot contain another one."
 msgstr "Slaptažodžiu apsaugotoje srityje negali būti kitos."
 
 msgid "Move out of the Password Protected Area?"
 msgstr "Perkelti iš slaptažodžiu apsaugotos srities?"
+
+msgid "Copy out of the Password Protected Area?"
+msgstr "Kopijuoti iš slaptažodžiu apsaugotos srities?"
+
+msgid "The copy will not be encrypted."
+msgstr "Kopija nebus šifruojama."
 
 msgid "This node and its subnodes will no longer be encrypted."
 msgstr "Šis užrašas ir jo antriniai užrašai nebebus šifruojami."
@@ -3895,6 +4057,15 @@ msgstr "Neteisingas slaptažodis"
 
 msgid "Failed to restore the content of the area."
 msgstr "Nepavyko atkurti srities turinio."
+
+msgid ""
+"This file can still have old text of your protected nodes, without "
+"encryption. You can delete the file when you do not need its history."
+msgstr "Šiame faile vis dar gali būti seno jūsų apsaugotų užrašų teksto be šifravimo. Failą galite ištrinti, jei jo istorijos nereikia."
+
+#, c-format
+msgid "Another program has changed the file %s."
+msgstr "Kita programa pakeitė failą %s."
 
 msgid "Created:"
 msgstr "Sukurta:"

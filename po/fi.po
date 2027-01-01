@@ -166,6 +166,18 @@ msgstr "Peruuta"
 msgid "OK"
 msgstr "OK"
 
+msgid "Files and folders that could not be read:"
+msgstr "Tiedostot ja kansiot, joita ei voitu lukea:"
+
+msgid "Pictures that could not be read:"
+msgstr "Kuvat, joita ei voitu lukea:"
+
+msgid "Not everything could be imported."
+msgstr "Kaikkea ei voitu tuoda."
+
+msgid "There is nothing of this kind in it."
+msgstr "Siinä ei ole mitään tämäntyyppistä."
+
 msgid "Rename"
 msgstr "Nimeä uudelleen"
 
@@ -175,6 +187,30 @@ msgstr "PNG -kuva"
 #, c-format
 msgid "Write to %s Failed"
 msgstr "Kirjoitus kohteeseen %s epäonnistui"
+
+#, c-format
+msgid ""
+"The attached file '%s' was changed in another program, but it is not in the "
+"document any more."
+msgstr "Liitetiedostoa '%s' muutettiin toisessa ohjelmassa, mutta se ei ole enää asiakirjassa."
+
+#, c-format
+msgid ""
+"The changed file is %s. Copy it to another folder if you need it: CherryTree "
+"deletes it when it closes."
+msgstr "Muutettu tiedosto on %s. Kopioi se toiseen kansioon, jos tarvitset sitä: CherryTree poistaa sen sulkeutuessaan."
+
+#, c-format
+msgid ""
+"An attached file was changed in another program, but its password protected "
+"area '%s' is locked."
+msgstr "Liitetiedostoa muutettiin toisessa ohjelmassa, mutta sen salasanalla suojattu alue '%s' on lukittu."
+
+msgid "The change will be lost."
+msgstr "Muutos menetetään."
+
+msgid "Unlock the area, and the change goes into its page."
+msgstr "Avaa alueen lukitus, niin muutos siirtyy sen sivulle."
 
 #, c-format
 msgid "The Folder Link '%s' is Not Valid."
@@ -263,6 +299,13 @@ msgstr "Tiedostoa '%s' ei voitu tuoda."
 msgid "The file as it was before is now in %s"
 msgstr "Tiedosto aiemmassa muodossaan on nyt täällä: %s"
 
+#, c-format
+msgid "The document was damaged. Nodes that had no place in the tree: %s. They are now in the node \"%s\" at its end, and stay there when you save."
+msgstr "Asiakirja oli vioittunut. Solmut, joilla ei ollut paikkaa puussa: %s. Ne ovat nyt solmussa \"%s\" puun lopussa ja pysyvät siellä, kun tallennat."
+
+msgid "Recovered Nodes"
+msgstr "Palautetut solmut"
+
 msgid "The document was saved, but the file could not be made smaller."
 msgstr "Asiakirja tallennettiin, mutta tiedostoa ei voitu pienentää."
 
@@ -294,6 +337,11 @@ msgstr "Haluatko varmasti <b>Poistaa solmun '%s'?</b>"
 
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "Solmulla <b>on jälkeläisiä, jotka poistetaan myös!</b>"
+
+msgid ""
+"These Password Protected Areas are Locked. The nodes that are hidden in them "
+"will be Deleted too:"
+msgstr "Nämä salasanalla suojatut alueet on lukittu. Myös niissä piilossa olevat solmut poistetaan:"
 
 msgid "Select the New Parent"
 msgstr "Valitse uusi vanhempi"
@@ -381,6 +429,14 @@ msgstr "Kopioi koodi"
 
 msgid "Change CodeBox Properties"
 msgstr "Muuta koodilaatikon ominaisuuksia"
+
+msgid ""
+"This step cannot be undone or redone, because the text of the page is "
+"different now. The page stays as it is."
+msgstr "Tätä vaihetta ei voi kumota tai toistaa, koska sivun teksti on nyt erilainen. Sivu pysyy ennallaan."
+
+msgid "This step cannot be undone or redone. Nothing was changed."
+msgstr "Tätä vaihetta ei voi kumota tai toistaa. Mitään ei muutettu."
 
 msgid "Arabic"
 msgstr "Arabia"
@@ -1174,6 +1230,34 @@ msgstr "Lopetitko ulkoisen sovelluksen?"
 #, c-format
 msgid "Cannot Save: \"%s\" is Read-Only"
 msgstr "Ei voida tallentaa: \"%s\" on vain-luku-tilassa"
+
+msgid "The document is saved, and its protected area was checked."
+msgstr "Asiakirja on tallennettu, ja sen suojattu alue tarkistettiin."
+
+msgid "However, the backups of the document still have the content of the area without encryption. Anyone who can open the files can read the text that you have just protected, without the password."
+msgstr "Näissä asiakirjan varmuuskopioissa on yhä alueen sisältö salaamattomana. Kuka tahansa, joka voi avata nämä tiedostot, voi lukea juuri suojaamasi tekstin ilman salasanaa."
+
+#, c-format
+msgid "Number of Backup Files: %s"
+msgstr "Varmuuskopiotiedostojen määrä: %s"
+
+#, c-format
+msgid "Folder: %s"
+msgstr "Kansio: %s"
+
+msgid "The backups also have older versions of the other nodes."
+msgstr "Niissä on myös muiden solmujen vanhempia versioita."
+
+msgid "Delete the Backups without Encryption?"
+msgstr "Poistetaanko salaamattomat varmuuskopiot?"
+
+msgid "Deleted files cannot be brought back."
+msgstr "Poistettuja tiedostoja ei voi palauttaa."
+
+msgid ""
+"These backups could not be read or deleted. They can have the content of the "
+"protected area without encryption:"
+msgstr "Näitä varmuuskopioita ei voitu lukea tai poistaa. Niissä voi olla suojatun alueen sisältö salaamattomana:"
 
 msgid "The Document was Reloaded After External Update to CT* File."
 msgstr ""
@@ -3171,12 +3255,33 @@ msgstr ""
 msgid "Failed to encrypt the file"
 msgstr "Tiedoston salaaminen epäonnistui"
 
+#, c-format
+msgid ""
+"The timeline file of this document is damaged. It is now in %s, and the "
+"timeline goes on in a new file."
+msgstr "Tämän asiakirjan aikajanatiedosto on vioittunut. Se on nyt sijainnissa %s, ja aikajana jatkuu uudessa tiedostossa."
+
+#, c-format
+msgid ""
+"The timeline file %s could not be read or written. The document itself is "
+"not affected. CherryTree tries it again at each save, and until then the new "
+"entries of the timeline are not in the file."
+msgstr "Aikajanatiedostoa %s ei voitu lukea tai kirjoittaa. Tämä ei vaikuta itse asiakirjaan. CherryTree yrittää uudelleen jokaisella tallennuksella, ja siihen asti aikajanan uudet merkinnät eivät ole tiedostossa."
+
 msgid "A Restore From Backup Was Necessary For:"
 msgstr "Palauttaminen varmuuskopiosta oli tarpeen kohteelle:"
 
 #, c-format
+msgid "The file %s could not be read or written: %s"
+msgstr "Tiedostoa %s ei voitu lukea tai kirjoittaa: %s"
+
+#, c-format
 msgid "The database file %s is corrupt, see log for more details."
 msgstr "Tietokantatiedosto %s on korruptoitunut, katso lokista yksityiskohdat."
+
+#, c-format
+msgid "The file %s is in use by another program. Please try again."
+msgstr "Toinen ohjelma käyttää tiedostoa %s. Yritä uudelleen."
 
 #, c-format
 msgid ""
@@ -3231,6 +3336,46 @@ msgstr ""
 #, c-format
 msgid "AI agent deletions allowed until %s"
 msgstr "Tekoälyagentit saavat poistaa %s asti"
+
+msgid ""
+"When you logged out or shut down the computer, this document had never been saved. CherryTree saved it in a file, which is open now:\n"
+"\n"
+"%s\n"
+"\n"
+"Use \"Save As\" to give it a name and a place."
+msgstr ""
+"Kun kirjauduit ulos tai sammutit tietokoneen, tätä asiakirjaa ei ollut koskaan tallennettu. CherryTree tallensi sen tiedostoon, joka on nyt auki:\n"
+"\n"
+"%s\n"
+"\n"
+"Anna sille nimi ja paikka valinnalla \"Tallenna nimellä\"."
+
+#, c-format
+msgid ""
+"When you logged out or shut down the computer, your last changes were not "
+"saved in the document. CherryTree saved them in a copy, which is open now:\n"
+"\n"
+"%s\n"
+"\n"
+"The original file does not have these changes:\n"
+"\n"
+"%s\n"
+"\n"
+"Use \"Save As\" to give the copy a name and a place."
+msgstr "Kun kirjauduit ulos tai sammutit tietokoneen, viimeisimpiä muutoksiasi ei ollut tallennettu asiakirjaan. CherryTree tallensi ne kopioon, joka on nyt auki:\n\n%s\n\nAlkuperäisessä tiedostossa ei ole näitä muutoksia:\n\n%s\n\nAnna kopiolle nimi ja paikka valinnalla \"Tallenna nimellä\"."
+
+msgid ""
+"CherryTree saved changes in these files when you logged out or shut down the computer. They are not open now:\n"
+"\n"
+"%s\n"
+"\n"
+"Open them to see the changes. This message names them only once."
+msgstr ""
+"CherryTree tallensi muutoksia näihin tiedostoihin, kun kirjauduit ulos tai sammutit tietokoneen. Ne eivät ole nyt auki:\n"
+"\n"
+"%s\n"
+"\n"
+"Avaa ne nähdäksesi muutokset. Tämä viesti mainitsee ne vain kerran."
 
 msgid "Password _Protection"
 msgstr "_Salasanasuojaus"
@@ -3393,6 +3538,11 @@ msgstr "Tämä solmu ja kaikki sen alasolmut salataan asiakirjassa."
 msgid "If you lose this password the content cannot be recovered."
 msgstr "Jos kadotat tämän salasanan, sisältöä ei voi palauttaa."
 
+msgid ""
+"The backups of the document still have this content without encryption. "
+"After the next save, CherryTree asks whether to delete them."
+msgstr "Asiakirjan varmuuskopioissa on yhä tämä sisältö salaamattomana. Seuraavan tallennuksen jälkeen CherryTree kysyy, poistetaanko ne."
+
 msgid "Menu Bar"
 msgstr "Valikkorivi"
 
@@ -3489,11 +3639,23 @@ msgstr "Niiden sisältö jätetään pois viennistä:"
 msgid "Continue anyway?"
 msgstr "Jatketaanko silti?"
 
+msgid "These Password Protected Areas are Unlocked. Their content will be in the export:"
+msgstr "Nämä salasanalla suojatut alueet ovat avattuja. Niiden sisältö tulee mukaan vientiin:"
+
+msgid "The exported files will not be encrypted."
+msgstr "Vietyjä tiedostoja ei salata."
+
 msgid "A password protected area cannot contain another one."
 msgstr "Salasanalla suojattu alue ei voi sisältää toista."
 
 msgid "Move out of the Password Protected Area?"
 msgstr "Siirretäänkö pois salasanalla suojatulta alueelta?"
+
+msgid "Copy out of the Password Protected Area?"
+msgstr "Kopioidaanko pois salasanalla suojatulta alueelta?"
+
+msgid "The copy will not be encrypted."
+msgstr "Kopiota ei salata."
 
 msgid "This node and its subnodes will no longer be encrypted."
 msgstr "Tätä solmua ja sen alasolmuja ei enää salata."
@@ -3895,6 +4057,15 @@ msgstr "Väärä salasana"
 
 msgid "Failed to restore the content of the area."
 msgstr "Alueen sisältöä ei voitu palauttaa."
+
+msgid ""
+"This file can still have old text of your protected nodes, without "
+"encryption. You can delete the file when you do not need its history."
+msgstr "Tässä tiedostossa voi yhä olla suojattujen solmujesi vanhaa tekstiä salaamattomana. Voit poistaa tiedoston, jos et tarvitse sen historiaa."
+
+#, c-format
+msgid "Another program has changed the file %s."
+msgstr "Toinen ohjelma on muuttanut tiedostoa %s."
 
 msgid "Created:"
 msgstr "Luotu:"

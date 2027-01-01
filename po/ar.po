@@ -164,6 +164,18 @@ msgstr "إلغاء"
 msgid "OK"
 msgstr "حسنًا"
 
+msgid "Files and folders that could not be read:"
+msgstr "ملفات ومجلدات تعذّرت قراءتها:"
+
+msgid "Pictures that could not be read:"
+msgstr "صور تعذّرت قراءتها:"
+
+msgid "Not everything could be imported."
+msgstr "تعذّر استيراد كل شيء."
+
+msgid "There is nothing of this kind in it."
+msgstr "لا يحتوي على شيء من هذا النوع."
+
 msgid "Rename"
 msgstr "إعادة التسمية"
 
@@ -173,6 +185,30 @@ msgstr "صورة PNG"
 #, c-format
 msgid "Write to %s Failed"
 msgstr "فشلت الكتابة ف %s"
+
+#, c-format
+msgid ""
+"The attached file '%s' was changed in another program, but it is not in the "
+"document any more."
+msgstr "تغيّر الملف المرفق '%s' في برنامج آخر، لكنه لم يعد موجودًا في المستند."
+
+#, c-format
+msgid ""
+"The changed file is %s. Copy it to another folder if you need it: CherryTree "
+"deletes it when it closes."
+msgstr "الملف الذي تغيّر هو %s. انسخه إلى مجلد آخر إذا كنت بحاجة إليه: يحذفه CherryTree عند إغلاقه."
+
+#, c-format
+msgid ""
+"An attached file was changed in another program, but its password protected "
+"area '%s' is locked."
+msgstr "تغيّر ملف مرفق في برنامج آخر، لكن منطقته '%s' المحمية بكلمة مرور مقفلة."
+
+msgid "The change will be lost."
+msgstr "سيضيع التغيير."
+
+msgid "Unlock the area, and the change goes into its page."
+msgstr "افتح قفل المنطقة، فينتقل التغيير إلى صفحتها."
 
 #, c-format
 msgid "The Folder Link '%s' is Not Valid."
@@ -260,6 +296,13 @@ msgstr "تعذر استيراد الملف '%s'."
 msgid "The file as it was before is now in %s"
 msgstr "الملف كما كان من قبل موجود الآن في %s"
 
+#, c-format
+msgid "The document was damaged. Nodes that had no place in the tree: %s. They are now in the node \"%s\" at its end, and stay there when you save."
+msgstr "كان المستند تالفًا. أفرع لم يكن لها مكان في الشجرة: %s. هي الآن في الفرع \"%s\" في آخرها، وتبقى هناك عند الحفظ."
+
+msgid "Recovered Nodes"
+msgstr "الأفرع المستعادة"
+
 msgid "The document was saved, but the file could not be made smaller."
 msgstr "تم حفظ المستند، لكن تعذر تصغير الملف."
 
@@ -291,6 +334,11 @@ msgstr "هل أنت متأكد <b>من حذف الفرع '%s'؟<b>"
 
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "الفرع <b>ذو أغصان, سيتم حذفهم مع الفرغ!<b>"
+
+msgid ""
+"These Password Protected Areas are Locked. The nodes that are hidden in them "
+"will be Deleted too:"
+msgstr "هذه المناطق المحمية بكلمة مرور مقفلة. سيتم أيضًا حذف العقد المخفية فيها:"
 
 msgid "Select the New Parent"
 msgstr "إختر الشجرة الأم"
@@ -374,6 +422,14 @@ msgstr "نسخ الكود"
 
 msgid "Change CodeBox Properties"
 msgstr "تغيير خصائص صندوق الكود"
+
+msgid ""
+"This step cannot be undone or redone, because the text of the page is "
+"different now. The page stays as it is."
+msgstr "لا يمكن التراجع عن هذه الخطوة أو إعادتها، لأن نص الصفحة مختلف الآن. تبقى الصفحة كما هي."
+
+msgid "This step cannot be undone or redone. Nothing was changed."
+msgstr "لا يمكن التراجع عن هذه الخطوة أو إعادتها. لم يتغير شيء."
 
 msgid "Arabic"
 msgstr "العربية"
@@ -1153,6 +1209,34 @@ msgstr "هل قمت بإنهاء التطبيقات الخارجية؟"
 #, c-format
 msgid "Cannot Save: \"%s\" is Read-Only"
 msgstr "لا يمكن الحفظ: \"%s\" للقراءة فقط"
+
+msgid "The document is saved, and its protected area was checked."
+msgstr "حُفظ المستند وفُحصت منطقته المحمية."
+
+msgid "However, the backups of the document still have the content of the area without encryption. Anyone who can open the files can read the text that you have just protected, without the password."
+msgstr "لكن ما زالت هذه النسخ الاحتياطية للمستند تحتوي على محتوى المنطقة دون تشفير. ويمكن لأي شخص يستطيع فتح هذه الملفات أن يقرأ النص الذي حميته للتو دون كلمة المرور."
+
+#, c-format
+msgid "Number of Backup Files: %s"
+msgstr "عدد ملفات النسخ الاحتياطي: %s"
+
+#, c-format
+msgid "Folder: %s"
+msgstr "المجلد: %s"
+
+msgid "The backups also have older versions of the other nodes."
+msgstr "وفيها أيضًا إصدارات أقدم من الفروع الأخرى."
+
+msgid "Delete the Backups without Encryption?"
+msgstr "هل تريد حذف النسخ الاحتياطية غير المشفّرة؟"
+
+msgid "Deleted files cannot be brought back."
+msgstr "لا يمكن استعادة الملفات المحذوفة."
+
+msgid ""
+"These backups could not be read or deleted. They can have the content of the "
+"protected area without encryption:"
+msgstr "تعذّرت قراءة هذه النسخ الاحتياطية أو حذفها. قد تحتوي على محتوى المنطقة المحمية دون تشفير:"
 
 msgid "The Document was Reloaded After External Update to CT* File."
 msgstr "تم إعادة تحميل المستند بعد التحديث الخارجي لملف *CT."
@@ -3140,12 +3224,33 @@ msgstr "فشل في التحقق من سلامة المستند المحفوظ. 
 msgid "Failed to encrypt the file"
 msgstr "فشل في تشفير الملف"
 
+#, c-format
+msgid ""
+"The timeline file of this document is damaged. It is now in %s, and the "
+"timeline goes on in a new file."
+msgstr "ملف الجدول الزمني لهذا المستند تالف. وهو الآن في %s، ويستمر الجدول الزمني في ملف جديد."
+
+#, c-format
+msgid ""
+"The timeline file %s could not be read or written. The document itself is "
+"not affected. CherryTree tries it again at each save, and until then the new "
+"entries of the timeline are not in the file."
+msgstr "تعذرت قراءة ملف الجدول الزمني %s أو الكتابة فيه. لم يتأثر المستند نفسه. يحاول CherryTree ذلك مرة أخرى عند كل حفظ، وحتى ذلك الحين لا تكون الإدخالات الجديدة للجدول الزمني في الملف."
+
 msgid "A Restore From Backup Was Necessary For:"
 msgstr "كانت الاستعادة من النسخة الاحتياطية ضرورية لـ:"
 
 #, c-format
+msgid "The file %s could not be read or written: %s"
+msgstr "تعذرت قراءة الملف %s أو الكتابة إليه: %s"
+
+#, c-format
 msgid "The database file %s is corrupt, see log for more details."
 msgstr "قاعدة البيانات %s غير صالحة, راجع سجل البرنامج للمزيد من التفاصيل."
+
+#, c-format
+msgid "The file %s is in use by another program. Please try again."
+msgstr "الملف %s قيد الاستخدام من قبل برنامج آخر. يرجى المحاولة مرة أخرى."
 
 #, c-format
 msgid ""
@@ -3196,6 +3301,46 @@ msgstr ""
 #, c-format
 msgid "AI agent deletions allowed until %s"
 msgstr "يُسمح لوكلاء الذكاء الاصطناعي بالحذف حتى %s"
+
+msgid ""
+"When you logged out or shut down the computer, this document had never been saved. CherryTree saved it in a file, which is open now:\n"
+"\n"
+"%s\n"
+"\n"
+"Use \"Save As\" to give it a name and a place."
+msgstr ""
+"عند تسجيل خروجك أو إيقاف تشغيل الحاسوب، لم يكن هذا المستند قد حُفظ من قبل. حفظه CherryTree في ملف، وهو مفتوح الآن:\n"
+"\n"
+"%s\n"
+"\n"
+"استخدم \"حفظ بصيغة\" لإعطائه اسمًا ومكانًا."
+
+#, c-format
+msgid ""
+"When you logged out or shut down the computer, your last changes were not "
+"saved in the document. CherryTree saved them in a copy, which is open now:\n"
+"\n"
+"%s\n"
+"\n"
+"The original file does not have these changes:\n"
+"\n"
+"%s\n"
+"\n"
+"Use \"Save As\" to give the copy a name and a place."
+msgstr "عند تسجيل خروجك أو إيقاف تشغيل الحاسوب، لم تُحفظ تغييراتك الأخيرة في المستند. حفظها CherryTree في نسخة، وهي مفتوحة الآن:\n\n%s\n\nالملف الأصلي لا يحتوي على هذه التغييرات:\n\n%s\n\nاستخدم \"حفظ بصيغة\" لإعطاء النسخة اسمًا ومكانًا."
+
+msgid ""
+"CherryTree saved changes in these files when you logged out or shut down the computer. They are not open now:\n"
+"\n"
+"%s\n"
+"\n"
+"Open them to see the changes. This message names them only once."
+msgstr ""
+"حفظ CherryTree تغييرات في هذه الملفات عند تسجيل خروجك أو إيقاف تشغيل الحاسوب. وهي غير مفتوحة الآن:\n"
+"\n"
+"%s\n"
+"\n"
+"افتحها لرؤية التغييرات. هذه الرسالة تذكرها مرة واحدة فقط."
 
 msgid "Password _Protection"
 msgstr "الحماية بكلمة مرور"
@@ -3359,6 +3504,11 @@ msgstr "سيُشفَّر هذا الفرع وكل أغصانه الفرعية ف
 msgid "If you lose this password the content cannot be recovered."
 msgstr "إذا فقدت كلمة المرور هذه فلن يمكن استرجاع المحتوى."
 
+msgid ""
+"The backups of the document still have this content without encryption. "
+"After the next save, CherryTree asks whether to delete them."
+msgstr "ما زالت النسخ الاحتياطية للمستند تحتوي على هذا المحتوى دون تشفير. بعد الحفظ التالي يسألك CherryTree هل تريد حذفها."
+
 msgid "Menu Bar"
 msgstr "شريط القوائم"
 
@@ -3455,11 +3605,23 @@ msgstr "لن يُصدَّر محتواها:"
 msgid "Continue anyway?"
 msgstr "هل تريد المتابعة على أي حال؟"
 
+msgid "These Password Protected Areas are Unlocked. Their content will be in the export:"
+msgstr "هذه المناطق المحمية بكلمة مرور غير مقفلة. سيكون محتواها ضمن التصدير:"
+
+msgid "The exported files will not be encrypted."
+msgstr "لن تكون الملفات المصدَّرة مشفّرة."
+
 msgid "A password protected area cannot contain another one."
 msgstr "لا يمكن لمنطقة محمية بكلمة مرور أن تحتوي على منطقة أخرى."
 
 msgid "Move out of the Password Protected Area?"
 msgstr "هل تريد النقل إلى خارج المنطقة المحمية بكلمة مرور؟"
+
+msgid "Copy out of the Password Protected Area?"
+msgstr "هل تريد النسخ إلى خارج المنطقة المحمية بكلمة مرور؟"
+
+msgid "The copy will not be encrypted."
+msgstr "لن تكون النسخة مشفّرة."
 
 msgid "This node and its subnodes will no longer be encrypted."
 msgstr "لن يبقى هذا الفرع وأغصانه الفرعية مشفّرة."
@@ -3854,6 +4016,15 @@ msgstr "كلمة مرور خاطئة"
 
 msgid "Failed to restore the content of the area."
 msgstr "تعذرت استعادة محتوى المنطقة."
+
+msgid ""
+"This file can still have old text of your protected nodes, without "
+"encryption. You can delete the file when you do not need its history."
+msgstr "قد يحتوي هذا الملف على نص قديم من فروعك المحمية دون تشفير. يمكنك حذف الملف إذا لم تكن بحاجة إلى سجله."
+
+#, c-format
+msgid "Another program has changed the file %s."
+msgstr "قام برنامج آخر بتغيير الملف %s."
 
 msgid "Created:"
 msgstr "تاريخ الإنشاء:"

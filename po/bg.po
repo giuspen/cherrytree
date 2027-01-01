@@ -165,6 +165,18 @@ msgstr "Отказ"
 msgid "OK"
 msgstr "Добре"
 
+msgid "Files and folders that could not be read:"
+msgstr "Файлове и папки, които не можаха да бъдат прочетени:"
+
+msgid "Pictures that could not be read:"
+msgstr "Изображения, които не можаха да бъдат прочетени:"
+
+msgid "Not everything could be imported."
+msgstr "Не всичко можа да бъде внесено."
+
+msgid "There is nothing of this kind in it."
+msgstr "В него няма нищо от този вид."
+
 msgid "Rename"
 msgstr "Преименуване"
 
@@ -174,6 +186,30 @@ msgstr "PNG изображение"
 #, c-format
 msgid "Write to %s Failed"
 msgstr "Запис в %s се провали"
+
+#, c-format
+msgid ""
+"The attached file '%s' was changed in another program, but it is not in the "
+"document any more."
+msgstr "Прикаченият файл '%s' беше променен в друга програма, но вече не е в документа."
+
+#, c-format
+msgid ""
+"The changed file is %s. Copy it to another folder if you need it: CherryTree "
+"deletes it when it closes."
+msgstr "Промененият файл е %s. Копирайте го в друга папка, ако ви трябва: CherryTree го изтрива при затваряне."
+
+#, c-format
+msgid ""
+"An attached file was changed in another program, but its password protected "
+"area '%s' is locked."
+msgstr "Прикачен файл беше променен в друга програма, но неговата област '%s', защитена с парола, е заключена."
+
+msgid "The change will be lost."
+msgstr "Промяната ще бъде изгубена."
+
+msgid "Unlock the area, and the change goes into its page."
+msgstr "Отключете областта и промяната ще влезе в нейната страница."
 
 #, c-format
 msgid "The Folder Link '%s' is Not Valid."
@@ -262,6 +298,13 @@ msgstr "Файлът '%s' не можа да бъде внесен."
 msgid "The file as it was before is now in %s"
 msgstr "Файлът, както беше преди, сега е в %s"
 
+#, c-format
+msgid "The document was damaged. Nodes that had no place in the tree: %s. They are now in the node \"%s\" at its end, and stay there when you save."
+msgstr "Документът беше повреден. Клони без място в дървото: %s. Сега те са в клона \"%s\" в края му и остават там, когато запишете."
+
+msgid "Recovered Nodes"
+msgstr "Възстановени клони"
+
 msgid "The document was saved, but the file could not be made smaller."
 msgstr "Документът е записан, но файлът не можа да бъде намален."
 
@@ -293,6 +336,11 @@ msgstr "Сигурен ли сте че искате да <b>изртиете к
 
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "Клонът <b> има дъщерни клони и също ще бъде изтрит! </b>"
+
+msgid ""
+"These Password Protected Areas are Locked. The nodes that are hidden in them "
+"will be Deleted too:"
+msgstr "Тези области, защитени с парола, са заключени. Скритите в тях възли също ще бъдат изтрити:"
 
 msgid "Select the New Parent"
 msgstr "Изберете родителски клон"
@@ -376,6 +424,14 @@ msgstr "Копиране на кода"
 
 msgid "Change CodeBox Properties"
 msgstr "Промяна на свойствата на блока с код"
+
+msgid ""
+"This step cannot be undone or redone, because the text of the page is "
+"different now. The page stays as it is."
+msgstr "Тази стъпка не може да бъде отменена или върната, защото текстът на страницата вече е различен. Страницата остава, както е."
+
+msgid "This step cannot be undone or redone. Nothing was changed."
+msgstr "Тази стъпка не може да бъде отменена или върната. Нищо не е променено."
 
 msgid "Arabic"
 msgstr "Арабски"
@@ -1182,6 +1238,34 @@ msgstr "Затворихте ли външното приложение?"
 #, c-format
 msgid "Cannot Save: \"%s\" is Read-Only"
 msgstr "Не може да запише: \"%s\" е само за четене"
+
+msgid "The document is saved, and its protected area was checked."
+msgstr "Документът е запазен и защитената му област е проверена."
+
+msgid "However, the backups of the document still have the content of the area without encryption. Anyone who can open the files can read the text that you have just protected, without the password."
+msgstr "Но тези архиви на документа все още съдържат съдържанието на областта без шифроване. Всеки, който може да отвори тези файлове, може да прочете текста, който току-що защитихте, без паролата."
+
+#, c-format
+msgid "Number of Backup Files: %s"
+msgstr "Брой архивни файлове: %s"
+
+#, c-format
+msgid "Folder: %s"
+msgstr "Папка: %s"
+
+msgid "The backups also have older versions of the other nodes."
+msgstr "В тях има и по-стари версии на другите клонове."
+
+msgid "Delete the Backups without Encryption?"
+msgstr "Изтриване на архивите без шифроване?"
+
+msgid "Deleted files cannot be brought back."
+msgstr "Изтритите файлове не могат да бъдат върнати."
+
+msgid ""
+"These backups could not be read or deleted. They can have the content of the "
+"protected area without encryption:"
+msgstr "Тези архиви не можаха да бъдат прочетени или изтрити. Възможно е да съдържат съдържанието на защитената област без шифроване:"
 
 msgid "The Document was Reloaded After External Update to CT* File."
 msgstr "Документът е презареден след обновяване с друга програма."
@@ -3175,13 +3259,34 @@ msgstr ""
 msgid "Failed to encrypt the file"
 msgstr "Не може да се шифрова файла"
 
+#, c-format
+msgid ""
+"The timeline file of this document is damaged. It is now in %s, and the "
+"timeline goes on in a new file."
+msgstr "Файлът с хронологията на този документ е повреден. Сега той е в %s, а хронологията продължава в нов файл."
+
+#, c-format
+msgid ""
+"The timeline file %s could not be read or written. The document itself is "
+"not affected. CherryTree tries it again at each save, and until then the new "
+"entries of the timeline are not in the file."
+msgstr "Файлът с хронологията %s не можа да бъде прочетен или записан. Самият документ не е засегнат. CherryTree опитва отново при всяко запазване, а дотогава новите записи на хронологията не са във файла."
+
 msgid "A Restore From Backup Was Necessary For:"
 msgstr "Възстановяване от резервно копие беше необходимо за:"
+
+#, c-format
+msgid "The file %s could not be read or written: %s"
+msgstr "Файлът %s не можа да бъде прочетен или записан: %s"
 
 #, c-format
 msgid "The database file %s is corrupt, see log for more details."
 msgstr ""
 "База данни файла %s е повреден, вижте файла дневник за повече подробности."
+
+#, c-format
+msgid "The file %s is in use by another program. Please try again."
+msgstr "Файлът %s се използва от друга програма. Моля, опитайте отново."
 
 #, c-format
 msgid ""
@@ -3239,6 +3344,46 @@ msgstr ""
 #, c-format
 msgid "AI agent deletions allowed until %s"
 msgstr "Изтриването от ИИ агенти е разрешено до %s"
+
+msgid ""
+"When you logged out or shut down the computer, this document had never been saved. CherryTree saved it in a file, which is open now:\n"
+"\n"
+"%s\n"
+"\n"
+"Use \"Save As\" to give it a name and a place."
+msgstr ""
+"Когато излязохте от системата или изключихте компютъра, този документ никога не беше записван. CherryTree го записа във файл, който сега е отворен:\n"
+"\n"
+"%s\n"
+"\n"
+"Използвайте \"Запис като\", за да му дадете име и място."
+
+#, c-format
+msgid ""
+"When you logged out or shut down the computer, your last changes were not "
+"saved in the document. CherryTree saved them in a copy, which is open now:\n"
+"\n"
+"%s\n"
+"\n"
+"The original file does not have these changes:\n"
+"\n"
+"%s\n"
+"\n"
+"Use \"Save As\" to give the copy a name and a place."
+msgstr "Когато излязохте от системата или изключихте компютъра, последните ви промени не бяха записани в документа. CherryTree ги записа в копие, което сега е отворено:\n\n%s\n\nОригиналният файл не съдържа тези промени:\n\n%s\n\nИзползвайте \"Запис като\", за да дадете име и място на копието."
+
+msgid ""
+"CherryTree saved changes in these files when you logged out or shut down the computer. They are not open now:\n"
+"\n"
+"%s\n"
+"\n"
+"Open them to see the changes. This message names them only once."
+msgstr ""
+"CherryTree записа промени в тези файлове, когато излязохте от системата или изключихте компютъра. Сега те не са отворени:\n"
+"\n"
+"%s\n"
+"\n"
+"Отворете ги, за да видите промените. Това съобщение ги посочва само веднъж."
 
 msgid "Password _Protection"
 msgstr "_Защита с парола"
@@ -3402,6 +3547,11 @@ msgstr "Този клон и всичките му подклони ще бъд�
 msgid "If you lose this password the content cannot be recovered."
 msgstr "Ако загубите тази парола, съдържанието не може да бъде възстановено."
 
+msgid ""
+"The backups of the document still have this content without encryption. "
+"After the next save, CherryTree asks whether to delete them."
+msgstr "Архивите на документа все още съдържат това съдържание без шифроване. След следващото запазване CherryTree ще попита дали да ги изтрие."
+
 msgid "Menu Bar"
 msgstr "Лента с менюта"
 
@@ -3500,11 +3650,23 @@ msgstr "Тяхното съдържание няма да бъде изнесе�
 msgid "Continue anyway?"
 msgstr "Да се продължи ли въпреки това?"
 
+msgid "These Password Protected Areas are Unlocked. Their content will be in the export:"
+msgstr "Тези области, защитени с парола, са отключени. Тяхното съдържание ще бъде изнесено:"
+
+msgid "The exported files will not be encrypted."
+msgstr "Изнесените файлове няма да бъдат шифровани."
+
 msgid "A password protected area cannot contain another one."
 msgstr "Област, защитена с парола, не може да съдържа друга."
 
 msgid "Move out of the Password Protected Area?"
 msgstr "Преместване извън областта, защитена с парола?"
+
+msgid "Copy out of the Password Protected Area?"
+msgstr "Копиране извън областта, защитена с парола?"
+
+msgid "The copy will not be encrypted."
+msgstr "Копието няма да бъде шифровано."
 
 msgid "This node and its subnodes will no longer be encrypted."
 msgstr "Този клон и подклоните му вече няма да бъдат шифровани."
@@ -3902,6 +4064,15 @@ msgstr "Грешна парола"
 
 msgid "Failed to restore the content of the area."
 msgstr "Съдържанието на областта не можа да бъде възстановено."
+
+msgid ""
+"This file can still have old text of your protected nodes, without "
+"encryption. You can delete the file when you do not need its history."
+msgstr "Този файл може все още да съдържа стар текст от защитените ви клонове без шифроване. Можете да изтриете файла, ако историята му не ви трябва."
+
+#, c-format
+msgid "Another program has changed the file %s."
+msgstr "Друга програма е променила файла %s."
 
 msgid "Created:"
 msgstr "Създадено:"

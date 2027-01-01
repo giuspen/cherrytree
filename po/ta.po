@@ -162,6 +162,18 @@ msgstr "ரத்துசெய்"
 msgid "OK"
 msgstr "சரி"
 
+msgid "Files and folders that could not be read:"
+msgstr "படிக்க முடியாத கோப்புகளும் கோப்புறைகளும்:"
+
+msgid "Pictures that could not be read:"
+msgstr "படிக்க முடியாத படங்கள்:"
+
+msgid "Not everything could be imported."
+msgstr "எல்லாவற்றையும் இறக்குமதி செய்ய முடியவில்லை."
+
+msgid "There is nothing of this kind in it."
+msgstr "இதில் இந்த வகையானது எதுவும் இல்லை."
+
 msgid "Rename"
 msgstr "மறுபெயரிடவும்"
 
@@ -171,6 +183,30 @@ msgstr "PNG படம்"
 #, c-format
 msgid "Write to %s Failed"
 msgstr "%sக்கு எழுதுவது தோல்வியடைந்தது"
+
+#, c-format
+msgid ""
+"The attached file '%s' was changed in another program, but it is not in the "
+"document any more."
+msgstr "இணைக்கப்பட்ட கோப்பு '%s' வேறொரு நிரலில் மாற்றப்பட்டது, ஆனால் அது இப்போது ஆவணத்தில் இல்லை."
+
+#, c-format
+msgid ""
+"The changed file is %s. Copy it to another folder if you need it: CherryTree "
+"deletes it when it closes."
+msgstr "மாற்றப்பட்ட கோப்பு %s. உங்களுக்குத் தேவைப்பட்டால் அதை வேறொரு கோப்புறைக்கு நகலெடுக்கவும்: CherryTree மூடும்போது அதை நீக்குகிறது."
+
+#, c-format
+msgid ""
+"An attached file was changed in another program, but its password protected "
+"area '%s' is locked."
+msgstr "இணைக்கப்பட்ட கோப்பு வேறொரு நிரலில் மாற்றப்பட்டது, ஆனால் கடவுச்சொல்லால் பாதுகாக்கப்பட்ட அதன் பகுதி '%s' பூட்டப்பட்டுள்ளது."
+
+msgid "The change will be lost."
+msgstr "மாற்றம் இழக்கப்படும்."
+
+msgid "Unlock the area, and the change goes into its page."
+msgstr "பகுதியைத் திறக்கவும், மாற்றம் அதன் பக்கத்தில் சேரும்."
 
 #, c-format
 msgid "The Folder Link '%s' is Not Valid."
@@ -259,6 +295,13 @@ msgstr "'%s' கோப்பை இறக்குமதி செய்ய ம�
 msgid "The file as it was before is now in %s"
 msgstr "முன்பு இருந்தபடியான கோப்பு இப்போது இங்கே உள்ளது: %s"
 
+#, c-format
+msgid "The document was damaged. Nodes that had no place in the tree: %s. They are now in the node \"%s\" at its end, and stay there when you save."
+msgstr "ஆவணம் சேதமடைந்திருந்தது. மரத்தில் இடமில்லாத முனைகள்: %s. அவை இப்போது மரத்தின் இறுதியில் \"%s\" முனையில் உள்ளன; சேமிக்கும்போது அங்கேயே இருக்கும்."
+
+msgid "Recovered Nodes"
+msgstr "மீட்கப்பட்ட முனைகள்"
+
 msgid "The document was saved, but the file could not be made smaller."
 msgstr "ஆவணம் சேமிக்கப்பட்டது, ஆனால் கோப்பைச் சிறிதாக்க முடியவில்லை."
 
@@ -290,6 +333,11 @@ msgstr "<b>'%s' முனையை நீக்குவது உறுதி?<
 
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "முனையில் <b>குழந்தைகள் உள்ளனர், அவர்களும் நீக்கப்படுவார்கள்!</b>"
+
+msgid ""
+"These Password Protected Areas are Locked. The nodes that are hidden in them "
+"will be Deleted too:"
+msgstr "கடவுச்சொல்லால் பாதுகாக்கப்பட்ட இந்தப் பகுதிகள் பூட்டப்பட்டுள்ளன. அவற்றில் மறைந்துள்ள முனைகளும் நீக்கப்படும்:"
 
 msgid "Select the New Parent"
 msgstr "புதிய பெற்றோரைத் தேர்ந்தெடுக்கவும்"
@@ -377,6 +425,14 @@ msgstr "குறியீட்டை நகலெடு"
 
 msgid "Change CodeBox Properties"
 msgstr "குறியீட்டுப்பெட்டி பண்புகளை மாற்று"
+
+msgid ""
+"This step cannot be undone or redone, because the text of the page is "
+"different now. The page stays as it is."
+msgstr "பக்கத்தின் உரை இப்போது வேறுபட்டிருப்பதால் இந்தப் படியைச் செயல்தவிர்க்கவோ மீண்டும் செய்யவோ முடியாது. பக்கம் இருப்பது போலவே இருக்கும்."
+
+msgid "This step cannot be undone or redone. Nothing was changed."
+msgstr "இந்தப் படியைச் செயல்தவிர்க்கவோ மீண்டும் செய்யவோ முடியாது. எதுவும் மாற்றப்படவில்லை."
 
 msgid "Arabic"
 msgstr "அரபு"
@@ -1169,6 +1225,34 @@ msgstr "நீங்கள் வெளிப்புற பயன்பாட�
 #, c-format
 msgid "Cannot Save: \"%s\" is Read-Only"
 msgstr "சேமிக்க முடியாது: \"%s\" படிக்க மட்டுமே"
+
+msgid "The document is saved, and its protected area was checked."
+msgstr "ஆவணம் சேமிக்கப்பட்டது, அதன் பாதுகாக்கப்பட்ட பகுதி சரிபார்க்கப்பட்டது."
+
+msgid "However, the backups of the document still have the content of the area without encryption. Anyone who can open the files can read the text that you have just protected, without the password."
+msgstr "ஆனால் ஆவணத்தின் இந்தக் காப்புப் பிரதிகளில் பகுதியின் உள்ளடக்கம் இன்னும் குறியாக்கம் இல்லாமல் உள்ளது. இந்தக் கோப்புகளைத் திறக்கக்கூடிய எவரும், நீங்கள் இப்போது பாதுகாத்த உரையைக் கடவுச்சொல் இல்லாமல் படிக்கலாம்."
+
+#, c-format
+msgid "Number of Backup Files: %s"
+msgstr "காப்புக் கோப்புகளின் எண்ணிக்கை: %s"
+
+#, c-format
+msgid "Folder: %s"
+msgstr "கோப்புறை: %s"
+
+msgid "The backups also have older versions of the other nodes."
+msgstr "மற்ற முனைகளின் பழைய பதிப்புகளும் அவற்றில் உள்ளன."
+
+msgid "Delete the Backups without Encryption?"
+msgstr "குறியாக்கம் இல்லாத காப்புப் பிரதிகளை நீக்கவா?"
+
+msgid "Deleted files cannot be brought back."
+msgstr "நீக்கிய கோப்புகளை மீட்க முடியாது."
+
+msgid ""
+"These backups could not be read or deleted. They can have the content of the "
+"protected area without encryption:"
+msgstr "இந்தக் காப்புப் பிரதிகளைப் படிக்கவோ நீக்கவோ முடியவில்லை. பாதுகாக்கப்பட்ட பகுதியின் உள்ளடக்கம் குறியாக்கம் இல்லாமல் அவற்றில் இருக்கலாம்:"
 
 msgid "The Document was Reloaded After External Update to CT* File."
 msgstr "CT* கோப்பிற்கு வெளிப்புறப் புதுப்பித்தலுக்குப் பிறகு ஆவணம் மீண்டும் ஏற்றப்பட்டது."
@@ -3168,12 +3252,33 @@ msgstr ""
 msgid "Failed to encrypt the file"
 msgstr "கோப்பை மறைகுறியாக்கம் செய்வதில் தோல்வி"
 
+#, c-format
+msgid ""
+"The timeline file of this document is damaged. It is now in %s, and the "
+"timeline goes on in a new file."
+msgstr "இந்த ஆவணத்தின் காலவரிசைக் கோப்பு சேதமடைந்துள்ளது. அது இப்போது %s இல் உள்ளது, காலவரிசை புதிய கோப்பில் தொடர்கிறது."
+
+#, c-format
+msgid ""
+"The timeline file %s could not be read or written. The document itself is "
+"not affected. CherryTree tries it again at each save, and until then the new "
+"entries of the timeline are not in the file."
+msgstr "காலவரிசைக் கோப்பு %s ஐப் படிக்கவோ எழுதவோ முடியவில்லை. ஆவணம் பாதிக்கப்படவில்லை. ஒவ்வொரு முறை சேமிக்கும்போதும் CherryTree மீண்டும் முயற்சிக்கிறது, அதுவரை காலவரிசையின் புதிய பதிவுகள் கோப்பில் இல்லை."
+
 msgid "A Restore From Backup Was Necessary For:"
 msgstr "இதற்கு காப்புப்பிரதியிலிருந்து மீட்டமைத்தல் அவசியமாக இருந்தது:"
 
 #, c-format
+msgid "The file %s could not be read or written: %s"
+msgstr "%s கோப்பைப் படிக்கவோ எழுதவோ முடியவில்லை: %s"
+
+#, c-format
 msgid "The database file %s is corrupt, see log for more details."
 msgstr "தரவுத்தளக் கோப்பு %s சிதைந்துள்ளது; கூடுதல் விவரங்களுக்குப் பதிவை பார்க்கவும்."
+
+#, c-format
+msgid "The file %s is in use by another program. Please try again."
+msgstr "%s கோப்பை வேறொரு நிரல் பயன்படுத்துகிறது. மீண்டும் முயற்சிக்கவும்."
 
 #, c-format
 msgid ""
@@ -3230,6 +3335,46 @@ msgstr ""
 #, c-format
 msgid "AI agent deletions allowed until %s"
 msgstr "AI முகவர்கள் %s வரை நீக்கலாம்"
+
+msgid ""
+"When you logged out or shut down the computer, this document had never been saved. CherryTree saved it in a file, which is open now:\n"
+"\n"
+"%s\n"
+"\n"
+"Use \"Save As\" to give it a name and a place."
+msgstr ""
+"நீங்கள் வெளியேறியபோது அல்லது கணினியை அணைத்தபோது, இந்த ஆவணம் ஒருபோதும் சேமிக்கப்பட்டிருக்கவில்லை. CherryTree அதை ஒரு கோப்பில் சேமித்தது, அது இப்போது திறந்துள்ளது:\n"
+"\n"
+"%s\n"
+"\n"
+"அதற்குப் பெயரும் இடமும் கொடுக்க \"வேறு பெயரில்சேமி\" என்பதைப் பயன்படுத்தவும்."
+
+#, c-format
+msgid ""
+"When you logged out or shut down the computer, your last changes were not "
+"saved in the document. CherryTree saved them in a copy, which is open now:\n"
+"\n"
+"%s\n"
+"\n"
+"The original file does not have these changes:\n"
+"\n"
+"%s\n"
+"\n"
+"Use \"Save As\" to give the copy a name and a place."
+msgstr "நீங்கள் வெளியேறியபோது அல்லது கணினியை அணைத்தபோது, உங்கள் கடைசி மாற்றங்கள் ஆவணத்தில் சேமிக்கப்படவில்லை. CherryTree அவற்றை ஒரு நகலில் சேமித்தது, அது இப்போது திறந்துள்ளது:\n\n%s\n\nஅசல் கோப்பில் இந்த மாற்றங்கள் இல்லை:\n\n%s\n\nநகலுக்குப் பெயரும் இடமும் கொடுக்க \"வேறு பெயரில்சேமி\" என்பதைப் பயன்படுத்தவும்."
+
+msgid ""
+"CherryTree saved changes in these files when you logged out or shut down the computer. They are not open now:\n"
+"\n"
+"%s\n"
+"\n"
+"Open them to see the changes. This message names them only once."
+msgstr ""
+"நீங்கள் வெளியேறியபோது அல்லது கணினியை அணைத்தபோது, CherryTree இந்தக் கோப்புகளில் மாற்றங்களைச் சேமித்தது. அவை இப்போது திறந்திருக்கவில்லை:\n"
+"\n"
+"%s\n"
+"\n"
+"மாற்றங்களைப் பார்க்க அவற்றைத் திறக்கவும். இந்தச் செய்தி அவற்றை ஒரு முறை மட்டுமே குறிப்பிடும்."
 
 msgid "Password _Protection"
 msgstr "கடவுச்சொல் பாதுகாப்பு"
@@ -3392,6 +3537,11 @@ msgstr "இந்த முனையும் அதன் எல்லா த�
 msgid "If you lose this password the content cannot be recovered."
 msgstr "இந்தக் கடவுச்சொல்லை இழந்தால் உள்ளடக்கத்தை மீட்க முடியாது."
 
+msgid ""
+"The backups of the document still have this content without encryption. "
+"After the next save, CherryTree asks whether to delete them."
+msgstr "ஆவணத்தின் காப்புப் பிரதிகளில் இந்த உள்ளடக்கம் இன்னும் குறியாக்கம் இல்லாமல் உள்ளது. அடுத்த சேமிப்புக்குப் பிறகு அவற்றை நீக்கவா என்று CherryTree கேட்கும்."
+
 msgid "Menu Bar"
 msgstr "பட்டியல் பட்டை"
 
@@ -3488,11 +3638,23 @@ msgstr "அவற்றின் உள்ளடக்கம் ஏற்று�
 msgid "Continue anyway?"
 msgstr "இருந்தாலும் தொடரவா?"
 
+msgid "These Password Protected Areas are Unlocked. Their content will be in the export:"
+msgstr "கடவுச்சொல்லால் பாதுகாக்கப்பட்ட இந்தப் பகுதிகள் திறக்கப்பட்டுள்ளன. அவற்றின் உள்ளடக்கம் ஏற்றுமதியில் சேரும்:"
+
+msgid "The exported files will not be encrypted."
+msgstr "ஏற்றுமதி செய்யப்படும் கோப்புகள் குறியாக்கப்படாது."
+
 msgid "A password protected area cannot contain another one."
 msgstr "கடவுச்சொல்லால் பாதுகாக்கப்பட்ட பகுதிக்குள் இன்னொன்று இருக்க முடியாது."
 
 msgid "Move out of the Password Protected Area?"
 msgstr "கடவுச்சொல்லால் பாதுகாக்கப்பட்ட பகுதியிலிருந்து வெளியே நகர்த்தவா?"
+
+msgid "Copy out of the Password Protected Area?"
+msgstr "கடவுச்சொல்லால் பாதுகாக்கப்பட்ட பகுதியிலிருந்து வெளியே நகலெடுக்கவா?"
+
+msgid "The copy will not be encrypted."
+msgstr "நகல் குறியாக்கப்படாது."
 
 msgid "This node and its subnodes will no longer be encrypted."
 msgstr "இந்த முனையும் அதன் துணை முனைகளும் இனி குறியாக்கப்பட்டிருக்காது."
@@ -3890,6 +4052,15 @@ msgstr "தவறான கடவுச்சொல்"
 
 msgid "Failed to restore the content of the area."
 msgstr "பகுதியின் உள்ளடக்கத்தை மீட்டெடுக்க முடியவில்லை."
+
+msgid ""
+"This file can still have old text of your protected nodes, without "
+"encryption. You can delete the file when you do not need its history."
+msgstr "இந்தக் கோப்பில் உங்கள் பாதுகாக்கப்பட்ட முனைகளின் பழைய உரை குறியாக்கம் இல்லாமல் இன்னும் இருக்கலாம். அதன் வரலாறு தேவையில்லை என்றால் கோப்பை நீக்கலாம்."
+
+#, c-format
+msgid "Another program has changed the file %s."
+msgstr "வேறொரு நிரல் %s கோப்பை மாற்றியுள்ளது."
 
 msgid "Created:"
 msgstr "உருவாக்கப்பட்டது:"

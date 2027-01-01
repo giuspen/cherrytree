@@ -167,6 +167,18 @@ msgstr "Zrušit"
 msgid "OK"
 msgstr "OK"
 
+msgid "Files and folders that could not be read:"
+msgstr "Soubory a složky, které se nepodařilo přečíst:"
+
+msgid "Pictures that could not be read:"
+msgstr "Obrázky, které se nepodařilo přečíst:"
+
+msgid "Not everything could be imported."
+msgstr "Nepodařilo se importovat vše."
+
+msgid "There is nothing of this kind in it."
+msgstr "Neobsahuje nic tohoto druhu."
+
 msgid "Rename"
 msgstr "Přejmenovat"
 
@@ -176,6 +188,30 @@ msgstr "Obrázek PNG"
 #, c-format
 msgid "Write to %s Failed"
 msgstr "Nepodařilo se zapsat %s"
+
+#, c-format
+msgid ""
+"The attached file '%s' was changed in another program, but it is not in the "
+"document any more."
+msgstr "Přiložený soubor '%s' byl změněn v jiném programu, ale v dokumentu už není."
+
+#, c-format
+msgid ""
+"The changed file is %s. Copy it to another folder if you need it: CherryTree "
+"deletes it when it closes."
+msgstr "Změněný soubor je %s. Pokud ho potřebujete, zkopírujte ho do jiné složky: CherryTree ho při zavření smaže."
+
+#, c-format
+msgid ""
+"An attached file was changed in another program, but its password protected "
+"area '%s' is locked."
+msgstr "Přiložený soubor byl změněn v jiném programu, ale jeho oblast '%s' chráněná heslem je zamčená."
+
+msgid "The change will be lost."
+msgstr "Změna bude ztracena."
+
+msgid "Unlock the area, and the change goes into its page."
+msgstr "Odemkněte oblast a změna se zapíše do její stránky."
 
 #, c-format
 msgid "The Folder Link '%s' is Not Valid."
@@ -264,6 +300,13 @@ msgstr "Soubor '%s' se nepodařilo importovat."
 msgid "The file as it was before is now in %s"
 msgstr "Soubor v předchozí podobě je nyní v %s"
 
+#, c-format
+msgid "The document was damaged. Nodes that had no place in the tree: %s. They are now in the node \"%s\" at its end, and stay there when you save."
+msgstr "Dokument byl poškozen. Uzly, které neměly místo ve stromu: %s. Nyní jsou v uzlu \"%s\" na jeho konci a po uložení tam zůstanou."
+
+msgid "Recovered Nodes"
+msgstr "Obnovené uzly"
+
 msgid "The document was saved, but the file could not be made smaller."
 msgstr "Dokument byl uložen, ale soubor se nepodařilo zmenšit."
 
@@ -295,6 +338,11 @@ msgstr "Opravdu chcete <b>smazat uzel '%s'?</b>"
 
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "Uzel má <b>podřízené uzly, které budou rovněž smazány!</b>"
+
+msgid ""
+"These Password Protected Areas are Locked. The nodes that are hidden in them "
+"will be Deleted too:"
+msgstr "Tyto oblasti chráněné heslem jsou zamčené. Uzly, které jsou v nich skryté, budou také smazány:"
 
 msgid "Select the New Parent"
 msgstr "Vybrat nový nadřízený uzel"
@@ -382,6 +430,14 @@ msgstr "Kopírovat kód"
 
 msgid "Change CodeBox Properties"
 msgstr "Změnit vlastnosti pole s kódem"
+
+msgid ""
+"This step cannot be undone or redone, because the text of the page is "
+"different now. The page stays as it is."
+msgstr "Tento krok nelze vrátit zpět ani provést znovu, protože text stránky je teď jiný. Stránka zůstává, jak je."
+
+msgid "This step cannot be undone or redone. Nothing was changed."
+msgstr "Tento krok nelze vrátit zpět ani provést znovu. Nic se nezměnilo."
 
 msgid "Arabic"
 msgstr "Překlad do arabštiny"
@@ -1173,6 +1229,34 @@ msgstr "Ukončil jste vnější programy?"
 #, c-format
 msgid "Cannot Save: \"%s\" is Read-Only"
 msgstr "Nelze uložit: \"%s\" je pouze pro čtení"
+
+msgid "The document is saved, and its protected area was checked."
+msgstr "Dokument je uložen a jeho chráněná oblast byla zkontrolována."
+
+msgid "However, the backups of the document still have the content of the area without encryption. Anyone who can open the files can read the text that you have just protected, without the password."
+msgstr "Avšak tyto zálohy dokumentu stále mají obsah oblasti bez šifrování. Kdo může tyto soubory otevřít, může číst text, který jste právě ochránili, bez hesla."
+
+#, c-format
+msgid "Number of Backup Files: %s"
+msgstr "Počet záložních souborů: %s"
+
+#, c-format
+msgid "Folder: %s"
+msgstr "Složka: %s"
+
+msgid "The backups also have older versions of the other nodes."
+msgstr "Jsou v nich také starší verze ostatních uzlů."
+
+msgid "Delete the Backups without Encryption?"
+msgstr "Smazat zálohy bez šifrování?"
+
+msgid "Deleted files cannot be brought back."
+msgstr "Smazané soubory nelze vrátit."
+
+msgid ""
+"These backups could not be read or deleted. They can have the content of the "
+"protected area without encryption:"
+msgstr "Tyto zálohy se nepodařilo přečíst nebo smazat. Mohou mít obsah chráněné oblasti bez šifrování:"
 
 msgid "The Document was Reloaded After External Update to CT* File."
 msgstr "Dokument byl nahrán znovu po vnější aktualizaci na soubor CT*."
@@ -3171,13 +3255,34 @@ msgstr ""
 msgid "Failed to encrypt the file"
 msgstr "Nepodařilo se zašifrovat soubor"
 
+#, c-format
+msgid ""
+"The timeline file of this document is damaged. It is now in %s, and the "
+"timeline goes on in a new file."
+msgstr "Soubor časové osy tohoto dokumentu je poškozený. Nyní je v %s a časová osa pokračuje v novém souboru."
+
+#, c-format
+msgid ""
+"The timeline file %s could not be read or written. The document itself is "
+"not affected. CherryTree tries it again at each save, and until then the new "
+"entries of the timeline are not in the file."
+msgstr "Soubor časové osy %s se nepodařilo přečíst nebo zapsat. Samotného dokumentu se to netýká. CherryTree to zkouší znovu při každém uložení a do té doby nejsou nové záznamy časové osy v souboru."
+
 msgid "A Restore From Backup Was Necessary For:"
 msgstr "Obnovení ze zálohy bylo nutné pro:"
+
+#, c-format
+msgid "The file %s could not be read or written: %s"
+msgstr "Soubor %s se nepodařilo přečíst nebo zapsat: %s"
 
 #, c-format
 msgid "The database file %s is corrupt, see log for more details."
 msgstr ""
 "Soubor s databází %s je poškozen. Na podrobnosti se podívejte v záznamu."
+
+#, c-format
+msgid "The file %s is in use by another program. Please try again."
+msgstr "Soubor %s používá jiný program. Zkuste to prosím znovu."
 
 #, c-format
 msgid ""
@@ -3231,6 +3336,46 @@ msgstr ""
 #, c-format
 msgid "AI agent deletions allowed until %s"
 msgstr "Mazání agenty AI povoleno do %s"
+
+msgid ""
+"When you logged out or shut down the computer, this document had never been saved. CherryTree saved it in a file, which is open now:\n"
+"\n"
+"%s\n"
+"\n"
+"Use \"Save As\" to give it a name and a place."
+msgstr ""
+"Když jste se odhlásili nebo vypnuli počítač, tento dokument ještě nebyl nikdy uložen. CherryTree jej uložil do souboru, který je nyní otevřený:\n"
+"\n"
+"%s\n"
+"\n"
+"Pomocí \"Uložit jako\" mu dejte název a místo."
+
+#, c-format
+msgid ""
+"When you logged out or shut down the computer, your last changes were not "
+"saved in the document. CherryTree saved them in a copy, which is open now:\n"
+"\n"
+"%s\n"
+"\n"
+"The original file does not have these changes:\n"
+"\n"
+"%s\n"
+"\n"
+"Use \"Save As\" to give the copy a name and a place."
+msgstr "Když jste se odhlásili nebo vypnuli počítač, vaše poslední změny nebyly v dokumentu uloženy. CherryTree je uložil do kopie, která je nyní otevřená:\n\n%s\n\nPůvodní soubor tyto změny neobsahuje:\n\n%s\n\nPomocí \"Uložit jako\" dejte kopii název a místo."
+
+msgid ""
+"CherryTree saved changes in these files when you logged out or shut down the computer. They are not open now:\n"
+"\n"
+"%s\n"
+"\n"
+"Open them to see the changes. This message names them only once."
+msgstr ""
+"CherryTree uložil změny do těchto souborů, když jste se odhlásili nebo vypnuli počítač. Nyní nejsou otevřené:\n"
+"\n"
+"%s\n"
+"\n"
+"Otevřete je, abyste změny viděli. Tato zpráva je uvádí jen jednou."
 
 msgid "Password _Protection"
 msgstr "_Ochrana heslem"
@@ -3394,6 +3539,11 @@ msgstr ""
 msgid "If you lose this password the content cannot be recovered."
 msgstr "Pokud toto heslo ztratíte, obsah nepůjde obnovit."
 
+msgid ""
+"The backups of the document still have this content without encryption. "
+"After the next save, CherryTree asks whether to delete them."
+msgstr "Zálohy dokumentu stále obsahují tento obsah bez šifrování. Po příštím uložení se CherryTree zeptá, zda je smazat."
+
 msgid "Menu Bar"
 msgstr "Panel nabídek"
 
@@ -3491,11 +3641,23 @@ msgstr "Jejich obsah nebude ve výstupu:"
 msgid "Continue anyway?"
 msgstr "Přesto pokračovat?"
 
+msgid "These Password Protected Areas are Unlocked. Their content will be in the export:"
+msgstr "Tyto oblasti chráněné heslem jsou odemčené. Jejich obsah bude ve výstupu:"
+
+msgid "The exported files will not be encrypted."
+msgstr "Exportované soubory nebudou šifrované."
+
 msgid "A password protected area cannot contain another one."
 msgstr "Oblast chráněná heslem nemůže obsahovat jinou."
 
 msgid "Move out of the Password Protected Area?"
 msgstr "Přesunout mimo oblast chráněnou heslem?"
+
+msgid "Copy out of the Password Protected Area?"
+msgstr "Kopírovat mimo oblast chráněnou heslem?"
+
+msgid "The copy will not be encrypted."
+msgstr "Kopie nebude šifrovaná."
 
 msgid "This node and its subnodes will no longer be encrypted."
 msgstr "Tento uzel a jeho podřízené uzly už nebudou šifrované."
@@ -3892,6 +4054,15 @@ msgstr "Špatné heslo"
 
 msgid "Failed to restore the content of the area."
 msgstr "Obsah oblasti se nepodařilo obnovit."
+
+msgid ""
+"This file can still have old text of your protected nodes, without "
+"encryption. You can delete the file when you do not need its history."
+msgstr "Tento soubor může stále obsahovat starý text vašich chráněných uzlů bez šifrování. Pokud jeho historii nepotřebujete, můžete soubor smazat."
+
+#, c-format
+msgid "Another program has changed the file %s."
+msgstr "Jiný program změnil soubor %s."
 
 msgid "Created:"
 msgstr "Vytvořeno:"

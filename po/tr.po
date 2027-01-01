@@ -166,6 +166,18 @@ msgstr "Vazgeç"
 msgid "OK"
 msgstr "Tamam"
 
+msgid "Files and folders that could not be read:"
+msgstr "Okunamayan dosyalar ve klasörler:"
+
+msgid "Pictures that could not be read:"
+msgstr "Okunamayan resimler:"
+
+msgid "Not everything could be imported."
+msgstr "Her şey içe aktarılamadı."
+
+msgid "There is nothing of this kind in it."
+msgstr "İçinde bu türden bir şey yok."
+
 msgid "Rename"
 msgstr "Yeniden Adlandır"
 
@@ -175,6 +187,30 @@ msgstr "PNG Resmi"
 #, c-format
 msgid "Write to %s Failed"
 msgstr "%s Kısmına Yazma Hatası"
+
+#, c-format
+msgid ""
+"The attached file '%s' was changed in another program, but it is not in the "
+"document any more."
+msgstr "Ekli '%s' dosyası başka bir programda değiştirildi, ancak artık belgede değil."
+
+#, c-format
+msgid ""
+"The changed file is %s. Copy it to another folder if you need it: CherryTree "
+"deletes it when it closes."
+msgstr "Değiştirilen dosya: %s. İhtiyacınız varsa başka bir klasöre kopyalayın: CherryTree kapanırken onu siler."
+
+#, c-format
+msgid ""
+"An attached file was changed in another program, but its password protected "
+"area '%s' is locked."
+msgstr "Ekli bir dosya başka bir programda değiştirildi, ancak parola korumalı alanı '%s' kilitli."
+
+msgid "The change will be lost."
+msgstr "Değişiklik kaybolacak."
+
+msgid "Unlock the area, and the change goes into its page."
+msgstr "Alanın kilidini açın, değişiklik sayfasına eklenir."
 
 #, c-format
 msgid "The Folder Link '%s' is Not Valid."
@@ -263,6 +299,13 @@ msgstr "'%s' dosyası içe aktarılamadı."
 msgid "The file as it was before is now in %s"
 msgstr "Dosyanın önceki hali şimdi burada: %s"
 
+#, c-format
+msgid "The document was damaged. Nodes that had no place in the tree: %s. They are now in the node \"%s\" at its end, and stay there when you save."
+msgstr "Belge hasarlıydı. Ağaçta yeri olmayan notlar: %s. Artık ağacın sonundaki \"%s\" notunun içindeler ve kaydettiğinizde orada kalırlar."
+
+msgid "Recovered Nodes"
+msgstr "Kurtarılan Notlar"
+
 msgid "The document was saved, but the file could not be made smaller."
 msgstr "Belge kaydedildi, ancak dosya küçültülemedi."
 
@@ -294,6 +337,11 @@ msgstr "'%s' notunu <b>silmek istediğinizden emin misiniz?</b>"
 
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "Bu not, alt not(lar) içeriyor.<b>Tüm alt notlar da silinecek!</b>"
+
+msgid ""
+"These Password Protected Areas are Locked. The nodes that are hidden in them "
+"will be Deleted too:"
+msgstr "Parola korumalı bu alanlar kilitli. İçlerinde gizli olan düğümler de silinecek:"
 
 msgid "Select the New Parent"
 msgstr "Yeni Üst Notu Seçin"
@@ -381,6 +429,14 @@ msgstr "Kodu Kopyala"
 
 msgid "Change CodeBox Properties"
 msgstr "Kod Kutusu Özelliklerini Değiştir"
+
+msgid ""
+"This step cannot be undone or redone, because the text of the page is "
+"different now. The page stays as it is."
+msgstr "Sayfanın metni artık farklı olduğu için bu adım geri alınamaz veya yinelenemez. Sayfa olduğu gibi kalır."
+
+msgid "This step cannot be undone or redone. Nothing was changed."
+msgstr "Bu adım geri alınamaz veya yinelenemez. Hiçbir şey değiştirilmedi."
 
 msgid "Arabic"
 msgstr "Arapça"
@@ -1170,6 +1226,34 @@ msgstr "Dış Uygulamalardan Çıkmak İstediğinizden Emin misiniz?"
 #, c-format
 msgid "Cannot Save: \"%s\" is Read-Only"
 msgstr "Kaydedilemiyor: \"%s\" salt okunur"
+
+msgid "The document is saved, and its protected area was checked."
+msgstr "Belge kaydedildi ve korumalı alanı denetlendi."
+
+msgid "However, the backups of the document still have the content of the area without encryption. Anyone who can open the files can read the text that you have just protected, without the password."
+msgstr "Ancak belgenin şu yedeklerinde alanın içeriği hâlâ şifresiz duruyor. Bu dosyaları açabilen herkes, az önce koruduğunuz metni parola olmadan okuyabilir."
+
+#, c-format
+msgid "Number of Backup Files: %s"
+msgstr "Yedek dosya sayısı: %s"
+
+#, c-format
+msgid "Folder: %s"
+msgstr "Klasör: %s"
+
+msgid "The backups also have older versions of the other nodes."
+msgstr "Bunlarda diğer notların eski sürümleri de var."
+
+msgid "Delete the Backups without Encryption?"
+msgstr "Şifresiz yedekler silinsin mi?"
+
+msgid "Deleted files cannot be brought back."
+msgstr "Silinen dosyalar geri getirilemez."
+
+msgid ""
+"These backups could not be read or deleted. They can have the content of the "
+"protected area without encryption:"
+msgstr "Bu yedekler okunamadı veya silinemedi. Korumalı alanın içeriğini şifresiz olarak barındırıyor olabilirler:"
 
 msgid "The Document was Reloaded After External Update to CT* File."
 msgstr "Belge CT* Dosyasını Güncelledikten Sonra Tekrar Yüklendi."
@@ -3159,12 +3243,33 @@ msgstr ""
 msgid "Failed to encrypt the file"
 msgstr "Dosya şifrelenemedi"
 
+#, c-format
+msgid ""
+"The timeline file of this document is damaged. It is now in %s, and the "
+"timeline goes on in a new file."
+msgstr "Bu belgenin zaman çizelgesi dosyası hasarlı. Dosya artık %s konumunda ve zaman çizelgesi yeni bir dosyada devam ediyor."
+
+#, c-format
+msgid ""
+"The timeline file %s could not be read or written. The document itself is "
+"not affected. CherryTree tries it again at each save, and until then the new "
+"entries of the timeline are not in the file."
+msgstr "Zaman çizelgesi dosyası %s okunamadı veya yazılamadı. Belgenin kendisi etkilenmedi. CherryTree her kaydetmede yeniden dener ve o zamana kadar zaman çizelgesinin yeni girdileri dosyada bulunmaz."
+
 msgid "A Restore From Backup Was Necessary For:"
 msgstr "Yedeklemeden Geri Yükleme Şunun İçin Gerekliydi:"
 
 #, c-format
+msgid "The file %s could not be read or written: %s"
+msgstr "%s dosyası okunamadı veya yazılamadı: %s"
+
+#, c-format
 msgid "The database file %s is corrupt, see log for more details."
 msgstr "%s veri tabanı dosyası bozuk, daha fazla ayrıntı için detaylara bakın."
+
+#, c-format
+msgid "The file %s is in use by another program. Please try again."
+msgstr "%s dosyası başka bir program tarafından kullanılıyor. Lütfen tekrar deneyin."
 
 #, c-format
 msgid ""
@@ -3218,6 +3323,46 @@ msgstr "Bu biçim parola korumalı alanları saklayamaz. Önce kilitlerini açı
 #, c-format
 msgid "AI agent deletions allowed until %s"
 msgstr "Yapay zekâ aracılarının silmesine şu saate kadar izin var: %s"
+
+msgid ""
+"When you logged out or shut down the computer, this document had never been saved. CherryTree saved it in a file, which is open now:\n"
+"\n"
+"%s\n"
+"\n"
+"Use \"Save As\" to give it a name and a place."
+msgstr ""
+"Oturumu kapattığınızda veya bilgisayarı kapattığınızda bu belge hiç kaydedilmemişti. CherryTree onu şu anda açık olan bir dosyaya kaydetti:\n"
+"\n"
+"%s\n"
+"\n"
+"Ona bir ad ve yer vermek için \"Farklı Kaydet\" komutunu kullanın."
+
+#, c-format
+msgid ""
+"When you logged out or shut down the computer, your last changes were not "
+"saved in the document. CherryTree saved them in a copy, which is open now:\n"
+"\n"
+"%s\n"
+"\n"
+"The original file does not have these changes:\n"
+"\n"
+"%s\n"
+"\n"
+"Use \"Save As\" to give the copy a name and a place."
+msgstr "Oturumu kapattığınızda veya bilgisayarı kapattığınızda son değişiklikleriniz belgeye kaydedilmemişti. CherryTree bunları şu anda açık olan bir kopyaya kaydetti:\n\n%s\n\nÖzgün dosyada bu değişiklikler yok:\n\n%s\n\nKopyaya bir ad ve yer vermek için \"Farklı Kaydet\" komutunu kullanın."
+
+msgid ""
+"CherryTree saved changes in these files when you logged out or shut down the computer. They are not open now:\n"
+"\n"
+"%s\n"
+"\n"
+"Open them to see the changes. This message names them only once."
+msgstr ""
+"Oturumu kapattığınızda veya bilgisayarı kapattığınızda CherryTree değişiklikleri bu dosyalara kaydetti. Şu anda açık değiller:\n"
+"\n"
+"%s\n"
+"\n"
+"Değişiklikleri görmek için onları açın. Bu ileti onları yalnızca bir kez belirtir."
 
 msgid "Password _Protection"
 msgstr "_Parola Koruması"
@@ -3381,6 +3526,11 @@ msgstr "Bu not ve tüm alt notları belgede şifrelenecek."
 msgid "If you lose this password the content cannot be recovered."
 msgstr "Bu parolayı kaybederseniz içerik kurtarılamaz."
 
+msgid ""
+"The backups of the document still have this content without encryption. "
+"After the next save, CherryTree asks whether to delete them."
+msgstr "Belgenin yedeklerinde bu içerik hâlâ şifresiz duruyor. Bir sonraki kaydetmeden sonra CherryTree bunların silinip silinmeyeceğini sorar."
+
 msgid "Menu Bar"
 msgstr "Menü çubuğu"
 
@@ -3477,11 +3627,23 @@ msgstr "Bunların içeriği dışa aktarmaya alınmayacak:"
 msgid "Continue anyway?"
 msgstr "Yine de devam edilsin mi?"
 
+msgid "These Password Protected Areas are Unlocked. Their content will be in the export:"
+msgstr "Parola korumalı bu alanların kilidi açık. Bunların içeriği dışa aktarmaya alınacak:"
+
+msgid "The exported files will not be encrypted."
+msgstr "Dışa aktarılan dosyalar şifrelenmeyecek."
+
 msgid "A password protected area cannot contain another one."
 msgstr "Parola korumalı bir alan başka bir tanesini içeremez."
 
 msgid "Move out of the Password Protected Area?"
 msgstr "Parola korumalı alanın dışına taşınsın mı?"
+
+msgid "Copy out of the Password Protected Area?"
+msgstr "Parola korumalı alanın dışına kopyalansın mı?"
+
+msgid "The copy will not be encrypted."
+msgstr "Kopya şifrelenmeyecek."
 
 msgid "This node and its subnodes will no longer be encrypted."
 msgstr "Bu not ve alt notları artık şifrelenmeyecek."
@@ -3880,6 +4042,15 @@ msgstr "Yanlış Parola"
 
 msgid "Failed to restore the content of the area."
 msgstr "Alanın içeriği geri yüklenemedi."
+
+msgid ""
+"This file can still have old text of your protected nodes, without "
+"encryption. You can delete the file when you do not need its history."
+msgstr "Bu dosyada korumalı notlarınızın eski metni hâlâ şifrelenmemiş olarak bulunabilir. Geçmişine ihtiyacınız yoksa dosyayı silebilirsiniz."
+
+#, c-format
+msgid "Another program has changed the file %s."
+msgstr "Başka bir program %s dosyasını değiştirdi."
 
 msgid "Created:"
 msgstr "Oluşturulma:"

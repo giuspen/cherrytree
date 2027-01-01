@@ -158,6 +158,18 @@ msgstr "取消"
 msgid "OK"
 msgstr "確定"
 
+msgid "Files and folders that could not be read:"
+msgstr "無法讀取的檔案和資料夾："
+
+msgid "Pictures that could not be read:"
+msgstr "無法讀取的圖片："
+
+msgid "Not everything could be imported."
+msgstr "未能匯入全部內容。"
+
+msgid "There is nothing of this kind in it."
+msgstr "其中沒有此類內容。"
+
 msgid "Rename"
 msgstr "重命名"
 
@@ -167,6 +179,30 @@ msgstr "PNG 圖片"
 #, c-format
 msgid "Write to %s Failed"
 msgstr "寫入到 %s 失敗"
+
+#, c-format
+msgid ""
+"The attached file '%s' was changed in another program, but it is not in the "
+"document any more."
+msgstr "附加檔案「%s」在其他程式中被變更，但它已不在文件中。"
+
+#, c-format
+msgid ""
+"The changed file is %s. Copy it to another folder if you need it: CherryTree "
+"deletes it when it closes."
+msgstr "變更後的檔案是 %s。如果需要，請將其複製到其他資料夾：CherryTree 關閉時會將其刪除。"
+
+#, c-format
+msgid ""
+"An attached file was changed in another program, but its password protected "
+"area '%s' is locked."
+msgstr "附加檔案在其他程式中被變更，但其受密碼保護的區域「%s」已鎖定。"
+
+msgid "The change will be lost."
+msgstr "變更將會遺失。"
+
+msgid "Unlock the area, and the change goes into its page."
+msgstr "解鎖該區域後，變更會進入其頁面。"
 
 #, c-format
 msgid "The Folder Link '%s' is Not Valid."
@@ -253,6 +289,13 @@ msgstr "無法匯入檔案「%s」。"
 msgid "The file as it was before is now in %s"
 msgstr "檔案先前的版本現在位於 %s"
 
+#, c-format
+msgid "The document was damaged. Nodes that had no place in the tree: %s. They are now in the node \"%s\" at its end, and stay there when you save."
+msgstr "文件已損壞。在樹中沒有位置的節點：%s。它們現在位於樹末尾的節點「%s」中，儲存後仍在那裡。"
+
+msgid "Recovered Nodes"
+msgstr "復原的節點"
+
 msgid "The document was saved, but the file could not be made smaller."
 msgstr "文件已儲存，但無法縮小檔案。"
 
@@ -283,6 +326,11 @@ msgstr "確實要<b>刪除節點「%s」嗎</b>"
 
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "此節點<b>有子節點，它們也將被刪除</b>"
+
+msgid ""
+"These Password Protected Areas are Locked. The nodes that are hidden in them "
+"will be Deleted too:"
+msgstr "這些受密碼保護的區域已鎖定。其中隱藏的節點也會被刪除："
 
 msgid "Select the New Parent"
 msgstr "選擇新的父節點"
@@ -366,6 +414,14 @@ msgstr "複製代碼"
 
 msgid "Change CodeBox Properties"
 msgstr "改變代碼框屬性"
+
+msgid ""
+"This step cannot be undone or redone, because the text of the page is "
+"different now. The page stays as it is."
+msgstr "此步驟無法撤銷或重做，因為頁面的文字現在已經不同。頁面保持原樣。"
+
+msgid "This step cannot be undone or redone. Nothing was changed."
+msgstr "此步驟無法撤銷或重做。未做任何變更。"
 
 msgid "Arabic"
 msgstr "阿拉伯語"
@@ -1149,6 +1205,34 @@ msgstr "要退出外部程式嗎？"
 #, c-format
 msgid "Cannot Save: \"%s\" is Read-Only"
 msgstr "無法儲存：「%s」為唯讀文件"
+
+msgid "The document is saved, and its protected area was checked."
+msgstr "文件已儲存，其受保護的區域已檢查。"
+
+msgid "However, the backups of the document still have the content of the area without encryption. Anyone who can open the files can read the text that you have just protected, without the password."
+msgstr "但是，此文件的以下備份中仍有該區域未加密的內容。任何能開啟這些檔案的人，無需密碼即可讀取您剛剛保護的文字。"
+
+#, c-format
+msgid "Number of Backup Files: %s"
+msgstr "備份檔案數：%s"
+
+#, c-format
+msgid "Folder: %s"
+msgstr "資料夾：%s"
+
+msgid "The backups also have older versions of the other nodes."
+msgstr "其中也有其他節點的舊版本。"
+
+msgid "Delete the Backups without Encryption?"
+msgstr "要刪除未加密的備份嗎？"
+
+msgid "Deleted files cannot be brought back."
+msgstr "刪除的檔案無法復原。"
+
+msgid ""
+"These backups could not be read or deleted. They can have the content of the "
+"protected area without encryption:"
+msgstr "以下備份無法讀取或刪除，其中可能有受保護區域的未加密內容："
 
 msgid "The Document was Reloaded After External Update to CT* File."
 msgstr "因 CT* 檔案在外部被修改，檔案已重載."
@@ -3136,12 +3220,33 @@ msgstr "儲存文件完整性檢查失敗，試著「檔案」-->「另存為」
 msgid "Failed to encrypt the file"
 msgstr "加密檔案失敗"
 
+#, c-format
+msgid ""
+"The timeline file of this document is damaged. It is now in %s, and the "
+"timeline goes on in a new file."
+msgstr "此文件的時間軸檔案已損壞。它現在位於 %s，時間軸將在新檔案中繼續。"
+
+#, c-format
+msgid ""
+"The timeline file %s could not be read or written. The document itself is "
+"not affected. CherryTree tries it again at each save, and until then the new "
+"entries of the timeline are not in the file."
+msgstr "無法讀取或寫入時間軸檔案 %s。文件本身不受影響。CherryTree 會在每次儲存時重試，在此之前，時間軸的新項目不在檔案中。"
+
 msgid "A Restore From Backup Was Necessary For:"
 msgstr "需要從備份還原:"
 
 #, c-format
+msgid "The file %s could not be read or written: %s"
+msgstr "無法讀取或寫入檔案 %s：%s"
+
+#, c-format
 msgid "The database file %s is corrupt, see log for more details."
 msgstr "資料庫檔案%s已損壞，詳細情況請看日誌."
+
+#, c-format
+msgid "The file %s is in use by another program. Please try again."
+msgstr "檔案 %s 正由另一個程式使用。請再試一次。"
 
 #, c-format
 msgid ""
@@ -3190,6 +3295,46 @@ msgstr "此格式無法儲存受密碼保護的區域。請先將其解除鎖定
 #, c-format
 msgid "AI agent deletions allowed until %s"
 msgstr "允許 AI 代理程式刪除，直到 %s"
+
+msgid ""
+"When you logged out or shut down the computer, this document had never been saved. CherryTree saved it in a file, which is open now:\n"
+"\n"
+"%s\n"
+"\n"
+"Use \"Save As\" to give it a name and a place."
+msgstr ""
+"您登出或關閉電腦時，此文件從未儲存過。CherryTree 已將它儲存到一個檔案，該檔案現已開啟：\n"
+"\n"
+"%s\n"
+"\n"
+"請使用「另存為」為它指定名稱和位置。"
+
+#, c-format
+msgid ""
+"When you logged out or shut down the computer, your last changes were not "
+"saved in the document. CherryTree saved them in a copy, which is open now:\n"
+"\n"
+"%s\n"
+"\n"
+"The original file does not have these changes:\n"
+"\n"
+"%s\n"
+"\n"
+"Use \"Save As\" to give the copy a name and a place."
+msgstr "您登出或關閉電腦時，最後的變更尚未儲存到文件中。CherryTree 已將它們儲存到一個副本，該副本現已開啟：\n\n%s\n\n原始檔案沒有這些變更：\n\n%s\n\n請使用「另存為」為副本指定名稱和位置。"
+
+msgid ""
+"CherryTree saved changes in these files when you logged out or shut down the computer. They are not open now:\n"
+"\n"
+"%s\n"
+"\n"
+"Open them to see the changes. This message names them only once."
+msgstr ""
+"您登出或關閉電腦時，CherryTree 已將變更儲存到以下檔案。它們現在沒有開啟：\n"
+"\n"
+"%s\n"
+"\n"
+"請開啟它們以檢視變更。此訊息只提示一次。"
 
 msgid "Password _Protection"
 msgstr "密碼保護(_P)"
@@ -3352,6 +3497,11 @@ msgstr "此節點及其所有子節點將在文件中加密。"
 msgid "If you lose this password the content cannot be recovered."
 msgstr "如果遺失此密碼，內容將無法復原。"
 
+msgid ""
+"The backups of the document still have this content without encryption. "
+"After the next save, CherryTree asks whether to delete them."
+msgstr "文件的備份中仍有未加密的此內容。下次儲存後，CherryTree 會詢問是否刪除這些備份。"
+
 msgid "Menu Bar"
 msgstr "選單列"
 
@@ -3443,11 +3593,23 @@ msgstr "它們的內容不會被匯出："
 msgid "Continue anyway?"
 msgstr "仍要繼續嗎？"
 
+msgid "These Password Protected Areas are Unlocked. Their content will be in the export:"
+msgstr "這些受密碼保護的區域已解鎖。它們的內容會被匯出："
+
+msgid "The exported files will not be encrypted."
+msgstr "匯出的檔案不會加密。"
+
 msgid "A password protected area cannot contain another one."
 msgstr "受密碼保護的區域不能包含另一個這樣的區域。"
 
 msgid "Move out of the Password Protected Area?"
 msgstr "要移出受密碼保護的區域嗎？"
+
+msgid "Copy out of the Password Protected Area?"
+msgstr "要複製到受密碼保護的區域之外嗎？"
+
+msgid "The copy will not be encrypted."
+msgstr "副本不會加密。"
 
 msgid "This node and its subnodes will no longer be encrypted."
 msgstr "此節點及其子節點將不再加密。"
@@ -3843,6 +4005,15 @@ msgstr "密碼錯誤"
 
 msgid "Failed to restore the content of the area."
 msgstr "無法還原該區域的內容。"
+
+msgid ""
+"This file can still have old text of your protected nodes, without "
+"encryption. You can delete the file when you do not need its history."
+msgstr "此檔案中可能仍有受保護節點的舊文字，且未加密。如果不需要其歷史記錄，可以刪除此檔案。"
+
+#, c-format
+msgid "Another program has changed the file %s."
+msgstr "另一個程式變更了檔案 %s。"
 
 msgid "Created:"
 msgstr "建立時間："

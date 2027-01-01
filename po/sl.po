@@ -165,6 +165,18 @@ msgstr "Prekliči"
 msgid "OK"
 msgstr "V redu"
 
+msgid "Files and folders that could not be read:"
+msgstr "Datoteke in mape, ki jih ni bilo mogoče prebrati:"
+
+msgid "Pictures that could not be read:"
+msgstr "Slike, ki jih ni bilo mogoče prebrati:"
+
+msgid "Not everything could be imported."
+msgstr "Vsega ni bilo mogoče uvoziti."
+
+msgid "There is nothing of this kind in it."
+msgstr "V njej ni ničesar te vrste."
+
 msgid "Rename"
 msgstr "Preimenuj"
 
@@ -174,6 +186,30 @@ msgstr "PNG slika"
 #, c-format
 msgid "Write to %s Failed"
 msgstr "Pisanje v %s neuspešno"
+
+#, c-format
+msgid ""
+"The attached file '%s' was changed in another program, but it is not in the "
+"document any more."
+msgstr "Priložena datoteka '%s' je bila spremenjena v drugem programu, vendar je ni več v dokumentu."
+
+#, c-format
+msgid ""
+"The changed file is %s. Copy it to another folder if you need it: CherryTree "
+"deletes it when it closes."
+msgstr "Spremenjena datoteka je %s. Če jo potrebujete, jo kopirajte v drugo mapo: CherryTree jo ob zapiranju izbriše."
+
+#, c-format
+msgid ""
+"An attached file was changed in another program, but its password protected "
+"area '%s' is locked."
+msgstr "Priložena datoteka je bila spremenjena v drugem programu, vendar je njeno območje '%s', zaščiteno z geslom, zaklenjeno."
+
+msgid "The change will be lost."
+msgstr "Sprememba bo izgubljena."
+
+msgid "Unlock the area, and the change goes into its page."
+msgstr "Odklenite območje in sprememba bo prešla na njegovo stran."
 
 #, c-format
 msgid "The Folder Link '%s' is Not Valid."
@@ -262,6 +298,13 @@ msgstr "Datoteke '%s' ni bilo mogoče uvoziti."
 msgid "The file as it was before is now in %s"
 msgstr "Datoteka, kakršna je bila prej, je zdaj v %s"
 
+#, c-format
+msgid "The document was damaged. Nodes that had no place in the tree: %s. They are now in the node \"%s\" at its end, and stay there when you save."
+msgstr "Dokument je bil poškodovan. Vozlišča, ki niso imela mesta v drevesu: %s. Zdaj so v vozlišču \"%s\" na koncu drevesa in tam ostanejo, ko shranite."
+
+msgid "Recovered Nodes"
+msgstr "Obnovljena vozlišča"
+
 msgid "The document was saved, but the file could not be made smaller."
 msgstr "Dokument je shranjen, vendar datoteke ni bilo mogoče zmanjšati."
 
@@ -293,6 +336,11 @@ msgstr "Ali ste prepričani, da <b>želite izbrisati vozlišče '%s'?</b>"
 
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "Vozlišče <b>ima podrejene, ki bodo prav tako izbrisani!</b>"
+
+msgid ""
+"These Password Protected Areas are Locked. The nodes that are hidden in them "
+"will be Deleted too:"
+msgstr "Ta območja, zaščitena z geslom, so zaklenjena. Vozlišča, ki so v njih skrita, bodo prav tako izbrisana:"
 
 msgid "Select the New Parent"
 msgstr "Izberite novega nadrejenega"
@@ -380,6 +428,14 @@ msgstr "Kopiraj kodo"
 
 msgid "Change CodeBox Properties"
 msgstr "Spremeni lastnosti kodnega polja"
+
+msgid ""
+"This step cannot be undone or redone, because the text of the page is "
+"different now. The page stays as it is."
+msgstr "Tega koraka ni mogoče razveljaviti ali ponoviti, ker je besedilo strani zdaj drugačno. Stran ostane takšna, kot je."
+
+msgid "This step cannot be undone or redone. Nothing was changed."
+msgstr "Tega koraka ni mogoče razveljaviti ali ponoviti. Nič ni bilo spremenjeno."
 
 msgid "Arabic"
 msgstr "Arabščina"
@@ -1173,6 +1229,34 @@ msgstr "Ali ste zaprli zunanjo aplikacijo?"
 #, c-format
 msgid "Cannot Save: \"%s\" is Read-Only"
 msgstr "Ni mogoče shraniti: »%s« je samo za branje"
+
+msgid "The document is saved, and its protected area was checked."
+msgstr "Dokument je shranjen in njegovo zaščiteno območje je preverjeno."
+
+msgid "However, the backups of the document still have the content of the area without encryption. Anyone who can open the files can read the text that you have just protected, without the password."
+msgstr "Vendar te varnostne kopije dokumenta še vedno vsebujejo vsebino območja brez šifriranja. Kdor lahko odpre te datoteke, lahko brez gesla prebere besedilo, ki ste ga pravkar zaščitili."
+
+#, c-format
+msgid "Number of Backup Files: %s"
+msgstr "Število datotek varnostnih kopij: %s"
+
+#, c-format
+msgid "Folder: %s"
+msgstr "Mapa: %s"
+
+msgid "The backups also have older versions of the other nodes."
+msgstr "V njih so tudi starejše različice drugih vozlišč."
+
+msgid "Delete the Backups without Encryption?"
+msgstr "Izbrisati varnostne kopije brez šifriranja?"
+
+msgid "Deleted files cannot be brought back."
+msgstr "Izbrisanih datotek ni mogoče vrniti."
+
+msgid ""
+"These backups could not be read or deleted. They can have the content of the "
+"protected area without encryption:"
+msgstr "Teh varnostnih kopij ni bilo mogoče prebrati ali izbrisati. Morda vsebujejo vsebino zaščitenega območja brez šifriranja:"
 
 msgid "The Document was Reloaded After External Update to CT* File."
 msgstr "Dokument je bil osvežen po zunanji posodobitvi CT* datoteke."
@@ -3171,13 +3255,34 @@ msgstr ""
 msgid "Failed to encrypt the file"
 msgstr "Datoteko ni bilo mogoče šifrirati"
 
+#, c-format
+msgid ""
+"The timeline file of this document is damaged. It is now in %s, and the "
+"timeline goes on in a new file."
+msgstr "Datoteka časovnice tega dokumenta je poškodovana. Zdaj je v %s, časovnica pa se nadaljuje v novi datoteki."
+
+#, c-format
+msgid ""
+"The timeline file %s could not be read or written. The document itself is "
+"not affected. CherryTree tries it again at each save, and until then the new "
+"entries of the timeline are not in the file."
+msgstr "Datoteke časovnice %s ni bilo mogoče prebrati ali zapisati. Sam dokument ni prizadet. CherryTree poskusi znova ob vsakem shranjevanju, do takrat pa novih vnosov časovnice ni v datoteki."
+
 msgid "A Restore From Backup Was Necessary For:"
 msgstr "Obnovitev iz varnostne kopije je bila potrebna za:"
+
+#, c-format
+msgid "The file %s could not be read or written: %s"
+msgstr "Datoteke %s ni bilo mogoče prebrati ali zapisati: %s"
 
 #, c-format
 msgid "The database file %s is corrupt, see log for more details."
 msgstr ""
 "Podatkovna datoteka %s je pokvarjena, za več informacij preverite dnevnik."
+
+#, c-format
+msgid "The file %s is in use by another program. Please try again."
+msgstr "Datoteko %s uporablja drug program. Poskusite znova."
 
 # I am assuming "usb driver" here means a usb flash drive that was ejected.
 #, c-format
@@ -3236,6 +3341,46 @@ msgstr ""
 #, c-format
 msgid "AI agent deletions allowed until %s"
 msgstr "Brisanje z agenti UI dovoljeno do %s"
+
+msgid ""
+"When you logged out or shut down the computer, this document had never been saved. CherryTree saved it in a file, which is open now:\n"
+"\n"
+"%s\n"
+"\n"
+"Use \"Save As\" to give it a name and a place."
+msgstr ""
+"Ko ste se odjavili ali izklopili računalnik, ta dokument še nikoli ni bil shranjen. CherryTree ga je shranil v datoteko, ki je zdaj odprta:\n"
+"\n"
+"%s\n"
+"\n"
+"Z ukazom \"Shrani kot\" mu dajte ime in mesto."
+
+#, c-format
+msgid ""
+"When you logged out or shut down the computer, your last changes were not "
+"saved in the document. CherryTree saved them in a copy, which is open now:\n"
+"\n"
+"%s\n"
+"\n"
+"The original file does not have these changes:\n"
+"\n"
+"%s\n"
+"\n"
+"Use \"Save As\" to give the copy a name and a place."
+msgstr "Ko ste se odjavili ali izklopili računalnik, vaše zadnje spremembe niso bile shranjene v dokumentu. CherryTree jih je shranil v kopijo, ki je zdaj odprta:\n\n%s\n\nIzvirna datoteka nima teh sprememb:\n\n%s\n\nZ ukazom \"Shrani kot\" dajte kopiji ime in mesto."
+
+msgid ""
+"CherryTree saved changes in these files when you logged out or shut down the computer. They are not open now:\n"
+"\n"
+"%s\n"
+"\n"
+"Open them to see the changes. This message names them only once."
+msgstr ""
+"CherryTree je shranil spremembe v te datoteke, ko ste se odjavili ali izklopili računalnik. Zdaj niso odprte:\n"
+"\n"
+"%s\n"
+"\n"
+"Odprite jih, da vidite spremembe. To sporočilo jih navede samo enkrat."
 
 msgid "Password _Protection"
 msgstr "_Zaščita z geslom"
@@ -3399,6 +3544,11 @@ msgstr ""
 msgid "If you lose this password the content cannot be recovered."
 msgstr "Če izgubite to geslo, vsebine ni mogoče obnoviti."
 
+msgid ""
+"The backups of the document still have this content without encryption. "
+"After the next save, CherryTree asks whether to delete them."
+msgstr "Varnostne kopije dokumenta še vedno vsebujejo to vsebino brez šifriranja. Po naslednjem shranjevanju CherryTree vpraša, ali naj jih izbriše."
+
 msgid "Menu Bar"
 msgstr "Menijska vrstica"
 
@@ -3495,11 +3645,23 @@ msgstr "Njihova vsebina ne bo izvožena:"
 msgid "Continue anyway?"
 msgstr "Vseeno nadaljevati?"
 
+msgid "These Password Protected Areas are Unlocked. Their content will be in the export:"
+msgstr "Ta območja, zaščitena z geslom, so odklenjena. Njihova vsebina bo izvožena:"
+
+msgid "The exported files will not be encrypted."
+msgstr "Izvožene datoteke ne bodo šifrirane."
+
 msgid "A password protected area cannot contain another one."
 msgstr "Območje, zaščiteno z geslom, ne more vsebovati drugega."
 
 msgid "Move out of the Password Protected Area?"
 msgstr "Premakniti iz območja, zaščitenega z geslom?"
+
+msgid "Copy out of the Password Protected Area?"
+msgstr "Kopirati iz območja, zaščitenega z geslom?"
+
+msgid "The copy will not be encrypted."
+msgstr "Kopija ne bo šifrirana."
 
 msgid "This node and its subnodes will no longer be encrypted."
 msgstr "To vozlišče in njegova podrejena vozlišča ne bodo več šifrirana."
@@ -3899,6 +4061,15 @@ msgstr "Napačno geslo"
 
 msgid "Failed to restore the content of the area."
 msgstr "Vsebine območja ni bilo mogoče obnoviti."
+
+msgid ""
+"This file can still have old text of your protected nodes, without "
+"encryption. You can delete the file when you do not need its history."
+msgstr "V tej datoteki je lahko še vedno staro besedilo vaših zaščitenih vozlišč brez šifriranja. Če njene zgodovine ne potrebujete, lahko datoteko izbrišete."
+
+#, c-format
+msgid "Another program has changed the file %s."
+msgstr "Drug program je spremenil datoteko %s."
 
 msgid "Created:"
 msgstr "Ustvarjeno:"

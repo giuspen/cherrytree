@@ -164,6 +164,18 @@ msgstr "취소"
 msgid "OK"
 msgstr "확인"
 
+msgid "Files and folders that could not be read:"
+msgstr "읽을 수 없는 파일과 폴더:"
+
+msgid "Pictures that could not be read:"
+msgstr "읽을 수 없는 그림:"
+
+msgid "Not everything could be imported."
+msgstr "일부 항목을 가져올 수 없었습니다."
+
+msgid "There is nothing of this kind in it."
+msgstr "이런 종류의 내용이 없습니다."
+
 msgid "Rename"
 msgstr "이름 변경"
 
@@ -173,6 +185,30 @@ msgstr "PNG 이미지"
 #, c-format
 msgid "Write to %s Failed"
 msgstr "'%s' 로 내보내기에 실패했습니다"
+
+#, c-format
+msgid ""
+"The attached file '%s' was changed in another program, but it is not in the "
+"document any more."
+msgstr "첨부 파일 '%s'이(가) 다른 프로그램에서 변경되었지만 더 이상 문서에 없습니다."
+
+#, c-format
+msgid ""
+"The changed file is %s. Copy it to another folder if you need it: CherryTree "
+"deletes it when it closes."
+msgstr "변경된 파일은 %s입니다. 필요하면 다른 폴더에 복사하세요. CherryTree는 닫힐 때 이 파일을 삭제합니다."
+
+#, c-format
+msgid ""
+"An attached file was changed in another program, but its password protected "
+"area '%s' is locked."
+msgstr "첨부 파일이 다른 프로그램에서 변경되었지만, 비밀번호로 보호된 영역 '%s'이(가) 잠겨 있습니다."
+
+msgid "The change will be lost."
+msgstr "변경 내용을 잃게 됩니다."
+
+msgid "Unlock the area, and the change goes into its page."
+msgstr "영역의 잠금을 해제하면 변경 내용이 해당 페이지에 들어갑니다."
 
 #, c-format
 msgid "The Folder Link '%s' is Not Valid."
@@ -260,6 +296,13 @@ msgstr "파일 '%s'을(를) 가져올 수 없습니다."
 msgid "The file as it was before is now in %s"
 msgstr "이전 상태의 파일은 이제 %s에 있습니다"
 
+#, c-format
+msgid "The document was damaged. Nodes that had no place in the tree: %s. They are now in the node \"%s\" at its end, and stay there when you save."
+msgstr "문서가 손상되어 있었습니다. 트리에 자리가 없던 노트: %s. 이제 트리 끝의 노트 \"%s\"에 있으며, 저장해도 그곳에 남습니다."
+
+msgid "Recovered Nodes"
+msgstr "복구된 노트"
+
 msgid "The document was saved, but the file could not be made smaller."
 msgstr "문서는 저장되었지만 파일 크기를 줄이지 못했습니다."
 
@@ -291,6 +334,11 @@ msgstr "<b> '%s' 노트를 삭제 하시겠습니까? </b>"
 
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "<b> 하위 노트도 모두 삭제됩니다! </b>"
+
+msgid ""
+"These Password Protected Areas are Locked. The nodes that are hidden in them "
+"will be Deleted too:"
+msgstr "비밀번호로 보호된 이 영역들은 잠겨 있습니다. 그 안에 숨겨진 노드도 삭제됩니다:"
 
 msgid "Select the New Parent"
 msgstr "새로운 부모 노트를 선택"
@@ -374,6 +422,14 @@ msgstr "코드 복사"
 
 msgid "Change CodeBox Properties"
 msgstr "코드 상자의 속성을 변경"
+
+msgid ""
+"This step cannot be undone or redone, because the text of the page is "
+"different now. The page stays as it is."
+msgstr "페이지의 텍스트가 지금은 다르기 때문에 이 단계를 실행 취소하거나 다시 실행할 수 없습니다. 페이지는 그대로 유지됩니다."
+
+msgid "This step cannot be undone or redone. Nothing was changed."
+msgstr "이 단계를 실행 취소하거나 다시 실행할 수 없습니다. 아무것도 변경되지 않았습니다."
 
 msgid "Arabic"
 msgstr "아랍어"
@@ -1163,6 +1219,34 @@ msgstr "외부 응용프로그램을 종료했습니까?"
 #, c-format
 msgid "Cannot Save: \"%s\" is Read-Only"
 msgstr "저장 불가: \"%s\"은(는) 읽기 전용입니다"
+
+msgid "The document is saved, and its protected area was checked."
+msgstr "문서가 저장되었고 보호된 영역을 확인했습니다."
+
+msgid "However, the backups of the document still have the content of the area without encryption. Anyone who can open the files can read the text that you have just protected, without the password."
+msgstr "하지만 이 문서의 다음 백업에는 영역의 내용이 아직 암호화되지 않은 채로 있습니다. 이 파일을 열 수 있는 사람은 누구나 방금 보호한 텍스트를 암호 없이 읽을 수 있습니다."
+
+#, c-format
+msgid "Number of Backup Files: %s"
+msgstr "백업 파일 수: %s"
+
+#, c-format
+msgid "Folder: %s"
+msgstr "폴더: %s"
+
+msgid "The backups also have older versions of the other nodes."
+msgstr "다른 노트의 이전 버전도 들어 있습니다."
+
+msgid "Delete the Backups without Encryption?"
+msgstr "암호화되지 않은 백업을 삭제할까요?"
+
+msgid "Deleted files cannot be brought back."
+msgstr "삭제한 파일은 되돌릴 수 없습니다."
+
+msgid ""
+"These backups could not be read or deleted. They can have the content of the "
+"protected area without encryption:"
+msgstr "다음 백업을 읽거나 삭제할 수 없습니다. 보호된 영역의 내용이 암호화되지 않은 채로 있을 수 있습니다:"
 
 msgid "The Document was Reloaded After External Update to CT* File."
 msgstr "CT* 파일이 외부 업데이트된 후 문서를 다시 읽어 왔습니다."
@@ -3153,13 +3237,34 @@ msgstr ""
 msgid "Failed to encrypt the file"
 msgstr "파일을 암호화하지 못했습니다"
 
+#, c-format
+msgid ""
+"The timeline file of this document is damaged. It is now in %s, and the "
+"timeline goes on in a new file."
+msgstr "이 문서의 타임라인 파일이 손상되었습니다. 파일은 이제 %s에 있으며, 타임라인은 새 파일에서 계속됩니다."
+
+#, c-format
+msgid ""
+"The timeline file %s could not be read or written. The document itself is "
+"not affected. CherryTree tries it again at each save, and until then the new "
+"entries of the timeline are not in the file."
+msgstr "타임라인 파일 %s을(를) 읽거나 쓸 수 없습니다. 문서 자체에는 영향이 없습니다. CherryTree는 저장할 때마다 다시 시도하며, 그때까지 타임라인의 새 항목은 파일에 없습니다."
+
 msgid "A Restore From Backup Was Necessary For:"
 msgstr "백업에서 복원이 필요한 경우:"
+
+#, c-format
+msgid "The file %s could not be read or written: %s"
+msgstr "파일 %s을(를) 읽거나 쓸 수 없습니다: %s"
 
 #, c-format
 msgid "The database file %s is corrupt, see log for more details."
 msgstr ""
 "데이터베이스 %s 파일이 손상되어 있습니다. 자세한 내용은 로그 파일 참조."
+
+#, c-format
+msgid "The file %s is in use by another program. Please try again."
+msgstr "다른 프로그램이 %s 파일을 사용하고 있습니다. 다시 시도하십시오."
 
 #, c-format
 msgid ""
@@ -3213,6 +3318,46 @@ msgstr ""
 #, c-format
 msgid "AI agent deletions allowed until %s"
 msgstr "AI 에이전트의 삭제를 %s까지 허용함"
+
+msgid ""
+"When you logged out or shut down the computer, this document had never been saved. CherryTree saved it in a file, which is open now:\n"
+"\n"
+"%s\n"
+"\n"
+"Use \"Save As\" to give it a name and a place."
+msgstr ""
+"로그아웃하거나 컴퓨터를 종료할 때 이 문서는 한 번도 저장된 적이 없었습니다. CherryTree가 문서를 파일에 저장했으며, 지금 그 파일이 열려 있습니다:\n"
+"\n"
+"%s\n"
+"\n"
+"\"다른 이름으로 저장\"을 사용하여 이름과 위치를 지정하세요."
+
+#, c-format
+msgid ""
+"When you logged out or shut down the computer, your last changes were not "
+"saved in the document. CherryTree saved them in a copy, which is open now:\n"
+"\n"
+"%s\n"
+"\n"
+"The original file does not have these changes:\n"
+"\n"
+"%s\n"
+"\n"
+"Use \"Save As\" to give the copy a name and a place."
+msgstr "로그아웃하거나 컴퓨터를 종료할 때 마지막 변경 사항이 문서에 저장되지 않았습니다. CherryTree가 변경 사항을 사본에 저장했으며, 지금 그 사본이 열려 있습니다:\n\n%s\n\n원본 파일에는 이 변경 사항이 없습니다:\n\n%s\n\n\"다른 이름으로 저장\"을 사용하여 사본의 이름과 위치를 지정하세요."
+
+msgid ""
+"CherryTree saved changes in these files when you logged out or shut down the computer. They are not open now:\n"
+"\n"
+"%s\n"
+"\n"
+"Open them to see the changes. This message names them only once."
+msgstr ""
+"로그아웃하거나 컴퓨터를 종료할 때 CherryTree가 변경 사항을 다음 파일에 저장했습니다. 지금은 열려 있지 않습니다:\n"
+"\n"
+"%s\n"
+"\n"
+"변경 사항을 보려면 파일을 여세요. 이 메시지는 한 번만 표시됩니다."
 
 msgid "Password _Protection"
 msgstr "비밀번호 보호(_P)"
@@ -3375,6 +3520,11 @@ msgstr "이 노트와 모든 하위 노트가 문서 안에서 암호화됩니�
 msgid "If you lose this password the content cannot be recovered."
 msgstr "이 비밀번호를 잃어버리면 내용을 되살릴 수 없습니다."
 
+msgid ""
+"The backups of the document still have this content without encryption. "
+"After the next save, CherryTree asks whether to delete them."
+msgstr "문서의 백업에는 이 내용이 아직 암호화되지 않은 채로 있습니다. 다음에 저장한 뒤 CherryTree가 백업을 삭제할지 묻습니다."
+
 msgid "Menu Bar"
 msgstr "메뉴 표시줄"
 
@@ -3470,11 +3620,23 @@ msgstr "다음 내용은 내보내기에서 빠집니다:"
 msgid "Continue anyway?"
 msgstr "그래도 계속할까요?"
 
+msgid "These Password Protected Areas are Unlocked. Their content will be in the export:"
+msgstr "비밀번호로 보호된 다음 영역이 잠금 해제되어 있습니다. 그 내용이 내보내기에 포함됩니다:"
+
+msgid "The exported files will not be encrypted."
+msgstr "내보낸 파일은 암호화되지 않습니다."
+
 msgid "A password protected area cannot contain another one."
 msgstr "비밀번호로 보호된 영역 안에 다른 보호 영역을 둘 수 없습니다."
 
 msgid "Move out of the Password Protected Area?"
 msgstr "비밀번호로 보호된 영역 밖으로 옮길까요?"
+
+msgid "Copy out of the Password Protected Area?"
+msgstr "비밀번호로 보호된 영역 밖으로 복사할까요?"
+
+msgid "The copy will not be encrypted."
+msgstr "복사본은 암호화되지 않습니다."
 
 msgid "This node and its subnodes will no longer be encrypted."
 msgstr "이 노트와 하위 노트는 더 이상 암호화되지 않습니다."
@@ -3870,6 +4032,15 @@ msgstr "잘못된 비밀번호"
 
 msgid "Failed to restore the content of the area."
 msgstr "영역의 내용을 되살릴 수 없습니다."
+
+msgid ""
+"This file can still have old text of your protected nodes, without "
+"encryption. You can delete the file when you do not need its history."
+msgstr "이 파일에는 보호된 노트의 이전 텍스트가 암호화되지 않은 채 남아 있을 수 있습니다. 기록이 필요하지 않으면 파일을 삭제해도 됩니다."
+
+#, c-format
+msgid "Another program has changed the file %s."
+msgstr "다른 프로그램이 %s 파일을 변경했습니다."
 
 msgid "Created:"
 msgstr "만든 날짜:"

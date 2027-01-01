@@ -166,6 +166,18 @@ msgstr "Cancelar"
 msgid "OK"
 msgstr "OK"
 
+msgid "Files and folders that could not be read:"
+msgstr "Ficheiros e pastas que não foi possível ler:"
+
+msgid "Pictures that could not be read:"
+msgstr "Imagens que não foi possível ler:"
+
+msgid "Not everything could be imported."
+msgstr "Não foi possível importar tudo."
+
+msgid "There is nothing of this kind in it."
+msgstr "Não contém nada deste tipo."
+
 msgid "Rename"
 msgstr "Renomear"
 
@@ -175,6 +187,30 @@ msgstr "Imagem PNG"
 #, c-format
 msgid "Write to %s Failed"
 msgstr "Escrever para %s falhou"
+
+#, c-format
+msgid ""
+"The attached file '%s' was changed in another program, but it is not in the "
+"document any more."
+msgstr "O ficheiro anexado '%s' foi alterado noutro programa, mas já não está no documento."
+
+#, c-format
+msgid ""
+"The changed file is %s. Copy it to another folder if you need it: CherryTree "
+"deletes it when it closes."
+msgstr "O ficheiro alterado é %s. Copie-o para outra pasta se precisar dele: o CherryTree elimina-o ao fechar."
+
+#, c-format
+msgid ""
+"An attached file was changed in another program, but its password protected "
+"area '%s' is locked."
+msgstr "Um ficheiro anexado foi alterado noutro programa, mas a sua área protegida por palavra-passe '%s' está bloqueada."
+
+msgid "The change will be lost."
+msgstr "A alteração será perdida."
+
+msgid "Unlock the area, and the change goes into its page."
+msgstr "Desbloqueie a área e a alteração passa para a sua página."
 
 #, c-format
 msgid "The Folder Link '%s' is Not Valid."
@@ -264,6 +300,13 @@ msgstr "Não foi possível importar o ficheiro '%s'."
 msgid "The file as it was before is now in %s"
 msgstr "O ficheiro tal como estava antes está agora em %s"
 
+#, c-format
+msgid "The document was damaged. Nodes that had no place in the tree: %s. They are now in the node \"%s\" at its end, and stay there when you save."
+msgstr "O documento estava danificado. Nós que não tinham lugar na árvore: %s. Estão agora no nó \"%s\", no fim da árvore, e ficam aí quando guardar."
+
+msgid "Recovered Nodes"
+msgstr "Nós recuperados"
+
 msgid "The document was saved, but the file could not be made smaller."
 msgstr "O documento foi guardado, mas não foi possível reduzir o tamanho do ficheiro."
 
@@ -295,6 +338,11 @@ msgstr "Tem certeza de que quer <b>Excluir o nó '%s'?</b>"
 
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "O nó <b>possui filhos, eles também serão excluídos!</b>"
+
+msgid ""
+"These Password Protected Areas are Locked. The nodes that are hidden in them "
+"will be Deleted too:"
+msgstr "Estas áreas protegidas por palavra-passe estão bloqueadas. Os nós ocultos nelas também serão eliminados:"
 
 msgid "Select the New Parent"
 msgstr "Selecione o novo pai"
@@ -382,6 +430,14 @@ msgstr "_Copiar código"
 
 msgid "Change CodeBox Properties"
 msgstr "Alterar as propriedades da caixa de código"
+
+msgid ""
+"This step cannot be undone or redone, because the text of the page is "
+"different now. The page stays as it is."
+msgstr "Este passo não pode ser desfeito nem refeito, porque o texto da página agora é diferente. A página fica como está."
+
+msgid "This step cannot be undone or redone. Nothing was changed."
+msgstr "Este passo não pode ser desfeito nem refeito. Nada foi alterado."
 
 msgid "Arabic"
 msgstr "Árabe"
@@ -1185,6 +1241,34 @@ msgstr "Você saiu das aplicações externas?"
 #, c-format
 msgid "Cannot Save: \"%s\" is Read-Only"
 msgstr "Não é possível guardar: \"%s\" é apenas de leitura"
+
+msgid "The document is saved, and its protected area was checked."
+msgstr "O documento está guardado e a sua área protegida foi verificada."
+
+msgid "However, the backups of the document still have the content of the area without encryption. Anyone who can open the files can read the text that you have just protected, without the password."
+msgstr "No entanto, estas cópias de segurança do documento ainda têm o conteúdo da área sem cifra. Qualquer pessoa que possa abrir estes ficheiros pode ler, sem a palavra-passe, o texto que acabou de proteger."
+
+#, c-format
+msgid "Number of Backup Files: %s"
+msgstr "Número de cópias de segurança: %s"
+
+#, c-format
+msgid "Folder: %s"
+msgstr "Pasta: %s"
+
+msgid "The backups also have older versions of the other nodes."
+msgstr "Também têm versões mais antigas dos outros nós."
+
+msgid "Delete the Backups without Encryption?"
+msgstr "Eliminar as cópias de segurança sem cifra?"
+
+msgid "Deleted files cannot be brought back."
+msgstr "Os ficheiros eliminados não podem ser recuperados."
+
+msgid ""
+"These backups could not be read or deleted. They can have the content of the "
+"protected area without encryption:"
+msgstr "Não foi possível ler ou eliminar estas cópias de segurança. Podem ter o conteúdo da área protegida sem cifra:"
 
 msgid "The Document was Reloaded After External Update to CT* File."
 msgstr ""
@@ -3183,14 +3267,35 @@ msgstr ""
 msgid "Failed to encrypt the file"
 msgstr "Falha a criptografar o ficheiro"
 
+#, c-format
+msgid ""
+"The timeline file of this document is damaged. It is now in %s, and the "
+"timeline goes on in a new file."
+msgstr "O ficheiro da cronologia deste documento está danificado. Está agora em %s, e a cronologia continua num ficheiro novo."
+
+#, c-format
+msgid ""
+"The timeline file %s could not be read or written. The document itself is "
+"not affected. CherryTree tries it again at each save, and until then the new "
+"entries of the timeline are not in the file."
+msgstr "Não foi possível ler ou escrever o ficheiro da cronologia %s. O próprio documento não foi afetado. O CherryTree tenta novamente sempre que guarda, e até lá as novas entradas da cronologia não estão no ficheiro."
+
 msgid "A Restore From Backup Was Necessary For:"
 msgstr "Um restauro a partir de Cópia de Segurança foi necessário para:"
+
+#, c-format
+msgid "The file %s could not be read or written: %s"
+msgstr "Não foi possível ler ou escrever o ficheiro %s: %s"
 
 #, c-format
 msgid "The database file %s is corrupt, see log for more details."
 msgstr ""
 "O ficheiro de base de dados %s está corrompido, veja o Registo para saber "
 "mais detalhes."
+
+#, c-format
+msgid "The file %s is in use by another program. Please try again."
+msgstr "O ficheiro %s está a ser utilizado por outro programa. Tente novamente."
 
 #, c-format
 msgid ""
@@ -3247,6 +3352,46 @@ msgstr ""
 #, c-format
 msgid "AI agent deletions allowed until %s"
 msgstr "Eliminações por agentes de IA permitidas até às %s"
+
+msgid ""
+"When you logged out or shut down the computer, this document had never been saved. CherryTree saved it in a file, which is open now:\n"
+"\n"
+"%s\n"
+"\n"
+"Use \"Save As\" to give it a name and a place."
+msgstr ""
+"Quando terminou a sessão ou desligou o computador, este documento nunca tinha sido guardado. O CherryTree guardou-o num ficheiro, que está agora aberto:\n"
+"\n"
+"%s\n"
+"\n"
+"Use \"Guardar como\" para lhe dar um nome e um local."
+
+#, c-format
+msgid ""
+"When you logged out or shut down the computer, your last changes were not "
+"saved in the document. CherryTree saved them in a copy, which is open now:\n"
+"\n"
+"%s\n"
+"\n"
+"The original file does not have these changes:\n"
+"\n"
+"%s\n"
+"\n"
+"Use \"Save As\" to give the copy a name and a place."
+msgstr "Quando terminou a sessão ou desligou o computador, as suas últimas alterações não estavam guardadas no documento. O CherryTree guardou-as numa cópia, que está agora aberta:\n\n%s\n\nO ficheiro original não tem estas alterações:\n\n%s\n\nUse \"Guardar como\" para dar um nome e um local à cópia."
+
+msgid ""
+"CherryTree saved changes in these files when you logged out or shut down the computer. They are not open now:\n"
+"\n"
+"%s\n"
+"\n"
+"Open them to see the changes. This message names them only once."
+msgstr ""
+"O CherryTree guardou alterações nestes ficheiros quando terminou a sessão ou desligou o computador. Não estão abertos agora:\n"
+"\n"
+"%s\n"
+"\n"
+"Abra-os para ver as alterações. Esta mensagem só os indica uma vez."
 
 msgid "Password _Protection"
 msgstr "_Proteção por palavra-passe"
@@ -3409,6 +3554,11 @@ msgstr "Este nó e todos os seus subnós serão cifrados no documento."
 msgid "If you lose this password the content cannot be recovered."
 msgstr "Se perder esta palavra-passe, o conteúdo não pode ser recuperado."
 
+msgid ""
+"The backups of the document still have this content without encryption. "
+"After the next save, CherryTree asks whether to delete them."
+msgstr "As cópias de segurança do documento ainda têm este conteúdo sem cifra. Depois da próxima gravação, o CherryTree pergunta se devem ser eliminadas."
+
 msgid "Menu Bar"
 msgstr "Barra de menus"
 
@@ -3505,11 +3655,23 @@ msgstr "O seu conteúdo não será incluído na exportação:"
 msgid "Continue anyway?"
 msgstr "Continuar mesmo assim?"
 
+msgid "These Password Protected Areas are Unlocked. Their content will be in the export:"
+msgstr "Estas áreas protegidas por palavra-passe estão desbloqueadas. O seu conteúdo será incluído na exportação:"
+
+msgid "The exported files will not be encrypted."
+msgstr "Os ficheiros exportados não serão cifrados."
+
 msgid "A password protected area cannot contain another one."
 msgstr "Uma área protegida por palavra-passe não pode conter outra."
 
 msgid "Move out of the Password Protected Area?"
 msgstr "Mover para fora da área protegida por palavra-passe?"
+
+msgid "Copy out of the Password Protected Area?"
+msgstr "Copiar para fora da área protegida por palavra-passe?"
+
+msgid "The copy will not be encrypted."
+msgstr "A cópia não será cifrada."
 
 msgid "This node and its subnodes will no longer be encrypted."
 msgstr "Este nó e os seus subnós deixarão de estar cifrados."
@@ -3910,6 +4072,15 @@ msgstr "Palavra-passe errada"
 
 msgid "Failed to restore the content of the area."
 msgstr "Não foi possível restaurar o conteúdo da área."
+
+msgid ""
+"This file can still have old text of your protected nodes, without "
+"encryption. You can delete the file when you do not need its history."
+msgstr "Este ficheiro ainda pode ter texto antigo dos seus nós protegidos, sem encriptação. Pode eliminar o ficheiro se não precisar do seu histórico."
+
+#, c-format
+msgid "Another program has changed the file %s."
+msgstr "Outro programa alterou o ficheiro %s."
 
 msgid "Created:"
 msgstr "Criado:"

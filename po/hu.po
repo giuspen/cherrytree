@@ -165,6 +165,18 @@ msgstr "Mégse"
 msgid "OK"
 msgstr "Rendben"
 
+msgid "Files and folders that could not be read:"
+msgstr "Fájlok és mappák, amelyeket nem sikerült beolvasni:"
+
+msgid "Pictures that could not be read:"
+msgstr "Képek, amelyeket nem sikerült beolvasni:"
+
+msgid "Not everything could be imported."
+msgstr "Nem sikerült mindent importálni."
+
+msgid "There is nothing of this kind in it."
+msgstr "Nincs benne semmi ilyen fajta."
+
 msgid "Rename"
 msgstr "Átnevezés"
 
@@ -174,6 +186,30 @@ msgstr "PNG kép"
 #, c-format
 msgid "Write to %s Failed"
 msgstr "Sikertelen írás a következőre: \"%s\"."
+
+#, c-format
+msgid ""
+"The attached file '%s' was changed in another program, but it is not in the "
+"document any more."
+msgstr "A(z) '%s' csatolt fájl megváltozott egy másik programban, de már nincs a dokumentumban."
+
+#, c-format
+msgid ""
+"The changed file is %s. Copy it to another folder if you need it: CherryTree "
+"deletes it when it closes."
+msgstr "A megváltozott fájl: %s. Ha szüksége van rá, másolja egy másik mappába: a CherryTree bezáráskor törli."
+
+#, c-format
+msgid ""
+"An attached file was changed in another program, but its password protected "
+"area '%s' is locked."
+msgstr "Egy csatolt fájl megváltozott egy másik programban, de a jelszóval védett területe ('%s') zárolva van."
+
+msgid "The change will be lost."
+msgstr "A változás elvész."
+
+msgid "Unlock the area, and the change goes into its page."
+msgstr "Oldja fel a területet, és a változás bekerül az oldalára."
 
 #, c-format
 msgid "The Folder Link '%s' is Not Valid."
@@ -262,6 +298,13 @@ msgstr "A(z) '%s' fájlt nem sikerült importálni."
 msgid "The file as it was before is now in %s"
 msgstr "A fájl korábbi állapota most itt van: %s"
 
+#, c-format
+msgid "The document was damaged. Nodes that had no place in the tree: %s. They are now in the node \"%s\" at its end, and stay there when you save."
+msgstr "A dokumentum sérült volt. Csomópontok, amelyeknek nem volt helyük a fában: %s. Most a fa végén, a(z) \"%s\" csomópontban vannak, és mentéskor ott maradnak."
+
+msgid "Recovered Nodes"
+msgstr "Helyreállított csomópontok"
+
 msgid "The document was saved, but the file could not be made smaller."
 msgstr "A dokumentum mentve, de a fájlt nem sikerült kisebbé tenni."
 
@@ -294,6 +337,11 @@ msgstr "Biztosan <b>törlöd a következőt: \"%s\"?</b>"
 
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "A csomópont <b>alcsomópontjai is törlődni fognak!</b>"
+
+msgid ""
+"These Password Protected Areas are Locked. The nodes that are hidden in them "
+"will be Deleted too:"
+msgstr "Ezek a jelszóval védett területek zárolva vannak. A bennük elrejtett csomópontok is törlődnek:"
 
 msgid "Select the New Parent"
 msgstr "Új szülő választása"
@@ -377,6 +425,14 @@ msgstr "Kód másolása"
 
 msgid "Change CodeBox Properties"
 msgstr "CodeBox tulajdonságok módosítása"
+
+msgid ""
+"This step cannot be undone or redone, because the text of the page is "
+"different now. The page stays as it is."
+msgstr "Ezt a lépést nem lehet visszavonni vagy újra végrehajtani, mert az oldal szövege már más. Az oldal úgy marad, ahogy van."
+
+msgid "This step cannot be undone or redone. Nothing was changed."
+msgstr "Ezt a lépést nem lehet visszavonni vagy újra végrehajtani. Semmi sem változott."
 
 msgid "Arabic"
 msgstr "Arab"
@@ -1171,6 +1227,34 @@ msgstr "Bezártad a külső alkalmazásokat?"
 #, c-format
 msgid "Cannot Save: \"%s\" is Read-Only"
 msgstr "Nem menthető: \"%s\" csak olvasható"
+
+msgid "The document is saved, and its protected area was checked."
+msgstr "A dokumentum mentése kész, és a védett területe ellenőrizve lett."
+
+msgid "However, the backups of the document still have the content of the area without encryption. Anyone who can open the files can read the text that you have just protected, without the password."
+msgstr "Azonban a dokumentum alábbi biztonsági másolataiban a terület tartalma továbbra is titkosítás nélkül van meg. Aki meg tudja nyitni ezeket a fájlokat, jelszó nélkül elolvashatja az imént védetté tett szöveget."
+
+#, c-format
+msgid "Number of Backup Files: %s"
+msgstr "Biztonsági másolatok száma: %s"
+
+#, c-format
+msgid "Folder: %s"
+msgstr "Mappa: %s"
+
+msgid "The backups also have older versions of the other nodes."
+msgstr "A többi csomópont régebbi változatai is bennük vannak."
+
+msgid "Delete the Backups without Encryption?"
+msgstr "Törli a titkosítatlan biztonsági másolatokat?"
+
+msgid "Deleted files cannot be brought back."
+msgstr "A törölt fájlok nem hozhatók vissza."
+
+msgid ""
+"These backups could not be read or deleted. They can have the content of the "
+"protected area without encryption:"
+msgstr "Ezeket a biztonsági másolatokat nem sikerült elolvasni vagy törölni. Titkosítás nélkül tartalmazhatják a védett terület tartalmát:"
 
 msgid "The Document was Reloaded After External Update to CT* File."
 msgstr "A dokumentum újra lett töltve külső módosítás végett."
@@ -3173,14 +3257,35 @@ msgstr ""
 msgid "Failed to encrypt the file"
 msgstr "Nem sikerült titkosítani a fájlt"
 
+#, c-format
+msgid ""
+"The timeline file of this document is damaged. It is now in %s, and the "
+"timeline goes on in a new file."
+msgstr "A dokumentum idővonalfájlja sérült. Most itt található: %s, az idővonal pedig új fájlban folytatódik."
+
+#, c-format
+msgid ""
+"The timeline file %s could not be read or written. The document itself is "
+"not affected. CherryTree tries it again at each save, and until then the new "
+"entries of the timeline are not in the file."
+msgstr "Az idővonalfájlt (%s) nem lehetett olvasni vagy írni. Magát a dokumentumot ez nem érinti. A CherryTree minden mentéskor újra megpróbálja, és addig az idővonal új bejegyzései nincsenek a fájlban."
+
 msgid "A Restore From Backup Was Necessary For:"
 msgstr "A következő elemet biztonsági másolatból kellett helyreállítani:"
+
+#, c-format
+msgid "The file %s could not be read or written: %s"
+msgstr "A(z) %s fájlt nem sikerült beolvasni vagy írni: %s"
 
 #, c-format
 msgid "The database file %s is corrupt, see log for more details."
 msgstr ""
 "Az adatbázis fájl \"%s\" megsérült, további részletekért tekintsd meg a "
 "naplófájlt."
+
+#, c-format
+msgid "The file %s is in use by another program. Please try again."
+msgstr "A(z) %s fájlt egy másik program használja. Próbálja újra."
 
 #, c-format
 msgid ""
@@ -3235,6 +3340,46 @@ msgstr ""
 #, c-format
 msgid "AI agent deletions allowed until %s"
 msgstr "MI-ügynökök törlése engedélyezve eddig: %s"
+
+msgid ""
+"When you logged out or shut down the computer, this document had never been saved. CherryTree saved it in a file, which is open now:\n"
+"\n"
+"%s\n"
+"\n"
+"Use \"Save As\" to give it a name and a place."
+msgstr ""
+"Amikor kijelentkezett vagy leállította a számítógépet, ez a dokumentum még soha nem volt elmentve. A CherryTree egy fájlba mentette, amely most meg van nyitva:\n"
+"\n"
+"%s\n"
+"\n"
+"A \"Mentés másként\" paranccsal adjon neki nevet és helyet."
+
+#, c-format
+msgid ""
+"When you logged out or shut down the computer, your last changes were not "
+"saved in the document. CherryTree saved them in a copy, which is open now:\n"
+"\n"
+"%s\n"
+"\n"
+"The original file does not have these changes:\n"
+"\n"
+"%s\n"
+"\n"
+"Use \"Save As\" to give the copy a name and a place."
+msgstr "Amikor kijelentkezett vagy leállította a számítógépet, a legutóbbi módosításai nem voltak elmentve a dokumentumban. A CherryTree egy másolatba mentette őket, amely most meg van nyitva:\n\n%s\n\nAz eredeti fájl nem tartalmazza ezeket a módosításokat:\n\n%s\n\nA \"Mentés másként\" paranccsal adjon nevet és helyet a másolatnak."
+
+msgid ""
+"CherryTree saved changes in these files when you logged out or shut down the computer. They are not open now:\n"
+"\n"
+"%s\n"
+"\n"
+"Open them to see the changes. This message names them only once."
+msgstr ""
+"A CherryTree módosításokat mentett ezekbe a fájlokba, amikor kijelentkezett vagy leállította a számítógépet. Most nincsenek megnyitva:\n"
+"\n"
+"%s\n"
+"\n"
+"Nyissa meg őket a módosítások megtekintéséhez. Ez az üzenet csak egyszer sorolja fel őket."
 
 msgid "Password _Protection"
 msgstr "_Jelszavas védelem"
@@ -3400,6 +3545,11 @@ msgstr ""
 msgid "If you lose this password the content cannot be recovered."
 msgstr "Ha elveszíti ezt a jelszót, a tartalom nem állítható helyre."
 
+msgid ""
+"The backups of the document still have this content without encryption. "
+"After the next save, CherryTree asks whether to delete them."
+msgstr "A dokumentum biztonsági másolataiban ez a tartalom továbbra is titkosítás nélkül van meg. A következő mentés után a CherryTree megkérdezi, hogy törölje-e őket."
+
 msgid "Menu Bar"
 msgstr "Menüsor"
 
@@ -3496,11 +3646,23 @@ msgstr "A tartalmuk kimarad az exportálásból:"
 msgid "Continue anyway?"
 msgstr "Mégis folytatja?"
 
+msgid "These Password Protected Areas are Unlocked. Their content will be in the export:"
+msgstr "Ezek a jelszóval védett területek fel vannak oldva. A tartalmuk bekerül az exportálásba:"
+
+msgid "The exported files will not be encrypted."
+msgstr "Az exportált fájlok nem lesznek titkosítva."
+
 msgid "A password protected area cannot contain another one."
 msgstr "Egy jelszóval védett terület nem tartalmazhat másikat."
 
 msgid "Move out of the Password Protected Area?"
 msgstr "Áthelyezi a jelszóval védett területen kívülre?"
+
+msgid "Copy out of the Password Protected Area?"
+msgstr "Másolja a jelszóval védett területen kívülre?"
+
+msgid "The copy will not be encrypted."
+msgstr "A másolat nem lesz titkosítva."
 
 msgid "This node and its subnodes will no longer be encrypted."
 msgstr "Ez a csomópont és az alcsomópontjai többé nem lesznek titkosítva."
@@ -3903,6 +4065,15 @@ msgstr "Hibás jelszó"
 
 msgid "Failed to restore the content of the area."
 msgstr "A terület tartalmát nem sikerült visszaállítani."
+
+msgid ""
+"This file can still have old text of your protected nodes, without "
+"encryption. You can delete the file when you do not need its history."
+msgstr "Ez a fájl még tartalmazhatja a védett csomópontok régi szövegét titkosítás nélkül. Ha nincs szüksége az előzményeire, törölheti a fájlt."
+
+#, c-format
+msgid "Another program has changed the file %s."
+msgstr "Egy másik program megváltoztatta a(z) %s fájlt."
 
 msgid "Created:"
 msgstr "Létrehozva:"

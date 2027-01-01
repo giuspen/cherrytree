@@ -165,6 +165,18 @@ msgstr "لغو"
 msgid "OK"
 msgstr "تأیید"
 
+msgid "Files and folders that could not be read:"
+msgstr "فایل‌ها و پوشه‌هایی که خوانده نشدند:"
+
+msgid "Pictures that could not be read:"
+msgstr "تصویرهایی که خوانده نشدند:"
+
+msgid "Not everything could be imported."
+msgstr "همه چیز وارد نشد."
+
+msgid "There is nothing of this kind in it."
+msgstr "چیزی از این نوع در آن نیست."
+
 msgid "Rename"
 msgstr "تغییر نام"
 
@@ -174,6 +186,30 @@ msgstr "تصویرPNG"
 #, c-format
 msgid "Write to %s Failed"
 msgstr "نوشتن در %s باخطا مواجه شد"
+
+#, c-format
+msgid ""
+"The attached file '%s' was changed in another program, but it is not in the "
+"document any more."
+msgstr "پروندهٔ پیوست '%s' در برنامهٔ دیگری تغییر کرد، اما دیگر در سند نیست."
+
+#, c-format
+msgid ""
+"The changed file is %s. Copy it to another folder if you need it: CherryTree "
+"deletes it when it closes."
+msgstr "پروندهٔ تغییریافته %s است. اگر به آن نیاز دارید، آن را در پوشهٔ دیگری رونوشت کنید: CherryTree هنگام بسته شدن آن را حذف می‌کند."
+
+#, c-format
+msgid ""
+"An attached file was changed in another program, but its password protected "
+"area '%s' is locked."
+msgstr "یک پروندهٔ پیوست در برنامهٔ دیگری تغییر کرد، اما بخش محافظت‌شدهٔ آن '%s' قفل است."
+
+msgid "The change will be lost."
+msgstr "تغییر از دست خواهد رفت."
+
+msgid "Unlock the area, and the change goes into its page."
+msgstr "قفل بخش را باز کنید تا تغییر به صفحهٔ آن برود."
 
 #, c-format
 msgid "The Folder Link '%s' is Not Valid."
@@ -262,6 +298,13 @@ msgstr "وارد کردن فایل '%s' ممکن نشد."
 msgid "The file as it was before is now in %s"
 msgstr "فایل به شکل قبلی اکنون در %s است"
 
+#, c-format
+msgid "The document was damaged. Nodes that had no place in the tree: %s. They are now in the node \"%s\" at its end, and stay there when you save."
+msgstr "سند آسیب دیده بود. گره‌هایی که در درخت جایی نداشتند: %s. اکنون در گره \"%s\" در انتهای درخت هستند و هنگام ذخیره همان‌جا می‌مانند."
+
+msgid "Recovered Nodes"
+msgstr "گره‌های بازیابی‌شده"
+
 msgid "The document was saved, but the file could not be made smaller."
 msgstr "سند ذخیره شد، اما فایل کوچک‌تر نشد."
 
@@ -293,6 +336,11 @@ msgstr "آیا از حذف گره <b>اطمینان دارید '%s'؟</b>"
 
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "این گره <b>دارای فرزند می باشد، آنها نیز حذف خواهند شد!</b>"
+
+msgid ""
+"These Password Protected Areas are Locked. The nodes that are hidden in them "
+"will be Deleted too:"
+msgstr "این بخش‌های محافظت‌شده با رمز عبور قفل هستند. گره‌های پنهان در آن‌ها نیز حذف خواهند شد:"
 
 msgid "Select the New Parent"
 msgstr "والد جدید را انتخاب کنید"
@@ -378,6 +426,14 @@ msgstr "کپی کد"
 
 msgid "Change CodeBox Properties"
 msgstr "تغییر مشخصات جعبه کد"
+
+msgid ""
+"This step cannot be undone or redone, because the text of the page is "
+"different now. The page stays as it is."
+msgstr "این مرحله را نمی‌توان واگرد یا دوباره انجام داد، چون متن صفحه اکنون متفاوت است. صفحه همان‌طور که هست می‌ماند."
+
+msgid "This step cannot be undone or redone. Nothing was changed."
+msgstr "این مرحله را نمی‌توان واگرد یا دوباره انجام داد. چیزی تغییر نکرد."
 
 msgid "Arabic"
 msgstr "عربی"
@@ -1163,6 +1219,34 @@ msgstr "آیا از برنامه خارجی خارج شده اید؟"
 #, c-format
 msgid "Cannot Save: \"%s\" is Read-Only"
 msgstr "امکان ذخیره وجود ندارد: \"%s\" فقط خواندنی است"
+
+msgid "The document is saved, and its protected area was checked."
+msgstr "سند ذخیره شد و بخش محافظت‌شدهٔ آن بررسی شد."
+
+msgid "However, the backups of the document still have the content of the area without encryption. Anyone who can open the files can read the text that you have just protected, without the password."
+msgstr "اما این نسخه‌های پشتیبان سند هنوز محتوای آن بخش را بدون رمزگذاری دارند. هر کسی که بتواند این پرونده‌ها را باز کند، می‌تواند متنی را که هم‌اکنون محافظت کردید بدون گذرواژه بخواند."
+
+#, c-format
+msgid "Number of Backup Files: %s"
+msgstr "تعداد پرونده‌های پشتیبان: %s"
+
+#, c-format
+msgid "Folder: %s"
+msgstr "پوشه: %s"
+
+msgid "The backups also have older versions of the other nodes."
+msgstr "نسخه‌های قدیمی‌تر گره‌های دیگر هم در آن‌هاست."
+
+msgid "Delete the Backups without Encryption?"
+msgstr "نسخه‌های پشتیبان بدون رمزگذاری حذف شوند؟"
+
+msgid "Deleted files cannot be brought back."
+msgstr "پرونده‌های حذف‌شده را نمی‌توان بازگرداند."
+
+msgid ""
+"These backups could not be read or deleted. They can have the content of the "
+"protected area without encryption:"
+msgstr "این نسخه‌های پشتیبان خوانده یا حذف نشدند. ممکن است محتوای بخش محافظت‌شده را بدون رمزگذاری داشته باشند:"
 
 msgid "The Document was Reloaded After External Update to CT* File."
 msgstr "بارگذاری مجدد سند بعد از به روز رسانی فایل خارجی *CT."
@@ -3153,13 +3237,34 @@ msgstr ""
 msgid "Failed to encrypt the file"
 msgstr "خطا در رمزنگاری فایل"
 
+#, c-format
+msgid ""
+"The timeline file of this document is damaged. It is now in %s, and the "
+"timeline goes on in a new file."
+msgstr "پروندهٔ خط زمان این سند آسیب دیده است. اکنون در %s است و خط زمان در پرونده‌ای تازه ادامه می‌یابد."
+
+#, c-format
+msgid ""
+"The timeline file %s could not be read or written. The document itself is "
+"not affected. CherryTree tries it again at each save, and until then the new "
+"entries of the timeline are not in the file."
+msgstr "پروندهٔ خط زمان %s خوانده یا نوشته نشد. خود سند آسیبی ندیده است. CherryTree در هر ذخیره دوباره تلاش می‌کند و تا آن زمان ورودی‌های تازهٔ خط زمان در پرونده نیستند."
+
 # no need for ":"
 msgid "A Restore From Backup Was Necessary For:"
 msgstr "برای این مورد نیاز به بازیابی از فایل نسخه پشتیبان"
 
 #, c-format
+msgid "The file %s could not be read or written: %s"
+msgstr "خواندن یا نوشتن فایل %s ممکن نشد: %s"
+
+#, c-format
 msgid "The database file %s is corrupt, see log for more details."
 msgstr "فایل پایگاه داده %s خراب است،لطفا به تاریخچه مراجعه فرمایید."
+
+#, c-format
+msgid "The file %s is in use by another program. Please try again."
+msgstr "پروندهٔ %s در حال استفاده توسط برنامهٔ دیگری است. لطفاً دوباره تلاش کنید."
 
 #, c-format
 msgid ""
@@ -3215,6 +3320,46 @@ msgstr ""
 #, c-format
 msgid "AI agent deletions allowed until %s"
 msgstr "حذف توسط عامل‌های هوش مصنوعی تا %s مجاز است"
+
+msgid ""
+"When you logged out or shut down the computer, this document had never been saved. CherryTree saved it in a file, which is open now:\n"
+"\n"
+"%s\n"
+"\n"
+"Use \"Save As\" to give it a name and a place."
+msgstr ""
+"هنگامی که از سیستم خارج شدید یا رایانه را خاموش کردید، این سند هرگز ذخیره نشده بود. CherryTree آن را در یک فایل ذخیره کرد که اکنون باز است:\n"
+"\n"
+"%s\n"
+"\n"
+"از \"ذخیره به عنوان\" استفاده کنید تا به آن نام و مکان بدهید."
+
+#, c-format
+msgid ""
+"When you logged out or shut down the computer, your last changes were not "
+"saved in the document. CherryTree saved them in a copy, which is open now:\n"
+"\n"
+"%s\n"
+"\n"
+"The original file does not have these changes:\n"
+"\n"
+"%s\n"
+"\n"
+"Use \"Save As\" to give the copy a name and a place."
+msgstr "هنگامی که از سیستم خارج شدید یا رایانه را خاموش کردید، آخرین تغییرات شما در سند ذخیره نشده بود. CherryTree آن‌ها را در یک نسخه ذخیره کرد که اکنون باز است:\n\n%s\n\nفایل اصلی این تغییرات را ندارد:\n\n%s\n\nاز \"ذخیره به عنوان\" استفاده کنید تا به نسخه نام و مکان بدهید."
+
+msgid ""
+"CherryTree saved changes in these files when you logged out or shut down the computer. They are not open now:\n"
+"\n"
+"%s\n"
+"\n"
+"Open them to see the changes. This message names them only once."
+msgstr ""
+"هنگامی که از سیستم خارج شدید یا رایانه را خاموش کردید، CherryTree تغییرات را در این فایل‌ها ذخیره کرد. آن‌ها اکنون باز نیستند:\n"
+"\n"
+"%s\n"
+"\n"
+"برای دیدن تغییرات آن‌ها را باز کنید. این پیام فقط یک بار از آن‌ها نام می‌برد."
 
 msgid "Password _Protection"
 msgstr "محافظت با رمز عبور"
@@ -3377,6 +3522,11 @@ msgstr "این گره و همهٔ زیرگره‌هایش در سند رمزگذ
 msgid "If you lose this password the content cannot be recovered."
 msgstr "اگر این رمز عبور را گم کنید، محتوا بازیابی نمی‌شود."
 
+msgid ""
+"The backups of the document still have this content without encryption. "
+"After the next save, CherryTree asks whether to delete them."
+msgstr "نسخه‌های پشتیبان سند هنوز این محتوا را بدون رمزگذاری دارند. پس از ذخیرهٔ بعدی، CherryTree می‌پرسد که آیا حذف شوند."
+
 msgid "Menu Bar"
 msgstr "نوار منو"
 
@@ -3473,11 +3623,23 @@ msgstr "محتوای آن‌ها در خروجی نمی‌آید:"
 msgid "Continue anyway?"
 msgstr "با این حال ادامه می‌دهید؟"
 
+msgid "These Password Protected Areas are Unlocked. Their content will be in the export:"
+msgstr "این بخش‌های محافظت‌شده با رمز عبور باز هستند. محتوای آن‌ها در خروجی می‌آید:"
+
+msgid "The exported files will not be encrypted."
+msgstr "فایل‌های خروجی رمزگذاری نخواهند شد."
+
 msgid "A password protected area cannot contain another one."
 msgstr "بخش محافظت‌شده با رمز عبور نمی‌تواند بخش دیگری را در بر بگیرد."
 
 msgid "Move out of the Password Protected Area?"
 msgstr "به بیرون از بخش محافظت‌شده با رمز عبور منتقل شود؟"
+
+msgid "Copy out of the Password Protected Area?"
+msgstr "به بیرون از بخش محافظت‌شده با رمز عبور کپی شود؟"
+
+msgid "The copy will not be encrypted."
+msgstr "نسخهٔ کپی رمزگذاری نخواهد شد."
 
 msgid "This node and its subnodes will no longer be encrypted."
 msgstr "این گره و زیرگره‌هایش دیگر رمزگذاری نخواهند شد."
@@ -3874,6 +4036,15 @@ msgstr "رمز عبور نادرست"
 
 msgid "Failed to restore the content of the area."
 msgstr "بازگرداندن محتوای بخش ممکن نشد."
+
+msgid ""
+"This file can still have old text of your protected nodes, without "
+"encryption. You can delete the file when you do not need its history."
+msgstr "این پرونده هنوز ممکن است متن قدیمی گره‌های محافظت‌شدهٔ شما را بدون رمزگذاری داشته باشد. اگر به تاریخچهٔ آن نیاز ندارید، می‌توانید پرونده را حذف کنید."
+
+#, c-format
+msgid "Another program has changed the file %s."
+msgstr "برنامهٔ دیگری پروندهٔ %s را تغییر داده است."
 
 msgid "Created:"
 msgstr "ایجاد:"

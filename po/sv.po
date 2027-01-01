@@ -164,6 +164,18 @@ msgstr "Avbryt"
 msgid "OK"
 msgstr "OK"
 
+msgid "Files and folders that could not be read:"
+msgstr "Filer och mappar som inte kunde läsas:"
+
+msgid "Pictures that could not be read:"
+msgstr "Bilder som inte kunde läsas:"
+
+msgid "Not everything could be imported."
+msgstr "Allt kunde inte importeras."
+
+msgid "There is nothing of this kind in it."
+msgstr "Den innehåller inget av det här slaget."
+
 msgid "Rename"
 msgstr "Byt namn"
 
@@ -173,6 +185,30 @@ msgstr "PNG-bild"
 #, c-format
 msgid "Write to %s Failed"
 msgstr "Kunde inte skriva till %s"
+
+#, c-format
+msgid ""
+"The attached file '%s' was changed in another program, but it is not in the "
+"document any more."
+msgstr "Den bifogade filen '%s' ändrades i ett annat program, men den finns inte längre i dokumentet."
+
+#, c-format
+msgid ""
+"The changed file is %s. Copy it to another folder if you need it: CherryTree "
+"deletes it when it closes."
+msgstr "Den ändrade filen är %s. Kopiera den till en annan mapp om du behöver den: CherryTree tar bort den när programmet stängs."
+
+#, c-format
+msgid ""
+"An attached file was changed in another program, but its password protected "
+"area '%s' is locked."
+msgstr "En bifogad fil ändrades i ett annat program, men dess lösenordsskyddade område '%s' är låst."
+
+msgid "The change will be lost."
+msgstr "Ändringen går förlorad."
+
+msgid "Unlock the area, and the change goes into its page."
+msgstr "Lås upp området, så kommer ändringen in på dess sida."
 
 #, c-format
 msgid "The Folder Link '%s' is Not Valid."
@@ -263,6 +299,13 @@ msgstr "Filen '%s' kunde inte importeras."
 msgid "The file as it was before is now in %s"
 msgstr "Filen som den var tidigare finns nu i %s"
 
+#, c-format
+msgid "The document was damaged. Nodes that had no place in the tree: %s. They are now in the node \"%s\" at its end, and stay there when you save."
+msgstr "Dokumentet var skadat. Poster som inte hade någon plats i trädet: %s. De finns nu i posten \"%s\" i slutet av trädet och blir kvar där när du sparar."
+
+msgid "Recovered Nodes"
+msgstr "Återställda poster"
+
 msgid "The document was saved, but the file could not be made smaller."
 msgstr "Dokumentet sparades, men filen kunde inte göras mindre."
 
@@ -294,6 +337,11 @@ msgstr "Vill du verkligen <b>ta bort posten \"%s\"?</b>"
 
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "Posten har <b>underordnade poster, de kommer också att tas bort!</b>"
+
+msgid ""
+"These Password Protected Areas are Locked. The nodes that are hidden in them "
+"will be Deleted too:"
+msgstr "De här lösenordsskyddade områdena är låsta. Noderna som är dolda i dem tas också bort:"
 
 msgid "Select the New Parent"
 msgstr "Välj ny överordnad"
@@ -377,6 +425,14 @@ msgstr "Kopiera kod"
 
 msgid "Change CodeBox Properties"
 msgstr "Ändra kodboxegenskaper"
+
+msgid ""
+"This step cannot be undone or redone, because the text of the page is "
+"different now. The page stays as it is."
+msgstr "Det här steget kan inte ångras eller göras om, eftersom sidans text nu är annorlunda. Sidan förblir som den är."
+
+msgid "This step cannot be undone or redone. Nothing was changed."
+msgstr "Det här steget kan inte ångras eller göras om. Ingenting har ändrats."
 
 msgid "Arabic"
 msgstr "Arabiska"
@@ -1167,6 +1223,34 @@ msgstr "Har du avslutat de externa programmen?"
 #, c-format
 msgid "Cannot Save: \"%s\" is Read-Only"
 msgstr "Kan inte spara: \"%s\" är skrivskyddad"
+
+msgid "The document is saved, and its protected area was checked."
+msgstr "Dokumentet är sparat och dess skyddade område har kontrollerats."
+
+msgid "However, the backups of the document still have the content of the area without encryption. Anyone who can open the files can read the text that you have just protected, without the password."
+msgstr "Men de här säkerhetskopiorna av dokumentet har fortfarande områdets innehåll utan kryptering. Alla som kan öppna de här filerna kan läsa texten som du just har skyddat, utan lösenordet."
+
+#, c-format
+msgid "Number of Backup Files: %s"
+msgstr "Antal säkerhetskopior: %s"
+
+#, c-format
+msgid "Folder: %s"
+msgstr "Mapp: %s"
+
+msgid "The backups also have older versions of the other nodes."
+msgstr "De har också äldre versioner av de andra posterna."
+
+msgid "Delete the Backups without Encryption?"
+msgstr "Ta bort säkerhetskopiorna utan kryptering?"
+
+msgid "Deleted files cannot be brought back."
+msgstr "Borttagna filer kan inte hämtas tillbaka."
+
+msgid ""
+"These backups could not be read or deleted. They can have the content of the "
+"protected area without encryption:"
+msgstr "De här säkerhetskopiorna kunde inte läsas eller tas bort. De kan ha det skyddade områdets innehåll utan kryptering:"
 
 msgid "The Document was Reloaded After External Update to CT* File."
 msgstr "Dokumentet lästes in igen, efter extern uppdatering till CT*-fil."
@@ -3160,12 +3244,33 @@ msgstr ""
 msgid "Failed to encrypt the file"
 msgstr "Kunde inte kryptera filen"
 
+#, c-format
+msgid ""
+"The timeline file of this document is damaged. It is now in %s, and the "
+"timeline goes on in a new file."
+msgstr "Tidslinjefilen för det här dokumentet är skadad. Den finns nu i %s, och tidslinjen fortsätter i en ny fil."
+
+#, c-format
+msgid ""
+"The timeline file %s could not be read or written. The document itself is "
+"not affected. CherryTree tries it again at each save, and until then the new "
+"entries of the timeline are not in the file."
+msgstr "Tidslinjefilen %s kunde inte läsas eller skrivas. Själva dokumentet påverkas inte. CherryTree försöker igen varje gång dokumentet sparas, och till dess finns tidslinjens nya poster inte i filen."
+
 msgid "A Restore From Backup Was Necessary For:"
 msgstr "En återställning från säkerhetskopia var nödvändig för:"
 
 #, c-format
+msgid "The file %s could not be read or written: %s"
+msgstr "Filen %s kunde inte läsas eller skrivas: %s"
+
+#, c-format
 msgid "The database file %s is corrupt, see log for more details."
 msgstr "Databasfilen %s är skadad, se loggen för mer detaljerad info."
+
+#, c-format
+msgid "The file %s is in use by another program. Please try again."
+msgstr "Filen %s används av ett annat program. Försök igen."
 
 #, c-format
 msgid ""
@@ -3220,6 +3325,46 @@ msgstr ""
 #, c-format
 msgid "AI agent deletions allowed until %s"
 msgstr "AI-agenter får ta bort till %s"
+
+msgid ""
+"When you logged out or shut down the computer, this document had never been saved. CherryTree saved it in a file, which is open now:\n"
+"\n"
+"%s\n"
+"\n"
+"Use \"Save As\" to give it a name and a place."
+msgstr ""
+"När du loggade ut eller stängde av datorn hade det här dokumentet aldrig sparats. CherryTree sparade det i en fil, som är öppen nu:\n"
+"\n"
+"%s\n"
+"\n"
+"Använd \"Spara som\" för att ge det ett namn och en plats."
+
+#, c-format
+msgid ""
+"When you logged out or shut down the computer, your last changes were not "
+"saved in the document. CherryTree saved them in a copy, which is open now:\n"
+"\n"
+"%s\n"
+"\n"
+"The original file does not have these changes:\n"
+"\n"
+"%s\n"
+"\n"
+"Use \"Save As\" to give the copy a name and a place."
+msgstr "När du loggade ut eller stängde av datorn var dina senaste ändringar inte sparade i dokumentet. CherryTree sparade dem i en kopia, som är öppen nu:\n\n%s\n\nOriginalfilen har inte de här ändringarna:\n\n%s\n\nAnvänd \"Spara som\" för att ge kopian ett namn och en plats."
+
+msgid ""
+"CherryTree saved changes in these files when you logged out or shut down the computer. They are not open now:\n"
+"\n"
+"%s\n"
+"\n"
+"Open them to see the changes. This message names them only once."
+msgstr ""
+"CherryTree sparade ändringar i de här filerna när du loggade ut eller stängde av datorn. De är inte öppna nu:\n"
+"\n"
+"%s\n"
+"\n"
+"Öppna dem för att se ändringarna. Det här meddelandet nämner dem bara en gång."
 
 msgid "Password _Protection"
 msgstr "_Lösenordsskydd"
@@ -3382,6 +3527,11 @@ msgstr "Den här posten och alla dess underposter krypteras i dokumentet."
 msgid "If you lose this password the content cannot be recovered."
 msgstr "Om du tappar bort lösenordet kan innehållet inte återställas."
 
+msgid ""
+"The backups of the document still have this content without encryption. "
+"After the next save, CherryTree asks whether to delete them."
+msgstr "Dokumentets säkerhetskopior har fortfarande det här innehållet utan kryptering. Efter nästa gång du sparar frågar CherryTree om de ska tas bort."
+
 msgid "Menu Bar"
 msgstr "Menyrad"
 
@@ -3478,11 +3628,23 @@ msgstr "Deras innehåll kommer inte med i exporten:"
 msgid "Continue anyway?"
 msgstr "Fortsätta ändå?"
 
+msgid "These Password Protected Areas are Unlocked. Their content will be in the export:"
+msgstr "Dessa lösenordsskyddade områden är upplåsta. Deras innehåll kommer med i exporten:"
+
+msgid "The exported files will not be encrypted."
+msgstr "De exporterade filerna kommer inte att vara krypterade."
+
 msgid "A password protected area cannot contain another one."
 msgstr "Ett lösenordsskyddat område kan inte innehålla ett annat."
 
 msgid "Move out of the Password Protected Area?"
 msgstr "Flytta ut ur det lösenordsskyddade området?"
+
+msgid "Copy out of the Password Protected Area?"
+msgstr "Kopiera ut ur det lösenordsskyddade området?"
+
+msgid "The copy will not be encrypted."
+msgstr "Kopian kommer inte att vara krypterad."
 
 msgid "This node and its subnodes will no longer be encrypted."
 msgstr ""
@@ -3884,6 +4046,15 @@ msgstr "Fel lösenord"
 
 msgid "Failed to restore the content of the area."
 msgstr "Områdets innehåll kunde inte återställas."
+
+msgid ""
+"This file can still have old text of your protected nodes, without "
+"encryption. You can delete the file when you do not need its history."
+msgstr "Den här filen kan fortfarande ha gammal text från dina skyddade poster, utan kryptering. Du kan ta bort filen om du inte behöver dess historik."
+
+#, c-format
+msgid "Another program has changed the file %s."
+msgstr "Ett annat program har ändrat filen %s."
 
 msgid "Created:"
 msgstr "Skapad:"

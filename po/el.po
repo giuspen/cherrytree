@@ -170,6 +170,18 @@ msgstr "Ακύρωση"
 msgid "OK"
 msgstr "Εντάξει"
 
+msgid "Files and folders that could not be read:"
+msgstr "Αρχεία και φάκελοι που δεν ήταν δυνατό να διαβαστούν:"
+
+msgid "Pictures that could not be read:"
+msgstr "Εικόνες που δεν ήταν δυνατό να διαβαστούν:"
+
+msgid "Not everything could be imported."
+msgstr "Δεν ήταν δυνατή η εισαγωγή όλων."
+
+msgid "There is nothing of this kind in it."
+msgstr "Δεν περιέχει τίποτα τέτοιου είδους."
+
 msgid "Rename"
 msgstr "Μετονομασία"
 
@@ -179,6 +191,30 @@ msgstr "Εικόνα PNG"
 #, c-format
 msgid "Write to %s Failed"
 msgstr "Εγγραφή σε %s απέτυχε"
+
+#, c-format
+msgid ""
+"The attached file '%s' was changed in another program, but it is not in the "
+"document any more."
+msgstr "Το συνημμένο αρχείο '%s' άλλαξε σε άλλο πρόγραμμα, αλλά δεν βρίσκεται πια στο έγγραφο."
+
+#, c-format
+msgid ""
+"The changed file is %s. Copy it to another folder if you need it: CherryTree "
+"deletes it when it closes."
+msgstr "Το αλλαγμένο αρχείο είναι το %s. Αντιγράψτε το σε άλλον φάκελο αν το χρειάζεστε: το CherryTree το διαγράφει όταν κλείνει."
+
+#, c-format
+msgid ""
+"An attached file was changed in another program, but its password protected "
+"area '%s' is locked."
+msgstr "Ένα συνημμένο αρχείο άλλαξε σε άλλο πρόγραμμα, αλλά η περιοχή του '%s' που προστατεύεται με κωδικό είναι κλειδωμένη."
+
+msgid "The change will be lost."
+msgstr "Η αλλαγή θα χαθεί."
+
+msgid "Unlock the area, and the change goes into its page."
+msgstr "Ξεκλειδώστε την περιοχή και η αλλαγή θα μπει στη σελίδα της."
 
 #, c-format
 msgid "The Folder Link '%s' is Not Valid."
@@ -272,6 +308,13 @@ msgstr "Δεν ήταν δυνατή η εισαγωγή του αρχείου '
 msgid "The file as it was before is now in %s"
 msgstr "Το αρχείο όπως ήταν πριν βρίσκεται τώρα στο %s"
 
+#, c-format
+msgid "The document was damaged. Nodes that had no place in the tree: %s. They are now in the node \"%s\" at its end, and stay there when you save."
+msgstr "Το έγγραφο ήταν κατεστραμμένο. Κόμβοι που δεν είχαν θέση στο δέντρο: %s. Βρίσκονται τώρα στον κόμβο \"%s\" στο τέλος του και μένουν εκεί όταν αποθηκεύσετε."
+
+msgid "Recovered Nodes"
+msgstr "Ανακτημένοι κόμβοι"
+
 msgid "The document was saved, but the file could not be made smaller."
 msgstr "Το έγγραφο αποθηκεύτηκε, αλλά δεν ήταν δυνατή η μείωση του μεγέθους του αρχείου."
 
@@ -303,6 +346,11 @@ msgstr "Είσαι σίγουρος ότι θέλεις την <b>διαγραφ
 
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "Ο κόμβος <b>έχει υποκόμβους, οι οποίοι επίσης θα διαγραφούν!</b>"
+
+msgid ""
+"These Password Protected Areas are Locked. The nodes that are hidden in them "
+"will be Deleted too:"
+msgstr "Αυτές οι περιοχές που προστατεύονται με κωδικό είναι κλειδωμένες. Οι κόμβοι που είναι κρυμμένοι σε αυτές θα διαγραφούν επίσης:"
 
 msgid "Select the New Parent"
 msgstr "Επιλογή του νέου γονέα"
@@ -388,6 +436,14 @@ msgstr "Αντιγραφή κώδικα"
 
 msgid "Change CodeBox Properties"
 msgstr "Ιδιότητες πλαισίου κώδικα"
+
+msgid ""
+"This step cannot be undone or redone, because the text of the page is "
+"different now. The page stays as it is."
+msgstr "Αυτό το βήμα δεν μπορεί να αναιρεθεί ή να επαναφερθεί, επειδή το κείμενο της σελίδας είναι τώρα διαφορετικό. Η σελίδα μένει όπως είναι."
+
+msgid "This step cannot be undone or redone. Nothing was changed."
+msgstr "Αυτό το βήμα δεν μπορεί να αναιρεθεί ή να επαναφερθεί. Δεν άλλαξε τίποτα."
 
 msgid "Arabic"
 msgstr "Αραβικά"
@@ -1188,6 +1244,34 @@ msgstr "Εγκαταλείψατε τις εξωτερικές εφαρμογέ�
 #, c-format
 msgid "Cannot Save: \"%s\" is Read-Only"
 msgstr "Αδυναμία αποθήκευσης: το \"%s\" είναι μόνο για ανάγνωση"
+
+msgid "The document is saved, and its protected area was checked."
+msgstr "Το έγγραφο αποθηκεύτηκε και η προστατευμένη περιοχή του ελέγχθηκε."
+
+msgid "However, the backups of the document still have the content of the area without encryption. Anyone who can open the files can read the text that you have just protected, without the password."
+msgstr "Όμως αυτά τα αντίγραφα ασφαλείας του εγγράφου έχουν ακόμη το περιεχόμενο της περιοχής χωρίς κρυπτογράφηση. Όποιος μπορεί να ανοίξει αυτά τα αρχεία μπορεί να διαβάσει το κείμενο που μόλις προστατεύσατε, χωρίς τον κωδικό πρόσβασης."
+
+#, c-format
+msgid "Number of Backup Files: %s"
+msgstr "Αριθμός αντιγράφων ασφαλείας: %s"
+
+#, c-format
+msgid "Folder: %s"
+msgstr "Φάκελος: %s"
+
+msgid "The backups also have older versions of the other nodes."
+msgstr "Έχουν επίσης παλαιότερες εκδόσεις των άλλων κόμβων."
+
+msgid "Delete the Backups without Encryption?"
+msgstr "Διαγραφή των αντιγράφων ασφαλείας χωρίς κρυπτογράφηση;"
+
+msgid "Deleted files cannot be brought back."
+msgstr "Τα διαγραμμένα αρχεία δεν επανέρχονται."
+
+msgid ""
+"These backups could not be read or deleted. They can have the content of the "
+"protected area without encryption:"
+msgstr "Δεν ήταν δυνατή η ανάγνωση ή η διαγραφή αυτών των αντιγράφων ασφαλείας. Μπορεί να έχουν το περιεχόμενο της προστατευμένης περιοχής χωρίς κρυπτογράφηση:"
 
 msgid "The Document was Reloaded After External Update to CT* File."
 msgstr "Το έγγραφο ανανεώθηκε έπειτα από εξωτερική ενημέρωση στο αρχείο CT* ."
@@ -3199,14 +3283,35 @@ msgstr ""
 msgid "Failed to encrypt the file"
 msgstr "Αποτυχία κρυπτογράφησης φακέλου"
 
+#, c-format
+msgid ""
+"The timeline file of this document is damaged. It is now in %s, and the "
+"timeline goes on in a new file."
+msgstr "Το αρχείο χρονολογίου αυτού του εγγράφου είναι κατεστραμμένο. Βρίσκεται τώρα στο %s και το χρονολόγιο συνεχίζεται σε νέο αρχείο."
+
+#, c-format
+msgid ""
+"The timeline file %s could not be read or written. The document itself is "
+"not affected. CherryTree tries it again at each save, and until then the new "
+"entries of the timeline are not in the file."
+msgstr "Δεν ήταν δυνατή η ανάγνωση ή η εγγραφή του αρχείου χρονολογίου %s. Το ίδιο το έγγραφο δεν επηρεάζεται. Το CherryTree δοκιμάζει ξανά σε κάθε αποθήκευση και μέχρι τότε οι νέες καταχωρίσεις του χρονολογίου δεν βρίσκονται στο αρχείο."
+
 msgid "A Restore From Backup Was Necessary For:"
 msgstr "Η επανάκτηση δεδομένων από το εφεδρικό αρχείο ήταν αναγκαία για το:"
+
+#, c-format
+msgid "The file %s could not be read or written: %s"
+msgstr "Δεν ήταν δυνατή η ανάγνωση ή η εγγραφή του αρχείου %s: %s"
 
 #, c-format
 msgid "The database file %s is corrupt, see log for more details."
 msgstr ""
 "Το αρχείο βάσης δεδομένων %s είναι κατεστραμμένο, δείτε το αρχείο καταγραφής "
 "για περισσότερες λεπτομέρειες."
+
+#, c-format
+msgid "The file %s is in use by another program. Please try again."
+msgstr "Το αρχείο %s χρησιμοποιείται από άλλο πρόγραμμα. Δοκιμάστε ξανά."
 
 #, c-format
 msgid ""
@@ -3263,6 +3368,46 @@ msgstr ""
 #, c-format
 msgid "AI agent deletions allowed until %s"
 msgstr "Οι διαγραφές από πράκτορες ΤΝ επιτρέπονται έως τις %s"
+
+msgid ""
+"When you logged out or shut down the computer, this document had never been saved. CherryTree saved it in a file, which is open now:\n"
+"\n"
+"%s\n"
+"\n"
+"Use \"Save As\" to give it a name and a place."
+msgstr ""
+"Όταν αποσυνδεθήκατε ή τερματίσατε τον υπολογιστή, αυτό το έγγραφο δεν είχε αποθηκευτεί ποτέ. Το CherryTree το αποθήκευσε σε ένα αρχείο, που είναι τώρα ανοιχτό:\n"
+"\n"
+"%s\n"
+"\n"
+"Χρησιμοποιήστε το \"Αποθήκευση ως\" για να του δώσετε όνομα και θέση."
+
+#, c-format
+msgid ""
+"When you logged out or shut down the computer, your last changes were not "
+"saved in the document. CherryTree saved them in a copy, which is open now:\n"
+"\n"
+"%s\n"
+"\n"
+"The original file does not have these changes:\n"
+"\n"
+"%s\n"
+"\n"
+"Use \"Save As\" to give the copy a name and a place."
+msgstr "Όταν αποσυνδεθήκατε ή τερματίσατε τον υπολογιστή, οι τελευταίες αλλαγές σας δεν είχαν αποθηκευτεί στο έγγραφο. Το CherryTree τις αποθήκευσε σε ένα αντίγραφο, που είναι τώρα ανοιχτό:\n\n%s\n\nΤο αρχικό αρχείο δεν περιέχει αυτές τις αλλαγές:\n\n%s\n\nΧρησιμοποιήστε το \"Αποθήκευση ως\" για να δώσετε στο αντίγραφο όνομα και θέση."
+
+msgid ""
+"CherryTree saved changes in these files when you logged out or shut down the computer. They are not open now:\n"
+"\n"
+"%s\n"
+"\n"
+"Open them to see the changes. This message names them only once."
+msgstr ""
+"Το CherryTree αποθήκευσε αλλαγές σε αυτά τα αρχεία όταν αποσυνδεθήκατε ή τερματίσατε τον υπολογιστή. Δεν είναι ανοιχτά τώρα:\n"
+"\n"
+"%s\n"
+"\n"
+"Ανοίξτε τα για να δείτε τις αλλαγές. Αυτό το μήνυμα τα αναφέρει μόνο μία φορά."
 
 msgid "Password _Protection"
 msgstr "_Προστασία με κωδικό"
@@ -3428,6 +3573,11 @@ msgstr ""
 msgid "If you lose this password the content cannot be recovered."
 msgstr "Αν χάσετε αυτόν τον κωδικό, το περιεχόμενο δεν μπορεί να ανακτηθεί."
 
+msgid ""
+"The backups of the document still have this content without encryption. "
+"After the next save, CherryTree asks whether to delete them."
+msgstr "Τα αντίγραφα ασφαλείας του εγγράφου έχουν ακόμη αυτό το περιεχόμενο χωρίς κρυπτογράφηση. Μετά την επόμενη αποθήκευση το CherryTree ρωτά αν θα διαγραφούν."
+
 msgid "Menu Bar"
 msgstr "Γραμμή μενού"
 
@@ -3526,11 +3676,23 @@ msgstr "Το περιεχόμενό τους δεν θα εξαχθεί:"
 msgid "Continue anyway?"
 msgstr "Συνέχεια παρ' όλα αυτά;"
 
+msgid "These Password Protected Areas are Unlocked. Their content will be in the export:"
+msgstr "Αυτές οι περιοχές που προστατεύονται με κωδικό είναι ξεκλείδωτες. Το περιεχόμενό τους θα εξαχθεί:"
+
+msgid "The exported files will not be encrypted."
+msgstr "Τα αρχεία της εξαγωγής δεν θα είναι κρυπτογραφημένα."
+
 msgid "A password protected area cannot contain another one."
 msgstr "Μια περιοχή που προστατεύεται με κωδικό δεν μπορεί να περιέχει άλλη."
 
 msgid "Move out of the Password Protected Area?"
 msgstr "Μετακίνηση έξω από την περιοχή που προστατεύεται με κωδικό;"
+
+msgid "Copy out of the Password Protected Area?"
+msgstr "Αντιγραφή έξω από την περιοχή που προστατεύεται με κωδικό;"
+
+msgid "The copy will not be encrypted."
+msgstr "Το αντίγραφο δεν θα είναι κρυπτογραφημένο."
 
 msgid "This node and its subnodes will no longer be encrypted."
 msgstr ""
@@ -3939,6 +4101,15 @@ msgstr "Λάθος κωδικός"
 
 msgid "Failed to restore the content of the area."
 msgstr "Δεν ήταν δυνατή η επαναφορά του περιεχομένου της περιοχής."
+
+msgid ""
+"This file can still have old text of your protected nodes, without "
+"encryption. You can delete the file when you do not need its history."
+msgstr "Αυτό το αρχείο μπορεί να έχει ακόμα παλιό κείμενο των προστατευμένων κόμβων σας χωρίς κρυπτογράφηση. Μπορείτε να διαγράψετε το αρχείο αν δεν χρειάζεστε το ιστορικό του."
+
+#, c-format
+msgid "Another program has changed the file %s."
+msgstr "Ένα άλλο πρόγραμμα άλλαξε το αρχείο %s."
 
 msgid "Created:"
 msgstr "Δημιουργήθηκε:"

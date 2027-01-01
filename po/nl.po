@@ -166,6 +166,18 @@ msgstr "Annuleren"
 msgid "OK"
 msgstr "OK"
 
+msgid "Files and folders that could not be read:"
+msgstr "Bestanden en mappen die niet konden worden gelezen:"
+
+msgid "Pictures that could not be read:"
+msgstr "Afbeeldingen die niet konden worden gelezen:"
+
+msgid "Not everything could be imported."
+msgstr "Niet alles kon worden geïmporteerd."
+
+msgid "There is nothing of this kind in it."
+msgstr "Er staat niets van dit soort in."
+
 msgid "Rename"
 msgstr "Hernoemen"
 
@@ -175,6 +187,30 @@ msgstr "PNG afbeelding"
 #, c-format
 msgid "Write to %s Failed"
 msgstr "Schrijven naar %s mislukt"
+
+#, c-format
+msgid ""
+"The attached file '%s' was changed in another program, but it is not in the "
+"document any more."
+msgstr "Het bijgevoegde bestand '%s' is in een ander programma gewijzigd, maar het staat niet meer in het document."
+
+#, c-format
+msgid ""
+"The changed file is %s. Copy it to another folder if you need it: CherryTree "
+"deletes it when it closes."
+msgstr "Het gewijzigde bestand is %s. Kopieer het naar een andere map als u het nodig hebt: CherryTree verwijdert het bij het afsluiten."
+
+#, c-format
+msgid ""
+"An attached file was changed in another program, but its password protected "
+"area '%s' is locked."
+msgstr "Een bijgevoegd bestand is in een ander programma gewijzigd, maar het met een wachtwoord beveiligde gebied '%s' is vergrendeld."
+
+msgid "The change will be lost."
+msgstr "De wijziging gaat verloren."
+
+msgid "Unlock the area, and the change goes into its page."
+msgstr "Ontgrendel het gebied, dan komt de wijziging in de pagina ervan."
 
 #, c-format
 msgid "The Folder Link '%s' is Not Valid."
@@ -265,6 +301,13 @@ msgstr "Het bestand '%s' kon niet worden geïmporteerd."
 msgid "The file as it was before is now in %s"
 msgstr "Het bestand zoals het eerder was, staat nu in %s"
 
+#, c-format
+msgid "The document was damaged. Nodes that had no place in the tree: %s. They are now in the node \"%s\" at its end, and stay there when you save."
+msgstr "Het document was beschadigd. Knopen die geen plaats in de boom hadden: %s. Ze staan nu in de knoop \"%s\" aan het einde van de boom en blijven daar als u opslaat."
+
+msgid "Recovered Nodes"
+msgstr "Herstelde knopen"
+
 msgid "The document was saved, but the file could not be made smaller."
 msgstr "Het document is opgeslagen, maar het bestand kon niet kleiner worden gemaakt."
 
@@ -296,6 +339,11 @@ msgstr "Weet u zeker dat u <b>de knoop '%s' wilt verwijderen?</b>"
 
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "Deze knoop <b>heeft kinderen die ook zullen worden verwijderd!</b>"
+
+msgid ""
+"These Password Protected Areas are Locked. The nodes that are hidden in them "
+"will be Deleted too:"
+msgstr "Deze met een wachtwoord beveiligde gebieden zijn vergrendeld. De knooppunten die erin verborgen zijn, worden ook verwijderd:"
 
 msgid "Select the New Parent"
 msgstr "Selecteer de nieuwe ouder"
@@ -383,6 +431,14 @@ msgstr "Code kopiëren"
 
 msgid "Change CodeBox Properties"
 msgstr "Wijzig Codevak eigenschappen"
+
+msgid ""
+"This step cannot be undone or redone, because the text of the page is "
+"different now. The page stays as it is."
+msgstr "Deze stap kan niet ongedaan worden gemaakt of opnieuw worden uitgevoerd, omdat de tekst van de pagina nu anders is. De pagina blijft zoals hij is."
+
+msgid "This step cannot be undone or redone. Nothing was changed."
+msgstr "Deze stap kan niet ongedaan worden gemaakt of opnieuw worden uitgevoerd. Er is niets gewijzigd."
 
 msgid "Arabic"
 msgstr "Arabisch"
@@ -1181,6 +1237,34 @@ msgstr "Heeft u de externe applicatie afgesloten?"
 #, c-format
 msgid "Cannot Save: \"%s\" is Read-Only"
 msgstr "Kan niet opslaan: \"%s\" is alleen-lezen"
+
+msgid "The document is saved, and its protected area was checked."
+msgstr "Het document is opgeslagen en het beveiligde gebied is gecontroleerd."
+
+msgid "However, the backups of the document still have the content of the area without encryption. Anyone who can open the files can read the text that you have just protected, without the password."
+msgstr "Maar deze back-ups van het document hebben de inhoud van het gebied nog zonder versleuteling. Iedereen die deze bestanden kan openen, kan de tekst die u net hebt beveiligd zonder het wachtwoord lezen."
+
+#, c-format
+msgid "Number of Backup Files: %s"
+msgstr "Aantal back-upbestanden: %s"
+
+#, c-format
+msgid "Folder: %s"
+msgstr "Map: %s"
+
+msgid "The backups also have older versions of the other nodes."
+msgstr "Ze hebben ook oudere versies van de andere knopen."
+
+msgid "Delete the Backups without Encryption?"
+msgstr "De back-ups zonder versleuteling verwijderen?"
+
+msgid "Deleted files cannot be brought back."
+msgstr "Verwijderde bestanden kunnen niet worden teruggehaald."
+
+msgid ""
+"These backups could not be read or deleted. They can have the content of the "
+"protected area without encryption:"
+msgstr "Deze back-ups konden niet worden gelezen of verwijderd. Ze kunnen de inhoud van het beveiligde gebied zonder versleuteling hebben:"
 
 msgid "The Document was Reloaded After External Update to CT* File."
 msgstr "Dit document is herladen na een externe update van CT* bestand."
@@ -3180,13 +3264,34 @@ msgstr ""
 msgid "Failed to encrypt the file"
 msgstr "Encryptie bestand mislukt"
 
+#, c-format
+msgid ""
+"The timeline file of this document is damaged. It is now in %s, and the "
+"timeline goes on in a new file."
+msgstr "Het tijdlijnbestand van dit document is beschadigd. Het staat nu in %s, en de tijdlijn gaat verder in een nieuw bestand."
+
+#, c-format
+msgid ""
+"The timeline file %s could not be read or written. The document itself is "
+"not affected. CherryTree tries it again at each save, and until then the new "
+"entries of the timeline are not in the file."
+msgstr "Het tijdlijnbestand %s kon niet worden gelezen of geschreven. Het document zelf is niet aangetast. CherryTree probeert het bij elke keer opslaan opnieuw, en tot dan staan de nieuwe items van de tijdlijn niet in het bestand."
+
 msgid "A Restore From Backup Was Necessary For:"
 msgstr "Herstel uit backup was nodig voor:"
+
+#, c-format
+msgid "The file %s could not be read or written: %s"
+msgstr "Het bestand %s kon niet worden gelezen of geschreven: %s"
 
 #, c-format
 msgid "The database file %s is corrupt, see log for more details."
 msgstr ""
 "Het database bestand %s bevat fouten, zie het log-bestand voor meer info."
+
+#, c-format
+msgid "The file %s is in use by another program. Please try again."
+msgstr "Het bestand %s is in gebruik door een ander programma. Probeer het opnieuw."
 
 #, c-format
 msgid ""
@@ -3243,6 +3348,46 @@ msgstr ""
 #, c-format
 msgid "AI agent deletions allowed until %s"
 msgstr "Verwijderen door AI-agenten toegestaan tot %s"
+
+msgid ""
+"When you logged out or shut down the computer, this document had never been saved. CherryTree saved it in a file, which is open now:\n"
+"\n"
+"%s\n"
+"\n"
+"Use \"Save As\" to give it a name and a place."
+msgstr ""
+"Toen u zich afmeldde of de computer uitschakelde, was dit document nog nooit opgeslagen. CherryTree heeft het opgeslagen in een bestand, dat nu geopend is:\n"
+"\n"
+"%s\n"
+"\n"
+"Gebruik \"Opslaan als\" om het een naam en een plaats te geven."
+
+#, c-format
+msgid ""
+"When you logged out or shut down the computer, your last changes were not "
+"saved in the document. CherryTree saved them in a copy, which is open now:\n"
+"\n"
+"%s\n"
+"\n"
+"The original file does not have these changes:\n"
+"\n"
+"%s\n"
+"\n"
+"Use \"Save As\" to give the copy a name and a place."
+msgstr "Toen u zich afmeldde of de computer uitschakelde, waren uw laatste wijzigingen niet in het document opgeslagen. CherryTree heeft ze opgeslagen in een kopie, die nu geopend is:\n\n%s\n\nHet oorspronkelijke bestand bevat deze wijzigingen niet:\n\n%s\n\nGebruik \"Opslaan als\" om de kopie een naam en een plaats te geven."
+
+msgid ""
+"CherryTree saved changes in these files when you logged out or shut down the computer. They are not open now:\n"
+"\n"
+"%s\n"
+"\n"
+"Open them to see the changes. This message names them only once."
+msgstr ""
+"CherryTree heeft wijzigingen in deze bestanden opgeslagen toen u zich afmeldde of de computer uitschakelde. Ze zijn nu niet geopend:\n"
+"\n"
+"%s\n"
+"\n"
+"Open ze om de wijzigingen te zien. Dit bericht noemt ze maar één keer."
 
 msgid "Password _Protection"
 msgstr "_Wachtwoordbeveiliging"
@@ -3406,6 +3551,11 @@ msgstr "Deze knoop en alle subknopen worden in het document versleuteld."
 msgid "If you lose this password the content cannot be recovered."
 msgstr "Als u dit wachtwoord verliest, kan de inhoud niet worden hersteld."
 
+msgid ""
+"The backups of the document still have this content without encryption. "
+"After the next save, CherryTree asks whether to delete them."
+msgstr "De back-ups van het document hebben deze inhoud nog zonder versleuteling. Na de volgende keer opslaan vraagt CherryTree of ze verwijderd moeten worden."
+
 msgid "Menu Bar"
 msgstr "Menubalk"
 
@@ -3504,11 +3654,23 @@ msgstr "Hun inhoud wordt niet geëxporteerd:"
 msgid "Continue anyway?"
 msgstr "Toch doorgaan?"
 
+msgid "These Password Protected Areas are Unlocked. Their content will be in the export:"
+msgstr "Deze met een wachtwoord beveiligde gebieden zijn ontgrendeld. Hun inhoud wordt geëxporteerd:"
+
+msgid "The exported files will not be encrypted."
+msgstr "De geëxporteerde bestanden worden niet versleuteld."
+
 msgid "A password protected area cannot contain another one."
 msgstr "Een met een wachtwoord beveiligd gebied kan geen ander bevatten."
 
 msgid "Move out of the Password Protected Area?"
 msgstr "Uit het met een wachtwoord beveiligde gebied verplaatsen?"
+
+msgid "Copy out of the Password Protected Area?"
+msgstr "Uit het met een wachtwoord beveiligde gebied kopiëren?"
+
+msgid "The copy will not be encrypted."
+msgstr "De kopie wordt niet versleuteld."
 
 msgid "This node and its subnodes will no longer be encrypted."
 msgstr "Deze knoop en de subknopen worden dan niet meer versleuteld."
@@ -3915,6 +4077,15 @@ msgstr "Verkeerd wachtwoord"
 
 msgid "Failed to restore the content of the area."
 msgstr "De inhoud van het gebied kon niet worden hersteld."
+
+msgid ""
+"This file can still have old text of your protected nodes, without "
+"encryption. You can delete the file when you do not need its history."
+msgstr "Dit bestand kan nog oude tekst van uw beveiligde knopen bevatten, zonder versleuteling. U kunt het bestand verwijderen als u de geschiedenis ervan niet nodig hebt."
+
+#, c-format
+msgid "Another program has changed the file %s."
+msgstr "Een ander programma heeft het bestand %s gewijzigd."
 
 msgid "Created:"
 msgstr "Aangemaakt:"

@@ -163,6 +163,18 @@ msgstr "रद्द करें"
 msgid "OK"
 msgstr "ठीक है"
 
+msgid "Files and folders that could not be read:"
+msgstr "फ़ाइलें और फ़ोल्डर जो पढ़े नहीं जा सके:"
+
+msgid "Pictures that could not be read:"
+msgstr "चित्र जो पढ़े नहीं जा सके:"
+
+msgid "Not everything could be imported."
+msgstr "सब कुछ आयात नहीं हो सका।"
+
+msgid "There is nothing of this kind in it."
+msgstr "इसमें इस प्रकार का कुछ नहीं है।"
+
 msgid "Rename"
 msgstr "नाम बदलें"
 
@@ -172,6 +184,30 @@ msgstr "PNG छवि"
 #, c-format
 msgid "Write to %s Failed"
 msgstr "%s को लिखें विफल"
+
+#, c-format
+msgid ""
+"The attached file '%s' was changed in another program, but it is not in the "
+"document any more."
+msgstr "संलग्न फ़ाइल '%s' किसी दूसरे प्रोग्राम में बदली गई, लेकिन वह अब दस्तावेज़ में नहीं है।"
+
+#, c-format
+msgid ""
+"The changed file is %s. Copy it to another folder if you need it: CherryTree "
+"deletes it when it closes."
+msgstr "बदली हुई फ़ाइल %s है। यदि आपको इसकी ज़रूरत है, तो इसे किसी दूसरे फ़ोल्डर में कॉपी करें: CherryTree बंद होते समय इसे हटा देता है।"
+
+#, c-format
+msgid ""
+"An attached file was changed in another program, but its password protected "
+"area '%s' is locked."
+msgstr "एक संलग्न फ़ाइल किसी दूसरे प्रोग्राम में बदली गई, लेकिन पासवर्ड से सुरक्षित उसका क्षेत्र '%s' बंद है।"
+
+msgid "The change will be lost."
+msgstr "बदलाव खो जाएगा।"
+
+msgid "Unlock the area, and the change goes into its page."
+msgstr "क्षेत्र को खोलें, फिर बदलाव उसके पृष्ठ में चला जाएगा।"
 
 #, c-format
 msgid "The Folder Link '%s' is Not Valid."
@@ -258,6 +294,13 @@ msgstr "फ़ाइल '%s' आयात नहीं हो सकी।"
 msgid "The file as it was before is now in %s"
 msgstr "फ़ाइल जैसी पहले थी, अब यहाँ है: %s"
 
+#, c-format
+msgid "The document was damaged. Nodes that had no place in the tree: %s. They are now in the node \"%s\" at its end, and stay there when you save."
+msgstr "दस्तावेज़ क्षतिग्रस्त था। वे नोड जिनका ट्री में कोई स्थान नहीं था: %s। वे अब ट्री के अंत में नोड \"%s\" में हैं, और सहेजने पर वहीं रहेंगे।"
+
+msgid "Recovered Nodes"
+msgstr "पुनर्प्राप्त नोड"
+
 msgid "The document was saved, but the file could not be made smaller."
 msgstr "दस्तावेज़ सहेजा गया, लेकिन फ़ाइल को छोटा नहीं किया जा सका।"
 
@@ -289,6 +332,11 @@ msgstr "क्या आप निश्चित रूप से <b>नोड 
 
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "नोड में <b>बच्चे हैं, उन्हें भी हटा दिया जाएगा!</b>"
+
+msgid ""
+"These Password Protected Areas are Locked. The nodes that are hidden in them "
+"will be Deleted too:"
+msgstr "पासवर्ड से सुरक्षित ये क्षेत्र बंद हैं। इनमें छिपे नोड भी हटा दिए जाएँगे:"
 
 msgid "Select the New Parent"
 msgstr "नए पॆरॆंट का चयन करें"
@@ -372,6 +420,14 @@ msgstr "कोड कॉपी करें"
 
 msgid "Change CodeBox Properties"
 msgstr "कोडबॉक्स गुण बदलें"
+
+msgid ""
+"This step cannot be undone or redone, because the text of the page is "
+"different now. The page stays as it is."
+msgstr "यह चरण पूर्ववत या फिर से नहीं किया जा सकता, क्योंकि पृष्ठ का पाठ अब अलग है। पृष्ठ जैसा है वैसा ही रहता है।"
+
+msgid "This step cannot be undone or redone. Nothing was changed."
+msgstr "यह चरण पूर्ववत या फिर से नहीं किया जा सकता। कुछ भी नहीं बदला गया।"
 
 msgid "Arabic"
 msgstr "अरबी"
@@ -1162,6 +1218,34 @@ msgstr "क्या आपने बाहरी अनुप्रयोगो
 #, c-format
 msgid "Cannot Save: \"%s\" is Read-Only"
 msgstr "सहेज नहीं सकते: \"%s\" केवल पढ़ने के लिए है"
+
+msgid "The document is saved, and its protected area was checked."
+msgstr "दस्तावेज़ सहेज लिया गया है और उसके सुरक्षित क्षेत्र की जाँच हो गई है।"
+
+msgid "However, the backups of the document still have the content of the area without encryption. Anyone who can open the files can read the text that you have just protected, without the password."
+msgstr "लेकिन दस्तावेज़ के इन बैकअप में क्षेत्र की सामग्री अब भी बिना एन्क्रिप्शन के है। जो कोई भी इन फ़ाइलों को खोल सकता है, वह आपके अभी सुरक्षित किए गए पाठ को पासवर्ड के बिना पढ़ सकता है।"
+
+#, c-format
+msgid "Number of Backup Files: %s"
+msgstr "बैकअप फ़ाइलों की संख्या: %s"
+
+#, c-format
+msgid "Folder: %s"
+msgstr "फ़ोल्डर: %s"
+
+msgid "The backups also have older versions of the other nodes."
+msgstr "इनमें दूसरे नोड के पुराने संस्करण भी हैं।"
+
+msgid "Delete the Backups without Encryption?"
+msgstr "बिना एन्क्रिप्शन वाले बैकअप हटाएँ?"
+
+msgid "Deleted files cannot be brought back."
+msgstr "हटाई गई फ़ाइलें वापस नहीं लाई जा सकतीं।"
+
+msgid ""
+"These backups could not be read or deleted. They can have the content of the "
+"protected area without encryption:"
+msgstr "ये बैकअप पढ़े या हटाए नहीं जा सके। इनमें सुरक्षित क्षेत्र की सामग्री बिना एन्क्रिप्शन के हो सकती है:"
 
 msgid "The Document was Reloaded After External Update to CT* File."
 msgstr "दस्तावेज़ को CT* फ़ाइल में बाहरी अद्यतन के बाद पुनः लोड किया गया था"
@@ -3151,12 +3235,33 @@ msgstr "सहेजे गए दस्तावेज़ की अखंड�
 msgid "Failed to encrypt the file"
 msgstr "फ़ाइल एन्क्रिप्ट करने में विफल"
 
+#, c-format
+msgid ""
+"The timeline file of this document is damaged. It is now in %s, and the "
+"timeline goes on in a new file."
+msgstr "इस दस्तावेज़ की समयरेखा फ़ाइल क्षतिग्रस्त है। वह अब %s में है, और समयरेखा एक नई फ़ाइल में जारी है।"
+
+#, c-format
+msgid ""
+"The timeline file %s could not be read or written. The document itself is "
+"not affected. CherryTree tries it again at each save, and until then the new "
+"entries of the timeline are not in the file."
+msgstr "समयरेखा फ़ाइल %s पढ़ी या लिखी नहीं जा सकी। दस्तावेज़ पर कोई असर नहीं पड़ा है। CherryTree हर बार सहेजने पर फिर से कोशिश करता है, और तब तक समयरेखा की नई प्रविष्टियाँ फ़ाइल में नहीं हैं।"
+
 msgid "A Restore From Backup Was Necessary For:"
 msgstr "इसके लिए बैकअप से पुनर्स्थापना आवश्यक था:"
 
 #, c-format
+msgid "The file %s could not be read or written: %s"
+msgstr "फ़ाइल %s पढ़ी या लिखी नहीं जा सकी: %s"
+
+#, c-format
 msgid "The database file %s is corrupt, see log for more details."
 msgstr "डेटाबेस फ़ाइल %s दूषित है, अधिक विवरण के लिए लॉग देखें।"
+
+#, c-format
+msgid "The file %s is in use by another program. Please try again."
+msgstr "फ़ाइल %s किसी दूसरे प्रोग्राम द्वारा उपयोग में है। कृपया फिर से प्रयास करें।"
 
 #, c-format
 msgid ""
@@ -3205,6 +3310,46 @@ msgstr "इस प्रारूप में पासवर्ड से स�
 #, c-format
 msgid "AI agent deletions allowed until %s"
 msgstr "AI एजेंटों को %s तक हटाने की अनुमति है"
+
+msgid ""
+"When you logged out or shut down the computer, this document had never been saved. CherryTree saved it in a file, which is open now:\n"
+"\n"
+"%s\n"
+"\n"
+"Use \"Save As\" to give it a name and a place."
+msgstr ""
+"जब आपने लॉग आउट किया या कंप्यूटर बंद किया, तब यह दस्तावेज़ कभी सहेजा नहीं गया था। CherryTree ने इसे एक फ़ाइल में सहेजा, जो अब खुली है:\n"
+"\n"
+"%s\n"
+"\n"
+"इसे नाम और जगह देने के लिए \"इस रूप सहेजें\" का उपयोग करें।"
+
+#, c-format
+msgid ""
+"When you logged out or shut down the computer, your last changes were not "
+"saved in the document. CherryTree saved them in a copy, which is open now:\n"
+"\n"
+"%s\n"
+"\n"
+"The original file does not have these changes:\n"
+"\n"
+"%s\n"
+"\n"
+"Use \"Save As\" to give the copy a name and a place."
+msgstr "जब आपने लॉग आउट किया या कंप्यूटर बंद किया, तब आपके अंतिम बदलाव दस्तावेज़ में सहेजे नहीं गए थे। CherryTree ने उन्हें एक प्रति में सहेजा, जो अब खुली है:\n\n%s\n\nमूल फ़ाइल में ये बदलाव नहीं हैं:\n\n%s\n\nप्रति को नाम और जगह देने के लिए \"इस रूप सहेजें\" का उपयोग करें।"
+
+msgid ""
+"CherryTree saved changes in these files when you logged out or shut down the computer. They are not open now:\n"
+"\n"
+"%s\n"
+"\n"
+"Open them to see the changes. This message names them only once."
+msgstr ""
+"जब आपने लॉग आउट किया या कंप्यूटर बंद किया, तब CherryTree ने इन फ़ाइलों में बदलाव सहेजे। ये अभी खुली नहीं हैं:\n"
+"\n"
+"%s\n"
+"\n"
+"बदलाव देखने के लिए इन्हें खोलें। यह संदेश इन्हें केवल एक बार बताता है।"
 
 msgid "Password _Protection"
 msgstr "पासवर्ड सुरक्षा"
@@ -3367,6 +3512,11 @@ msgstr "यह नोड और इसके सभी सबनोड दस्
 msgid "If you lose this password the content cannot be recovered."
 msgstr "यह पासवर्ड खो जाने पर सामग्री वापस नहीं मिल सकती।"
 
+msgid ""
+"The backups of the document still have this content without encryption. "
+"After the next save, CherryTree asks whether to delete them."
+msgstr "दस्तावेज़ के बैकअप में यह सामग्री अब भी बिना एन्क्रिप्शन के है। अगली बार सहेजने के बाद CherryTree पूछेगा कि उन्हें हटाना है या नहीं।"
+
 msgid "Menu Bar"
 msgstr "मेनू पट्टी"
 
@@ -3461,11 +3611,23 @@ msgstr "उनकी सामग्री निर्यात में श�
 msgid "Continue anyway?"
 msgstr "फिर भी जारी रखें?"
 
+msgid "These Password Protected Areas are Unlocked. Their content will be in the export:"
+msgstr "पासवर्ड से सुरक्षित ये क्षेत्र खुले हैं। उनकी सामग्री निर्यात में शामिल होगी:"
+
+msgid "The exported files will not be encrypted."
+msgstr "निर्यात की गई फ़ाइलें एन्क्रिप्ट नहीं होंगी।"
+
 msgid "A password protected area cannot contain another one."
 msgstr "पासवर्ड से सुरक्षित क्षेत्र में दूसरा ऐसा क्षेत्र नहीं हो सकता।"
 
 msgid "Move out of the Password Protected Area?"
 msgstr "पासवर्ड से सुरक्षित क्षेत्र से बाहर ले जाएँ?"
+
+msgid "Copy out of the Password Protected Area?"
+msgstr "पासवर्ड से सुरक्षित क्षेत्र से बाहर कॉपी करें?"
+
+msgid "The copy will not be encrypted."
+msgstr "कॉपी एन्क्रिप्ट नहीं होगी।"
 
 msgid "This node and its subnodes will no longer be encrypted."
 msgstr "यह नोड और इसके सबनोड अब एन्क्रिप्ट नहीं रहेंगे।"
@@ -3861,6 +4023,15 @@ msgstr "गलत पासवर्ड"
 
 msgid "Failed to restore the content of the area."
 msgstr "क्षेत्र की सामग्री बहाल नहीं हो सकी।"
+
+msgid ""
+"This file can still have old text of your protected nodes, without "
+"encryption. You can delete the file when you do not need its history."
+msgstr "इस फ़ाइल में अब भी आपके सुरक्षित नोड का पुराना पाठ बिना एन्क्रिप्शन के हो सकता है। यदि आपको इसका इतिहास नहीं चाहिए, तो आप फ़ाइल हटा सकते हैं।"
+
+#, c-format
+msgid "Another program has changed the file %s."
+msgstr "किसी दूसरे प्रोग्राम ने फ़ाइल %s को बदल दिया है।"
 
 msgid "Created:"
 msgstr "निर्मित:"

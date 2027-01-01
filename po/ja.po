@@ -165,6 +165,18 @@ msgstr "キャンセル"
 msgid "OK"
 msgstr "OK"
 
+msgid "Files and folders that could not be read:"
+msgstr "読み込めなかったファイルとフォルダー:"
+
+msgid "Pictures that could not be read:"
+msgstr "読み込めなかった画像:"
+
+msgid "Not everything could be imported."
+msgstr "インポートできなかったものがあります。"
+
+msgid "There is nothing of this kind in it."
+msgstr "この種類の内容は含まれていません。"
+
 msgid "Rename"
 msgstr "名前変更"
 
@@ -174,6 +186,30 @@ msgstr "PNG 画像"
 #, c-format
 msgid "Write to %s Failed"
 msgstr "'%s' への書き出しに失敗しました"
+
+#, c-format
+msgid ""
+"The attached file '%s' was changed in another program, but it is not in the "
+"document any more."
+msgstr "添付ファイル '%s' が別のプログラムで変更されましたが、もうドキュメント内にありません。"
+
+#, c-format
+msgid ""
+"The changed file is %s. Copy it to another folder if you need it: CherryTree "
+"deletes it when it closes."
+msgstr "変更されたファイルは %s です。必要な場合は別のフォルダーにコピーしてください。CherryTree は終了時にこのファイルを削除します。"
+
+#, c-format
+msgid ""
+"An attached file was changed in another program, but its password protected "
+"area '%s' is locked."
+msgstr "添付ファイルが別のプログラムで変更されましたが、パスワードで保護された領域 '%s' はロックされています。"
+
+msgid "The change will be lost."
+msgstr "変更は失われます。"
+
+msgid "Unlock the area, and the change goes into its page."
+msgstr "領域のロックを解除すると、変更がそのページに入ります。"
 
 #, c-format
 msgid "The Folder Link '%s' is Not Valid."
@@ -262,6 +298,13 @@ msgstr "ファイル '%s' をインポートできませんでした。"
 msgid "The file as it was before is now in %s"
 msgstr "以前の状態のファイルは現在 %s にあります"
 
+#, c-format
+msgid "The document was damaged. Nodes that had no place in the tree: %s. They are now in the node \"%s\" at its end, and stay there when you save."
+msgstr "ドキュメントが破損していました。ツリーに場所がなかったノード: %s。現在はツリーの末尾のノード「%s」にあり、保存してもそこに残ります。"
+
+msgid "Recovered Nodes"
+msgstr "復元されたノード"
+
 msgid "The document was saved, but the file could not be made smaller."
 msgstr "ドキュメントは保存されましたが、ファイルを小さくできませんでした。"
 
@@ -293,6 +336,11 @@ msgstr "<b>'%s' ノードを削除しますか？</b>"
 
 msgid "The node <b>has Children, they will be Deleted too!</b>"
 msgstr "<b>子孫ノードもすべて削除されます！</b>"
+
+msgid ""
+"These Password Protected Areas are Locked. The nodes that are hidden in them "
+"will be Deleted too:"
+msgstr "これらのパスワードで保護された領域はロックされています。中に隠れているノードも削除されます:"
 
 msgid "Select the New Parent"
 msgstr "新しい親ノードを選択"
@@ -376,6 +424,14 @@ msgstr "コード をコピー"
 
 msgid "Change CodeBox Properties"
 msgstr "コード ボックスのプロパティを変更"
+
+msgid ""
+"This step cannot be undone or redone, because the text of the page is "
+"different now. The page stays as it is."
+msgstr "ページのテキストが変わっているため、この操作は元に戻すこともやり直すこともできません。ページはそのまま残ります。"
+
+msgid "This step cannot be undone or redone. Nothing was changed."
+msgstr "この操作は元に戻すこともやり直すこともできません。何も変更されていません。"
 
 msgid "Arabic"
 msgstr "アラビア語"
@@ -1169,6 +1225,34 @@ msgstr "外部アプリケーションを終了しましたか？"
 #, c-format
 msgid "Cannot Save: \"%s\" is Read-Only"
 msgstr "保存できません: \"%s\" は読み取り専用です"
+
+msgid "The document is saved, and its protected area was checked."
+msgstr "ドキュメントは保存され、保護された領域は確認されました。"
+
+msgid "However, the backups of the document still have the content of the area without encryption. Anyone who can open the files can read the text that you have just protected, without the password."
+msgstr "ただし、このドキュメントの次のバックアップには、領域の内容が暗号化されずに残っています。これらのファイルを開ける人は誰でも、いま保護したテキストをパスワードなしで読むことができます。"
+
+#, c-format
+msgid "Number of Backup Files: %s"
+msgstr "バックアップファイル数: %s"
+
+#, c-format
+msgid "Folder: %s"
+msgstr "フォルダー: %s"
+
+msgid "The backups also have older versions of the other nodes."
+msgstr "ほかのノードの古い版も含まれています。"
+
+msgid "Delete the Backups without Encryption?"
+msgstr "暗号化されていないバックアップを削除しますか?"
+
+msgid "Deleted files cannot be brought back."
+msgstr "削除したファイルは元に戻せません。"
+
+msgid ""
+"These backups could not be read or deleted. They can have the content of the "
+"protected area without encryption:"
+msgstr "次のバックアップは読み取りまたは削除ができませんでした。保護された領域の内容が暗号化されずに含まれている可能性があります:"
 
 msgid "The Document was Reloaded After External Update to CT* File."
 msgstr "外部でCT* ファイルが更新されたため、ドキュメントを再読み込みしました。"
@@ -3163,12 +3247,33 @@ msgstr ""
 msgid "Failed to encrypt the file"
 msgstr "ファイルの暗号化に失敗しました"
 
+#, c-format
+msgid ""
+"The timeline file of this document is damaged. It is now in %s, and the "
+"timeline goes on in a new file."
+msgstr "このドキュメントのタイムラインファイルは破損しています。ファイルは %s に移動され、タイムラインは新しいファイルで続きます。"
+
+#, c-format
+msgid ""
+"The timeline file %s could not be read or written. The document itself is "
+"not affected. CherryTree tries it again at each save, and until then the new "
+"entries of the timeline are not in the file."
+msgstr "タイムラインファイル %s を読み書きできませんでした。ドキュメント自体に影響はありません。CherryTree は保存のたびに再試行します。それまで、タイムラインの新しい項目はファイルに入りません。"
+
 msgid "A Restore From Backup Was Necessary For:"
 msgstr "バックアップからの復元が必要:"
 
 #, c-format
+msgid "The file %s could not be read or written: %s"
+msgstr "ファイル %s の読み込みまたは書き込みができませんでした: %s"
+
+#, c-format
 msgid "The database file %s is corrupt, see log for more details."
 msgstr "データベースファイル %s が破損しています。 詳細はログファイル参照。"
+
+#, c-format
+msgid "The file %s is in use by another program. Please try again."
+msgstr "ファイル %s は別のプログラムが使用中です。もう一度お試しください。"
 
 #, c-format
 msgid ""
@@ -3224,6 +3329,46 @@ msgstr ""
 #, c-format
 msgid "AI agent deletions allowed until %s"
 msgstr "AI エージェントによる削除を %s まで許可しています"
+
+msgid ""
+"When you logged out or shut down the computer, this document had never been saved. CherryTree saved it in a file, which is open now:\n"
+"\n"
+"%s\n"
+"\n"
+"Use \"Save As\" to give it a name and a place."
+msgstr ""
+"ログアウトまたはコンピューターのシャットダウンのとき、この文書は一度も保存されていませんでした。CherryTree は文書をファイルに保存しました。現在そのファイルを開いています:\n"
+"\n"
+"%s\n"
+"\n"
+"「名前を付けて保存」で名前と場所を指定してください。"
+
+#, c-format
+msgid ""
+"When you logged out or shut down the computer, your last changes were not "
+"saved in the document. CherryTree saved them in a copy, which is open now:\n"
+"\n"
+"%s\n"
+"\n"
+"The original file does not have these changes:\n"
+"\n"
+"%s\n"
+"\n"
+"Use \"Save As\" to give the copy a name and a place."
+msgstr "ログアウトまたはコンピューターのシャットダウンのとき、最後の変更は文書に保存されていませんでした。CherryTree は変更をコピーに保存しました。現在そのコピーを開いています:\n\n%s\n\n元のファイルにはこれらの変更がありません:\n\n%s\n\n「名前を付けて保存」でコピーの名前と場所を指定してください。"
+
+msgid ""
+"CherryTree saved changes in these files when you logged out or shut down the computer. They are not open now:\n"
+"\n"
+"%s\n"
+"\n"
+"Open them to see the changes. This message names them only once."
+msgstr ""
+"ログアウトまたはコンピューターのシャットダウンのとき、CherryTree は変更を次のファイルに保存しました。これらは現在開いていません:\n"
+"\n"
+"%s\n"
+"\n"
+"変更を見るにはファイルを開いてください。このメッセージでの表示は一度だけです。"
 
 msgid "Password _Protection"
 msgstr "パスワード保護(_P)"
@@ -3387,6 +3532,11 @@ msgstr "このノードとすべてのサブノードは、ドキュメント内
 msgid "If you lose this password the content cannot be recovered."
 msgstr "このパスワードをなくすと、内容は復元できません。"
 
+msgid ""
+"The backups of the document still have this content without encryption. "
+"After the next save, CherryTree asks whether to delete them."
+msgstr "ドキュメントのバックアップには、この内容が暗号化されずに残っています。次の保存のあと、CherryTree はそれらを削除するかどうかを確認します。"
+
 msgid "Menu Bar"
 msgstr "メニューバー"
 
@@ -3482,11 +3632,23 @@ msgstr "その内容はエクスポートに含まれません:"
 msgid "Continue anyway?"
 msgstr "続けますか?"
 
+msgid "These Password Protected Areas are Unlocked. Their content will be in the export:"
+msgstr "パスワードで保護された次の領域はロックが解除されています。その内容はエクスポートに含まれます:"
+
+msgid "The exported files will not be encrypted."
+msgstr "エクスポートされるファイルは暗号化されません。"
+
 msgid "A password protected area cannot contain another one."
 msgstr "パスワードで保護された領域の中に別の保護領域は作れません。"
 
 msgid "Move out of the Password Protected Area?"
 msgstr "パスワードで保護された領域の外へ移動しますか?"
+
+msgid "Copy out of the Password Protected Area?"
+msgstr "パスワードで保護された領域の外へコピーしますか?"
+
+msgid "The copy will not be encrypted."
+msgstr "コピーは暗号化されません。"
 
 msgid "This node and its subnodes will no longer be encrypted."
 msgstr "このノードとサブノードは暗号化されなくなります。"
@@ -3889,6 +4051,15 @@ msgstr "パスワードが違います"
 
 msgid "Failed to restore the content of the area."
 msgstr "領域の内容を復元できませんでした。"
+
+msgid ""
+"This file can still have old text of your protected nodes, without "
+"encryption. You can delete the file when you do not need its history."
+msgstr "このファイルには、保護されたノードの古いテキストが暗号化されずに残っている可能性があります。履歴が不要な場合は、このファイルを削除できます。"
+
+#, c-format
+msgid "Another program has changed the file %s."
+msgstr "別のプログラムがファイル %s を変更しました。"
 
 msgid "Created:"
 msgstr "作成:"
