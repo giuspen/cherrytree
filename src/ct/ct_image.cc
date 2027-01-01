@@ -1,7 +1,7 @@
 /*
  * ct_image.cc
  *
- * Copyright 2009-2026
+ * Copyright 2009-2027
  * Giuseppe Penone <giuspen@gmail.com>
  * Evgenii Gurianov <https://github.com/txe>
  *
@@ -619,19 +619,19 @@ static Glib::RefPtr<Gdk::Pixbuf> _load_stock_pixbuf(CtMainWin* pCtMainWin, const
 #ifdef _WIN32
     const fs::path latexBinDir{CONSOLE_BIN_PREFIX};
     const std::string texFormatsArg = CONSOLE_BIN_PREFIX[0]
-                                    ? fmt::sprintf(" --cnf-line=TEXFORMATS=\"%s\"", latexBinDir.string())
+                                    ? fmt::format(" --cnf-line=TEXFORMATS=\"{}\"", latexBinDir.string())
                                     : "";
-    cmd = fmt::sprintf("%s --interaction=batchmode -no-shell-escape --cnf-line=openin_any=p --cnf-line=openout_any=p%s -output-directory=. %s"
-                       , get_latex_bin_cmd(), texFormatsArg, tex_basename.c_str());
+    cmd = fmt::format("{} --interaction=batchmode -no-shell-escape --cnf-line=openin_any=p --cnf-line=openout_any=p{} -output-directory=. {}"
+                      , get_latex_bin_cmd(), texFormatsArg, tex_basename.c_str());
     success = CtMiscUtil::system_cmd(cmd.c_str(), tmp_dirpath.c_str());
 #else /* !_WIN32 */
     const std::string latex_bin_cmd = get_latex_bin_cmd();
     if (latex_bin_cmd.find("&&") == std::string::npos) {
         g_autofree gchar* quoted_tmp_dir = g_shell_quote(tmp_dirpath.c_str());
         g_autofree gchar* quoted_tex_basename = g_shell_quote(tex_basename.c_str());
-        cmd = fmt::sprintf("cd %s && %s --interaction=batchmode -no-shell-escape --cnf-line=openin_any=p --cnf-line=openout_any=p -output-directory=. %s"
-                           CONSOLE_SILENCE_OUTPUT
-                           , quoted_tmp_dir, latex_bin_cmd.c_str(), quoted_tex_basename);
+        cmd = fmt::format("cd {} && {} --interaction=batchmode -no-shell-escape --cnf-line=openin_any=p --cnf-line=openout_any=p -output-directory=. {}"
+                          CONSOLE_SILENCE_OUTPUT
+                          , quoted_tmp_dir, latex_bin_cmd.c_str(), quoted_tex_basename);
         success = CtMiscUtil::system_cmd(cmd.c_str(), "");
     }
     else {
@@ -642,18 +642,18 @@ static Glib::RefPtr<Gdk::Pixbuf> _load_stock_pixbuf(CtMainWin* pCtMainWin, const
         g_autofree gchar* quoted_tmp_dir = g_shell_quote(tmp_dirpath.c_str());
         g_autofree gchar* quoted_tex_basename = g_shell_quote(tex_basename.c_str());
         g_autofree gchar* quoted_latex_exe = g_shell_quote(latex_exe.c_str());
-        cmd = fmt::sprintf("cd %s && %s --interaction=batchmode -no-shell-escape --cnf-line=openin_any=p --cnf-line=openout_any=p -output-directory=. %s"
-                   CONSOLE_SILENCE_OUTPUT
-                   , quoted_tmp_dir, quoted_latex_exe, quoted_tex_basename);
+        cmd = fmt::format("cd {} && {} --interaction=batchmode -no-shell-escape --cnf-line=openin_any=p --cnf-line=openout_any=p -output-directory=. {}"
+                          CONSOLE_SILENCE_OUTPUT
+                          , quoted_tmp_dir, quoted_latex_exe, quoted_tex_basename);
         success = CtMiscUtil::system_cmd(cmd.c_str(), "");
     #elif defined(_SNAP_BUILD)
         const fs::path latex_exe{ "/snap/cherrytree/current/TinyTeX/bin/x86_64-linux/latex" };
         g_autofree gchar* quoted_tmp_dir = g_shell_quote(tmp_dirpath.c_str());
         g_autofree gchar* quoted_tex_basename = g_shell_quote(tex_basename.c_str());
         g_autofree gchar* quoted_latex_exe = g_shell_quote(latex_exe.c_str());
-        cmd = fmt::sprintf("cd %s && %s --interaction=batchmode -no-shell-escape --cnf-line=openin_any=p --cnf-line=openout_any=p -output-directory=. %s"
-                   CONSOLE_SILENCE_OUTPUT
-                   , quoted_tmp_dir, quoted_latex_exe, quoted_tex_basename);
+        cmd = fmt::format("cd {} && {} --interaction=batchmode -no-shell-escape --cnf-line=openin_any=p --cnf-line=openout_any=p -output-directory=. {}"
+                          CONSOLE_SILENCE_OUTPUT
+                          , quoted_tmp_dir, quoted_latex_exe, quoted_tex_basename);
         success = CtMiscUtil::system_cmd(cmd.c_str(), "");
     #else
         // Portable/package builds may prepend a command chain (for example AppImage: "cd ... && ./latex").
@@ -666,16 +666,16 @@ static Glib::RefPtr<Gdk::Pixbuf> _load_stock_pixbuf(CtMainWin* pCtMainWin, const
             g_autofree gchar* quoted_tmp_dir = g_shell_quote(tmp_dirpath.c_str());
             g_autofree gchar* quoted_tex_basename = g_shell_quote(tex_basename.c_str());
             g_autofree gchar* quoted_latex_exe = g_shell_quote(latex_exe.c_str());
-            cmd = fmt::sprintf("cd %s && %s --interaction=batchmode -no-shell-escape --cnf-line=openin_any=p --cnf-line=openout_any=p -output-directory=. %s"
-                               CONSOLE_SILENCE_OUTPUT
-                               , quoted_tmp_dir, quoted_latex_exe, quoted_tex_basename);
+            cmd = fmt::format("cd {} && {} --interaction=batchmode -no-shell-escape --cnf-line=openin_any=p --cnf-line=openout_any=p -output-directory=. {}"
+                              CONSOLE_SILENCE_OUTPUT
+                              , quoted_tmp_dir, quoted_latex_exe, quoted_tex_basename);
             success = CtMiscUtil::system_cmd(cmd.c_str(), "");
         }
         else {
             // Fallback for unexpected command formats.
-            cmd = fmt::sprintf("%s --interaction=batchmode -no-shell-escape --cnf-line=openin_any=p --cnf-line=openout_any=p -output-directory=%s %s"
-                               CONSOLE_SILENCE_OUTPUT
-                               , latex_bin_cmd.c_str(), tmp_dirpath.c_str(), tmp_filepath_tex.c_str());
+            cmd = fmt::format("{} --interaction=batchmode -no-shell-escape --cnf-line=openin_any=p --cnf-line=openout_any=p -output-directory={} {}"
+                              CONSOLE_SILENCE_OUTPUT
+                              , latex_bin_cmd.c_str(), tmp_dirpath.c_str(), tmp_filepath_tex.c_str());
             success = CtMiscUtil::system_cmd(cmd.c_str(), CONSOLE_BIN_PREFIX);
         }
 #endif
@@ -691,11 +691,11 @@ static Glib::RefPtr<Gdk::Pixbuf> _load_stock_pixbuf(CtMainWin* pCtMainWin, const
     }
     const fs::path tmp_filepath_png = tmp_filepath_noext + "png";
     const int latexSizeDpi = zoom * pCtMainWin->get_ct_config()->latexSizeDpi;
-    cmd = fmt::sprintf("%s -q -T tight -D %d %s -o %s"
+    cmd = fmt::format("{} -q -T tight -D {} {} -o {}"
 #ifndef _WIN32
-                       CONSOLE_SILENCE_OUTPUT
+                      CONSOLE_SILENCE_OUTPUT
 #endif /* !_WIN32 */
-                       , get_dvipng_bin_cmd(), latexSizeDpi, tmp_filepath_dvi.c_str(), tmp_filepath_png.c_str());
+                      , get_dvipng_bin_cmd(), latexSizeDpi, tmp_filepath_dvi.c_str(), tmp_filepath_png.c_str());
     success = CtMiscUtil::system_cmd(cmd.c_str(), CONSOLE_BIN_PREFIX);
     if (not success or not fs::is_regular_file(tmp_filepath_png)) {
         if (success) spdlog::debug("!! cmd '{}' ok but missing {}", cmd, tmp_filepath_png.c_str());
@@ -721,16 +721,16 @@ static Glib::RefPtr<Gdk::Pixbuf> _load_stock_pixbuf(CtMainWin* pCtMainWin, const
         return;
     }
     _renderingBinariesTested = true;
-    _renderingBinariesLatexOk = CtMiscUtil::system_cmd(fmt::sprintf("%s --version"
+    _renderingBinariesLatexOk = CtMiscUtil::system_cmd(fmt::format("{} --version"
 #ifndef _WIN32
-                                                                    CONSOLE_SILENCE_OUTPUT
+                                                                   CONSOLE_SILENCE_OUTPUT
 #endif /* !_WIN32 */
-                                                                    , get_latex_bin_cmd()).c_str(), CONSOLE_BIN_PREFIX);
-    _renderingBinariesDviPngOk = CtMiscUtil::system_cmd(fmt::sprintf("%s --version"
+                                                                   , get_latex_bin_cmd()).c_str(), CONSOLE_BIN_PREFIX);
+    _renderingBinariesDviPngOk = CtMiscUtil::system_cmd(fmt::format("{} --version"
 #ifndef _WIN32
-                                                                    CONSOLE_SILENCE_OUTPUT
+                                                                   CONSOLE_SILENCE_OUTPUT
 #endif /* !_WIN32 */
-                                                                    , get_dvipng_bin_cmd()).c_str(), CONSOLE_BIN_PREFIX);
+                                                                   , get_dvipng_bin_cmd()).c_str(), CONSOLE_BIN_PREFIX);
 }
 
 /*static*/Glib::ustring CtImageLatex::getRenderingErrorMessage(const Glib::ustring* pLatexText)
