@@ -1,7 +1,7 @@
 /*
  * ct_main_win_events.cc
  *
- * Copyright 2009-2026
+ * Copyright 2009-2027
  * Giuseppe Penone <giuspen@gmail.com>
  * Evgenii Gurianov <https://github.com/txe>
  *
@@ -540,6 +540,9 @@ bool CtMainWin::_on_textview_event(GdkEvent* event)
                 }
             }
             else {
+                if (not _uCtActions->_is_curr_node_not_read_only_or_error()) {
+                    return true;
+                }
                 Gtk::TextIter iter_sel_start, iter_sel_end;
                 curr_buffer->get_selection_bounds(iter_sel_start, iter_sel_end);
                 return CtList{_pCtConfig, curr_buffer}.selection_indent(iter_sel_start, iter_sel_end, false/*level_increase*/);
@@ -592,6 +595,9 @@ bool CtMainWin::_on_textview_event(GdkEvent* event)
             Gtk::TextIter iter_sel_start, iter_sel_end;
             curr_buffer->get_selection_bounds(iter_sel_start, iter_sel_end);
             const int num_chars = iter_sel_end.get_offset() - iter_sel_start.get_offset();
+            if (not _uCtActions->_is_curr_node_not_read_only_or_error()) {
+                return true;
+            }
             if (CtList{_pCtConfig, curr_buffer}.selection_indent(iter_sel_start, iter_sel_end, true/*level_increase*/)) {
                 return true;
             }
