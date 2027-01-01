@@ -86,7 +86,7 @@ bool CtTableCommon::on_table_button_press_event(GdkEventButton* event)
 {
     _pCtMainWin->activate_editor_for_widget(this);
     _pCtMainWin->get_ct_actions()->curr_table_anchor = this;
-    if (event->button != 3/*right button*/ and event->type != GDK_2BUTTON_PRESS and event->type != GDK_3BUTTON_PRESS) {
+    if (event->type != GDK_2BUTTON_PRESS and event->type != GDK_3BUTTON_PRESS) {
         _pCtMainWin->get_ct_actions()->object_set_selection(this);
     }
     return false;
@@ -99,6 +99,7 @@ void CtTableCommon::on_cell_populate_popup(Gtk::Menu* menu)
     const size_t rowIdx = current_row();
     const size_t colIdx = current_column();
     _pCtMainWin->get_ct_actions()->curr_table_anchor = this;
+    _pCtMainWin->get_ct_actions()->object_set_selection(this);
     const bool first_row = 0 == rowIdx;
     const bool first_col = 0 == colIdx;
     const bool last_row = get_num_rows()-1 == rowIdx;

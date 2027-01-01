@@ -1,7 +1,7 @@
 /*
  * ct_codebox.cc
  *
- * Copyright 2009-2026
+ * Copyright 2009-2027
  * Giuseppe Penone <giuspen@gmail.com>
  * Evgenii Gurianov <https://github.com/txe>
  *
@@ -208,6 +208,7 @@ CtCodebox::CtCodebox(CtMainWin* pCtMainWin,
     _ctTextview.mm().signal_populate_popup().connect([this](Gtk::Menu* menu){
         if (not _pCtMainWin->user_active()) return;
         _pCtMainWin->get_ct_actions()->curr_codebox_anchor = this;
+        _pCtMainWin->get_ct_actions()->object_set_selection(this);
         _pCtMainWin->get_ct_menu().build_popup_menu(menu, CtMenu::POPUP_MENU_TYPE::Codebox);
     });
     _ctTextview.mm().signal_key_press_event().connect(sigc::mem_fun(*this, &CtCodebox::_on_key_press_event), false);
@@ -225,7 +226,7 @@ CtCodebox::CtCodebox(CtMainWin* pCtMainWin,
             _pCtMainWin->get_ct_actions()->object_set_selection(this);
         }
         return false;
-    });
+    }, false);
 #endif
     // Scroll adjustments for auto-resize
 #if GTKMM_MAJOR_VERSION >= 4
@@ -272,7 +273,10 @@ CtCodebox::CtCodebox(CtMainWin* pCtMainWin,
         CtActions* pCtActions = _pCtMainWin->get_ct_actions();
         pCtActions->curr_codebox_anchor = this;
         pCtActions->object_set_selection(this);
-        pCtActions->codebox_copy_content();
+        // Defer until object_set_selection()'s idle callback places the cursor on this codebox.
+        Glib::signal_idle().connect_once([pCtActions](){
+            pCtActions->codebox_copy_content();
+        });
     });
     _toolButtonProp.signal_clicked().connect([this](){
         CtActions* pCtActions = _pCtMainWin->get_ct_actions();
