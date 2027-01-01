@@ -65,12 +65,30 @@ private:
     CtLinkEntry _link_entry;
 
 private:
+    // An embedded file that another program has open. The object of the page changes with each undo,
+    // and the file can be moved to another page: it is found again by its name, its content and its creation
     struct CtEmbFileOpened {
-        fs::path tmp_filepath;
-        time_t mod_time;
+        fs::path         document;
+        fs::path         tmp_filepath;
+        fs::FileState    state;
+        gint64           node_id;
+        std::string      file_name;
+        gint64           ts_creation;
+        std::string      last_content;
+        std::set<size_t> past_contents; // undo can bring back an older one
+        bool             is_user_told{false};
     };
-    std::unordered_map<size_t, CtEmbFileOpened> _embfiles_opened;
+    std::vector<CtEmbFileOpened> _embfiles_open;
+    size_t _embfiles_opened{0u}; // how many, for the names of the files
     sigc::connection _embfiles_timeout_connection;
+    bool _embfile_is_here(const CtEmbFileOpened& opened) const;
+    int _embfile_rank(const CtEmbFileOpened& opened, CtImageEmbFile* pFile, bool isInItsPage) const;
+    CtImageEmbFile* _embfile_find(const CtEmbFileOpened& opened, const CtTreeIter& treeIter, bool isInItsPage, int& rBest) const;
+    bool _embfile_follow(CtEmbFileOpened& opened); // false when it is in no page any more
+    static Glib::ustring _embfile_without_place(const CtEmbFileOpened& opened);
+    void _embfiles_wait();
+    bool _embfiles_check(bool isQuiet, bool isLast = false); // true when a page has taken a change
+    void _embfiles_delete_locked();
 
 private:
     CtMainWin* const _pCtMainWin;
@@ -86,7 +104,15 @@ private:
 
 public:
     CtMainWin*   getCtMainWin() { return _pCtMainWin; }
-    bool         get_were_embfiles_opened() { return _embfiles_opened.size(); }
+    bool         get_were_embfiles_opened();
+    // Before the file is saved under another name
+    void         embfiles_saved_as(const fs::path& from, const fs::path& to);
+    // Before the document is closed. False when the user wants to go back
+    bool         embfiles_take_changes_or_ask();
+    void         embfiles_take_changes_before_lock();
+    // What is left of a protected area in the list of matches and in the files for other programs
+    void         area_was_locked();
+    void         find_forget_locked();
 
 private:
     Glib::RefPtr<Gtk::TextBuffer> _curr_buffer() { return _pCtMainWin->get_text_view().get_buffer(); }
@@ -97,6 +123,10 @@ public: // todo: fix naming
     bool          _is_tree_not_empty_or_error();
     bool          _is_curr_node_not_read_only_or_error();
     bool          _is_curr_node_not_syntax_highlighting_or_error(bool plain_text_ok = false);
+    void          _show_unreadable(const Glib::ustring& nodeName);
+    bool          _is_step_allowed_or_error();
+    // Asks before a copy of protected nodes goes to a place without encryption
+    bool          _node_copy_protected_check(const CtTreeIter& sourceIter, const CtTreeIter& fatherIter, bool withSubnodes, CtMainWin* pSourceWin = nullptr);
     bool          _is_there_text_selection_or_error();
     bool          _is_there_anch_widg_selection_or_error(const char anch_widg_id);
 
@@ -189,6 +219,7 @@ public:
     bool _protected_areas_allow_doc_type(const CtDocType targetDocType);
     // Locked areas are not in an export: all of them, or only this node. False when the user does not want to go on without them
     bool _protected_areas_warn_before_export(const std::optional<gint64> onlyNodeId = std::nullopt);
+    bool _protected_areas_ask_before_export(const CtExporting export_type, const bool is_ct_file = false);
     void node_protect();
     void node_unprotect();
     void node_change_password();
@@ -495,6 +526,7 @@ private:
     void _leave_and_erase_object(CtAnchoredWidget* pObject);
     void _image_link_set(const Glib::ustring& link, const char* description);
     bool _on_embfiles_sentinel_timeout();
+    void _change_object(const char* description, CtAnchoredWidget* pObject, const std::function<void()>& change);
     void _exec_code(const bool is_all);
     void _link_right_click_pre_action();
     CtTextView& _link_text_view();
@@ -588,7 +620,9 @@ private:
     // Tells the user when the document cannot be imported
     void _add_nodes_of_document(const std::string& path, const Gtk::TreeModel::iterator& parent_iter, const bool is_folder);
 public: // for the tests
-    void _create_imported_nodes(CtImportedNode* imported_nodes, const bool dummy_root = false);
+    void _import_path(CtImporterInterface* importer, const std::string& path, const bool is_folder, const bool dummy_root);
+    // False when the user chose no place for them
+    bool _create_imported_nodes(CtImportedNode* imported_nodes, const bool dummy_root = false);
 
 public:
     // import actions

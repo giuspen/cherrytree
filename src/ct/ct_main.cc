@@ -158,10 +158,13 @@ int main(int argc, char *argv[])
     spdlog::set_default_logger(cherrytree_logger);         // make our logger as a default logger
     spdlog::register_logger(gtk_logger);                   // register it, so we can access it in another place
     spdlog::flush_on(spdlog::level::debug);                // flush when "info" or higher message is logged on all loggers
-#ifdef NDEBUG
-    spdlog::set_level(spdlog::level::warn);                // Release build: suppress debug/info noise
-#else
+#ifdef CT_DEBUG_BUILD
     spdlog::set_level(spdlog::level::debug);               // Debug build: full verbosity
+#else
+    // The details can have text of the document: they are not for the log of the system. In the log file
+    // they are only there when the user has asked for the file, to report a problem
+    sinks.front()->set_level(spdlog::level::warn);
+    spdlog::set_level(sinks.size() > 1u ? spdlog::level::debug : spdlog::level::warn);
 #endif
 
     g_log_set_default_handler(glib_log_handler, gtk_logger.get()); // Redirect Gtk log messages to spdlog

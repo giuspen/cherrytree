@@ -24,6 +24,12 @@
 #include "ct_logging.h"
 #include <glibmm/base64.h>
 
+// Throws a CtTextChangedError when there is no object of this kind at the offset
+static void checkObject(const CtNodeContent& content, const int charOffset, const CtWidgetDesc& expected)
+{
+    if (content.getWidgetDescAt(charOffset).type != expected.type) throw CtTextChangedError{"the object is not there"};
+}
+
 // InsertWidgetDeltaCommand implementation
 
 InsertWidgetDeltaCommand::InsertWidgetDeltaCommand(
@@ -42,12 +48,14 @@ InsertWidgetDeltaCommand::InsertWidgetDeltaCommand(
     , _oldCursorPos(oldCursorPos)
     , _newCursorPos(newCursorPos)
 {
+    if (const auto node = _docModel ? _docModel->getNodeById(_nodeId) : nullptr) _around.capture(node->getContent(), _charOffset, _charOffset);
 }
 
 void InsertWidgetDeltaCommand::execute()
 {
     auto node = _docModel->getNodeById(_nodeId);
     if (!node) { spdlog::error("InsertWidgetDeltaCommand: node {} not found", _nodeId); return; }
+    _around.capture(node->getContent(), _charOffset, _charOffset);
     node->getContent().insertWidget(_charOffset, _widgetDesc);
     _docModel->notifyNodeChanged(_nodeId);
 }
@@ -56,12 +64,15 @@ void InsertWidgetDeltaCommand::undo()
 {
     auto node = _docModel->getNodeById(_nodeId);
     if (!node) { spdlog::error("InsertWidgetDeltaCommand::undo: node {} not found", _nodeId); return; }
+    checkObject(node->getContent(), _charOffset, _widgetDesc);
+    _around.check(node->getContent(), _charOffset, _charOffset + 1);
     node->getContent().removeWidget(_charOffset);
     _docModel->notifyNodeChanged(_nodeId);
 }
 
 void InsertWidgetDeltaCommand::redo()
 {
+    if (const auto node = _docModel->getNodeById(_nodeId)) _around.check(node->getContent(), _charOffset, _charOffset);
     execute();
 }
 
@@ -90,12 +101,14 @@ ModifyWidgetDeltaCommand::ModifyWidgetDeltaCommand(
     , _oldCursorPos(oldCursorPos)
     , _newCursorPos(newCursorPos)
 {
+    if (const auto node = _docModel ? _docModel->getNodeById(_nodeId) : nullptr) _around.capture(node->getContent(), _charOffset, _charOffset + 1);
 }
 
 void ModifyWidgetDeltaCommand::execute()
 {
     auto node = _docModel->getNodeById(_nodeId);
     if (!node) { spdlog::error("ModifyWidgetDeltaCommand: node {} not found", _nodeId); return; }
+    _around.capture(node->getContent(), _charOffset, _charOffset + 1);
     node->getContent().replaceWidget(_charOffset, _newWidgetDesc);
     _docModel->notifyNodeChanged(_nodeId);
 }
@@ -104,12 +117,18 @@ void ModifyWidgetDeltaCommand::undo()
 {
     auto node = _docModel->getNodeById(_nodeId);
     if (!node) { spdlog::error("ModifyWidgetDeltaCommand::undo: node {} not found", _nodeId); return; }
+    checkObject(node->getContent(), _charOffset, _newWidgetDesc);
+    _around.check(node->getContent(), _charOffset, _charOffset + 1);
     node->getContent().replaceWidget(_charOffset, _oldWidgetDesc);
     _docModel->notifyNodeChanged(_nodeId);
 }
 
 void ModifyWidgetDeltaCommand::redo()
 {
+    if (const auto node = _docModel->getNodeById(_nodeId)) {
+        checkObject(node->getContent(), _charOffset, _oldWidgetDesc);
+        _around.check(node->getContent(), _charOffset, _charOffset + 1);
+    }
     execute();
 }
 
@@ -199,6 +218,7 @@ EditRichCellCommand::EditRichCellCommand(
     , _newCursorPos(newCursorPos)
     , _description(std::move(description))
 {
+    if (const auto node = _docModel ? _docModel->getNodeById(_nodeId) : nullptr) _around.capture(node->getContent(), _widgetCharOffset, _widgetCharOffset + 1);
 }
 
 void EditRichCellCommand::_applyContent(const CtCellContent& content, gint64 ts)
@@ -220,12 +240,25 @@ void EditRichCellCommand::_applyContent(const CtCellContent& content, gint64 ts)
 void EditRichCellCommand::execute()
 {
     auto node = _docModel->getNodeById(_nodeId);
-    if (node) _oldTsLastSave = node->getContent().getWidgetDescAt(_widgetCharOffset).getTsLastSave();
+    if (node) {
+        _oldTsLastSave = node->getContent().getWidgetDescAt(_widgetCharOffset).getTsLastSave();
+        _around.capture(node->getContent(), _widgetCharOffset, _widgetCharOffset + 1);
+    }
     _applyContent(_newContent, _newTsLastSave);
 }
 
-void EditRichCellCommand::undo()    { _applyContent(_oldContent, _oldTsLastSave); }
-void EditRichCellCommand::redo()    { _applyContent(_newContent, _newTsLastSave); }
+void EditRichCellCommand::_checkCell(const CtCellContent& expected) const
+{
+    const auto node = _docModel->getNodeById(_nodeId);
+    if (!node) return;
+    const CtWidgetDesc table = node->getContent().getWidgetDescAt(_widgetCharOffset);
+    if (_row >= table.richTableData.size() || _col >= table.richTableData[_row].size()) throw CtTextChangedError{"the cell is not there"};
+    checkSameText(expected.getPlainText(), table.richTableData[_row][_col].getPlainText());
+    _around.check(node->getContent(), _widgetCharOffset, _widgetCharOffset + 1);
+}
+
+void EditRichCellCommand::undo()    { _checkCell(_newContent); _applyContent(_oldContent, _oldTsLastSave); }
+void EditRichCellCommand::redo()    { _checkCell(_oldContent); _applyContent(_newContent, _newTsLastSave); }
 
 std::string EditRichCellCommand::getDescription() const
 {

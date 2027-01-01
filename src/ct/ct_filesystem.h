@@ -79,6 +79,26 @@ path relative(const path& p, const path& base);
 
 time_t getmtime(const path& p);
 
+// What a file is at a moment, to notice that another program writes it
+struct FileState {
+    gint64 mtimeMs{0}; // milliseconds, or 0 without a file
+    gint64 size{-1};
+    bool operator==(const FileState& other) const { return mtimeMs == other.mtimeMs and size == other.size; }
+    bool operator!=(const FileState& other) const { return not (*this == other); }
+};
+FileState file_state(const path& p);
+// Milliseconds since it was written
+gint64 file_age(const FileState& state);
+
+// Also when the two paths are different, because of links. False when one is not there
+bool is_same_file(const path& a, const path& b);
+
+// The name without what this system does not allow in the name of a file. Other systems allow more than Windows
+std::string allowed_filename(std::string name);
+
+// Who can read and write the file
+void copy_permissions(const path& from, const path& to);
+
 std::uintmax_t file_size(const path& p);
 
 std::list<path> get_dir_entries(const path& dir);

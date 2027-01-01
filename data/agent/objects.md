@@ -33,7 +33,7 @@ Always fit code boxes to their content unless the user wants otherwise: `height:
 ## update_object
 
 - codebox: any insert property; `content` replaces the code.
-- image: `path` (a new picture), `width` and/or `height` (display size; with one side given the other keeps the proportions), `link`.
+- image: `path` (a new picture, which asks the user because the old one goes), `width` and/or `height` (display size; with one side given the other keeps the proportions), `link`.
 - latex: `content`. anchor: `name`.
 - Tables use `edit_table` (topic `tables`).
 

@@ -133,10 +133,11 @@ Glib::ustring ask_area_password_dialog(const Glib::ustring& nodeName, Gtk::Windo
 
 // Ask twice for a new protected area password, with the warning that losing it
 // loses the content. Empty means cancelled.
-Glib::ustring new_area_password_dialog(const Glib::ustring& nodeName, Gtk::Window& parent);
+Glib::ustring new_area_password_dialog(const Glib::ustring& nodeName, Gtk::Window& parent, const bool isNewArea = true);
 
 bool question_dialog(const Glib::ustring& message,
-                     Gtk::Window& parent);
+                     Gtk::Window& parent,
+                     const bool isNoDefault = false);
 
 // The Info dialog
 void info_dialog(const Glib::ustring& message,
@@ -144,6 +145,7 @@ void info_dialog(const Glib::ustring& message,
 
 // The Info dialog with lines of text to copy between the message and the message after:
 // each item is a label and its text, shown selectable with a Copy button
+inline constexpr char INFO_WITH_COPY[]{"info_with_copy"}; // the name of its window
 void info_dialog_with_copy(const Glib::ustring& message,
                            const std::vector<std::pair<Glib::ustring, Glib::ustring>>& itemsToCopy,
                            const Glib::ustring& messageAfter,

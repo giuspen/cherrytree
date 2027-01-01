@@ -37,6 +37,7 @@ constexpr size_t   IV_BYTES = 16u;
 constexpr size_t   MAC_BYTES = 32u;
 constexpr size_t   KEY_BYTES = 32u;        // AES-256
 constexpr unsigned DEFAULT_KDF_ITERATIONS = 600000u;
+constexpr unsigned MAX_KDF_ITERATIONS = 10000000u; // a higher number is damaged, and would take hours
 constexpr int      ENVELOPE_VERSION = 1;
 
 // Hashing and key derivation
@@ -71,6 +72,7 @@ struct CtEncryptedEnvelope
 // The key material a password derives to, KEY_BYTES + MAC_BYTES long.
 // Deriving is deliberately expensive, so an unlocked area should hold this and
 // re-seal with seal_with_key() rather than paying for the derivation again.
+// Empty when the number of iterations is 0 or above MAX_KDF_ITERATIONS.
 std::string derive_key(const std::string& password,
                        const std::string& salt,
                        const unsigned iterations);

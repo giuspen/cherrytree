@@ -32,6 +32,7 @@
 #include <list>
 #include <glib/gstdio.h>
 #include <glibmm/miscutils.h>
+#include "ct_node_content.h"
 
 #define _NL "\n"
 
@@ -60,5 +61,53 @@ const std::string testImageBmp{Glib::build_filename(unitTestsDataDir, "testimage
 const std::string testImageGif{Glib::build_filename(unitTestsDataDir, "testimage.gif")};
 const std::string testImageWebp{Glib::build_filename(unitTestsDataDir, "testimage.webp")};
 const std::string testImageSvg{Glib::build_filename(_CMAKE_SOURCE_DIR, "icons", "cherrytree-docmodel.svg")};
+
+// A page in short: *bold*, `code`, {link}, a table as [[a|b//c|d]], also of one cell with code, a picture as [img]
+inline std::string in_short(const CtTextSpan& span)
+{
+    std::string text = span.text.raw();
+    if (span.hasAttribute("family")) text = "`" + text + "`";
+    if (span.hasAttribute("weight")) text = "*" + text + "*";
+    if (span.hasAttribute("link")) text += "{" + span.getAttribute("link") + "}";
+    return text;
+}
+inline std::string in_short(const CtWidgetDesc& desc)
+{
+    if (CtAnchWidgType::ImagePng == desc.type) return "[img]";
+    if (CtAnchWidgType::CodeBox == desc.type) return "[[" + desc.getContent() + "]]";
+    std::string ret;
+    const auto f_next = [&ret](const size_t row, const size_t col) { ret += col > 0 ? "|" : (row > 0 ? "//" : ""); };
+    for (size_t row = 0; row < desc.tableData.size(); ++row) {
+        for (size_t col = 0; col < desc.tableData[row].size(); ++col) {
+            f_next(row, col);
+            ret += desc.tableData[row][col].raw();
+        }
+    }
+    for (size_t row = 0; row < desc.richTableData.size(); ++row) {
+        for (size_t col = 0; col < desc.richTableData[row].size(); ++col) {
+            f_next(row, col);
+            // an object is one position of the cell, and its offset can be inside of a span
+            const CtCellContent& cell = desc.richTableData[row][col];
+            int pos{0};
+            size_t object{0};
+            const auto f_objects = [&](const int end) {
+                for (; object < cell.embeddedWidgets.size() and cell.embeddedWidgets[object].getCharOffset() <= end; ++object, ++pos) ret += in_short(cell.embeddedWidgets[object]);
+            };
+            f_objects(0);
+            for (const CtTextSpan& span : cell.textSpans) {
+                ret += in_short(span);
+                pos += static_cast<int>(span.length());
+                f_objects(pos);
+            }
+        }
+    }
+    return "[[" + ret + "]]";
+}
+inline std::string in_short(const CtNodeContent& content)
+{
+    std::string ret;
+    for (const CtContentElement& element : content.getElements()) ret += element.isTextSpan() ? in_short(element.textSpan) : in_short(element.widget);
+    return ret;
+}
 
 } // namespace UT

@@ -24,8 +24,12 @@
 #include "ct_app.h"
 #include "ct_actions.h"
 #include "ct_command_bridge.h"
+#include "ct_drawing_commands.h"
+#include "ct_export2html.h"
 #include "ct_image.h"
+#include "ct_imports.h"
 #include "ct_misc_utils.h"
+#include "ct_node_commands.h"
 #include "ct_protected_area.h"
 #include "ct_storage_control.h"
 #include "ct_timeline_panel.h"
@@ -249,7 +253,10 @@ protected:
                 }
                 pDialog->response(pMessage->get_widget_for_response(Gtk::RESPONSE_YES) ? (sayYes ? Gtk::RESPONSE_YES : Gtk::RESPONSE_NO) : Gtk::RESPONSE_CLOSE);
             }
-            else pDialog->response(Gtk::RESPONSE_ACCEPT); // the parent of an import
+            else {
+                otherDialogs += 1;
+                pDialog->response(otherAnswer); // the parent of an import
+            }
         }
     }
     void close_window(CtMainWin* pWindow)
@@ -269,6 +276,7 @@ protected:
     void type(const char* name, const std::string& text)
     {
         pWin->get_tree_view().set_cursor_safe(node(name));
+        pWin->get_command_bridge()->recordPage(); // as a key does
         pWin->curr_buffer()->insert(pWin->curr_buffer()->begin(), text);
         pWin->get_command_bridge()->endTextEditSession();
     }
@@ -329,6 +337,7 @@ protected:
 
     bool isTimelineOn{false};
     bool sayYes{true};
+    int  otherAnswer{Gtk::RESPONSE_ACCEPT}, otherDialogs{0};
     std::string dialogs;
     std::function<CtMainWin*()> f_newWindow;
     CtMainWin* pWin{nullptr};
@@ -417,6 +426,7 @@ TEST_P(FailedSaveTest, NothingIsWritten)
         const std::string trigger = "CREATE TRIGGER refuse BEFORE INSERT ON node WHEN NEW.node_id=" + std::to_string(node("e").get_node_id()) +
                                     " BEGIN SELECT RAISE(ABORT, 'refused'); END";
         (void)query(path, trigger.c_str());
+        pWin->get_ct_storage()->note_file(); // here it is no other program
         const std::string before = query(path, ALL_ROWS);
         EXPECT_FALSE(save(error));
         EXPECT_NE(std::string::npos, error.raw().find("refused")) << error.raw();
@@ -424,6 +434,7 @@ TEST_P(FailedSaveTest, NothingIsWritten)
         EXPECT_TRUE(opens(path));
 
         (void)query(path, "DROP TRIGGER IF EXISTS refuse");
+        pWin->get_ct_storage()->note_file();
         EXPECT_TRUE(save(error)) << error.raw();
         EXPECT_NE(before, query(path, ALL_ROWS));
         EXPECT_EQ("1|", query(path, "SELECT count(*) FROM protected_area"));
@@ -510,7 +521,6 @@ TEST_P(FailedSaveTest, DiskFullForTheArchive)
         pJob->backupType = GetParam() ? CtBackupType::SingleFile : CtBackupType::None;
         pJob->file_path = document.string();
         pJob->password = "pass";
-        pJob->p_mod_time = nullptr;
         pJob->extracted_copy = (folder / "extracted.ctbx").string();
         pJob->main_backup = (folder / "main_backup.ctxx").string();
         ASSERT_TRUE(fs::copy_file(path, pJob->extracted_copy));
@@ -621,6 +631,11 @@ TEST_P(NotRestoredTest, TheErrorSaysWhereItIs)
             auto on_scope_exit = scope_guard([](void*) { set_pwrite(nullptr); ::chmod(folderToClose.c_str(), 0700); });
             set_pwrite(reinterpret_cast<sqlite3_syscall_ptr>(pwrite_close_folder));
             EXPECT_FALSE(GetParam() ? save_as(document, error) : save(error));
+        }
+        if (GetParam()) { // the document that is replaced never leaves its place
+            EXPECT_TRUE(before == query(document, ALL_ROWS));
+            EXPECT_TRUE(opens(document));
+            return;
         }
         const std::string start = (folder / document.filename().string()).string();
         const size_t pos = error.raw().rfind(start);
@@ -893,7 +908,6 @@ TEST_F(SavingTest, DamagedCopyDoesNotReplaceTheArchive)
         pJob->backupType = CtBackupType::SingleFile;
         pJob->file_path = document.string();
         pJob->password = "pass";
-        pJob->p_mod_time = nullptr;
         pJob->extracted_copy = (pWin->get_ct_tmp()->getHiddenDirPath("UT_SAVING_COPY") / "extracted.ctbx").string();
         pJob->main_backup = (folder / "main_backup.ctxx").string();
         ASSERT_TRUE(fs::copy_file(path, pJob->extracted_copy));
@@ -923,6 +937,34 @@ protected:
     }
     size_t num_pending() { return pWin->get_ct_storage()->get_storage_sync_pending()->nodes_to_write_dict.size(); }
 };
+
+// As another program does it, which has no extracted copy of the document yet
+TEST_F(SavingTest, DocumentWithAPasswordAfterARestart)
+{
+    run([this]() {
+        for (const char* name : {"secret.ctxx", "secret.ctzx", "secret.ctx", "secret.ctz"}) {
+            SCOPED_TRACE(name);
+            reopen(path);
+            const fs::path document = folder / name, copy = folder / (std::string{"copy_"} + name);
+            file_save_as(document, "pass");
+            save_typed("d", "one ");
+            wait_backups();
+            ASSERT_TRUE(fs::copy_file(document, copy));
+            CtMainWin* const pOther = f_newWindow();
+            EXPECT_TRUE(pOther->file_open(copy, "", "", "pass"));
+            EXPECT_EQ(0u, pOther->get_tree_store().get_node_from_node_name("d").get_node_text_buffer()->get_text().raw().find("one "));
+            // the other window changes it, and this one reads it again
+            EXPECT_TRUE(pWin->file_open(copy, "", "", "pass"));
+            pOther->get_tree_view().set_cursor_safe(pOther->get_tree_store().get_node_from_node_name("d"));
+            pOther->curr_buffer()->insert(pOther->curr_buffer()->begin(), "two ");
+            EXPECT_TRUE(pOther->file_save(false));
+            pOther->get_ct_storage()->wait_backups_done();
+            close_window(pOther);
+            EXPECT_TRUE(pWin->file_open(copy, "", "", "pass", true/*is_reload*/));
+            EXPECT_EQ(0u, node("d").get_node_text_buffer()->get_text().raw().find("two one "));
+        }
+    });
+}
 
 // Nothing is imported when the last node cannot be read
 TEST_F(ImportNodesTest, DamagedDocumentAddsNothing)
@@ -976,5 +1018,922 @@ TEST_F(ImportNodesTest, ProtectedAreasOfAnotherDocument)
         f_import(pWin->get_ct_storage()->get_file_path());
         EXPECT_EQ("", dialogs);
         EXPECT_GT(nodes().size(), after.size());
+    });
+}
+
+// ── every change is marked for the save, and only the changes ──────────────
+
+class MarkedChangesTest : public SavingTest
+{
+protected:
+    CtActions* actions() { return pWin->get_ct_actions(); }
+    CtCommandBridge* bridge() { return pWin->get_command_bridge(); }
+    bool is_marked() { return pWin->get_file_save_needed() and 0u == pWin->get_title().find("*"); }
+    void show(const CtTreeIter& treeIter)
+    {
+        ASSERT_TRUE(treeIter);
+        pWin->get_tree_view().set_cursor_safe(treeIter);
+        pump();
+    }
+    // As the user: a save does nothing when nothing is marked
+    void save_if_marked() { if (is_marked()) { EXPECT_TRUE(pWin->file_save(false)); } }
+    void delete_node(const CtTreeIter& treeIter) { bridge()->pushNodeCommand(actions()->node_delete_build_command(treeIter)); }
+    gint64 add(const char* parent, const char* name, const char* text = "")
+    {
+        const gint64 nodeId = pWin->get_tree_store().to_ct_tree_iter(actions()->node_child_exist_or_create(node(parent), name)).get_node_id();
+        if (*text) type(name, text);
+        return nodeId;
+    }
+    static std::string children_of(CtMainWin* pWindow, const char* parent)
+    {
+        std::string ret;
+        for (CtTreeIter child = pWindow->get_tree_store().get_node_from_node_name(parent).first_child(); child; ++child) ret += child.get_node_name().raw() + " ";
+        return ret;
+    }
+    CtMainWin* open_other(const fs::path& filepath)
+    {
+        CtMainWin* const pOther = f_newWindow();
+        EXPECT_TRUE(pOther->file_open(filepath, "", ""));
+        return pOther;
+    }
+    // From the file, in another window
+    std::string children_in_file(const char* parent)
+    {
+        CtMainWin* const pOther = open_other(path);
+        const std::string ret = children_of(pOther, parent);
+        close_window(pOther);
+        return ret;
+    }
+    std::string text_in_file(const char* name)
+    {
+        CtMainWin* const pOther = open_other(path);
+        const CtTreeIter saved = pOther->get_tree_store().get_node_from_node_name(name);
+        const std::string ret = saved ? saved.get_node_text_buffer()->get_text().raw() : "no node";
+        close_window(pOther);
+        return ret;
+    }
+    // A node with the subnodes A, B, C, D and E
+    void add_letters()
+    {
+        add("d", "letters", "x");
+        for (const char* name : {"A", "B", "C", "D", "E"}) add("letters", name, "x");
+        ASSERT_TRUE(pWin->file_save(false));
+        ASSERT_EQ("A B C D E ", children_in_file("letters"));
+    }
+};
+
+// The steps of the lists of Undo and Redo
+TEST_F(MarkedChangesTest, UndoAndRedoWithTheList)
+{
+    run([this]() {
+        for (const char* text : {"second", "third"}) {
+            bridge()->beginTextEditSession(node("d").get_node_id()); // the node is read only, and a key does not do it
+            type("d", text);
+            ASSERT_TRUE(pWin->file_save(false)); // what is typed next is another step
+        }
+        ASSERT_FALSE(is_marked());
+        bridge()->undo(2);
+        EXPECT_TRUE(is_marked());
+        save_if_marked();
+        EXPECT_EQ(0u, text_in_file("d").find("first "));
+        bridge()->redo(1);
+        EXPECT_TRUE(is_marked());
+        pWin->curr_buffer()->insert(pWin->curr_buffer()->begin(), "new");
+        save_if_marked();
+        EXPECT_EQ(0u, text_in_file("d").find("newsecondfirst ")) << text_in_file("d");
+    });
+}
+
+// Pages that were made or changed while another one was shown. The parameter says how
+class TypedAfterASaveTest : public MarkedChangesTest, public ::testing::WithParamInterface<const char*> {};
+
+TEST_P(TypedAfterASaveTest, IsSaved)
+{
+    run([this]() {
+        const std::string how = GetParam();
+        add("d", "parent", "above ");
+        add("parent", "page", "below ");
+        show(node("d"));
+        ASSERT_TRUE(pWin->file_save(false));
+        const char* name = "page";
+        if ("undone deletion" == how) {
+            delete_node(node("parent"));
+            bridge()->undo(1);
+            show(node("d"));
+        }
+        else if ("duplicate" == how) {
+            show(node("parent"));
+            actions()->node_subnodes_duplicate();
+            CtTreeIter copy = pWin->curr_tree_iter().first_child();
+            ASSERT_TRUE(copy);
+            CtNodeProps props = nodePropsFromIter(copy);
+            props.name = "copied";
+            bridge()->pushNodeCommand(std::make_unique<EditNodePropertiesCommand>(bridge()->getDocumentModel().get(), copy.get_node_id(), nodePropsFromIter(copy), props));
+            name = "copied";
+        }
+        else if ("import" == how) {
+            write_file(folder / "imported.txt", "imported");
+            CtPlainTextImport importer{pConfig};
+            const auto pNode = importer.import_file(folder / "imported.txt");
+            ASSERT_TRUE(pNode);
+            pNode->node_name = "imported";
+            actions()->_create_imported_nodes(pNode.get());
+            name = "imported";
+        }
+        else {
+            const CtTreeIter page = node("page");
+            CtNodeContent after = buildContentFromBuffer(page.get_node_text_buffer(), page.get_anchored_widgets());
+            after.insertText(0, "replaced ", {});
+            bridge()->getDocumentModel()->setNodeContent(page.get_node_id(), after, true/*notify*/);
+        }
+        pump();
+        ASSERT_TRUE(node(name));
+        ASSERT_NE(node(name).get_node_id(), pWin->curr_tree_iter().get_node_id());
+        EXPECT_TRUE(is_marked());
+        pWin->update_window_save_needed(CtSaveNeededUpdType::None);
+        ASSERT_TRUE(pWin->file_save(false));
+
+        show(node(name));
+        EXPECT_FALSE(pWin->get_file_save_needed()) << "only shown";
+        pWin->curr_buffer()->insert(pWin->curr_buffer()->begin(), "typed ");
+        EXPECT_TRUE(is_marked());
+        if (pWin->get_file_save_needed()) { EXPECT_TRUE(pWin->file_save(false)); }
+        EXPECT_EQ(0u, text_in_file(name).find("typed ")) << text_in_file(name);
+    });
+}
+
+INSTANTIATE_TEST_SUITE_P(Saving, TypedAfterASaveTest, ::testing::Values("undone deletion", "duplicate", "import", "replace"));
+
+TEST_F(MarkedChangesTest, DeletionUndoAndRedo)
+{
+    run([this]() {
+        add("d", "parent");
+        add("parent", "page", "below ");
+        show(node("d"));
+        ASSERT_TRUE(pWin->file_save(false));
+        ASSERT_FALSE(is_marked());
+        delete_node(node("parent"));
+        EXPECT_TRUE(is_marked());
+        save_if_marked();
+        EXPECT_EQ("no node", text_in_file("page"));
+        bridge()->undo(1);
+        EXPECT_TRUE(is_marked());
+        save_if_marked();
+        EXPECT_EQ("below ", text_in_file("page"));
+        bridge()->redo(1);
+        EXPECT_TRUE(is_marked());
+        save_if_marked();
+        EXPECT_EQ("no node", text_in_file("page"));
+    });
+}
+
+// The next node can get the number of the deleted one
+TEST_F(MarkedChangesTest, BookmarkOfADeletedNode)
+{
+    run([this]() {
+        const gint64 nodeId = add("d", "page", "text");
+        ASSERT_TRUE(pWin->get_tree_store().bookmarks_add(nodeId));
+        pWin->update_window_save_needed(CtSaveNeededUpdType::book);
+        ASSERT_TRUE(pWin->file_save(false));
+        const auto f_in_file = [&]() { return query(path, ("SELECT count(*) FROM bookmark WHERE node_id = " + std::to_string(nodeId)).c_str()); };
+        ASSERT_EQ("1|", f_in_file());
+        delete_node(node("page"));
+        pWin->update_window_save_needed(CtSaveNeededUpdType::None);
+        ASSERT_TRUE(pWin->file_save(false));
+        EXPECT_EQ("0|", f_in_file());
+        bridge()->undo(1);
+        pWin->update_window_save_needed(CtSaveNeededUpdType::None);
+        ASSERT_TRUE(pWin->file_save(false));
+        EXPECT_EQ("1|", f_in_file());
+    });
+}
+
+// The first page of the branch is empty
+TEST_F(MarkedChangesTest, DuplicatedBranch)
+{
+    run([this]() {
+        add("d", "parent");
+        add("parent", "page", "below ");
+        show(node("parent"));
+        ASSERT_TRUE(pWin->file_save(false));
+        ASSERT_FALSE(is_marked());
+        const std::string numPages = query(path, "SELECT count(*) FROM node");
+        actions()->node_subnodes_duplicate();
+        EXPECT_TRUE(is_marked());
+        save_if_marked();
+        EXPECT_NE(numPages, query(path, "SELECT count(*) FROM node"));
+        bridge()->undo(1);
+        EXPECT_TRUE(is_marked());
+        save_if_marked();
+        EXPECT_EQ(numPages, query(path, "SELECT count(*) FROM node"));
+    });
+}
+
+// ── the order of the nodes in the file ─────────────────────────────────────
+
+TEST_F(MarkedChangesTest, NodeAddedAfterDeletions)
+{
+    run([this]() {
+        add_letters();
+        for (const char* name : {"B", "C"}) delete_node(node(name));
+        save_typed("d", "typed ");
+        reopen(path);
+        add("letters", "F", "x");
+        ASSERT_EQ("A D E F ", children_of(pWin, "letters"));
+        ASSERT_TRUE(pWin->file_save(false));
+        EXPECT_EQ("A D E F ", children_in_file("letters"));
+    });
+}
+
+TEST_F(MarkedChangesTest, NodeMovedAfterDeletions)
+{
+    run([this]() {
+        add_letters();
+        add("letters", "G", "x");
+        for (const char* name : {"B", "C"}) delete_node(node(name));
+        pWin->update_window_save_needed(CtSaveNeededUpdType::None);
+        ASSERT_TRUE(pWin->file_save(false));
+        reopen(path);
+        show(node("G"));
+        actions()->node_up();
+        ASSERT_EQ("A D G E ", children_of(pWin, "letters"));
+        ASSERT_TRUE(pWin->file_save(false));
+        EXPECT_EQ("A D G E ", children_in_file("letters"));
+    });
+}
+
+TEST_F(MarkedChangesTest, NewNodeUndoneAndRedone)
+{
+    run([this]() {
+        add_letters();
+        add("letters", "F");
+        bridge()->undo(1);
+        ASSERT_EQ("A B C D E ", children_of(pWin, "letters"));
+        bridge()->redo(1);
+        ASSERT_EQ("A B C D E F ", children_of(pWin, "letters"));
+        pWin->update_window_save_needed(CtSaveNeededUpdType::None);
+        ASSERT_TRUE(pWin->file_save(false));
+        EXPECT_EQ("A B C D E F ", children_in_file("letters"));
+    });
+}
+
+TEST_F(MarkedChangesTest, BranchUndoneAndRedone)
+{
+    run([this]() {
+        add_letters();
+        show(node("letters"));
+        actions()->node_subnodes_duplicate();
+        bridge()->undo(1);
+        bridge()->redo(1);
+        gint64 copyId{0};
+        for (CtTreeIter child = node("d").first_child(); child; ++child) copyId = child.get_node_id();
+        ASSERT_NE(node("letters").get_node_id(), copyId);
+        pWin->update_window_save_needed(CtSaveNeededUpdType::None);
+        ASSERT_TRUE(pWin->file_save(false));
+        EXPECT_EQ("1|2|3|4|5|", query(path, ("SELECT c.sequence FROM children c JOIN node n ON n.node_id = c.node_id WHERE c.father_id = " +
+                                             std::to_string(copyId) + " ORDER BY n.name").c_str()));
+    });
+}
+
+TEST_F(MarkedChangesTest, DeletedNodeIsBackBetweenTheOthers)
+{
+    run([this]() {
+        add_letters();
+        delete_node(node("B"));
+        add("letters", "F");
+        bridge()->undo(2);
+        ASSERT_EQ("A B C D E ", children_of(pWin, "letters"));
+        pWin->update_window_save_needed(CtSaveNeededUpdType::None);
+        ASSERT_TRUE(pWin->file_save(false));
+        EXPECT_EQ("1|2|3|4|5|", query(path, ("SELECT sequence FROM children WHERE father_id = " + std::to_string(node("letters").get_node_id()) + " ORDER BY node_id").c_str()));
+    });
+}
+
+// ── a page that cannot be read is not an empty page ────────────────────────
+
+class UnreadablePageTest : public MarkedChangesTest
+{
+protected:
+    void set_up_more() override
+    {
+        add("d", "parent", "above ");
+        pageId = add("parent", "page", "below ");
+        show(node("d"));
+        ASSERT_TRUE(pWin->file_save(false));
+        reopen(path);
+        show(node("d"));
+        ASSERT_FALSE(node("page").get_node_buffer_already_loaded());
+        set_readable(false);
+    }
+    // Without its row, as with a file that has gone away
+    void set_readable(const bool readable)
+    {
+        const std::string hidden = std::to_string(pageId + 1000), shown = std::to_string(pageId);
+        (void)query(path, ("UPDATE node SET node_id = " + (readable ? shown : hidden) + " WHERE node_id = " + (readable ? hidden : shown)).c_str());
+        pWin->get_ct_storage()->note_file(); // here it is no other program
+    }
+    gint64 pageId{0};
+};
+
+TEST_F(UnreadablePageTest, IsNotDeleted)
+{
+    run([this]() {
+        delete_node(node("parent"));
+        EXPECT_TRUE(node("page"));
+        set_readable(true);
+        if (not node("page")) bridge()->undo(1);
+        type("d", "typed ");
+        EXPECT_TRUE(pWin->file_save(false));
+        EXPECT_EQ("below ", text_in_file("page"));
+    });
+}
+
+TEST_F(UnreadablePageTest, IsNotCopied)
+{
+    run([this]() {
+        const std::string before = children_of(pWin, "d");
+        show(node("parent"));
+        actions()->node_subnodes_duplicate();
+        EXPECT_EQ(before, children_of(pWin, "d")) << "a copy without the text";
+        EXPECT_EQ(0, actions()->node_duplicate_cli(pageId, nullptr));
+        EXPECT_EQ("page ", children_of(pWin, "parent")) << "a copy without the text";
+        set_readable(true);
+        EXPECT_NE(0, actions()->node_duplicate_cli(pageId, nullptr));
+    });
+}
+
+// ─── Imports and HTML exports: nothing is left out or changed without a message ───
+
+class ImportTest : public MarkedChangesTest
+{
+protected:
+    fs::path write(const char* name, const std::string& content)
+    {
+        const fs::path filepath = folder / "import" / name;
+        EXPECT_EQ(0, g_mkdir_with_parents(filepath.parent_path().c_str(), 0700));
+        std::ofstream{filepath.c_str(), std::ios::binary | std::ios::trunc} << content;
+        return filepath;
+    }
+    std::string picture(const char* name)
+    {
+        auto pixbuf = Gdk::Pixbuf::create(Gdk::COLORSPACE_RGB, false, 8, 4, 3);
+        pixbuf->fill(0xff0000ff);
+        const std::string filepath = write(name, "").string();
+        pixbuf->save(filepath, "png");
+        return filepath;
+    }
+    static CtNodeContent content_of(const CtImportedNode& node)
+    {
+        const std::string xml = node.xml_content->write_to_string();
+        const size_t begin = xml.find("<slot>") + 6u, end = xml.rfind("</slot>");
+        return std::string::npos == end ? CtNodeContent{} : CtNodeContent::fromXml(xml.substr(begin, end - begin), nullptr);
+    }
+    std::string page_of(CtImporterInterface& importer, const char* name, const std::string& content)
+    {
+        return UT::in_short(content_of(*importer.import_file(write(name, content))));
+    }
+    CtNodeContent shown(const char* name)
+    {
+        const CtTreeIter iter = node(name);
+        return buildContentFromBuffer(iter.get_node_text_buffer(), iter.get_anchored_widgets());
+    }
+};
+
+TEST_F(ImportTest, MarkdownObjects)
+{
+    run([this]() {
+        const std::string png = picture("images/the plan.png");
+        CtMDImport importer{pConfig};
+        // in the order of the file
+        EXPECT_EQ("1. Run this:\n[[make]]\n2. Then the button[img] is green.\n",
+                  page_of(importer, "page.md", "1. Run this:\n```\nmake\n```\n2. Then ![the button](<" + png + ">) is green.\n"));
+        EXPECT_EQ("[img][img]*end*", page_of(importer, "page.md", "![](<" + png + ">)![](<" + png + ">)**end**"));
+        EXPECT_TRUE(importer.left_out_pictures.empty());
+        // the pictures beside the file
+        EXPECT_EQ("plan[img] [img] gone\n", page_of(importer, "sub/notes.md", "![plan](../images/the%20plan.png) ![](<../images/the plan.png>) ![gone](../gone.png)\n"));
+        EXPECT_EQ((std::vector<Glib::ustring>{"notes.md: ../gone.png"}), importer.left_out_pictures);
+        // a picture with a link
+        const std::string linked = "[![build](<" + png + ">)](https://ci.example.com)";
+        const CtNodeContent content = content_of(*importer.import_file(write("page.md", linked + " end")));
+        EXPECT_EQ("build{webs https://ci.example.com}[img] end", UT::in_short(content));
+        EXPECT_EQ("webs https://ci.example.com", content.getElements().at(1).widget.getLink());
+        // the cells of a table, as the page shows them
+        const auto pNode = importer.import_file(write("cells.md", "| Shop | **b** |\n|---|---|\n| [open](https://shop.example.com) now | ü`c` 😀![p](<" + png + ">) ~~e~~ |\n|  | " + linked + " |\n"));
+        const std::string expected{"[[Shop|*b*//open{webs https://shop.example.com} now|ü`c` 😀p[img] e//|build{webs https://ci.example.com}[img]]]\n"};
+        EXPECT_EQ(expected, UT::in_short(content_of(*pNode)));
+        actions()->_create_imported_nodes(pNode.get());
+        EXPECT_EQ(expected, UT::in_short(shown("cells")));
+        ASSERT_TRUE(pWin->file_save(false));
+        reopen(path);
+        EXPECT_EQ(expected, UT::in_short(shown("cells")));
+        // a plain table stays a plain one
+        EXPECT_EQ("[[x|y//1|2]]\nd\n", page_of(importer, "page.md", "| x | y |\n|---|---|\n| 1 | 2 |\nd\n"));
+        EXPECT_TRUE(content_of(*importer.import_file(folder / "import" / "page.md")).getElements().front().widget.richTableData.empty());
+    });
+}
+
+TEST_F(ImportTest, HtmlPicturesOfASavedPage)
+{
+    run([this]() {
+        picture("My trip_files/a.jpg");
+        picture("secret.png");
+        CtHtmlImport importer{pConfig};
+        EXPECT_EQ("[img][img]", page_of(importer, "My trip.html", "<html><body><img src=\"My%20trip_files/a.jpg\"><img src=\"My trip_files/a.jpg\">"
+                                                                  "<img src=\"My%20trip_files/gone.jpg\"></body></html>"));
+        EXPECT_EQ((std::vector<Glib::ustring>{"My trip.html: My%20trip_files/gone.jpg"}), importer.left_out_pictures);
+        // also in this form nothing outside of the folder
+        EXPECT_EQ("a", page_of(importer, "sub/page.html", "<html><body>a<img src=\"%2e%2e/secret.png\"><img src=\"%2Fetc/x.png\"></body></html>"));
+    });
+}
+
+TEST_F(ImportTest, EncodingOfThePage)
+{
+    run([this]() {
+        CtHtmlImport html{pConfig};
+        CtMDImport markdown{pConfig};
+        const auto f_page = [&](const std::string& head, const std::string& text) {
+            return page_of(html, "page.html", "<html><head>" + head + "</head><body><p>" + text + "</p></body></html>");
+        };
+        const std::string latin{"M\xFCller \x80 5 \x96 it\x92s"};
+        for (const std::string head : {"<meta charset=\"iso-8859-1\">", "<META HTTP-EQUIV='Content-Type' CONTENT='text/html; charset=windows-1252'>", "<meta charset=utf-8>", ""}) {
+            SCOPED_TRACE(head);
+            EXPECT_EQ("Müller € 5 – it’s\n", f_page(head, latin));
+            EXPECT_EQ("Müller €\n", f_page(head, "Müller €")); // most files that say another encoding are UTF-8 now
+        }
+        EXPECT_EQ("Müller € 5 – it’s", page_of(markdown, "page.md", latin));
+        EXPECT_EQ("Привет\n", f_page("<meta charset=\"windows-1251\">", "\xCF\xF0\xE8\xE2\xE5\xF2"));
+        std::string utf16{"\xFF\xFE"};
+        for (const char c : std::string{"T\xFC"}) utf16 += std::string{c, '\0'};
+        EXPECT_EQ("Tü", page_of(markdown, "page.md", utf16));
+    });
+}
+
+#ifndef _WIN32
+TEST_F(ImportTest, FilesThatCannotBeRead)
+{
+    run([this]() {
+        for (const char* name : {"all/good.txt", "all/good.html", "all/good.md"}) write(name, "good");
+        const std::vector<fs::path> locked{write("all/bad.txt", "bad"), write("all/bad.html", "bad"), write("all/bad.md", "bad")};
+        write("all/folder/page.txt", "x");
+        const fs::path all = folder / "import" / "all";
+        for (const fs::path& file : locked) ASSERT_EQ(0, g_chmod(file.c_str(), 0));
+        ASSERT_EQ(0, g_chmod((all / "folder").c_str(), 0));
+        auto unlock = scope_guard([&](void*) { g_chmod((all / "folder").c_str(), 0700); });
+        if (0 == g_access(locked.front().c_str(), R_OK)) GTEST_SKIP() << "this user can read every file";
+        CtPlainTextImport text{pConfig};
+        CtHtmlImport html{pConfig};
+        CtMDImport markdown{pConfig};
+        for (const auto& item : std::vector<std::pair<CtImporterInterface*, const char*>>{{&text, "bad.txt"}, {&html, "bad.html"}, {&markdown, "bad.md"}}) {
+            SCOPED_TRACE(item.second);
+            std::unique_ptr<CtImportedNode> pNode;
+            EXPECT_NO_THROW(pNode = CtImports::traverse_dir(all, item.first));
+            ASSERT_TRUE(pNode);
+            const std::vector<Glib::ustring>& files = item.first->left_out_files;
+            for (const char* name : {"folder", item.second}) EXPECT_EQ(1, std::count(files.begin(), files.end(), Glib::ustring{(all / name).string()})) << name;
+        }
+        // one file alone: a message says why
+        dialogs.clear();
+        actions()->_import_path(&markdown, locked.back().string(), false/*is_folder*/, false/*dummy_root*/);
+        EXPECT_NE(std::string::npos, dialogs.find("could not be imported")) << dialogs;
+    });
+}
+#endif // !_WIN32
+
+// One message at the end, with the number and the first names
+TEST_F(ImportTest, MessageAboutWhatIsLeftOut)
+{
+    run([this]() {
+        std::string markdown;
+        for (int i = 1; i <= 14; ++i) markdown += "![](gone" + std::to_string(i) + ".png)\n";
+        write("with/left.md", markdown + "text");
+        write("without/complete.md", "text");
+        for (const char* name : {"without", "with"}) {
+            dialogs.clear();
+            CtMDImport importer{pConfig};
+            actions()->_import_path(&importer, (folder / "import" / name).string(), true/*is_folder*/, false/*dummy_root*/);
+            EXPECT_EQ(std::string{"with"} == name, std::string::npos != dialogs.find("Not everything could be imported")) << dialogs;
+        }
+        EXPECT_TRUE(node("complete"));
+        EXPECT_TRUE(node("left"));
+        EXPECT_NE(std::string::npos, dialogs.find(" 14")) << dialogs;
+        EXPECT_NE(std::string::npos, dialogs.find("left.md: gone10.png")) << dialogs;
+        EXPECT_EQ(std::string::npos, dialogs.find("gone11.png")) << dialogs;
+    });
+}
+
+// The links between the nodes of another document go to the imported nodes
+TEST_F(ImportTest, LinksOfAnotherDocument)
+{
+    run([this]() {
+        const gint64 firstId = add("d", "first", "first"), laterId = add("first", "later");
+        const auto f_link = [](const char* text, const gint64 nodeId, const char* anchor = "") { return CtTextSpan{text, {{"link", "node " + std::to_string(nodeId) + anchor}}}; };
+        CtNodeContent content;
+        int offset{0};
+        for (const CtTextSpan& span : {f_link("later", laterId), CtTextSpan{" "}, f_link("anchor", firstId, " My title"), CtTextSpan{" "}, f_link("deleted", 987654), CtTextSpan{" "},
+                                       CtTextSpan{"web", {{"link", "webs http://node 1"}}}}) {
+            content.insertText(offset, span.text, span.attributes);
+            offset += static_cast<int>(span.length());
+        }
+        pWin->get_tree_view().set_cursor_safe(node("first"));
+        const auto model = bridge()->getDocumentModel();
+        bridge()->setPendingCursorPos(0);
+        bridge()->pushNodeCommand(std::make_unique<TextEditCommand>(model, firstId, model->getNodeById(firstId)->getContent(), content, 0, 0));
+        ASSERT_TRUE(pWin->file_save(false));
+        const fs::path source = folder / "source.ctbx";
+        ASSERT_TRUE(fs::copy_file(path, source));
+
+        ASSERT_TRUE(pWin->file_open(UT::testCtbDocPath, "", "", "", true/*is_reload*/));
+        pWin->get_ct_storage()->add_nodes_from_storage(source, Gtk::TreeModel::iterator{}, false/*is_folder*/);
+        const CtTreeIter first = node("first"), later = node("later");
+        ASSERT_TRUE(first);
+        ASSERT_TRUE(later);
+        ASSERT_NE(laterId, later.get_node_id());
+        EXPECT_EQ("later{node " + std::to_string(later.get_node_id()) + "} anchor{node " + std::to_string(first.get_node_id()) + " My title} deleted web{webs http://node 1}",
+                  UT::in_short(shown("first")));
+    });
+}
+
+TEST_F(ImportTest, HtmlExport)
+{
+    run([this]() {
+        add("d", "page");
+        const gint64 pageId = node("page").get_node_id();
+        pWin->get_tree_view().set_cursor_safe(node("page"));
+        const auto f_set = [&](const CtNodeContent& content) {
+            const auto model = bridge()->getDocumentModel();
+            bridge()->setPendingCursorPos(0);
+            bridge()->pushNodeCommand(std::make_unique<TextEditCommand>(model, pageId, model->getNodeById(pageId)->getContent(), content, 0, 0));
+        };
+        fs::path out;
+        const auto f_export = [&]() {
+            CtExport2Html export2html{pWin};
+            EXPECT_TRUE(export2html.prepare_html_folder(folder, "html", true/*export_overwrite*/, out));
+            export2html.nodes_all_export_to_single_html(false/*all_tree*/, CtExportOptions{});
+            return file_content(out / "index.html");
+        };
+        // attached files with the same name
+        CtNodeContent content;
+        int offset{0};
+        for (const auto& item : std::vector<std::pair<std::string, std::string>>{{"report.pdf", "January"}, {"report.pdf", "February"}, {"Report.pdf", "March"}, {"a #3 50%20.pdf", "May"}}) {
+            CtWidgetDesc desc{CtAnchWidgType::ImageEmbFile, {{"filename", item.first}, {"time", "1"}, {"justification", "left"}}};
+            desc.contentData = Glib::Base64::encode(item.second);
+            content.insertWidget(offset++, desc);
+        }
+        f_set(content);
+        std::string html = f_export();
+        std::vector<std::string> found;
+        for (size_t at = html.find("href=\"EmbeddedFiles/"); std::string::npos != at; at = html.find("href=\"EmbeddedFiles/", at + 1)) {
+            const std::string href = html.substr(at + 6, html.find('"', at + 6) - at - 6);
+            EXPECT_EQ(std::string::npos, href.find('#')) << href;
+            found.push_back(file_content(out / Glib::uri_unescape_string(href)));
+        }
+        EXPECT_EQ((std::vector<std::string>{"January", "February", "March", "May"}), found) << html;
+
+        // the browser does not count the items of a list on its own
+        const auto f_lists = [&](const char* text) {
+            CtNodeContent lists;
+            lists.insertText(0, text, {});
+            f_set(lists);
+            return f_export();
+        };
+        html = f_lists("15. August 2026\nnext");
+        EXPECT_NE(std::string::npos, html.find("<ol><li value=\"15\">August 2026</li></ol>")) << html;
+        html = f_lists("5. five\n   7. deep\n6. six\n• dot");
+        EXPECT_NE(std::string::npos, html.find("<li value=\"5\">five<ol><li value=\"7\">deep</li></ol></li><li value=\"6\">six</li></ol><ul><li>dot</li></ul>")) << html;
+
+#ifndef _WIN32
+        // no half page when the disk is full, and an error
+        html = f_lists(std::string(200000, 'x').c_str());
+        for (const size_t missing : {size_t{5}, size_t{100000}}) {
+            const FileSizeLimit limit{html.size() - missing};
+            EXPECT_THROW(f_export(), std::runtime_error);
+            EXPECT_FALSE(fs::exists(out / "index.html"));
+        }
+        EXPECT_EQ(html, f_export());
+#endif // !_WIN32
+    });
+}
+
+// The tick of a to-do item is a step
+TEST_F(MarkedChangesTest, TickOfATodoItem)
+{
+    run([this]() {
+        add("d", "list", "☐ one\n☐ two");
+        pWin->get_tree_view().set_cursor_safe(node("list"));
+        const size_t numSteps = bridge()->getUndoStackDescriptions().size();
+        ASSERT_TRUE(pWin->file_save(false));
+        pWin->rotate_todo_status(pWin->curr_buffer(), 6);
+        EXPECT_TRUE(is_marked());
+        EXPECT_EQ("☐ one\n☑ two", pWin->curr_buffer()->get_text().raw());
+        EXPECT_EQ(numSteps + 1u, bridge()->getUndoStackDescriptions().size());
+        pWin->rotate_todo_status(pWin->curr_buffer(), 0);
+        bridge()->undo();
+        EXPECT_EQ("☐ one\n☑ two", pWin->curr_buffer()->get_text().raw());
+        bridge()->undo();
+        EXPECT_EQ("☐ one\n☐ two", pWin->curr_buffer()->get_text().raw());
+        bridge()->redo();
+        save_if_marked();
+        EXPECT_EQ("☐ one\n☑ two", text_in_file("list"));
+    });
+}
+
+// Each computer counts its own days of use
+TEST_F(MarkedChangesTest, TimelineEntriesOfAnotherComputer)
+{
+    run([this]() {
+        pConfig->timelineMaxUseDays = 30;
+        pConfig->timelineUseDay = 500;
+        const gint64 now = std::time(nullptr);
+        std::vector<CtTimelineEntry> entries(3);
+        for (size_t i = 0; i < entries.size(); ++i) {
+            entries[i].nodeId = static_cast<gint64>(i) + 1;
+            entries[i].actionType = "INS";
+            entries[i].useDay = 3;
+        }
+        entries[0].timestamp = now - 60;
+        entries[1].timestamp = now - 31 * 24 * 60 * 60;
+        entries[2].timestamp = now - 29 * 24 * 60 * 60;
+        pWin->get_timeline_panel()->load_entries(entries);
+        std::set<gint64> kept;
+        for (const CtTimelineEntry& entry : pWin->get_timeline_panel()->get_all_entries()) kept.insert(entry.nodeId);
+        EXPECT_EQ((std::set<gint64>{1, 3}), kept);
+        pConfig->timelineMaxUseDays = 0;
+    });
+}
+
+// An attached file that cannot be read
+TEST_F(MarkedChangesTest, AttachAFileThatCannotBeRead)
+{
+    run([this]() {
+        add("d", "attach", "text");
+        show(node("attach"));
+        const fs::path gone = folder / "gone.txt";
+        write_file(gone, "text");
+#ifdef _WIN32
+        fs::remove(gone);
+#else
+        ASSERT_EQ(0, ::chmod(gone.c_str(), 0));
+        if (std::ifstream{gone.string()}.good()) GTEST_SKIP() << "this user can read every file";
+#endif
+        const size_t numWidgets = node("attach").get_anchored_widgets().size();
+        dialogs.clear();
+        EXPECT_NO_THROW(actions()->embfile_insert_path(gone.string()));
+        pump();
+        EXPECT_NE(std::string::npos, dialogs.find("could not be imported")) << dialogs;
+        EXPECT_EQ(numWidgets, node("attach").get_anchored_widgets().size());
+    });
+}
+
+// Sizes that no program writes: the page opens, and a PDF has all its pages
+TEST_F(MarkedChangesTest, DamagedAndVeryLargeSizes)
+{
+    run([this]() {
+        const gint64 id = add("d", "sizes");
+        const auto f_png = [](const int width, const int height) {
+            auto pixbuf = Gdk::Pixbuf::create(Gdk::COLORSPACE_RGB, false, 8, width, height);
+            pixbuf->fill(0xff0000ff);
+            gchar* pBuffer{nullptr};
+            gsize size{0};
+            pixbuf->save_to_buffer(pBuffer, size, "png");
+            const std::string encoded = Glib::Base64::encode(std::string{pBuffer, size});
+            g_free(pBuffer);
+            return encoded;
+        };
+        CtNodeContent content;
+        for (const char* value : {"2000000000", "99999999999999999999", "-5", "wide"}) {
+            CtWidgetDesc picture{CtAnchWidgType::ImagePng, {{"display_width", value}, {"display_height", value}, {"link", ""}}};
+            picture.contentData = f_png(4, 3);
+            content.insertWidget(0, picture);
+            CtWidgetDesc code{CtAnchWidgType::CodeBox, {{"frame_width", value}, {"frame_height", value}, {"width_in_pixels", "1"}, {"syntax_highlighting", "sh"}}};
+            code.contentData = "ls";
+            content.insertWidget(0, code);
+        }
+        CtWidgetDesc large{CtAnchWidgType::ImagePng, {{"link", ""}}};
+        large.contentData = f_png(40000, 2);
+        content.insertWidget(0, large);
+        pWin->get_tree_view().set_cursor_safe(node("sizes"));
+        const auto model = bridge()->getDocumentModel();
+        bridge()->setPendingCursorPos(0);
+        bridge()->pushNodeCommand(std::make_unique<TextEditCommand>(model, id, CtNodeContent{}, content, 0, 0));
+        pump();
+        EXPECT_EQ(9u, node("sizes").get_anchored_widgets().size());
+        ASSERT_TRUE(pWin->file_save(false));
+        reopen(path);
+        pWin->get_tree_view().set_cursor_safe(node("sizes"));
+        pump();
+        EXPECT_EQ(9u, node("sizes").get_anchored_widgets().size());
+        dialogs.clear();
+        actions()->export_to_pdf_auto(folder.string(), true/*overwrite*/);
+        const std::string pdf = file_content(folder / "saved.ctbx.pdf");
+        EXPECT_NE(std::string::npos, pdf.find("%%EOF")) << pdf.size();
+        EXPECT_EQ("", dialogs);
+    });
+}
+
+// The numbers of a drawing have a point in the files, also with a language that writes a comma
+TEST_F(MarkedChangesTest, DrawingsWithADecimalComma)
+{
+    run([this]() {
+        const std::string before{setlocale(LC_NUMERIC, nullptr)};
+        auto restore = scope_guard([&](void*) { setlocale(LC_NUMERIC, before.c_str()); });
+        bool hasComma{false};
+        for (const char* name : {"en_DK.UTF-8", "de_DE.UTF-8", "es_ES.UTF-8", "fr_FR.UTF-8", "de_DE", "German_Germany.1252"}) {
+            hasComma = setlocale(LC_NUMERIC, name) and std::to_string(1.5).find(',') != std::string::npos;
+            if (hasComma) break;
+        }
+        if (not hasComma) setlocale(LC_NUMERIC, before.c_str());
+        if (not hasComma) spdlog::warn("no language with a decimal comma: only the point is tested");
+        const gint64 id = add("d", "drawing");
+        CtDrawingCanvas canvas;
+        canvas.x = 10.25; canvas.y = 20.5; canvas.width = 300.75; canvas.height = 150.125;
+        CtDrawingStroke stroke;
+        stroke.lineWidth = 2.5;
+        stroke.points = {{1.5, 2.25}, {30.75, 40.5}};
+        canvas.strokes = {stroke};
+        bridge()->executeCommand(std::make_unique<AddCanvasCommand>(bridge()->getDocumentModel(), id, canvas));
+        ASSERT_TRUE(pWin->file_save(false));
+        for (const auto& item : std::vector<std::pair<const char*, CtDocType>>{{"comma.ctbx", CtDocType::SQLite}, {"comma.ctdx", CtDocType::XML}}) {
+            ASSERT_TRUE(pWin->file_save_as((folder / item.first).string(), item.second, "")) << dialogs;
+            const std::vector<CtDrawingCanvas> canvases = node("drawing").get_drawing_canvases();
+            ASSERT_EQ(1u, canvases.size()) << item.first;
+            EXPECT_DOUBLE_EQ(10.25, canvases[0].x);
+            EXPECT_DOUBLE_EQ(150.125, canvases[0].height);
+            ASSERT_EQ(2u, canvases[0].strokes.at(0).points.size()) << item.first;
+            EXPECT_DOUBLE_EQ(30.75, canvases[0].strokes[0].points[1].x);
+            EXPECT_DOUBLE_EQ(40.5, canvases[0].strokes[0].points[1].y);
+            EXPECT_DOUBLE_EQ(2.5, canvases[0].strokes[0].lineWidth);
+        }
+        EXPECT_NE(std::string::npos, file_content(folder / "comma.ctdx").find("10.25"));
+    });
+}
+
+// ─── The end of the session, other programs and damaged documents ───────────────
+
+class RecoveryTest : public MarkedChangesTest
+{
+protected:
+    // Only the number of a node has a place in the tree
+    std::string text_of(const fs::path& filepath, const char* name)
+    {
+        CtMainWin* const pOther = open_other(filepath);
+        const CtTreeIter iter = pOther->get_tree_store().get_node_from_node_name(name);
+        const std::string ret = iter ? iter.get_node_text_buffer()->get_text().raw() : "no node";
+        close_window(pOther);
+        return ret;
+    }
+};
+
+// The computer is shut down: the changes are saved without a question
+TEST_F(RecoveryTest, EndOfTheSession)
+{
+    run([this]() {
+        pConfig->autosaveOn = true;
+        dialogs.clear();
+        bridge()->beginTextEditSession(node("d").get_node_id());
+        pWin->curr_buffer()->insert(pWin->curr_buffer()->begin(), "logout ");
+        pWin->file_save_without_questions();
+        EXPECT_EQ("", dialogs);
+        EXPECT_TRUE(pWin->rescued_as().empty());
+        EXPECT_FALSE(pWin->get_file_save_needed());
+        EXPECT_EQ(0u, text_in_file("d").find("logout first "));
+    });
+}
+
+// The file cannot take them: they go in a copy
+TEST_F(RecoveryTest, EndOfTheSessionWithoutTheFile)
+{
+    run([this]() {
+        dialogs.clear();
+        pWin->curr_buffer()->insert(pWin->curr_buffer()->begin(), "logout ");
+        ASSERT_TRUE(fs::remove(path));
+        pWin->file_save_without_questions();
+        EXPECT_EQ("", dialogs);
+        const fs::path rescued = pWin->rescued_as();
+        ASSERT_TRUE(fs::is_regular_file(rescued)) << rescued.string();
+        EXPECT_FALSE(fs::exists(path));
+        EXPECT_NE(std::string::npos, rescued.string().find("_rescued_"));
+        EXPECT_EQ(path.string(), pConfig->get_original_of_rescued(rescued).value_or(""));
+        EXPECT_EQ(1u, pConfig->rescuedUntold.count(rescued.string()));
+#ifndef _WIN32
+        struct stat info;
+        ASSERT_EQ(0, ::stat(rescued.c_str(), &info));
+        EXPECT_EQ(0u, info.st_mode & 077u); // it can be a document of a private folder
+#endif
+        EXPECT_EQ(0u, text_of(rescued, "d").find("logout first "));
+        (void)fs::remove(rescued);
+        pConfig->rescuedDocs.erase(rescued.string());
+        pConfig->rescuedUntold.erase(rescued.string());
+    });
+}
+
+// Another program has changed the file: a question before the save, and then the file is the complete document
+TEST_F(RecoveryTest, FileOfAnotherProgram)
+{
+    run([this]() {
+        for (const bool answer : {false, true}) {
+            SCOPED_TRACE(answer);
+            (void)query(path, "UPDATE node SET name='theirs' WHERE name='b'");
+            bridge()->beginTextEditSession(node("d").get_node_id());
+            pWin->curr_buffer()->insert(pWin->curr_buffer()->begin(), "mine ");
+            otherDialogs = 0;
+            otherAnswer = answer ? Gtk::RESPONSE_YES : Gtk::RESPONSE_CANCEL;
+            dialogs.clear();
+            (void)pWin->file_save(false);
+            EXPECT_EQ(1, otherDialogs);
+            EXPECT_EQ("", dialogs);
+            EXPECT_EQ(answer ? "b|" : "theirs|", query(path, "SELECT name FROM node WHERE name='theirs' OR name='b'"));
+            EXPECT_EQ(answer, not query(path, "SELECT 1 FROM node WHERE name='d' AND txt LIKE '%mine %'").empty());
+        }
+    });
+}
+
+// Nodes that have no place in the tree of a damaged document are shown, and nobody gets their numbers
+TEST_F(RecoveryTest, NodesWithoutAPlace)
+{
+    run([this]() {
+        const gint64 lostId = add("d", "lost", "lost text");
+        ASSERT_TRUE(pWin->file_save(false));
+        (void)query(path, ("DELETE FROM children WHERE node_id=" + std::to_string(lostId)).c_str());
+        dialogs.clear();
+        reopen(path);
+        EXPECT_NE(std::string::npos, dialogs.find("had no place in the tree: 1")) << dialogs;
+        ASSERT_TRUE(node("lost"));
+        EXPECT_EQ("Recovered Nodes", node("lost").parent().get_node_name());
+        EXPECT_EQ("lost text", node("lost").get_node_text_buffer()->get_text().raw());
+        EXPECT_NE(lostId, pWin->get_tree_store().node_id_get());
+        type("lost", "");
+        pWin->update_window_save_needed(CtSaveNeededUpdType::book);
+        ASSERT_TRUE(pWin->file_save(false));
+        EXPECT_EQ("lost text", text_in_file("lost"));
+    });
+}
+
+// A page that is empty of nodes is a document too
+TEST_F(RecoveryTest, DocumentWithoutNodes)
+{
+    run([this]() {
+        while (CtTreeIter first = pWin->get_tree_store().get_ct_iter_first()) delete_node(first);
+        EXPECT_TRUE(is_marked());
+        ASSERT_TRUE(pWin->file_save(false));
+        reopen(path);
+        EXPECT_FALSE(pWin->get_tree_store().get_ct_iter_first());
+        EXPECT_EQ(path.string(), pWin->get_ct_storage()->get_file_path().string());
+    });
+}
+
+// An import is one step
+TEST_F(RecoveryTest, UndoOfAnImport)
+{
+    run([this]() {
+        add("d", "parent", "parent text");
+        add("parent", "child", "child text");
+        ASSERT_TRUE(pWin->file_save(false));
+        const fs::path source = folder / "source.ctbx";
+        ASSERT_TRUE(fs::copy_file(path, source));
+        ASSERT_TRUE(pWin->file_open(UT::testCtbDocPath, "", "", "", true/*is_reload*/));
+        const std::string before = pWin->get_tree_store().treeview_get_tree_expanded_collapsed_string(pWin->get_tree_view());
+        const size_t numBefore = pWin->get_tree_store().get_store()->children().size();
+        pWin->get_ct_storage()->add_nodes_from_storage(source, Gtk::TreeModel::iterator{}, false/*is_folder*/);
+        EXPECT_GT(pWin->get_tree_store().get_store()->children().size(), numBefore);
+        EXPECT_EQ(1u, bridge()->getUndoStackDescriptions().size());
+        bridge()->undo();
+        EXPECT_EQ(numBefore, pWin->get_tree_store().get_store()->children().size());
+        EXPECT_FALSE(node("child"));
+        bridge()->redo();
+        ASSERT_TRUE(node("child"));
+        EXPECT_EQ("child text", node("child").get_node_text_buffer()->get_text().raw());
+    });
+}
+
+// Text that is dragged from the page into a cell leaves the page, and both are one undo each way
+TEST_F(RecoveryTest, TextDraggedIntoACell)
+{
+    run([this]() {
+        add("d", "drag", "before word after");
+        const gint64 id = node("drag").get_node_id();
+        pWin->get_tree_view().set_cursor_safe(node("drag"));
+        const auto model = bridge()->getDocumentModel();
+        CtNodeContent content = model->getNodeById(id)->getContent();
+        CtWidgetDesc table{CtAnchWidgType::TableRich, {{"col_min", "60"}, {"col_max", "60"}, {"justification", "left"}, {"char_offset", "17"}}};
+        table.richTableData = {{CtCellContent{}, CtCellContent{}}};
+        table.richTableData[0][0].textSpans = {CtTextSpan{"cell"}};
+        content.insertWidget(static_cast<int>(content.length()), table);
+        bridge()->setPendingCursorPos(0);
+        bridge()->pushNodeCommand(std::make_unique<TextEditCommand>(model, id, model->getNodeById(id)->getContent(), content, 0, 0));
+        pump();
+        ASSERT_EQ(1u, node("drag").get_anchored_widgets().size());
+        const auto f_cell = [&]() -> CtTextView& {
+            return dynamic_cast<CtTableRich*>(node("drag").get_anchored_widgets().front())->getRichCell(0, 0)->get_text_view();
+        };
+        CtTextView& page = pWin->get_text_view();
+        page.set_dragged(7, 12);
+        ASSERT_TRUE(f_cell().drop_text(page, 4, true/*is_move*/));
+        pump();
+        EXPECT_EQ("before after", str::replace(pWin->curr_buffer()->get_text(), "\xEF\xBF\xBC", "").raw());
+        EXPECT_EQ("cellword ", f_cell().get_buffer()->get_text().raw());
+        bridge()->undo(); // one step
+        pump();
+        EXPECT_EQ("before word after", str::replace(pWin->curr_buffer()->get_text(), "\xEF\xBF\xBC", "").raw());
+        EXPECT_EQ("cell", f_cell().get_buffer()->get_text().raw());
     });
 }

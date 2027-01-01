@@ -22,6 +22,7 @@
 #pragma once
 
 #include "ct_command.h"
+#include "ct_const.h"
 #include "ct_drawing.h"
 #include "ct_delta_engine.h"
 #include "ct_document_model.h"
@@ -184,7 +185,7 @@ public:
     int getCanvasIndex() const override { return static_cast<int>(_canvasIdx); }
     std::string serializeDelta() const override {
         return "RSt|" + std::to_string(_canvasIdx) + "|" + std::to_string(_strokeIdx) + "|"
-             + std::to_string(_oldRotation) + "|" + std::to_string(_newRotation);
+             + ct_double_to_str(_oldRotation) + "|" + ct_double_to_str(_newRotation);
     }
 
 private:
@@ -454,8 +455,8 @@ public:
     int getCanvasIndex() const override { return static_cast<int>(_canvasIdx); }
     std::string serializeDelta() const override {
         return "MCv|" + std::to_string(_canvasIdx) + "|"
-             + std::to_string(_oldX) + "|" + std::to_string(_oldY) + "|"
-             + std::to_string(_newX) + "|" + std::to_string(_newY);
+             + ct_double_to_str(_oldX) + "|" + ct_double_to_str(_oldY) + "|"
+             + ct_double_to_str(_newX) + "|" + ct_double_to_str(_newY);
     }
 
 private:
@@ -516,10 +517,10 @@ public:
     int getCanvasIndex() const override { return static_cast<int>(_canvasIdx); }
     std::string serializeDelta() const override {
         return "RCv|" + std::to_string(_canvasIdx) + "|"
-             + std::to_string(_oldX) + "|" + std::to_string(_oldY) + "|"
-             + std::to_string(_oldW) + "|" + std::to_string(_oldH) + "|"
-             + std::to_string(_newX) + "|" + std::to_string(_newY) + "|"
-             + std::to_string(_newW) + "|" + std::to_string(_newH);
+             + ct_double_to_str(_oldX) + "|" + ct_double_to_str(_oldY) + "|"
+             + ct_double_to_str(_oldW) + "|" + ct_double_to_str(_oldH) + "|"
+             + ct_double_to_str(_newX) + "|" + ct_double_to_str(_newY) + "|"
+             + ct_double_to_str(_newW) + "|" + ct_double_to_str(_newH);
     }
 
 private:
@@ -591,8 +592,8 @@ public:
         return "PCv|" + std::to_string(_canvasIdx) + "|"
              + Glib::Base64::encode(_oldName) + "|" + Glib::Base64::encode(_newName) + "|"
              + _oldBgColor + "|" + _newBgColor + "|"
-             + std::to_string(_oldBgOpacity) + "|" + std::to_string(_newBgOpacity) + "|"
-             + std::to_string(_oldCornerRadius) + "|" + std::to_string(_newCornerRadius) + "|"
+             + ct_double_to_str(_oldBgOpacity) + "|" + ct_double_to_str(_newBgOpacity) + "|"
+             + ct_double_to_str(_oldCornerRadius) + "|" + ct_double_to_str(_newCornerRadius) + "|"
              + (_oldShowBorder ? "1" : "0") + "|" + (_newShowBorder ? "1" : "0");
     }
 

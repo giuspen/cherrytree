@@ -26,12 +26,23 @@
 #include <cstdint>
 #include <deque>
 #include <functional>
+#include <map>
 #include <memory>
+#include <stdexcept>
 #include <vector>
 #include <string>
 #include <glibmm/ustring.h>
 
 class CtDocumentModel;
+class CtNodeContent;
+
+// A node that a command puts in another place of the tree
+struct CtPlaceChange {
+    static constexpr gint64 NOT_IN_TREE{-1};
+    gint64 nodeId{0};
+    gint64 oldParentId{NOT_IN_TREE}; // 0 is the root of the tree
+    gint64 newParentId{NOT_IN_TREE};
+};
 
 // Base class for all commands in the command pattern
 class CtCommand {
@@ -73,6 +84,11 @@ public:
     }
     // Also the parents and the subnodes: all the nodes that it puts back or removes, and where
     virtual void collectNeededNodeIds(std::set<gint64>& rNodeIds) const { collectNodeIds(rNodeIds); }
+    // The nodes that it adds, deletes or moves, in the order in which it is done
+    virtual void collectPlaceChanges(std::vector<CtPlaceChange>& /*rChanges*/) const {}
+    // Drops what it keeps of the nodes for which isInArea is true: the password protected area is locked.
+    // False when it cannot be undone or redone without them. By default it can when it does not touch them
+    virtual bool forgetArea(gint64 areaId, const std::function<bool(gint64)>& isInArea);
     // Timeline position accessors
     virtual std::string getActionType() const { return ""; }
     virtual int getRegionOffset() const { return -1; }
@@ -89,6 +105,29 @@ public:
     static int applyOffsetShifts(int offset, const std::vector<OffsetShift>& shifts);
 };
 
+// A command cannot be undone or redone, because the text is not the one that it has left.
+// It is thrown before anything is changed
+struct CtTextChangedError : public std::runtime_error {
+    using std::runtime_error::runtime_error;
+};
+
+// Throws a CtTextChangedError when the texts are different
+void checkSameText(const Glib::ustring& expected, const Glib::ustring& found);
+
+// The characters before and after the place of a change. They show whether the place is still
+// the same one when the change is undone or redone
+class CtTextAround {
+public:
+    void capture(const CtNodeContent& content, int start, int end);
+    // Throws a CtTextChangedError when there are others around [start, end) now
+    void check(const CtNodeContent& content, int start, int end) const;
+
+private:
+    static constexpr int MAX_CHARS{16};
+    bool _captured{false};
+    Glib::ustring _before, _after;
+};
+
 // Compound command that groups multiple commands together
 // Useful for operations that should undo/redo as a single unit
 class CompoundCommand : public CtCommand {
@@ -102,6 +141,11 @@ public:
     std::string getDescription() const override;
 
     bool isEmpty() const { return _commands.empty(); }
+    // Keeps only the commands for which keep is true. They are asked in the order of a redo, or of an undo.
+    // False when none is left
+    bool keepCommands(const std::function<bool(CtCommand&)>& keep, bool isUndo);
+    // The one to show when a part of the commands is gone, if the other one has the name of a node
+    void setDescriptionOfAPart(const std::string& desc) { _descriptionOfAPart = desc; }
 
     // Node and cursor tracking for bridge integration (used by lightweight text commands)
     void setDescription(const std::string& desc) { _description = desc; }
@@ -119,6 +163,7 @@ public:
     int getDrawingCanvasIdx() const override { return _drawingCanvasIdx; }
     void collectNodeIds(std::set<gint64>& rNodeIds) const override;
     void collectNeededNodeIds(std::set<gint64>& rNodeIds) const override;
+    void collectPlaceChanges(std::vector<CtPlaceChange>& rChanges) const override;
 
     // Document model for notification suppression during delta replay
     void setDocumentModel(std::shared_ptr<CtDocumentModel> model) { _docModel = model; }
@@ -134,7 +179,8 @@ public:
 private:
     std::vector<std::unique_ptr<CtCommand>> _commands;
     std::string _description;
-    int64_t _nodeId{-1};
+    std::string _descriptionOfAPart;
+    gint64 _nodeId{-1};
     int _oldCursorPos{-1};
     int _newCursorPos{-1};
     double _oldScrollPos{-1.0};
@@ -157,10 +203,12 @@ public:
     // Used for commands that represent changes that already happened
     void addCommandToStack(std::unique_ptr<CtCommand> cmd);
 
-    // Undo the last command. Returns true on success, false if undo failed.
+    // Undo the last command. Returns true on success, false if undo failed. When the text is
+    // not the one that the command has left, the command is dropped: it can never be undone
     bool undo();
 
-    // Redo the last undone command. Returns true on success, false if redo failed.
+    // Redo the last undone command. Returns true on success, false if redo failed. A command
+    // of another text is dropped, as in undo()
     bool redo();
 
     // Check if undo/redo is available
@@ -188,15 +236,16 @@ public:
     // Clear all history
     void clear();
 
-    // The nodes of all the entries that touch one of these nodes, in both stacks
+    // A password protected area is about to be locked, or is locked while it is deleted. Drops from both
+    // stacks what is about the nodes that are, or were then, in the area: undo and redo must not bring back
+    // their text. What depends on a dropped command goes too, so that each command that stays finds the
+    // nodes and the text that it has left. parentIds has the parent of each node of the tree, 0 is the root.
+    void forgetArea(gint64 areaId, const std::map<gint64, gint64>& parentIds);
+
+    // The nodes of the commands that touch one of these nodes
     std::set<gint64> nodesInCommandsOf(const std::set<gint64>& nodeIds) const;
-    // Drop every entry that touches one of these nodes, from both stacks.
-    // Used when a password protected area locks: undo must not be able to
-    // resurrect the plaintext of nodes that are no longer in the tree.
-    // f_isInTree tells whether a node is in the tree now: the entries of the nodes that a
-    // dropped entry would have brought back are dropped too.
-    // Returns how many entries were dropped.
-    size_t purgeCommandsForNodes(std::set<gint64> nodeIds, const std::function<bool(gint64)>& f_isInTree);
+    // The highest number of a node of the commands, 0 when there is none
+    gint64 maxNodeId() const;
 
     // Set maximum undo stack depth (0 = unlimited)
     void setMaxUndoDepth(size_t depth);

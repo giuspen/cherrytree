@@ -1300,8 +1300,8 @@ CtAnchoredWidget* CtRichCell::_createWidgetFromDesc(const CtWidgetDesc& desc, in
             const std::string displayWidthStr = desc.getProperty("display_width");
             const std::string displayHeightStr = desc.getProperty("display_height");
             if (!displayWidthStr.empty() && !displayHeightStr.empty()) {
-                const int displayWidth = std::stoi(displayWidthStr);
-                const int displayHeight = std::stoi(displayHeightStr);
+                const int displayWidth = CtStrUtil::size_or_default(displayWidthStr);
+                const int displayHeight = CtStrUtil::size_or_default(displayHeightStr);
                 if (displayWidth > 0 && displayHeight > 0) {
                     pImage->set_display_size(displayWidth, displayHeight);
                 }

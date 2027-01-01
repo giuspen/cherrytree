@@ -36,9 +36,14 @@
 #include "ct_drawing_commands.h"
 #include "ct_image.h"
 #include "ct_config.h"
+#include "ct_table.h"
+#include "ct_text_view.h"
 #include "ct_filesystem.h"
 #include <nlohmann/json.hpp>
 #include <libxml++/libxml++.h>
+#include <libxml++/keepblanks.h>
+#include <libxml/parser.h>
+#include <libxml/tree.h>
 #include <glib/gstdio.h>
 #include <algorithm>
 #include <cerrno>
@@ -46,6 +51,7 @@
 #include <cstring>
 #include <ctime>
 #include <functional>
+#include <numeric>
 #include <set>
 
 #ifndef _WIN32
@@ -75,6 +81,8 @@ const char* const AGENT_INSTRUCTIONS{
     "- Call get_guide before formatting text, working with embedded objects or tables, writing XML or drawing.\n"
     "- A document is a tree of nodes, each with a numeric id. parent_id 0 is the top level.\n"
     "- Node types: rich_text (formatted text, write Markdown), plain_text, or a code language id such as python.\n"
+    "- Every answer names its document. You stay with the document you used first; only get_current_node goes to another one. "
+    "Node ids belong to one document: read or list the nodes before changing them.\n"
     "- Markdown that works: # headings, **bold**, _italic_, `code`, ``` code blocks, "
     "- lists, [links](url), | tables |.\n"
     "- Call read_node before editing a node. The text tools match exact text, so copy it from read_node.\n"
@@ -231,6 +239,17 @@ void check_idle(CtAgentCtx& ctx)
     if (ctx.pBridge->isInUndoRedo() or ctx.pBridge->isSuppressingTextEdits()) {
         throw CtAgentError{"CherryTree is busy (undo, redo or a timeline replay): try again in a moment"};
     }
+    // a menu or a window that is open works with the page as it was, and a stroke would be lost
+    if (ctx.pWin->is_user_busy_for_agents()) {
+        throw CtAgentError{"The user is in the middle of something in CherryTree (a window, a menu, a drag, a stroke or a search). "
+                           "Nothing was changed: try again in a moment, and tell the user when this goes on"};
+    }
+}
+
+// It is not an empty page: nothing may be put in its place
+void check_readable(const CtTreeIter& iter)
+{
+    if (not iter.get_node_text_buffer()) throw CtAgentError{fmt::format("The content of node {} cannot be read", iter.get_node_id())};
 }
 
 bool is_current(CtAgentCtx& ctx, const CtTreeIter& iter)
@@ -257,6 +276,7 @@ CtNodeContent content_for_edit(CtAgentCtx& ctx, const CtTreeIter& iter)
     if (is_shared(ctx, iter)) {
         throw CtAgentError{fmt::format("Node {} is a shared node: editing shared nodes is not supported", iter.get_node_id())};
     }
+    check_readable(iter);
     if (is_current(ctx, iter)) {
         // what the user typed so far goes on the undo stack before the agent's edit
         ctx.pBridge->endTextEditSession();
@@ -271,16 +291,19 @@ const gint64 DELETIONS_ALLOWANCE_US{10 * 60 * G_USEC_PER_SEC};
 const gint64 REMOVED_CHARS_LIMIT{2000};
 const gint64 MAX_INPUT_FILE_SIZE{20 * 1024 * 1024};
 
-// What agents did in this session, for the document it belongs to
+// What agents did in this session
 struct CtAgentSession {
-    std::string           docPath;
-    gint64                removedChars{0};
-    gint64                deletionsAllowedUntil{0}; // monotonic time, 0 when not allowed
+    struct Document {
+        gint64            removedChars{0};
+        gint64            deletionsAllowedUntil{0}; // monotonic time, 0 when not allowed
+    };
+    std::map<gint64, Document> documents; // by CtMainWin::document_id
     std::set<std::string> backedUpDocs;
 };
 CtAgentSession g_session;
 // while the user answers a question, the dialog's event loop may serve other agents: they wait
 bool g_awaitingUser{false};
+std::function<CtMainWin*()> g_windowHook;
 CtAgentServer::ConfirmHook g_confirmHook;
 std::function<gint64()> g_clockHook;
 
@@ -296,20 +319,15 @@ std::string doc_path(CtAgentCtx& ctx)
 }
 
 // The count of removed text and the allowance belong to one document
-void session_sync_doc(CtAgentCtx& ctx)
+CtAgentSession::Document& doc_session(CtAgentCtx& ctx)
 {
-    const std::string path = doc_path(ctx);
-    if (path != g_session.docPath) {
-        g_session.docPath = path;
-        g_session.removedChars = 0;
-        g_session.deletionsAllowedUntil = 0;
-    }
+    return g_session.documents[ctx.pWin->document_id()];
 }
 
 bool deletions_allowed_now(CtAgentCtx& ctx)
 {
-    session_sync_doc(ctx);
-    return g_session.deletionsAllowedUntil > 0 and now_us() < g_session.deletionsAllowedUntil;
+    const gint64 until = doc_session(ctx).deletionsAllowedUntil;
+    return until > 0 and now_us() < until;
 }
 
 // What a change takes away, as the confirmation dialog shows it
@@ -345,8 +363,7 @@ void confirm_or_throw(CtAgentCtx& ctx, const CtAgentLoss& loss)
         throw CtAgentError{"The user denied this change in CherryTree"};
     }
     if (2 == answer and loss.isDeletion) {
-        session_sync_doc(ctx);
-        g_session.deletionsAllowedUntil = now_us() + DELETIONS_ALLOWANCE_US;
+        doc_session(ctx).deletionsAllowedUntil = now_us() + DELETIONS_ALLOWANCE_US;
         GDateTime* pNow = g_date_time_new_now_local();
         GDateTime* pUntil = g_date_time_add_minutes(pNow, 10);
         gchar* pStr = g_date_time_format(pUntil, "%H:%M");
@@ -357,25 +374,102 @@ void confirm_or_throw(CtAgentCtx& ctx, const CtAgentLoss& loss)
     }
 }
 
-// The part of oldText that newText does not keep, between their common start and end
+// Where a text has another part than before: the offset in the old text, and the lengths of both parts
+struct CtAgentTextChange {
+    int offset;
+    int removed;
+    int inserted;
+};
+
+// What is different between two texts, in the order of the text: the lines that both have stay,
+// and of the others what is between their common start and end goes
+std::vector<CtAgentTextChange> text_changes(const Glib::ustring& oldText, const Glib::ustring& newText)
+{
+    using Chars = std::u32string;
+    using View = std::u32string_view;
+    const auto f_chars = [](const Glib::ustring& text) {
+        glong num{0};
+        gunichar* const pChars = g_utf8_to_ucs4_fast(text.c_str(), static_cast<glong>(text.bytes()), &num);
+        const Chars chars(pChars, pChars + num);
+        g_free(pChars);
+        return chars;
+    };
+    const auto f_lines = [](const View text) {
+        std::vector<View> lines;
+        for (size_t start = 0; start < text.size(); start += lines.back().size()) {
+            const size_t end = text.find(U'\n', start);
+            lines.push_back(text.substr(start, View::npos == end ? View::npos : end + 1 - start));
+        }
+        return lines;
+    };
+    const Chars oldChars = f_chars(oldText), newChars = f_chars(newText);
+    const std::vector<View> oldLines = f_lines(oldChars), newLines = f_lines(newChars);
+    std::vector<CtAgentTextChange> changes;
+    const auto f_add = [&](const int offset, const View from, const View to) {
+        const size_t maxCommon = std::min(from.size(), to.size());
+        size_t prefix{0};
+        while (prefix < maxCommon and from[prefix] == to[prefix]) ++prefix;
+        size_t suffix{0};
+        while (suffix < maxCommon - prefix and from[from.size() - 1 - suffix] == to[to.size() - 1 - suffix]) ++suffix;
+        const int removed = static_cast<int>(from.size() - prefix - suffix), inserted = static_cast<int>(to.size() - prefix - suffix);
+        if (removed > 0 or inserted > 0) changes.push_back({offset + static_cast<int>(prefix), removed, inserted});
+    };
+    const auto f_start = [](const std::vector<View>& lines, const size_t index) {
+        return std::accumulate(lines.begin(), lines.begin() + static_cast<std::ptrdiff_t>(index), 0, [](const int sum, const View line) { return sum + static_cast<int>(line.size()); });
+    };
+    // lines that are next to each other, and that the other text does not have
+    const auto f_block = [&](const size_t oldFrom, const size_t oldTo, const size_t newFrom, const size_t newTo) {
+        if (oldFrom == oldTo and newFrom == newTo) return;
+        if (oldTo - oldFrom == newTo - newFrom) {
+            int offset = f_start(oldLines, oldFrom);
+            for (size_t i = 0; i < oldTo - oldFrom; ++i) {
+                f_add(offset, oldLines[oldFrom + i], newLines[newFrom + i]);
+                offset += static_cast<int>(oldLines[oldFrom + i].size());
+            }
+            return;
+        }
+        const int oldStart = f_start(oldLines, oldFrom), newStart = f_start(newLines, newFrom);
+        f_add(oldStart, View{oldChars}.substr(static_cast<size_t>(oldStart), static_cast<size_t>(f_start(oldLines, oldTo) - oldStart)),
+              View{newChars}.substr(static_cast<size_t>(newStart), static_cast<size_t>(f_start(newLines, newTo) - newStart)));
+    };
+    size_t start{0}, oldEnd{oldLines.size()}, newEnd{newLines.size()};
+    while (start < oldEnd and start < newEnd and oldLines[start] == newLines[start]) ++start;
+    while (oldEnd > start and newEnd > start and oldLines[oldEnd - 1] == newLines[newEnd - 1]) { --oldEnd; --newEnd; }
+    const size_t numOld = oldEnd - start, numNew = newEnd - start;
+    if (numOld * numNew > 4000000u) {
+        f_block(start, oldEnd, start, newEnd);
+        return changes;
+    }
+    // the longest common list of lines
+    std::vector<int> common((numOld + 1) * (numNew + 1), 0);
+    const auto f_common = [&](const size_t i, const size_t k) -> int& { return common[i * (numNew + 1) + k]; };
+    for (size_t i = numOld; i-- > 0;) {
+        for (size_t k = numNew; k-- > 0;) {
+            f_common(i, k) = oldLines[start + i] == newLines[start + k] ? f_common(i + 1, k + 1) + 1 : std::max(f_common(i + 1, k), f_common(i, k + 1));
+        }
+    }
+    size_t i{0}, k{0}, oldFrom{0}, newFrom{0};
+    while (i < numOld and k < numNew) {
+        if (oldLines[start + i] == newLines[start + k]) {
+            f_block(start + oldFrom, start + i, start + newFrom, start + k);
+            oldFrom = ++i;
+            newFrom = ++k;
+        }
+        else if (f_common(i + 1, k) >= f_common(i, k + 1)) ++i;
+        else ++k;
+    }
+    f_block(start + oldFrom, oldEnd, start + newFrom, newEnd);
+    return changes;
+}
+
+// The parts of oldText that newText does not keep
 Glib::ustring removed_text(const Glib::ustring& oldText, const Glib::ustring& newText)
 {
-    size_t prefix{0};
-    const size_t maxCommon = std::min(oldText.size(), newText.size());
-    auto itOld = oldText.begin();
-    auto itNew = newText.begin();
-    while (prefix < maxCommon and *itOld == *itNew) {
-        ++prefix; ++itOld; ++itNew;
+    Glib::ustring removed;
+    for (const CtAgentTextChange& change : text_changes(oldText, newText)) {
+        removed += oldText.substr(static_cast<size_t>(change.offset), static_cast<size_t>(change.removed));
     }
-    size_t suffix{0};
-    auto ritOld = oldText.end();
-    auto ritNew = newText.end();
-    while (suffix < maxCommon - prefix) {
-        --ritOld; --ritNew;
-        if (*ritOld != *ritNew) break;
-        ++suffix;
-    }
-    return oldText.substr(prefix, oldText.size() - prefix - suffix);
+    return removed;
 }
 
 // Counts the text agents remove from the document; asks once the total passes the limit
@@ -384,18 +478,19 @@ void count_removed_or_confirm(CtAgentCtx& ctx, const CtTreeIter& iter, const Gli
     if (removed.empty()) return;
     if (not ctx.pWin->get_ct_config()->agentConfirmDeletions or deletions_allowed_now(ctx)) return;
     const gint64 numRemoved = static_cast<gint64>(removed.size());
-    if (g_session.removedChars + numRemoved <= REMOVED_CHARS_LIMIT) {
-        g_session.removedChars += numRemoved;
+    gint64& rRemovedChars = doc_session(ctx).removedChars;
+    if (rRemovedChars + numRemoved <= REMOVED_CHARS_LIMIT) {
+        rRemovedChars += numRemoved;
         return;
     }
     CtAgentLoss loss;
     loss.summary = fmt::format("Change text in \"{}\" ({}): {} characters removed by AI agents in this session",
-                               iter.get_node_name().raw(), node_path(iter), g_session.removedChars + numRemoved);
+                               iter.get_node_name().raw(), node_path(iter), rRemovedChars + numRemoved);
     Glib::ustring start = removed.substr(0, 300);
     if (removed.size() > 300u) start += "…";
     loss.details.push_back("This change removes: " + start.raw());
     confirm_or_throw(ctx, loss);
-    g_session.removedChars = 0;
+    rRemovedChars = 0;
 }
 
 bool copy_file_or_dir(const fs::path& from, const fs::path& to)
@@ -602,6 +697,26 @@ size_t table_num_cols(const CtWidgetDesc& widget)
     return widget.tableData.empty() ? 0u : widget.tableData.front().size();
 }
 
+bool is_table(const CtWidgetDesc& widget)
+{
+    return CtAnchWidgType::TableRich == widget.type or CtAnchWidgType::TableHeavy == widget.type or CtAnchWidgType::TableLight == widget.type;
+}
+
+// The cells of a table, also of a plain one
+std::vector<std::vector<CtCellContent>> cells_of(const CtWidgetDesc& widget)
+{
+    if (widget.hasRichTableData()) return widget.richTableData;
+    std::vector<std::vector<CtCellContent>> cells;
+    for (const auto& row : widget.tableData) {
+        cells.emplace_back();
+        for (const Glib::ustring& text : row) {
+            cells.back().emplace_back();
+            if (not text.empty()) cells.back().back().textSpans.emplace_back(text);
+        }
+    }
+    return cells;
+}
+
 json fit_json(const std::string& stored)
 {
     if (stored.empty()) return "follow_preferences";
@@ -619,11 +734,25 @@ std::string format_prop_time(const CtWidgetDesc& widget, const char* key)
     return format_time(val.empty() ? 0 : std::strtoll(val.c_str(), nullptr, 10));
 }
 
-// All the properties of an object, as tools return them, without image or file data
-json object_json(const int index, const CtWidgetDesc& widget)
+// Calls f_object(row, col, object) for each object in the cells of a table
+template<typename F> void for_each_in_cells(const CtWidgetDesc& table, const F& f_object)
 {
-    json obj{{"index", index}, {"kind", object_kind(widget)}, {"justification", widget.getJustification()},
-             {"created", format_prop_time(widget, "ts_creation")}, {"modified", format_prop_time(widget, "ts_lastsave")}};
+    for (size_t row = 0; row < table.richTableData.size(); ++row) {
+        for (size_t col = 0; col < table.richTableData[row].size(); ++col) {
+            for (const CtWidgetDesc& object : table.richTableData[row][col].embeddedWidgets) f_object(row, col, object);
+        }
+    }
+}
+
+// All the properties of an object, as tools return them, without image or file data.
+// place has its index in the page, or its row and column in a table
+json object_json(const json& place, const CtWidgetDesc& widget)
+{
+    json obj = place;
+    obj["kind"] = object_kind(widget);
+    obj["justification"] = widget.getJustification();
+    obj["created"] = format_prop_time(widget, "ts_creation");
+    obj["modified"] = format_prop_time(widget, "ts_lastsave");
     switch (widget.type) {
         case CtAnchWidgType::CodeBox: {
             const std::string text = widget.getContent();
@@ -651,6 +780,11 @@ json object_json(const int index, const CtWidgetDesc& widget)
                 if (not val.empty()) style[key] = val;
             }
             if (not style.empty()) obj["style"] = std::move(style);
+            json inCells = json::array();
+            for_each_in_cells(widget, [&inCells](const size_t row, const size_t col, const CtWidgetDesc& object) {
+                inCells.push_back(object_json(json{{"row", row}, {"col", col}}, object));
+            });
+            if (not inCells.empty()) obj["objects_in_cells"] = std::move(inCells);
             break;
         }
         case CtAnchWidgType::ImagePng: {
@@ -658,8 +792,8 @@ json object_json(const int index, const CtWidgetDesc& widget)
             obj["width"] = size.first;
             obj["height"] = size.second;
             if (not widget.getProperty("display_width").empty()) {
-                obj["display_width"] = std::stoi(widget.getProperty("display_width"));
-                obj["display_height"] = std::stoi(widget.getProperty("display_height", "0"));
+                obj["display_width"] = CtStrUtil::stoi_or_default(widget.getProperty("display_width"));
+                obj["display_height"] = CtStrUtil::stoi_or_default(widget.getProperty("display_height"));
             }
             if (not widget.getLink().empty()) obj["link"] = widget.getLink();
             break;
@@ -687,7 +821,7 @@ json objects_json(const CtNodeContent& content)
     json objects = json::array();
     int index{0};
     for (const CtAgentObject& object : objects_of(content)) {
-        objects.push_back(object_json(index++, object.desc));
+        objects.push_back(object_json(json{{"index", index++}}, object.desc));
     }
     return objects;
 }
@@ -709,27 +843,52 @@ CtAgentObject object_at(const CtNodeContent& content, const json& args)
     return objects[index];
 }
 
-std::string loss_line(const int index, const CtWidgetDesc& widget)
+std::string join_cells(const std::vector<CtCellContent>& cells)
 {
-    const json obj = object_json(index, widget);
+    std::vector<std::string> texts;
+    for (const CtCellContent& cell : cells) texts.push_back(cell.getPlainText().raw());
+    return str::join(texts, " | ");
+}
+
+// The start of a text, as the question before a deletion shows it
+std::string short_text(const Glib::ustring& text, const size_t maxLength)
+{
+    return text.size() <= maxLength ? text.raw() : text.substr(0, maxLength).raw() + "…";
+}
+
+// What an object is, and for a table also what is in it
+std::string object_line(const CtWidgetDesc& widget)
+{
+    const json obj = object_json(json::object(), widget);
     switch (widget.type) {
         case CtAnchWidgType::CodeBox:
-            return fmt::format("object #{}: code box ({}), {} lines", index, widget.getSyntaxHighlighting(), obj["lines"].get<int>());
+            return fmt::format("code box ({}), {} lines", widget.getSyntaxHighlighting(), obj["lines"].get<int>());
         case CtAnchWidgType::TableHeavy:
         case CtAnchWidgType::TableLight:
-        case CtAnchWidgType::TableRich:
-            return fmt::format("object #{}: table, {} rows x {} columns", index, table_num_rows(widget), table_num_cols(widget));
+        case CtAnchWidgType::TableRich: {
+            Glib::ustring text;
+            for (const auto& row : cells_of(widget)) text += Glib::ustring{text.empty() ? "" : " / "} + join_cells(row);
+            std::vector<std::string> objects;
+            for_each_in_cells(widget, [&objects](const size_t, const size_t, const CtWidgetDesc& object) { objects.push_back(object_line(object)); });
+            return fmt::format("table, {} rows x {} columns{}: {}", table_num_rows(widget), table_num_cols(widget),
+                               objects.empty() ? "" : " with " + str::join(objects, ", "), short_text(text, 200));
+        }
         case CtAnchWidgType::ImagePng:
-            return fmt::format("object #{}: image, {}x{}", index, obj["width"].get<int>(), obj["height"].get<int>());
+            return fmt::format("image, {}x{}", obj["width"].get<int>(), obj["height"].get<int>());
         case CtAnchWidgType::ImageEmbFile:
-            return fmt::format("object #{}: attached file \"{}\", {} bytes", index, widget.getFileName(), obj["size"].get<size_t>());
+            return fmt::format("attached file \"{}\", {} bytes", widget.getFileName(), obj["size"].get<size_t>());
         case CtAnchWidgType::ImageLatex:
-            return fmt::format("object #{}: LaTeX formula", index);
+            return "LaTeX formula: " + short_text(widget.getContent(), 200);
         case CtAnchWidgType::ImageAnchor:
-            return fmt::format("object #{}: anchor \"{}\"", index, widget.getAnchorName());
+            return fmt::format("anchor \"{}\"", widget.getAnchorName());
         default:
-            return fmt::format("object #{}: {}", index, object_kind(widget));
+            return object_kind(widget);
     }
+}
+
+std::string loss_line(const int index, const CtWidgetDesc& widget)
+{
+    return fmt::format("object #{}: {}", index, object_line(widget));
 }
 
 // ─── Drawing canvases ─────────────────────────────────────────────────────────
@@ -929,14 +1088,21 @@ Glib::RefPtr<Gdk::Pixbuf> canvas_preview(CtAgentCtx& ctx, const CtDrawingCanvas&
     return Gdk::Pixbuf::create(surface, 0, 0, surface->get_width(), surface->get_height());
 }
 
-template<typename CELLS> std::string join_cells(const CELLS& cells)
+// The text of a cell with its objects at their places
+std::string render_cell(const CtCellContent& cell)
 {
-    std::string row;
-    for (const auto& cell : cells) {
-        if (not row.empty()) row += " | ";
-        row += Glib::ustring{cell}.raw();
+    Glib::ustring text = cell.getPlainText();
+    int shift{0}; // an object is one position in the cell
+    for (const CtWidgetDesc& object : cell.embeddedWidgets) {
+        std::string tag = object_kind(object);
+        if (CtAnchWidgType::ImageEmbFile == object.type) tag += " " + object.getFileName();
+        else if (CtAnchWidgType::ImageAnchor == object.type) tag += " " + object.getAnchorName();
+        const Glib::ustring shown = CtAnchWidgType::ImageLatex == object.type ? "⟦latex⟧" + object.getContent() + "⟦/latex⟧" : "⟦" + tag + "⟧";
+        const int place = std::clamp(object.getCharOffset() + shift, 0, static_cast<int>(text.size()));
+        text.insert(static_cast<size_t>(place), shown);
+        shift += static_cast<int>(shown.size()) - 1;
     }
-    return row;
+    return text.raw();
 }
 
 // The text of a node as the agent sees it: each embedded object is written as a ⟦#index kind …⟧ block.
@@ -964,15 +1130,10 @@ std::string render_text(const CtNodeContent& content, const bool withImageSizes 
             case CtAnchWidgType::TableLight:
             case CtAnchWidgType::TableRich:
                 out += fmt::format("⟦{} {}x{}⟧\n", tag, table_num_rows(widget), table_num_cols(widget));
-                if (widget.hasRichTableData()) {
-                    for (const auto& row : widget.richTableData) {
-                        std::vector<Glib::ustring> cells;
-                        for (const CtCellContent& cell : row) cells.push_back(cell.getPlainText());
-                        out += join_cells(cells) + "\n";
-                    }
-                }
-                else {
-                    for (const auto& row : widget.tableData) out += join_cells(row) + "\n";
+                for (const auto& row : cells_of(widget)) {
+                    std::vector<std::string> cells;
+                    for (const CtCellContent& cell : row) cells.push_back(render_cell(cell));
+                    out += str::join(cells, " | ") + "\n";
                 }
                 out += "⟦/table⟧";
                 break;
@@ -1075,10 +1236,13 @@ void push_commands(CtAgentCtx& ctx,
     backup_before_first_change(ctx);
     auto compound = std::make_unique<CompoundCommand>("[" + std::to_string(nodeId) + "] Agent: " + what);
     compound->setNodeId(nodeId);
+    compound->setDocumentModel(ctx.pBridge->getDocumentModel());
     compound->setOldCursorPos(cursorPos);
     compound->setNewCursorPos(cursorPos);
     if (canvasIdx >= 0) compound->setDrawingCanvasIdx(canvasIdx);
     for (auto& cmd : cmds) compound->addCommand(std::move(cmd));
+    ctx.pBridge->setStaysOnPage(true);
+    auto on_scope_exit = scope_guard([&ctx](void*) { ctx.pBridge->setStaysOnPage(false); });
     ctx.pBridge->pushNodeCommand(std::move(compound));
 }
 
@@ -1093,18 +1257,152 @@ void push_command(CtAgentCtx& ctx,
     push_commands(ctx, std::move(cmds), nodeId, what, cursorPos);
 }
 
+// Where a position of the old text is in the new one: at the same text
+int moved_position(const int position, const std::vector<CtAgentTextChange>& changes, const Glib::ustring& oldText, const Glib::ustring& newText)
+{
+    int shift{0};
+    for (const CtAgentTextChange& change : changes) {
+        if (position < change.offset) break;
+        const int newOffset = change.offset + shift;
+        if (position == change.offset) {
+            // new text comes after the cursor, but new lines before the line that it starts
+            const bool isLineStart = 0 == position or '\n' == oldText[static_cast<size_t>(position) - 1u];
+            const bool isBefore = 0 == change.removed and change.inserted > 0 and isLineStart and position < static_cast<int>(oldText.size()) and
+                                  (0 == position or '\n' == newText[static_cast<size_t>(newOffset + change.inserted) - 1u]);
+            return isBefore ? newOffset + change.inserted : newOffset;
+        }
+        if (position < change.offset + change.removed) return newOffset + std::min(position - change.offset, change.inserted);
+        shift += change.inserted - change.removed;
+    }
+    return position + shift;
+}
+
+// Stands for an object in the text of a page
+const Glib::ustring OBJECT_CHAR(1, static_cast<gunichar>(0xFFFC));
+
+// Where the rows and the columns of a table were before an edit, -1 for a new one
+struct CtAgentTableMoves {
+    std::vector<int> rows;
+    std::vector<int> cols;
+};
+
+// The cursor and the selection of the user in the page on the screen: a change by an agent leaves
+// them at the same text, and in the same cell
+class CtAgentUserPlace
+{
+public:
+    explicit CtAgentUserPlace(CtAgentCtx& ctx)
+     : _rWin{*ctx.pWin}
+     , _pBuffer{ctx.pWin->curr_buffer()}
+     , _insert{_pBuffer->get_insert()->get_iter().get_offset()}
+     , _bound{_pBuffer->get_selection_bound()->get_iter().get_offset()}
+    {
+        const Gtk::Widget* const pFocus = _rWin.get_focus();
+        if (not pFocus) return;
+        for (CtAnchoredWidget* const pWidget : _rWin.curr_tree_iter().get_anchored_widgets()) {
+            const auto pTable = dynamic_cast<CtTableCommon*>(pWidget);
+            if (not pTable or not pFocus->is_ancestor(*pTable)) continue;
+            CtTextCell* const pCell = pTable->getCellAt(pTable->current_row(), pTable->current_column());
+            if (not pCell) break; // the cells of a light table have no cursor of their own
+            _tableOffset = pTable->getOffset();
+            _row = pTable->current_row();
+            _col = pTable->current_column();
+            _cellInsert = pCell->get_buffer()->get_insert()->get_iter().get_offset();
+            _cellBound = pCell->get_buffer()->get_selection_bound()->get_iter().get_offset();
+            break;
+        }
+    }
+    int insert() const { return _insert; }
+    void put_back(const std::vector<CtAgentTextChange>& changes,
+                  const CtAgentTableMoves& tableMoves,
+                  const CtNodeContent& oldContent,
+                  const CtNodeContent& newContent)
+    {
+        const Glib::ustring oldText = oldContent.getText(), newText = newContent.getText();
+        const auto f_iter = [this](const int offset) { return _pBuffer->get_iter_at_offset(std::min(offset, _pBuffer->get_char_count())); };
+        _pBuffer->select_range(f_iter(moved_position(_insert, changes, oldText, newText)), f_iter(moved_position(_bound, changes, oldText, newText)));
+        if (_tableOffset >= 0) _put_back_in_cell(moved_position(_tableOffset, changes, oldText, newText), tableMoves, oldContent, newContent);
+    }
+
+private:
+    void _put_back_in_cell(const int newTableOffset, const CtAgentTableMoves& moves, const CtNodeContent& oldContent, const CtNodeContent& newContent)
+    {
+        const auto f_cells = [](const CtNodeContent& content, const int offset) {
+            for (const CtAgentObject& object : objects_of(content)) if (object.offset == offset) return cells_of(object.desc);
+            return std::vector<std::vector<CtCellContent>>{};
+        };
+        const auto oldCells = f_cells(oldContent, _tableOffset), newCells = f_cells(newContent, newTableOffset);
+        CtTableCommon* pTable{nullptr};
+        for (CtAnchoredWidget* const pWidget : _rWin.curr_tree_iter().get_anchored_widgets(newTableOffset, newTableOffset)) pTable = dynamic_cast<CtTableCommon*>(pWidget);
+        if (not pTable or _row >= oldCells.size() or _col >= oldCells[_row].size()) return;
+        const CtCellContent& oldCell = oldCells[_row][_col];
+        size_t row{_row}, col{_col};
+        if (not moves.rows.empty()) {
+            const auto rowIt = std::find(moves.rows.begin(), moves.rows.end(), static_cast<int>(_row));
+            const auto colIt = std::find(moves.cols.begin(), moves.cols.end(), static_cast<int>(_col));
+            if (moves.rows.end() == rowIt or moves.cols.end() == colIt) return; // it is gone
+            row = static_cast<size_t>(rowIt - moves.rows.begin());
+            col = static_cast<size_t>(colIt - moves.cols.begin());
+        }
+        else if (row >= newCells.size() or col >= newCells[row].size() or newCells[row][col] != oldCell) {
+            // the cell may have another place in the table
+            for (size_t i = 0; i < newCells.size(); ++i) {
+                const auto it = std::find(newCells[i].begin(), newCells[i].end(), oldCell);
+                if (newCells[i].end() == it) continue;
+                row = i;
+                col = static_cast<size_t>(it - newCells[i].begin());
+                break;
+            }
+        }
+        if (row >= newCells.size() or col >= newCells[row].size()) return;
+        CtTextCell* const pNewCell = pTable->getCellAt(row, col);
+        if (not pNewCell) return;
+        // an object in a cell is one position in its text
+        const auto f_text = [](const CtCellContent& cell) {
+            Glib::ustring text = cell.getPlainText();
+            for (const CtWidgetDesc& object : cell.embeddedWidgets) {
+                text.insert(static_cast<size_t>(std::clamp(object.getCharOffset(), 0, static_cast<int>(text.size()))), OBJECT_CHAR);
+            }
+            return text;
+        };
+        const Glib::ustring oldText = f_text(oldCell), newText = f_text(newCells[row][col]);
+        const std::vector<CtAgentTextChange> changes = text_changes(oldText, newText);
+        const Glib::RefPtr<Gtk::TextBuffer> pBuffer = pNewCell->get_buffer();
+        const auto f_iter = [&](const int offset) {
+            return pBuffer->get_iter_at_offset(std::min(moved_position(offset, changes, oldText, newText), pBuffer->get_char_count()));
+        };
+        pTable->set_current_row_column(row, col);
+        pNewCell->get_text_view().mm().grab_focus();
+        pBuffer->select_range(f_iter(_cellInsert), f_iter(_cellBound));
+    }
+
+    CtMainWin&         _rWin;
+    Glib::RefPtr<Gtk::TextBuffer>    _pBuffer;
+    int                _insert;
+    int                _bound;
+    int                _tableOffset{-1};
+    size_t             _row{0}, _col{0};
+    int                _cellInsert{0}, _cellBound{0};
+};
+
+// cursorPos is where the edit is: an undo or a redo goes there. changes has what the edit did to the text
 void commit_content(CtAgentCtx& ctx,
                     CtTreeIter iter,
                     CtNodeContent oldContent,
                     CtNodeContent newContent,
                     const int cursorPos,
-                    const std::string& what)
+                    const std::string& what,
+                    const std::vector<CtAgentTextChange>& changes = {},
+                    const CtAgentTableMoves& tableMoves = {})
 {
     if (oldContent == newContent) return;
     const gint64 nodeId = iter.get_node_id();
+    std::optional<CtAgentUserPlace> userPlace;
+    const CtNodeContent oldCopy = oldContent, newCopy = newContent;
     if (is_current(ctx, iter)) {
+        userPlace.emplace(ctx);
         // the node on screen is rebuilt from the model only when a cursor position is pending
-        ctx.pBridge->setPendingCursorPos(std::max(0, cursorPos));
+        ctx.pBridge->setPendingCursorPos(moved_position(userPlace->insert(), changes, oldContent.getText(), newContent.getText()));
         auto adj = ctx.pWin->getScrolledwindowText().get_vadjustment();
         if (adj) ctx.pBridge->setPendingScrollPos(adj->get_value());
     }
@@ -1113,6 +1411,7 @@ void commit_content(CtAgentCtx& ctx,
                                                    std::move(oldContent), std::move(newContent),
                                                    cursorPos, cursorPos),
                  nodeId, what, cursorPos);
+    if (userPlace) userPlace->put_back(changes, tableMoves, oldCopy, newCopy);
     ctx.pWin->update_window_save_needed(CtSaveNeededUpdType::nbuf, false/*new_machine_state*/, &iter);
 }
 
@@ -1143,12 +1442,18 @@ json node_summary_with_path(CtAgentCtx& ctx, const CtTreeIter& iter)
 
 // ─── Tools ────────────────────────────────────────────────────────────────────
 
+// The path of the document, null when it has no file yet
+json doc_json(CtMainWin* pWin)
+{
+    CtStorageControl* const pStorage = pWin->get_ct_storage();
+    if (not pStorage or pStorage->get_file_path().empty()) return nullptr;
+    return pStorage->get_file_path().string();
+}
+
 json tool_get_current_node(CtAgentCtx& ctx, const json& /*args*/)
 {
     json ret;
-    CtStorageControl* pStorage = ctx.pWin->get_ct_storage();
-    if (pStorage and not pStorage->get_file_path().empty()) ret["document"] = pStorage->get_file_path().string();
-    else ret["document"] = nullptr;
+    ret["document"] = doc_json(ctx.pWin);
     CtTreeIter currIter = ctx.pWin->curr_tree_iter();
     if (currIter and not is_hidden_from_agent(currIter)) ret["current_node"] = node_summary_with_path(ctx, currIter);
     else ret["current_node"] = nullptr;
@@ -1196,6 +1501,108 @@ json tool_list_tree(CtAgentCtx& ctx, const json& args)
     return json{{"nodes", std::move(nodes)}, {"count", count}};
 }
 
+struct CtXmlDocFree { void operator()(xmlDoc* pDoc) const { xmlFreeDoc(pDoc); } };
+using CtXmlDocPtr = std::unique_ptr<xmlDoc, CtXmlDocFree>;
+
+// The XML of the content of a page, in one element. Null when it cannot be read
+CtXmlDocPtr parse_page_xml(const std::string& xml, const int options = 0)
+{
+    const std::string page = "<node>" + xml + "</node>";
+    const xmlpp::KeepBlanks keepBlanks{true}; // another reader or writer may have changed it
+    return CtXmlDocPtr{xmlReadMemory(page.c_str(), static_cast<int>(page.size()), nullptr, "UTF-8",
+                                     options | XML_PARSE_NONET | XML_PARSE_NOERROR | XML_PARSE_NOWARNING | XML_PARSE_HUGE)};
+}
+
+// The XML of what is in the element
+std::string inner_xml(xmlDoc* pDoc, xmlNode* pParent)
+{
+    std::string ret;
+    for (xmlNode* pChild = pParent->children; pChild; pChild = pChild->next) {
+        xmlBuffer* const pXmlBuffer = xmlBufferCreate();
+        if (xmlNodeDump(pXmlBuffer, pDoc, pChild, 0, 0) >= 0) ret += reinterpret_cast<const char*>(xmlBufferContent(pXmlBuffer));
+        xmlBufferFree(pXmlBuffer);
+    }
+    return ret;
+}
+
+std::string xml_name(const xmlNode* pNode) { return reinterpret_cast<const char*>(pNode->name); }
+
+bool is_xml_text(const xmlNode* pNode) { return XML_TEXT_NODE == pNode->type or XML_CDATA_SECTION_NODE == pNode->type; }
+
+std::string xml_text(const xmlNode* pNode)
+{
+    xmlChar* const pText = xmlNodeGetContent(const_cast<xmlNode*>(pNode));
+    const std::string text = pText ? reinterpret_cast<const char*>(pText) : "";
+    xmlFree(pText);
+    return text;
+}
+
+// nullopt when the element does not have the attribute
+std::optional<std::string> xml_attribute(const xmlNode* pNode, const char* name)
+{
+    xmlChar* const pValue = xmlGetProp(const_cast<xmlNode*>(pNode), reinterpret_cast<const xmlChar*>(name));
+    if (not pValue) return std::nullopt;
+    const std::string value = reinterpret_cast<const char*>(pValue);
+    xmlFree(pValue);
+    return value;
+}
+
+// The elements in an element, all or the ones with the name
+std::vector<xmlNode*> xml_elements(xmlNode* pParent, const std::string& name = "")
+{
+    std::vector<xmlNode*> elements;
+    for (xmlNode* pChild = pParent->children; pChild; pChild = pChild->next) {
+        if (XML_ELEMENT_NODE == pChild->type and (name.empty() or xml_name(pChild) == name)) elements.push_back(pChild);
+    }
+    return elements;
+}
+
+int xml_num_chars(const xmlNode* pNode) { return static_cast<int>(Glib::ustring{xml_text(pNode)}.size()); }
+
+// In a cell the objects come after all the texts, and only their char_offset says where they are. Puts them
+// between the texts, as in the page. False when there are none
+bool objects_between_texts(xmlNode* pCell)
+{
+    std::vector<xmlNode*> texts;
+    std::vector<std::pair<int, xmlNode*>> objects;
+    for (xmlNode* pElement : xml_elements(pCell)) {
+        if ("rich_text" == xml_name(pElement)) texts.push_back(pElement);
+        else objects.emplace_back(CtStrUtil::stoi_or_default(xml_attribute(pElement, "char_offset").value_or("")), pElement);
+    }
+    if (objects.empty()) return false;
+    std::stable_sort(objects.begin(), objects.end(), [](const auto& a, const auto& b) { return a.first < b.first; });
+    std::vector<xmlNode*> all;
+    size_t numObjects{0};
+    int offset{0};
+    for (xmlNode* pText : texts) {
+        for (; numObjects < objects.size() and objects[numObjects].first <= offset; ++offset) all.push_back(objects[numObjects++].second);
+        all.push_back(pText);
+        offset += xml_num_chars(pText);
+    }
+    while (numObjects < objects.size()) all.push_back(objects[numObjects++].second);
+    for (xmlNode* pElement : all) {
+        xmlUnlinkNode(pElement);
+        xmlAddChild(pCell, pElement);
+    }
+    return true;
+}
+
+// The char_offset of the objects of a page, or of a cell, from their place between the texts
+void set_char_offsets(xmlNode* pParent)
+{
+    int offset{0};
+    for (xmlNode* pElement : xml_elements(pParent)) {
+        if ("rich_text" == xml_name(pElement)) {
+            offset += xml_num_chars(pElement);
+            continue;
+        }
+        xmlSetProp(pElement, reinterpret_cast<const xmlChar*>("char_offset"), reinterpret_cast<const xmlChar*>(std::to_string(offset++).c_str()));
+        for (xmlNode* pRow : xml_elements(pElement, "row")) {
+            for (xmlNode* pCell : xml_elements(pRow, "cell")) set_char_offsets(pCell);
+        }
+    }
+}
+
 // CherryTree XML of the content, with the data of images and files left out: each of these
 // gets keep="<object index>", and an XML write puts the data back
 std::string xml_for_agent(const CtNodeContent& content)
@@ -1212,7 +1619,17 @@ std::string xml_for_agent(const CtNodeContent& content)
         }
         ++index;
     }
-    return copy.toXml().raw();
+    const std::string xml = copy.toXml().raw();
+    if (std::string::npos == xml.find("<row>")) return xml;
+    const CtXmlDocPtr doc = parse_page_xml(xml, XML_PARSE_RECOVER);
+    if (not doc) return xml;
+    bool isMoved{false};
+    for (xmlNode* pTable : xml_elements(xmlDocGetRootElement(doc.get()), "table")) {
+        for (xmlNode* pRow : xml_elements(pTable, "row")) {
+            for (xmlNode* pCell : xml_elements(pRow, "cell")) isMoved = objects_between_texts(pCell) or isMoved;
+        }
+    }
+    return isMoved ? inner_xml(doc.get(), xmlDocGetRootElement(doc.get())) : xml;
 }
 
 json tool_read_node(CtAgentCtx& ctx, const json& args)
@@ -1349,6 +1766,7 @@ json tool_search(CtAgentCtx& ctx, const json& args)
 
 json tool_select_node(CtAgentCtx& ctx, const json& args)
 {
+    check_idle(ctx);
     CtTreeIter iter = node_iter(ctx, arg_req<gint64>(args, "id"));
     ctx.pWin->get_tree_view().set_cursor_safe(iter);
     return node_summary_with_path(ctx, iter);
@@ -1468,11 +1886,20 @@ json tool_delete_node(CtAgentCtx& ctx, const json& args)
         if (is_hidden_from_agent(subIter)) {
             throw CtAgentError{fmt::format("Node {} has nodes hidden from AI agents in its subtree", nodeId)};
         }
+        check_readable(subIter);
         ++numNodes;
         const CtNodeContent content = node_content(subIter);
         const std::vector<CtAgentObject> objects = objects_of(content);
         numChars += content.getText().size() - objects.size();
         numObjects += objects.size();
+        for (const CtAgentObject& object : objects) {
+            for (const auto& row : object.desc.richTableData) {
+                for (const CtCellContent& cell : row) {
+                    numChars += cell.getPlainText().size();
+                    numObjects += cell.embeddedWidgets.size();
+                }
+            }
+        }
         numCanvases += subIter.get_drawing_canvases().size();
         if (numNodes > 1 and childNames.size() < 10u) childNames.push_back(node_path(subIter));
         for (CtTreeIter child = subIter.first_child(); child; ++child) f_count(child);
@@ -1532,6 +1959,9 @@ json tool_replace_text(CtAgentCtx& ctx, const json& args)
     const Glib::ustring newText = arg_opt<std::string>(args, "new_text", "");
     const bool replaceAll = arg_opt<bool>(args, "replace_all", false);
     if (oldText.empty()) throw CtAgentError{"old_text cannot be empty"};
+    if (Glib::ustring::npos != oldText.find(OBJECT_CHAR)) {
+        throw CtAgentError{"old_text cannot span an embedded object: delete it with delete_object"};
+    }
 
     CtNodeContent oldContent = content_for_edit(ctx, iter);
     const Glib::ustring text = oldContent.getText();
@@ -1564,7 +1994,14 @@ json tool_replace_text(CtAgentCtx& ctx, const json& args)
         if (not newText.empty()) newContent.insertText(*it, newText, attributes);
     }
     const int cursorPos = offsets.front() + static_cast<int>(newText.size());
-    commit_content(ctx, iter, std::move(oldContent), std::move(newContent), cursorPos, "replace text");
+    std::vector<CtAgentTextChange> changes;
+    for (const int offset : offsets) {
+        for (CtAgentTextChange change : text_changes(oldText, newText)) {
+            change.offset += offset;
+            changes.push_back(change);
+        }
+    }
+    commit_content(ctx, iter, std::move(oldContent), std::move(newContent), cursorPos, "replace text", changes);
     return json{{"id", iter.get_node_id()}, {"replacements", offsets.size()}};
 }
 
@@ -1594,39 +2031,89 @@ json tool_insert_text(CtAgentCtx& ctx, const json& args)
     CtNodeContent newContent = oldContent;
     splice_content(newContent, offset, inserted);
     const int length = static_cast<int>(inserted.length());
-    commit_content(ctx, iter, std::move(oldContent), std::move(newContent), offset + length, "insert text");
+    commit_content(ctx, iter, std::move(oldContent), std::move(newContent), offset + length, "insert text", {{offset, 0, length}});
     return json{{"id", iter.get_node_id()}, {"inserted_at", offset}, {"length", length}};
 }
 
-// Asks before objects go: the old objects that the new content no longer has.
-// keptIndices are the old objects the new content took over (XML "keep").
-void confirm_objects_removed(CtAgentCtx& ctx,
-                             const CtTreeIter& iter,
-                             const CtNodeContent& oldContent,
-                             const CtNodeContent& newContent,
-                             const std::set<int>& keptIndices = {})
+// Asks before something of a page goes that its new content no longer has: objects, also the ones
+// in the cells of tables, rows and columns, and a lot of text
+void confirm_lost(CtAgentCtx& ctx, const CtTreeIter& iter, const CtNodeContent& oldContent, const CtNodeContent& newContent)
 {
-    const std::vector<CtAgentObject> oldObjects = objects_of(oldContent);
-    if (oldObjects.empty()) return;
-    std::map<std::string, int> newCountByKind;
-    for (const CtAgentObject& object : objects_of(newContent)) ++newCountByKind[object_kind(object.desc)];
-    for (int index : keptIndices) --newCountByKind[object_kind(oldObjects[index].desc)];
-    std::map<std::string, int> oldCountByKind;
+    struct Object {
+        const CtWidgetDesc* pDesc;
+        std::string         place;
+        const Object*       pOther{nullptr}; // the one that it is in the new content
+        bool                isTaken{false};
+    };
+    const std::vector<CtAgentObject> oldObjects = objects_of(oldContent), newObjects = objects_of(newContent);
+    const auto f_all = [](const std::vector<CtAgentObject>& objects) {
+        std::vector<Object> all;
+        for (size_t i = 0; i < objects.size(); ++i) {
+            const std::string place = fmt::format("object #{}", i);
+            all.push_back({&objects[i].desc, place});
+            for_each_in_cells(objects[i].desc, [&](const size_t row, const size_t col, const CtWidgetDesc& object) {
+                all.push_back({&object, fmt::format("{}, cell {},{}", place, row, col)});
+            });
+        }
+        return all;
+    };
+    std::vector<Object> oldAll = f_all(oldObjects);
+    std::vector<Object> newAll = f_all(newObjects);
+    const auto f_cells = [](const CtWidgetDesc& table) {
+        Glib::ustring text;
+        for (const auto& row : cells_of(table)) {
+            for (const CtCellContent& cell : row) text += cell.getPlainText() + "\n";
+        }
+        return text;
+    };
+    const auto f_pair = [&](const auto& f_same) {
+        for (Object& old : oldAll) {
+            if (old.pOther) continue;
+            for (Object& other : newAll) {
+                if (other.isTaken or object_kind(*old.pDesc) != object_kind(*other.pDesc) or not f_same(*old.pDesc, *other.pDesc)) continue;
+                old.pOther = &other;
+                other.isTaken = true;
+                break;
+            }
+        }
+    };
+    // the same ones first, wherever they are now. Then one of the same kind is the changed one, but
+    // another picture or file is no change of the old one
+    f_pair([&](const CtWidgetDesc& old, const CtWidgetDesc& other) {
+        if (is_table(old)) return table_num_rows(old) == table_num_rows(other) and f_cells(old) == f_cells(other);
+        return old.getContent() == other.getContent() and old.getAnchorName() == other.getAnchorName();
+    });
+    f_pair([](const CtWidgetDesc& old, const CtWidgetDesc&) { return CtAnchWidgType::ImagePng != old.type and CtAnchWidgType::ImageEmbFile != old.type; });
+
     std::vector<std::string> lines;
-    for (int index = static_cast<int>(oldObjects.size()) - 1; index >= 0; --index) {
-        if (keptIndices.count(index)) continue;
-        const std::string kind = object_kind(oldObjects[index].desc);
-        // the last objects of a kind beyond the new count are the ones that go
-        if (++oldCountByKind[kind] > newCountByKind[kind]) {
-            lines.insert(lines.begin(), loss_line(index, oldObjects[index].desc));
+    Glib::ustring removed = removed_text(oldContent.getText(), newContent.getText());
+    removed = str::replace(removed, OBJECT_CHAR, "");
+    for (const Object& old : oldAll) {
+        if (not old.pOther) {
+            lines.push_back(old.place + ": " + object_line(*old.pDesc));
+            continue;
+        }
+        const CtWidgetDesc& other = *old.pOther->pDesc;
+        if (CtAnchWidgType::ImageLatex == old.pDesc->type) removed += removed_text(old.pDesc->getContent(), other.getContent());
+        if (not is_table(*old.pDesc)) continue;
+        const Glib::ustring removedCells = removed_text(f_cells(*old.pDesc), f_cells(other));
+        const size_t numRows = table_num_rows(other), numCols = table_num_cols(other);
+        if (numRows < table_num_rows(*old.pDesc) or numCols < table_num_cols(*old.pDesc)) {
+            lines.push_back(fmt::format("{}: table, {} rows x {} columns, becomes {} x {} without: {}", old.place, table_num_rows(*old.pDesc),
+                                      table_num_cols(*old.pDesc), numRows, numCols, short_text(str::replace(removedCells, "\n", " "), 200)));
+        }
+        else {
+            removed += removedCells;
         }
     }
-    if (lines.empty()) return;
-    CtAgentLoss loss;
-    loss.summary = fmt::format("Delete {} embedded object{} in \"{}\" ({})", lines.size(), lines.size() > 1u ? "s" : "",
-                               iter.get_node_name().raw(), node_path(iter));
-    loss.details = std::move(lines);
-    confirm_or_throw(ctx, loss);
+    if (not lines.empty()) {
+        CtAgentLoss loss;
+        loss.summary = fmt::format("Delete {} embedded object{} in \"{}\" ({})", lines.size(), lines.size() > 1u ? "s" : "",
+                                 iter.get_node_name().raw(), node_path(iter));
+        loss.details = std::move(lines);
+        confirm_or_throw(ctx, loss);
+    }
+    count_removed_or_confirm(ctx, iter, removed);
 }
 
 // ─── Guide and preferences ────────────────────────────────────────────────────
@@ -1753,7 +2240,7 @@ std::pair<std::string, std::string> format_attr(CtAgentCtx& ctx, const std::stri
         if (str::startswith(link, "node:")) {
             const std::string target = link.substr(5);
             const size_t hash = target.find('#');
-            const gint64 targetId = std::stoll(target.substr(0, hash));
+            const gint64 targetId = CtStrUtil::stoll_or_default(target.substr(0, hash));
             (void)node_iter(ctx, targetId); // exists and is not hidden
             std::string val = CtConst::LINK_TYPE_NODE + " " + std::to_string(targetId);
             if (std::string::npos != hash) val += " " + target.substr(hash + 1);
@@ -2107,7 +2594,7 @@ json tool_insert_object(CtAgentCtx& ctx, const json& args)
         if (object.offset == offset) break;
         ++index;
     }
-    commit_content(ctx, iter, std::move(oldContent), newContent, offset + 1, "insert " + kind);
+    commit_content(ctx, iter, std::move(oldContent), newContent, offset + 1, "insert " + kind, {{offset, 0, 1}});
     return json{{"id", iter.get_node_id()}, {"object_index", index}, {"objects", objects_json(newContent)}};
 }
 
@@ -2143,6 +2630,17 @@ json tool_update_object(CtAgentCtx& ctx, const json& args)
     if (desc == object.desc) {
         return json{{"id", iter.get_node_id()}, {"changed", false}, {"objects", objects_json(oldContent)}};
     }
+    if (desc.getContent() != object.desc.getContent()) {
+        if (CtAnchWidgType::ImagePng == desc.type) {
+            CtAgentLoss loss;
+            loss.summary = fmt::format("Put another picture in the place of an embedded object in \"{}\" ({})", iter.get_node_name().raw(), node_path(iter));
+            loss.details.push_back(loss_line(arg_req<int>(args, "object_index"), object.desc));
+            confirm_or_throw(ctx, loss);
+        }
+        else {
+            count_removed_or_confirm(ctx, iter, removed_text(object.desc.getContent(), desc.getContent()));
+        }
+    }
     desc.setProperty("ts_lastsave", std::to_string(std::time(nullptr)));
     if (CtAnchWidgType::CodeBox == desc.type) {
         count_removed_or_confirm(ctx, iter, removed_text(object.desc.getContent(), desc.getContent()));
@@ -2164,7 +2662,7 @@ json tool_delete_object(CtAgentCtx& ctx, const json& args)
     confirm_or_throw(ctx, loss);
     CtNodeContent newContent = oldContent;
     newContent.removeWidget(object.offset);
-    commit_content(ctx, iter, std::move(oldContent), newContent, object.offset, "delete " + object_kind(object.desc));
+    commit_content(ctx, iter, std::move(oldContent), newContent, object.offset, "delete " + object_kind(object.desc), {{object.offset, 1, 0}});
     return json{{"id", iter.get_node_id()}, {"objects", objects_json(newContent)}};
 }
 
@@ -2235,7 +2733,7 @@ std::vector<int> col_widths_of(const CtWidgetDesc& desc, const size_t numCols)
 {
     std::vector<int> widths;
     for (const std::string& width : str::split(desc.getColWidthsStr(), ",")) {
-        if (not width.empty()) widths.push_back(std::stoi(width));
+        if (not width.empty()) widths.push_back(CtStrUtil::size_or_default(width));
     }
     widths.resize(numCols, 0);
     return widths;
@@ -2264,12 +2762,21 @@ json tool_edit_table(CtAgentCtx& ctx, const json& args)
     const bool isRich = CtAnchWidgType::TableRich == desc.type;
     std::vector<std::string> lossLines;
     Glib::ustring removedText;
+    CtAgentTableMoves moves;
+    for (size_t row = 0; row < table_num_rows(desc); ++row) moves.rows.push_back(static_cast<int>(row));
+    for (size_t col = 0; col < table_num_cols(desc); ++col) moves.cols.push_back(static_cast<int>(col));
+    const auto f_move = [](std::vector<int>& places, const size_t from, const size_t to) {
+        const int place = places[from];
+        places.erase(places.begin() + static_cast<std::ptrdiff_t>(from));
+        places.insert(places.begin() + static_cast<std::ptrdiff_t>(to), place);
+    };
 
     auto f_rows = [&]() { return table_num_rows(desc); };
     auto f_cols = [&]() { return table_num_cols(desc); };
     auto f_cellText = [&](const size_t row, const size_t col) -> Glib::ustring {
         return isRich ? desc.richTableData[row][col].getPlainText() : desc.tableData[row][col];
     };
+    auto f_cellShown = [&](const size_t row, const size_t col) { return isRich ? render_cell(desc.richTableData[row][col]) : desc.tableData[row][col].raw(); };
     auto f_index = [](const json& op, const char* key, const size_t limit, const char* what) {
         const int idx = arg_req<int>(op, key);
         if (idx < 0 or static_cast<size_t>(idx) >= limit) {
@@ -2320,12 +2827,13 @@ json tool_edit_table(CtAgentCtx& ctx, const json& args)
                 desc.tableData.insert(desc.tableData.begin() + row, cells);
             }
             remap_table_style(desc, true, [row](size_t idx) -> std::optional<size_t> { return idx >= row ? idx + 1 : idx; });
+            moves.rows.insert(moves.rows.begin() + static_cast<std::ptrdiff_t>(row), -1);
         }
         else if ("delete_row" == name) {
             if (f_rows() < 2u) throw CtAgentError{"A table keeps at least one row: delete the table with delete_object"};
             const size_t row = f_index(op, "row", f_rows(), "row");
             std::vector<std::string> cells;
-            for (size_t col = 0; col < f_cols(); ++col) cells.push_back(f_cellText(row, col).raw());
+            for (size_t col = 0; col < f_cols(); ++col) cells.push_back(f_cellShown(row, col));
             lossLines.push_back(fmt::format("row {}: {}", row, str::join(cells, " | ")));
             if (isRich) desc.richTableData.erase(desc.richTableData.begin() + row);
             else desc.tableData.erase(desc.tableData.begin() + row);
@@ -2333,6 +2841,7 @@ json tool_edit_table(CtAgentCtx& ctx, const json& args)
                 if (idx == row) return std::nullopt;
                 return idx > row ? idx - 1 : idx;
             });
+            moves.rows.erase(moves.rows.begin() + static_cast<std::ptrdiff_t>(row));
         }
         else if ("move_row" == name) {
             const size_t row = f_index(op, "row", f_rows(), "row");
@@ -2348,6 +2857,7 @@ json tool_edit_table(CtAgentCtx& ctx, const json& args)
                 desc.tableData.insert(desc.tableData.begin() + to, moved);
             }
             remap_table_style(desc, true, f_moveMapping(row, to));
+            f_move(moves.rows, row, to);
         }
         else if ("insert_col" == name) {
             const size_t col = f_index(op, "col", f_cols() + 1, "col");
@@ -2360,12 +2870,13 @@ json tool_edit_table(CtAgentCtx& ctx, const json& args)
             widths.insert(widths.begin() + col, 0);
             set_col_widths(desc, widths);
             remap_table_style(desc, false, [col](size_t idx) -> std::optional<size_t> { return idx >= col ? idx + 1 : idx; });
+            moves.cols.insert(moves.cols.begin() + static_cast<std::ptrdiff_t>(col), -1);
         }
         else if ("delete_col" == name) {
             if (f_cols() < 2u) throw CtAgentError{"A table keeps at least one column: delete the table with delete_object"};
             const size_t col = f_index(op, "col", f_cols(), "col");
             std::vector<std::string> cells;
-            for (size_t row = 0; row < f_rows(); ++row) cells.push_back(f_cellText(row, col).raw());
+            for (size_t row = 0; row < f_rows(); ++row) cells.push_back(f_cellShown(row, col));
             lossLines.push_back(fmt::format("column {}: {}", col, str::join(cells, " | ")));
             std::vector<int> widths = col_widths_of(desc, f_cols());
             for (size_t row = 0; row < f_rows(); ++row) {
@@ -2378,6 +2889,7 @@ json tool_edit_table(CtAgentCtx& ctx, const json& args)
                 if (idx == col) return std::nullopt;
                 return idx > col ? idx - 1 : idx;
             });
+            moves.cols.erase(moves.cols.begin() + static_cast<std::ptrdiff_t>(col));
         }
         else if ("move_col" == name) {
             const size_t col = f_index(op, "col", f_cols(), "col");
@@ -2400,6 +2912,7 @@ json tool_edit_table(CtAgentCtx& ctx, const json& args)
             widths.insert(widths.begin() + to, movedWidth);
             set_col_widths(desc, widths);
             remap_table_style(desc, false, f_moveMapping(col, to));
+            f_move(moves.cols, col, to);
         }
         else if ("set_col_width" == name) {
             const size_t col = f_index(op, "col", f_cols(), "col");
@@ -2463,8 +2976,8 @@ json tool_edit_table(CtAgentCtx& ctx, const json& args)
     desc.setProperty("ts_lastsave", std::to_string(std::time(nullptr)));
     CtNodeContent newContent = oldContent;
     newContent.replaceWidget(object.offset, desc);
-    commit_content(ctx, iter, std::move(oldContent), newContent, object.offset, "edit table");
-    return json{{"id", iter.get_node_id()}, {"object", object_json(arg_req<int>(args, "object_index"), desc)}};
+    commit_content(ctx, iter, std::move(oldContent), newContent, object.offset, "edit table", {}, moves);
+    return json{{"id", iter.get_node_id()}, {"object", object_json(json{{"index", arg_req<int>(args, "object_index")}}, desc)}};
 }
 
 // ─── Drawing canvases ─────────────────────────────────────────────────────────
@@ -2612,6 +3125,7 @@ json tool_edit_canvas(CtAgentCtx& ctx, const json& args)
     CtDrawingCanvas canvas = canvases[index];
     std::vector<std::unique_ptr<CtCommand>> cmds;
     std::vector<std::string> deleted;
+    Glib::ustring removedText;
     auto f_strokeIdx = [&](const json& op) {
         const int idx = arg_req<int>(op, "index");
         if (idx < 0 or idx >= static_cast<int>(canvas.strokes.size())) {
@@ -2633,6 +3147,13 @@ json tool_edit_canvas(CtAgentCtx& ctx, const json& args)
             CtDrawingStroke stroke = canvas.strokes[idx];
             stroke_from_json(op, stroke, false);
             check_points_inside(stroke, canvas, idx);
+            const CtDrawingStroke& old = canvas.strokes[idx];
+            if (CtDrawingElementType::Freehand == old.type and (old.type != stroke.type or op.contains("points"))) {
+                deleted.push_back(fmt::format("stroke {}: freehand with {} points, replaced", idx, old.points.size()));
+            }
+            if (CtDrawingElementType::Text == old.type) {
+                removedText += old.type == stroke.type ? removed_text(old.textContent, stroke.textContent) : Glib::ustring{old.textContent};
+            }
             cmds.push_back(std::make_unique<StrokePropertiesCommand>(pModel, nodeId, index, idx, canvas.strokes[idx], stroke));
             canvas.strokes[idx] = stroke;
         }
@@ -2670,6 +3191,7 @@ json tool_edit_canvas(CtAgentCtx& ctx, const json& args)
         loss.details = deleted;
         confirm_or_throw(ctx, loss);
     }
+    count_removed_or_confirm(ctx, iter, removedText);
     push_canvas_commands(ctx, std::move(cmds), nodeId, index, "edit canvas");
     json ret = canvas_json(index, canvas);
     ret["stroke_list"] = strokes_json(nodeId, canvas);
@@ -2695,8 +3217,138 @@ json tool_render_canvas(CtAgentCtx& ctx, const json& args)
     return json{{"_content", std::move(content)}};
 }
 
-// Content from CherryTree XML; the objects with keep="<index>" take the data of the old objects
-CtNodeContent content_from_agent_xml(CtAgentCtx& ctx, const std::string& xml, const CtNodeContent& oldContent, std::set<int>& keptIndices)
+// What is wrong in the XML of a page. Without this an element that is not known would be left out
+// without a word, and a wrong value would stop the next save
+std::vector<std::string> xml_problems(xmlNode* pPage)
+{
+    static const std::string NUMBER{"[0-9]{1,8}"}, COLOR{"#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{12})"}, WIDTH{"[0-9]{1,5}"};
+    static const std::string OBJECT_ALIGN{"left|center|right|fill"}, TIME{"[0-9]{1,15}"}, YES_NO{"0|1|true|false"};
+    const auto f_cells = [](const std::string& value) {
+        const std::string entry = "[0-9]{1,6},[0-9]{1,6}:(" + value + ")";
+        return "(" + entry + "(;" + entry + ")*;?)?";
+    };
+    using Attributes = std::map<std::string, Glib::RefPtr<Glib::Regex>>;
+    const auto f_attributes = [](const std::map<std::string, std::string>& patterns) {
+        Attributes attributes;
+        for (const auto& [name, pattern] : patterns) {
+            attributes[name] = Glib::Regex::create("^(?s:" + pattern + ")\\z");
+        }
+        return attributes;
+    };
+    static const std::map<std::string, Attributes> ATTRIBUTES{
+        {"rich_text", f_attributes({
+            {CtConst::TAG_WEIGHT, "|heavy"}, {CtConst::TAG_STYLE, "|italic"}, {CtConst::TAG_UNDERLINE, "|single|none"}, {CtConst::TAG_STRIKETHROUGH, "|true"},
+            {CtConst::TAG_FAMILY, ".*"}, {CtConst::TAG_SCALE, "|h[1-6]|small|sup|sub"}, {CtConst::TAG_FOREGROUND, "(" + COLOR + ")?"},
+            {CtConst::TAG_BACKGROUND, "(" + COLOR + ")?"}, {CtConst::TAG_INVISIBLE, "|true"}, {CtConst::TAG_JUSTIFICATION, "|" + OBJECT_ALIGN},
+            {CtConst::TAG_INDENT, "([0-9]{1,2})?"}, {CtConst::TAG_LINK, "|webs \\S.*|node [0-9]{1,18}( .*)?|(file|fold) [A-Za-z0-9+/=]+"}})},
+        {"encoded_png", f_attributes({
+            {"char_offset", ".*"}, {"keep", NUMBER}, {"justification", OBJECT_ALIGN}, {"ts_creation", TIME}, {"ts_lastsave", TIME}, {"time", TIME},
+            {"link", ".*"}, {"anchor", ".+"}, {"state", ".*"}, {"filename", ".+"}, {"display_width", WIDTH}, {"display_height", WIDTH},
+            {"ocr_text", ".*"}, {"ocr_boxes", ".*"}})},
+        {"codebox", f_attributes({
+            {"char_offset", ".*"}, {"justification", OBJECT_ALIGN}, {"ts_creation", TIME}, {"ts_lastsave", TIME}, {"frame_width", WIDTH}, {"frame_height", WIDTH},
+            {"width_in_pixels", YES_NO}, {"syntax_highlighting", ".*"}, {"highlight_brackets", YES_NO}, {"show_line_numbers", YES_NO},
+            {"auto_resize_w", "|" + YES_NO}, {"auto_resize_h", "|" + YES_NO}})},
+        {"table", f_attributes({
+            {"char_offset", ".*"}, {"justification", OBJECT_ALIGN}, {"ts_creation", TIME}, {"ts_lastsave", TIME}, {"is_rich", YES_NO}, {"is_light", YES_NO},
+            {"col_min", WIDTH}, {"col_max", WIDTH}, {"col_widths", "(" + WIDTH + "(," + WIDTH + ")*)?"},
+            {"border_width", WIDTH}, {"border_color", COLOR}, {"table_bg_color", COLOR}, {"border_seq_counter", NUMBER}, {"row_height_default", WIDTH},
+            {"row_heights", "([0-9]{1,6}:" + WIDTH + "(;[0-9]{1,6}:" + WIDTH + ")*;?)?"},
+            {"halign_default", "left|center|right"}, {"valign_default", "top|middle|bottom"}, {"wrap_default", "0|1"},
+            {"cell_bg_colors", f_cells(COLOR)}, {"cell_border_widths", f_cells(WIDTH)}, {"cell_border_colors", f_cells(COLOR)},
+            {"cell_border_seq", f_cells(NUMBER)}, {"cell_halign", f_cells("left|center|right")}, {"cell_valign", f_cells("top|middle|bottom")},
+            {"cell_wrap", f_cells("0|1")}})},
+        {"row", {}},
+        {"cell", {}}};
+
+    std::vector<std::string> problems;
+    const auto f_problem = [&problems](const std::string& problem) {
+        if (std::find(problems.begin(), problems.end(), problem) == problems.end()) problems.push_back(problem);
+    };
+    // The elements in an element, when they are ones that can be there
+    const auto f_elements = [&](xmlNode* pParent, const std::string& where, const std::vector<std::string>& allowed) {
+        std::vector<xmlNode*> elements;
+        for (xmlNode* pNode = pParent->children; pNode; pNode = pNode->next) {
+            if (is_xml_text(pNode)) {
+                const std::string text = xml_text(pNode);
+                // the line ends between elements are only for who reads the XML
+                const bool isLayout = str::trim(text).empty() and (std::string::npos != text.find('\n') or "row" == allowed.front() or "cell" == allowed.front());
+                if (not text.empty() and not isLayout) f_problem(fmt::format("The text \"{}\" in {} is not inside of a rich_text element", short_text(text, 40), where));
+                continue;
+            }
+            if (XML_ELEMENT_NODE != pNode->type) continue;
+            const std::string name = xml_name(pNode);
+            if (std::find(allowed.begin(), allowed.end(), name) == allowed.end()) {
+                f_problem(fmt::format("An element {} cannot be in {}, only {}", name, where, str::join(allowed, ", ")));
+                continue;
+            }
+            const Attributes& known = ATTRIBUTES.at(name);
+            for (const xmlAttr* pAttribute = pNode->properties; pAttribute; pAttribute = pAttribute->next) {
+                const std::string attribute = reinterpret_cast<const char*>(pAttribute->name);
+                const std::string value = xml_attribute(pNode, attribute.c_str()).value_or("");
+                const auto it = known.find(attribute);
+                if (known.end() == it) f_problem(fmt::format("{} has no attribute {}", name, attribute));
+                else if (not it->second->match(value)) f_problem(fmt::format("The value \"{}\" of the attribute {} of {} is wrong", short_text(value, 80), attribute, name));
+            }
+            elements.push_back(pNode);
+        }
+        return elements;
+    };
+    const auto f_only_text = [&](xmlNode* pElement) {
+        for (const xmlNode* pChild : xml_elements(pElement)) {
+            f_problem(fmt::format("An element {} cannot be in {}, which has only text", xml_name(pChild), xml_name(pElement)));
+        }
+        return xml_text(pElement);
+    };
+    const auto f_data = [&](xmlNode* pObject, const bool isInCell) {
+        std::string data = f_only_text(pObject);
+        data.erase(std::remove_if(data.begin(), data.end(), [](const char ch) { return g_ascii_isspace(ch); }), data.end());
+        const std::string filename = xml_attribute(pObject, "filename").value_or("");
+        if (xml_attribute(pObject, "keep")) {
+            if (isInCell) f_problem("The attribute keep is only for the encoded_png elements of the page, not for the ones in a cell");
+            return;
+        }
+        if (xml_attribute(pObject, "anchor") or "__ct_horiz_line" == filename) return;
+        if (data.empty()) {
+            f_problem(fmt::format("An element encoded_png{} has no data, no keep and no anchor", filename.empty() ? "" : " of \"" + filename + "\""));
+            return;
+        }
+        if (CtImageLatex::LatexSpecialFilename == filename) return;
+        static const auto BASE64 = Glib::Regex::create("^[A-Za-z0-9+/]+={0,2}\\z");
+        if (data.size() % 4 != 0 or not BASE64->match(data)) f_problem("The data of an element encoded_png is not base64");
+        else if (filename.empty() and png_size(Glib::Base64::decode(data)).first <= 0) f_problem("The data of an element encoded_png without filename is not a PNG picture");
+    };
+
+    for (xmlNode* pElement : f_elements(pPage, "the page", {"rich_text", "encoded_png", "table", "codebox"})) {
+        const std::string name = xml_name(pElement);
+        if ("rich_text" == name or "codebox" == name) {
+            (void)f_only_text(pElement);
+            continue;
+        }
+        if ("encoded_png" == name) {
+            f_data(pElement, false/*isInCell*/);
+            continue;
+        }
+        const std::vector<xmlNode*> rows = f_elements(pElement, "a table", {"row"});
+        if (rows.empty()) f_problem("A table needs at least one row");
+        for (xmlNode* pRow : rows) {
+            const std::vector<xmlNode*> cells = f_elements(pRow, "a row", {"cell"});
+            if (cells.empty()) f_problem("A row needs at least one cell");
+            for (xmlNode* pCell : cells) {
+                if (xml_elements(pCell).empty()) continue; // a cell with its text only
+                if ("1" != xml_attribute(pElement, "is_rich").value_or("")) f_problem("A table with elements in its cells needs is_rich=\"1\"");
+                for (xmlNode* pChild : f_elements(pCell, "a cell", {"rich_text", "encoded_png", "codebox"})) {
+                    if ("encoded_png" == xml_name(pChild)) f_data(pChild, true/*isInCell*/);
+                    else (void)f_only_text(pChild);
+                }
+            }
+        }
+    }
+    return problems;
+}
+
+// Content from the XML of a page; the objects with keep="<index>" take the data of the old objects
+CtNodeContent content_from_agent_xml(CtAgentCtx& ctx, const std::string& xml, const CtNodeContent& oldContent)
 {
     try {
         xmlpp::DomParser parser;
@@ -2705,12 +3357,32 @@ CtNodeContent content_from_agent_xml(CtAgentCtx& ctx, const std::string& xml, co
     catch (const std::exception& e) {
         throw CtAgentError{std::string{"The XML is not well formed: "} + e.what()};
     }
-    CtNodeContent newContent = CtNodeContent::fromXml(xml, ctx.pWin);
+    const CtXmlDocPtr doc = parse_page_xml(xml);
+    if (not doc) throw CtAgentError{"The XML is not well formed"};
+    xmlNode* const pPage = xmlDocGetRootElement(doc.get());
+    // what the page has already comes back as it is
+    const CtXmlDocPtr oldDoc = parse_page_xml(xml_for_agent(oldContent), XML_PARSE_RECOVER);
+    const std::vector<std::string> oldProblems = oldDoc ? xml_problems(xmlDocGetRootElement(oldDoc.get())) : std::vector<std::string>{};
+    std::vector<std::string> problems;
+    for (const std::string& problem : xml_problems(pPage)) {
+        if (std::find(oldProblems.begin(), oldProblems.end(), problem) != oldProblems.end()) continue;
+        if (problems.size() == 5u) {
+            problems.push_back("there are more");
+            break;
+        }
+        problems.push_back(problem);
+    }
+    if (not problems.empty()) {
+        throw CtAgentError{"The XML is wrong, and nothing was changed. " + str::join(problems, "; ") + ". See get_guide topic xml"};
+    }
+    set_char_offsets(pPage);
+    CtNodeContent newContent = CtNodeContent::fromXml(inner_xml(doc.get(), pPage), ctx.pWin);
     const std::vector<CtAgentObject> oldObjects = objects_of(oldContent);
+    std::set<int> keptIndices;
     for (const CtAgentObject& object : objects_of(newContent)) {
         const std::string keep = object.desc.getProperty("keep");
         if (keep.empty()) continue;
-        const int index = std::stoi(keep);
+        const int index = CtStrUtil::stoi_or_default(keep, -1);
         if (index < 0 or index >= static_cast<int>(oldObjects.size()) or
             object_kind(oldObjects[index].desc) != object_kind(object.desc))
         {
@@ -2737,14 +3409,13 @@ json tool_set_node_content(CtAgentCtx& ctx, const json& args)
     if ("xml" == format and not iter.get_node_is_rich_text()) throw CtAgentError{"Only rich_text nodes take XML"};
 
     CtNodeContent oldContent = content_for_edit(ctx, iter);
-    std::set<int> keptIndices;
     CtNodeContent newContent = "xml" == format
-        ? content_from_agent_xml(ctx, text, oldContent, keptIndices)
+        ? content_from_agent_xml(ctx, text, oldContent)
         : content_from_text(ctx.pWin, iter.get_node_is_rich_text(), text, "markdown" == format);
-    confirm_objects_removed(ctx, iter, oldContent, newContent, keptIndices);
-    count_removed_or_confirm(ctx, iter, removed_text(oldContent.getText(), newContent.getText()));
+    confirm_lost(ctx, iter, oldContent, newContent);
     const int length = static_cast<int>(newContent.length());
-    commit_content(ctx, iter, std::move(oldContent), std::move(newContent), 0, "set node content");
+    const std::vector<CtAgentTextChange> changes = text_changes(oldContent.getText(), newContent.getText());
+    commit_content(ctx, iter, std::move(oldContent), std::move(newContent), 0, "set node content", changes);
     return json{{"id", iter.get_node_id()}, {"length", length}};
 }
 
@@ -2765,8 +3436,11 @@ const std::vector<CtAgentTool>& agent_tools()
          R"({"type":"object","properties":{"topic":{"type":"string"}}})",
          &tool_get_guide},
         {"get_current_node",
-         "Read only: the open document's file path and the node the user is looking at now.",
-         R"({"type":"object","properties":{}})",
+         "Read only: the file path of the document you work on (document) and the node the user is looking at in it. You stay "
+         "with one document, also when the user goes to the window of another one: user_document has the path of that one then. "
+         "To work on it, give switch_document true. The node ids of one document mean nothing in another.",
+         R"({"type":"object","properties":{
+            "switch_document":{"type":"boolean","description":"Work on the document the user is looking at from now on. Default false."}}})",
          &tool_get_current_node},
         {"list_tree",
          "Read only: list the nodes of the tree in order, depth first, or by date. Each node has id, name, type, depth, "
@@ -2920,7 +3594,7 @@ const std::vector<CtAgentTool>& agent_tools()
         {"update_object",
          "Changes the document: change an embedded object. object_index and expect_kind come from read_node. "
          "codebox: the insert_object properties, height \"fit\" or a number, content replaces the code; image: "
-         "path (new picture), width and/or height (display size, the other side keeps the proportions), link; "
+         "path (new picture, the user confirms), width and/or height (display size, the other side keeps the proportions), link; "
          "latex: content; anchor: name. Tables: use edit_table.",
          R"({"type":"object","properties":{
             "id":{"type":"integer"},
@@ -3009,6 +3683,7 @@ const std::vector<CtAgentTool>& agent_tools()
 // The window the agent works on: the most recently focused CherryTree window
 CtMainWin* target_window()
 {
+    if (g_windowHook) return g_windowHook();
     GApplication* pGApp = g_application_get_default();
     if (not pGApp or not GTK_IS_APPLICATION(pGApp)) return nullptr;
     for (GList* pList = gtk_application_get_windows(GTK_APPLICATION(pGApp)); pList; pList = pList->next) {
@@ -3117,6 +3792,19 @@ using CtAgentWin32::write_socket;
 
 } // namespace
 
+// What an agent works on, for as long as it is connected
+struct CtAgentServer::Agent {
+    CtMainWin*          pWindow{nullptr}; // may be closed already, see _is_open
+    gint64              documentId{0};    // CtMainWin::document_id, 0 when it has not used one yet
+    std::string         path;
+    std::set<gint64>    nodeIds;          // the ones that the answers had: the agent knows them from this document
+};
+
+CtAgentServer::CtAgentServer()
+ : _ownAgent{std::make_shared<Agent>()}
+{
+}
+
 CtAgentServer& CtAgentServer::instance()
 {
     static CtAgentServer server;
@@ -3131,6 +3819,11 @@ CtAgentServer::~CtAgentServer()
 /*static*/void CtAgentServer::set_confirm_hook(ConfirmHook hook)
 {
     g_confirmHook = std::move(hook);
+}
+
+/*static*/void CtAgentServer::set_window_hook(std::function<CtMainWin*()> hook)
+{
+    g_windowHook = std::move(hook);
 }
 
 /*static*/void CtAgentServer::set_clock_hook(std::function<gint64()> hook)
@@ -3284,6 +3977,7 @@ void CtAgentServer::stop()
     }
     Client& client = pSelf->_clients[clientFd];
     client.fd = clientFd;
+    client.agent = std::make_shared<Agent>();
     client.sourceId = watch_socket(clientFd, &CtAgentServer::_on_client_ready, pSelf);
     spdlog::debug("CtAgentServer: client connected");
     return G_SOURCE_CONTINUE;
@@ -3329,7 +4023,12 @@ bool CtAgentServer::_handle_input(Client& client, const char* pData, const size_
         client.inBuf.erase(0, newlinePos + 1);
         if (not message.empty() and '\r' == message.back()) message.pop_back();
         if (message.empty()) continue;
-        std::string reply = handle_message(message);
+        const int fd = client.fd;
+        const std::shared_ptr<Agent> agent = client.agent;
+        std::string reply = handle_message(message, agent);
+        // the access may have been denied meanwhile, and then the client is gone
+        const auto it = _clients.find(fd);
+        if (_clients.end() == it or it->second.agent != agent) return true;
         if (reply.empty()) continue;
         reply += '\n';
         if (not write_socket(client.fd, reply.data(), reply.size())) return false;
@@ -3337,7 +4036,115 @@ bool CtAgentServer::_handle_input(Client& client, const char* pData, const size_
     return true;
 }
 
-std::string CtAgentServer::handle_message(const std::string& message)
+// The ids of nodes in an answer
+static void add_node_ids(const json& answer, std::set<gint64>& rNodeIds)
+{
+    if (answer.is_object()) {
+        for (const auto& item : answer.items()) {
+            if (("id" == item.key() or "parent_id" == item.key()) and item.value().is_number_integer()) rNodeIds.insert(item.value().get<gint64>());
+            else add_node_ids(item.value(), rNodeIds);
+        }
+    }
+    else if (answer.is_array()) {
+        for (const json& item : answer) add_node_ids(item, rNodeIds);
+    }
+}
+
+static std::string doc_name(CtMainWin* pWin)
+{
+    const json path = doc_json(pWin);
+    return path.is_null() ? std::string{"a new document without a file"} : path.get<std::string>();
+}
+
+// The window is not closed yet
+static bool is_open(const CtMainWin* pCtMainWin)
+{
+    const std::vector<Gtk::Window*> windows = Gtk::Window::list_toplevels();
+    return std::any_of(windows.begin(), windows.end(), [pCtMainWin](Gtk::Window* pWindow) { return pCtMainWin and dynamic_cast<CtMainWin*>(pWindow) == pCtMainWin; });
+}
+
+// The numbers of the nodes are the same in many documents, so an agent stays with one document
+static CtMainWin* window_for(CtAgentServer::Agent& rAgent, const std::string& toolName, const json& args)
+{
+    CtMainWin* const pActive = target_window();
+    const auto f_take = [&rAgent](CtMainWin* pWin) {
+        if (rAgent.documentId != pWin->document_id()) rAgent.nodeIds.clear();
+        rAgent.pWindow = pWin;
+        rAgent.documentId = pWin->document_id();
+        rAgent.path = doc_name(pWin);
+        return pWin;
+    };
+    const bool isOpen = is_open(rAgent.pWindow) and rAgent.pWindow->document_id() == rAgent.documentId;
+    if ("get_current_node" == toolName and pActive and (not isOpen or arg_opt<bool>(args, "switch_document", false))) return f_take(pActive);
+    if (isOpen) return f_take(rAgent.pWindow); // the path is another one after Save As
+    if (not pActive) return nullptr;
+    if (0 == rAgent.documentId) return f_take(pActive);
+    if (not doc_json(pActive).is_null() and doc_name(pActive) == rAgent.path) {
+        // closed and opened again
+        rAgent.documentId = pActive->document_id();
+        return f_take(pActive);
+    }
+    throw CtAgentError{fmt::format("The document you worked on ({}) is no longer open. The user is now in {}, where the node ids are others. "
+                                 "Nothing was done: call get_current_node to work on this document", rAgent.path, doc_name(pActive))};
+}
+
+static std::string call_tool_for(CtAgentServer::Agent& rAgent, const std::string& toolName, const json& args, bool& rIsError)
+{
+    rIsError = true;
+    try {
+        // these two are about no document
+        if ("get_guide" == toolName or "get_preferences" == toolName) {
+            CtMainWin* const pActive = target_window();
+            if (not pActive) return dump(json{{"error", "No CherryTree window is open"}});
+            return CtAgentServer::call_tool(pActive, toolName, dump(args), rIsError);
+        }
+        const std::vector<CtAgentTool>& tools = agent_tools();
+        const auto it = std::find_if(tools.begin(), tools.end(), [&toolName](const CtAgentTool& tool) { return toolName == tool.name; });
+        if (tools.end() == it) return dump(json{{"error", "Unknown tool: " + toolName}});
+        CtMainWin* const pWin = window_for(rAgent, toolName, args);
+        if (not pWin) return dump(json{{"error", "No CherryTree window is open"}});
+        if (str::startswith(it->description, "Changes the document")) {
+            for (const char* name : {"id", "parent_id", "new_parent_id"}) {
+                const gint64 nodeId = arg_opt<gint64>(args, name, 0);
+                if (0 == nodeId or rAgent.nodeIds.count(nodeId)) continue;
+                throw CtAgentError{fmt::format("You did not read node {} in the document {} yet, and the number may be from another document. "
+                                             "Nothing was changed: call read_node or list_tree first", nodeId, rAgent.path)};
+            }
+        }
+        const std::string text = CtAgentServer::call_tool(pWin, toolName, dump(args), rIsError);
+        if (rIsError or not is_open(pWin)) return text;
+        json answer = json::parse(text);
+        add_node_ids(answer, rAgent.nodeIds);
+        if (answer.contains("_content")) {
+            // the first part is the text
+            json& rText = answer["_content"][0]["text"];
+            json part = json::parse(rText.get<std::string>());
+            part["document"] = doc_json(pWin);
+            rText = dump(part);
+        }
+        else {
+            answer["document"] = doc_json(pWin);
+        }
+        if ("get_current_node" == toolName) {
+            CtMainWin* const pActive = target_window();
+            if (pActive and pActive != pWin) {
+                answer["user_document"] = doc_json(pActive);
+                answer["note"] = "The user is now in the window of user_document. To work on that one, call get_current_node with switch_document true";
+            }
+        }
+        return dump(answer, 1);
+    }
+    catch (const CtAgentError& e) {
+        rIsError = true;
+        return dump(json{{"error", e.what()}});
+    }
+    catch (const json::exception& e) {
+        rIsError = true;
+        return dump(json{{"error", std::string{"Invalid arguments: "} + e.what()}});
+    }
+}
+
+std::string CtAgentServer::handle_message(const std::string& message, const std::shared_ptr<Agent>& agent/*= nullptr*/)
 {
     const json request = json::parse(message, nullptr, false/*allow_exceptions*/);
     if (request.is_discarded() or not request.is_object()) {
@@ -3377,14 +4184,9 @@ std::string CtAgentServer::handle_message(const std::string& message)
         const std::string toolName = params.value("name", "");
         const json arguments = params.value("arguments", json::object());
         bool isError{false};
-        std::string text;
-        if (CtMainWin* pCtMainWin = target_window()) {
-            text = call_tool(pCtMainWin, toolName, dump(arguments), isError);
-        }
-        else {
-            isError = true;
-            text = dump(json{{"error", "No CherryTree window is open"}});
-        }
+        // the agent may be disconnected during the call
+        const std::shared_ptr<Agent> keptAgent = agent ? agent : _ownAgent;
+        const std::string text = call_tool_for(*keptAgent, toolName, arguments, isError);
         json content = json::array({json{{"type", "text"}, {"text", text}}});
         if (not isError) {
             // a tool returning other content than text, e.g. an image, gives the MCP content list itself

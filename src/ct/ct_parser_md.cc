@@ -500,15 +500,6 @@ void md_inline(const std::string& text, const CtMdSpan& base, std::vector<CtMdSp
     }
 }
 
-std::string md_plain_text(const std::string& text)
-{
-    std::vector<CtMdSpan> spans;
-    md_inline(text, CtMdSpan{}, spans);
-    std::string plain;
-    for (const CtMdSpan& span : spans) plain += span.text;
-    return plain;
-}
-
 // The cells of a table row, without the outer pipes
 std::vector<std::string> md_table_cells(const std::string& line)
 {
@@ -670,13 +661,16 @@ void CtMDParser::_add_spans(const std::string& text, const int scaleLevel)
     md_inline(text, CtMdSpan{}, spans);
     CtDocumentBuilder& builder = doc_builder();
     for (const CtMdSpan& span : spans) {
-        if (not span.image.empty()) {
-            builder.add_text(span.text);
-            builder.add_image(span.image);
+        const auto f_image = [&]() {
+            if (not span.image.empty()) builder.add_image(span.image, span.link.empty() ? "" : CtStrUtil::get_internal_link_from_http_url(span.link));
+        };
+        if (span.text.empty()) {
+            f_image();
             continue;
         }
         if (not span.bold and not span.italic and not span.strike and not span.mono and span.link.empty() and 0 == scaleLevel) {
             builder.add_text(span.text);
+            f_image();
             continue;
         }
         builder.close_current_tag();
@@ -688,7 +682,36 @@ void CtMDParser::_add_spans(const std::string& text, const int scaleLevel)
         if (not span.link.empty()) builder.add_link(span.link);
         builder.add_text(span.text, false);
         builder.close_current_tag();
+        f_image();
     }
+}
+
+CtCellContent CtMDParser::_get_cell(const std::string& text)
+{
+    std::vector<CtMdSpan> spans;
+    md_inline(text, CtMdSpan{}, spans);
+    CtCellContent cell;
+    int offset{0};
+    for (const CtMdSpan& span : spans) {
+        const std::string link = span.link.empty() ? "" : CtStrUtil::get_internal_link_from_http_url(span.link);
+        if (not span.text.empty()) {
+            CtTextSpan textSpan{span.text};
+            if (span.bold) textSpan.setAttribute(CtConst::TAG_WEIGHT, CtConst::TAG_PROP_VAL_HEAVY);
+            if (span.italic) textSpan.setAttribute(CtConst::TAG_STYLE, CtConst::TAG_PROP_VAL_ITALIC);
+            if (span.strike) textSpan.setAttribute(CtConst::TAG_STRIKETHROUGH, CtConst::TAG_PROP_VAL_TRUE);
+            if (span.mono) textSpan.setAttribute(CtConst::TAG_FAMILY, CtConst::TAG_PROP_VAL_MONOSPACE);
+            if (not link.empty()) textSpan.setAttribute(CtConst::TAG_LINK, link);
+            offset += static_cast<int>(textSpan.length());
+            cell.textSpans.push_back(std::move(textSpan));
+        }
+        if (span.image.empty()) continue;
+        if (std::optional<CtWidgetDesc> image = doc_builder().get_image(span.image, link)) {
+            image->setProperty("char_offset", std::to_string(offset++));
+            image->properties.erase(CtConst::TAG_JUSTIFICATION);
+            cell.embeddedWidgets.push_back(std::move(*image));
+        }
+    }
+    return cell;
 }
 
 void CtMDParser::feed(const Glib::ustring& buffer)
@@ -747,14 +770,14 @@ void CtMDParser::feed(const Glib::ustring& buffer)
                 builder.add_text(_pCtConfig->hRule);
             }
             else if (hasNext and std::string::npos != line.find('|') and md_is_table_separator(lines[i + 1])) {
-                std::vector<std::vector<Glib::ustring>> table;
+                std::vector<std::vector<CtCellContent>> table;
                 const size_t numCols = md_table_cells(line).size();
                 size_t j = i;
                 for (; j < lines.size() and not md_trim(lines[j]).empty() and std::string::npos != lines[j].find('|'); ++j) {
                     if (j == i + 1) continue;
-                    std::vector<Glib::ustring> row;
+                    std::vector<CtCellContent> row;
                     for (const std::string& cell : md_table_cells(lines[j])) {
-                        row.push_back(md_plain_text(cell));
+                        row.push_back(_get_cell(cell));
                     }
                     row.resize(numCols);
                     table.push_back(std::move(row));

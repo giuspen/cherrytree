@@ -21,7 +21,7 @@ A drawing canvas floats over a rich_text page. `read_node` lists a node's canvas
 | op | fields |
 |---|---|
 | `add` | `type`, its geometry, style fields |
-| `update` | `index`, the fields to change (geometry included) |
+| `update` | `index`, the fields to change (geometry included); other points for a `freehand` stroke ask the user |
 | `delete` | `index` — asks the user |
 | `move` | `index`, `dx`, `dy` |
 | `rotate` | `index`, `degrees` (absolute) |

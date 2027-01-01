@@ -25,6 +25,7 @@
 #include <sigc++/sigc++.h>
 #include "ct_pref_dlg.h"
 #include "ct_main_win.h"
+#include "ct_storage_control.h"
 #include "ct_actions.h"
 
 CtPrefDlg::CtPrefDlg(CtMainWin* parent)
@@ -787,6 +788,10 @@ Gtk::Widget* CtPrefDlg::build_tab_timeline()
         apply_for_each_window([this](CtMainWin* win) {
             if (!_pConfig->timelineEnabled) {
                 win->show_hide_timeline_panel(false);
+            }
+            else {
+                // the entries that are in its file already
+                win->get_ct_storage()->timeline_switched_on();
             }
             win->menu_rebuild_toolbars(true);
             win->menu_rebuild_menubar();

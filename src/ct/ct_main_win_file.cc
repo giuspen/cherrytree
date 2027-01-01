@@ -26,7 +26,11 @@
 #include "ct_actions.h"
 #include "ct_storage_control.h"
 #include "ct_command_bridge.h"
+#include "ct_storage_sqlite.h"
+#include "ct_timeline_storage.h"
 #include <glib/gstdio.h>
+#include <set>
+#include <tuple>
 
 void CtMainWin::window_title_update(std::optional<bool> saveNeeded)
 {
@@ -105,17 +109,20 @@ void CtMainWin::window_title_update(std::optional<bool> saveNeeded)
 
 void CtMainWin::update_window_save_not_needed()
 {
+    _forget_rescued();
     window_title_update(false/*save_needed*/);
     _fileSaveNeeded = false;
-    CtTreeIter treeIter = curr_tree_iter();
-    if (treeIter) {
-        Glib::RefPtr<Gtk::TextBuffer> pTextBuffer = treeIter.get_node_text_buffer();
-        pTextBuffer->set_modified(false);
-        std::list<CtAnchoredWidget*> anchoredWidgets = treeIter.get_anchored_widgets_fast();
-        for (CtAnchoredWidget* pAnchoredWidget : anchoredWidgets) {
-            pAnchoredWidget->set_modified_false();
+    // Also the pages that were changed while another one was shown
+    _uCtTreestore->get_store()->foreach_iter([this](const Gtk::TreeModel::iterator& iter) {
+        const CtTreeIter treeIter = _uCtTreestore->to_ct_tree_iter(iter);
+        if (treeIter.get_node_buffer_already_loaded()) {
+            treeIter.get_node_text_buffer()->set_modified(false);
+            for (CtAnchoredWidget* pAnchoredWidget : treeIter.get_anchored_widgets_fast()) {
+                pAnchoredWidget->set_modified_false();
+            }
         }
-    }
+        return false; /* continue */
+    });
 }
 
 void CtMainWin::update_window_save_needed(const CtSaveNeededUpdType update_type,
@@ -127,7 +134,8 @@ void CtMainWin::update_window_save_needed(const CtSaveNeededUpdType update_type,
         _nodesEditedSinceLastVisit.insert(treeIter.get_node_id());
     }
     if (treeIter.get_node_is_rich_text()) {
-        treeIter.get_node_text_buffer()->set_modified(true); // support possible change inside anchored widget which doesn't toggle modified flag
+        const Glib::RefPtr<Gtk::TextBuffer> pTextBuffer = treeIter.get_node_text_buffer();
+        if (pTextBuffer) pTextBuffer->set_modified(true); // support possible change inside anchored widget which doesn't toggle modified flag
     }
     if (false == _fileSaveNeeded) {
         window_title_update(true/*save_needed*/);
@@ -169,15 +177,25 @@ void CtMainWin::update_window_save_needed(const CtSaveNeededUpdType update_type,
 
 bool CtMainWin::get_file_save_needed()
 {
-    return _fileSaveNeeded or (curr_tree_iter() and curr_tree_iter().get_node_text_buffer()->get_modified());
+    if (_fileSaveNeeded) return true;
+    const CtTreeIter treeIter = curr_tree_iter();
+    return treeIter and treeIter.get_node_buffer_already_loaded() and treeIter.get_node_text_buffer()->get_modified();
 }
 
-bool CtMainWin::file_open(const fs::path& filepath,
+// An empty tree is a document, unless it is what a document that could not be opened has left
+bool CtMainWin::has_document()
+{
+    return not _hasOpenFailed or _uCtTreestore->get_iter_first() or get_file_save_needed();
+}
+
+bool CtMainWin::file_open(const fs::path& filepath_given,
                           const std::string& node_to_focus,
                           const std::string& anchor_to_focus,
                           const Glib::ustring password/*= ""*/,
                           const bool is_reload/*= false*/)
 {
+    // the document is the real file, so that a save or a backup does not replace a link to it
+    const fs::path filepath = fs::canonical(filepath_given);
     if (not fs::exists(filepath)) {
         g_autofree gchar* title = g_strdup_printf(_("The Path %s does Not Exist"), str::xml_escape(filepath.string()).c_str());
         CtDialogs::error_dialog(Glib::ustring{title}, *this);
@@ -198,11 +216,19 @@ bool CtMainWin::file_open(const fs::path& filepath,
     }
 
     _ensure_curr_doc_in_recent_docs();
+    const gint64 sameDocumentId = is_reload or filepath == _uCtStorage->get_file_path() ? _documentId : 0;
     reset(); // cannot reset after load_from because load_from fill tree store
+    _hasOpenFailed = true; // until it is loaded
 
     Glib::ustring error_or_warning;
+    fs::path filepath_parked;
     CtStorageControl* new_storage = CtStorageControl::load_from(this, filepath, doc_type, error_or_warning, password);
     if (not new_storage) {
+        if (error_or_warning.raw() == CtStorageSqlite::in_use_text(filepath)) {
+            // it is not damaged
+            CtDialogs::error_dialog(str::xml_escape(error_or_warning), *this);
+            return false;
+        }
         if (not error_or_warning.empty()) {
             CtDialogs::error_dialog(str::format(_("Error Parsing the CherryTree Path:\n\"%s\""), str::xml_escape(error_or_warning)), *this);
         }
@@ -210,8 +236,8 @@ bool CtMainWin::file_open(const fs::path& filepath,
         if (not error_or_warning.empty() and CtDocType::MultiFile != doc_type) {
             // NOTE: MultiFile storage has a different recover mechanism from the backups
             if (CtDialogs::question_dialog(_("Do you want to Open the Last Backup?"), *this)) {
-                const fs::path filepath_parked = CtStorageControl::get_temporary_path(filepath);
-                if (not fs::move_file(filepath, filepath_parked)) {
+                filepath_parked = CtStorageControl::get_temporary_path(filepath);
+                if (not CtStorageControl::move_document(filepath, filepath_parked)) {
                     // the damaged file stays, without the copy that may have been made of it
                     if (fs::is_regular_file(filepath)) (void)fs::remove(filepath_parked);
                     CtDialogs::error_dialog(str::format(_("You Have No Write Access to %s"), str::xml_escape(filepath.parent_path().string())), *this);
@@ -243,7 +269,7 @@ bool CtMainWin::file_open(const fs::path& filepath,
                 }
                 if (not new_storage) {
                     CtDialogs::error_dialog(_("Failed to Load from Backup Data"), *this);
-                    fs::move_file(filepath_parked, filepath);
+                    (void)CtStorageControl::move_document(filepath_parked, filepath);
                     spdlog::debug("unparked {} -> {}", filepath_parked.string(), filepath.string());
                 }
             }
@@ -254,6 +280,12 @@ bool CtMainWin::file_open(const fs::path& filepath,
     }
 
     _uCtStorage.reset(new_storage);
+    _hasOpenFailed = false;
+    if (sameDocumentId > 0) _documentId = sameDocumentId;
+
+    // The nodes are known to the document model, each one below its parent, before one of them is shown
+    // (props only — no buffer content): node commands such as MoveNodeCommand look up the parents by ID.
+    _pCtCommandBridge->initializeFromExistingDocument();
 
     window_title_update(false/*saveNeeded*/);
     menu_set_bookmark_menu_items();
@@ -336,6 +368,14 @@ bool CtMainWin::file_open(const fs::path& filepath,
     if (not error_or_warning.empty()) {
         CtDialogs::warning_dialog(str::xml_escape(error_or_warning), *this);
     }
+    if (not filepath_parked.empty()) {
+        CtDialogs::info_dialog(str::format(_("The file as it was before is now in %s"), str::xml_escape(filepath_parked.string())), *this);
+    }
+    _show_timeline_message(_uCtStorage->take_timeline_message());
+    if (const size_t numRecovered = _uCtStorage->get_num_recovered_nodes(); numRecovered > 0u and not _no_gui) {
+        CtDialogs::warning_dialog(str::format(_("The document was damaged. Nodes that had no place in the tree: %s. They are now in the node \"%s\" at its end, and stay there when you save."),
+                                              numRecovered, _("Recovered Nodes")), *this);
+    }
 
     if (not _no_gui and not is_reload and not fs::is_directory(filepath)) {
         const std::string file_ext = filepath.extension();
@@ -355,12 +395,6 @@ bool CtMainWin::file_open(const fs::path& filepath,
                 *this);
         }
     }
-
-    // Populate the command bridge's document model with the loaded tree hierarchy
-    // (props only — no buffer content).  This must happen after the GTK tree is
-    // fully populated so that all node IDs are available for undo/redo commands
-    // (e.g. MoveNodeCommand needs to look up parent nodes by ID).
-    _pCtCommandBridge->initializeFromExistingDocument();
 
     if (_pDrawingOverlay) {
         _pDrawingOverlay->refresh();
@@ -386,6 +420,7 @@ bool CtMainWin::file_save_ask_user(const bool isDiscard/*= false*/)
         if (not CtDialogs::question_dialog(message, *this)) {
             return false;
         }
+        if (not _uCtActions->embfiles_take_changes_or_ask()) return false;
     }
 
     if (not isDiscard and get_file_save_needed()) {
@@ -405,6 +440,7 @@ bool CtMainWin::file_save_ask_user(const bool isDiscard/*= false*/)
                 // something went wrong in the save
                 return false;
             }
+            offer_to_delete_backups();
         }
     }
     return true;
@@ -419,29 +455,50 @@ bool CtMainWin::file_save(const bool need_vacuum)
     if (not get_file_save_needed() and not need_vacuum) {
         return false;
     }
-    if (not get_tree_store().get_iter_first()) {
+    if (not has_document()) {
         return false;
     }
-    const fs::path& filePath = _uCtStorage->get_file_path();
+    const fs::path filePath = _uCtStorage->get_file_path();
     if (fs::exists(filePath) and g_access(filePath.c_str(), W_OK) != 0) {
         CtDialogs::error_dialog(str::format(_("Cannot Save: \"%s\" is Read-Only"), str::xml_escape(filePath.string())), *this);
         return false;
+    }
+    if (_uCtStorage->is_changed_outside()) {
+        // no other question for this change by itself
+        _fileStateAsked = fs::file_state(filePath);
+        if (_no_gui) return false;
+        switch (CtDialogs::changed_outside_dialog(*this)) {
+            case CtYesNoCancel::Yes: return _file_save_over_itself();
+            case CtYesNoCancel::No: (void)_file_reload(); return false;
+            case CtYesNoCancel::Cancel: return false;
+        }
     }
     Glib::ustring error;
     if (_uCtStorage->save(need_vacuum, error)) {
         update_window_save_not_needed();
         // Command pattern handles state tracking automatically
         if (not error.empty()) CtDialogs::warning_dialog(str::xml_escape(error), *this);
+        _show_timeline_message(_uCtStorage->take_timeline_message());
         return true;
     }
     CtDialogs::error_dialog(str::xml_escape(error), *this);
     return false;
 }
 
-void CtMainWin::file_save_as(const std::string& new_filepath,
+// The whole document, in the place of what another program has written
+bool CtMainWin::_file_save_over_itself()
+{
+    const fs::path file_path = _uCtStorage->get_file_path();
+    return file_save_as(file_path.string(), fs::is_directory(file_path) ? CtDocType::MultiFile : fs::get_doc_type_from_file_ext(file_path), _uCtStorage->get_password());
+}
+
+bool CtMainWin::file_save_as(const std::string& new_filepath_given,
                              const CtDocType doc_type,
                              const Glib::ustring& password)
 {
+    const std::string new_filepath = fs::canonical(new_filepath_given).string();
+    const bool is_over_itself = fs::is_same_file(new_filepath, _uCtStorage->get_file_path());
+    const fs::path old_filepath = _uCtStorage->get_file_path();
     resetAutoSaveCounter();
     Glib::ustring error;
     std::unique_ptr<CtStorageControl> new_storage{
@@ -453,13 +510,14 @@ void CtMainWin::file_save_as(const std::string& new_filepath,
                                   CtExporting::NONESAVEAS)};
     if (not new_storage) {
         CtDialogs::error_dialog(str::xml_escape(error), *this);
-        return;
+        return false;
     }
+    const Glib::ustring timeline_message = new_storage->take_timeline_message();
 
     // remember expanded nodes for new file
     CtRecentDocRestore doc_state_restore;
     doc_state_restore.exp_coll_str = _uCtTreestore->treeview_get_tree_expanded_collapsed_string(*_uCtTreeview);
-    if (const CtTreeIter curr_iter = curr_tree_iter()) {
+    if (const CtTreeIter curr_iter = curr_tree_iter(); curr_iter and curr_iter.get_node_buffer_already_loaded()) {
         doc_state_restore.node_path = _uCtTreestore->get_path(curr_iter).to_string();
         doc_state_restore.cursor_pos = curr_iter.get_node_text_buffer()->property_cursor_position();
         doc_state_restore.v_adj_val = round(_scrolledwindowText.get_vadjustment()->get_value());
@@ -474,8 +532,115 @@ void CtMainWin::file_save_as(const std::string& new_filepath,
 
     // instead of setting all inner states, it's easier just to re-open file
     new_storage.reset();               // we don't need it
+    const gint64 documentId = _documentId;
     update_window_save_not_needed();   // remove asking to save when we close the old file
-    file_open(new_filepath, ""/*node*/, ""/*anchor*/, password);
+    const bool is_open = file_open(new_filepath, ""/*node*/, ""/*anchor*/, password, is_over_itself/*is_reload*/);
+    if (is_open) {
+        _documentId = documentId;
+        _uCtActions->embfiles_saved_as(old_filepath, _uCtStorage->get_file_path());
+    }
+    _show_timeline_message(timeline_message);
+    return is_open;
+}
+
+void CtMainWin::_show_timeline_message(const Glib::ustring& message)
+{
+    if (not message.empty()) CtDialogs::warning_dialog(str::xml_escape(message), *this);
+}
+
+void CtMainWin::offer_to_delete_backups()
+{
+    if (_no_gui) return;
+    const std::map<gint64, gint64> nodes = _uCtProtectedAreas->get_new_saved_areas().nodes;
+    if (nodes.empty()) return;
+    if (not _uCtStorage->are_new_areas_in_file()) return; // the backups can be the only files with the content
+    // the ones to delete, and the ones that nobody can tell about
+    const auto f_find = [&]() {
+        std::pair<std::vector<fs::path>, std::vector<fs::path>> ret;
+        for (const fs::path& filepath : _uCtStorage->get_backup_files()) {
+            const std::optional<bool> hasPlain = CtStorageSqlite::has_plain_nodes(filepath, nodes);
+            if (not hasPlain) ret.second.push_back(filepath);
+            else if (*hasPlain) ret.first.push_back(filepath);
+        }
+        return ret;
+    };
+    auto [plain, unknown] = f_find();
+    _uCtProtectedAreas->forget_new_saved_areas(); // asked once
+    if (not plain.empty()) {
+        Glib::ustring message = Glib::ustring{_("The document is saved, and its protected area was checked.")} + "\n\n" +
+                           _("However, the backups of the document still have the content of the area without encryption. Anyone who can open the files can read the text that you have just protected, without the password.") + "\n\n" +
+                           str::format(_("Number of Backup Files: %s"), plain.size()) + "\n";
+        std::set<std::string> folders;
+        for (const fs::path& filepath : plain) folders.insert(filepath.parent_path().string());
+        for (const std::string& folder : folders) message += Glib::ustring{str::format(_("Folder: %s"), folder)} + "\n";
+        message += Glib::ustring{"\n"} + _("The backups also have older versions of the other nodes.") + "\n\n\n" +
+                   _("Delete the Backups without Encryption?") + "\n\n" +
+                   _("Deleted files cannot be brought back.");
+        if (not CtDialogs::question_dialog(str::xml_escape(message), *this, true/*isNoDefault*/)) return;
+        // an autosave meanwhile has given the files other names
+        std::tie(plain, unknown) = f_find();
+        for (const fs::path& filepath : plain) {
+            if (not fs::remove(filepath) or fs::exists(filepath)) unknown.push_back(filepath);
+        }
+    }
+    if (unknown.empty()) return;
+    Glib::ustring message = Glib::ustring{_("These backups could not be read or deleted. They can have the content of the protected area without encryption:")} + "\n\n";
+    for (const fs::path& filepath : unknown) message += Glib::ustring{filepath.string()} + "\n";
+    CtDialogs::warning_dialog(str::xml_escape(message), *this);
+}
+// The program goes on with the document: the copy is not needed
+void CtMainWin::_forget_rescued()
+{
+    if (_rescuedAs.empty()) return;
+    _pCtConfig->rescuedUntold.erase(_rescuedAs.string());
+    _rescuedAs.clear();
+}
+
+void CtMainWin::file_save_without_questions()
+{
+    if (_no_gui or not _rescuedAs.empty()) return;
+    (void)_uCtTimelinePanel->stop_replay();
+    if (_uCtTimelinePanel->isReplaying()) return; // the page shows past content
+    _uCtActions->embfiles_take_changes_before_lock();
+    if (_pDrawingOverlay) (void)_pDrawingOverlay->cancelDrag();
+    if (not has_document() or not get_file_save_needed()) return;
+    const fs::path filePath = _uCtStorage->get_file_path();
+    Glib::ustring error;
+    _pCtCommandBridge->endWidgetEdit();
+    _pCtCommandBridge->endTextEditSession();
+    try {
+        // as the autosave does
+        const bool in_place = _pCtConfig->autosaveOn and fs::exists(filePath) and not _uCtStorage->is_changed_outside() and
+                              0 == g_access(filePath.c_str(), W_OK);
+        if (in_place and _uCtStorage->save(false/*need_vacuum*/, error)) {
+            _uCtStorage->wait_backups_done(); // the archive of a document with a password
+            update_window_save_not_needed();
+        }
+        else {
+            if (in_place) spdlog::error("{}: {}", __FUNCTION__, CtMiscUtil::error_for_log(error.raw()));
+            const Glib::ustring password = _uCtStorage->get_password();
+            const fs::path rescued = fs::get_cherrytree_configdir() /
+                ((filePath.empty() ? std::string{"document"} : filePath.stem()) + "_rescued_" +
+                 Glib::DateTime::create_now_local().format("%Y-%m-%d_%H-%M-%S").raw() +
+                 (password.empty() ? CtConst::CTDOC_SQLITE_NOENC : CtConst::CTDOC_SQLITE_ENC));
+            const std::unique_ptr<CtStorageControl> uStorage{
+                CtStorageControl::save_as(this, rescued, CtDocType::SQLite, password, error, CtExporting::NONESAVEAS)};
+            if (uStorage) {
+                // the document may be in a folder that only the user can open
+                for (const fs::path& file : {rescued, CtTimelineStorage::get_timeline_file_path(rescued, CtDocType::SQLite)}) {
+                    if (fs::is_regular_file(file)) (void)g_chmod(file.c_str(), 0600);
+                }
+                _rescuedAs = rescued;
+                _pCtConfig->rescuedDocs[rescued.string()] = _pCtConfig->get_original_of_rescued(filePath).value_or(filePath.string());
+                _pCtConfig->rescuedUntold.insert(rescued.string());
+            }
+            else spdlog::error("{}: {}", __FUNCTION__, CtMiscUtil::error_for_log(error.raw()));
+        }
+    }
+    catch (const std::exception& e) {
+        spdlog::error("{}: {}", __FUNCTION__, e.what());
+    }
+    if (const CtTreeIter treeIter = curr_tree_iter()) _pCtCommandBridge->beginTextEditSession(treeIter.get_node_id());
 }
 
 void CtMainWin::file_autosave_restart()
@@ -507,9 +672,10 @@ void CtMainWin::file_autosave_restart()
 void CtMainWin::file_autosave_due()
 {
     auto f_autosave = [this]() {
-        if (get_file_save_needed()) {
+        if (get_file_save_needed() and not _uCtStorage->get_file_path().empty()) {
             spdlog::debug("autosave needed");
-            _uCtActions->file_save();
+            // the user decides when another program has changed the file
+            if (not _uCtStorage->is_changed_outside()) (void)file_save(false/*need_vacuum*/);
         }
         else {
             spdlog::debug("autosave no need");
@@ -548,24 +714,33 @@ void CtMainWin::mod_time_sentinel_restart()
 
 void CtMainWin::mod_time_check()
 {
-    if (not user_active() or _uCtStorage->get_mod_time() <= 0) return;
+    // What the user is in the middle of works with the pages that are there now: the next check is soon
+    if (not user_active() or is_user_busy() or not _uCtStorage->is_changed_outside()) return;
     const fs::path file_path = _uCtStorage->get_file_path();
-    const time_t currModTime = fs::getmtime(file_path);
-    if (currModTime <= _uCtStorage->get_mod_time()) return;
+    const fs::FileState state = fs::file_state(file_path);
     // the question comes once for each time that another program writes the file
-    if (currModTime == _modTimeAsked) return;
-    _modTimeAsked = currModTime;
-    spdlog::debug("mod time was {} now {}", _uCtStorage->get_mod_time(), currModTime);
+    if (state == _fileStateAsked) return;
+    // It may be in the middle of its writing: the next check looks again
+    const gint64 age = fs::file_age(state);
+    if (age >= 0 and age < 1000) return;
+    if (CtDocType::SQLite == fs::get_doc_type_from_file_ext(file_path) and CtStorageSqlite::is_in_use(file_path)) return;
+    _fileStateAsked = state;
     if (get_file_save_needed()) {
         switch (CtDialogs::changed_outside_dialog(*this)) {
-            case CtYesNoCancel::Yes: (void)file_save(false/*need_vacuum*/); return;
+            case CtYesNoCancel::Yes: (void)_file_save_over_itself(); return;
             case CtYesNoCancel::No: break;
             case CtYesNoCancel::Cancel: return;
         }
     }
-    if (file_open(file_path, ""/*node*/, ""/*anchor*/, ""/*password*/, true/*is_reload*/)) {
-        _ctStatusBar.update_status(_("The Document was Reloaded After External Update to CT* File."));
-    }
+    (void)_file_reload();
+}
+
+bool CtMainWin::_file_reload()
+{
+    const fs::path file_path = _uCtStorage->get_file_path();
+    if (not file_open(file_path, ""/*node*/, ""/*anchor*/, _uCtStorage->get_password(), true/*is_reload*/)) return false;
+    _ctStatusBar.update_status(_("The Document was Reloaded After External Update to CT* File."));
+    return true;
 }
 
 bool CtMainWin::file_insert_plain_text(const fs::path& filepath)

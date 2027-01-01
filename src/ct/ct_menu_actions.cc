@@ -23,6 +23,7 @@
  */
 
 #include "ct_actions.h"
+#include "ct_command_bridge.h"
 #include "ct_menu.h"
 #include "ct_const.h"
 
@@ -577,6 +578,15 @@ void CtMenu::init_actions(CtActions* pActions)
         _actions.push_back(CtMenuAction{help_cat, "open_cfg_folder", "ct_directory", _("_Open Preferences Directory"), None,
             _("Open the Directory with Preferences Files"), sigc::mem_fun(*pActions, &CtActions::folder_cfg_open)});
 
+        // a replay of the timeline shows past content in the page: a command waits until it has ended
+        for (CtMenuAction& action : _actions) {
+            action.run_action = [pCtMainWin = pActions->getCtMainWin(), run_action = action.run_action]() {
+                if (not pCtMainWin->get_timeline_panel()->stop_replay()) return;
+                // what the command does in the page is done to the text that the undo knows
+                pCtMainWin->get_command_bridge()->recordPage();
+                run_action();
+            };
+        }
         // add actions in the Windows for the toolbar
         // by default actions will have prefix 'win.'
         // (the menu uses not actions, but accelerators)

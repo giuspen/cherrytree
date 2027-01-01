@@ -161,7 +161,12 @@ void CtImage::save(const fs::path& file_name, const Glib::ustring& type)
 void CtImage::set_display_size(int w, int h)
 {
     if (_rOrigPixbuf and (w != _rOrigPixbuf->get_width() or h != _rOrigPixbuf->get_height())) {
-        _rZoomBasePixbuf = _rOrigPixbuf->scale_simple(w, h, Gdk::INTERP_BILINEAR);
+        // A picture with a damaged size is shown in its own size
+        constexpr gint64 MAX_PIXELS{200000000};
+        const Glib::RefPtr<Gdk::Pixbuf> rScaled = w < 1 or h < 1 or static_cast<gint64>(w) * h > MAX_PIXELS ?
+            Glib::RefPtr<Gdk::Pixbuf>{} : _rOrigPixbuf->scale_simple(w, h, Gdk::INTERP_BILINEAR);
+        if (not rScaled) return;
+        _rZoomBasePixbuf = rScaled;
         _rPixbuf = _rZoomBasePixbuf;
         _update_image();
     }
@@ -968,7 +973,12 @@ static const char* get_dvipng_bin_cmd()
         g_autofree gchar* pLatexLog{nullptr};
         if (g_file_get_contents((tmp_filepath_noext + "log").c_str(), &pLatexLog, nullptr, nullptr)) {
             const std::string error = getErrorFromLog(pLatexLog);
-            if (not error.empty()) spdlog::error("!! LaTeX: {}", error);
+            // the errors other than a missing file have a part of the formula, which can be in a protected area
+            if (not error.empty()) {
+                const size_t end = error.find("' not found");
+                spdlog::error("!! LaTeX: {}", std::string::npos == end ? "error in a formula" : error.substr(0, end + 11));
+                spdlog::debug("!! LaTeX: {}", error);
+            }
         }
         // fallback
         #if GTKMM_MAJOR_VERSION < 4

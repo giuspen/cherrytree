@@ -35,6 +35,8 @@
 #include <spdlog/spdlog.h>
 #include <glibmm/base64.h>
 
+/*static*/std::vector<CtTimelinePanel*> CtTimelinePanel::_watchingPanels;
+
 CtTimelinePanel::CtTimelinePanel(CtMainWin* pCtMainWin)
     : _pCtMainWin{pCtMainWin}
 {
@@ -367,6 +369,8 @@ void CtTimelinePanel::load_entries(const std::vector<CtTimelineEntry>& entries)
     // Prune by use-day if configured
     int currentUseDay = _pCtMainWin->get_ct_config()->timelineUseDay;
     int maxUseDays = _pCtMainWin->get_ct_config()->timelineMaxUseDays;
+    // Each computer counts its own days of use: an entry of another one can look old
+    const gint64 oldest = static_cast<gint64>(std::time(nullptr)) - static_cast<gint64>(maxUseDays) * 24 * 60 * 60;
 
     // newest first; files written when entries were grouped by node are not in time order
     std::vector<CtTimelineEntry> sorted = entries;
@@ -375,7 +379,7 @@ void CtTimelinePanel::load_entries(const std::vector<CtTimelineEntry>& entries)
     });
     std::vector<CtTimelineEntry> kept;
     for (const auto& entry : sorted) {
-        if (maxUseDays > 0 && currentUseDay - entry.useDay > maxUseDays) {
+        if (maxUseDays > 0 && static_cast<gint64>(currentUseDay) - entry.useDay > maxUseDays && entry.timestamp < oldest) {
             continue;
         }
         kept.push_back(entry);
@@ -762,6 +766,7 @@ void CtTimelinePanel::_replayViaModel(const CtTimelineEntry& entry)
 
     bridge->endTextEditSession();
     bridge->beginReplay();
+    _watch_input();
 
     // Lay out both states, ending on "before" which shows first: a state shorter than
     // the displayed one cannot scroll as far (a rebuilt state can differ from what is
@@ -786,6 +791,7 @@ void CtTimelinePanel::_replayViaModel(const CtTimelineEntry& entry)
     _replayState.scrollPos = std::min(centred, maxBothStates);
     if (vAdj) {
         vAdj->set_value(_replayState.scrollPos);
+        _replayState.shownScrollPos = vAdj->get_value();
     }
     if (frozeNow) _thaw_text_view();
 
@@ -814,11 +820,11 @@ bool CtTimelinePanel::_replay_model_tick()
         return false;
     }
 
-    // the state just shown ended up shorter than measured: keep the position it
-    // allowed for the rest of the replay
+    // the state just shown ended up shorter than measured, or the user has scrolled: keep
+    // the position for the rest of the replay
     auto vAdj = _pCtMainWin->getScrolledwindowText().get_vadjustment();
-    if (vAdj and vAdj->get_value() < _replayState.scrollPos) {
-        _replayState.scrollPos = vAdj->get_value();
+    if (vAdj and vAdj->get_value() != _replayState.scrollPos) {
+        _replayState.scrollPos = _replayState.shownScrollPos = vAdj->get_value();
     }
 
     if (_replayState.showingBefore) {
@@ -837,6 +843,7 @@ bool CtTimelinePanel::_replay_model_tick()
             _restartEditSession(_replayState.replayNodeId);
             _replayState.replayNodeId = -1;
             _replayState.timeout.disconnect();
+            _watch_input();
             return false;
         }
         _show_replay_content(_replayState.beforeContent, &_replayState.afterContent);
@@ -912,6 +919,7 @@ void CtTimelinePanel::_replayViaDrawingModel(const CtTimelineEntry& entry)
     }
 
     bridge->beginReplay();
+    _watch_input();
 
     _replayState.canvasIdx = entry.canvasIdx;
     node->getDrawingCanvasesMut() = _replayState.beforeCanvases;
@@ -943,6 +951,7 @@ void CtTimelinePanel::_replayViaDrawingModel(const CtTimelineEntry& entry)
                 _replayState.replayNodeId = -1;
                 _replayState.replayingDrawing = false;
                 _replayState.timeout.disconnect();
+                _watch_input();
                 return false;
             }
             nd->getDrawingCanvasesMut() = _replayState.beforeCanvases;
@@ -1070,6 +1079,12 @@ void CtTimelinePanel::_show_replay_content(const CtNodeContent& content, const C
     // Rebuilt widgets such as rich tables take a few layout passes to reach their size:
     // draw once they have, or the view jumps on every switch between the states
     const bool frozeNow = _freeze_text_view();
+    if (const auto vAdj = _pCtMainWin->getScrolledwindowText().get_vadjustment()) {
+        // the user has scrolled since the last state: the page stays there
+        if (_replayState.shownScrollPos >= 0 and std::abs(vAdj->get_value() - _replayState.shownScrollPos) >= 1.0) {
+            _replayState.scrollPos = vAdj->get_value();
+        }
+    }
     bridge->setPendingCursorPos(_replayState.cursorPos);
     bridge->setPendingScrollPos(_replayState.scrollPos);
     bridge->getDocumentModel()->setNodeContent(_replayState.replayNodeId, content, true);
@@ -1079,8 +1094,10 @@ void CtTimelinePanel::_show_replay_content(const CtNodeContent& content, const C
         if (frozeNow) _thaw_text_view();
         return;
     }
+    bridge->endScrollFixup();
     if (auto vAdj = _pCtMainWin->getScrolledwindowText().get_vadjustment()) {
         vAdj->set_value(_replayState.scrollPos);
+        if (_replayState.shownScrollPos >= 0) _replayState.shownScrollPos = vAdj->get_value();
     }
     if (pOtherState) _highlight_content_change(content, *pOtherState);
     else _clear_highlight();
@@ -1389,8 +1406,135 @@ void CtTimelinePanel::_replayTreeRow(gint64 /*nodeId*/)
         }, kHoldMs);
 }
 
+/*static*/void CtTimelinePanel::_on_gdk_event(GdkEvent* pEvent, gpointer)
+{
+    const std::vector<CtTimelinePanel*> panels = _watchingPanels;
+    for (CtTimelinePanel* pPanel : panels) {
+        if (vec::exists(_watchingPanels, pPanel) and pPanel->_on_input(pEvent)) return;
+    }
+    // the replay that has stopped may have deleted an object with its window
+    if (pEvent->any.window and gdk_window_is_destroyed(pEvent->any.window) and GDK_DESTROY != pEvent->type) return;
+    gtk_main_do_event(pEvent);
+}
+
+CtTimelinePanel::~CtTimelinePanel()
+{
+    _replayState.timeout.disconnect();
+    _replayState.replayNodeId = -1;
+    _heldEventsConnection.disconnect();
+    for (GdkEvent* pEvent : _heldEvents) gdk_event_free(pEvent);
+    _heldEvents.clear();
+    _watch_input();
+}
+
+void CtTimelinePanel::_watch_input()
+{
+    const bool isNeeded = _replayState.replayNodeId >= 0 or not _heldEvents.empty();
+    if (isNeeded == vec::exists(_watchingPanels, this)) return;
+    if (isNeeded) {
+        _watchingPanels.push_back(this);
+        gdk_event_handler_set(&CtTimelinePanel::_on_gdk_event, nullptr, nullptr);
+    }
+    else {
+        vec::remove(_watchingPanels, this);
+        if (_watchingPanels.empty()) gdk_event_handler_set([](GdkEvent* pEvent, gpointer) { gtk_main_do_event(pEvent); }, nullptr, nullptr);
+    }
+}
+
+// What the user does in this window, other than to scroll and to go to another node or entry
+bool CtTimelinePanel::_is_work(GdkEvent* pEvent) const
+{
+    const bool isKey = GDK_KEY_PRESS == pEvent->type;
+    if (not isKey and GDK_BUTTON_PRESS != pEvent->type and GDK_TOUCH_BEGIN != pEvent->type and
+        GDK_DROP_START != pEvent->type and GDK_DELETE != pEvent->type) return false;
+    if (isKey and pEvent->key.is_modifier) return false;
+    GtkWidget* pWidget = gtk_get_event_widget(pEvent);
+    if (not pWidget) return false;
+    GtkWidget* const pTop = gtk_widget_get_toplevel(pWidget);
+    if (pTop != GTK_WIDGET(_pCtMainWin->gobj()) and dynamic_cast<CtMainWin*>(Glib::ObjectBase::_get_current_wrapper(G_OBJECT(pTop)))) return false; // another document
+    if (isKey and GTK_IS_WINDOW(pTop)) {
+        GtkWidget* const pFocus = gtk_window_get_focus(GTK_WINDOW(pTop));
+        switch (pEvent->key.keyval) {
+            case GDK_KEY_Up: case GDK_KEY_Down: case GDK_KEY_Left: case GDK_KEY_Right:
+            case GDK_KEY_Page_Up: case GDK_KEY_Page_Down: case GDK_KEY_Home: case GDK_KEY_End:
+            case GDK_KEY_Return: case GDK_KEY_KP_Enter: case GDK_KEY_space:
+                if (pEvent->key.state & gtk_accelerator_get_default_mod_mask() & ~GDK_SHIFT_MASK) return true;
+                return not pFocus or (pFocus != GTK_WIDGET(_treeView.gobj()) and pFocus != GTK_WIDGET(_pCtMainWin->get_tree_view().gobj()));
+            default:
+                return true;
+        }
+    }
+    if (GDK_BUTTON_PRESS == pEvent->type or GDK_TOUCH_BEGIN == pEvent->type) {
+        if (GTK_IS_SCROLLBAR(pWidget)) return false;
+        for (GtkWidget* pTree : {GTK_WIDGET(_scrolledWindow.gobj()), GTK_WIDGET(_pCtMainWin->get_tree_view().gobj())}) {
+            if (pWidget == pTree or gtk_widget_is_ancestor(pWidget, pTree)) return false;
+        }
+    }
+    return true;
+}
+
+bool CtTimelinePanel::_on_input(GdkEvent* pEvent)
+{
+    const bool isStep = _replayBusy or _isStopping;
+    if (_heldEvents.empty()) {
+        if (_replayState.replayNodeId < 0 or not _is_work(pEvent)) return false;
+        if (not isStep) {
+            _stopReplay();
+            return false;
+        }
+        if (_replayBusy) _replayCancelled = true;
+    }
+    else {
+        switch (pEvent->type) {
+            case GDK_KEY_PRESS: case GDK_KEY_RELEASE: case GDK_MOTION_NOTIFY:
+            case GDK_BUTTON_PRESS: case GDK_2BUTTON_PRESS: case GDK_3BUTTON_PRESS: case GDK_BUTTON_RELEASE:
+            case GDK_TOUCH_BEGIN: case GDK_TOUCH_UPDATE: case GDK_TOUCH_END: case GDK_TOUCH_CANCEL:
+            case GDK_DROP_START: case GDK_DELETE:
+                break;
+            default:
+                return false;
+        }
+    }
+    _heldEvents.push_back(gdk_event_copy(pEvent));
+    return true;
+}
+
+void CtTimelinePanel::_release_held_events()
+{
+    if (_heldEvents.empty() or _heldEventsConnection.connected()) return;
+    // before the events that are still to come
+    _heldEventsConnection = Glib::signal_idle().connect([this]() {
+        const std::vector<GdkEvent*> events = std::move(_heldEvents);
+        _heldEvents.clear();
+        _heldEventsConnection.disconnect(); // one of them may close the window
+        _watch_input();
+        for (GdkEvent* pEvent : events) {
+            if (not pEvent->any.window or not gdk_window_is_destroyed(pEvent->any.window)) gtk_main_do_event(pEvent);
+            gdk_event_free(pEvent);
+        }
+        return false;
+    }, Glib::PRIORITY_HIGH);
+}
+
+bool CtTimelinePanel::stop_replay()
+{
+    if (_replayBusy or _isStopping) {
+        if (_replayBusy and _replayState.replayNodeId >= 0) _replayCancelled = true;
+        return _replayState.replayNodeId < 0;
+    }
+    if (_replayState.replayNodeId >= 0) _stopReplay();
+    return true;
+}
+
 void CtTimelinePanel::_stopReplay()
 {
+    if (_isStopping) return;
+    _isStopping = true;
+    auto on_scope_exit = scope_guard([this](void*) {
+        _isStopping = false;
+        _watch_input();
+        _release_held_events();
+    });
     // a text replay ended the edit session of its node
     const gint64 restartNodeId = _replayState.replayingDrawing ? -1 : _replayState.replayNodeId;
     if (_replayState.timeout.connected()) {

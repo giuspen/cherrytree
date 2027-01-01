@@ -210,6 +210,14 @@ void CtConfig::_unexpected_keyfile_error(const gchar* key, const Glib::KeyFileEr
 #endif // FMT_VERSION < 10.0.0
 }
 
+std::optional<std::string> CtConfig::get_original_of_rescued(const fs::path& filepath) const
+{
+    for (const auto& [rescued, original] : rescuedDocs) {
+        if (filepath.string() == rescued or fs::is_same_file(filepath, rescued)) return original;
+    }
+    return std::nullopt;
+}
+
 void CtConfig::_populate_keyfile_from_data()
 {
     // [state]
@@ -232,6 +240,17 @@ void CtConfig::_populate_keyfile_from_data()
             }
             if (not rememberRecentDocs) break;
             ++i;
+        }
+    }
+    {
+        guint i{0};
+        for (const auto& [rescued, original] : rescuedDocs) {
+            const bool isUntold = rescuedUntold.count(rescued) > 0;
+            if ((not isUntold and not rememberRecentDocs and not reloadDocLast) or not fs::exists(rescued)) continue;
+            const std::string num = std::to_string(i++);
+            _uKeyFile->set_string(_currentGroup, "rescued_" + num, rescued);
+            _uKeyFile->set_string(_currentGroup, "rescued_of_" + num, original);
+            _uKeyFile->set_boolean(_currentGroup, "rescued_untold_" + num, isUntold);
         }
     }
     _uKeyFile->set_boolean(_currentGroup, "store_latest_searches", storeLatestSearches);
@@ -585,6 +604,17 @@ void CtConfig::_populate_data_from_keyfile()
                 recentDocsRestore[filepath] = recentDocRestore;
             }
         }
+    }
+    for (guint i = 0; ; ++i) {
+        const std::string num = std::to_string(i);
+        std::string rescued, original;
+        if (not _uKeyFile->has_group(_currentGroup) or not _uKeyFile->has_key(_currentGroup, "rescued_" + num) or
+            not _populate_string_from_keyfile(("rescued_" + num).c_str(), &rescued)) break;
+        (void)_populate_string_from_keyfile(("rescued_of_" + num).c_str(), &original);
+        bool isUntold{false};
+        (void)_populate_bool_from_keyfile(("rescued_untold_" + num).c_str(), &isUntold);
+        rescuedDocs[rescued] = original;
+        if (isUntold) rescuedUntold.insert(rescued);
     }
     for (int i = 0; i < latestSearches.maxSize; ++i) {
         snprintf(_tempKey, _maxTempKeySize, "search_%d", i);

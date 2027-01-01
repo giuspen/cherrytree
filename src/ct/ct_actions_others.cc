@@ -281,32 +281,285 @@ void CtActions::embfile_open()
         }
     }
 
-    const size_t open_id = curr_file_anchor->get_unique_id();
-    auto mapIter = _embfiles_opened.find(open_id);
-    fs::path tmp_filepath;
-    if (mapIter == _embfiles_opened.end()) {
-        // the file was not opened yet
-        const fs::path filename = std::to_string(_pCtMainWin->curr_tree_iter().get_node_id_data_holder()) +
-                                                 CtConst::CHAR_MINUS + std::to_string(open_id) +
-                                                 CtConst::CHAR_MINUS + std::to_string(getpid())+
-                                                 CtConst::CHAR_MINUS + curr_file_anchor->get_file_name().filename().string();
-        tmp_filepath = _pCtMainWin->get_ct_tmp()->getHiddenFilePath(filename);
-        _embfiles_opened[open_id] = CtEmbFileOpened{
-            .tmp_filepath = tmp_filepath,
-            .mod_time = 0};
-        mapIter = _embfiles_opened.find(open_id);
+    if (0 == curr_file_anchor->getTsCreation()) curr_file_anchor->setTsCreation(std::time(nullptr));
+    const gint64 node_id = _pCtMainWin->curr_tree_iter().get_node_id_data_holder();
+    const std::string blob = curr_file_anchor->get_raw_blob();
+    const std::string file_name = curr_file_anchor->get_file_name().string();
+    const gint64 ts_creation = curr_file_anchor->getTsCreation();
+    CtEmbFileOpened* pOpened{nullptr};
+    for (CtEmbFileOpened& opened : _embfiles_open) {
+        if (_embfile_is_here(opened) and node_id == opened.node_id and file_name == opened.file_name and
+            ts_creation == opened.ts_creation and blob == opened.last_content) pOpened = &opened;
     }
-    else {
-        tmp_filepath = mapIter->second.tmp_filepath;
+    if (not pOpened) {
+        // each opened file has a name of its own, also when two embedded files have the same one
+        const std::string tmp_name = std::to_string(node_id) + CtConst::CHAR_MINUS + std::to_string(++_embfiles_opened) +
+                                     CtConst::CHAR_MINUS + std::to_string(getpid()) +
+                                     CtConst::CHAR_MINUS + fs::allowed_filename(file_name);
+        _embfiles_open.push_back(CtEmbFileOpened{_pCtMainWin->get_ct_storage()->get_file_path(),
+                                                 _pCtMainWin->get_ct_tmp()->getHiddenFilePath(tmp_name), {}, node_id,
+                                                 file_name, ts_creation, blob, {std::hash<std::string>{}(blob)}});
+        pOpened = &_embfiles_open.back();
     }
-
-    g_file_set_contents(tmp_filepath.c_str(), curr_file_anchor->get_raw_blob().c_str(), (gssize)curr_file_anchor->get_raw_blob().size(), nullptr);
-    fs::open_filepath(tmp_filepath.c_str(), false, _pCtConfig);
-    mapIter->second.mod_time = fs::getmtime(tmp_filepath);
-
+    // a change of another program that is not in the page yet stays
+    if (not fs::is_regular_file(pOpened->tmp_filepath) or fs::file_state(pOpened->tmp_filepath) == pOpened->state) {
+        if (not g_file_set_contents(pOpened->tmp_filepath.c_str(), blob.c_str(), static_cast<gssize>(blob.size()), nullptr)) {
+            CtDialogs::error_dialog(str::format(_("Write to %s Failed"), str::xml_escape(pOpened->tmp_filepath.string())), *_pCtMainWin);
+            return;
+        }
+        pOpened->state = fs::file_state(pOpened->tmp_filepath);
+    }
     if (not _embfiles_timeout_connection) {
         _embfiles_timeout_connection = Glib::signal_timeout().connect(sigc::mem_fun(*this, &CtActions::_on_embfiles_sentinel_timeout), 500);
     }
+    if (not _pCtMainWin->no_gui()) fs::open_filepath(pOpened->tmp_filepath, false, _pCtConfig);
+}
+
+bool CtActions::_embfile_is_here(const CtEmbFileOpened& opened) const
+{
+    return opened.document == _pCtMainWin->get_ct_storage()->get_file_path();
+}
+
+bool CtActions::get_were_embfiles_opened()
+{
+    return std::any_of(_embfiles_open.begin(), _embfiles_open.end(), [this](const CtEmbFileOpened& opened) {
+        return _embfile_is_here(opened) and fs::is_regular_file(opened.tmp_filepath);
+    });
+}
+
+void CtActions::embfiles_saved_as(const fs::path& from, const fs::path& to)
+{
+    for (CtEmbFileOpened& opened : _embfiles_open) {
+        if (opened.document == from) opened.document = to;
+    }
+}
+
+int CtActions::_embfile_rank(const CtEmbFileOpened& opened, CtImageEmbFile* pFile, const bool isInItsPage) const
+{
+    const bool isName = pFile->get_file_name().string() == opened.file_name;
+    const bool isTime = pFile->getTsCreation() == opened.ts_creation;
+    if (not isTime and not (isName and isInItsPage)) return 0; // in another page it can be another file with the same content
+    const std::string& content = pFile->get_raw_blob();
+    const bool isContent = content == opened.last_content;
+    // or another one with the same name. Undo can bring back an older content
+    if (not isInItsPage and not isContent and 0u == opened.past_contents.count(std::hash<std::string>{}(content))) return 0;
+    if (isName and isContent) return isTime ? 4 : 3;
+    if (isName) return isTime ? 2 : 0;
+    return isContent ? 1 : 0; // the undo of a rename
+}
+
+CtImageEmbFile* CtActions::_embfile_find(const CtEmbFileOpened& opened, const CtTreeIter& treeIter, const bool isInItsPage, int& rBest) const
+{
+    CtImageEmbFile* pFound{nullptr};
+    const auto f_look = [&](CtAnchoredWidget* pWidget) {
+        auto pFile = dynamic_cast<CtImageEmbFile*>(pWidget);
+        const int rank = pFile ? _embfile_rank(opened, pFile, isInItsPage) : 0;
+        if (rank <= rBest) return;
+        rBest = rank;
+        pFound = pFile;
+    };
+    for (CtAnchoredWidget* pWidget : treeIter.get_anchored_widgets_fast()) {
+        f_look(pWidget);
+        auto pTable = dynamic_cast<CtTableRich*>(pWidget);
+        if (not pTable) continue;
+        for (size_t r = 0; r < pTable->get_num_rows(); ++r) {
+            for (size_t c = 0; c < pTable->get_num_columns(); ++c) {
+                for (CtAnchoredWidget* pInCell : pTable->getRichCell(r, c)->getEmbeddedWidgets()) f_look(pInCell);
+            }
+        }
+    }
+    return pFound;
+}
+
+bool CtActions::_embfile_follow(CtEmbFileOpened& opened)
+{
+    CtTreeStore& treeStore = _pCtMainWin->get_tree_store();
+    int best{0};
+    if (const CtTreeIter treeIter = treeStore.get_node_from_node_id(opened.node_id)) {
+        if (treeIter.get_node_text_buffer() and _embfile_find(opened, treeIter, true/*isInItsPage*/, best)) return true;
+    }
+    // a page where it was pasted is in memory
+    treeStore.get_store()->foreach_iter([&](const Gtk::TreeModel::iterator& iter) {
+        const CtTreeIter treeIter = treeStore.to_ct_tree_iter(iter);
+        if (treeIter.get_node_buffer_already_loaded() and _embfile_find(opened, treeIter, false/*isInItsPage*/, best)) {
+            opened.node_id = treeIter.get_node_id_data_holder();
+        }
+        return false; /* continue */
+    });
+    return best > 0;
+}
+
+/*static*/Glib::ustring CtActions::_embfile_without_place(const CtEmbFileOpened& opened)
+{
+    return Glib::ustring{str::format(_("The attached file '%s' was changed in another program, but it is not in the document any more."),
+                                     str::xml_escape(opened.file_name))} + "\n\n" +
+           str::format(_("The changed file is %s. Copy it to another folder if you need it: CherryTree deletes it when it closes."),
+                       str::xml_escape(opened.tmp_filepath.string()));
+}
+
+// Without the name of the file, that is protected too
+static Glib::ustring changed_in_locked_area(CtMainWin* pCtMainWin, const gint64 areaId)
+{
+    return Glib::ustring{str::format(_("An attached file was changed in another program, but its password protected area '%s' is locked."),
+                                     str::xml_escape(pCtMainWin->get_tree_store().get_node_name_from_node_id(areaId)))} + "\n\n";
+}
+
+void CtActions::embfiles_take_changes_before_lock()
+{
+    // the page where it is now may be the one that is locked
+    for (CtEmbFileOpened& opened : _embfiles_open) {
+        if (_embfile_is_here(opened) and 0 == _pCtMainWin->get_protected_areas().locked_area_of(opened.node_id)) (void)_embfile_follow(opened);
+    }
+    _embfiles_wait();
+    while (_embfiles_check(true/*isQuiet*/, true/*isLast*/)) {}
+}
+
+bool CtActions::embfiles_take_changes_or_ask()
+{
+    gint64 areaId{0};
+    for (CtEmbFileOpened& opened : _embfiles_open) {
+        if (not _embfile_is_here(opened) or not fs::is_regular_file(opened.tmp_filepath) or fs::file_state(opened.tmp_filepath) == opened.state) continue;
+        if (const gint64 lockedId = _pCtMainWin->get_protected_areas().locked_area_of(opened.node_id)) {
+            areaId = lockedId;
+            opened.is_user_told = true;
+        }
+        else if (not _embfile_follow(opened)) {
+            opened.is_user_told = true;
+            if (not CtDialogs::question_dialog(_embfile_without_place(opened) + "\n\n" + _("Continue anyway?"), *_pCtMainWin)) return false;
+        }
+    }
+    if (0 != areaId and not CtDialogs::question_dialog(changed_in_locked_area(_pCtMainWin, areaId) + _("The change will be lost.") + " " +
+                                                       _("Continue anyway?"), *_pCtMainWin)) {
+        return false;
+    }
+    _embfiles_wait();
+    while (_embfiles_check(false/*isQuiet*/, true/*isLast*/)) {}
+    return true;
+}
+
+// The copies are not encrypted. One with a change that is not in the page stays, and so does one that is open:
+// programs like LibreOffice have a file of their own beside it then, and cannot save when it was deleted
+void CtActions::_embfiles_delete_locked()
+{
+    for (const CtEmbFileOpened& opened : _embfiles_open) {
+        if (not fs::is_regular_file(opened.tmp_filepath) or 0 == _pCtMainWin->get_protected_areas().locked_area_of(opened.node_id)) continue;
+        try {
+            if (fs::get_dir_entries(opened.tmp_filepath.parent_path()).size() > 1u) continue;
+            if (Glib::file_get_contents(opened.tmp_filepath.string()) == opened.last_content) (void)fs::remove(opened.tmp_filepath);
+        }
+        catch (const Glib::Error&) {} // another program has it: the next round tries it again
+    }
+}
+
+void CtActions::area_was_locked()
+{
+    _embfiles_delete_locked();
+    find_forget_locked();
+}
+
+// The other program may write the file in several parts: it is complete when nothing was written for a moment
+static bool is_being_written(const fs::FileState& state)
+{
+    const gint64 age = fs::file_age(state);
+    return age >= 0 and age < 500;
+}
+
+// Waits shortly for the files that are being written: afterwards they are not looked at any more
+void CtActions::_embfiles_wait()
+{
+    for (int i = 0; i < 40; ++i) {
+        if (std::none_of(_embfiles_open.begin(), _embfiles_open.end(), [](const CtEmbFileOpened& opened) {
+            const fs::FileState state = fs::file_state(opened.tmp_filepath);
+            return state != opened.state and is_being_written(state);
+        })) return;
+        g_usleep(50000);
+    }
+}
+
+// The embedded files that were changed by another program go back to the page
+bool CtActions::_embfiles_check(const bool isQuiet, const bool isLast/*= false*/)
+{
+    for (size_t i = 0; i < _embfiles_open.size(); ++i) {
+        CtEmbFileOpened& opened = _embfiles_open[i];
+        if (not _embfile_is_here(opened)) continue;
+        if (not fs::is_regular_file(opened.tmp_filepath)) continue; // some programs delete it and write it again
+        const fs::FileState state = fs::file_state(opened.tmp_filepath);
+        if (state == opened.state or (not isLast and is_being_written(state))) continue;
+        // the change waits for the password
+        if (const gint64 areaId = _pCtMainWin->get_protected_areas().locked_area_of(opened.node_id)) {
+            if (isQuiet or std::exchange(opened.is_user_told, true)) continue;
+            CtDialogs::warning_dialog(changed_in_locked_area(_pCtMainWin, areaId) + _("Unlock the area, and the change goes into its page."), *_pCtMainWin);
+            return false;
+        }
+        if (opened.is_user_told and not _embfile_follow(opened)) continue; // undo can bring it back
+        std::string content;
+        try { content = Glib::file_get_contents(opened.tmp_filepath.string()); }
+        catch (const Glib::Error&) { continue; } // the other program is still writing it
+        if (not isLast and fs::file_state(opened.tmp_filepath) != state) continue;
+        if (content == opened.last_content) {
+            opened.state = state;
+            continue;
+        }
+        // it shows past content in the page
+        if (not _pCtMainWin->get_timeline_panel()->stop_replay()) return false;
+        if (not _embfile_follow(opened)) {
+            if (isQuiet) continue;
+            opened.is_user_told = true;
+            CtDialogs::warning_dialog(_embfile_without_place(opened), *_pCtMainWin);
+            return false;
+        }
+        const CtTreeIter treeIter = _pCtMainWin->get_tree_store().get_node_from_node_id(opened.node_id);
+        if (isQuiet and treeIter.get_node_read_only()) continue;
+        opened.state = state;
+        opened.is_user_told = false;
+        if (treeIter.get_node_read_only()) {
+            CtDialogs::warning_dialog(_("Cannot Edit Embedded File in Read Only Node."), *_pCtMainWin);
+            return false;
+        }
+        _pCtMainWin->get_tree_view().set_cursor_safe(treeIter);
+        if (_pCtMainWin->curr_tree_iter().get_node_id() != opened.node_id) continue;
+        int best{0};
+        CtImageEmbFile* const pFile = _embfile_find(opened, _pCtMainWin->curr_tree_iter(), true/*isInItsPage*/, best);
+        if (not pFile) continue;
+        opened.last_content = content;
+        opened.past_contents.insert(std::hash<std::string>{}(content));
+        opened.file_name = pFile->get_file_name().string(); // the undo of a rename
+        const auto f_update = [&]() {
+            pFile->set_raw_blob(content);
+            pFile->set_time(std::time(nullptr));
+            pFile->update_tooltip();
+        };
+        if (_use_rich_cell_of_object(pFile)) {
+            _change_in_rich_cell("Update embedded file", f_update);
+        }
+        else {
+            _change_object("Update embedded file", pFile, f_update);
+        }
+        _pCtMainWin->get_status_bar().update_status(_("Embedded File Automatically Updated:") + CtConst::CHAR_SPACE + opened.file_name);
+        return true; // the next one, in the next round
+    }
+    return false;
+}
+
+// Changes an object of the page on the screen, as one step that can be undone
+void CtActions::_change_object(const char* description, CtAnchoredWidget* pObject, const std::function<void()>& change)
+{
+    auto pBridge = _pCtMainWin->get_command_bridge();
+    const bool isActive = pBridge and pBridge->isActive();
+    const gint64 nodeId = _pCtMainWin->curr_tree_iter().get_node_id();
+    const int widgetOffset = pObject->getOffset();
+    CtWidgetDesc oldDesc;
+    if (isActive) {
+        pBridge->endWidgetEdit();
+        pBridge->endTextEditSession();
+        oldDesc = extractWidgetDesc(pObject, widgetOffset);
+    }
+    change();
+    if (isActive) {
+        const CtWidgetDesc newDesc = extractWidgetDesc(pObject, widgetOffset);
+        if (not (oldDesc == newDesc)) pBridge->commitWidgetModification(nodeId, widgetOffset, oldDesc, newDesc, description);
+    }
+    _pCtMainWin->update_window_save_needed(CtSaveNeededUpdType::nbuf, true/*new_machine_state*/);
 }
 
 void CtActions::embfile_rename()
@@ -318,6 +571,11 @@ void CtActions::embfile_rename()
         _pCtConfig->timestampFormat, curr_file_anchor->getTsCreation(), curr_file_anchor->getTsLastSave());
     if (ret_name.empty()) return;
 
+    for (CtEmbFileOpened& opened : _embfiles_open) {
+        if (opened.file_name == curr_file_anchor->get_file_name().string() and opened.ts_creation == curr_file_anchor->getTsCreation()) {
+            opened.file_name = CtImageEmbFile::sanitize_filename(ret_name.raw()).string();
+        }
+    }
     if (_use_rich_cell_of_object(curr_file_anchor)) {
         _change_in_rich_cell("Rename embedded file", [&](){
             curr_file_anchor->set_file_name(ret_name.c_str());
@@ -327,27 +585,11 @@ void CtActions::embfile_rename()
         return;
     }
 
-    auto pBridge = _pCtMainWin->get_command_bridge();
-    const int widgetOffset = curr_file_anchor->getOffset();
-    CtWidgetDesc oldDesc;
-    if (pBridge && pBridge->isActive()) {
-        pBridge->endTextEditSession();
-        gint64 nodeId = _pCtMainWin->curr_tree_iter().get_node_id();
-        oldDesc = pBridge->getDocumentModel()->getNodeById(nodeId)->getContent().getWidgetDescAt(widgetOffset);
-    }
-
-    curr_file_anchor->set_file_name(ret_name.c_str());
-    curr_file_anchor->update_label_widget();
-    curr_file_anchor->setTsLastSave(std::time(nullptr));
-
-    if (pBridge && pBridge->isActive()) {
-        gint64 nodeId = _pCtMainWin->curr_tree_iter().get_node_id();
-        auto newDesc = extractWidgetDesc(curr_file_anchor, widgetOffset);
-        if (!(oldDesc == newDesc)) {
-            pBridge->commitWidgetModification(nodeId, widgetOffset, oldDesc, newDesc, "Rename embedded file");
-        }
-    }
-    _pCtMainWin->update_window_save_needed(CtSaveNeededUpdType::nbuf, true/*new_machine_state*/);
+    _change_object("Rename embedded file", curr_file_anchor, [&](){
+        curr_file_anchor->set_file_name(ret_name.c_str());
+        curr_file_anchor->update_label_widget();
+        curr_file_anchor->setTsLastSave(std::time(nullptr));
+    });
 }
 
 void CtActions::latex_save()
@@ -400,6 +642,8 @@ void CtActions::latex_delete()
 
 void CtActions::image_save()
 {
+    // as it is now: the page can be built again while the window is open
+    const Glib::RefPtr<Gdk::Pixbuf> pixbuf = curr_image_anchor->get_pixbuf();
     CtDialogs::CtFileSelectArgs args{};
     args.curr_folder = _pCtConfig->pickDirImg;
     args.curr_file_name = "";
@@ -412,7 +656,7 @@ void CtActions::image_save()
     _pCtConfig->pickDirImg = Glib::path_get_dirname(filename);
     if (not str::endswith(filename, ".png")) filename += ".png";
     try {
-       curr_image_anchor->save(filename, "png");
+        pixbuf->save(filename, "png");
     }
     catch (...) {
         CtDialogs::error_dialog(str::format(_("Write to %s Failed"), str::xml_escape(filename)), *_pCtMainWin);
@@ -1719,6 +1963,7 @@ void CtActions::table_edit_properties()
 void CtActions::table_export()
 {
     if (not _is_there_anch_widg_selection_or_error('t')) return;
+    if (not _protected_areas_ask_before_export(CtExporting::CURRENT_NODE)) return;
     CtDialogs::CtFileSelectArgs args{};
     args.curr_folder = _pCtConfig->pickDirCsv;
     args.curr_file_name = "";
@@ -1737,6 +1982,9 @@ void CtActions::table_export()
     catch (std::exception& e) {
         spdlog::error("Exception caught while exporting table: {}", e.what());
         CtDialogs::error_dialog("Exception occured while exporting table, see log for details", *_pCtMainWin);
+    }
+    catch (const Glib::Error&) { // not a std::exception in GTK3
+        CtDialogs::error_dialog(str::format(_("Write to %s Failed"), str::xml_escape(filename)), *_pCtMainWin);
     }
 }
 
@@ -1784,61 +2032,9 @@ void CtActions::_anchor_edit_dialog(CtImageAnchor* anchor, Gtk::TextIter insert_
 
 bool CtActions::_on_embfiles_sentinel_timeout()
 {
-    for (auto& item : _embfiles_opened) {
-        const fs::path& tmp_filepath = item.second.tmp_filepath;
-        if (not fs::is_regular_file(tmp_filepath)) {
-            spdlog::debug("embdrop {}", tmp_filepath.string());
-            _embfiles_opened.erase(item.first);
-            break;
-        }
-        if (item.second.mod_time != fs::getmtime(tmp_filepath)) {
-            item.second.mod_time = fs::getmtime(tmp_filepath);
-            const auto data_vec = str::split(tmp_filepath.filename().string(), "-");
-            const gint64 node_id = std::stoll(data_vec[0]);
-            const size_t embfile_id = std::stol(data_vec[1]);
-
-            CtTreeIter tree_iter = _pCtMainWin->get_tree_store().get_node_from_node_id(node_id);
-            if (not tree_iter) {
-                continue;
-            }
-            if (tree_iter.get_node_read_only()) {
-                CtDialogs::warning_dialog(_("Cannot Edit Embedded File in Read Only Node."), *_pCtMainWin);
-                continue;
-            }
-            _pCtMainWin->get_tree_view().set_cursor_safe(tree_iter);
-            std::list<CtAnchoredWidget*> widgets = tree_iter.get_anchored_widgets_fast();
-            for (CtAnchoredWidget* pWidget : tree_iter.get_anchored_widgets_fast()) {
-                auto pTable = dynamic_cast<CtTableRich*>(pWidget);
-                if (not pTable) continue;
-                for (size_t r = 0; r < pTable->get_num_rows(); ++r) {
-                    for (size_t c = 0; c < pTable->get_num_columns(); ++c) {
-                        const auto& cellWidgets = pTable->getRichCell(r, c)->getEmbeddedWidgets();
-                        widgets.insert(widgets.end(), cellWidgets.begin(), cellWidgets.end());
-                    }
-                }
-            }
-            for (auto& widget : widgets) {
-                if (auto embFile = dynamic_cast<CtImageEmbFile*>(widget)) {
-                    if (embFile->get_unique_id() == embfile_id) {
-                        auto f_update = [&](){
-                            embFile->set_raw_blob(Glib::file_get_contents(tmp_filepath.string()));
-                            embFile->set_time(std::time(nullptr));
-                            embFile->update_tooltip();
-                        };
-                        if (_use_rich_cell_of_object(embFile)) {
-                            _change_in_rich_cell("Update embedded file", f_update);
-                        }
-                        else {
-                            f_update();
-                            _pCtMainWin->update_window_save_needed(CtSaveNeededUpdType::nbuf);
-                        }
-                        _pCtMainWin->get_status_bar().update_status(_("Embedded File Automatically Updated:") + CtConst::CHAR_SPACE + embFile->get_file_name().string());
-                        break;
-                    }
-                }
-            }
-        }
-    }
+    if (_pCtMainWin->is_user_busy()) return true;
+    (void)_embfiles_check(false/*isQuiet*/);
+    _embfiles_delete_locked();
     return true; // this way we keep the timer alive
 }
 

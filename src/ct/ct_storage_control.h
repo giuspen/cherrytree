@@ -28,7 +28,11 @@
 #include "ct_widgets.h"
 #include "ct_timeline_storage.h"
 #include <glibmm/miscutils.h>
+#include <cstdio>
+#include <set>
+#include <string>
 #include <thread>
+#include <vector>
 
 class CtMainWin;
 class CtTreeStore;
@@ -52,6 +56,13 @@ public:
     static bool document_integrity_check_pass(CtMainWin* pCtMainWin,
                                               const fs::path& file_path,
                                               Glib::ustring& error);
+    // Moves the file, with the journal of a program that did not end its writing
+    static bool move_document(const fs::path& from, const fs::path& to);
+    // The backups that this program has made of this document, in both folders of the preferences.
+    // The one of the last save is there too
+    std::vector<fs::path> get_backup_files();
+    // The document as it is in its file can be opened, and has the new protected areas
+    bool are_new_areas_in_file() const;
     static void get_first_backup_file_or_dir(std::string& out_first_backup_file_or_dir,
                                              const std::string& file_or_dir_path,
                                              const CtConfig* pCtConfig);
@@ -68,13 +79,28 @@ public:
 
     // Also true, with an error, when the document was saved and only the vacuum failed
     bool save(bool need_vacuum, Glib::ustring& error);
+    // The backups, and the archive of a document with a password, are made in another thread
+    void wait_backups_done();
     bool try_reopen(Glib::ustring& error);
     Glib::RefPtr<Gtk::TextBuffer> get_delayed_text_buffer(const gint64 node_id,
                                                           const std::string& syntax,
                                                           std::list<CtAnchoredWidget*>& widgets) const;
     fs::path get_embedded_filepath(const CtTreeIter& ct_tree_iter, const std::string& filename) const;
     const fs::path& get_file_path() { return _file_path; }
-    time_t get_mod_time() { return _mod_time; }
+    // The file is there, and it is not the one that this program has read or written. In the middle of a write the file
+    // has to stay open in ppFile: when a program closes a file, Linux and macOS take away all its locks of this file, also the ones of sqlite
+    bool is_changed_outside(FILE** ppFile = nullptr) const;
+    // The file as it is now is the one of this document
+    void note_file();
+    // False when entries wait for the next time, because the timeline file could not be read or written
+    bool write_timeline();
+    // The timeline was switched on in the preferences: its entries in the file go in the panel
+    void timeline_switched_on();
+    // What the user has to know about the timeline file, or empty. Once for each document and session
+    Glib::ustring take_timeline_message();
+    // Nodes of a damaged file that had no place in the tree
+    size_t get_num_recovered_nodes() const { return _numRecovered; }
+    const Glib::ustring& get_password() const { return _password; }
     fs::path get_file_name() { return _file_path.empty() ? "" : _file_path.filename(); }
     fs::path get_file_dir()  { return _file_path.empty() ? "" : _file_path.parent_path(); }
 
@@ -114,7 +140,16 @@ private:
     CtMainWin*                 const _pCtMainWin;
     CtConfig*                  const _pCtConfig;
     fs::path                         _file_path;
-    time_t                           _mod_time{0};
+    // What the file was when this program read or wrote it
+    struct NotedFile {
+        fs::FileState state;
+        std::string   counter; // sqlite changes it with each write
+    };
+    mutable NotedFile                _noted;
+    mutable bool                     _isWriteUnfinished{false}; // one of this program failed, and sqlite still has to put the old content back
+    void _finish_failed_write() const;
+    static NotedFile _look_at(const fs::path& file_path, FILE** ppFile = nullptr);
+    size_t                           _numRecovered{0u};
     Glib::ustring                    _password;
     fs::path                         _extracted_file_path;
     std::unique_ptr<CtStorageEntity>  _storage;
@@ -124,10 +159,25 @@ private:
 
     // Puts the entries of the timeline file in the panel, below the ones that are there
     bool _read_timeline();
+    std::unique_ptr<CtTimelineStorage> _open_timeline() const;
+    fs::path _timeline_file() const;
+    // Replaces the entries of the timeline file, and starts a new file when it is damaged
+    bool _write_timeline_entries(const std::vector<CtTimelineEntry>& entries);
+    // Gives a damaged timeline file another name. False when it stays where it is
+    bool _put_damaged_timeline_aside();
+    enum class TimelineProblem {
+        None,
+        File,    // the entries are not in the file
+        OldText  // the file still has text of nodes that are protected now
+    };
+    void _note_timeline_problem(const TimelineProblem problem);
+    TimelineProblem _timelineProblem{TimelineProblem::None};
+    Glib::ustring   _timelineMessage;
+    // The files that the user knows about, and the ones with old text, in all windows
+    static std::set<std::string> _toldTimelineFiles, _toldTimelineTexts;
 
     std::unique_ptr<std::thread> _pThreadBackupEncrypt;
     void _backupEncryptThread();
-    void _wait_backups_done();
     bool _backupEncryptKeepGoing{true};
 };
 

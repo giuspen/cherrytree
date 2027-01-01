@@ -28,6 +28,13 @@
 #include <gtkmm/textbuffer.h>
 #include <set>
 
+namespace {
+
+// Of the number of a list item. The next number is an int too
+constexpr size_t MAX_DIGITS{9};
+
+} // namespace
+
 void CtList::list_handler(CtListType target_list_num_id)
 {
     struct LevelCount {
@@ -194,6 +201,9 @@ CtListInfo CtList::list_get_number_n_level(const Gtk::TextIter iter_first_paragr
                 number_str += iter_start.get_char();
             }
             ch = iter_start.get_char();
+            if (number_str.size() > MAX_DIGITS) {
+                break; // a telephone number or an ISBN
+            }
             if (str::indexOf(CtConst::CHARS_LISTNUM, ch) != -1 and iter_start.forward_char() and iter_start.get_char() == ' ') {
                 const int num_seq = std::stoi(number_str);
                 const auto aux = str::indexOf(CtConst::CHARS_LISTNUM, ch);
@@ -319,8 +329,13 @@ CtListInfo CtList::get_paragraph_list_info(const Gtk::TextIter iter_start_orig, 
 CtTextRange CtList::get_paragraph_iters(Gtk::TextIter* force_iter/*= nullptr*/)
 {
     Gtk::TextIter iter_start, iter_end;
+    bool is_start_found{false};
     if (!force_iter and _curr_buffer->get_has_selection()) {
         _curr_buffer->get_selection_bounds(iter_start, iter_end); // there's a selection
+        // nothing of the line where it ends is selected
+        if (iter_end.starts_line()) iter_end.backward_char();
+        is_start_found = iter_start == iter_end or iter_start.starts_line();
+        if (is_start_found) iter_start.set_line_offset(0);
     }
     else {
         // there's not a selection/iter forced
@@ -341,7 +356,7 @@ CtTextRange CtList::get_paragraph_iters(Gtk::TextIter* force_iter/*= nullptr*/)
         if (ch == '\n') break; // we got it
         else if (!iter_end.forward_char())  break; // we reached the buffer end
     }
-    while (iter_start or iter_start == _curr_buffer->end()) {
+    while (not is_start_found and (iter_start or iter_start == _curr_buffer->end())) {
         auto ch = iter_start.get_char();
         if (ch == '\n') { // we got it
             iter_start.forward_char();        // step forward to the beginning of the new line
@@ -367,21 +382,25 @@ bool CtList::is_list_todo_beginning(Gtk::TextIter square_bracket_open_iter)
 // Rotate status between ☐ and ☑ and ☒
 void CtList::todo_list_rotate_status(Gtk::TextIter todo_char_iter)
 {
-    int iter_offset = todo_char_iter.get_offset();
     const gunichar todo_char_val = todo_char_iter.get_char();
     auto pConfig = _pCtConfig;
-    if (todo_char_val == pConfig->charsTodo.item()[0]) {
-        _curr_buffer->erase(todo_char_iter, _curr_buffer->get_iter_at_offset(iter_offset+1));
-        _curr_buffer->insert(_curr_buffer->get_iter_at_offset(iter_offset), pConfig->charsTodo[1]);
+    for (size_t i = 0; i < 3; ++i) {
+        if (todo_char_val != pConfig->charsTodo.item()[i]) continue;
+        _replace_text(todo_char_iter.get_offset(), 1, pConfig->charsTodo[(i + 1) % 3]);
+        return;
     }
-    else if (todo_char_val == pConfig->charsTodo.item()[1]) {
-        _curr_buffer->erase(todo_char_iter, _curr_buffer->get_iter_at_offset(iter_offset+1));
-        _curr_buffer->insert(_curr_buffer->get_iter_at_offset(iter_offset), pConfig->charsTodo[2]);
-    }
-    else if (todo_char_val == pConfig->charsTodo.item()[2]) {
-        _curr_buffer->erase(todo_char_iter, _curr_buffer->get_iter_at_offset(iter_offset+1));
-        _curr_buffer->insert(_curr_buffer->get_iter_at_offset(iter_offset), pConfig->charsTodo[0]);
-    }
+}
+
+void CtList::_replace_text(const int start_offset, const int length, const Glib::ustring& text)
+{
+    // Between two characters the new text takes what both have. The alignment, the indent and the heading
+    // of a line are those of its first character
+    Gtk::TextIter iter_first_end = _curr_buffer->get_iter_at_offset(start_offset);
+    (void)iter_first_end.forward_char();
+    const int first_length = iter_first_end.get_offset() - start_offset;
+    const int end_offset = _curr_buffer->insert(iter_first_end, text).get_offset();
+    _curr_buffer->erase(_curr_buffer->get_iter_at_offset(end_offset), _curr_buffer->get_iter_at_offset(end_offset + length - first_length));
+    _curr_buffer->erase(_curr_buffer->get_iter_at_offset(start_offset), _curr_buffer->get_iter_at_offset(start_offset + first_length));
 }
 
 bool CtList::char_iter_forward_to_newline(Gtk::TextIter& char_iter)
@@ -401,21 +420,20 @@ bool CtList::char_iter_backward_to_newline(Gtk::TextIter& char_iter)
     return true;
 }
 
-void CtList::renumber_following_numbered_items(Gtk::TextIter iter_from, int start_num, int level)
+void CtList::renumber_following_numbered_items(Gtk::TextIter iter_from, int start_num, int old_num, int level)
 {
     CtListInfo list_info = get_next_list_info_on_level(iter_from, level);
     int curr_num = start_num;
-    while (list_info and list_info.type == CtListType::Number) {
+    while (list_info and list_info.type == CtListType::Number and list_info.num_seq == old_num) {
         Gtk::TextIter iter_start = _curr_buffer->get_iter_at_offset(list_info.startoffs);
         int end_offset = get_multiline_list_element_end_offset(iter_start, list_info);
-        Gtk::TextIter iter_end = _curr_buffer->get_iter_at_offset(end_offset);
-        CtTextRange range = list_check_n_remove_old_list_type_leading(iter_start, iter_end);
-        end_offset -= range.leading_chars_num;
-        int index = list_info.aux;
-        _curr_buffer->insert(range.iter_start, std::to_string(curr_num) + Glib::ustring(1, CtConst::CHARS_LISTNUM[(size_t)index]) + CtConst::CHAR_SPACE);
-        end_offset += get_leading_chars_num(list_info.type, curr_num);
+        const int num_digits = get_leading_chars_num(list_info.type, list_info.num_seq) - 2;
+        const Glib::ustring number = std::to_string(curr_num);
+        _replace_text(list_info.startoffs + 3 * list_info.level, num_digits, number);
+        end_offset += static_cast<int>(number.size()) - num_digits;
         iter_start = _curr_buffer->get_iter_at_offset(end_offset);
         curr_num += 1;
+        old_num += 1;
         list_info = get_next_list_info_on_level(iter_start, level);
     }
 }
@@ -442,8 +460,7 @@ void CtList::list_change_level(Gtk::TextIter iter_insert, const CtListInfo& list
                 bull_idx = (next_level + idx_offset) % (int)_pCtConfig->charsListbul.size();
                 if (bull_idx < 0) bull_idx += _pCtConfig->charsListbul.size();
             }
-            _curr_buffer->erase(_curr_buffer->get_iter_at_offset(bull_offset), _curr_buffer->get_iter_at_offset(bull_offset + 1));
-            _curr_buffer->insert(_curr_buffer->get_iter_at_offset(bull_offset), _pCtConfig->charsListbul[(size_t)bull_idx]);
+            _replace_text(bull_offset, 1, _pCtConfig->charsListbul[(size_t)bull_idx]);
         }
         else if (list_info.type == CtListType::Number) {
             int this_num, index;
@@ -459,14 +476,14 @@ void CtList::list_change_level(Gtk::TextIter iter_insert, const CtListInfo& list
             }
             Glib::ustring text_to = std::to_string(this_num) + Glib::ustring(1, CtConst::CHARS_LISTNUM[(size_t)index]) + CtConst::CHAR_SPACE;
             int lead_num = get_leading_chars_num(list_info.type, list_info.num_seq);
-            _curr_buffer->erase(_curr_buffer->get_iter_at_offset(bull_offset), _curr_buffer->get_iter_at_offset(bull_offset + lead_num));
-            _curr_buffer->insert(_curr_buffer->get_iter_at_offset(bull_offset), text_to);
+            _replace_text(bull_offset, lead_num, text_to);
         }
     }
     iter_start = _curr_buffer->get_iter_at_offset(curr_offset);
     while (curr_offset < end_offset) {
         if (level_increase) {
-            _curr_buffer->insert(iter_start, Glib::ustring(3, CtConst::CHAR_SPACE[0]));
+            const Glib::ustring first_char(1, iter_start.get_char());
+            _replace_text(curr_offset, static_cast<int>(first_char.size()), Glib::ustring(3, CtConst::CHAR_SPACE[0]) + first_char);
             end_offset += 3;
             iter_start = _curr_buffer->get_iter_at_offset(curr_offset + 3);
         }
@@ -488,10 +505,12 @@ void CtList::list_change_level(Gtk::TextIter iter_insert, const CtListInfo& list
             const int after_offset = get_multiline_list_element_end_offset(iter_changed, changed_info);
 
             // Renumber items remaining at the original indentation level.
-            renumber_following_numbered_items(_curr_buffer->get_iter_at_offset(after_offset), original_num, curr_level);
+            renumber_following_numbered_items(_curr_buffer->get_iter_at_offset(after_offset), original_num, original_num + 1, curr_level);
 
-            // Renumber items at the new indentation level.
-            renumber_following_numbered_items(_curr_buffer->get_iter_at_offset(after_offset), changed_info.num_seq + 1, next_level);
+            // Renumber items at the new indentation level. The items below this one may begin with 1, and go on with its number now.
+            const Gtk::TextIter iter_after = _curr_buffer->get_iter_at_offset(after_offset);
+            const bool is_joined = level_increase and 1 == get_next_list_info_on_level(iter_after, next_level).num_seq;
+            renumber_following_numbered_items(iter_after, changed_info.num_seq + 1, is_joined ? 1 : changed_info.num_seq, next_level);
         }
     }
 }
@@ -501,6 +520,8 @@ bool CtList::selection_indent(Gtk::TextIter iter_sel_start, Gtk::TextIter iter_s
     std::vector<std::pair<Gtk::TextIter, CtListInfo>> list_items;
     std::set<int> seen_startoffs;
     std::vector<int> non_list_lines;
+    // nothing of the line where it ends is selected
+    if (iter_sel_end > iter_sel_start and iter_sel_end.starts_line()) iter_sel_end.backward_char();
     Gtk::TextIter iter_scan = iter_sel_end;
     const int sel_start_line = iter_sel_start.get_line();
     while (true) {

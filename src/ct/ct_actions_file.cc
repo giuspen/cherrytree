@@ -45,7 +45,7 @@ void CtActions::doc_path_to_clipboard()
 
 void CtActions::_file_save(bool need_vacuum)
 {
-    if (not _is_tree_not_empty_or_error()) {
+    if (not _pCtMainWin->has_document() and not _is_tree_not_empty_or_error()) {
         return;
     }
     if (_pCtMainWin->get_ct_storage()->get_file_path().empty()) {
@@ -53,6 +53,7 @@ void CtActions::_file_save(bool need_vacuum)
     }
     else {
         _pCtMainWin->file_save(need_vacuum);
+        if (not _pCtMainWin->get_file_save_needed()) _pCtMainWin->offer_to_delete_backups();
     }
 }
 
@@ -76,7 +77,7 @@ void CtActions::file_vacuum()
 // Save the file providing a new name
 void CtActions::file_save_as()
 {
-    if (not _is_tree_not_empty_or_error()) {
+    if (not _pCtMainWin->has_document() and not _is_tree_not_empty_or_error()) {
         return;
     }
     CtDialogs::CtStorageSelectArgs storageSelArgs{};

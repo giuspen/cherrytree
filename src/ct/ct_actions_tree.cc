@@ -64,13 +64,28 @@ bool CtActions::_is_tree_not_empty_or_error()
     return true;
 }
 
+bool CtActions::_is_step_allowed_or_error()
+{
+    const CtTreeIter treeIter = _pCtMainWin->curr_tree_iter();
+    // No node is selected after the last one was deleted. A step that brings a locked area back selects it, and the next step
+    // is in another place
+    if (not treeIter or _pCtMainWin->get_protected_areas().is_locked(treeIter.get_node_id())) return true;
+    return _is_curr_node_not_read_only_or_error();
+}
+
 bool CtActions::_is_curr_node_not_read_only_or_error()
 {
     if (_pCtMainWin->curr_tree_iter().get_node_read_only()) {
-        CtDialogs::error_dialog(_("The Selected Node is Read Only."), *_pCtMainWin);
+        const bool isLocked = _pCtMainWin->get_protected_areas().is_locked(_pCtMainWin->curr_tree_iter().get_node_id());
+        CtDialogs::error_dialog(isLocked ? _("This Password Protected Area is Locked.") : _("The Selected Node is Read Only."), *_pCtMainWin);
         return false;
     }
     return true;
+}
+
+void CtActions::_show_unreadable(const Glib::ustring& nodeName)
+{
+    CtDialogs::error_dialog(str::format(_("Failed to retrieve the content of the node '%s'"), str::xml_escape(nodeName)), *_pCtMainWin);
 }
 
 // Returns True if ok (no syntax highlighting) or False and prompts error dialog
@@ -256,6 +271,10 @@ void CtActions::node_subnodes_paste()
 void CtActions::node_subnodes_paste2(CtTreeIter& other_ct_tree_iter,
                                      CtMainWin* pWinToCopyFrom)
 {
+    {
+        const CtTreeIter besideIter = _pCtMainWin->curr_tree_iter();
+        if (not _node_copy_protected_check(other_ct_tree_iter, besideIter ? besideIter.parent() : CtTreeIter{}, true/*withSubnodes*/, pWinToCopyFrom)) return;
+    }
     // what is in a locked area would be missing in the copy
     std::vector<gint64> lockedIds;
     std::function<void(const CtTreeIter&)> f_find_locked = [&](const CtTreeIter& treeIter) {
@@ -329,15 +348,18 @@ void CtActions::node_subnodes_paste2(CtTreeIter& other_ct_tree_iter,
 
     // Build AddNodeCommand for one source node and add it to the compound.
     // Returns the new nodeId so callers can use it as parentId for children.
+    // 0 when the page cannot be read.
     auto buildAddCmd = [&](CtTreeIter srcIter, gint64 parentId, int position) -> gint64 {
         CtNodeData nd{};
         pWinToCopyFrom->get_tree_store().get_node_data(srcIter, nd, true/*loadTextBuffer*/);
+        if (not nd.pTextBuffer) {
+            _show_unreadable(nd.name);
+            return 0;
+        }
         nd.sharedNodesMasterId = 0;
         nd.tsCreation = std::time(nullptr);
         nd.tsLastSave = nd.tsCreation;
         nd.nodeId = nextNodeId++;
-        if (!nd.pTextBuffer)
-            nd.pTextBuffer = _pCtMainWin->get_new_text_buffer();
         CtNodeContent content = buildContentFromBuffer(nd.pTextBuffer, nd.anchoredWidgets);
         compound->addCommand(std::make_unique<AddNodeCommand>(
             pModel, nd.nodeId, parentId, position, nodePropsFromData(nd), std::move(content), 0,
@@ -345,9 +367,10 @@ void CtActions::node_subnodes_paste2(CtTreeIter& other_ct_tree_iter,
         return nd.nodeId;
     };
 
-    std::function<void(CtTreeIter, gint64, int)> buildSubtree;
+    std::function<bool(CtTreeIter, gint64, int)> buildSubtree;
     buildSubtree = [&](CtTreeIter srcIter, gint64 parentId, int position) {
         gint64 newId = buildAddCmd(srcIter, parentId, position);
+        if (!newId) return false;
         if (!topNodeId) topNodeId = newId;
         int childPos = 0;
         #if GTKMM_MAJOR_VERSION >= 4
@@ -355,10 +378,11 @@ void CtActions::node_subnodes_paste2(CtTreeIter& other_ct_tree_iter,
         #else
         for (Gtk::TreeModel::iterator child : static_cast<Gtk::TreeModel::iterator>(srcIter)->children()) {
         #endif
-            buildSubtree(pWinToCopyFrom->get_tree_store().to_ct_tree_iter(child), newId, childPos++);
+            if (!buildSubtree(pWinToCopyFrom->get_tree_store().to_ct_tree_iter(child), newId, childPos++)) return false;
         }
+        return true;
     };
-    buildSubtree(other_ct_tree_iter, topParentId, topPosition);
+    if (!buildSubtree(other_ct_tree_iter, topParentId, topPosition)) return;
 
     pBridge->pushNodeCommand(std::move(compound));
 
@@ -404,6 +428,10 @@ Gtk::TreeModel::iterator CtActions::_node_add(const CtDuplicateShared duplicate_
         if (CtDuplicateShared::Duplicate == duplicate_shared and not pWinToCopyFrom->unlock_for_action(*pCtTreeIterFrom)) return Gtk::TreeModel::iterator{};
         pWinToCopyFrom->get_tree_store().get_node_data(*pCtTreeIterFrom, nodeData, true/*loadTextBuffer*/);
         if (CtDuplicateShared::Duplicate == duplicate_shared) {
+            if (not nodeData.pTextBuffer) {
+                _show_unreadable(nodeData.name);
+                return Gtk::TreeModel::iterator{};
+            }
             // Text buffer is already loaded with all content (command pattern handles undo/redo now)
             nodeData.sharedNodesMasterId = 0;
         }
@@ -557,6 +585,17 @@ Gtk::TreeModel::iterator CtActions::node_child_exist_or_create(Gtk::TreeModel::i
     return _node_add_with_data(parentIter, nodeData, true/*add_as_child*/);
 }
 
+bool CtActions::_node_copy_protected_check(const CtTreeIter& sourceIter, const CtTreeIter& fatherIter, const bool withSubnodes, CtMainWin* pSourceWin/*= nullptr*/)
+{
+    if (fatherIter and 0 != _pCtMainWin->get_protected_areas().enclosing_area_id(fatherIter)) return true;
+    const CtProtectedAreas& areas = (pSourceWin ? pSourceWin : _pCtMainWin)->get_protected_areas();
+    bool isProtected = 0 != areas.enclosing_area_id(sourceIter);
+    if (withSubnodes) {
+        for (const gint64 nodeId : sourceIter.get_children_node_ids()) isProtected = isProtected or areas.is_protected_root(nodeId);
+    }
+    return not isProtected or _pCtMainWin->confirm_copy_out_of_area();
+}
+
 // Guards a move against the boundary of a password protected area. Returns
 // false when the move must not happen.
 bool CtActions::_node_move_protected_check(Gtk::TreeModel::iterator iter_to_move,
@@ -595,11 +634,7 @@ bool CtActions::_node_move_protected_check(Gtk::TreeModel::iterator iter_to_move
         }
     }
     if (0 != sourceAreaId and 0 == targetAreaId) {
-        if (not CtDialogs::question_dialog(
-                Glib::ustring{"<b>"} + _("Move out of the Password Protected Area?") + "</b>\n\n" +
-                _("This node and its subnodes will no longer be encrypted."), *_pCtMainWin)) {
-            return false;
-        }
+        if (not _pCtMainWin->confirm_move_out_of_area()) return false;
     }
     if (0 != targetAreaId) return _pCtMainWin->unlock_for_action(ctTreeStore.get_node_from_node_id(targetAreaId));
     return true;
@@ -949,13 +984,28 @@ void CtActions::node_delete()
         warning_label += str::repeat(CtConst::CHAR_NEWLINE, 2) + _("The node <b>has Children, they will be Deleted too!</b>");
         warning_label += str::xml_escape(str::join(lstNodesWarn, ""));
     }
+    // How many there are is not known without the password
+    Glib::ustring lockedNames;
+    size_t numLocked{0u};
+    for (const gint64 nodeId : nodeIdsToRemove) {
+        if (not _pCtMainWin->get_protected_areas().is_locked(nodeId)) continue;
+        ++numLocked;
+        if (numLocked <= 16u) lockedNames += CtConst::CHAR_NEWLINE + _pCtConfig->charsListbul[0] + CtConst::CHAR_SPACE + ctTreeStore.get_node_name_from_node_id(nodeId);
+        else if (17u == numLocked) lockedNames += CtConst::CHAR_NEWLINE + "...";
+    }
+    if (numLocked > 0u) {
+        warning_label += str::repeat(CtConst::CHAR_NEWLINE, 2) +
+            str::xml_escape(Glib::ustring{_("These Password Protected Areas are Locked. The nodes that are hidden in them will be Deleted too:")} + lockedNames);
+    }
     if (not CtDialogs::question_dialog(warning_label, *_pCtMainWin)) return;
 
     auto pBridge = _pCtMainWin->get_command_bridge();
     auto* pModel = (pBridge && pBridge->isActive()) ? pBridge->getDocumentModel().get() : nullptr;
 
     if (pModel) {
-        pBridge->pushNodeCommand(node_delete_build_command(_pCtMainWin->curr_tree_iter()));
+        std::unique_ptr<CtCommand> pCommand = node_delete_build_command(_pCtMainWin->curr_tree_iter());
+        if (not pCommand) return;
+        pBridge->pushNodeCommand(std::move(pCommand));
 
         // Update bookmark menu if needed (execute already removed bookmarks via observer)
         _pCtMainWin->menu_set_bookmark_menu_items();
@@ -1029,6 +1079,7 @@ void CtActions::node_delete()
 // Builds the command that deletes topCtIter and its subtree, capturing what undo needs
 // (snapshot, shared-master promotions, bookmarks, navigation history). Used by node_delete()
 // after the confirmation, and by the agent server which asks no questions.
+// None, after a message, when a page cannot be read.
 std::unique_ptr<CtCommand> CtActions::node_delete_build_command(CtTreeIter topCtIter)
 {
     CtTreeStore& ctTreeStore = _pCtMainWin->get_tree_store();
@@ -1056,6 +1107,8 @@ std::unique_ptr<CtCommand> CtActions::node_delete_build_command(CtTreeIter topCt
             if (pt) snapParentId = pt.get_node_id();
         }
     }
+    Glib::ustring unreadableName;
+    bool isUnreadable{false};
     std::function<void(CtTreeIter, gint64)> walkGtk;
     walkGtk = [&](CtTreeIter iter, gint64 parentId) {
         SubtreeSnapshot::Entry e;
@@ -1067,7 +1120,13 @@ std::unique_ptr<CtCommand> CtActions::node_delete_build_command(CtTreeIter topCt
         e.props          = nodePropsFromIter(iter);
         if (e.sharedMasterId == 0) {
             auto buf = iter.get_node_text_buffer();
-            if (buf) e.content = buildContentFromBuffer(buf, iter.get_anchored_widgets());
+            if (not buf) {
+                // undo would bring it back as an empty page
+                isUnreadable = true;
+                unreadableName = iter.get_node_name();
+                return;
+            }
+            e.content = buildContentFromBuffer(buf, iter.get_anchored_widgets());
         }
         e.drawingCanvases = iter.get_drawing_canvases();
         gint64 thisId = e.nodeId; // capture before move
@@ -1081,6 +1140,17 @@ std::unique_ptr<CtCommand> CtActions::node_delete_build_command(CtTreeIter topCt
         #endif
     };
     walkGtk(topCtIter, snapParentId);
+    if (isUnreadable) {
+        _show_unreadable(unreadableName);
+        return {};
+    }
+    {
+        Glib::ustring error;
+        if (not _pCtMainWin->get_protected_areas().seal_changes_below(topCtIter, error)) {
+            CtDialogs::error_dialog(error, *_pCtMainWin);
+            return {};
+        }
+    }
 
     // Sync snapshot content into model so execute() works correctly
     for (const auto& e : snap.entries) {
@@ -1777,7 +1847,7 @@ void CtActions::node_change_password()
         CtDialogs::error_dialog(error, *_pCtMainWin);
         return;
     }
-    const Glib::ustring newPassword = CtDialogs::new_area_password_dialog(treeIter.get_node_name(), *_pCtMainWin);
+    const Glib::ustring newPassword = CtDialogs::new_area_password_dialog(treeIter.get_node_name(), *_pCtMainWin, false/*isNewArea*/);
     if (newPassword.empty()) return;
 
     if (not areas.change_password(nodeId, newPassword.raw(), error)) {

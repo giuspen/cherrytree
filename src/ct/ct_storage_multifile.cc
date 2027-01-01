@@ -323,7 +323,6 @@ void CtStorageMultiFile::_remove_disk_node_with_children(const gint64 node_id)
         pBackupEncryptData->needEncrypt = false;
         pBackupEncryptData->file_path = _dir_path.string();
         pBackupEncryptData->main_backup = curr_node_dirpath.string();
-        pBackupEncryptData->p_mod_time = nullptr;
         _pCtMainWin->get_ct_storage()->backupEncryptDEQueue.push_back(pBackupEncryptData);
         _already_queued_for_removal.insert(curr_node_id);
     };
@@ -470,7 +469,6 @@ bool CtStorageMultiFile::_nodes_to_multifile(const CtTreeIter* ct_tree_iter,
             pBackupEncryptData->needEncrypt = false;
             pBackupEncryptData->file_path = _dir_path.string();
             pBackupEncryptData->main_backup = dir_before_save.string();
-            pBackupEncryptData->p_mod_time = nullptr;
             _pCtMainWin->get_ct_storage()->backupEncryptDEQueue.push_back(pBackupEncryptData);
         }
     }
@@ -706,7 +704,7 @@ void CtStorageMultiFile::import_nodes(const fs::path& dir_path, const Gtk::TreeM
     CtTreeStore& ct_tree_store = _pCtMainWin->get_tree_store();
 
     std::list<CtTreeIter> nodes_shared_non_master;
-    std::map<gint64,gint64> imported_ids_remap;
+    std::map<gint64,gint64>& imported_ids_remap = _importedIds;
     std::function<void(const fs::path&, const gint64 sequence, Gtk::TreeModel::iterator)> f_nodes_from_multifile;
     f_nodes_from_multifile = [&](const fs::path& nodedir, const gint64 sequence, Gtk::TreeModel::iterator parent_iter) {
         std::unique_ptr<xmlpp::DomParser> parser = CtStorageXml::get_parser(nodedir / NODE_XML);

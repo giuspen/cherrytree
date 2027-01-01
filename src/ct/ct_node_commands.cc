@@ -21,8 +21,31 @@
 
 #include "ct_node_commands.h"
 #include "ct_main_win.h"
+#include "ct_actions.h"
 #include "ct_treestore.h"
 #include "ct_logging.h"
+#include <algorithm>
+#include <stdexcept>
+
+// The commands throw before anything is changed when the nodes are not the ones that they have left
+
+namespace {
+
+std::shared_ptr<CtNodeModel> node_at(const CtDocumentModel& model, const gint64 nodeId, const gint64 parentId)
+{
+    const auto node = model.getNodeById(nodeId);
+    if (!node || !node->getParent() || node->getParent()->getNodeId() != parentId) {
+        throw std::runtime_error("node " + std::to_string(nodeId) + " is not below node " + std::to_string(parentId));
+    }
+    return node;
+}
+
+void check_parent(const CtDocumentModel& model, const gint64 parentId)
+{
+    if (!model.getNodeById(parentId)) throw std::runtime_error("no parent node " + std::to_string(parentId));
+}
+
+} // anonymous namespace
 
 // ─── Conversions ──────────────────────────────────────────────────────────────
 
@@ -110,8 +133,7 @@ void EditNodePropertiesCommand::execute()
 {
     auto node = _model->getNodeById(_nodeId);
     if (!node) {
-        spdlog::error("EditNodePropertiesCommand::execute — node {} not found", _nodeId);
-        return;
+        throw std::runtime_error("no node " + std::to_string(_nodeId));
     }
     node->applyProps(_newProps);
     _model->notifyNodePropertiesChanged(_nodeId, _oldProps, _newProps);
@@ -121,8 +143,7 @@ void EditNodePropertiesCommand::undo()
 {
     auto node = _model->getNodeById(_nodeId);
     if (!node) {
-        spdlog::error("EditNodePropertiesCommand::undo — node {} not found", _nodeId);
-        return;
+        throw std::runtime_error("no node " + std::to_string(_nodeId));
     }
     node->applyProps(_oldProps);
     _model->notifyNodePropertiesChanged(_nodeId, _newProps, _oldProps);
@@ -150,27 +171,29 @@ AddNodeCommand::AddNodeCommand(CtDocumentModel* model,
 
 void AddNodeCommand::execute()
 {
-    // Re-use existing node if it was previously created (redo path)
-    if (!_model->getNodeById(_nodeId)) {
-        auto node = _model->createNode(_nodeId);
-        if (!node) {
-            spdlog::error("AddNodeCommand::execute — createNode({}) failed", _nodeId);
-            return;
-        }
+    check_parent(*_model, _parentId);
+    auto node = _model->getNodeById(_nodeId);
+    if (node && node->getParent()) throw std::runtime_error("node " + std::to_string(_nodeId) + " is there already");
+    if (!node) {
+        node = _model->createNode(_nodeId);
+        if (!node) throw std::runtime_error("node " + std::to_string(_nodeId) + " cannot be made");
         node->applyProps(_props);
         node->setContent(_initialContent);
         node->setSharedMasterId(_sharedMasterId);
         node->getDrawingCanvasesMut() = _drawingCanvases;
     }
-    auto node = _model->getNodeById(_nodeId);
-    if (!node) return;
-
     _model->addNode(node, _parentId, _position);
     _model->notifyNodeAdded(_nodeId, _parentId);
 }
 
 void AddNodeCommand::undo()
 {
+    const auto node = node_at(*_model, _nodeId, _parentId);
+    if (!node->getChildren().empty()) throw std::runtime_error("there are nodes below node " + std::to_string(_nodeId));
+    // The redo brings back what goes away now
+    _props = node->captureProps();
+    _initialContent = node->getContent();
+    _drawingCanvases = node->getDrawingCanvases();
     _model->removeNode(_nodeId);
     _model->notifyNodeDeleted(_nodeId);
 }
@@ -184,6 +207,11 @@ void AddNodeCommand::collectNeededNodeIds(std::set<gint64>& rNodeIds) const
 {
     rNodeIds.insert({_nodeId, _parentId});
     rNodeIds.erase(0); // the root of the tree
+}
+
+void AddNodeCommand::collectPlaceChanges(std::vector<CtPlaceChange>& rChanges) const
+{
+    rChanges.push_back({_nodeId, CtPlaceChange::NOT_IN_TREE, _parentId});
 }
 
 // ─── DeleteNodeCommand ────────────────────────────────────────────────────────
@@ -207,6 +235,7 @@ DeleteNodeCommand::DeleteNodeCommand(CtDocumentModel* model,
 void DeleteNodeCommand::execute()
 {
     if (_snap.entries.empty()) return;
+    (void)node_at(*_model, _snap.entries.front().nodeId, _snap.entries.front().parentId);
 
     // 1. Apply shared-master promotions before removing nodes
     for (const auto& promo : _promotions) {
@@ -251,9 +280,29 @@ void DeleteNodeCommand::execute()
     }
 }
 
+void DeleteNodeCommand::redo()
+{
+    // An area may have been locked or unlocked since then
+    if (_pMainWin && !_snap.entries.empty()) {
+        const CtTreeIter topIter = _pMainWin->get_tree_store().get_node_from_node_id(_snap.entries.front().nodeId);
+        const std::unique_ptr<CtCommand> pNow = topIter ? _pMainWin->get_ct_actions()->node_delete_build_command(topIter) : nullptr;
+        auto pDelete = dynamic_cast<DeleteNodeCommand*>(pNow.get());
+        if (!pDelete) throw std::runtime_error("node " + std::to_string(_snap.entries.front().nodeId) + " cannot be read");
+        _snap = std::move(pDelete->_snap);
+        _promotions = std::move(pDelete->_promotions);
+        _bookmarkedIds = std::move(pDelete->_bookmarkedIds);
+        _nextSelectedId = pDelete->_nextSelectedId;
+    }
+    execute();
+}
+
 void DeleteNodeCommand::undo()
 {
     if (_snap.entries.empty()) return;
+    check_parent(*_model, _snap.entries.front().parentId);
+    for (const SubtreeSnapshot::Entry& entry : _snap.entries) {
+        if (_model->getNodeById(entry.nodeId)) throw std::runtime_error("node " + std::to_string(entry.nodeId) + " is there already");
+    }
 
     // 1. Restore subtree (fires onNodeAdded for each entry, observer adds to GTK tree)
     _model->restoreSubtree(_snap);
@@ -314,6 +363,30 @@ void DeleteNodeCommand::collectNeededNodeIds(std::set<gint64>& rNodeIds) const
     rNodeIds.erase(0);
 }
 
+void DeleteNodeCommand::collectPlaceChanges(std::vector<CtPlaceChange>& rChanges) const
+{
+    // From the bottom up
+    for (auto it = _snap.entries.rbegin(); it != _snap.entries.rend(); ++it) rChanges.push_back({it->nodeId, it->parentId, CtPlaceChange::NOT_IN_TREE});
+}
+
+bool DeleteNodeCommand::forgetArea(const gint64 areaId, const std::function<bool(gint64)>& isInArea)
+{
+    const auto itRoot = std::find_if(_snap.entries.begin(), _snap.entries.end(), [areaId](const SubtreeSnapshot::Entry& entry) { return entry.nodeId == areaId; });
+    if (_snap.entries.end() == itRoot) {
+        return std::none_of(_snap.entries.begin(), _snap.entries.end(), [&isInArea](const SubtreeSnapshot::Entry& entry) { return isInArea(entry.nodeId); });
+    }
+    // The texts of shared nodes that changed places
+    if (!_promotions.empty()) return false;
+    // Its text is in the encrypted text of the area
+    itRoot->content = CtNodeContent{};
+    itRoot->drawingCanvases.clear();
+    const auto f_is_below_root = [&](const gint64 nodeId) { return nodeId != areaId && isInArea(nodeId); };
+    _snap.entries.erase(std::remove_if(_snap.entries.begin(), _snap.entries.end(),
+                                       [&](const SubtreeSnapshot::Entry& entry) { return f_is_below_root(entry.nodeId); }), _snap.entries.end());
+    _bookmarkedIds.erase(std::remove_if(_bookmarkedIds.begin(), _bookmarkedIds.end(), f_is_below_root), _bookmarkedIds.end());
+    return true;
+}
+
 // ─── MoveNodeCommand ──────────────────────────────────────────────────────────
 
 MoveNodeCommand::MoveNodeCommand(CtDocumentModel* model,
@@ -327,17 +400,15 @@ MoveNodeCommand::MoveNodeCommand(CtDocumentModel* model,
       _newParentId(newParentId), _newPosition(newPosition)
 {}
 
-void MoveNodeCommand::execute()
+void MoveNodeCommand::_move(const gint64 fromParentId, const gint64 toParentId, const int position)
 {
-    if (_model->moveNode(_nodeId, _newParentId, _newPosition))
-        _model->notifyNodeMoved(_nodeId, _newParentId, _newPosition);
+    (void)node_at(*_model, _nodeId, fromParentId);
+    if (!_model->moveNode(_nodeId, toParentId, position)) throw std::runtime_error("node " + std::to_string(_nodeId) + " cannot be moved");
+    _model->notifyNodeMoved(_nodeId, toParentId, position);
 }
 
-void MoveNodeCommand::undo()
-{
-    if (_model->moveNode(_nodeId, _oldParentId, _oldPosition))
-        _model->notifyNodeMoved(_nodeId, _oldParentId, _oldPosition);
-}
+void MoveNodeCommand::execute() { _move(_oldParentId, _newParentId, _newPosition); }
+void MoveNodeCommand::undo() { _move(_newParentId, _oldParentId, _oldPosition); }
 
 std::string MoveNodeCommand::getDescription() const
 {
@@ -350,3 +421,8 @@ void MoveNodeCommand::collectNeededNodeIds(std::set<gint64>& rNodeIds) const
     rNodeIds.erase(0);
 }
 
+
+void MoveNodeCommand::collectPlaceChanges(std::vector<CtPlaceChange>& rChanges) const
+{
+    rChanges.push_back({_nodeId, _oldParentId, _newParentId});
+}

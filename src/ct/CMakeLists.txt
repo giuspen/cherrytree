@@ -226,6 +226,8 @@ endif()
 
 add_executable(cherrytree-docmodel ct_main.cc icons.gresource.cc ${CHERRY_EXE_RC})
 target_link_libraries(cherrytree-docmodel cherrytree_shared)
+# The packages of Debian and Ubuntu have a build type of their own, None. Only a debug build has the messages for developers
+target_compile_definitions(cherrytree-docmodel PRIVATE $<$<CONFIG:Debug>:CT_DEBUG_BUILD>)
 
 if(APPLE)
   target_link_libraries(cherrytree-docmodel "-framework Foundation -framework AppKit")

@@ -38,6 +38,7 @@ class CtTimelinePanel
 {
 public:
     CtTimelinePanel(CtMainWin* pCtMainWin);
+    ~CtTimelinePanel();
 
     Gtk::ScrolledWindow& get_widget() { return _scrolledWindow; }
 
@@ -65,6 +66,9 @@ public:
     // The name and path stored with the newest action on the node; false when none
     bool find_node_name(gint64 nodeId, std::string& name, std::string& path) const;
 
+    // Puts the page back as it is, when a replay shows past content in it. False when the replay
+    // cannot stop right now: it stops as soon as the step that it is in returns
+    bool stop_replay();
     bool isReplaying() const { return _replayState.timeout.connected(); }
     bool isReplayingCanvas() const { return _replayState.replayingCanvas; }
     bool isReplayingTreeRow() const { return _replayState.replayingTreeRow; }
@@ -87,6 +91,13 @@ private:
     void _navigate_to_entry(const CtTimelineEntry& entry);
     void _replayEntry(const CtTimelineEntry& entry);
     void _stopReplay();
+    // While the page shows past content, the first key or click of the user ends the replay,
+    // before it does what it is for
+    void _watch_input();
+    bool _on_input(GdkEvent* pEvent); // true when the event is held
+    bool _is_work(GdkEvent* pEvent) const;
+    void _release_held_events();
+    static void _on_gdk_event(GdkEvent* pEvent, gpointer);
     void _finish_cancelled_replay();
     bool _replay_model_tick();
     void _restoreBufferModified();
@@ -230,6 +241,7 @@ private:
         bool showingBefore{true};
         int cursorPos{0};
         double scrollPos{-1.0};
+        double shownScrollPos{-1.0}; // where the page was after the last state was shown
         // Drawing model replay
         std::vector<CtDrawingCanvas> restoreCanvases;
         std::vector<CtDrawingCanvas> beforeCanvases;
@@ -242,4 +254,10 @@ private:
         bool displayBufferWasModified{false};
     };
     ReplayState _replayState;
+
+    static std::vector<CtTimelinePanel*> _watchingPanels;
+    // What the user did while the replay could not stop, in order
+    std::vector<GdkEvent*> _heldEvents;
+    sigc::connection _heldEventsConnection;
+    bool _isStopping{false};
 };

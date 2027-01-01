@@ -300,6 +300,7 @@ std::string derive_key(const std::string& password,
                        const std::string& salt,
                        const unsigned iterations)
 {
+    if (iterations > MAX_KDF_ITERATIONS) return std::string{};
     return pbkdf2_hmac_sha256(password, salt, iterations, KEY_BYTES + MAC_BYTES);
 }
 

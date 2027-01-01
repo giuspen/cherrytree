@@ -62,6 +62,11 @@ public:
                                  Glib::RefPtr<Gtk::TextBuffer> pTextBuffer = Glib::RefPtr<Gtk::TextBuffer>{});
     void list_change_level(Gtk::TextIter iter_insert, const CtListInfo& list_info, bool level_increase);
     void replace_text(const Glib::ustring& text, int start_offset, int end_offset);
+#if GTKMM_MAJOR_VERSION < 4 && !defined(GTKMM_DISABLE_DEPRECATED)
+    // The text that is being dragged in source comes here
+    bool drop_text(CtTextView& source, const int offset, bool is_move);
+    void set_dragged(const int start_offset, const int end_offset) { _drag_start_offset = start_offset; _drag_end_offset = end_offset; }
+#endif
 
     void for_event_after_double_click_button12(GdkEvent* event);
     void for_event_after_triple_click_button12(GdkEvent* event);
@@ -146,8 +151,10 @@ private:
     #endif
 
     bool _is_internal_drag{false};
-    int _drag_start_offset;
-    int _drag_end_offset;
+    int _drag_start_offset{0};
+    int _drag_end_offset{0};
+    static std::vector<CtTextView*> _views;
+    bool _has_other_link(Gtk::TextIter iter, const Gtk::TextIter& iter_end) const;
 
 #ifdef MD_AUTO_REPLACEMENT
     bool          _markdown_filter_active();

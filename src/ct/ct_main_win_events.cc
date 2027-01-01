@@ -55,8 +55,75 @@ bool CtMainWin::unlock_for_action(CtTreeIter treeIter)
     return not treeIter or not _uCtProtectedAreas->is_locked(treeIter.get_node_id());
 }
 
+bool CtMainWin::confirm_move_out_of_area()
+{
+    return CtDialogs::question_dialog(Glib::ustring{"<b>"} + _("Move out of the Password Protected Area?") + "</b>\n\n" +
+                                      _("This node and its subnodes will no longer be encrypted."), *this);
+}
+
+bool CtMainWin::confirm_copy_out_of_area()
+{
+    return CtDialogs::question_dialog(Glib::ustring{"<b>"} + _("Copy out of the Password Protected Area?") + "</b>\n\n" +
+                                      _("The copy will not be encrypted."), *this);
+}
+
+bool CtMainWin::is_user_busy()
+{
+    return _is_user_busy(1, false/*hasOwnGrab*/);
+}
+
+bool CtMainWin::is_user_busy_for_agents()
+{
+#if GTKMM_MAJOR_VERSION < 4
+    GtkWidget* const pGrabWidget = gtk_grab_get_current();
+    if (pGrabWidget and 0 == g_strcmp0(CtDialogs::INFO_WITH_COPY, gtk_widget_get_name(pGrabWidget))) return _is_user_busy(2, true/*hasOwnGrab*/);
+#endif
+    return is_user_busy();
+}
+
+bool CtMainWin::_is_user_busy(const int numMainLoops, const bool hasOwnGrab)
+{
+    if (g_main_depth() > numMainLoops) return true; // a window is waiting for the user, or a search or an export is running
+#if GTKMM_MAJOR_VERSION < 4
+    if (not hasOwnGrab and gtk_grab_get_current()) return true;
+    if (GdkWindow* const pGdkWindow = gtk_widget_get_window(GTK_WIDGET(gobj()))) {
+        GdkModifierType state{static_cast<GdkModifierType>(0)};
+        if (GdkSeat* const pSeat = gdk_display_get_default_seat(gdk_window_get_display(pGdkWindow))) {
+            if (GdkDevice* const pPointer = gdk_seat_get_pointer(pSeat)) gdk_window_get_device_position(pGdkWindow, pPointer, nullptr, nullptr, &state);
+        }
+        if (state & (GDK_BUTTON1_MASK | GDK_BUTTON2_MASK | GDK_BUTTON3_MASK)) return true;
+    }
+#endif
+    return _pDrawingOverlay and _pDrawingOverlay->is_in_the_middle();
+}
+
+#if GTKMM_MAJOR_VERSION < 4
+// What the user does anywhere in the window, in its menus and in its dialogs
+/*static*/gboolean CtMainWin::_on_any_widget_event(GSignalInvocationHint*, guint numParams, const GValue* pParams, gpointer pData)
+{
+    if (numParams < 2) return TRUE;
+    const auto pEvent = static_cast<const GdkEvent*>(g_value_get_boxed(pParams + 1));
+    if (not pEvent) return TRUE;
+    switch (pEvent->type) {
+        case GDK_KEY_PRESS: case GDK_BUTTON_PRESS: case GDK_BUTTON_RELEASE: case GDK_SCROLL:
+        case GDK_TOUCH_BEGIN: case GDK_TOUCH_END: case GDK_DROP_START:
+            break;
+        default:
+            return TRUE;
+    }
+    const auto pCtMainWin = static_cast<CtMainWin*>(pData);
+    GtkWidget* const pTop = gtk_widget_get_toplevel(GTK_WIDGET(g_value_get_object(pParams)));
+    if (pTop != GTK_WIDGET(pCtMainWin->gobj()) and dynamic_cast<CtMainWin*>(Glib::ObjectBase::_get_current_wrapper(G_OBJECT(pTop)))) {
+        return TRUE; // another document
+    }
+    pCtMainWin->_uCtProtectedAreas->note_activity();
+    return TRUE; // stay connected
+}
+#endif
+
 void CtMainWin::_on_treeview_cursor_changed()
 {
+    if (_pCtCommandBridge->keepsShownPage()) return;
     _uCtProtectedAreas->note_activity();
     CtTreeIter treeIter = curr_tree_iter();
     if (not treeIter) {
@@ -73,6 +140,8 @@ void CtMainWin::_on_treeview_cursor_changed()
         }
         const gint64 prevNodeIdDataHolder = _prevTreeIter.get_node_id_data_holder();
         _uCtTimelinePanel->on_node_leaving();
+        // while its page is shown: the cell loses the keyboard only later
+        if (not _pCtCommandBridge->isInUndoRedo()) _pCtCommandBridge->endWidgetEdit();
         Glib::RefPtr<Gtk::TextBuffer> pTextBuffer = _prevTreeIter.get_node_text_buffer();
         if (pTextBuffer->get_modified()) {
             _fileSaveNeeded = true;
@@ -94,7 +163,8 @@ void CtMainWin::_on_treeview_cursor_changed()
     // Landing on a locked protected area asks for its password. On cancel or on a
     // wrong password the selection bounces back, the same way a node whose
     // content cannot be loaded does just below.
-    if (user_active() and not prompt_unlock_if_locked(treeIter)) {
+    // Not in the middle of an undo or redo.
+    if (user_active() and not _pCtCommandBridge->isUndoingOrRedoing() and not prompt_unlock_if_locked(treeIter)) {
         if (_prevTreeIter and _prevTreeIter.get_node_id() != treeIter.get_node_id()) {
             _uCtTreeview->set_cursor_safe(_prevTreeIter);
             return;
@@ -194,8 +264,45 @@ void CtMainWin::_on_treeview_cursor_changed()
 
 // GTK3 event handlers (not used in GTK4)
 #if GTKMM_MAJOR_VERSION < 4
+// The box of a to-do item is text, and its change is a step of its own
+void CtMainWin::rotate_todo_status(const Glib::RefPtr<Gtk::TextBuffer>& buffer, const int offset)
+{
+    const bool is_page = buffer == curr_buffer(); // the cell of a table records its own text
+    const auto f_record_from_here = [this, is_page]() {
+        if (not is_page or not _pCtCommandBridge->isActive()) return;
+        _pCtCommandBridge->endTextEditSession();
+        _pCtCommandBridge->beginTextEditSession(curr_tree_iter().get_node_id());
+    };
+    f_record_from_here();
+    CtList{_pCtConfig, buffer}.todo_list_rotate_status(buffer->get_iter_at_offset(offset));
+    f_record_from_here();
+}
+
+bool CtMainWin::_on_treeview_button_press_event(GdkEventButton* event)
+{
+    // The node was selected before the click
+    Gtk::TreePath path_at_click;
+    const CtTreeIter currIter = curr_tree_iter();
+    _isPressOnCurrNode = currIter and event->button == 1 and event->type == GDK_BUTTON_PRESS and
+        _uCtTreeview->get_path_at_pos(static_cast<int>(event->x), static_cast<int>(event->y), path_at_click) and
+        path_at_click == get_tree_store().get_path(currIter);
+    return false;
+}
+
 bool CtMainWin::_on_treeview_button_release_event(GdkEventButton* event)
 {
+    if (event->button == 1 and _isPressOnCurrNode) {
+        _isPressOnCurrNode = false;
+        // A click on another node asks for the password when it is selected
+        CtTreeIter currIter = curr_tree_iter();
+        if (currIter and _uCtProtectedAreas->is_locked(currIter.get_node_id())) {
+            Glib::signal_idle().connect_once([this, nodeId = currIter.get_node_id()]() {
+                CtTreeIter treeIter = curr_tree_iter();
+                if (treeIter and treeIter.get_node_id() == nodeId) (void)prompt_unlock_if_locked(treeIter);
+            });
+        }
+        return false;
+    }
     if (event->button == 3) {
         _uCtMenu->get_popup_menu(CtMenu::POPUP_MENU_TYPE::Node)->popup_at_pointer((GdkEvent*)event);
         return true;
@@ -640,6 +747,9 @@ bool CtMainWin::_on_textview_event(GdkEvent* event)
     if (event->type != GDK_KEY_PRESS)
         return false;
 
+    // what is typed is recorded, also after something else has ended the recording
+    if (not event->key.is_modifier and _ctTextview.mm().has_focus()) _pCtCommandBridge->recordPage();
+
     auto curr_buffer = _ctTextview.get_buffer();
     if (event->key.state & Gdk::SHIFT_MASK) {
         if (event->key.keyval == GDK_KEY_ISO_Left_Tab) {
@@ -748,23 +858,7 @@ bool CtMainWin::_on_textview_event(GdkEvent* event)
                 CtListInfo list_info = CtList{_pCtConfig, curr_buffer}.get_paragraph_list_info(iter_insert);
                 if (list_info and list_info.type == CtListType::Todo) {
                     if (_uCtActions->_is_curr_node_not_read_only_or_error()) {
-                        // End current text edit session and create format command
-                        auto pBridge = get_command_bridge();
-                        if (pBridge && pBridge->isActive()) {
-                            spdlog::debug("Format change (todo check/uncheck): ending text edit session and capturing format change");
-                            pBridge->endTextEditSession();
-                            pBridge->beginFormatChange(curr_tree_iter().get_node_id(), "todo_toggle");
-                        }
-
-                        auto iter_start_list = curr_buffer->get_iter_at_offset(list_info.startoffs + 3*list_info.level);
-                        CtList{_pCtConfig, curr_buffer}.todo_list_rotate_status(iter_start_list);
-
-                        // Complete format change and begin new text session
-                        if (pBridge && pBridge->isActive()) {
-                            pBridge->endFormatChange();
-                            pBridge->beginTextEditSession(curr_tree_iter().get_node_id());
-                        }
-
+                        rotate_todo_status(curr_buffer, list_info.startoffs + 3*list_info.level);
                         return true;
                     }
                 }

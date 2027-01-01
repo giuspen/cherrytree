@@ -26,6 +26,8 @@
 #include "ct_misc_utils.h"
 #include "ct_main_win.h"
 #include "ct_export2html.h"
+#include <glib/gstdio.h>
+#include <unistd.h>
 #include "ct_logging.h"
 #include <libxml2/libxml/SAX.h>
 #include <algorithm>
@@ -175,6 +177,16 @@ std::vector<std::pair<size_t, size_t>> CtImports::get_web_links_offsets_from_pla
     return web_links;
 }
 
+static std::string read_file(const std::string& filepath)
+{
+    try {
+        return Glib::file_get_contents(filepath);
+    }
+    catch (const Glib::Error& error) { // not a std::exception in GTK3
+        throw CtImportException{error.what()};
+    }
+}
+
 // Without links
 static std::string real_dir_path(const fs::path& dir)
 {
@@ -196,6 +208,12 @@ static std::unique_ptr<CtImportedNode> traverse_dir_in(const fs::path& dir, CtIm
     if (not real_path.empty() and parent_dirs.end() != std::find(parent_dirs.begin(), parent_dirs.end(), real_path)) return nullptr;
     parent_dirs.push_back(real_path);
 
+    if (0 != g_access(dir.c_str(), R_OK | X_OK)) {
+        importer->left_out_files.push_back(dir.string());
+        parent_dirs.pop_back();
+        return nullptr;
+    }
+
     auto dir_node = std::make_unique<CtImportedNode>(dir, dir.filename().string());
     for (const auto& dir_item: fs::get_dir_entries(dir))
     {
@@ -204,8 +222,15 @@ static std::unique_ptr<CtImportedNode> traverse_dir_in(const fs::path& dir, CtIm
             if (auto node = traverse_dir_in(dir_item, importer, parent_dirs))
                 dir_node->children.emplace_back(std::move(node));
         }
-        else if (auto node = importer->import_file(dir_item))
-            dir_node->children.emplace_back(std::move(node));
+        else {
+            try {
+                if (auto node = importer->import_file(dir_item)) dir_node->children.emplace_back(std::move(node));
+            }
+            catch (const std::exception& error) {
+                spdlog::error("{}: {}", __FUNCTION__, error.what());
+                importer->left_out_files.push_back(dir_item.string());
+            }
+        }
     }
 
     parent_dirs.pop_back();
@@ -274,6 +299,15 @@ std::unique_ptr<CtImportedNode> CtImports::traverse_dir(const fs::path& dir, CtI
     return traverse_dir_in(dir, importer, parent_dirs);
 }
 
+void CtImporterInterface::_add_left_out_pictures(const fs::path& file, const std::vector<std::string>& pictures)
+{
+    constexpr size_t MAX_LENGTH{80}; // one can be the data of a picture
+    for (const std::string& picture : pictures) {
+        const Glib::ustring name{picture};
+        left_out_pictures.push_back(file.filename().string() + ": " + (name.size() > MAX_LENGTH ? name.substr(0, MAX_LENGTH) + "…" : name));
+    }
+}
+
 CtHtmlImport::CtHtmlImport(CtConfig* config) : _config{config}
 {
 }
@@ -283,12 +317,13 @@ std::unique_ptr<CtImportedNode> CtHtmlImport::import_file(const fs::path& file)
     if (file.extension() != ".html" && file.extension() != ".htm") {
         return nullptr;
     }
-    std::string htmlStr = Glib::file_get_contents(file.string());
+    const Glib::ustring htmlStr = CtStrUtil::markup_to_text(read_file(file.string()));
     auto node = std::make_unique<CtImportedNode>(file, file.stem());
     CtHtml2Xml html2xml{_config};
     html2xml.set_local_dir(file.parent_path().string());
     html2xml.set_outter_xml_doc(node->xml_content.get());
     html2xml.feed(htmlStr);
+    _add_left_out_pictures(file, html2xml.missing_images());
     return node;
 }
 
@@ -463,7 +498,7 @@ std::unique_ptr<CtImportedNode> CtZimImport::import_file(const fs::path& file)
 
     std::unique_ptr<CtImportedNode> node = std::make_unique<CtImportedNode>(file, file.stem());
 
-    const std::string file_contents = Glib::file_get_contents(file.string());
+    const std::string file_contents = read_file(file.string());
 
     _zim_parser->wipe_doc();
     _zim_parser->feed(file_contents);
@@ -480,6 +515,8 @@ CtMDImport::~CtMDImport() = default;
 
 std::unique_ptr<CtImportedNode> CtPlainTextImport::import_file(const fs::path& file)
 {
+    // The kind of a file that cannot be read is not known either
+    if (0 != g_access(file.c_str(), R_OK)) throw CtImportException{"Failed to open file '" + file.string() + "'"};
     if (not CtMiscUtil::mime_type_contains(file.string(), "text/")) {
         return nullptr;
     }
@@ -507,9 +544,12 @@ std::unique_ptr<CtImportedNode> CtMDImport::import_file(const fs::path& file)
     if (file.extension() != ".md")
         return nullptr;
 
-    const std::string file_contents = Glib::file_get_contents(file.string());
+    const Glib::ustring file_contents = CtStrUtil::markup_to_text(read_file(file.string()));
     _parser->wipe_doc();
+    _parser->set_local_dir(file.parent_path().string());
     _parser->feed(file_contents);
+    _add_left_out_pictures(file, _parser->doc().missing_images());
+    if (not _parser->last_error().empty()) left_out_files.push_back(file.string()); // a part of it is missing
 
     std::unique_ptr<CtImportedNode> node = std::make_unique<CtImportedNode>(file, file.stem());
     node->xml_content = _parser->doc().document();
@@ -525,10 +565,11 @@ std::unique_ptr<CtImportedNode> CtKeepnoteImport::import_file(const fs::path& fi
     if (file.filename().string() != "page.html")
         return nullptr;
 
-    std::string keepnoteStr = Glib::file_get_contents(file.string());
+    const Glib::ustring keepnoteStr = CtStrUtil::markup_to_text(read_file(file.string()));
     CtHtml2Xml parser{_config};
     parser.set_local_dir(file.parent_path().string());
     parser.feed(keepnoteStr);
+    _add_left_out_pictures(file, parser.missing_images());
     auto node = std::make_unique<CtImportedNode>(file, file.parent_path().stem());
     node->xml_content->create_root_node_by_import(parser.doc().get_root_node());
     //spdlog::debug(keepnoteStr);
@@ -594,7 +635,7 @@ std::unique_ptr<CtImportedNode> mempad_tree_to_node(const std::vector<CtMempadPa
 
 std::unique_ptr<CtImportedNode> CtMempadImporter::import_file(const fs::path& file)
 {
-    const std::string file_contents = Glib::file_get_contents(file.string());
+    const std::string file_contents = read_file(file.string());
     CtMempadParser parser;
     parser.feed(file_contents);
     std::vector<CtMempadParser::page> pages = parser.parsed_pages();
@@ -604,7 +645,7 @@ std::unique_ptr<CtImportedNode> CtMempadImporter::import_file(const fs::path& fi
 
 std::unique_ptr<CtImportedNode> CtIndentedListImporter::import_file(const fs::path& file)
 {
-    const std::string file_contents = Glib::file_get_contents(file.string());
+    const std::string file_contents = read_file(file.string());
     CtIndentedListParser parser;
     parser.feed(file_contents);
     std::vector<CtMempadParser::page> pages = parser.parsed_pages();
@@ -614,7 +655,7 @@ std::unique_ptr<CtImportedNode> CtIndentedListImporter::import_file(const fs::pa
 
 std::unique_ptr<CtImportedNode> CtTreepadImporter::import_file(const fs::path& file)
 {
-    const std::string file_contents = Glib::file_get_contents(file.string());
+    const std::string file_contents = read_file(file.string());
     CtTreepadParser parser;
     parser.feed(file_contents);
     std::vector<CtMempadParser::page> pages = parser.parsed_pages();
@@ -674,7 +715,7 @@ std::unique_ptr<CtImportedNode> generate_ct_node_hierarchy(std::string&& root_na
 
 std::unique_ptr<CtImportedNode> CtLeoImporter::import_file(const fs::path& path)
 {
-    const std::string file_contents = Glib::file_get_contents(path.string());
+    const std::string file_contents = read_file(path.string());
     CtLeoParser parser;
     parser.feed(file_contents);
     return generate_leo_root_node(parser.nodes(), path);
@@ -687,7 +728,7 @@ std::unique_ptr<CtImportedNode> CtRedNotebookImporter::import_file(const fs::pat
 
 std::unique_ptr<CtImportedNode> CtRedNotebookImporter::_parse_input(const fs::path& path)
 {
-    const std::string file_contents = Glib::file_get_contents(path.string());
+    const std::string file_contents = read_file(path.string());
     CtRedNotebookParser parser{_ct_config};
     parser.feed(file_contents);
     return generate_ct_node_hierarchy("RedNotebook Root", parser.nodes(), path);
@@ -695,7 +736,7 @@ std::unique_ptr<CtImportedNode> CtRedNotebookImporter::_parse_input(const fs::pa
 
 std::unique_ptr<CtImportedNode> CtNoteCaseHTMLImporter::import_file(const fs::path& path)
 {
-    const std::string file_contents = Glib::file_get_contents(path.string());
+    const std::string file_contents = read_file(path.string());
     CtNoteCaseHTMLParser parser{_ct_config};
     parser.feed(file_contents);
     return generate_ct_node_hierarchy("NoteCase Root", parser.nodes(), path);

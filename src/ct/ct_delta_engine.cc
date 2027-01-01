@@ -20,6 +20,7 @@
  */
 
 #include "ct_delta_engine.h"
+#include "ct_const.h"
 #include "ct_logging.h"
 #include <glibmm.h>
 #include <algorithm>
@@ -374,33 +375,6 @@ std::vector<std::string> splitLines(const std::string& s)
     return lines;
 }
 
-std::string serializePoints(const std::vector<CtDrawingPoint>& pts)
-{
-    std::string result;
-    for (const auto& p : pts) {
-        if (!result.empty()) result += ';';
-        result += std::to_string(p.x) + ',' + std::to_string(p.y);
-    }
-    return result;
-}
-
-std::vector<CtDrawingPoint> deserializePoints(const std::string& data)
-{
-    std::vector<CtDrawingPoint> pts;
-    size_t pos = 0;
-    while (pos < data.size()) {
-        size_t commaPos = data.find(',', pos);
-        if (commaPos == std::string::npos) break;
-        size_t semiPos = data.find(';', commaPos);
-        if (semiPos == std::string::npos) semiPos = data.size();
-        double px = std::stod(data.substr(pos, commaPos - pos));
-        double py = std::stod(data.substr(commaPos + 1, semiPos - commaPos - 1));
-        pts.push_back({px, py});
-        pos = semiPos + 1;
-    }
-    return pts;
-}
-
 bool reverseDSt(std::vector<CtDrawingCanvas>& canvases, const std::vector<std::string>& parts)
 {
     if (parts.size() < 3) return false;
@@ -452,7 +426,7 @@ bool reverseRSt(std::vector<CtDrawingCanvas>& canvases, const std::vector<std::s
     if (parts.size() < 5) return false;
     size_t ci = std::stoul(parts[1]);
     size_t si = std::stoul(parts[2]);
-    double oldRot = std::stod(parts[3]);
+    double oldRot = ct_double_from_str(parts[3]);
     if (ci >= canvases.size() || si >= canvases[ci].strokes.size()) return false;
     canvases[ci].strokes[si].rotation = oldRot;
     return true;
@@ -463,7 +437,7 @@ bool forwardRSt(std::vector<CtDrawingCanvas>& canvases, const std::vector<std::s
     if (parts.size() < 5) return false;
     size_t ci = std::stoul(parts[1]);
     size_t si = std::stoul(parts[2]);
-    double newRot = std::stod(parts[4]);
+    double newRot = ct_double_from_str(parts[4]);
     if (ci >= canvases.size() || si >= canvases[ci].strokes.size()) return false;
     canvases[ci].strokes[si].rotation = newRot;
     return true;
@@ -476,7 +450,7 @@ bool reverseMSt(std::vector<CtDrawingCanvas>& canvases, const std::vector<std::s
     size_t si = std::stoul(parts[2]);
     if (ci >= canvases.size() || si >= canvases[ci].strokes.size()) return false;
     std::string oldPtsData = Glib::Base64::decode(parts[3]);
-    canvases[ci].strokes[si].points = deserializePoints(oldPtsData);
+    canvases[ci].strokes[si].points = CtDeltaEngine::deserializePoints(oldPtsData);
     return true;
 }
 
@@ -487,7 +461,7 @@ bool forwardMSt(std::vector<CtDrawingCanvas>& canvases, const std::vector<std::s
     size_t si = std::stoul(parts[2]);
     if (ci >= canvases.size() || si >= canvases[ci].strokes.size()) return false;
     std::string newPtsData = Glib::Base64::decode(parts[4]);
-    canvases[ci].strokes[si].points = deserializePoints(newPtsData);
+    canvases[ci].strokes[si].points = CtDeltaEngine::deserializePoints(newPtsData);
     return true;
 }
 
@@ -562,8 +536,8 @@ bool reverseMCv(std::vector<CtDrawingCanvas>& canvases, const std::vector<std::s
     if (parts.size() < 6) return false;
     size_t ci = std::stoul(parts[1]);
     if (ci >= canvases.size()) return false;
-    canvases[ci].x = std::stod(parts[2]);
-    canvases[ci].y = std::stod(parts[3]);
+    canvases[ci].x = ct_double_from_str(parts[2]);
+    canvases[ci].y = ct_double_from_str(parts[3]);
     return true;
 }
 
@@ -572,8 +546,8 @@ bool forwardMCv(std::vector<CtDrawingCanvas>& canvases, const std::vector<std::s
     if (parts.size() < 6) return false;
     size_t ci = std::stoul(parts[1]);
     if (ci >= canvases.size()) return false;
-    canvases[ci].x = std::stod(parts[4]);
-    canvases[ci].y = std::stod(parts[5]);
+    canvases[ci].x = ct_double_from_str(parts[4]);
+    canvases[ci].y = ct_double_from_str(parts[5]);
     return true;
 }
 
@@ -582,10 +556,10 @@ bool reverseRCv(std::vector<CtDrawingCanvas>& canvases, const std::vector<std::s
     if (parts.size() < 10) return false;
     size_t ci = std::stoul(parts[1]);
     if (ci >= canvases.size()) return false;
-    canvases[ci].x = std::stod(parts[2]);
-    canvases[ci].y = std::stod(parts[3]);
-    canvases[ci].width = std::stod(parts[4]);
-    canvases[ci].height = std::stod(parts[5]);
+    canvases[ci].x = ct_double_from_str(parts[2]);
+    canvases[ci].y = ct_double_from_str(parts[3]);
+    canvases[ci].width = ct_double_from_str(parts[4]);
+    canvases[ci].height = ct_double_from_str(parts[5]);
     return true;
 }
 
@@ -594,10 +568,10 @@ bool forwardRCv(std::vector<CtDrawingCanvas>& canvases, const std::vector<std::s
     if (parts.size() < 10) return false;
     size_t ci = std::stoul(parts[1]);
     if (ci >= canvases.size()) return false;
-    canvases[ci].x = std::stod(parts[6]);
-    canvases[ci].y = std::stod(parts[7]);
-    canvases[ci].width = std::stod(parts[8]);
-    canvases[ci].height = std::stod(parts[9]);
+    canvases[ci].x = ct_double_from_str(parts[6]);
+    canvases[ci].y = ct_double_from_str(parts[7]);
+    canvases[ci].width = ct_double_from_str(parts[8]);
+    canvases[ci].height = ct_double_from_str(parts[9]);
     return true;
 }
 
@@ -608,8 +582,8 @@ bool reversePCv(std::vector<CtDrawingCanvas>& canvases, const std::vector<std::s
     if (ci >= canvases.size()) return false;
     canvases[ci].name = Glib::Base64::decode(parts[2]);
     canvases[ci].bgColor = parts[4];
-    canvases[ci].bgOpacity = std::stod(parts[6]);
-    canvases[ci].cornerRadius = std::stod(parts[8]);
+    canvases[ci].bgOpacity = ct_double_from_str(parts[6]);
+    canvases[ci].cornerRadius = ct_double_from_str(parts[8]);
     canvases[ci].showBorderWhenInactive = (parts[10] == "1");
     return true;
 }
@@ -621,8 +595,8 @@ bool forwardPCv(std::vector<CtDrawingCanvas>& canvases, const std::vector<std::s
     if (ci >= canvases.size()) return false;
     canvases[ci].name = Glib::Base64::decode(parts[3]);
     canvases[ci].bgColor = parts[5];
-    canvases[ci].bgOpacity = std::stod(parts[7]);
-    canvases[ci].cornerRadius = std::stod(parts[9]);
+    canvases[ci].bgOpacity = ct_double_from_str(parts[7]);
+    canvases[ci].cornerRadius = ct_double_from_str(parts[9]);
     canvases[ci].showBorderWhenInactive = (parts[11] == "1");
     return true;
 }
@@ -773,20 +747,44 @@ bool CtDeltaEngine::applyForwardDrawing(std::vector<CtDrawingCanvas>& canvases, 
 
 std::string CtDeltaEngine::serializePoints(const std::vector<CtDrawingPoint>& pts)
 {
-    return ::serializePoints(pts);
+    std::string result;
+    for (const auto& p : pts) {
+        if (!result.empty()) result += ';';
+        result += ct_double_to_str(p.x) + ',' + ct_double_to_str(p.y);
+    }
+    return result;
+}
+
+std::vector<CtDrawingPoint> CtDeltaEngine::deserializePoints(const std::string& data)
+{
+    std::vector<CtDrawingPoint> pts;
+    size_t pos = 0;
+    while (pos < data.size()) {
+        size_t commaPos = data.find(',', pos);
+        if (commaPos == std::string::npos) break;
+        size_t semiPos = data.find(';', commaPos);
+        if (semiPos == std::string::npos) semiPos = data.size();
+        // older versions could write the decimals with a comma too: "1,500000,2,500000"
+        if (std::count(data.begin() + pos, data.begin() + semiPos, ',') == 3) commaPos = data.find(',', commaPos + 1);
+        double px = ct_double_from_str(data.substr(pos, commaPos - pos));
+        double py = ct_double_from_str(data.substr(commaPos + 1, semiPos - commaPos - 1));
+        pts.push_back({px, py});
+        pos = semiPos + 1;
+    }
+    return pts;
 }
 
 std::string CtDeltaEngine::serializeStroke(const CtDrawingStroke& s)
 {
     std::string pts = serializePoints(s.points);
-    return s.color + "\t" + std::to_string(s.lineWidth) + "\t" + std::to_string(s.opacity) + "\t"
+    return s.color + "\t" + ct_double_to_str(s.lineWidth) + "\t" + ct_double_to_str(s.opacity) + "\t"
          + std::to_string(static_cast<int>(s.type)) + "\t" + std::to_string(static_cast<int>(s.lineStyle)) + "\t"
-         + (s.filled ? "1" : "0") + "\t" + std::to_string(s.rotation) + "\t"
+         + (s.filled ? "1" : "0") + "\t" + ct_double_to_str(s.rotation) + "\t"
          + std::to_string(static_cast<int>(s.arrowHead)) + "\t" + std::to_string(static_cast<int>(s.arrowStyle)) + "\t"
-         + s.fontFamily + "\t" + std::to_string(s.fontSize) + "\t"
+         + s.fontFamily + "\t" + ct_double_to_str(s.fontSize) + "\t"
          + Glib::Base64::encode(s.textContent) + "\t" + pts + "\t"
-         + s.fillColor + "\t" + std::to_string(s.fontTransform.a) + "\t" + std::to_string(s.fontTransform.b) + "\t"
-         + std::to_string(s.fontTransform.c) + "\t" + std::to_string(s.fontTransform.d);
+         + s.fillColor + "\t" + ct_double_to_str(s.fontTransform.a) + "\t" + ct_double_to_str(s.fontTransform.b) + "\t"
+         + ct_double_to_str(s.fontTransform.c) + "\t" + ct_double_to_str(s.fontTransform.d);
 }
 
 CtDrawingStroke CtDeltaEngine::deserializeStroke(const std::string& data)
@@ -805,35 +803,35 @@ CtDrawingStroke CtDeltaEngine::deserializeStroke(const std::string& data)
     }
     if (fields.size() < 13) return s;
     s.color = fields[0];
-    s.lineWidth = std::stod(fields[1]);
-    s.opacity = std::stod(fields[2]);
+    s.lineWidth = ct_double_from_str(fields[1]);
+    s.opacity = ct_double_from_str(fields[2]);
     s.type = static_cast<CtDrawingElementType>(std::stoi(fields[3]));
     s.lineStyle = static_cast<CtDrawingLineStyle>(std::stoi(fields[4]));
     s.filled = (fields[5] == "1");
-    s.rotation = std::stod(fields[6]);
+    s.rotation = ct_double_from_str(fields[6]);
     s.arrowHead = static_cast<CtDrawingArrowHead>(std::stoi(fields[7]));
     s.arrowStyle = static_cast<CtDrawingArrowStyle>(std::stoi(fields[8]));
     s.fontFamily = fields[9];
-    s.fontSize = std::stod(fields[10]);
+    s.fontSize = ct_double_from_str(fields[10]);
     s.textContent = Glib::Base64::decode(fields[11]);
-    s.points = deserializePoints(fields[12]);
+    s.points = CtDeltaEngine::deserializePoints(fields[12]);
     // fill colour and font transform, absent from entries written before they existed
     if (fields.size() >= 18) {
         s.fillColor = fields[13];
-        s.fontTransform.a = std::stod(fields[14]);
-        s.fontTransform.b = std::stod(fields[15]);
-        s.fontTransform.c = std::stod(fields[16]);
-        s.fontTransform.d = std::stod(fields[17]);
+        s.fontTransform.a = ct_double_from_str(fields[14]);
+        s.fontTransform.b = ct_double_from_str(fields[15]);
+        s.fontTransform.c = ct_double_from_str(fields[16]);
+        s.fontTransform.d = ct_double_from_str(fields[17]);
     }
     return s;
 }
 
 std::string CtDeltaEngine::serializeCanvas(const CtDrawingCanvas& c)
 {
-    std::string result = std::to_string(c.x) + "\t" + std::to_string(c.y) + "\t"
-        + std::to_string(c.width) + "\t" + std::to_string(c.height) + "\t"
-        + std::to_string(c.cornerRadius) + "\t" + Glib::Base64::encode(c.name) + "\t"
-        + c.bgColor + "\t" + std::to_string(c.bgOpacity) + "\t"
+    std::string result = ct_double_to_str(c.x) + "\t" + ct_double_to_str(c.y) + "\t"
+        + ct_double_to_str(c.width) + "\t" + ct_double_to_str(c.height) + "\t"
+        + ct_double_to_str(c.cornerRadius) + "\t" + Glib::Base64::encode(c.name) + "\t"
+        + c.bgColor + "\t" + ct_double_to_str(c.bgOpacity) + "\t"
         + (c.showBorderWhenInactive ? "1" : "0") + "\t"
         + std::to_string(c.tsCreation) + "\t" + std::to_string(c.tsLastSave) + "\t"
         + std::to_string(c.strokes.size());
@@ -862,14 +860,14 @@ CtDrawingCanvas CtDeltaEngine::deserializeCanvas(const std::string& data)
         start = pos + 1;
     }
     if (fields.size() < 12) return c;
-    c.x = std::stod(fields[0]);
-    c.y = std::stod(fields[1]);
-    c.width = std::stod(fields[2]);
-    c.height = std::stod(fields[3]);
-    c.cornerRadius = std::stod(fields[4]);
+    c.x = ct_double_from_str(fields[0]);
+    c.y = ct_double_from_str(fields[1]);
+    c.width = ct_double_from_str(fields[2]);
+    c.height = ct_double_from_str(fields[3]);
+    c.cornerRadius = ct_double_from_str(fields[4]);
     c.name = Glib::Base64::decode(fields[5]);
     c.bgColor = fields[6];
-    c.bgOpacity = std::stod(fields[7]);
+    c.bgOpacity = ct_double_from_str(fields[7]);
     c.showBorderWhenInactive = (fields[8] == "1");
     c.tsCreation = std::stoll(fields[9]);
     c.tsLastSave = std::stoll(fields[10]);

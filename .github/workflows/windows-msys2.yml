@@ -119,7 +119,7 @@ jobs:
         shell: powershell
         run: |
           $exe = (Resolve-Path 'build\*_win64_portable\ucrt64\bin\cherrytree-docmodel.exe').Path
-          $document = (Get-ChildItem 'tests\data_*\test_*.ctb' | Select-Object -First 1).FullName
+          $document = (Get-ChildItem 'tests\data_*\test_rich_table.ctdx' | Select-Object -First 1).FullName
           # settings left by the checks before
           Remove-Item "$env:LOCALAPPDATA\cherrytree-docmodel\config.cfg" -ErrorAction SilentlyContinue
           $env:PATH = 'C:\Windows\System32;C:\Windows;' + (Split-Path (Get-Command python).Source)

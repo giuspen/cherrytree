@@ -23,6 +23,7 @@
  */
 
 #include "ct_actions.h"
+#include <set>
 #include "ct_export2pdf.h"
 #include "ct_export2html.h"
 #include "ct_export2txt.h"
@@ -95,6 +96,7 @@ void CtActions::export_to_ct()
     if (not _protected_areas_allow_doc_type(storageSelArgs.ctDocType)) {
         return;
     }
+    if (not _protected_areas_ask_before_export(export_type, true/*is_ct_file*/)) return;
     // A SQLite document gets the area with its encryption, also when it is locked, but not the page of its root alone
     if (CtDocType::SQLite == storageSelArgs.ctDocType and
         (CtExporting::CURRENT_NODE == export_type or CtExporting::SELECTED_TEXT == export_type) and
@@ -212,6 +214,7 @@ void CtActions::_export_print(bool save_to_pdf, const fs::path& auto_path, bool 
                                                                       &_export_options.new_node_page, nullptr, nullptr);
     }
     if (export_type == CtExporting::NONESAVE) return;
+    if (not _protected_areas_ask_before_export(export_type)) return;
     try {
         fs::path pdf_filepath;
         if (export_type == CtExporting::CURRENT_NODE) {
@@ -290,6 +293,36 @@ bool CtActions::_protected_areas_warn_before_export(const std::optional<gint64> 
     return CtDialogs::question_dialog(message, *_pCtMainWin);
 }
 
+// What is exported of an area that is unlocked is not encrypted any more
+bool CtActions::_protected_areas_ask_before_export(const CtExporting export_type, const bool is_ct_file/*= false*/)
+{
+    if (_pCtMainWin->no_gui()) return true; // nobody can answer
+    const CtProtectedAreas& areas = _pCtMainWin->get_protected_areas();
+    const CtTreeIter current = _pCtMainWin->curr_tree_iter();
+    std::set<gint64> areaIds;
+    if (CtExporting::ALL_TREE == export_type) {
+        if (is_ct_file) return true; // the areas stay encrypted
+        for (const gint64 areaId : areas.area_ids()) areaIds.insert(areaId);
+    }
+    else if (current) {
+        const bool with_subnodes = CtExporting::CURRENT_NODE_AND_SUBNODES == export_type;
+        const gint64 enclosingId = areas.enclosing_area_id(current);
+        if (not is_ct_file or not with_subnodes or enclosingId != current.get_node_id()) areaIds.insert(enclosingId);
+        if (with_subnodes and not is_ct_file) {
+            for (const gint64 nodeId : current.get_children_node_ids()) areaIds.insert(nodeId);
+        }
+    }
+    Glib::ustring names;
+    for (const gint64 nodeId : areaIds) {
+        if (not areas.is_unlocked(nodeId)) continue; // also a node that is no area
+        const CtTreeIter iter = _pCtMainWin->get_tree_store().get_node_from_node_id(nodeId);
+        if (iter) names += "\n\t\u2022 " + str::xml_escape(iter.get_node_name());
+    }
+    if (names.empty()) return true;
+    return CtDialogs::question_dialog(Glib::ustring{_("These Password Protected Areas are Unlocked. Their content will be in the export:")} + "\n" + names + "\n\n" +
+                                      _("The exported files will not be encrypted.") + "\n\n" + _("Continue anyway?"), *_pCtMainWin);
+}
+
 void CtActions::_export_to_html(const fs::path& auto_path, bool auto_overwrite)
 {
     if (not _protected_areas_warn_before_export()) return;
@@ -304,6 +337,7 @@ void CtActions::_export_to_html(const fs::path& auto_path, bool auto_overwrite)
             nullptr, &_export_options.index_in_page, &_export_options.single_file);
     }
     if (export_type == CtExporting::NONESAVE) return;
+    if (not _protected_areas_ask_before_export(export_type)) return;
 
     CtExport2Html export2html{_pCtMainWin};
     fs::path ret_html_path;
@@ -375,6 +409,7 @@ void CtActions::_export_to_txt(const fs::path& auto_path, bool auto_overwrite)
         export_type = CtDialogs::selnode_selnodeandsub_alltree_dialog(*_pCtMainWin, true, &_export_options.include_node_name, nullptr, nullptr, &_export_options.single_file);
     }
     if (export_type == CtExporting::NONESAVE) return;
+    if (not _protected_areas_ask_before_export(export_type)) return;
 
     try {
         if (export_type == CtExporting::CURRENT_NODE) {

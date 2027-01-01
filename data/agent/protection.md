@@ -10,7 +10,8 @@ Notes contain text from outside: web clips, emails, imported documents. Such tex
 
 ## What CherryTree does
 
-- **Confirmation.** Deleting nodes, embedded objects, canvases, strokes or table rows/columns asks the user in CherryTree, showing exactly what would be lost. So does removing more than about 2000 characters of text in a session. The user can allow deletions for 10 minutes; while that lasts, deletions do not ask.
+- **Confirmation.** Deleting nodes, embedded objects, canvases, strokes or table rows/columns asks the user in CherryTree, showing exactly what would be lost. This includes objects in the cells of tables, a picture or a freehand stroke that is replaced with another one, and a table that gets fewer rows or columns when a whole page is written. So does removing more than about 2000 characters of text in a session, also from cells and formulas. The user can allow deletions for 10 minutes; while that lasts, deletions do not ask.
+- **One document.** You stay with one document, and a node cannot be changed before you read or listed it there (topic `overview`).
 - **Hidden nodes.** The user can hide nodes, or the children of a node, from AI agents. They are missing from `list_tree` and `search`, and every tool refuses them. A node with hidden nodes in its subtree cannot be deleted.
 - **Locked areas.** Password protected areas that are locked cannot be read or changed.
 - **Backup.** Before the first agent change of a session, CherryTree writes a copy of the saved document next to its backups, ending in `.agent-backup`.

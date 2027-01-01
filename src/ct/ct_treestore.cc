@@ -1307,6 +1307,12 @@ void CtTreeStore::text_view_apply_textbuffer(CtTreeIter& treeIter, CtTextView* p
             sigc::mem_fun(*this, &CtTreeStore::_on_textbuffer_modified_changed), pTextBuffer
         ))
     );
+    // Each change, and not only the first one: the page may have had others before it was shown
+    _curr_node_sigc_conn.push_back(
+        pTextBuffer->signal_changed().connect([this]() {
+            if (_pCtMainWin->user_active()) _pCtMainWin->update_window_save_needed(CtSaveNeededUpdType::nbuf);
+        })
+    );
     _curr_node_sigc_conn.push_back(
         pTextBuffer->signal_insert().connect(sigc::mem_fun(*this, &CtTreeStore::_on_textbuffer_insert), false)
     );
@@ -1695,6 +1701,9 @@ gint64 CtTreeStore::node_id_get(gint64 original_id/*=-1*/,
     // it's easer to find max than check every id is not used through all tree
     // the nodes of a locked area are not in the tree
     gint64 max_node_id = _pCtMainWin->get_protected_areas().max_node_id();
+    // nor a deleted area, or another node that undo and redo can bring back
+    for (const gint64 area_id : _pCtMainWin->get_protected_areas().area_ids()) max_node_id = std::max(max_node_id, area_id);
+    if (CtCommandBridge* const pBridge = _pCtMainWin->get_command_bridge()) max_node_id = std::max(max_node_id, pBridge->getCommandManager().maxNodeId());
     _rTreeStore->foreach_iter([&max_node_id, this](const Gtk::TreeModel::iterator& iter){
         if (iter->get_value(_columns.colNodeUniqueId) > max_node_id) {
             max_node_id = iter->get_value(_columns.colNodeUniqueId);

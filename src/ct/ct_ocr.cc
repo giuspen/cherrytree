@@ -296,7 +296,12 @@ void CtOcrManager::_worker_func()
         bool ok{has_all_characters(_modelDir + "/ppocr_keys_v6_tiny.txt")};
         if (ok) {
             StderrSilencer stderrSilencer;
-            ok = _pOcrEngine->Initialize(_runtimeConfigPath);
+            // an exception that leaves the thread ends the program
+            try { ok = _pOcrEngine->Initialize(_runtimeConfigPath); }
+            catch (const std::exception& e) {
+                spdlog::error("CtOcrManager: {}", e.what());
+                ok = false;
+            }
         }
         if (not ok) {
             spdlog::error("CtOcrManager: failed to initialize OCR engine from {}", _modelDir);
@@ -320,7 +325,13 @@ void CtOcrManager::_worker_func()
         if (pItem->priority) {
             spdlog::info("CtOcrManager: processing PRIORITY rescan for image at offset {} in node {}", pItem->charOffset, pItem->nodeId);
         }
-        OcrData ocrData = _run_ocr(pItem->pngBlob);
+        OcrData ocrData;
+        try { ocrData = _run_ocr(pItem->pngBlob); }
+        catch (const std::exception& e) {
+            // e.g. a line of text longer than 32767 pixels. It counts as an image without text, so that it is not tried again each time
+            spdlog::error("CtOcrManager: an image of the node {} cannot be read: {}", pItem->nodeId, e.what());
+            ocrData = OcrData{"", "0,0"};
+        }
 
         CtOcrResult result;
         result.nodeId = pItem->nodeId;

@@ -23,6 +23,7 @@
  */
 
 #include <sigc++/sigc++.h>
+#include <algorithm>
 #include <cmath>
 #include "ct_main_win.h"
 #include "ct_text_view.h"
@@ -35,6 +36,8 @@
 std::unordered_map<std::string, GspellChecker*> CtTextView::_static_spell_checkers;
 #endif
 
+/*static*/std::vector<CtTextView*> CtTextView::_views;
+
 CtTextView::CtTextView(CtMainWin* pCtMainWin)
  : _pCtMainWin{pCtMainWin}
  , _pCtConfig{_pCtMainWin->get_ct_config()}
@@ -46,6 +49,7 @@ CtTextView::CtTextView(CtMainWin* pCtMainWin)
     // Increment Glib's internal refcount to prevent the destruction of the
     // textview by a parent widget (if any); the textview is owned by us!
     g_object_ref(G_OBJECT(_pGtkSourceView));
+    _views.push_back(this);
 
     gtk_source_view_set_smart_home_end(_pGtkSourceView, GTK_SOURCE_SMART_HOME_END_AFTER);
     _pTextView->set_left_margin(_pCtConfig->textMarginLeft);
@@ -140,6 +144,7 @@ CtTextView::CtTextView(CtMainWin* pCtMainWin)
 
 CtTextView::~CtTextView()
 {
+    vec::remove(_views, this);
     // the widget of a cell with the focus loses it later, when it is taken out of the page
     for (sigc::connection& connection : _columnEditConnections) connection.disconnect();
 #ifdef HAVE_LIBSPELLING
@@ -492,22 +497,8 @@ void CtTextView::for_event_after_button_press(GdkEvent* event)
             }
             if (CtList{_pCtConfig, text_buffer}.is_list_todo_beginning(text_iter)) {
                 if (_pCtMainWin->get_ct_actions()->_is_curr_node_not_read_only_or_error()) {
-                    // End current text edit session and create format command
-                    auto pBridge = _pCtMainWin->get_command_bridge();
-                    if (pBridge && pBridge->isActive()) {
-                        spdlog::debug("Format change (todo check/uncheck): ending text edit session and capturing format change");
-                        pBridge->endTextEditSession();
-                        pBridge->beginFormatChange(_pCtMainWin->curr_tree_iter().get_node_id(), "todo_toggle");
-                    }
-
-                    CtList{_pCtConfig, text_buffer}.todo_list_rotate_status(text_iter);
+                    _pCtMainWin->rotate_todo_status(text_buffer, text_iter.get_offset());
                     _todoRotateTime = event->button.time; // to prevent triple click
-
-                    // Complete format change and begin new text session
-                    if (pBridge && pBridge->isActive()) {
-                        pBridge->endFormatChange();
-                        pBridge->beginTextEditSession(_pCtMainWin->curr_tree_iter().get_node_id());
-                    }
                 }
             }
         }
@@ -639,7 +630,7 @@ void CtTextView::for_event_after_key_press(GdkEvent* event, const Glib::ustring&
                     text_buffer->erase(iter_list_quit, iter_insert);
                     if (list_info.type == CtListType::Number and list_info.level == 0) {
                         auto iter_from = text_buffer->get_iter_at_offset(quit_offset);
-                        CtList{_pCtConfig, text_buffer}.renumber_following_numbered_items(iter_from, list_info.num_seq, list_info.level);
+                        CtList{_pCtConfig, text_buffer}.renumber_following_numbered_items(iter_from, list_info.num_seq, list_info.num_seq + 1, list_info.level);
                     }
                     return;
                 }
@@ -663,7 +654,7 @@ void CtTextView::for_event_after_key_press(GdkEvent* event, const Glib::ustring&
                 text_buffer->insert(iter_insert, pre_spaces + std::to_string(new_num) + CtConst::CHARS_LISTNUM[(size_t)index] + CtConst::CHAR_SPACE);
                 iter_start = text_buffer->get_iter_at_offset(insert_offset);
                 CtList{_pCtConfig, text_buffer}.char_iter_forward_to_newline(iter_start);
-                CtList{_pCtConfig, text_buffer}.renumber_following_numbered_items(iter_start, new_num + 1, curr_level);
+                CtList{_pCtConfig, text_buffer}.renumber_following_numbered_items(iter_start, new_num + 1, new_num, curr_level);
             }
         }
         else { // keyname == CtConst::STR_KEY_SPACE
@@ -1175,7 +1166,8 @@ bool CtTextView::_apply_tag_try_link(Gtk::TextIter iter_end, int offset_cursor)
         if (curr_state == 2) {
             int start_offset = iter_start.get_offset()+2;
             int end_offset = iter_end.get_offset()-2;
-            if (apply_tag_try_node_name(get_buffer()->get_iter_at_offset(start_offset), get_buffer()->get_iter_at_offset(end_offset)))
+            if (not _has_other_link(get_buffer()->get_iter_at_offset(start_offset), get_buffer()->get_iter_at_offset(end_offset)) and
+                apply_tag_try_node_name(get_buffer()->get_iter_at_offset(start_offset), get_buffer()->get_iter_at_offset(end_offset)))
             {
                 tag_applied = true;
                 get_buffer()->erase(get_buffer()->get_iter_at_offset(end_offset), get_buffer()->get_iter_at_offset(end_offset+2));
@@ -1203,6 +1195,7 @@ bool CtTextView::_apply_tag_try_link(Gtk::TextIter iter_end, int offset_cursor)
         }
         int num_chars = iter_end.get_offset() - iter_start.get_offset();
         if (_pCtConfig->urlAutoLink and num_chars > 4 and CtTextIterUtil::startswith_any(iter_start, CtConst::WEB_LINK_STARTERS)) {
+            if (_has_other_link(iter_start, iter_end)) return false;
             if ('\0' != dropped_end_char) {
                 auto f_moreOpenThanClose = [&](const gunichar openChar, const gunichar closeChar)->bool{
                     const Glib::ustring linkStr = get_buffer()->get_text(iter_start, iter_end);
@@ -1238,7 +1231,7 @@ bool CtTextView::_apply_tag_try_link(Gtk::TextIter iter_end, int offset_cursor)
             tag_applied = true;
         }
         else if (_pCtConfig->camelCaseAutoLink and num_chars > 2 and CtTextIterUtil::get_is_camel_case(iter_start, num_chars)) {
-            if (apply_tag_try_node_name(iter_start, iter_end)) {
+            if (not _has_other_link(iter_start, iter_end) and apply_tag_try_node_name(iter_start, iter_end)) {
                 tag_applied = true;
             }
         }
@@ -1250,6 +1243,25 @@ bool CtTextView::_apply_tag_try_link(Gtk::TextIter iter_end, int offset_cursor)
         _pCtMainWin->get_command_bridge()->commitRichCellFormatChange("Insert link");
     }
     return tag_applied;
+}
+
+// A link that goes to something else than its text says keeps its address
+bool CtTextView::_has_other_link(Gtk::TextIter iter, const Gtk::TextIter& iter_end) const
+{
+    while (iter < iter_end) {
+        const std::optional<Glib::ustring> link = CtTextIterUtil::iter_get_tag_startingwith(iter, CtConst::TAG_LINK);
+        const Gtk::TextIter iter_start = iter;
+        while (iter < iter_end and link == CtTextIterUtil::iter_get_tag_startingwith(iter, CtConst::TAG_LINK)) {
+            if (not iter.forward_char()) break;
+        }
+        if (link) {
+            const Glib::ustring text = iter_start.get_text(iter);
+            const Glib::ustring of_text = CtConst::LINK_TYPE_WEBS + CtConst::CHAR_SPACE + (str::startswith_url(text.c_str()) ? text : "http://" + text);
+            if (link->substr(5) != of_text) return true;
+        }
+        if (iter.is_end()) break;
+    }
+    return false;
 }
 
 // Returns the indentation of the former paragraph or empty string
@@ -1330,6 +1342,7 @@ void CtTextView::_on_drag_data_received(const Glib::RefPtr<Gdk::DragContext>& pC
                                         guint /*info*/,
                                         guint time)
 {
+    if (this == &_pCtMainWin->get_text_view()) _pCtMainWin->get_command_bridge()->recordPage();
     const Gdk::DragAction dragAction = pContext->get_selected_action();
     auto text_buffer = get_buffer();
 
@@ -1344,25 +1357,14 @@ void CtTextView::_on_drag_data_received(const Glib::RefPtr<Gdk::DragContext>& pC
 
     spdlog::debug("targets: {}", str::join(pContext->list_targets(), ", "));
 
-    if (_is_internal_drag && vec::exists(pContext->list_targets(), CtConst::TARGET_GTK_TEXT_BUFFER_CONTENTS)) {
-        const bool is_move = (dragAction == Gdk::ACTION_MOVE);
-        CtClipboard clipboard_logic_provider{_pCtMainWin};
-        Gtk::TextIter drag_start_iter = text_buffer->get_iter_at_offset(_drag_start_offset);
-        Gtk::TextIter drag_end_iter = text_buffer->get_iter_at_offset(_drag_end_offset);
-        Glib::ustring serialized_rich_text = clipboard_logic_provider.rich_text_get_from_text_buffer_selection(
-            _pCtMainWin->curr_tree_iter(), text_buffer, drag_start_iter, drag_end_iter);
-        int drop_offset = drop_iter.get_offset();
-        if (is_move) {
-            if (drop_offset > _drag_start_offset) {
-                drop_offset -= (_drag_end_offset - _drag_start_offset);
-            }
-            text_buffer->erase(drag_start_iter, drag_end_iter);
-        }
-        Gtk::TextIter insert_iter = text_buffer->get_iter_at_offset(drop_offset);
-        text_buffer->place_cursor(insert_iter);
-        clipboard_logic_provider.from_xml_string_to_buffer(text_buffer, serialized_rich_text, nullptr);
-        spdlog::debug("drop {} from {} to {}", is_move ? "move" : "copy", _drag_start_offset, drop_offset);
-        pContext->drag_finish(true, false, time);
+    GtkWidget* const pSourceWidget = gtk_drag_get_source_widget(pContext->gobj());
+    const auto itSource = std::find_if(_views.begin(), _views.end(), [pSourceWidget](CtTextView* pView) {
+        return pSourceWidget and static_cast<gpointer>(pSourceWidget) == static_cast<gpointer>(pView->gobj());
+    });
+    if (_views.end() != itSource and (*itSource)->_is_internal_drag and vec::exists(pContext->list_targets(), CtConst::TARGET_GTK_TEXT_BUFFER_CONTENTS)) {
+        const bool is_dropped = drop_text(**itSource, drop_iter.get_offset(), dragAction == Gdk::ACTION_MOVE);
+        // what has to go from its old place is gone already
+        pContext->drag_finish(is_dropped, false, time);
         g_signal_stop_emission_by_name(G_OBJECT(gobj()), "drag-data-received");
     }
     else if (vec::exists(pContext->list_targets(), CtConst::TARGET_URI_LIST)) {
@@ -1371,6 +1373,98 @@ void CtTextView::_on_drag_data_received(const Glib::RefPtr<Gdk::DragContext>& pC
         pContext->drag_finish(true, false, time);
         g_signal_stop_emission_by_name(G_OBJECT(gobj()), "drag-data-received");
     }
+}
+
+// The selected text of a page or of a cell goes to another place, with its objects, as one step for the undo.
+// Nothing goes from its old place before it is in the new one
+bool CtTextView::drop_text(CtTextView& source, const int offset, bool is_move)
+{
+    const int source_start = source._drag_start_offset, source_end = source._drag_end_offset;
+    const bool is_here = &source == this;
+    if (not _pTextView->get_editable() or source_start >= source_end or (is_here and offset >= source_start and offset <= source_end)) return false;
+    if (source._pCtMainWin != _pCtMainWin or not source.mm().get_editable()) is_move = false;
+
+    // the cell that a text belongs to, none for a page or a code box
+    const auto f_cell = [](CtTextView& view) -> CtRichCell* {
+        const CtTreeIter treeIter = view._pCtMainWin->curr_tree_iter();
+        if (not treeIter) return nullptr;
+        for (CtAnchoredWidget* pWidget : treeIter.get_anchored_widgets_fast()) {
+            auto pTable = dynamic_cast<CtTableRich*>(pWidget);
+            if (not pTable) continue;
+            for (size_t r = 0; r < pTable->get_num_rows(); ++r) {
+                for (size_t c = 0; c < pTable->get_num_columns(); ++c) {
+                    CtRichCell* const pCell = pTable->getRichCell(r, c);
+                    if (&pCell->get_text_view() == &view) return pCell;
+                }
+            }
+        }
+        return nullptr;
+    };
+    CtRichCell* const pSourceCell = f_cell(source);
+    CtRichCell* const pCell = f_cell(*this);
+    const bool is_source_rich = pSourceCell or &source == &source._pCtMainWin->get_text_view();
+    const bool is_rich = pCell or this == &_pCtMainWin->get_text_view();
+
+    const CtTreeIter source_iter = source._pCtMainWin->curr_tree_iter();
+    const auto source_buffer = source.get_buffer(), text_buffer = get_buffer();
+    std::list<CtAnchoredWidget*> sourceWidgets;
+    if (pSourceCell) sourceWidgets = pSourceCell->getEmbeddedWidgets();
+    const auto f_source_iter = [&](const int source_offset) { return source_buffer->get_iter_at_offset(source_offset); };
+    bool has_objects{false}, has_table{false}, has_codebox{false};
+    if (is_source_rich) {
+        for (CtAnchoredWidget* pWidget : pSourceCell ? sourceWidgets : source_iter.get_anchored_widgets(source_start, source_end - 1)) {
+            const int widget_offset = source_buffer->get_iter_at_child_anchor(pWidget->getTextChildAnchor()).get_offset();
+            if (widget_offset < source_start or widget_offset >= source_end) continue;
+            has_objects = true;
+            if (dynamic_cast<CtTableCommon*>(pWidget)) has_table = true;
+            if (CtAnchWidgType::CodeBox == pWidget->get_type()) has_codebox = true;
+        }
+    }
+    if (pCell and (has_table or has_codebox)) {
+        CtDialogs::info_dialog(has_table ? _("Inserting a Table inside a Rich Table Cell is not supported.") :
+                                           _("Inserting a CodeBox inside a Rich Table Cell is not supported."), *_pCtMainWin);
+        return false;
+    }
+    if (not is_rich and has_objects) is_move = false; // only the text arrives
+
+    CtClipboard clipboard{_pCtMainWin};
+    Glib::ustring rich_text;
+    if (is_source_rich and is_rich) {
+        rich_text = CtClipboard{source._pCtMainWin}.rich_text_get_from_text_buffer_selection(source_iter, source_buffer, f_source_iter(source_start), f_source_iter(source_end),
+                                                                                             'n', false, pSourceCell ? &sourceWidgets : nullptr);
+    }
+    const Glib::ustring plain_text = source_buffer->get_text(f_source_iter(source_start), f_source_iter(source_end));
+
+    CtCommandBridge* const pBridge = _pCtMainWin->get_command_bridge();
+    const gint64 node_id = _pCtMainWin->curr_tree_iter().get_node_id();
+    pBridge->recordPage();
+    // the page with its cells before and after. This ends the edit of a cell too
+    pBridge->beginPaste(node_id, true/*useSnapshotPath*/);
+    const auto mark_start = source_buffer->create_mark(f_source_iter(source_start), false/*left_gravity*/);
+    const auto mark_end = source_buffer->create_mark(f_source_iter(source_end), true/*left_gravity*/);
+    text_buffer->place_cursor(text_buffer->get_iter_at_offset(offset));
+    bool is_dropped{true};
+    if (rich_text.empty()) {
+        text_buffer->insert_at_cursor(plain_text);
+    }
+    else {
+        try {
+            std::list<CtAnchoredWidget*> new_widgets;
+            clipboard.from_xml_string_to_buffer(text_buffer, rich_text, nullptr, pCell ? &new_widgets : nullptr);
+            for (CtAnchoredWidget* pWidget : new_widgets) pCell->addEmbeddedWidget(pWidget);
+        }
+        catch (const std::exception& e) {
+            spdlog::error("{}: {}", __FUNCTION__, e.what());
+            is_dropped = false;
+        }
+    }
+    if (is_dropped and is_move) source_buffer->erase(mark_start->get_iter(), mark_end->get_iter());
+    source_buffer->delete_mark(mark_start);
+    source_buffer->delete_mark(mark_end);
+    pBridge->endPaste();
+    _pCtMainWin->update_window_save_needed(CtSaveNeededUpdType::nbuf);
+    pBridge->beginTextEditSession(node_id);
+    return is_dropped;
 }
 
 void CtTextView::_on_drag_begin(const Glib::RefPtr<Gdk::DragContext>& /*context*/)

@@ -86,7 +86,7 @@ private:
 
 // ─── AddNodeCommand ───────────────────────────────────────────────────────────
 // Undo/redo adding a single node (possibly shared) to the tree.
-// execute() creates and attaches the node; undo() removes it.
+// execute() creates and attaches the node; undo() removes it, and keeps it for the redo.
 class AddNodeCommand : public CtCommand {
 public:
     AddNodeCommand(CtDocumentModel* model,
@@ -103,6 +103,7 @@ public:
     std::string getDescription() const override;
     gint64 getNodeId() const override { return _nodeId; }
     void collectNeededNodeIds(std::set<gint64>& rNodeIds) const override;
+    void collectPlaceChanges(std::vector<CtPlaceChange>& rChanges) const override;
     std::string getActionType() const override { return "NAd"; }
 
 private:
@@ -133,11 +134,15 @@ public:
 
     void execute() override;
     void undo() override;
+    void redo() override;
     std::string getDescription() const override;
     gint64 getNodeId() const override {
         return _snap.entries.empty() ? -1 : _snap.entries.front().nodeId;
     }
     void collectNeededNodeIds(std::set<gint64>& rNodeIds) const override;
+    void collectPlaceChanges(std::vector<CtPlaceChange>& rChanges) const override;
+    // The root of an area that was deleted with other nodes comes back locked
+    bool forgetArea(gint64 areaId, const std::function<bool(gint64)>& isInArea) override;
     std::string getActionType() const override { return "NDe"; }
 
 private:
@@ -163,15 +168,25 @@ public:
                     gint64 newParentId,
                     int newPosition);
 
+    // The protected areas of the node before and after the move, 0 for none
+    void setAreas(gint64 oldAreaId, gint64 newAreaId) { _oldAreaId = oldAreaId; _newAreaId = newAreaId; }
+    gint64 getOldAreaId() const { return _oldAreaId; }
+    gint64 getNewAreaId() const { return _newAreaId; }
+
     void execute() override;
     void undo() override;
     std::string getDescription() const override;
     gint64 getNodeId() const override { return _nodeId; }
     void collectNeededNodeIds(std::set<gint64>& rNodeIds) const override;
+    void collectPlaceChanges(std::vector<CtPlaceChange>& rChanges) const override;
     std::string getActionType() const override { return "NMv"; }
 
 private:
+    void _move(gint64 fromParentId, gint64 toParentId, int position);
+
     CtDocumentModel* _model;
+    gint64 _oldAreaId{0};
+    gint64 _newAreaId{0};
     gint64 _nodeId;
     gint64 _oldParentId;
     int _oldPosition;

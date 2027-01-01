@@ -3759,15 +3759,14 @@ static void _test_rich_table_insert_from_selection(CtMainWin* pWin)
         auto delCmd = std::make_unique<DeleteRangeCommand>(
             docModel, nodeId, selStart, selLength, selStart, selStart);
         compound->addCommand(std::move(delCmd));
+        // Each command is made when the text is the one that it changes
+        auto node = docModel->getNodeById(nodeId);
+        if (node) node->getContent().deleteRange(selStart, selLength);
         auto insCmd = std::make_unique<InsertWidgetDeltaCommand>(
             docModel, nodeId, charOffset, desc, "Insert table");
         compound->addCommand(std::move(insCmd));
         pBridge->addCommandToStack(std::move(compound));
-        auto node = docModel->getNodeById(nodeId);
-        if (node) {
-            node->getContent().deleteRange(selStart, selLength);
-            node->getContent().insertWidget(charOffset, desc);
-        }
+        if (node) node->getContent().insertWidget(charOffset, desc);
     }
     GuiEventSimulator::process_pending_events();
 
@@ -10888,8 +10887,7 @@ static void _test_cell_menu_open_file(CtMainWin* pWin)
     pConfig->filelinkCustomAct = "cherrytree_test_no_such_program %s";
     pActions->embfile_open();
     pConfig->filelinkCustomOn = false;
-    const std::string fileName = std::to_string(setup.nodeId) + "-" +
-        std::to_string(static_cast<CtImageEmbFile*>(setup.pObject)->get_unique_id()) + "-" + std::to_string(getpid()) + "-file.txt";
+    const std::string fileName = std::to_string(setup.nodeId) + "-1-" + std::to_string(getpid()) + "-file.txt";
     const fs::path filePath = pWin->get_ct_tmp()->getHiddenFilePath(fileName);
     ASSERT_EQ("file content", Glib::file_get_contents(filePath.string()));
 

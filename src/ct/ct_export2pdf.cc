@@ -40,12 +40,17 @@ Glib::ustring generate_tag(gint64 node_id, const Glib::ustring& anchor_name)
 
 // Draws the picture width x height big, whatever number of pixels it has
 void draw_pixbuf(const Cairo::RefPtr<Cairo::Context>& cr,
-                 const Glib::RefPtr<Gdk::Pixbuf>& rPixbuf,
+                 Glib::RefPtr<Gdk::Pixbuf> rPixbuf,
                  const double x,
                  const double y,
                  const double width,
                  const double height)
 {
+    constexpr int MAX_SIDE{32767}; // of cairo: a larger one would stop the export
+    if (rPixbuf->get_width() > MAX_SIDE or rPixbuf->get_height() > MAX_SIDE) {
+        rPixbuf = rPixbuf->scale_simple(std::min(rPixbuf->get_width(), MAX_SIDE), std::min(rPixbuf->get_height(), MAX_SIDE), Gdk::INTERP_BILINEAR);
+        if (not rPixbuf) return;
+    }
     cr->save();
     cr->translate(x, y);
     cr->scale(width / rPixbuf->get_width(), height / rPixbuf->get_height());

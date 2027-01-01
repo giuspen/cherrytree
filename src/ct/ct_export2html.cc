@@ -31,6 +31,23 @@
 #include "ct_logging.h"
 #include "ct_filesystem.h"
 #include "ct_list.h"
+#include <glib/gstdio.h>
+#include <fstream>
+
+namespace {
+
+class CtWriteError : public std::runtime_error
+{
+public:
+    explicit CtWriteError(const fs::path& filepath) : std::runtime_error{str::format(_("Write to %s Failed"), filepath.string())} {}
+};
+
+void write_file(const fs::path& filepath, const std::string& content)
+{
+    if (not g_file_set_contents(filepath.c_str(), content.data(), static_cast<gssize>(content.size()), nullptr)) throw CtWriteError{filepath};
+}
+
+} // namespace
 
 CtExport2Html::CtExport2Html(CtMainWin* pCtMainWin)
  : _pCtMainWin{pCtMainWin}
@@ -131,6 +148,7 @@ void CtExport2Html::node_export_to_html(CtTreeIter tree_iter,
                     else if (auto codebox = dynamic_cast<CtCodebox*>(widgets[i]))
                         node_html_text += _get_codebox_html(codebox);
                 }
+                catch (const CtWriteError&) { throw; }
                 catch (std::exception& ex) {
                     spdlog::debug("caught ex: {}", ex.what());
                 }
@@ -165,7 +183,7 @@ void CtExport2Html::node_export_to_html(CtTreeIter tree_iter,
     html_text += HTML_FOOTER;
 
     fs::path node_html_filepath = _export_dir / _get_html_filename(tree_iter);
-    g_file_set_contents(node_html_filepath.c_str(), html_text.c_str(), (gssize)html_text.bytes(), nullptr);
+    write_file(node_html_filepath, html_text.raw());
 }
 
 void CtExport2Html::nodes_all_export_to_multiple_html(bool all_tree,
@@ -205,7 +223,7 @@ void CtExport2Html::nodes_all_export_to_multiple_html(bool all_tree,
     html_text += "<script src='res/script3.js'></script>\n";
     html_text += HTML_FOOTER;
     fs::path node_html_filepath = _export_dir / "index.html";
-    g_file_set_contents(node_html_filepath.c_str(), html_text.c_str(), (gssize)html_text.bytes(), nullptr);
+    write_file(node_html_filepath, html_text.raw());
 
     // create html pages
     // function to iterate nodes
@@ -227,14 +245,22 @@ void CtExport2Html::nodes_all_export_to_multiple_html(bool all_tree,
 void CtExport2Html::nodes_all_export_to_single_html(bool all_tree, const CtExportOptions&)
 {
     fs::path index_html_filepath = _export_dir / "index.html";
-    Glib::RefPtr<Gio::File> rFile = Gio::File::create_for_path(index_html_filepath.string());
-    Glib::RefPtr<Gio::FileOutputStream> rFileStream = rFile->append_to();
+    // no half page stays when there is no room for the end of it
+    const std::string part_filepath = index_html_filepath.string() + ".part";
+    std::ofstream file{fs::path{part_filepath}.c_str(), std::ios::binary | std::ios::trunc};
+    auto remove_part = scope_guard([&](void*) {
+        if (file.is_open()) file.close();
+        if (fs::exists(part_filepath)) (void)fs::remove(part_filepath);
+    });
+    const auto f_write = [&](const Glib::ustring& text) {
+        if (not file.write(text.data(), static_cast<std::streamsize>(text.bytes()))) throw CtWriteError{index_html_filepath};
+    };
 
     // create html pages
     // function to iterate nodes
     Glib::ustring tree_links_text;
     std::function<void(CtTreeIter, int)> f_traverseFunc;
-    f_traverseFunc = [this, &f_traverseFunc, rFileStream](CtTreeIter tree_iter, int node_level) {
+    f_traverseFunc = [this, &f_traverseFunc, &f_write](CtTreeIter tree_iter, int node_level) {
         Glib::ustring html_text = "<div class='page'>";
         html_text += "<a name=\"" + _get_html_filename(tree_iter) + "\"></a>";
         html_text += "<h1 class='title level-" + std::to_string(node_level) + "'>" + tree_iter.get_node_name() + "</h1><br/>";
@@ -259,6 +285,7 @@ void CtExport2Html::nodes_all_export_to_single_html(bool all_tree, const CtExpor
                         else if (auto codebox = dynamic_cast<CtCodebox*>(widgets[i]))
                             node_html_text += _get_codebox_html(codebox);
                     }
+                    catch (const CtWriteError&) { throw; }
                     catch (std::exception& ex) {
                         spdlog::debug("caught ex: {}", ex.what());
                     }
@@ -288,7 +315,7 @@ void CtExport2Html::nodes_all_export_to_single_html(bool all_tree, const CtExpor
             html_text += _html_get_from_code_buffer(pTextBuffer, -1, -1, tree_iter.get_node_syntax_highlighting());
         }
         html_text += "</div>"; // div class='page'
-        rFileStream->write(html_text.c_str(), html_text.bytes());
+        f_write(html_text);
         html_text.clear();
 
         for (auto child_iter = tree_iter->children().begin(); child_iter != tree_iter->children().end(); ++child_iter) {
@@ -297,7 +324,7 @@ void CtExport2Html::nodes_all_export_to_single_html(bool all_tree, const CtExpor
     };
 
     Glib::ustring html_header = str::format(HTML_HEADER, _pCtMainWin->get_ct_storage()->get_file_name().string(), _get_doc_css().raw());
-    rFileStream->write(html_header.c_str(), html_header.bytes());
+    f_write(html_header);
 
     // start to iterarte nodes
     CtTreeIter tree_iter = all_tree ? _pCtMainWin->get_tree_store().get_ct_iter_first() : _pCtMainWin->curr_tree_iter();
@@ -305,9 +332,9 @@ void CtExport2Html::nodes_all_export_to_single_html(bool all_tree, const CtExpor
         f_traverseFunc(tree_iter, 1);
         if (not all_tree) break;
     }
-    rFileStream->write(HTML_FOOTER.c_str(), HTML_FOOTER.bytes());
-    rFileStream->flush();
-    rFileStream->close();
+    f_write(HTML_FOOTER);
+    file.close();
+    if (not file or 0 != g_rename(part_filepath.c_str(), index_html_filepath.c_str())) throw CtWriteError{index_html_filepath};
 }
 
 Glib::ustring CtExport2Html::_get_node_icon_html(CtTreeIter& tree_iter)
@@ -438,14 +465,26 @@ Glib::ustring CtExport2Html::_get_embfile_html(CtImageEmbFile* embfile,
                                                CtTreeIter tree_iter,
                                                fs::path embed_dir)
 {
-    Glib::ustring embfile_align_text = _get_object_alignment_string(embfile->getJustification());
-    fs::path embfile_name = std::to_string(tree_iter.get_node_id_data_holder()) + "-" +  embfile->get_file_name().string();
-    fs::path embfile_rel_path = "EmbeddedFiles" / embfile_name;
-    Glib::ustring embfile_html = "<table style=\"" + embfile_align_text + "\"><tr><td><a href=\"" +
-            embfile_rel_path.string_unix() + "\">Linked file: " + embfile->get_file_name().string() + " </a></td></tr></table>";
+    const Glib::ustring embfile_align_text = _get_object_alignment_string(embfile->getJustification());
+    const std::string file_name = embfile->get_file_name().string();
+    const std::string node_id = std::to_string(tree_iter.get_node_id_data_holder()) + "-";
+    std::string name = node_id + file_name;
+    // Another file with this name stays. Some file systems take "A" and "a" for the same
+    gchar* const pChecksum = g_compute_checksum_for_data(G_CHECKSUM_SHA256, reinterpret_cast<const guchar*>(embfile->get_raw_blob().data()), embfile->get_raw_blob().size());
+    const std::string checksum{pChecksum};
+    g_free(pChecksum);
+    for (int num = 2;; ++num) {
+        const auto it = _embfile_checksums.find(Glib::ustring{name}.lowercase().raw());
+        if (_embfile_checksums.end() == it or it->second == checksum) break; // a shared node has the same files again
+        name = node_id + std::to_string(num) + "-" + file_name;
+    }
+    write_file(embed_dir / name, embfile->get_raw_blob());
+    _embfile_checksums[Glib::ustring{name}.lowercase().raw()] = checksum;
 
-    g_file_set_contents((embed_dir / embfile_name).c_str(), embfile->get_raw_blob().c_str(), (gssize)embfile->get_raw_blob().size(), nullptr);
-
+    Glib::ustring href{name};
+    for (const auto& item : {std::pair{"%", "%25"}, std::pair{"#", "%23"}, std::pair{"?", "%3F"}}) href = str::replace(href, item.first, item.second);
+    const Glib::ustring embfile_html = "<table style=\"" + embfile_align_text + "\"><tr><td><a href=\"EmbeddedFiles/" +
+            str::xml_escape(href) + "\">Linked file: " + str::xml_escape(file_name) + " </a></td></tr></table>";
     return embfile_html;
 }
 
@@ -996,8 +1035,10 @@ void CtExport2Html::_html_get_from_treestore_node(CtTreeIter tree_iter,
         return 0;
     }
     int ret_forward_start{0};
+    // With its number: otherwise the browser counts from 1 in each list
+    const Glib::ustring li_start = CtListType::Number == pListInfoTo->type ? Glib::ustring{"<li value=\""} + std::to_string(pListInfoTo->num_seq) + "\">" : CtConst::TAG_LI_START;
     auto f_increase_level_ol = [&](){
-        curr_html_text += (CtConst::TAG_OL_START + CtConst::TAG_LI_START);
+        curr_html_text += (CtConst::TAG_OL_START + li_start);
         nested_list_types.push_back(pListInfoTo->type);
         ret_forward_start = 3*pListInfoTo->level + CtList::get_leading_chars_num(pListInfoTo->type, pListInfoTo->num_seq);
     };
@@ -1010,7 +1051,16 @@ void CtExport2Html::_html_get_from_treestore_node(CtTreeIter tree_iter,
         }
     };
     auto f_new_li = [&](){
-        curr_html_text += (CtConst::TAG_LI_END + CtConst::TAG_LI_START);
+        const bool to_number = CtListType::Number == pListInfoTo->type;
+        if (not nested_list_types.empty() and to_number != (CtListType::Number == nested_list_types.back())) {
+            // numbers and bullets on the same level are two lists
+            curr_html_text += CtConst::TAG_LI_END + (to_number ? CtConst::TAG_UL_END : CtConst::TAG_OL_END);
+            nested_list_types.pop_back();
+            if (to_number) f_increase_level_ol();
+            else f_increase_level_ul();
+            return;
+        }
+        curr_html_text += (CtConst::TAG_LI_END + li_start);
         ret_forward_start = 3*pListInfoTo->level + CtList::get_leading_chars_num(pListInfoTo->type, pListInfoTo->num_seq);
     };
     auto f_same_li_new_line = [&](){

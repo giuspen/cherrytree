@@ -77,7 +77,7 @@ jobs:
       - name: AI agent access
         if: ${{ !cancelled() && steps.no_x.outcome != 'skipped' }}
         timeout-minutes: 5
-        run: python3 scripts/ci_agent_access.py build/cherrytree-docmodel.exe tests/data_*/test_*.ctb
+        run: python3 scripts/ci_agent_access.py build/cherrytree-docmodel.exe tests/data_*/test_rich_table.ctdx
       - name: Report
         if: ${{ !cancelled() }}
         run: |
@@ -155,7 +155,7 @@ jobs:
       - name: AI agent access
         if: ${{ !cancelled() && steps.no_x.outcome != 'skipped' }}
         timeout-minutes: 5
-        run: python3 scripts/ci_agent_access.py build/cherrytree-docmodel tests/data_*/test_*.ctb
+        run: python3 scripts/ci_agent_access.py build/cherrytree-docmodel tests/data_*/test_rich_table.ctdx
       - name: Report
         if: ${{ !cancelled() }}
         run: |

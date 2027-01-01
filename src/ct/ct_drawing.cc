@@ -332,8 +332,8 @@ void CtDrawingOverlay::setDrawingMode(bool on)
 // What is being dragged or drawn is left as it was before
 bool CtDrawingOverlay::cancelDrag()
 {
-    if (CtDrawingDragType::None == _dragType) return false;
-    const bool changesCanvas = CtDrawingDragType::CreateCanvas != _dragType and CtDrawingDragType::SelectBand != _dragType;
+    if (not is_in_the_middle()) return false;
+    const bool changesCanvas = CtDrawingDragType::None != _dragType and CtDrawingDragType::CreateCanvas != _dragType and CtDrawingDragType::SelectBand != _dragType;
     if (changesCanvas and _canvasBeforeDrag and _selectedCanvasIdx >= 0) {
         // The page that is shown can be another one already
         const auto pNode = _dragNode.lock();
@@ -341,11 +341,34 @@ bool CtDrawingOverlay::cancelDrag()
             pNode->getDrawingCanvasesMut()[static_cast<size_t>(_selectedCanvasIdx)] = *_canvasBeforeDrag;
         }
     }
-    if (CtDrawingDragType::Draw == _dragType) _previewActive = false;
+    _previewActive = false;
+    // A line of several clicks
+    _polylineActive = false;
+    _polylinePoints.clear();
+    _bezierActive = false;
+    _bezierPhase = 0;
+    _bezierPoints.clear();
     _dragType = CtDrawingDragType::None;
     _canvasBeforeDrag.reset();
     _drawingArea.queue_draw();
     return true;
+}
+
+// The chosen strokes and what is half drawn belong to one canvas
+void CtDrawingOverlay::_chooseCanvas(const int canvasIdx)
+{
+    if (canvasIdx == _selectedCanvasIdx) return;
+    (void)cancelDrag();
+    _clearStrokeSelection();
+    _selectedCanvasIdx = canvasIdx;
+}
+
+void CtDrawingOverlay::_cancelAndLeave()
+{
+    (void)cancelDrag();
+    resetSelection();
+    setDrawingMode(false);
+    updateScrollableExtent();
 }
 
 void CtDrawingOverlay::setCurrentTool(CtDrawingTool tool)
@@ -2576,9 +2599,11 @@ bool CtDrawingOverlay::_onButtonPress(GdkEventButton* event)
     double zoom = _pMainWin->get_rt_zoom_scale_factor();
 
     if (event->button == 3) {
+        // The menu takes the release of the left button
+        (void)cancelDrag();
         int ci = _hitTestCanvas(event->x, event->y, hScroll, vScroll, zoom);
+        _chooseCanvas(ci);
         if (ci >= 0) {
-            _selectedCanvasIdx = ci;
             auto* bridge2 = _pMainWin->get_command_bridge();
             if (bridge2 && bridge2->isActive()) {
                 auto nm = bridge2->getDocumentModel()->getNodeById(_pMainWin->curr_tree_iter().get_node_id());
@@ -2590,14 +2615,15 @@ bool CtDrawingOverlay::_onButtonPress(GdkEventButton* event)
                 }
             }
             _drawingArea.queue_draw();
-        } else {
-            _selectedCanvasIdx = -1;
         }
         _showContextMenu(event);
         return true;
     }
 
     if (event->button != 1) return false;
+
+    // The release of the button before did not come here. A line of several clicks goes on
+    if (CtDrawingDragType::None != _dragType) (void)cancelDrag();
 
     if (_createCanvasMode) {
         _dragStartX = event->x;
@@ -2617,10 +2643,8 @@ bool CtDrawingOverlay::_onButtonPress(GdkEventButton* event)
     }
 
     if (_selectedCanvasIdx != ci) {
-        _selectedCanvasIdx = ci;
+        _chooseCanvas(ci);
         _showToolbar();
-    } else {
-        _selectedCanvasIdx = ci;
     }
     _drawingArea.grab_focus();
 
@@ -3598,7 +3622,7 @@ bool CtDrawingOverlay::_onButtonRelease(GdkEventButton* event)
 
             auto nodeModel = bridge->getDocumentModel()->getNodeById(treeIter.get_node_id());
             if (nodeModel) {
-                _selectedCanvasIdx = static_cast<int>(nodeModel->getDrawingCanvases().size()) - 1;
+                _chooseCanvas(static_cast<int>(nodeModel->getDrawingCanvases().size()) - 1);
                 _showToolbar();
             }
             _recordCanvasEditPos(event->x, event->y);
@@ -4347,12 +4371,14 @@ void CtDrawingOverlay::_copySelectedStrokes()
 
 void CtDrawingOverlay::_cutSelectedStrokes()
 {
+    (void)cancelDrag();
     _copySelectedStrokes();
     _deleteSelectedStrokes();
 }
 
 void CtDrawingOverlay::_pasteStrokes(double canvasX, double canvasY)
 {
+    (void)cancelDrag();
     if (_strokeClipboard.empty() || _selectedCanvasIdx < 0) return;
     auto* bridge = _pMainWin->get_command_bridge();
     auto treeIter = _pMainWin->curr_tree_iter();
@@ -4411,6 +4437,7 @@ void CtDrawingOverlay::_pasteStrokes(double canvasX, double canvasY)
 
 void CtDrawingOverlay::_deleteSelectedStrokes()
 {
+    (void)cancelDrag();
     if (_selectedStrokeIndices.empty() || _selectedCanvasIdx < 0) return;
     auto* bridge = _pMainWin->get_command_bridge();
     auto treeIter = _pMainWin->curr_tree_iter();

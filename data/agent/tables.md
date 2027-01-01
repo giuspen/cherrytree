@@ -2,7 +2,7 @@
 
 Insert a table with `insert_object` (kind `table` or `rich_table`, property `rows`). Change it with `edit_table`, giving `object_index`, `expect_kind` and a list of `operations`. The operations apply in order, as one undo step; each sees the rows and columns left by the ones before. Rows and columns count from 0, and row 0 is the header.
 
-- `table` cells hold plain text. `rich_table` cells take inline Markdown (`**bold**`, `_italic_`, `` `code` ``, links).
+- `table` cells hold plain text. `rich_table` cells take inline Markdown (`**bold**`, `_italic_`, `` `code` ``, links), and can hold images and other objects. They show in the text as `⟦kind …⟧` without an index, and `read_node` lists them in `objects_in_cells` of the table. Replacing the text of such a cell removes them, so it asks the user.
 - Per-cell styles (colors, borders, alignment) follow their cells when rows or columns are inserted, deleted or moved.
 
 ## Operations

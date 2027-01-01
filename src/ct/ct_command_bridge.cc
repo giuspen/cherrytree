@@ -22,6 +22,8 @@
 #include "ct_command_bridge.h"
 #include "ct_main_win.h"
 #include "ct_timeline_panel.h"
+#include "ct_drawing.h"
+#include "ct_dialogs.h"
 #include "ct_delta_engine.h"
 #include "ct_storage_xml.h"
 #include "ct_logging.h"
@@ -144,6 +146,82 @@ void CtCommandBridge::registerNewChildrenInModel(Gtk::TreeModel::iterator parent
             registerSubtreeInModel(child, parentId);
         }
     }
+}
+
+// The same page with the links to the new numbers of the nodes. A link to a node that is not there goes away, and
+// its text stays: otherwise it could lead to another node of this document
+static CtNodeContent with_new_node_ids(const CtNodeContent& content, const std::map<gint64, gint64>& newIds)
+{
+    const auto f_change = [&newIds](std::map<std::string, std::string>& attributes) {
+        const auto it = attributes.find(CtConst::TAG_LINK);
+        if (attributes.end() == it or it->second.empty()) return;
+        it->second = CtStrUtil::link_with_new_node_id(it->second, newIds);
+        if (it->second.empty()) attributes.erase(it);
+    };
+    CtNodeContent ret;
+    int offset{0};
+    for (const CtContentElement& element : content.getElements()) {
+        if (element.isTextSpan()) {
+            auto attributes = element.textSpan.attributes;
+            f_change(attributes);
+            offset = ret.insertText(offset, element.textSpan.text, attributes);
+            continue;
+        }
+        CtWidgetDesc object = element.widget;
+        f_change(object.properties);
+        for (auto& row : object.richTableData) {
+            for (CtCellContent& cell : row) {
+                for (CtTextSpan& span : cell.textSpans) f_change(span.attributes);
+                for (CtWidgetDesc& inCell : cell.embeddedWidgets) f_change(inCell.properties);
+            }
+        }
+        (void)ret.insertWidget(offset, object);
+        ++offset;
+    }
+    return ret;
+}
+
+void CtCommandBridge::recordNewNodes(Gtk::TreeModel::iterator parentIter, const size_t numBefore, const std::string& description,
+                                     const std::map<gint64, gint64>* pNewIds/*= nullptr*/)
+{
+    if (!_active || !_pMainWin) return;
+    endWidgetEdit();
+    endTextEditSession();
+    registerNewChildrenInModel(parentIter);
+
+    CtTreeStore& treeStore = _pMainWin->get_tree_store();
+    auto compound = std::make_unique<CompoundCommand>(description);
+    compound->setDescriptionOfAPart("Import");
+    std::function<void(const CtTreeIter&, gint64, int)> f_add;
+    f_add = [&](const CtTreeIter& treeIter, const gint64 parentId, const int position) {
+        const gint64 nodeId = treeIter.get_node_id();
+        const gint64 masterId = treeIter.get_node_shared_master_id();
+        CtNodeContent content;
+        if (masterId <= 0 && treeIter.get_node_text_buffer()) {
+            content = buildContentFromBuffer(treeIter.get_node_text_buffer(), treeIter.get_anchored_widgets());
+            if (pNewIds) {
+                CtNodeContent changed = with_new_node_ids(content, *pNewIds);
+                if (!(changed == content)) {
+                    content = std::move(changed);
+                    _docModel->setNodeContent(nodeId, content, true/*notify*/); // the page is built again
+                }
+            }
+            if (auto node = _docModel->getNodeById(nodeId)) node->setContent(content);
+        }
+        if (compound->isEmpty()) compound->setNodeId(nodeId);
+        compound->addCommand(std::make_unique<AddNodeCommand>(
+            _docModel.get(), nodeId, parentId, position, nodePropsFromIter(treeIter), content, std::max<gint64>(0, masterId), treeIter.get_drawing_canvases()));
+        int childPosition{0};
+        for (CtTreeIter child = treeIter.first_child(); child; ++child) f_add(child, nodeId, childPosition++);
+    };
+    const CtTreeIter parentCtIter = parentIter ? treeStore.to_ct_tree_iter(parentIter) : CtTreeIter{};
+    int position{0};
+    for (CtTreeIter child = parentCtIter ? parentCtIter.first_child() : treeStore.get_ct_iter_first(); child; ++child) {
+        if (position >= static_cast<int>(numBefore)) f_add(child, parentCtIter ? parentCtIter.get_node_id() : 0, position);
+        ++position;
+    }
+    if (!compound->isEmpty()) addCommandToStack(std::move(compound));
+    if (const CtTreeIter pageIter = _pMainWin->curr_tree_iter()) beginTextEditSession(pageIter.get_node_id());
 }
 
 void CtCommandBridge::syncModelFromTree()
@@ -308,11 +386,13 @@ void CtCommandBridge::pushNodeCommand(std::unique_ptr<CtCommand> cmd)
 
     // Flush any in-progress text or widget edit session before executing a
     // structural node operation, so the sessions land on the stack in order.
-    if (_editSession && _editSession->isActive()) {
-        endTextEditSession();
-    }
+    // The end of a widget edit begins a session of the page: it must not take the
+    // changes that the command makes in the page as something typed.
     if (_widgetEditNodeId != 0) {
         endWidgetEdit();
+    }
+    if (_editSession && _editSession->isActive()) {
+        endTextEditSession();
     }
 
     // the node's name and path before a delete removes it
@@ -327,7 +407,9 @@ void CtCommandBridge::pushNodeCommand(std::unique_ptr<CtCommand> cmd)
     CtCommand* rawCmd = cmd.get();
     const bool isDone = _commandManager.executeCommand(std::move(cmd));
     _currentOp = BridgeOp::None;
+    _numberAddedNodes();
     // a command that failed is deleted
+    if (auto pMove = isDone ? dynamic_cast<MoveNodeCommand*>(rawCmd) : nullptr) pMove->setAreas(areaIdBefore, _protectedAreaId(pMove->getNodeId()));
     if (isDone) createTimelineEntry(rawCmd, rawCmd->getNodeId(), TimelineStep::Run, nameBefore, pathBefore, areaIdBefore);
 
     // Restart an edit session so subsequent keystrokes are captured.
@@ -337,6 +419,12 @@ void CtCommandBridge::pushNodeCommand(std::unique_ptr<CtCommand> cmd)
     if (curr_iter) {
         beginTextEditSession(curr_iter.get_node_id());
     }
+}
+
+void CtCommandBridge::_numberAddedNodes()
+{
+    if (_areNodesAdded) _pMainWin->get_tree_store().nodes_sequences_fix(Gtk::TreeModel::iterator{}, true/*process_children*/);
+    _areNodesAdded = false;
 }
 
 void CtCommandBridge::endReplay()
@@ -352,34 +440,94 @@ void CtCommandBridge::endReplay()
     }, Glib::PRIORITY_LOW);
 }
 
-void CtCommandBridge::undo()
+bool CtCommandBridge::undo() { return _undoRedoAndTell(true/*isUndo*/); }
+bool CtCommandBridge::redo() { return _undoRedoAndTell(false/*isUndo*/); }
+
+bool CtCommandBridge::_undoRedoAndTell(const bool isUndo)
 {
-    _undoRedo(true/*isUndo*/);
+    _stepRefusal = StepRefusal::None;
+    const bool isDone = _undoRedo(isUndo);
+    if (isDone) _pMainWin->update_window_save_needed();
+    if (StepRefusal::OtherText == _stepRefusal) {
+        CtDialogs::error_dialog(_("This step cannot be undone or redone, because the text of the page is different now. The page stays as it is."), *_pMainWin);
+    }
+    else if (StepRefusal::OtherNodes == _stepRefusal) {
+        CtDialogs::error_dialog(_("This step cannot be undone or redone. Nothing was changed."), *_pMainWin);
+    }
+    return isDone;
 }
 
-void CtCommandBridge::redo()
+bool CtCommandBridge::_isStepAllowed(const CtCommand& cmd, const bool isUndo)
 {
-    _undoRedo(false/*isUndo*/);
+    std::vector<CtPlaceChange> changes;
+    cmd.collectPlaceChanges(changes);
+    if (changes.empty()) {
+        std::set<gint64> nodeIds;
+        cmd.collectNodeIds(nodeIds);
+        const bool areThere = std::all_of(nodeIds.begin(), nodeIds.end(), [this](const gint64 nodeId) { return nullptr != _docModel->getNodeById(nodeId); });
+        if (!areThere) _stepRefusal = StepRefusal::OtherNodes;
+        return areThere;
+    }
+    const CtProtectedAreas& areas = _pMainWin->get_protected_areas();
+    if (!areas.has_any()) return true;
+    if (isUndo) {
+        std::reverse(changes.begin(), changes.end());
+        for (CtPlaceChange& change : changes) std::swap(change.oldParentId, change.newParentId);
+    }
+    // The same rules as for a move by the user. The areas may be others than when the step was made
+    std::map<gint64, gint64> newAreaIds;
+    bool isMovedOut{false};
+    for (const CtPlaceChange& change : changes) {
+        if (CtPlaceChange::NOT_IN_TREE == change.newParentId) continue;
+        const auto itParent = newAreaIds.find(change.newParentId);
+        const gint64 newAreaId = newAreaIds.end() != itParent ? itParent->second : _protectedAreaId(change.newParentId);
+        newAreaIds[change.nodeId] = areas.is_protected_root(change.nodeId) ? change.nodeId : newAreaId;
+        const CtTreeIter nodeIter = _pMainWin->get_tree_store().get_node_from_node_id(change.nodeId);
+        const gint64 oldAreaId = areas.enclosing_area_id(nodeIter);
+        if (newAreaId == oldAreaId) continue;
+        if (0 != newAreaId) {
+            std::vector<gint64> nodeIds = nodeIter ? nodeIter.get_children_node_ids() : std::vector<gint64>{};
+            nodeIds.push_back(change.nodeId);
+            if (std::any_of(nodeIds.begin(), nodeIds.end(), [&areas](const gint64 nodeId) { return areas.is_protected_root(nodeId); })) {
+                CtDialogs::error_dialog(_("A password protected area cannot contain another one."), *_pMainWin);
+                _stepRefusal = StepRefusal::Told;
+                return false;
+            }
+        }
+        if (0 != oldAreaId && oldAreaId != change.nodeId) isMovedOut = true;
+    }
+    // Asked only when the node was not in this area when it was moved
+    if (const auto pMove = dynamic_cast<const MoveNodeCommand*>(&cmd); isMovedOut && pMove) {
+        const gint64 areaIdThen = isUndo ? pMove->getNewAreaId() : pMove->getOldAreaId();
+        if (areaIdThen != _protectedAreaId(pMove->getNodeId()) && !_pMainWin->confirm_move_out_of_area()) {
+            _stepRefusal = StepRefusal::Told;
+            return false;
+        }
+    }
+    return true;
 }
 
 // Shared body of undo() and redo(): the two differ only in which stack is
 // peeked, which cursor/scroll positions of the command are restored and which
 // CtCommandManager call runs.
-void CtCommandBridge::_undoRedo(const bool isUndo)
+bool CtCommandBridge::_undoRedo(const bool isUndo)
 {
     const char* const opName = isUndo ? "undo" : "redo";
 
     if (!_active) {
         spdlog::debug("CtCommandBridge: not active, {} skipped", opName);
-        return;
+        return false;
     }
 
     // Reentrancy guard - prevent nested undo/redo calls during GTK event processing
     if (isInUndoRedo()) {
         spdlog::warn("CtCommandBridge: {} called while another undo/redo is in progress, ignoring", opName);
-        return;
+        return false;
     }
     _currentOp = isUndo ? BridgeOp::ExecutingUndo : BridgeOp::ExecutingRedo;
+    const auto beginSessionOfPage = [this]() {
+        if (const CtTreeIter pageIter = _pMainWin->curr_tree_iter()) beginTextEditSession(pageIter.get_node_id());
+    };
 
     // Flush any active widget edit first so it becomes a distinct undo entry
     if (_widgetEditNodeId != 0) {
@@ -397,7 +545,16 @@ void CtCommandBridge::_undoRedo(const bool isUndo)
     if (!cmd) {
         spdlog::debug("CtCommandBridge: no command to {}", opName);
         _currentOp = BridgeOp::None;
-        return;
+        beginSessionOfPage();
+        return false;
+    }
+
+    const bool isAllowed = _isStepAllowed(*cmd, isUndo);
+    // While the user was asked, a protected area may have been locked, and have dropped the step
+    if (cmd != (isUndo ? _commandManager.peekUndoCommand() : _commandManager.peekRedoCommand()) || !isAllowed) {
+        _currentOp = BridgeOp::None;
+        beginSessionOfPage();
+        return false;
     }
 
     gint64 affectedNodeId = cmd->getNodeId();
@@ -433,14 +590,14 @@ void CtCommandBridge::_undoRedo(const bool isUndo)
         }
     }
 
-    spdlog::debug("CtCommandBridge::{} - about to {} '{}' for node {}",
-                  opName, opName, cmd->getDescription(), affectedNodeId);
+    spdlog::debug("CtCommandBridge::{} - for node {}", opName, affectedNodeId);
 
     const gint64 areaIdBefore = _protectedAreaId(affectedNodeId);
     _inCommandExecution = true;
     _undoRedoGeneration++;
 
     bool success = false;
+    const size_t numSteps = isUndo ? _commandManager.undoStackSize() : _commandManager.redoStackSize();
     try {
         success = isUndo ? _commandManager.undo() : _commandManager.redo();
     } catch (const std::exception& e) {
@@ -449,6 +606,7 @@ void CtCommandBridge::_undoRedo(const bool isUndo)
         spdlog::error("CtCommandBridge: unknown exception during {}", opName);
     }
     _inCommandExecution = false;
+    _numberAddedNodes();
 
     // Whatever the observer did not consume (commands that emit no
     // onNodeChanged, or a failed command) must not leak into a later rebuild.
@@ -469,24 +627,19 @@ void CtCommandBridge::_undoRedo(const bool isUndo)
     _currentOp = BridgeOp::None;
 
     if (!success) {
-        // On failure the model may be out of sync with the buffer; the next
-        // beginTextEditSession re-syncs it, so no _skipNextModelSync here.
-        return;
+        // The model may be out of sync with the page: it is read again
+        const bool isDropped = (isUndo ? _commandManager.undoStackSize() : _commandManager.redoStackSize()) < numSteps;
+        _stepRefusal = isDropped ? StepRefusal::OtherText : StepRefusal::OtherNodes;
+        _lastSyncedNodeId = -1;
+        beginSessionOfPage();
+        return false;
     }
-    _skipNextModelSync = true;
 
-    // Restart the edit session with the affected node.  If that node was
-    // deleted by the command (e.g. undoing AddNodeCommand), fall back to
-    // whatever node is currently selected.
-    {
-        auto& ts = _pMainWin->get_tree_store();
-        if (affectedNodeId != -1 && ts.get_node_from_node_id(affectedNodeId)) {
-            beginTextEditSession(affectedNodeId);
-        } else {
-            curr_iter = _pMainWin->curr_tree_iter();
-            if (curr_iter) beginTextEditSession(curr_iter.get_node_id());
-        }
-    }
+    // The node of the command may be gone (undo of AddNodeCommand), or be back without being shown (redo
+    // of it): what is typed next goes to the page on the screen
+    curr_iter = _pMainWin->curr_tree_iter();
+    _skipNextModelSync = affectedNodeId == -1 || (curr_iter && curr_iter.get_node_id() == affectedNodeId);
+    beginSessionOfPage();
 
     // Restore cursor and scroll after layout settles.
     // Use PRIORITY_LOW so this runs after GTK's size-allocation pass — for nodes
@@ -561,6 +714,7 @@ void CtCommandBridge::_undoRedo(const bool isUndo)
             return false; // run once
         }, Glib::PRIORITY_LOW);
     }
+    return true;
 }
 
 // Top and bottom of the text of a table cell in the page. None when not there or not laid out yet.
@@ -652,9 +806,7 @@ void CtCommandBridge::undo(size_t count)
     // Call single-step undo() for each operation to ensure proper UI updates.
     // Stop on first failure to avoid cascading errors and command loss.
     for (size_t i = 0; i < actualCount; ++i) {
-        size_t stackBefore = _commandManager.undoStackSize();
-        undo();
-        if (_commandManager.undoStackSize() >= stackBefore) break;
+        if (!undo()) break;
     }
 
     // Update undo/redo menus after all operations complete
@@ -675,9 +827,7 @@ void CtCommandBridge::redo(size_t count)
     // Call single-step redo() for each operation to ensure proper UI updates.
     // Stop on first failure to avoid cascading errors and command loss.
     for (size_t i = 0; i < actualCount; ++i) {
-        size_t stackBefore = _commandManager.redoStackSize();
-        redo();
-        if (_commandManager.redoStackSize() >= stackBefore) break;
+        if (!redo()) break;
     }
 
     // Update undo/redo menus after all operations complete
@@ -957,9 +1107,24 @@ void CtCommandBridge::cancelTextEditSession()
 void CtCommandBridge::onCursorMoved()
 {
     if (!_active || !_editSession || !_editSession->isActive()) return;
+    if (isSuppressingTextEdits()) return; // the session is the record of a paste or a cut, which ends it
     if (!_editSession->hasCapturedCommands()) return;
     gint64 nodeId = _editSession->getActiveNodeId();
     endTextEditSession();
+    beginTextEditSession(nodeId);
+}
+
+void CtCommandBridge::recordPage()
+{
+    if (!_active || !_editSession || BridgeOp::None != _currentOp) return;
+    const CtTreeIter pageIter = _pMainWin->curr_tree_iter();
+    if (!pageIter || !pageIter.get_node_buffer_already_loaded() || pageIter.get_node_read_only()) return;
+    const gint64 nodeId = pageIter.get_node_id();
+    if (_editSession->isTracking(nodeId, pageIter.get_node_text_buffer()->gobj())) return;
+    if (_editSession->isActive()) {
+        if (_editSession->getActiveNodeId() == nodeId) cancelTextEditSession(); // of a text that is not shown any more
+        else endTextEditSession();
+    }
     beginTextEditSession(nodeId);
 }
 
@@ -2089,6 +2254,10 @@ void CtCommandBridge::beginXmlCapture(BridgeOp op, gint64 nodeId)
     if (_widgetEditNodeId != 0) {
         endWidgetEdit();
     }
+    // otherwise only what it records of the page would be in the step
+    if (_editSession && _editSession->isActive()) {
+        endTextEditSession();
+    }
 
     // If already capturing a paste, end it first (cut now has its own path)
     if (_currentOp == BridgeOp::CapturingPaste) {
@@ -2456,6 +2625,8 @@ void CtCommandBridge::BridgeObserver::onNodeChanged(gint64 nodeId)
             }
             _bridge->_pendingScrollPos = -1.0;
         }
+        const CtTreeIter changedIter = _bridge->_pMainWin->get_tree_store().get_node_from_node_id(nodeId);
+        if (changedIter) _bridge->_pMainWin->update_window_save_needed(CtSaveNeededUpdType::nbuf, false/*new_machine_state*/, &changedIter);
         return;
     }
 
@@ -2485,12 +2656,21 @@ void CtCommandBridge::BridgeObserver::onNodeChanged(gint64 nodeId)
 
     bool isCurrentNode = curr_iter and (curr_iter.get_node_id() == nodeId);
 
+    // An edit of the page on the screen, that is not built again, is marked by its action
+    const auto f_mark = [&]() {
+        if (_bridge->_currentOp != BridgeOp::Replay) {
+            _bridge->_pMainWin->update_window_save_needed(CtSaveNeededUpdType::nbuf, false/*new_machine_state*/, &treeIter);
+        }
+    };
+
     // Rebuild buffer from structured model content (handles both text-only and widget nodes)
     try {
         if (!isCurrentNode) {
             buildBufferForNode(nodeId, node->getContent(), treeBuffer, treeIter, false);
+            f_mark();
         } else if (_bridge->_pendingCursorPos >= 0 || _bridge->_inCommandExecution) {
             buildBufferForNode(nodeId, node->getContent(), treeBuffer, treeIter);
+            f_mark();
 
             if (_bridge->_pendingCursorPos >= 0) {
                 int cursor_offset = _bridge->_pendingCursorPos;
@@ -2709,7 +2889,10 @@ void CtCommandBridge::BridgeObserver::onNodeAdded(gint64 nodeId, gint64 parentId
 
     // Queue a pending-new so storage knows about this node
     if (newGtkIter) {
-        treeStore.to_ct_tree_iter(newGtkIter).pending_new_db_node();
+        CtTreeIter newIter = treeStore.to_ct_tree_iter(newGtkIter);
+        newIter.pending_new_db_node();
+        _bridge->_pMainWin->update_window_save_needed(CtSaveNeededUpdType::None, false/*new_machine_state*/, &newIter);
+        _bridge->_areNodesAdded = true;
     }
 
     spdlog::debug("BridgeObserver: added node {} to GTK tree at position {}", nodeId, position);
@@ -2733,8 +2916,9 @@ void CtCommandBridge::BridgeObserver::onNodeDeleted(gint64 nodeId)
     }
 
     // Remove bookmark (silent — DeleteNodeCommand already updated the menu before pushing)
-    bool wasBookmarked = treeStore.bookmarks_remove(nodeId);
-    (void)wasBookmarked;  // menu refresh handled by the command after full subtree removal
+    // The lock of a protected area takes its nodes out of the tree too, and is no change of the document
+    const bool isChange = _bridge->isInUndoRedo() && _bridge->_currentOp != BridgeOp::Replay;
+    if (treeStore.bookmarks_remove(nodeId) && isChange) treeStore.pending_edit_db_bookmarks();
 
     auto nodeIter = treeStore.get_node_from_node_id(nodeId);
     if (!nodeIter) {
@@ -2774,6 +2958,7 @@ void CtCommandBridge::BridgeObserver::onNodeDeleted(gint64 nodeId)
     // node and schedule it for DB removal (covers both forward delete and
     // undo-of-add; pending_new_db_node cancels the rm_set entry on re-add).
     treeStore.pending_rm_db_nodes({nodeId});
+    if (isChange) win.update_window_save_needed();
 }
 
 void CtCommandBridge::BridgeObserver::onNodeMoved(gint64 nodeId, gint64 newParentId, int newPosition)
@@ -2854,9 +3039,14 @@ void CtCommandBridge::BridgeObserver::onNodeMoved(gint64 nodeId, gint64 newParen
     auto gtkStore = treeStore.get_store();
     auto& win = *_bridge->_pMainWin;
     CtTreeIter currSel = win.curr_tree_iter();
-    if (currSel && currSel.get_node_id() == nodeId) {
+    const gint64 shownId = currSel ? currSel.get_node_id() : 0;
+    const bool isShownMoved = savedState.count(shownId) > 0; // it, or a node above it
+    if (isShownMoved) {
         win.resetPrevTreeIter();
     }
+    // the page that is shown stays, also while its row is not there
+    _bridge->_keepsShownPage = isShownMoved && _bridge->_staysOnPage;
+    auto keepsGuard = scope_guard([this](void*) { _bridge->_keepsShownPage = false; });
     gtkStore->erase(static_cast<Gtk::TreeModel::iterator>(nodeIter));
 
     // Determine new parent iter
@@ -2972,8 +3162,13 @@ void CtCommandBridge::BridgeObserver::onNodeMoved(gint64 nodeId, gint64 newParen
 
     // Keep the moved node selected
     CtTreeIter movedIter = treeStore.get_node_from_node_id(nodeId);
-    if (movedIter) {
+    if (movedIter && !_bridge->_staysOnPage) {
         treeView.set_cursor_safe(movedIter);
+    }
+    else if (_bridge->_keepsShownPage) {
+        const CtTreeIter shownIter = treeStore.get_node_from_node_id(shownId);
+        treeView.set_cursor_safe(shownIter);
+        win.setPrevTreeIter(shownIter);
     }
 
     _bridge->_pMainWin->update_window_save_needed();

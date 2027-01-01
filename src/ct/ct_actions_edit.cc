@@ -52,23 +52,14 @@ CtTextRange include_trailing_newline_if_any(CtTextRange range)
 // Step Back for the Current Node, if Possible
 void CtActions::requested_step_back()
 {
-    CtTreeIter currTreeIter = _pCtMainWin->curr_tree_iter();
-    if (not currTreeIter) {
-        spdlog::debug("Undo: No current tree iter, returning");
-        return;
-    }
-    if (not _is_curr_node_not_read_only_or_error()) {
-        spdlog::debug("Undo: Current node is read-only or error");
-        return;
-    }
+    if (not _is_step_allowed_or_error()) return;
     // What is half drawn is not a step yet
     auto pOverlay = _pCtMainWin->get_drawing_overlay();
     if (pOverlay and pOverlay->cancelDrag()) return;
 
     auto pBridge = _pCtMainWin->get_command_bridge();
     if (pBridge && pBridge->canUndo()) {
-        pBridge->undo();
-        _pCtMainWin->update_window_save_needed(CtSaveNeededUpdType::nbuf);
+        if (pBridge->undo() and _pCtMainWin->curr_tree_iter()) _pCtMainWin->update_window_save_needed(CtSaveNeededUpdType::nbuf);
         // Note: Menu updates happen on-demand via signal_show_menu()
     } else {
         spdlog::debug("Undo: No undo available (canUndo=false)");
@@ -78,16 +69,13 @@ void CtActions::requested_step_back()
 // Step Ahead for the Current Node, if Possible
 void CtActions::requested_step_ahead()
 {
-    CtTreeIter currTreeIter = _pCtMainWin->curr_tree_iter();
-    if (not currTreeIter) return;
-    if (not _is_curr_node_not_read_only_or_error()) return;
+    if (not _is_step_allowed_or_error()) return;
     auto pOverlay = _pCtMainWin->get_drawing_overlay();
     if (pOverlay and pOverlay->cancelDrag()) return;
 
     auto pBridge = _pCtMainWin->get_command_bridge();
     if (pBridge && pBridge->canRedo()) {
-        pBridge->redo();
-        _pCtMainWin->update_window_save_needed(CtSaveNeededUpdType::nbuf);
+        if (pBridge->redo() and _pCtMainWin->curr_tree_iter()) _pCtMainWin->update_window_save_needed(CtSaveNeededUpdType::nbuf);
         // Note: Menu updates happen on-demand via signal_show_menu()
     }
 }
@@ -250,6 +238,7 @@ void CtActions::table_insert()
         if (pBridge && pBridge->isActive()) {
             gint64 nodeId = _pCtMainWin->curr_tree_iter().get_node_id();
             auto desc = extractWidgetDesc(pCtTable, charOffset);
+            auto node = pBridge->getDocumentModel()->getNodeById(nodeId);
             if (has_selection) {
                 auto compound = std::make_unique<CompoundCommand>("Insert table from selection");
                 compound->setDocumentModel(pBridge->getDocumentModel());
@@ -259,6 +248,8 @@ void CtActions::table_insert()
                 auto delCmd = std::make_unique<DeleteRangeCommand>(
                     pBridge->getDocumentModel(), nodeId, selStart, selLength, selStart, selStart);
                 compound->addCommand(std::move(delCmd));
+                // each command is made when the text is the one that it changes
+                if (node) node->getContent().deleteRange(selStart, selLength);
                 auto insCmd = std::make_unique<InsertWidgetDeltaCommand>(
                     pBridge->getDocumentModel(), nodeId, charOffset, desc, "Insert table");
                 compound->addCommand(std::move(insCmd));
@@ -269,13 +260,7 @@ void CtActions::table_insert()
                     pBridge->getDocumentModel(), nodeId, charOffset, desc, "Insert table");
                 pBridge->addCommandToStack(std::move(cmd));
             }
-            auto node = pBridge->getDocumentModel()->getNodeById(nodeId);
-            if (node) {
-                if (has_selection) {
-                    node->getContent().deleteRange(selStart, selLength);
-                }
-                node->getContent().insertWidget(charOffset, desc);
-            }
+            if (node) node->getContent().insertWidget(charOffset, desc);
         }
         return;
     }
@@ -464,7 +449,13 @@ void CtActions::embfile_insert_path(const std::string& filepath)
                 return;
             }
         }
-        blob = Glib::file_get_contents(filepath);
+        try {
+            blob = Glib::file_get_contents(filepath);
+        }
+        catch (const Glib::Error& error) { // not a std::exception in GTK3
+            CtDialogs::error_dialog(str::xml_escape(str::format(_("The file '%s' could not be imported."), filepath) + "\n\n" + error.what()), *_pCtMainWin);
+            return;
+        }
     }
 
     // RT-5: Route to cell buffer when a rich table cell is focused.

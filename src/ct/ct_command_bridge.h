@@ -66,6 +66,10 @@ public:
     // Registers every child of parentIter (root level when invalid) that the
     // model does not know yet. Used after imports, which create GTK rows only.
     void registerNewChildrenInModel(Gtk::TreeModel::iterator parentIter);
+    // After an import has put nodes in the tree, behind the numBefore children that parentIter had: one step for the undo.
+    // With newIds (the numbers of the nodes in the other document, and the new ones) the links follow the new numbers
+    void recordNewNodes(Gtk::TreeModel::iterator parentIter, size_t numBefore, const std::string& description,
+                        const std::map<gint64, gint64>* pNewIds = nullptr);
 
     // Synchronize model with current GTK tree state
     void syncModelFromTree();
@@ -80,8 +84,9 @@ public:
     void addCommandToStack(std::unique_ptr<CtCommand> cmd);
 
     // Undo/Redo operations
-    void undo();
-    void redo();
+    // False when there was nothing to do, or when it could not be done. The user is told then
+    bool undo();
+    bool redo();
     bool canUndo() const;
     bool canRedo() const;
 
@@ -98,6 +103,8 @@ public:
     void endTextEditSession();
     void cancelTextEditSession();
     void onCursorMoved();
+    // The user may be about to change the text of the page on the screen. From now on it is recorded
+    void recordPage();
 
     // Format change helpers (captures before/after for undo)
     void beginFormatChange(gint64 nodeId, const std::string& formatType);
@@ -141,9 +148,13 @@ public:
             || _currentOp == BridgeOp::Replay;
     }
 
+    bool isUndoingOrRedoing() const { return _currentOp == BridgeOp::ExecutingUndo || _currentOp == BridgeOp::ExecutingRedo; }
+
     // Flash animation: set/clear the Replay bridge op to suppress signal handling
     void beginReplay() { _currentOp = BridgeOp::Replay; }
     void endReplay();
+    // The page of the last rebuild is laid out: from now on it can be scrolled
+    void endScrollFixup() { _scrollFixupConnection.disconnect(); }
 
     // What a timeline entry records: a command run, or a command undone or redone
     enum class TimelineStep { Run, Undo, Redo };
@@ -227,6 +238,10 @@ public:
 
     void setPendingCursorPos(int pos) { _pendingCursorPos = pos; }
     void setPendingScrollPos(double pos) { _pendingScrollPos = pos; }
+    // A node that is moved meanwhile is not shown: the change is not of the user
+    void setStaysOnPage(bool stays) { _staysOnPage = stays; }
+    // The row of the page that is shown is being moved, and the page stays as it is
+    bool keepsShownPage() const { return _keepsShownPage; }
 
     // Apply a rich-cell content change to both the model and the live cell widget
     // in-place, bypassing the full buffer/widget rebuild path. Used by
@@ -244,7 +259,11 @@ private:
     // Shared implementation of undo() and redo()
     std::optional<std::pair<int, int>> _getTableCellY(int tableOffset, const std::pair<int, int>& tableCell) const;
     bool _scrollToTableCell(gint64 nodeId, int tableOffset, const std::pair<int, int>& tableCell, double scrollPos);
-    void _undoRedo(bool isUndo);
+    bool _undoRedo(bool isUndo);
+    bool _undoRedoAndTell(bool isUndo);
+    // Whether the step may be undone or redone in the tree and with the protected areas of now.
+    // The user is told or asked
+    bool _isStepAllowed(const CtCommand& cmd, bool isUndo);
 
     // Helper to update buffer from XML
     void updateBufferFromXml(Glib::RefPtr<Gtk::TextBuffer> buffer, const Glib::ustring& xml, const std::string& syntax = "custom-colors", const CtTreeIter* treeIter = nullptr);
@@ -307,6 +326,10 @@ private:
     // can distinguish replay from the gap before session restart).
     bool _inCommandExecution{false};
 
+    // Why the last undo or redo was not done. The user was told already when a protected area is the reason
+    enum class StepRefusal { None, OtherText, OtherNodes, Told };
+    StepRefusal _stepRefusal{StepRefusal::None};
+
     // Format change tracking
     gint64 _formatChangeNodeId{0};
     std::string _captureFormatType;
@@ -363,6 +386,12 @@ private:
     // node skips the full buffer rebuild — used by applyRichCellInPlace which
     // updates the live cell widget directly.
     gint64 _skipNextRebuildNodeId{-1};
+
+    // The last command, undo or redo has put nodes in the tree, that have no number among their siblings yet
+    bool _areNodesAdded{false};
+    void _numberAddedNodes();
+    bool _staysOnPage{false};
+    bool _keepsShownPage{false};
 
     // Node ID whose model was last kept in sync by a clean session end.
     // When beginTextEditSession is called for the same node, the expensive

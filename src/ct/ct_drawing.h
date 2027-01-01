@@ -159,8 +159,10 @@ public:
 
     void setDrawingMode(bool on);
     bool isDrawingMode() const { return _drawingMode; }
-    // False when nothing is being dragged
+    // Also of a line with several points that is not finished. False when there is nothing to cancel
     bool cancelDrag();
+    // Something is being dragged or drawn, or a line with several points is not finished
+    bool is_in_the_middle() const { return CtDrawingDragType::None != _dragType or _polylineActive or _bezierActive; }
 
     void setDeleteStrokeMode(bool on) { _deleteStrokeMode = on; }
     bool isDeleteStrokeMode() const { return _deleteStrokeMode; }
@@ -265,6 +267,8 @@ private:
     void _pasteStrokes(double canvasX = -1.0, double canvasY = -1.0);
     void _deleteSelectedStrokes();
     void _clearStrokeSelection();
+    void _chooseCanvas(int canvasIdx);
+    void _cancelAndLeave();
     void _applyPropertyToSelection(std::function<void(CtDrawingStroke&)> mutate);
     void _recordCanvasEditPos(double widgetX, double widgetY);
 

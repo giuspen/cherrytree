@@ -28,6 +28,8 @@
 #include "ct_command_bridge.h"
 #include "ct_node_commands.h"
 #include "ct_codebox.h"
+#include "ct_dialogs.h"
+#include "ct_table.h"
 #include "ct_storage_control.h"
 #include <gtest/gtest.h>
 #include <nlohmann/json.hpp>
@@ -364,7 +366,7 @@ void TestAgentServerApp::_run_tests(CtMainWin* pWin)
             "\t◇ under /run/user/<id>/ (usually) and snake_case_name\n"
             "☐ a task with a link and https://example.org\n"
             "\n"
-            "⟦#0 table 3x2⟧\nTool | What it does\nlist_tree | List (all) the nodes\nread_node | Read | a node\n⟦/table⟧\n"
+            "⟦#0 rich_table 3x2⟧\nTool | What it does\nlist_tree | List (all) the nodes\nread_node | Read | a node\n⟦/table⟧\n"
             "\n"
             "Ünïcödé ⟦ text\n"
             "⟦#1 codebox plain-text " + codeboxSize + " fit⟧\na  ->  b\n⟦/codebox⟧\n"
@@ -413,6 +415,18 @@ void TestAgentServerApp::_run_tests(CtMainWin* pWin)
     EXPECT_NE(std::string::npos, call_err(pWin, "add_node", {{"name", "X"}, {"parent_id", 99999999}}).find("not found"));
 
     // --- replace_text ---
+    // a page that cannot be read is not empty: nothing may be put in its place
+    {
+        auto f_iter = [&]() { return pWin->get_tree_store().get_node_from_node_id(child["id"].get<gint64>()); };
+        pWin->get_tree_view().set_cursor_safe(pWin->get_tree_store().get_node_from_node_id(parentId));
+        const Glib::RefPtr<Gtk::TextBuffer> pBuffer = f_iter().get_node_text_buffer();
+        const std::string syntax = f_iter().get_node_syntax_highlighting();
+        f_iter()->set_value(pWin->get_tree_store().get_columns().rColTextBuffer, Glib::RefPtr<Gtk::TextBuffer>{}); // it has no row in the file
+        EXPECT_NE(std::string::npos, call_err(pWin, "insert_text", {{"id", child["id"]}, {"text", "more"}, {"markdown", false}}).find("cannot be read"));
+        EXPECT_NE(std::string::npos, call_err(pWin, "delete_node", {{"id", parentId}}).find("cannot be read"));
+        ASSERT_TRUE(f_iter());
+        f_iter()->set_value(pWin->get_tree_store().get_columns().rColTextBuffer, pBuffer);
+    }
     call_ok(pWin, "replace_text", {{"id", parentId}, {"old_text", "Some"}, {"new_text", "Any"}});
     EXPECT_NE(std::string::npos, node_text(pWin, parentId).find("Any bold text"));
     EXPECT_NE(std::string::npos, call_err(pWin, "replace_text", {{"id", parentId}, {"old_text", "zzz"}, {"new_text", "y"}}).find("not found"));
@@ -1031,4 +1045,753 @@ TEST(AgentServerGUI, AllTests)
     const int ret_val = app.run(vecArgs.size(), pp_args);
     g_strfreev(pp_args);
     ASSERT_EQ(0, ret_val);
+}
+
+// ─── The user and other documents ─────────────────────────────────────────────
+
+class AgentGui : public ::testing::Test
+{
+protected:
+    class App : public CtApp
+    {
+    public:
+        App(AgentGui& rTest, std::function<void()> steps)
+         : CtApp{"_test_agent", Gio::APPLICATION_NON_UNIQUE}
+         , _rTest{rTest}
+         , _steps{std::move(steps)}
+        { _no_gui = true; }
+    private:
+        void on_activate() override
+        {
+            _on_startup();
+            auto quitGuard = scope_guard([this](void*) { quit(); });
+            _rTest.f_newWindow = [this]() {
+                CtMainWin* const pNewWin = _create_window(false/*no_gui*/);
+                pNewWin->show_all();
+                return pNewWin;
+            };
+            _rTest.prepare();
+            if (not ::testing::Test::HasFatalFailure()) _steps();
+            for (CtMainWin* const pWindow : std::vector<CtMainWin*>{_rTest.windows}) _rTest.close_window(pWindow);
+        }
+        AgentGui& _rTest;
+        std::function<void()> _steps;
+    };
+    void run(std::function<void()> steps)
+    {
+        gchar* const pDir = g_dir_make_tmp("ct_agent_gui_XXXXXX", nullptr);
+        ASSERT_TRUE(pDir);
+        folder = fs::path{pDir};
+        g_free(pDir);
+        CtAgentServer::set_confirm_hook([this](const std::string& summary, const std::vector<std::string>& details) {
+            asked.push_back(summary);
+            for (const std::string& detail : details) asked.back() += " | " + detail;
+            return answer;
+        });
+        CtAgentServer::set_window_hook([this]() { return pWin; });
+        CtAgentServer::reset_session();
+        auto guard = scope_guard([this](void*) {
+            CtAgentServer::instance().stop();
+            CtAgentServer::set_confirm_hook(nullptr);
+            CtAgentServer::set_window_hook(nullptr);
+            CtAgentServer::reset_session();
+            fs::remove_all(folder);
+        });
+        g_log_set_handler("Gtk", G_LOG_LEVEL_WARNING, +[](const gchar*, GLogLevelFlags, const gchar*, gpointer){}, nullptr);
+        App app{*this, std::move(steps)};
+        app.run(0, nullptr);
+    }
+    void prepare()
+    {
+        {
+            // the test document has the old format, and there is a message about it
+            sigc::connection answers = Glib::signal_timeout().connect([]() {
+                for (Gtk::Window* const pWindow : Gtk::Window::list_toplevels()) {
+                    if (auto pDialog = dynamic_cast<Gtk::Dialog*>(pWindow)) pDialog->response(Gtk::RESPONSE_OK);
+                }
+                return true;
+            }, 20);
+            CtMainWin* const pFirst = f_newWindow();
+            windows.push_back(pFirst);
+            EXPECT_TRUE(pFirst->file_open(UT::testCtbDocPath, "", ""));
+            for (const char* name : {"a.ctbx", "b.ctbx"}) EXPECT_TRUE(pFirst->file_save_as(path_of(name).string(), CtDocType::SQLite, ""));
+            answers.disconnect();
+            close_window(pFirst);
+        }
+        pWin = open("a.ctbx");
+        pWin->get_ct_config()->customBackupDirOn = true;
+        pWin->get_ct_config()->customBackupDir = (folder / "backups").string();
+        pWin->get_ct_config()->agentConfirmDeletions = true;
+        ASSERT_EQ(0, g_mkdir_with_parents((folder / "backups").c_str(), 0700));
+        pWinA = pWin;
+        pageId = pWin->get_tree_store().get_ct_iter_first().get_node_id();
+    }
+    // The same document with another name. The numbers of the nodes are the same in both
+    void open_second()
+    {
+        pWinB = open("b.ctbx");
+        ASSERT_EQ(pageId, pWinB->get_tree_store().get_ct_iter_first().get_node_id());
+    }
+    fs::path path_of(const char* name) const { return folder / name; }
+    CtMainWin* open(const char* name)
+    {
+        CtMainWin* const pNew = f_newWindow();
+        EXPECT_TRUE(pNew->file_open(path_of(name), "", ""));
+        windows.push_back(pNew);
+        drain_events();
+        return pNew;
+    }
+    void close_window(CtMainWin* pWindow)
+    {
+        drain_events(); // a new window has work waiting for the main loop
+        windows.erase(std::find(windows.begin(), windows.end(), pWindow));
+        pWindow->force_exit() = true;
+        pWindow->get_application()->remove_window(*pWindow); // it is deleted
+    }
+    static std::string text_of(CtMainWin* pWindow, const gint64 nodeId)
+    {
+        return pWindow->get_tree_store().get_node_from_node_id(nodeId).get_node_text_buffer()->get_text().raw();
+    }
+    // As an agent does it, over its connection
+    json request(const std::string& tool, const json& args, bool& rIsError)
+    {
+        const json message{{"jsonrpc", "2.0"}, {"id", 1}, {"method", "tools/call"}, {"params", {{"name", tool}, {"arguments", args}}}};
+        const json result = json::parse(CtAgentServer::instance().handle_message(message.dump()))["result"];
+        drain_events();
+        rIsError = result["isError"].get<bool>();
+        return json::parse(result["content"][0]["text"].get<std::string>());
+    }
+    json ok(const std::string& tool, const json& args)
+    {
+        bool isError{true};
+        const json result = request(tool, args, isError);
+        EXPECT_FALSE(isError) << tool << ": " << result;
+        return result;
+    }
+    std::string err(const std::string& tool, const json& args)
+    {
+        bool isError{false};
+        const json result = request(tool, args, isError);
+        EXPECT_TRUE(isError) << tool << ": " << result;
+        return result.value("error", "");
+    }
+    json new_text(const std::string& text) const { return {{"id", pageId}, {"content", text}, {"markdown", false}}; }
+    CtTreeIter node(const gint64 nodeId) { return pWin->get_tree_store().get_node_from_node_id(nodeId); }
+    CtCommandBridge& bridge() { return *pWin->get_command_bridge(); }
+    gint64 add(const char* name, const json& more = json::object())
+    {
+        json args{{"name", name}};
+        args.update(more);
+        return call_ok(pWin, "add_node", args)["id"].get<gint64>();
+    }
+    void show(const gint64 nodeId)
+    {
+        pWin->get_tree_view().set_cursor_safe(node(nodeId));
+        pWin->get_text_view().mm().grab_focus();
+        drain_events();
+    }
+
+    std::function<CtMainWin*()> f_newWindow;
+    std::vector<CtMainWin*>     windows;
+    std::vector<std::string>    asked;
+    int                         answer{1};
+    fs::path                    folder;
+    CtMainWin*                  pWin{nullptr}; // where the user is
+    CtMainWin*                  pWinA{nullptr};
+    CtMainWin*                  pWinB{nullptr};
+    gint64                      pageId{0};
+};
+
+// The user clicks into the window of another document while the agent works
+TEST_F(AgentGui, TheWindowOfTheUserIsAnotherOne)
+{
+    run([this]() {
+        open_second();
+        const std::string before = text_of(pWinB, pageId);
+        EXPECT_EQ(path_of("a.ctbx").string(), ok("read_node", {{"id", pageId}}).value("document", ""));
+        pWin = pWinB;
+        EXPECT_EQ(path_of("a.ctbx").string(), ok("set_node_content", new_text("of a")).value("document", ""));
+        ok("insert_text", {{"id", pageId}, {"text", "!"}, {"markdown", false}});
+        ok("update_node", {{"id", pageId}, {"name", "Name of a"}});
+        EXPECT_EQ(before, text_of(pWinB, pageId));
+        EXPECT_FALSE(pWinB->get_file_save_needed());
+        EXPECT_EQ("of a!", text_of(pWinA, pageId));
+        EXPECT_EQ("Name of a", pWinA->get_tree_store().get_node_from_node_id(pageId).get_node_name());
+
+        // the agent learns where the user is, and goes there only when it says so
+        json current = ok("get_current_node", json::object());
+        EXPECT_EQ(path_of("a.ctbx").string(), current.value("document", ""));
+        EXPECT_EQ(path_of("b.ctbx").string(), current.value("user_document", ""));
+        ok("set_node_content", new_text("still of a"));
+        EXPECT_EQ("still of a", text_of(pWinA, pageId));
+        current = ok("get_current_node", {{"switch_document", true}});
+        EXPECT_EQ(path_of("b.ctbx").string(), current.value("document", ""));
+        EXPECT_FALSE(current.contains("user_document"));
+        EXPECT_EQ(before, text_of(pWinB, pageId));
+    });
+}
+
+// The agent knows the numbers of the nodes from the other document, or from another day
+TEST_F(AgentGui, TheNodesAreReadBeforeAChange)
+{
+    run([this]() {
+        open_second();
+        const std::string before = text_of(pWinB, pageId);
+        EXPECT_NE(std::string::npos, err("set_node_content", new_text("of another day")).find("read_node"));
+        EXPECT_EQ(before, text_of(pWinA, pageId));
+        ok("list_tree", {{"max_depth", 0}});
+        ok("set_node_content", new_text("of a"));
+        const gint64 newId = ok("add_node", {{"name", "New"}})["id"].get<gint64>();
+        ok("insert_text", {{"id", newId}, {"text", "text"}});
+
+        pWinB->get_tree_view().set_cursor_safe(++pWinB->get_tree_store().get_ct_iter_first());
+        pWin = pWinB;
+        ok("get_current_node", {{"switch_document", true}});
+        for (const auto& item : std::vector<std::pair<std::string, json>>{
+                {"set_node_content", new_text("of a")}, {"insert_text", {{"id", pageId}, {"text", "x"}}}, {"delete_node", {{"id", pageId}}},
+                {"update_node", {{"id", pageId}, {"name", "x"}}}, {"move_node", {{"id", pageId}, {"new_parent_id", 0}}},
+                {"add_node", {{"name", "x"}, {"parent_id", pageId}}}, {"add_canvas", {{"id", pageId}, {"x", 1}, {"y", 1}, {"width", 50}, {"height", 50}}}}) {
+            EXPECT_NE(std::string::npos, err(item.first, item.second).find("b.ctbx")) << item.first;
+        }
+        EXPECT_EQ(before, text_of(pWinB, pageId));
+        EXPECT_FALSE(pWinB->get_file_save_needed());
+        EXPECT_TRUE(asked.empty());
+        ok("read_node", {{"id", pageId}});
+        ok("set_node_content", new_text("of b"));
+        EXPECT_EQ("of b", text_of(pWinB, pageId));
+    });
+}
+
+TEST_F(AgentGui, TheDocumentIsClosed)
+{
+    run([this]() {
+        open_second();
+        const std::string before = text_of(pWinB, pageId);
+        ok("read_node", {{"id", pageId}});
+        close_window(pWinA);
+        pWin = pWinB;
+        for (const char* tool : {"set_node_content", "read_node"}) {
+            const std::string error = err(tool, new_text("of a"));
+            EXPECT_NE(std::string::npos, error.find("a.ctbx")) << error;
+            EXPECT_NE(std::string::npos, error.find("b.ctbx")) << error;
+        }
+        EXPECT_EQ(before, text_of(pWinB, pageId));
+        EXPECT_EQ(path_of("b.ctbx").string(), ok("get_current_node", json::object()).value("document", ""));
+        ok("read_node", {{"id", pageId}});
+        ok("set_node_content", new_text("of b"));
+        EXPECT_EQ("of b", text_of(pWinB, pageId));
+    });
+}
+
+TEST_F(AgentGui, AnotherDocumentInTheSameWindow)
+{
+    run([this]() {
+        ok("read_node", {{"id", pageId}});
+        ASSERT_TRUE(pWin->file_open(path_of("b.ctbx"), "", ""));
+        const std::string before = text_of(pWin, pageId);
+        EXPECT_NE(std::string::npos, err("set_node_content", new_text("of a")).find("b.ctbx"));
+        EXPECT_EQ(before, text_of(pWin, pageId));
+        EXPECT_FALSE(pWin->get_file_save_needed());
+    });
+}
+
+// The same document again is no other document
+TEST_F(AgentGui, TheSameDocumentIsLoadedAgain)
+{
+    run([this]() {
+        ok("read_node", {{"id", pageId}});
+        ASSERT_TRUE(pWin->file_open(path_of("a.ctbx"), "", "", "", true/*is_reload*/));
+        ok("set_node_content", new_text("one"));
+        ASSERT_TRUE(pWin->file_save_as(path_of("c.ctbx").string(), CtDocType::SQLite, ""));
+        EXPECT_EQ(path_of("c.ctbx").string(), ok("set_node_content", new_text("two")).value("document", ""));
+        ASSERT_TRUE(pWin->file_save(false/*need_vacuum*/));
+        // in another window
+        CtMainWin* const pOther = open("c.ctbx");
+        close_window(pWinA);
+        pWin = pOther;
+        ok("set_node_content", new_text("three"));
+        EXPECT_EQ("three", text_of(pWin, pageId));
+    });
+}
+
+// Each agent has its own document
+TEST_F(AgentGui, TwoAgents)
+{
+    run([this]() {
+        open_second();
+        CtAgentServer& server = CtAgentServer::instance();
+        std::string error;
+        ASSERT_TRUE(server.start(error)) << error;
+        const std::string path = CtAgentServer::socket_path("_test_agent");
+        const int first = connect_client(path), second = connect_client(path);
+        ASSERT_GE(first, 0);
+        ASSERT_GE(second, 0);
+        const auto f_call = [&](const int fd, const std::string& tool, const json& args) {
+            const json message{{"jsonrpc", "2.0"}, {"id", 1}, {"method", "tools/call"}, {"params", {{"name", tool}, {"arguments", args}}}};
+            EXPECT_TRUE(send_client(fd, message.dump() + "\n"));
+            const std::vector<json> replies = receive_client(fd, 1);
+            ASSERT_EQ(1u, replies.size());
+            EXPECT_FALSE(replies[0]["result"]["isError"].get<bool>()) << replies[0];
+        };
+        f_call(first, "read_node", {{"id", pageId}});
+        pWin = pWinB;
+        f_call(second, "read_node", {{"id", pageId}});
+        f_call(first, "set_node_content", new_text("first"));
+        f_call(second, "set_node_content", new_text("second"));
+        EXPECT_EQ("first", text_of(pWinA, pageId));
+        EXPECT_EQ("second", text_of(pWinB, pageId));
+        close_client(first);
+        close_client(second);
+    });
+}
+
+// Work in another document does not start the count of the removed text again
+TEST_F(AgentGui, RemovedTextIsCountedForEachDocument)
+{
+    run([this]() {
+        open_second();
+        for (CtMainWin* const pWindow : {pWinA, pWinB}) call_ok(pWindow, "set_node_content", new_text(std::string(3000, 'x')));
+        CtAgentServer::reset_session();
+        asked.clear();
+        const auto f_remove = [&](CtMainWin* pWindow, const size_t num) {
+            call_ok(pWindow, "replace_text", {{"id", pageId}, {"old_text", std::string(num, 'x')}, {"new_text", ""}, {"replace_all", true}});
+        };
+        f_remove(pWinA, 1900);
+        f_remove(pWinB, 1900);
+        EXPECT_TRUE(asked.empty());
+        f_remove(pWinA, 900);
+        EXPECT_EQ(1u, asked.size());
+    });
+}
+
+// Without an error the agent would hear that all went well, and a part of the page would be gone
+TEST_F(AgentGui, WrongXmlIsRefused)
+{
+    run([this]() {
+        const gint64 id = add("Page", {{"content", "the text"}, {"markdown", false}});
+        const size_t numSteps = bridge().getUndoStackDescriptions().size();
+        const auto f_table = [](const std::string& attributes, const std::string& rows) { return "<table " + attributes + ">" + rows + "</table>"; };
+        const std::string row{"<row><cell><rich_text>cell</rich_text></cell></row>"};
+        const std::string png{"iVBORw0KGgo="};
+        // the XML, and what the error has to name
+        const std::vector<std::pair<std::string, std::string>> cases{
+            {"<node><rich_text>new</rich_text></node>", "node"},
+            {"outside<rich_text>new</rich_text>", "outside"},
+            {"<rich_text>new</rich_text> <rich_text>text</rich_text>", "rich_text"},
+            {"<p>new</p>", "p"},
+            {"<rich_text>one <b>two</b> three</rich_text>", "b"},
+            {"<rich_text bold=\"true\">new</rich_text>", "bold"},
+            {"<rich_text foreground=\"reddish\">new</rich_text>", "reddish"},
+            {"<rich_text scale=\"h9\">new</rich_text>", "h9"},
+            {"<rich_text weight=\"bold\">new</rich_text>", "weight"},
+            {"<rich_text indent=\"much\">new</rich_text>", "much"},
+            {"<rich_text link=\"https://example.com\">new</rich_text>", "link"},
+            {"<rich_text link=\"node abc\">new</rich_text>", "link"},
+            {"<rich_text link=\"webs\">new</rich_text>", "link"},
+            {f_table("col_max=\"60\"", row), "is_rich"},
+            {f_table("is_rich=\"1\" col_max=\"auto\"", row), "auto"},
+            {f_table("is_rich=\"1\" col_max=\"\"", row), "col_max"},
+            {f_table("is_rich=\"1\" col_max=\"99999999999\"", row), "99999999999"},
+            {f_table("is_rich=\"1\" col_widths=\"60,wide\"", row), "wide"},
+            {f_table("is_rich=\"1\" ts_lastsave=\"yesterday\"", row), "yesterday"},
+            {f_table("is_rich=\"1\" cell_bg_colors=\"red\"", row), "cell_bg_colors"},
+            {f_table("is_rich=\"1\" colour=\"red\"", row), "colour"},
+            {f_table("is_rich=\"1\"", ""), "table"},
+            {f_table("is_rich=\"1\"", "<row></row>"), "row"},
+            {f_table("is_rich=\"1\"", "text" + row), "text"},
+            {f_table("is_rich=\"1\"", "<tr><td>x</td></tr>"), "tr"},
+            {f_table("is_rich=\"1\"", "<row><cell>x<rich_text>y</rich_text></cell></row>"), "cell"},
+            {f_table("is_rich=\"1\"", "<row><cell><rich_text>a<i>b</i></rich_text></cell></row>"), "i"},
+            {f_table("is_rich=\"1\"", "<row><cell>" + f_table("is_rich=\"1\"", row) + "</cell></row>"), "table"},
+            {"<encoded_png link=\"\"/>", "encoded_png"},
+            {"<encoded_png>not base64!</encoded_png>", "encoded_png"},
+            {"<encoded_png>" + png + "<b/></encoded_png>", "b"},
+            {"<encoded_png display_width=\"wide\">" + png + "</encoded_png>", "wide"},
+            {"<encoded_png filename=\"a.txt\" time=\"now\">YQ==</encoded_png>", "now"},
+            {"<encoded_png anchor=\"a\" justification=\"top\"/>", "top"},
+            {"<encoded_png anchor=\"a\" keep=\"first\"/>", "first"}};
+        for (const auto& item : cases) {
+            const std::string error = call_err(pWin, "set_node_content", {{"id", id}, {"format", "xml"}, {"content", item.first}});
+            EXPECT_NE(std::string::npos, error.find(item.second)) << item.first << "\n" << error;
+            EXPECT_EQ("the text", node_text(pWin, id)) << item.first;
+            ASSERT_EQ(numSteps, bridge().getUndoStackDescriptions().size()) << item.first;
+        }
+        EXPECT_TRUE(asked.empty());
+    });
+}
+
+// What is accepted can be saved, and is the same when the document is opened again
+TEST_F(AgentGui, AcceptedXmlCanBeSaved)
+{
+    run([this]() {
+        const std::string row{"<row><cell><rich_text>cell</rich_text></cell><cell>plain</cell></row>"};
+        std::vector<gint64> ids;
+        for (const std::string& xml : std::vector<std::string>{
+                "",
+                "<rich_text/>",
+                "\n  <rich_text weight=\"heavy\" foreground=\"#c00\" indent=\"2\">new</rich_text>\n  <rich_text link=\"webs https://a.b\">text</rich_text>\n",
+                "<table is_rich=\"1\" cell_bg_colors=\"0,0:#ff0000;1,1:#00ff00\" col_widths=\"10,20\">" + row + row + "</table>",
+                "<table is_rich=\"1\" col_min=\"60\" col_max=\"60\" col_widths=\"\"><row><cell><encoded_png anchor=\"in\"/></cell></row></table>",
+                "<table><row><cell>an old</cell><cell>table</cell></row></table>",
+                "<codebox frame_width=\"500\" frame_height=\"100\" width_in_pixels=\"1\" syntax_highlighting=\"sh\">ls</codebox>",
+                "<encoded_png filename=\"a.txt\" time=\"5\">YQ==</encoded_png><encoded_png filename=\"__ct_special.tex\">x^2</encoded_png>"}) {
+            ids.push_back(add("Page", {{"content", "old"}}));
+            call_ok(pWin, "set_node_content", {{"id", ids.back()}, {"format", "xml"}, {"content", xml}});
+        }
+        const auto f_read = [&]() {
+            std::vector<std::string> pages;
+            for (const gint64 id : ids) pages.push_back(node_text(pWin, id));
+            return pages;
+        };
+        const std::vector<std::string> before = f_read();
+        EXPECT_EQ("newtext", before[2]);
+        ASSERT_TRUE(pWin->file_save_as(path_of("saved.ctbx").string(), CtDocType::SQLite, ""));
+        EXPECT_EQ(before, f_read());
+    });
+}
+
+// The XML of each page of a document is right when it comes back
+TEST_F(AgentGui, TheXmlOfAPageIsAccepted)
+{
+    run([this]() {
+        const auto f_xml = [this](const gint64 id) {
+            const CtTreeIter iter = node(id);
+            return buildContentFromBuffer(iter.get_node_text_buffer(), iter.get_anchored_widgets()).toXml().raw();
+        };
+        // an agent cannot change a shared node
+        CtSharedNodesMap sharedNodesMap;
+        (void)pWin->get_tree_store().populate_shared_nodes_map(sharedNodesMap);
+        std::set<gint64> sharedNodeIds;
+        for (const auto& item : sharedNodesMap) {
+            sharedNodeIds.insert(item.first);
+            sharedNodeIds.insert(item.second.begin(), item.second.end());
+        }
+        int numPages{0};
+        const json tree = call_ok(pWin, "list_tree", json::object());
+        for (const json& item : tree["nodes"]) {
+            const gint64 id = item["id"].get<gint64>();
+            if (not node(id).get_node_is_rich_text() or sharedNodeIds.count(id)) continue;
+            node(id).set_node_read_only(false);
+            const std::string xml = unwrap_note(call_ok(pWin, "read_node", {{"id", id}, {"format", "xml"}})["xml"].get<std::string>());
+            const std::string before = f_xml(id);
+            call_ok(pWin, "set_node_content", {{"id", id}, {"format", "xml"}, {"content", xml}});
+            EXPECT_EQ(before, f_xml(id)) << item["name"];
+            ++numPages;
+        }
+        EXPECT_GE(numPages, 2);
+        EXPECT_TRUE(asked.empty()) << asked.front();
+    });
+}
+
+TEST_F(AgentGui, QuestionForWhatIsInTheTables)
+{
+    run([this]() {
+        const gint64 id = add("Page");
+        const auto f_png = [](const int width) {
+            auto pixbuf = Gdk::Pixbuf::create(Gdk::COLORSPACE_RGB, false, 8, width, 3);
+            pixbuf->fill(0xff0000ff);
+            gchar* pBuffer{nullptr};
+            gsize size{0};
+            pixbuf->save_to_buffer(pBuffer, size, "png");
+            const std::string encoded = Glib::Base64::encode(std::string{pBuffer, size});
+            g_free(pBuffer);
+            return "<encoded_png link=\"\">" + encoded + "</encoded_png>";
+        };
+        const std::string file{"<encoded_png filename=\"plan.txt\" time=\"5\">YQ==</encoded_png>"};
+        const auto f_cell = [](const std::string& in) { return "<cell>" + in + "</cell>"; };
+        const auto f_text = [](const std::string& text) { return "<rich_text>" + text + "</rich_text>"; };
+        const auto f_table = [](const std::vector<std::string>& rows) {
+            std::string ret{"<table is_rich=\"1\" col_min=\"60\" col_max=\"60\" col_widths=\"\">"};
+            for (const std::string& row : rows) ret += "<row>" + row + "</row>";
+            return ret + "</table>";
+        };
+        // True when the user was asked. The answer is no, and then nothing may have changed
+        const auto f_asks = [&](const std::string& from, const std::string& tool, json args) {
+            pWin->get_ct_config()->agentConfirmDeletions = false;
+            call_ok(pWin, "set_node_content", {{"id", id}, {"format", "xml"}, {"content", from}});
+            pWin->get_ct_config()->agentConfirmDeletions = true;
+            CtAgentServer::reset_session();
+            asked.clear();
+            answer = 0;
+            args["id"] = id;
+            const json before = call_ok(pWin, "read_node", {{"id", id}, {"format", "xml"}})["xml"];
+            bool isError{false};
+            (void)CtAgentServer::call_tool(pWin, tool, args.dump(), isError);
+            answer = 1;
+            EXPECT_EQ(isError, not asked.empty()) << tool;
+            if (isError) { EXPECT_EQ(before, call_ok(pWin, "read_node", {{"id", id}, {"format", "xml"}})["xml"]); }
+            return isError;
+        };
+        const auto f_xml = [](const std::string& to) { return json{{"format", "xml"}, {"content", to}}; };
+        const std::string two = f_cell(f_text("a")) + f_cell(f_text("b"));
+        const std::string table = f_table({two, two, two});
+        const std::string set{"set_node_content"};
+
+        // the table stays, or its text is another one
+        EXPECT_FALSE(f_asks(table, set, f_xml(f_text("new") + table)));
+        EXPECT_FALSE(f_asks(table, set, f_xml(f_table({two, f_cell(f_text("a")) + f_cell(f_text("c")), two}))));
+        EXPECT_FALSE(f_asks(table, set, f_xml(f_table({two, two, two, two}))));
+        // rows, columns and a whole table
+        EXPECT_TRUE(f_asks(table, set, f_xml(f_table({two, two}))));
+        EXPECT_TRUE(f_asks(table, set, f_xml(f_table({f_cell(f_text("a")), f_cell(f_text("a")), f_cell(f_text("a"))}))));
+        EXPECT_TRUE(f_asks(table, set, {{"content", "| x |\n| --- |\n"}}));
+        // a lot of text in the cells
+        const std::string big = f_table({f_cell(f_text(std::string(1500, 'a'))) + f_cell(f_text(std::string(1500, 'b')))});
+        EXPECT_TRUE(f_asks(big, set, f_xml(f_table({f_cell(f_text("a")) + f_cell(f_text("b"))}))));
+        EXPECT_NE(std::string::npos, asked.front().find("2998 characters")) << asked.front();
+        // pictures and files in the cells
+        const auto f_with = [&](const std::string& object) { return f_table({f_cell(f_text("a") + object) + f_cell(f_text("b"))}); };
+        for (const std::string& object : {f_png(4), file}) {
+            EXPECT_FALSE(f_asks(f_with(object), set, f_xml(f_text("new") + f_with(object))));
+            EXPECT_TRUE(f_asks(f_with(object), set, f_xml(f_table({two}))));
+        }
+        EXPECT_NE(std::string::npos, asked.front().find("plan.txt")) << asked.front();
+        // another picture in the place of the old one
+        EXPECT_TRUE(f_asks(f_png(4), set, f_xml(f_png(5))));
+        EXPECT_TRUE(f_asks(f_with(f_png(4)), set, f_xml(f_with(f_png(5)))));
+        EXPECT_FALSE(f_asks(f_png(4) + f_png(5), set, f_xml("<encoded_png keep=\"1\"/><encoded_png keep=\"0\"/>")));
+        EXPECT_TRUE(f_asks(f_png(4) + f_png(5), set, f_xml("<encoded_png keep=\"1\"/>")));
+        // the text of a formula counts as text
+        const auto f_latex = [](const std::string& source) { return "<encoded_png filename=\"__ct_special.tex\">" + source + "</encoded_png>"; };
+        EXPECT_FALSE(f_asks(f_latex("x^2"), set, f_xml(f_latex("x^3"))));
+        EXPECT_TRUE(f_asks(f_latex(std::string(2500, 'x')), set, f_xml(f_latex("y"))));
+        // the place of an object is a character of the text
+        call_ok(pWin, "set_node_content", {{"id", id}, {"format", "xml"}, {"content", f_text("a") + f_png(4)}});
+        EXPECT_NE("", call_err(pWin, "replace_text", {{"id", id}, {"old_text", "a\xEF\xBF\xBC"}, {"new_text", ""}}));
+        EXPECT_EQ(1u, node(id).get_anchored_widgets().size());
+
+        // the agent can only see an object in a cell when it is told
+        call_ok(pWin, "set_node_content", {{"id", id}, {"format", "xml"}, {"content",
+            f_table({f_cell(f_text("be") + file + f_text("fore")) + "<cell/>"})}});
+        const json shown = call_ok(pWin, "read_node", {{"id", id}});
+        EXPECT_NE(std::string::npos, shown["text"].get<std::string>().find("be\u27e6file plan.txt\u27e7fore | ")) << shown["text"];
+        ASSERT_EQ(1u, shown["objects"][0]["objects_in_cells"].size()) << shown;
+        EXPECT_EQ("file", shown["objects"][0]["objects_in_cells"][0]["kind"]);
+    });
+}
+
+TEST_F(AgentGui, QuestionForADrawingThatIsReplaced)
+{
+    run([this]() {
+        const gint64 id = add("Page");
+        call_ok(pWin, "add_canvas", {{"id", id}, {"x", 10}, {"y", 10}, {"width", 300}, {"height", 150}});
+        json points = json::array();
+        for (int i = 0; i < 100; ++i) points.push_back(json::array({i, 50 + i % 7}));
+        const auto f_edit = [&](const json& op) { return json{{"id", id}, {"canvas_index", 0}, {"operations", json::array({op})}}; };
+        call_ok(pWin, "edit_canvas", f_edit({{"op", "add"}, {"type", "freehand"}, {"points", points}}));
+        call_ok(pWin, "edit_canvas", f_edit({{"op", "add"}, {"type", "text"}, {"x", 1}, {"y", 1}, {"text", std::string(2500, 't')}}));
+        asked.clear();
+        call_ok(pWin, "edit_canvas", f_edit({{"op", "update"}, {"index", 0}, {"color", "#ff0000"}}));
+        EXPECT_TRUE(asked.empty());
+        answer = 0;
+        (void)call_err(pWin, "edit_canvas", f_edit({{"op", "update"}, {"index", 0}, {"points", json::array({json::array({1, 1}), json::array({2, 2})})}}));
+        (void)call_err(pWin, "edit_canvas", f_edit({{"op", "update"}, {"index", 1}, {"text", "t"}}));
+        EXPECT_EQ(2u, asked.size());
+        const auto strokes = bridge().getDocumentModel()->getNodeById(id)->getDrawingCanvases().at(0).strokes;
+        EXPECT_EQ(100u, strokes.at(0).points.size());
+        EXPECT_EQ(2500u, strokes.at(1).textContent.size());
+    });
+}
+
+// A window or a menu is open: the page has to stay as it is until the end
+TEST_F(AgentGui, NoChangeWhileTheUserIsInTheMiddleOfSomething)
+{
+    run([this]() {
+        const gint64 id = add("Page", {{"content", "the text"}, {"markdown", false}}), otherId = add("Other");
+        call_ok(pWin, "insert_object", {{"id", id}, {"kind", "table"}, {"properties", {{"rows", json::array({json::array({"A"})})}}}});
+        call_ok(pWin, "add_canvas", {{"id", id}, {"x", 50}, {"y", 50}, {"width", 300}, {"height", 200}});
+        show(id);
+        const json stroke{{"op", "add"}, {"type", "rectangle"}, {"x", 1}, {"y", 1}, {"width", 9}, {"height", 9}};
+        const json setCell{{"op", "set_cell"}, {"row", 0}, {"col", 0}, {"text", "x"}};
+        const std::vector<std::pair<std::string, json>> changes{
+            {"select_node", {{"id", otherId}}},
+            {"add_node", {{"name", "New"}}},
+            {"move_node", {{"id", otherId}, {"new_parent_id", id}}},
+            {"delete_node", {{"id", otherId}}},
+            {"update_node", {{"id", id}, {"name", "x"}}},
+            {"replace_text", {{"id", id}, {"old_text", "text"}, {"new_text", "x"}}},
+            {"insert_text", {{"id", id}, {"text", "x"}}},
+            {"set_node_content", {{"id", id}, {"content", "x"}}},
+            {"format_text", {{"id", id}, {"text", "text"}, {"set", {{"bold", true}}}}},
+            {"insert_object", {{"id", id}, {"kind", "anchor"}, {"properties", {{"name", "x"}}}}},
+            {"edit_table", {{"id", id}, {"object_index", 0}, {"expect_kind", "table"}, {"operations", json::array({setCell})}}},
+            {"delete_object", {{"id", id}, {"object_index", 0}, {"expect_kind", "table"}}},
+            {"add_canvas", {{"id", id}, {"x", 1}, {"y", 1}, {"width", 50}, {"height", 50}}},
+            {"update_canvas", {{"id", id}, {"canvas_index", 0}, {"name", "x"}}},
+            {"edit_canvas", {{"id", id}, {"canvas_index", 0}, {"operations", json::array({stroke})}}},
+            {"delete_canvas", {{"id", id}, {"canvas_index", 0}}}};
+        asked.clear();
+        const auto f_all_wait = [&](const char* what) {
+            const size_t numSteps = bridge().getUndoStackDescriptions().size();
+            for (const auto& item : changes) EXPECT_NE(std::string::npos, call_err(pWin, item.first, item.second).find("try again")) << what << ": " << item.first;
+            EXPECT_EQ(numSteps, bridge().getUndoStackDescriptions().size()) << what;
+            EXPECT_EQ(id, pWin->curr_tree_iter().get_node_id()) << what;
+            EXPECT_TRUE(asked.empty()) << what;
+            // reading does not wait
+            EXPECT_NE(std::string::npos, node_text(pWin, id).find("the text")) << what;
+            call_ok(pWin, "search", {{"query", "text"}});
+        };
+        const auto f_in_window = [this](const char* name, const std::function<void()>& steps) {
+            Gtk::Dialog dialog{"test", *pWin, true/*modal*/};
+            dialog.set_name(name);
+            bool isDone{false};
+            Glib::signal_timeout().connect_once([&]() {
+                steps();
+                isDone = true;
+                dialog.response(Gtk::RESPONSE_OK);
+            }, 50);
+            dialog.run();
+            EXPECT_TRUE(isDone);
+        };
+        f_in_window("other", [&]() { f_all_wait("window"); });
+        // while the window with the commands to connect an agent is open, the agent can work
+        f_in_window(CtDialogs::INFO_WITH_COPY, [&]() { call_ok(pWin, "insert_text", {{"id", id}, {"text", " and more"}, {"markdown", false}}); });
+        EXPECT_NE(std::string::npos, node_text(pWin, id).find(" and more"));
+        call_ok(pWin, "edit_canvas", {{"id", id}, {"canvas_index", 0}, {"operations", json::array({stroke})}});
+    });
+}
+
+// A node that an agent moves is not shown, and the cursor stays
+TEST_F(AgentGui, AMoveLeavesThePageOfTheUser)
+{
+    run([this]() {
+        const auto f_add = [this](const char* name, const gint64 parentId) {
+            return add(name, {{"content", "some words here"}, {"markdown", false}, {"parent_id", parentId}});
+        };
+        const gint64 topId = f_add("Page", 0), groupId = f_add("Group", 0), noteId = f_add("Note", 0), belowId = f_add("Below", topId);
+        const auto f_try = [&](const gint64 shownId, const gint64 movedId, const gint64 newParentId) {
+            show(shownId);
+            const Glib::RefPtr<Gtk::TextBuffer> pBuffer = pWin->curr_buffer();
+            pBuffer->select_range(pBuffer->get_iter_at_offset(10), pBuffer->get_iter_at_offset(5));
+            call_ok(pWin, "move_node", {{"id", movedId}, {"new_parent_id", newParentId}});
+            EXPECT_EQ(shownId, pWin->curr_tree_iter().get_node_id());
+            EXPECT_EQ(pBuffer, pWin->curr_buffer());
+            EXPECT_EQ(10, pBuffer->get_insert()->get_iter().get_offset());
+            EXPECT_EQ(5, pBuffer->get_selection_bound()->get_iter().get_offset());
+            EXPECT_EQ(newParentId, node(movedId).parent().get_node_id());
+            // what the user types goes on in the page, and is a step of its own
+            bridge().recordPage();
+            pBuffer->insert(pBuffer->end(), "X");
+            EXPECT_EQ("some words hereX", text_of(pWin, shownId));
+            bridge().undo();
+            drain_events();
+            EXPECT_EQ("some words here", text_of(pWin, shownId));
+            EXPECT_EQ(newParentId, node(movedId).parent().get_node_id());
+            bridge().undo();
+            drain_events();
+            EXPECT_FALSE(node(movedId).parent());
+        };
+        f_try(topId, noteId, groupId);
+        f_try(topId, noteId, topId);
+        f_try(topId, topId, groupId);   // the page itself
+        f_try(belowId, topId, groupId); // the one above it
+    });
+}
+
+// What an agent changes in the page of the user leaves the cursor and the selection at their text
+TEST_F(AgentGui, AnEditLeavesTheCursorAtItsText)
+{
+    run([this]() {
+        const gint64 id = add("Page");
+        show(id);
+        // [ and | are the two ends of the selection, | the cursor
+        const auto f_try = [&](const std::string& from, const std::string& tool, json args, const std::string& to) {
+            const auto f_take = [](std::string& text, const char mark) {
+                const size_t place = text.find(mark);
+                if (std::string::npos != place) text.erase(place, 1);
+                return place;
+            };
+            std::string plain = from;
+            size_t cursor = f_take(plain, '|'), bound = f_take(plain, '[');
+            if (std::string::npos == bound) bound = cursor;
+            else if (bound < cursor) --cursor;
+            call_ok(pWin, "set_node_content", {{"id", id}, {"content", plain}, {"markdown", false}});
+            const Glib::RefPtr<Gtk::TextBuffer> pBuffer = pWin->curr_buffer();
+            pBuffer->select_range(pBuffer->get_iter_at_offset(static_cast<int>(cursor)), pBuffer->get_iter_at_offset(static_cast<int>(bound)));
+            args["id"] = id;
+            call_ok(pWin, tool, args);
+            std::string text = str::replace(pBuffer->get_slice(pBuffer->begin(), pBuffer->end()).raw(), "\xEF\xBF\xBC", "@");
+            const int nowCursor = pBuffer->get_insert()->get_iter().get_offset(), nowBound = pBuffer->get_selection_bound()->get_iter().get_offset();
+            text.insert(static_cast<size_t>(nowCursor), "|");
+            if (nowBound != nowCursor) text.insert(static_cast<size_t>(nowBound + (nowBound > nowCursor ? 1 : 0)), "[");
+            EXPECT_EQ(to, text) << tool << " in " << from;
+            bridge().undo();
+            drain_events();
+            EXPECT_EQ(plain, pBuffer->get_text().raw()) << tool;
+        };
+        const auto f_replace = [](const char* from, const char* to) { return json{{"old_text", from}, {"new_text", to}, {"replace_all", true}}; };
+        f_try("one two\nthree four|", "replace_text", f_replace("one", "a longer one"), "a longer one two\nthree four|");
+        f_try("one two\nthr|ee four", "replace_text", f_replace("four", "4"), "one two\nthr|ee 4");
+        f_try("ab [ab ab| ab", "replace_text", f_replace("ab", "x"), "x [x x| x");
+        f_try("ab |ab ab[ ab", "replace_text", f_replace("ab", "x"), "x |x x[ x");
+        f_try("one wo|rd", "replace_text", f_replace("word", "w"), "one w|");
+        f_try("Dear Ann|", "insert_text", {{"text", "\nPS"}, {"markdown", false}}, "Dear Ann|\nPS");
+        f_try("Dear Ann|", "insert_text", {{"text", "Title\n"}, {"markdown", false}, {"position", "start"}}, "Title\nDear Ann|");
+        f_try("one [two| three", "format_text", {{"text", "three"}, {"set", {{"heading", 1}}}}, "one [two| three");
+        f_try("one two|", "insert_object", {{"kind", "anchor"}, {"properties", {{"name", "a"}}}, {"position", "start"}}, "@one two|");
+        const auto f_content = [](const char* text) { return json{{"content", text}, {"markdown", false}}; };
+        f_try("first\nsecond line|\nthird", "set_node_content", f_content("FIRST\nnew\nsecond line\nTHIRD"), "FIRST\nnew\nsecond line|\nTHIRD");
+        f_try("same\na\nsame|\nb", "set_node_content", f_content("x\nsame\nA\nsame\nB"), "x\nsame\nA\nsame|\nB");
+        f_try("one\ngone|\nend", "set_node_content", f_content("ONE\nEND"), "ONE\nEND|");
+        f_try("text|", "set_node_content", f_content(""), "|");
+        f_try("|", "set_node_content", f_content("text"), "|text");
+    });
+}
+
+// The cursor can also be in a cell. What is typed in the cell stays, and the change of the agent is a step of its own
+TEST_F(AgentGui, AnEditLeavesTheCursorInItsCell)
+{
+    run([this]() {
+        const gint64 id = add("Page");
+        show(id);
+        const auto f_cell_in_focus = [this]() -> Glib::RefPtr<Gtk::TextBuffer> {
+            auto pTextView = dynamic_cast<Gtk::TextView*>(pWin->get_focus());
+            return pTextView and pTextView != &pWin->get_text_view().mm() ? pTextView->get_buffer() : Glib::RefPtr<Gtk::TextBuffer>{};
+        };
+        const auto f_table = [](const json& op) { return json{{"object_index", 0}, {"expect_kind", "table"}, {"operations", json::array({op})}}; };
+        const std::vector<std::pair<std::string, json>> changes{
+            {"insert_text", {{"text", "new\n"}, {"position", "start"}, {"markdown", false}}},
+            {"insert_text", {{"text", "\nnew"}, {"markdown", false}}},
+            {"replace_text", {{"old_text", "fore"}, {"new_text", "x"}}},
+            {"edit_table", f_table({{"op", "insert_row"}, {"row", 0}, {"cells", json::array({"n1", "n2"})}})},
+            {"edit_table", f_table({{"op", "move_row"}, {"row", 1}, {"to", 0}})}};
+        for (const auto& item : changes) {
+            call_ok(pWin, "set_node_content", {{"id", id}, {"content", "before\n\nafter"}, {"markdown", false}});
+            call_ok(pWin, "insert_object", {{"id", id}, {"kind", "table"}, {"position", "before"}, {"anchor_text", "\nafter"},
+                                            {"properties", {{"rows", json::array({json::array({"one", "two"}), json::array({"three", "fur"})})}}}});
+            CtTableCommon* pTable{nullptr};
+            for (CtAnchoredWidget* const pWidget : node(id).get_anchored_widgets()) pTable = dynamic_cast<CtTableCommon*>(pWidget);
+            ASSERT_TRUE(pTable);
+            pTable->set_current_row_column(1, 1);
+            pTable->getCellAt(1, 1)->get_text_view().mm().grab_focus();
+            drain_events();
+            Glib::RefPtr<Gtk::TextBuffer> pCell = f_cell_in_focus();
+            ASSERT_TRUE(pCell);
+            pCell->place_cursor(pCell->get_iter_at_offset(1));
+            pCell->insert_at_cursor("o"); // not a step yet
+            json args = item.second;
+            args["id"] = id;
+            call_ok(pWin, item.first, args);
+            EXPECT_NE(std::string::npos, node_text(pWin, id).find("three | four")) << item.first << item.second << node_text(pWin, id);
+            EXPECT_NE(std::string::npos, node_text(pWin, id).find("after")) << item.first << item.second;
+            pCell = f_cell_in_focus();
+            ASSERT_TRUE(pCell) << item.first << item.second;
+            EXPECT_EQ("four", pCell->get_text().raw()) << item.first << item.second;
+            EXPECT_EQ(2, pCell->get_insert()->get_iter().get_offset()) << item.first << item.second;
+            bridge().undo();
+            drain_events();
+            EXPECT_NE(std::string::npos, node_text(pWin, id).find("before\n")) << item.first << item.second;
+            EXPECT_NE(std::string::npos, node_text(pWin, id).find("three | four")) << item.first << item.second;
+        }
+    });
+}
+
+// A link that no function can follow does not end the program
+TEST(AgentLinks, WrongLinks)
+{
+    for (const char* link : {"", "node", "node abc", "node 99999999999999999999", "webs", "file", "fold"}) {
+        EXPECT_NO_THROW((void)CtMiscUtil::get_link_entry_from_property(link)) << link;
+    }
+    EXPECT_EQ(12, CtMiscUtil::get_link_entry_from_property("node 12 a b").node_id);
+    EXPECT_EQ("a b", CtMiscUtil::get_link_entry_from_property("node 12 a b").anch);
 }

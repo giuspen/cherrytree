@@ -20,15 +20,17 @@
  */
 
 #include "ct_protected_area.h"
+#include "ct_actions.h"
+#include "ct_drawing.h"
 #include "ct_main_win.h"
 #include "ct_storage_xml.h"
 #include "ct_command_bridge.h"
 #include "ct_logging.h"
 #include "ct_command.h"
 #include "ct_storage_control.h"
+#include "ct_text_view.h"
 #include "ct_timeline_panel.h"
 #include "ct_misc_utils.h"
-#include "ct_drawing.h"
 
 #include <algorithm>
 #include <functional>
@@ -161,7 +163,7 @@ std::string subtree_to_xml(CtMainWin* pCtMainWin, CtTreeIter& rootIter)
         return xmlDoc.write_to_string();
     }
     catch (std::exception& e) {
-        spdlog::error("!! {} {}", __FUNCTION__, e.what());
+        spdlog::error("!! {} node {}", __FUNCTION__, rootIter.get_node_id());
         return std::string{};
     }
 }
@@ -174,7 +176,7 @@ bool subtree_from_xml(CtMainWin* pCtMainWin, const std::string& xmlText, CtTreeI
     }
     try {
         xmlpp::DomParser xmlParser;
-        xmlParser.parse_memory(xmlText);
+        parse_memory_lenient(xmlParser, xmlText);
         if (not xmlParser) return false;
         xmlpp::Element* pRootElement = xmlParser.get_document()->get_root_node();
         if (not pRootElement or pRootElement->get_name() != PAYLOAD_ROOT_ELEMENT) {
@@ -278,7 +280,7 @@ bool subtree_from_xml(CtMainWin* pCtMainWin, const std::string& xmlText, CtTreeI
         return true;
     }
     catch (std::exception& e) {
-        spdlog::error("!! {} {}", __FUNCTION__, e.what());
+        spdlog::error("!! {} node {}", __FUNCTION__, rootIter.get_node_id());
         return false;
     }
 }
@@ -330,6 +332,8 @@ void CtProtectedAreas::clear()
     _derivedKeys.clear();
     _records.clear();
     _sealedChecksums.clear();
+    _lockedNodeIds.clear();
+    _newAreas = NewAreas{};
     _areaIdsToRemove.clear();
     _maxNodeId = 0;
 }
@@ -348,6 +352,16 @@ gint64 CtProtectedAreas::enclosing_area_id(CtTreeIter iter) const
         const gint64 nodeId = iter.get_node_id();
         if (is_protected_root(nodeId)) return nodeId;
         iter = iter.parent();
+    }
+    return 0;
+}
+
+gint64 CtProtectedAreas::locked_area_of(const gint64 nodeId) const
+{
+    if (is_locked(nodeId)) return nodeId;
+    if (_pCtMainWin->get_tree_store().get_node_from_node_id(nodeId)) return 0;
+    for (const auto& [areaId, nodeIds] : _lockedNodeIds) {
+        if (is_locked(areaId) and std::find(nodeIds.begin(), nodeIds.end(), nodeId) != nodeIds.end()) return areaId;
     }
     return 0;
 }
@@ -571,6 +585,11 @@ bool CtProtectedAreas::protect(CtTreeIter rootIter, const std::string& password,
     _sealedChecksums[rootNodeId] = _checksum(payloadXml);
     _note_max_node_id(rootIter);
     _pCtMainWin->get_tree_store().update_node_aux_icon(rootIter);
+    _newAreas.areaIds.insert(rootNodeId);
+    _newAreas.nodes[rootNodeId] = rootIter.get_node_creating_time();
+    for (const gint64 descendantId : _descendant_ids(rootIter)) {
+        _newAreas.nodes[descendantId] = _pCtMainWin->get_tree_store().get_node_from_node_id(descendantId).get_node_creating_time();
+    }
 
     // the descendants keep living in the tree while the area is unlocked, but
     // their rows must go: from now on they exist only inside the blob
@@ -618,6 +637,40 @@ bool CtProtectedAreas::_reseal_from_tree(const gint64 nodeId, bool& rChanged, Gl
     return true;
 }
 
+void CtProtectedAreas::_purge_history(const gint64 areaId)
+{
+    CtCommandBridge* const pBridge = _pCtMainWin->get_command_bridge();
+    if (not pBridge or not pBridge->isActive()) return;
+    CtTreeStore& treeStore = _pCtMainWin->get_tree_store();
+    std::map<gint64, gint64> parentIds;
+    treeStore.get_store()->foreach_iter([&](const Gtk::TreeModel::iterator& iter) {
+        const CtTreeIter treeIter = treeStore.to_ct_tree_iter(iter);
+        const CtTreeIter parentIter = treeIter.parent();
+        parentIds[treeIter.get_node_id()] = parentIter ? parentIter.get_node_id() : 0;
+        return false; /* continue */
+    });
+    pBridge->getCommandManager().forgetArea(areaId, parentIds);
+}
+
+bool CtProtectedAreas::seal_changes_below(CtTreeIter topIter, Glib::ustring& rError)
+{
+    std::vector<gint64> nodeIds = _descendant_ids(topIter);
+    nodeIds.push_back(topIter.get_node_id());
+    for (const gint64 nodeId : nodeIds) {
+        bool isChanged{false};
+        if (is_unlocked(nodeId) and not _reseal_from_tree(nodeId, isChanged, rError)) return false;
+    }
+    return true;
+}
+
+void CtProtectedAreas::_forget_key(const gint64 nodeId)
+{
+    const auto it = _derivedKeys.find(nodeId);
+    if (_derivedKeys.end() == it) return;
+    CtCrypto::wipe(it->second);
+    _derivedKeys.erase(it);
+}
+
 bool CtProtectedAreas::lock(const gint64 nodeId, Glib::ustring& rError)
 {
     if (not is_protected_root(nodeId)) { rError = _("This node is not password protected."); return false; }
@@ -626,39 +679,33 @@ bool CtProtectedAreas::lock(const gint64 nodeId, Glib::ustring& rError)
     CtTreeStore& ctTreeStore = _pCtMainWin->get_tree_store();
     CtTreeIter rootIter = ctTreeStore.get_node_from_node_id(nodeId);
     auto* pBridge = _pCtMainWin->get_command_bridge();
-
-    // Typing in progress ends here, while its node is still in the tree
-    if (pBridge) pBridge->endTextEditSession();
-
-    // Undo must not be able to resurrect the plaintext of nodes that are about
-    // to leave the tree, or have left it, so every entry touching them goes off both stacks.
-    auto f_purge = [&](const std::set<gint64>& nodeIds) {
-        if (pBridge and pBridge->isActive()) {
-            pBridge->getCommandManager().purgeCommandsForNodes(nodeIds, [&ctTreeStore](const gint64 id) {
-                return static_cast<bool>(ctTreeStore.get_node_from_node_id(id));
-            });
-        }
-    };
     if (not rootIter) {
-        // the area was deleted while it was unlocked: only undo could bring it back
-        f_purge({nodeId});
-        CtCrypto::wipe(_derivedKeys[nodeId]);
-        _derivedKeys.erase(nodeId);
+        // Deleted: the undo of the deletion brings it back locked. Its encrypted text was made before the deletion
+        _purge_history(nodeId);
+        _forget_key(nodeId);
         _sealedChecksums.erase(nodeId);
-        _records.erase(nodeId);
+        _pCtMainWin->get_ct_actions()->area_was_locked();
         return true;
+    }
+
+    // What the user is in the middle of ends here, while its node is still in the tree
+    _pCtMainWin->get_ct_actions()->embfiles_take_changes_before_lock();
+    if (auto* pOverlay = _pCtMainWin->get_drawing_overlay()) {
+        if (pOverlay->isDrawingMode() and nodeId == enclosing_area_id(_pCtMainWin->curr_tree_iter())) pOverlay->setDrawingMode(false);
+    }
+    if (pBridge) {
+        pBridge->endWidgetEdit();
+        pBridge->endTextEditSession();
     }
 
     const bool wasSaveNeeded = _pCtMainWin->get_file_save_needed();
     bool isChanged{false};
     if (not _reseal_from_tree(nodeId, isChanged, rError)) return false;
+    _lockedNodeIds[nodeId] = _descendant_ids(rootIter);
 
-    {
-        std::set<gint64> purgeIds;
-        purgeIds.insert(nodeId); // the root's own content is cleared too
-        for (const gint64 descendantId : _descendant_ids(rootIter)) purgeIds.insert(descendantId);
-        f_purge(purgeIds);
-    }
+    // Undo must not be able to resurrect the plaintext of nodes that are about
+    // to leave the tree, and the root's own content is cleared too.
+    _purge_history(nodeId);
 
     // Was the cursor inside the area, the root included? If so it has to leave
     // before the nodes are torn down: BridgeObserver::onNodeDeleted re-selects a
@@ -689,11 +736,7 @@ bool CtProtectedAreas::lock(const gint64 nodeId, Glib::ustring& rError)
         }
     }
 
-    auto itKey = _derivedKeys.find(nodeId);
-    if (_derivedKeys.end() != itKey) {
-        CtCrypto::wipe(itKey->second);
-        _derivedKeys.erase(itKey);
-    }
+    _forget_key(nodeId);
     _pCtMainWin->get_tree_store().update_node_aux_icon(rootIter);
 
     // The text view keeps rendering the buffer object it was handed, so
@@ -702,11 +745,18 @@ bool CtProtectedAreas::lock(const gint64 nodeId, Glib::ustring& rError)
     // Re-applying whatever ends up selected is enough; moving the cursor is left
     // to BridgeObserver::onNodeDeleted, which already does it when the selected
     // node is one of the ones being dropped.
+    // Another page keeps its tables, and the cell that is being edited.
     CtTreeIter currIterAfter = _pCtMainWin->curr_tree_iter();
     if (currIterAfter) {
-        _pCtMainWin->get_tree_store().text_view_apply_textbuffer(currIterAfter, &_pCtMainWin->get_text_view());
+        if (_pCtMainWin->get_text_view().get_buffer() != currIterAfter.get_node_text_buffer()) {
+            _pCtMainWin->get_tree_store().text_view_apply_textbuffer(currIterAfter, &_pCtMainWin->get_text_view());
+        }
+        if (pBridge and currIterAfter.get_node_buffer_already_loaded()) {
+            pBridge->beginTextEditSession(currIterAfter.get_node_id());
+        }
     }
 
+    _pCtMainWin->get_ct_actions()->area_was_locked();
     // an area that was only read is already in the file as it is
     if (isChanged or wasSaveNeeded) {
         _pCtMainWin->update_window_save_needed(CtSaveNeededUpdType::npro, false/*new_machine_state*/, &rootIter);
@@ -732,7 +782,7 @@ bool CtProtectedAreas::unlock(const gint64 nodeId, const std::string& password, 
     CtTreeIter rootIter = _pCtMainWin->get_tree_store().get_node_from_node_id(nodeId);
     if (not rootIter) { rError = _("Invalid node."); return false; }
 
-    std::string derivedKey = CtCrypto::derive_key(password,
+    std::string derivedKey = CtCrypto::derive_key(password, // empty when the number of iterations is damaged
                                                   itRecord->second.envelope.kdfSalt,
                                                   itRecord->second.envelope.kdfIterations);
     const auto itKey = _derivedKeys.find(nodeId);
@@ -746,8 +796,8 @@ bool CtProtectedAreas::unlock(const gint64 nodeId, const std::string& password, 
     }
     std::string payloadXml;
     if (not CtCrypto::unseal_with_key(itRecord->second.envelope, derivedKey, payloadXml)) {
+        rError = derivedKey.empty() ? _("Failed to restore the content of the area.") : _("Wrong Password");
         CtCrypto::wipe(derivedKey);
-        rError = _("Wrong Password");
         return false;
     }
     bool isRenumbered{false};
@@ -810,6 +860,7 @@ bool CtProtectedAreas::unprotect(const gint64 nodeId, const std::string& passwor
         _derivedKeys.erase(itKey);
     }
     _records.erase(nodeId);
+    _newAreas.areaIds.erase(nodeId);
     // the blob must be deleted from the document as well, otherwise reopening
     // reads it back and the area returns from the dead
     _areaIdsToRemove.insert(nodeId);
@@ -857,33 +908,82 @@ std::vector<CtProtectedAreaRecord> CtProtectedAreas::records_for_save(const CtTr
 void CtProtectedAreas::timer_stop()
 {
     _lockTimerConnection.disconnect();
-    _idleMinutes = 0;
+
 }
 
 void CtProtectedAreas::timer_restart()
 {
     timer_stop();
+    note_activity();
     if (_records.empty()) return; // nothing to relock in this document
-    const int lockMinutes = _pCtMainWin->get_ct_config()->protectedAreaLockMinutes;
-    if (lockMinutes < 1) {
+    if (0 == _lock_time()) {
         spdlog::debug("protected areas: inactivity relock disabled");
         return;
     }
-    spdlog::debug("protected areas: relock after {} idle min", lockMinutes);
-    // same shape as CtMainWin::file_autosave_restart: tick a minute at a time
-    _lockTimerConnection = Glib::signal_timeout().connect_seconds([this, lockMinutes]() {
-        if (++_idleMinutes < lockMinutes) return true;
-        _idleMinutes = 0;
-        bool anyUnlocked{false};
-        for (const gint64 nodeId : area_ids()) {
-            if (is_unlocked(nodeId)) { anyUnlocked = true; break; }
-        }
-        if (anyUnlocked) {
-            spdlog::debug("protected areas: relocking after {} idle min", lockMinutes);
-            lock_all();
-        }
-        return true;
-    }, 60/*1 min iter*/);
+    _start_timer(_lock_time());
+}
+
+void CtProtectedAreas::_start_timer(const gint64 milliseconds)
+{
+    _lockTimerConnection.disconnect();
+    _lockTimerConnection = Glib::signal_timeout().connect([this]() {
+        _lock_when_idle();
+        return false;
+    }, static_cast<unsigned>(std::min<gint64>(milliseconds, G_MAXINT)));
+}
+
+gint64 CtProtectedAreas::_lock_time() const
+{
+    return std::max<gint64>(0, _pCtMainWin->get_ct_config()->protectedAreaLockMinutes) * msPerMinute;
+}
+
+void CtProtectedAreas::_lock_when_idle()
+{
+    if (_derivedKeys.empty()) return; // the next unlock starts it again
+    // Someone is there when a window is closed or a drag ends, also when the window belongs to the system
+    const bool isBusy = _pCtMainWin->is_user_busy();
+    if (isBusy) note_activity();
+    const gint64 left = _lock_time() - (g_get_monotonic_time() - _lastActivity) / 1000;
+    if (left > 0) {
+        _start_timer(isBusy ? std::min<gint64>(left, 1000) : left);
+        return;
+    }
+    spdlog::debug("protected areas: relocking after {} idle min", _pCtMainWin->get_ct_config()->protectedAreaLockMinutes);
+    lock_all();
+    if (not _derivedKeys.empty()) timer_restart(); // one could not be encrypted
+}
+
+CtProtectedAreas::NewAreas CtProtectedAreas::get_new_saved_areas() const
+{
+    NewAreas ret;
+    for (const gint64 areaId : _newAreas.areaIds) {
+        if (is_protected_root(areaId)) ret.areaIds.insert(areaId);
+    }
+    if (ret.areaIds.empty()) return ret;
+    for (const auto& [nodeId, creation] : _newAreas.nodes) {
+        // one that has left its area is in the document without encryption
+        const CtTreeIter treeIter = _pCtMainWin->get_tree_store().get_node_from_node_id(nodeId);
+        if (not treeIter or 0 != enclosing_area_id(treeIter)) ret.nodes[nodeId] = creation;
+    }
+    return ret;
+}
+
+bool CtProtectedAreas::are_new_areas_in(const std::vector<CtProtectedAreaRecord>& records) const
+{
+    for (const gint64 areaId : get_new_saved_areas().areaIds) {
+        const auto it = std::find_if(records.begin(), records.end(), [areaId](const CtProtectedAreaRecord& record) { return areaId == record.nodeId; });
+        if (records.end() == it) return false;
+        const CtCrypto::CtEncryptedEnvelope &inFile = it->envelope, &here = _records.at(areaId).envelope;
+        if (inFile.version != here.version or inFile.kdfIterations != here.kdfIterations or inFile.kdfSalt != here.kdfSalt or inFile.iv != here.iv or
+            inFile.mac != here.mac or inFile.payload != here.payload) return false;
+        const auto itKey = _derivedKeys.find(areaId);
+        if (_derivedKeys.end() == itKey) continue; // locked: only the comparison is possible
+        std::string payloadXml;
+        const bool isReadable = CtCrypto::unseal_with_key(inFile, itKey->second, payloadXml) and not payloadXml.empty();
+        CtCrypto::wipe(payloadXml);
+        if (not isReadable) return false;
+    }
+    return true;
 }
 
 bool CtProtectedAreas::change_password(const gint64 nodeId, const std::string& newPassword, Glib::ustring& rError)

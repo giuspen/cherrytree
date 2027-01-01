@@ -123,6 +123,8 @@ public:
     // Check if session is active
     bool isActive() const { return _active; }
     gint64 getActiveNodeId() const { return _nodeId; }
+    // This text of the node is being recorded
+    bool isTracking(gint64 nodeId, const GtkTextBuffer* pBuffer) const { return _active && _nodeId == nodeId && _pBuffer == pBuffer; }
 
     // Set the bridge for session management
     void setBridge(CtCommandBridge* bridge) { _bridge = bridge; }
@@ -175,6 +177,7 @@ private:
     std::shared_ptr<CtDocumentModel> _docModel;
     CtCommandBridge* _bridge{nullptr};
     gint64 _nodeId{0};
+    const GtkTextBuffer* _pBuffer{nullptr}; // only to compare it
     int _initialCursorPos{-1};
     bool _active{false};
     bool _suppressCapture{false};
@@ -235,6 +238,7 @@ private:
     int _oldCursorPos;
     int _newCursorPos;
     int _insertedLength{0};  // Captured during execute for undo
+    CtTextAround _around;
 };
 
 // Delete a range of content
@@ -273,6 +277,7 @@ private:
     int _oldCursorPos;
     int _newCursorPos;
     CtDeletedContent _deletedContent;  // Captured during execute for undo
+    CtTextAround _around;
 };
 
 // Apply formatting attribute to a range
@@ -317,6 +322,7 @@ private:
     int _oldCursorPos;
     int _newCursorPos;
     CtFormatChange _formatChange;
+    CtTextAround _around;
 };
 
 // Remove formatting attribute from a range
@@ -356,4 +362,5 @@ private:
     int _oldCursorPos;
     int _newCursorPos;
     CtFormatChange _formatChange;  // Captured during execute for undo
+    CtTextAround _around;
 };

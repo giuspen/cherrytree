@@ -171,13 +171,13 @@ std::list<CtAnchoredWidget*> buildBufferFromContent(
                     if (widget) {
                         CtTableStyle style;
                         const std::string bw = widgetDesc.getProperty("border_width");
-                        if (!bw.empty()) style.borderWidth = std::stoi(bw);
+                        if (!bw.empty()) style.borderWidth = CtStrUtil::size_or_default(bw);
                         const std::string bc = widgetDesc.getProperty("border_color");
                         if (!bc.empty()) style.borderColor = bc;
                         const std::string tbg = widgetDesc.getProperty("table_bg_color");
                         if (!tbg.empty()) style.tableBgColor = tbg;
                         const std::string rhd = widgetDesc.getProperty("row_height_default");
-                        if (!rhd.empty()) style.rowMinHeightDefault = std::stoi(rhd);
+                        if (!rhd.empty()) style.rowMinHeightDefault = CtStrUtil::size_or_default(rhd);
                         const std::string had = widgetDesc.getProperty("halign_default");
                         if (!had.empty()) style.tableHAlignDefault = had;
                         const std::string vad = widgetDesc.getProperty("valign_default");
@@ -199,7 +199,7 @@ std::list<CtAnchoredWidget*> buildBufferFromContent(
                                 size_t row = static_cast<size_t>(std::stoul(coords.substr(0, comma)));
                                 size_t col = static_cast<size_t>(std::stoul(coords.substr(comma + 1)));
                                 if constexpr (std::is_same_v<typename std::decay_t<decltype(targetMap)>::mapped_type, int>) {
-                                    targetMap[{row, col}] = std::stoi(value);
+                                    targetMap[{row, col}] = CtStrUtil::size_or_default(value);
                                 } else if constexpr (std::is_same_v<typename std::decay_t<decltype(targetMap)>::mapped_type, size_t>) {
                                     targetMap[{row, col}] = static_cast<size_t>(std::stoul(value));
                                 } else if constexpr (std::is_same_v<typename std::decay_t<decltype(targetMap)>::mapped_type, bool>) {
@@ -216,7 +216,7 @@ std::list<CtAnchoredWidget*> buildBufferFromContent(
                                 const auto colon = entry.find(':');
                                 if (colon == std::string::npos) continue;
                                 targetMap[static_cast<size_t>(std::stoul(entry.substr(0, colon)))] =
-                                    std::stoi(entry.substr(colon + 1));
+                                    CtStrUtil::size_or_default(entry.substr(colon + 1));
                             }
                         };
                         parseCellMapStr(widgetDesc.getProperty("cell_bg_colors"),     style.cellBgColors);
@@ -270,8 +270,8 @@ std::list<CtAnchoredWidget*> buildBufferFromContent(
                         const std::string dispW = widgetDesc.getProperty("display_width");
                         const std::string dispH = widgetDesc.getProperty("display_height");
                         if (!dispW.empty() && !dispH.empty()) {
-                            const int dw = std::stoi(dispW);
-                            const int dh = std::stoi(dispH);
+                            const int dw = CtStrUtil::size_or_default(dispW);
+                            const int dh = CtStrUtil::size_or_default(dispH);
                             if (dw > 0 && dh > 0) pImage->set_display_size(dw, dh);
                         }
                         const std::string ocrText = widgetDesc.getProperty("ocr_text");

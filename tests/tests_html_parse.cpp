@@ -627,7 +627,7 @@ TEST(HtmlParseGroup, FontSizeTooLargeIsIgnored)
             CtHtml2Xml parser{CtConfig::GetCtConfig()};
             ASSERT_NO_THROW(parser.feed("<html><body>one <" + tag + style + ">two</" + tag + "> three</body></html>")) << tag << size;
             const std::string xml = parser.to_string();
-            EXPECT_NE(std::string::npos, xml.find("one two")) << xml;
+            EXPECT_NE(std::string::npos, xml.find("p" == tag ? "one \ntwo" : "one two")) << xml;
             EXPECT_NE(std::string::npos, xml.find("three")) << xml;
             EXPECT_EQ(std::string::npos, xml.find("scale=")) << xml;
         }
@@ -662,4 +662,133 @@ TEST(HtmlParseGroup, HeadGivesNoText)
     EXPECT_EQ("text\n", text_of_html("<html><head><title>T</title><script>a</script></head>" + body));
     // The spaces between the tags of the head are not text, also after a <style>
     EXPECT_EQ("text\n", text_of_html("<html>\n <head>\n  <style>p{}</style><title>T</title>\n  <script>a</script>\n </head>\n" + body));
+}
+
+namespace {
+
+// As an import and a paste read it
+std::string page_of_html(const std::string& html)
+{
+    CtHtml2Xml parser{CtConfig::GetCtConfig()};
+    parser.feed(html);
+    std::string xml = parser.to_string();
+    const size_t begin = xml.find("<slot>") + 6u, end = xml.rfind("</slot>");
+    return std::string::npos == end ? "" : UT::in_short(CtNodeContent::fromXml(xml.substr(begin, end - begin), nullptr));
+}
+
+const std::string PNG_SRC{"data:image/png;base64,"
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC"};
+
+} // namespace
+
+TEST(HtmlParseGroup, AttributesWithoutValue)
+{
+    EXPECT_EQ("file{webs https://example.com/a.zip}\n", page_of_html("<p><a download href=\"https://example.com/a.zip\">file</a></p>"));
+    EXPECT_EQ("[img]", page_of_html("<img alt src=\"" + PNG_SRC + "\">"));
+    EXPECT_EQ("[[a||b//1|2|3]]\n", page_of_html("<table><tr><td nowrap colspan=\"2\">a</td><td>b</td></tr><tr><td>1</td><td>2</td><td>3</td></tr></table>"));
+}
+
+TEST(HtmlParseGroup, AttributesWithoutValueDoNotEndTheProgram)
+{
+    EXPECT_EQ("[[a|b]]\n", page_of_html("<table><tr><td colspan>a</td><td rowspan>b</td></tr></table>"));
+    EXPECT_EQ("before after\n", page_of_html("<p>before <img src>after</p>"));
+    EXPECT_EQ("[[text]]\n", page_of_html("<table><tr><td><img src>text</td></tr></table>"));
+    EXPECT_EQ("link text\n", page_of_html("<p align style><a href>link</a> <font color style><span style>text</span></font></p>"));
+}
+
+TEST(HtmlParseGroup, TableInsideATable)
+{
+    const std::string inner = "<table><tr><td>a</td><td>b</td></tr></table>";
+    // a mail or an old page, with a table for its layout
+    EXPECT_EQ("Introduction\n[[a|b]]\n", page_of_html("<table><tr><td>Introduction</td></tr><tr><td>" + inner + "</td></tr></table>"));
+    EXPECT_EQ("[[a|b]]\n", page_of_html("<table>\n <tr>\n  <td>\n   " + inner + "\n  </td>\n </tr>\n</table>"));
+    EXPECT_EQ("[[Menu|News]]\n[[a|b]]\n[[more|*side*//Foot|er]]\nend\n",
+              page_of_html("<table><tr><td>Menu</td><td>News" + inner + "more</td><td><b>side</b></td></tr><tr><td>Foot</td><td>er</td></tr></table><p>end</p>"));
+    EXPECT_EQ("one\n*two\n*last\n[[a|b]]\nthree\nfour\n",
+              page_of_html("<table><tr><td>one<table><tr><td><b>two</b></td></tr><tr><td>last" + inner + "three</td></tr></table>four</td></tr></table>"));
+}
+
+TEST(HtmlParseGroup, LineBreaksOfTheSourceAreSpaces)
+{
+    for (const std::string nl : {"\n", "\r\n", "\n      "}) {
+        SCOPED_TRACE(nl.size());
+        // as pandoc writes it
+        EXPECT_EQ("• the first house\n• two\n\n", page_of_html("<ul>" + nl + "<li>the first" + nl + "house</li>" + nl + "<li>two</li>" + nl + "</ul>"));
+        EXPECT_EQ("the first house\n", page_of_html("<div>" + nl + "the first" + nl + "house" + nl + "</div>" + nl));
+        EXPECT_EQ("the first *house* here\n", page_of_html("<div>the first" + nl + "<b>house</b>" + nl + "here</div>"));
+        EXPECT_EQ("the first house\nnext\n", page_of_html("<p>" + nl + "the first" + nl + "house" + nl + "</p>" + nl + "<p>next</p>" + nl));
+        EXPECT_EQ("[[the first house|a *b* c]]\n", page_of_html("<table>" + nl + "<tr>" + nl + "<td>the first" + nl + "house" + nl + "</td>" + nl + "<td>" + nl + "a" + nl + "<b>b</b>" + nl + "c</td>" + nl + "</tr></table>"));
+    }
+    EXPECT_EQ("[[a b|c]]\n", page_of_html("<table><tr><td>a\tb</td><td>c</td></tr></table>"));
+}
+
+TEST(HtmlParseGroup, LinesOfCodeStay)
+{
+    EXPECT_EQ("int a;\n  int b;\n", page_of_html("<pre>int a;\n  int b;\n</pre>"));
+    EXPECT_EQ("int a;\n  int b;", page_of_html("<pre>int a;\r\n  int b;</pre>"));
+    // with the numbers of the lines in a column
+    EXPECT_EQ("[[1\n2|int a;\n\tint b;]]\n", page_of_html("<table><tr><td><pre>1\n2\n</pre></td><td><pre>int <span>a;\n\tint</span> b;\n</pre></td></tr></table>"));
+    // a part of a <pre>, as Chrome copies it
+    EXPECT_EQ("int a;\n    int b;", page_of_html("<meta charset='utf-8'><span style=\"color: rgb(1, 2, 3); font-family: monospace; white-space: pre; display: inline !important;\">int a;\n    int b;</span>"));
+    // VS Code
+    EXPECT_EQ("if a:\n    b = 1\n\n", page_of_html("<meta charset='utf-8'><div style=\"font-family: 'Droid Sans Mono', monospace; white-space: pre;\"><div><span>if a:</span></div><div><span>    b = 1</span></div></div>"));
+}
+
+// The text of two blocks is not one word
+TEST(HtmlParseGroup, BlocksHaveTheirOwnLines)
+{
+    EXPECT_EQ("• One\n◇ sub\n\n\n• Two\n\n", page_of_html("<ul><li>One\n<ul>\n<li>sub</li>\n</ul></li><li>Two</li></ul>"));
+    EXPECT_EQ("one\ntwo\n\n", page_of_html("<div>one<div>two</div></div>"));
+    EXPECT_EQ("a\nb", page_of_html("<blockquote>a</blockquote>\n<blockquote>b</blockquote>"));
+    EXPECT_EQ("a\n*b*\n", page_of_html("<section>a</section>\n  <section><b>b</b><br></section>"));
+    EXPECT_EQ("• text\n\n\n", page_of_html("<ul><li><p>text</p></li></ul>"));
+    EXPECT_EQ("Intro\ntext\n• item\n\nafter", page_of_html("<p>Intro</p>text<ul><li>item</li></ul>after"));
+    EXPECT_EQ("\nterm\n\tdef\nafter", page_of_html("<dl><dt>term</dt>\n<dd>def</dd></dl>\nafter"));
+    EXPECT_EQ("text\n[[a]]\n", page_of_html("text<table><tr><td>a</td></tr></table>"));
+    EXPECT_EQ("one two", page_of_html("<span>one</span> <span>two</span>"));
+    // in cells
+    EXPECT_EQ("[[one\ntwo|Title\ntext]]\n", page_of_html("<table><tr><td><div>one</div><div>two</div></td><td><h3>Title</h3>text</td></tr></table>"));
+    EXPECT_EQ("[[one\n*two*|Items\n• one\n• two]]\n", page_of_html("<table><tr><td><p>one</p><p><b>two</b></p></td><td>Items<ul><li>one</li><li>two</li></ul></td></tr></table>"));
+}
+
+TEST(HtmlParseGroup, NumbersOfLists)
+{
+    EXPECT_EQ("5. five\n6. six\n", page_of_html("<ol start=\"5\"><li>five</li><li>six</li></ol>"));
+    EXPECT_EQ("1. one\n1984. A novel\n1985. next\n", page_of_html("<ol><li>one</li><li value=\"1984\">A novel</li><li value=\"x\">next</li></ol>"));
+    EXPECT_EQ("1. a\n1. x\n2. y\n\n2. b\n", page_of_html("<ol><li>a<ol><li>x</li><li>y</li></ol></li><li>b</li></ol>"));
+    EXPECT_EQ("1. a\n• x\n\n\n2. b\n", page_of_html("<ol><li>a<ul><li>x</li></ul></li><li>b</li></ol>"));
+    EXPECT_EQ("[[7. seven\n8. eight]]\n", page_of_html("<table><tr><td><ol start=7><li>seven<li>eight</ol></td></tr></table>"));
+}
+
+TEST(HtmlParseGroup, PictureInALink)
+{
+    CtHtml2Xml parser{CtConfig::GetCtConfig()};
+    parser.feed("<p><a href=\"https://example.com\"><img src=\"" + PNG_SRC + "\"></a></p>");
+    EXPECT_NE(std::string::npos, parser.to_string().find("link=\"webs https://example.com\"")) << parser.to_string();
+}
+
+TEST(HtmlParseGroup, EncodingInTheTextIsIgnored)
+{
+    // the program gives the parser UTF-8
+    EXPECT_EQ("Müller\n", page_of_html("<html><head><meta charset=\"iso-8859-1\"></head><body><p>Müller</p></body></html>"));
+    EXPECT_EQ("Müller\n", page_of_html("<html><head><meta http-equiv=\"content-type\" content=\"text/html; charset=windows-1251\"></head><body><p>Müller</p></body></html>"));
+}
+
+TEST(HtmlParseGroup, CellsOverSeveralRows)
+{
+    EXPECT_EQ("[[Fruit|Apple|3//|Pear|5]]\n", page_of_html("<table><tr><td rowspan=\"2\">Fruit</td><td>Apple</td><td>3</td></tr><tr><td>Pear</td><td>5</td></tr></table>"));
+    EXPECT_EQ("[[a|b|||c//1|||2|3//4|5|6|7|8]]\n",
+              page_of_html("<table><tr><td>a</td><td rowspan=2 colspan=2>b</td><td></td><td>c</td></tr><tr><td>1</td><td>2</td><td>3</td></tr>"
+                           "<tr><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr></table>"));
+    // to the end of the table, and longer than it
+    EXPECT_EQ("[[a|b//|c//|d]]\n", page_of_html("<table><tr><td rowspan=0>a</td><td>b</td></tr><tr><td>c</td></tr><tr><td>d</td></tr></table>"));
+    EXPECT_EQ("[[a|b//|c]]\n", page_of_html("<table><tr><td rowspan=90>a</td><td>b</td></tr><tr><td>c</td></tr></table>"));
+    EXPECT_EQ("[[a|b//c|]]\n", page_of_html("<table><tr><td>a</td><td rowspan=2>b</td></tr><tr><td>c</td></tr></table>"));
+}
+
+// A browser shows no column without a cell
+TEST(HtmlParseGroup, VeryLargeColspan)
+{
+    EXPECT_EQ("[[Title|//a|b]]\n", page_of_html("<table><tr><td colspan=\"100000\">Title</td></tr><tr><td>a</td><td>b</td></tr></table>"));
+    EXPECT_EQ("[[a|b//c|d]]\n", page_of_html("<table><tr><td colspan=\"-5\" rowspan=\"-5\">a</td><td colspan=\"x\">b</td></tr><tr><td>c</td><td>d</td></tr></table>"));
 }

@@ -248,7 +248,7 @@ void CtStorageXml::import_nodes(const fs::path& filepath, const Gtk::TreeModel::
     CtTreeStore& ct_tree_store = _pCtMainWin->get_tree_store();
 
     std::list<CtTreeIter> nodes_shared_non_master;
-    std::map<gint64,gint64> imported_ids_remap;
+    std::map<gint64,gint64>& imported_ids_remap = _importedIds;
     std::function<void(xmlpp::Element*, const gint64 sequence, Gtk::TreeModel::iterator)> f_nodes_from_xml;
     f_nodes_from_xml = [&](xmlpp::Element* xml_element, const gint64 sequence, Gtk::TreeModel::iterator parent_iter) {
         bool is_shared_non_master{false};
@@ -636,8 +636,8 @@ bool CtStorageXmlHelper::get_text_buffer_one_slot_from_xml(Glib::RefPtr<Gtk::Tex
         if (widget) {
             const std::string tsCr = slot_element->get_attribute_value("ts_creation");
             const std::string tsLs = slot_element->get_attribute_value("ts_lastsave");
-            widget->setTsCreation(tsCr.empty() ? 0 : std::stoll(tsCr));
-            widget->setTsLastSave(tsLs.empty() ? 0 : std::stoll(tsLs));
+            widget->setTsCreation(tsCr.empty() ? 0 : CtStrUtil::stoll_or_default(tsCr));
+            widget->setTsLastSave(tsLs.empty() ? 0 : CtStrUtil::stoll_or_default(tsLs));
             widget->insertInTextBuffer(buffer);
             widgets.push_back(widget);
         }
@@ -845,8 +845,8 @@ CtAnchoredWidget* CtStorageXmlHelper::_create_image_from_xml(xmlpp::Element* xml
     const std::string displayWidthStr = xml_element->get_attribute_value("display_width");
     const std::string displayHeightStr = xml_element->get_attribute_value("display_height");
     if (not displayWidthStr.empty() and not displayHeightStr.empty()) {
-        const int displayWidth = std::stoi(displayWidthStr);
-        const int displayHeight = std::stoi(displayHeightStr);
+        const int displayWidth = CtStrUtil::size_or_default(displayWidthStr);
+        const int displayHeight = CtStrUtil::size_or_default(displayHeightStr);
         if (displayWidth > 0 and displayHeight > 0) {
             pImage->set_display_size(displayWidth, displayHeight);
         }
@@ -872,8 +872,8 @@ CtAnchoredWidget* CtStorageXmlHelper::_create_codebox_from_xml(xmlpp::Element* x
     if (syntaxHighlighting.empty()) syntaxHighlighting = CtConst::PLAIN_TEXT_ID;
     const int defaultWidth = static_cast<int>(_pCtMainWin->get_ct_config()->codeboxWidth);
     const int defaultHeight = static_cast<int>(_pCtMainWin->get_ct_config()->codeboxHeight);
-    int frameWidth = CtStrUtil::stoi_or_default(xml_element->get_attribute_value("frame_width"), defaultWidth);
-    int frameHeight = CtStrUtil::stoi_or_default(xml_element->get_attribute_value("frame_height"), defaultHeight);
+    int frameWidth = CtStrUtil::size_or_default(xml_element->get_attribute_value("frame_width"), defaultWidth);
+    int frameHeight = CtStrUtil::size_or_default(xml_element->get_attribute_value("frame_height"), defaultHeight);
     if (frameWidth <= 0) frameWidth = defaultWidth;
     if (frameHeight <= 0) frameHeight = defaultHeight;
     const bool widthInPixels = CtStrUtil::is_str_true(xml_element->get_attribute_value("width_in_pixels"));
@@ -900,7 +900,7 @@ static CtTableStyle _parseTableStyle(xmlpp::Element* xml_element)
 {
     CtTableStyle style;
     const Glib::ustring borderWidthStr = xml_element->get_attribute_value("border_width");
-    if (!borderWidthStr.empty()) style.borderWidth = std::stoi(borderWidthStr.raw());
+    if (!borderWidthStr.empty()) style.borderWidth = CtStrUtil::size_or_default(borderWidthStr.raw());
     const Glib::ustring borderColorStr = xml_element->get_attribute_value("border_color");
     if (!borderColorStr.empty()) style.borderColor = borderColorStr.raw();
     const Glib::ustring tableBgStr = xml_element->get_attribute_value("table_bg_color");
@@ -919,7 +919,7 @@ static CtTableStyle _parseTableStyle(xmlpp::Element* xml_element)
             size_t row = static_cast<size_t>(std::stoul(coords.substr(0, comma)));
             size_t col = static_cast<size_t>(std::stoul(coords.substr(comma + 1)));
             if constexpr (std::is_same_v<typename std::decay_t<decltype(targetMap)>::mapped_type, int>) {
-                targetMap[{row, col}] = std::stoi(value);
+                targetMap[{row, col}] = CtStrUtil::size_or_default(value);
             } else if constexpr (std::is_same_v<typename std::decay_t<decltype(targetMap)>::mapped_type, size_t>) {
                 targetMap[{row, col}] = static_cast<size_t>(std::stoul(value));
             } else if constexpr (std::is_same_v<typename std::decay_t<decltype(targetMap)>::mapped_type, bool>) {
@@ -937,7 +937,7 @@ static CtTableStyle _parseTableStyle(xmlpp::Element* xml_element)
             const auto colon = entry.find(':');
             if (colon == std::string::npos) continue;
             const size_t row = static_cast<size_t>(std::stoul(entry.substr(0, colon)));
-            targetMap[row] = std::stoi(entry.substr(colon + 1));
+            targetMap[row] = CtStrUtil::size_or_default(entry.substr(colon + 1));
         }
     };
     parseCellMap("cell_bg_colors", style.cellBgColors);
@@ -948,7 +948,7 @@ static CtTableStyle _parseTableStyle(xmlpp::Element* xml_element)
     if (!seqCounterStr.empty()) style.borderSeqCounter = static_cast<size_t>(std::stoul(seqCounterStr.raw()));
     // New attrs: row height, alignment, wrap
     const Glib::ustring rowHDefaultStr = xml_element->get_attribute_value("row_height_default");
-    if (!rowHDefaultStr.empty()) style.rowMinHeightDefault = std::stoi(rowHDefaultStr.raw());
+    if (!rowHDefaultStr.empty()) style.rowMinHeightDefault = CtStrUtil::size_or_default(rowHDefaultStr.raw());
     parseRowMap("row_heights", style.rowMinHeights);
     const Glib::ustring halignDefaultStr = xml_element->get_attribute_value("halign_default");
     if (!halignDefaultStr.empty()) style.tableHAlignDefault = halignDefaultStr.raw();
@@ -970,7 +970,7 @@ CtAnchoredWidget* CtStorageXmlHelper::_create_table_from_xml(xmlpp::Element* xml
                                                              const Glib::ustring& justification)
 {
     const int defaultColWidth = _pCtMainWin->get_ct_config()->tableColWidthDefault;
-    int colWidthDefault = CtStrUtil::stoi_or_default(xml_element->get_attribute_value("col_max"), defaultColWidth);
+    int colWidthDefault = CtStrUtil::size_or_default(xml_element->get_attribute_value("col_max"), defaultColWidth);
     if (colWidthDefault <= 0) colWidthDefault = defaultColWidth;
 
     const Glib::ustring colWidthsStr = xml_element->get_attribute_value("col_widths");
@@ -1150,16 +1150,16 @@ void CtXmlHelper::drawing_canvases_to_xml(xmlpp::Element* p_node_node,
     auto* p_dc = p_node_node->add_child("drawing_canvases");
     for (const auto& canvas : canvases) {
         auto* p_canvas = p_dc->add_child("canvas");
-        p_canvas->set_attribute("x", std::to_string(canvas.x));
-        p_canvas->set_attribute("y", std::to_string(canvas.y));
-        p_canvas->set_attribute("width", std::to_string(canvas.width));
-        p_canvas->set_attribute("height", std::to_string(canvas.height));
-        p_canvas->set_attribute("corner_radius", std::to_string(canvas.cornerRadius));
+        p_canvas->set_attribute("x", ct_double_to_str(canvas.x));
+        p_canvas->set_attribute("y", ct_double_to_str(canvas.y));
+        p_canvas->set_attribute("width", ct_double_to_str(canvas.width));
+        p_canvas->set_attribute("height", ct_double_to_str(canvas.height));
+        p_canvas->set_attribute("corner_radius", ct_double_to_str(canvas.cornerRadius));
         if (!canvas.name.empty()) {
             p_canvas->set_attribute("name", canvas.name);
         }
         p_canvas->set_attribute("bg_color", canvas.bgColor);
-        p_canvas->set_attribute("bg_opacity", std::to_string(canvas.bgOpacity));
+        p_canvas->set_attribute("bg_opacity", ct_double_to_str(canvas.bgOpacity));
         if (canvas.showBorderWhenInactive) {
             p_canvas->set_attribute("show_border_inactive", "1");
         }
@@ -1171,8 +1171,8 @@ void CtXmlHelper::drawing_canvases_to_xml(xmlpp::Element* p_node_node,
             if (stroke.fillColor != "#ffffff") {
                 p_stroke->set_attribute("fill_color", stroke.fillColor);
             }
-            p_stroke->set_attribute("width", std::to_string(stroke.lineWidth));
-            p_stroke->set_attribute("opacity", std::to_string(stroke.opacity));
+            p_stroke->set_attribute("width", ct_double_to_str(stroke.lineWidth));
+            p_stroke->set_attribute("opacity", ct_double_to_str(stroke.opacity));
             if (stroke.type != CtDrawingElementType::Freehand) {
                 p_stroke->set_attribute("type", std::to_string(static_cast<int>(stroke.type)));
             }
@@ -1183,7 +1183,7 @@ void CtXmlHelper::drawing_canvases_to_xml(xmlpp::Element* p_node_node,
                 p_stroke->set_attribute("filled", "1");
             }
             if (std::abs(stroke.rotation) > 1e-6) {
-                p_stroke->set_attribute("rotation", std::to_string(stroke.rotation));
+                p_stroke->set_attribute("rotation", ct_double_to_str(stroke.rotation));
             }
             if (stroke.arrowHead != CtDrawingArrowHead::None) {
                 p_stroke->set_attribute("arrow_head", std::to_string(static_cast<int>(stroke.arrowHead)));
@@ -1194,19 +1194,19 @@ void CtXmlHelper::drawing_canvases_to_xml(xmlpp::Element* p_node_node,
             }
             if (stroke.type == CtDrawingElementType::Text) {
                 p_stroke->set_attribute("font_family", stroke.fontFamily);
-                p_stroke->set_attribute("font_size", std::to_string(stroke.fontSize));
+                p_stroke->set_attribute("font_size", ct_double_to_str(stroke.fontSize));
                 if (!stroke.fontTransform.isIdentity()) {
-                    p_stroke->set_attribute("font_tf_a", std::to_string(stroke.fontTransform.a));
-                    p_stroke->set_attribute("font_tf_b", std::to_string(stroke.fontTransform.b));
-                    p_stroke->set_attribute("font_tf_c", std::to_string(stroke.fontTransform.c));
-                    p_stroke->set_attribute("font_tf_d", std::to_string(stroke.fontTransform.d));
+                    p_stroke->set_attribute("font_tf_a", ct_double_to_str(stroke.fontTransform.a));
+                    p_stroke->set_attribute("font_tf_b", ct_double_to_str(stroke.fontTransform.b));
+                    p_stroke->set_attribute("font_tf_c", ct_double_to_str(stroke.fontTransform.c));
+                    p_stroke->set_attribute("font_tf_d", ct_double_to_str(stroke.fontTransform.d));
                 }
             }
             std::string pointsStr;
             for (size_t i = 0; i < stroke.points.size(); ++i) {
                 if (i > 0) pointsStr += ";";
-                pointsStr += std::to_string(stroke.points[i].x) + "," +
-                             std::to_string(stroke.points[i].y);
+                pointsStr += ct_double_to_str(stroke.points[i].x) + "," +
+                             ct_double_to_str(stroke.points[i].y);
             }
             p_stroke->add_child_text(pointsStr);
         }
@@ -1223,24 +1223,24 @@ std::vector<CtDrawingCanvas> CtXmlHelper::drawing_canvases_from_xml(const xmlpp:
             auto* canvasElem = dynamic_cast<const xmlpp::Element*>(canvasChild);
             if (!canvasElem) continue;
             CtDrawingCanvas canvas;
-            canvas.x = std::stod(canvasElem->get_attribute_value("x"));
-            canvas.y = std::stod(canvasElem->get_attribute_value("y"));
-            canvas.width = std::stod(canvasElem->get_attribute_value("width"));
-            canvas.height = std::stod(canvasElem->get_attribute_value("height"));
+            canvas.x = ct_double_from_str(canvasElem->get_attribute_value("x"));
+            canvas.y = ct_double_from_str(canvasElem->get_attribute_value("y"));
+            canvas.width = ct_double_from_str(canvasElem->get_attribute_value("width"));
+            canvas.height = ct_double_from_str(canvasElem->get_attribute_value("height"));
             auto crStr = canvasElem->get_attribute_value("corner_radius");
-            if (!crStr.empty()) canvas.cornerRadius = std::stod(crStr);
+            if (!crStr.empty()) canvas.cornerRadius = ct_double_from_str(crStr);
             auto nameStr = canvasElem->get_attribute_value("name");
             if (!nameStr.empty()) canvas.name = nameStr;
             auto bgColorStr = canvasElem->get_attribute_value("bg_color");
             if (!bgColorStr.empty()) canvas.bgColor = bgColorStr;
             auto bgOpStr = canvasElem->get_attribute_value("bg_opacity");
-            if (!bgOpStr.empty()) canvas.bgOpacity = std::stod(bgOpStr);
+            if (!bgOpStr.empty()) canvas.bgOpacity = ct_double_from_str(bgOpStr);
             auto showBorderStr = canvasElem->get_attribute_value("show_border_inactive");
             if (!showBorderStr.empty()) canvas.showBorderWhenInactive = (showBorderStr == "1");
             auto tsCrStr = canvasElem->get_attribute_value("ts_creation");
-            if (!tsCrStr.empty()) canvas.tsCreation = std::stoll(tsCrStr);
+            if (!tsCrStr.empty()) canvas.tsCreation = CtStrUtil::stoll_or_default(tsCrStr);
             auto tsLsStr = canvasElem->get_attribute_value("ts_lastsave");
-            if (!tsLsStr.empty()) canvas.tsLastSave = std::stoll(tsLsStr);
+            if (!tsLsStr.empty()) canvas.tsLastSave = CtStrUtil::stoll_or_default(tsLsStr);
             for (auto* strokeChild : canvasElem->get_children("stroke")) {
                 auto* strokeElem = dynamic_cast<const xmlpp::Element*>(strokeChild);
                 if (!strokeElem) continue;
@@ -1249,35 +1249,35 @@ std::vector<CtDrawingCanvas> CtXmlHelper::drawing_canvases_from_xml(const xmlpp:
                 auto fillColorStr = strokeElem->get_attribute_value("fill_color");
                 if (!fillColorStr.empty()) stroke.fillColor = fillColorStr;
                 auto wStr = strokeElem->get_attribute_value("width");
-                if (!wStr.empty()) stroke.lineWidth = std::stod(wStr);
+                if (!wStr.empty()) stroke.lineWidth = ct_double_from_str(wStr);
                 auto oStr = strokeElem->get_attribute_value("opacity");
-                if (!oStr.empty()) stroke.opacity = std::stod(oStr);
+                if (!oStr.empty()) stroke.opacity = ct_double_from_str(oStr);
                 auto typeStr = strokeElem->get_attribute_value("type");
-                if (!typeStr.empty()) stroke.type = static_cast<CtDrawingElementType>(std::stoi(typeStr));
+                if (!typeStr.empty()) stroke.type = static_cast<CtDrawingElementType>(CtStrUtil::stoi_or_default(typeStr));
                 auto lineStyleStr = strokeElem->get_attribute_value("line_style");
-                if (!lineStyleStr.empty()) stroke.lineStyle = static_cast<CtDrawingLineStyle>(std::stoi(lineStyleStr));
+                if (!lineStyleStr.empty()) stroke.lineStyle = static_cast<CtDrawingLineStyle>(CtStrUtil::stoi_or_default(lineStyleStr));
                 auto filledStr = strokeElem->get_attribute_value("filled");
                 if (!filledStr.empty()) stroke.filled = (filledStr == "1");
                 auto rotationStr = strokeElem->get_attribute_value("rotation");
-                if (!rotationStr.empty()) stroke.rotation = std::stod(rotationStr);
+                if (!rotationStr.empty()) stroke.rotation = ct_double_from_str(rotationStr);
                 auto arrowHeadStr = strokeElem->get_attribute_value("arrow_head");
-                if (!arrowHeadStr.empty()) stroke.arrowHead = static_cast<CtDrawingArrowHead>(std::stoi(arrowHeadStr));
+                if (!arrowHeadStr.empty()) stroke.arrowHead = static_cast<CtDrawingArrowHead>(CtStrUtil::stoi_or_default(arrowHeadStr));
                 auto arrowStyleStr = strokeElem->get_attribute_value("arrow_style");
-                if (!arrowStyleStr.empty()) stroke.arrowStyle = static_cast<CtDrawingArrowStyle>(std::stoi(arrowStyleStr));
+                if (!arrowStyleStr.empty()) stroke.arrowStyle = static_cast<CtDrawingArrowStyle>(CtStrUtil::stoi_or_default(arrowStyleStr));
                 auto textStr = strokeElem->get_attribute_value("text");
                 if (!textStr.empty()) stroke.textContent = textStr;
                 auto fontFamStr = strokeElem->get_attribute_value("font_family");
                 if (!fontFamStr.empty()) stroke.fontFamily = fontFamStr;
                 auto fontSzStr = strokeElem->get_attribute_value("font_size");
-                if (!fontSzStr.empty()) stroke.fontSize = std::stod(fontSzStr);
+                if (!fontSzStr.empty()) stroke.fontSize = ct_double_from_str(fontSzStr);
                 auto ftA = strokeElem->get_attribute_value("font_tf_a");
-                if (!ftA.empty()) stroke.fontTransform.a = std::stod(ftA);
+                if (!ftA.empty()) stroke.fontTransform.a = ct_double_from_str(ftA);
                 auto ftB = strokeElem->get_attribute_value("font_tf_b");
-                if (!ftB.empty()) stroke.fontTransform.b = std::stod(ftB);
+                if (!ftB.empty()) stroke.fontTransform.b = ct_double_from_str(ftB);
                 auto ftC = strokeElem->get_attribute_value("font_tf_c");
-                if (!ftC.empty()) stroke.fontTransform.c = std::stod(ftC);
+                if (!ftC.empty()) stroke.fontTransform.c = ct_double_from_str(ftC);
                 auto ftD = strokeElem->get_attribute_value("font_tf_d");
-                if (!ftD.empty()) stroke.fontTransform.d = std::stod(ftD);
+                if (!ftD.empty()) stroke.fontTransform.d = ct_double_from_str(ftD);
                 // parse points from text content
                 auto* textNode = strokeElem->get_child_text();
                 if (textNode) {
@@ -1288,8 +1288,8 @@ std::vector<CtDrawingCanvas> CtXmlHelper::drawing_canvases_from_xml(const xmlpp:
                         if (commaPos == std::string::npos) break;
                         size_t semiPos = content.find(';', commaPos);
                         if (semiPos == std::string::npos) semiPos = content.size();
-                        double px = std::stod(content.substr(pos, commaPos - pos));
-                        double py = std::stod(content.substr(commaPos + 1, semiPos - commaPos - 1));
+                        double px = ct_double_from_str(content.substr(pos, commaPos - pos));
+                        double py = ct_double_from_str(content.substr(commaPos + 1, semiPos - commaPos - 1));
                         stroke.points.push_back({px, py});
                         pos = semiPos + 1;
                     }

@@ -27,7 +27,9 @@
 #include <pangomm.h>
 #include <iostream>
 #include <algorithm>
+#include <array>
 #include <optional>
+#include <set>
 #include <cstring>
 #include <cmath>
 #include "ct_const.h"
@@ -126,6 +128,16 @@ std::string CtCSV::table_to_csv(const CtStringTable& table)
         ret_str += "\n";
     }
     return ret_str;
+}
+
+std::string CtMiscUtil::error_for_log(const std::string& error)
+{
+    const std::string text = _("Failed to retrieve the content of the node '%s'");
+    const size_t at = text.find("%s");
+    if (std::string::npos == at) return error;
+    const size_t start = error.find(text.substr(0, at));
+    const bool hasName = std::string::npos != start and std::string::npos != error.find(text.substr(at + 2u), start + at);
+    return hasName ? "a page cannot be read" : error;
 }
 
 std::string CtMiscUtil::get_ct_language()
@@ -408,7 +420,7 @@ CtLinkEntry CtMiscUtil::get_link_entry_from_property(const Glib::ustring& link)
 #else
     std::vector<Glib::ustring> link_vec = str::split(link, " ");
 #endif
-    if (link_vec.empty()) return link_entry;
+    if (link_vec.size() < 2) return link_entry; // a type without its target
     if (CtConst::LINK_TYPE_WEBS == link_vec[0]) {
         link_entry.type = CtLinkType::Webs;
         Glib::ustring webs_url = link_vec[1];
@@ -421,7 +433,7 @@ CtLinkEntry CtMiscUtil::get_link_entry_from_property(const Glib::ustring& link)
             }
         }
         if (webs_url_clean != webs_url) {
-            spdlog::warn("stripped control characters from webs URL: '{}'", webs_url.raw());
+            spdlog::warn("stripped control characters from a webs URL");
         }
         link_entry.webs = webs_url_clean;
     }
@@ -435,7 +447,7 @@ CtLinkEntry CtMiscUtil::get_link_entry_from_property(const Glib::ustring& link)
     }
     else if (CtConst::LINK_TYPE_NODE == link_vec[0]) {
         link_entry.type = CtLinkType::Node;
-        link_entry.node_id = std::stol(link_vec[1]);
+        link_entry.node_id = CtStrUtil::stoll_or_default(link_vec[1], 0);
         if (link_vec.size() >= 3) {
             if (link_vec.size() == 3) link_entry.anch = link_vec[2];
             else link_entry.anch = link.substr(link_vec[0].size() + link_vec[1].size() + 2);
@@ -1178,6 +1190,23 @@ gint64 CtStrUtil::gint64_from_gstring(const gchar* inGstring, bool hexPrefix)
     return retVal;
 }
 
+std::string ct_double_to_str(const double value)
+{
+    gchar buffer[G_ASCII_DTOSTR_BUF_SIZE + 310]; // the largest number has 309 digits
+    return g_ascii_formatd(buffer, sizeof(buffer), "%.6f", value);
+}
+
+double ct_double_from_str(const std::string& text)
+{
+    std::string with_point{text};
+    std::replace(with_point.begin(), with_point.end(), ',', '.');
+    char* pEnd{nullptr};
+    errno = 0;
+    const double ret = g_ascii_strtod(with_point.c_str(), &pEnd);
+    if (pEnd == with_point.c_str() or '\0' != *pEnd or ERANGE == errno) throw std::invalid_argument{"not a number: " + text};
+    return ret;
+}
+
 int CtStrUtil::stoi_or_default(const std::string& inStr, int defaultVal)
 {
     const gint64 val = stoll_or_default(inStr, static_cast<gint64>(defaultVal));
@@ -1185,6 +1214,11 @@ int CtStrUtil::stoi_or_default(const std::string& inStr, int defaultVal)
         return defaultVal;
     }
     return static_cast<int>(val);
+}
+
+int CtStrUtil::size_or_default(const std::string& inStr, int defaultVal/*= 0*/)
+{
+    return std::clamp(stoi_or_default(inStr, defaultVal), 0, 100000);
 }
 
 gint64 CtStrUtil::stoll_or_default(const std::string& inStr, gint64 defaultVal)
@@ -1524,6 +1558,91 @@ bool CtStrUtil::string_any_encoding_to_utf8(const char* pChar, Glib::ustring& ut
         }
     }
     return false;
+}
+
+static bool _decode(const std::string& text, const char* charset, Glib::ustring& utf8)
+{
+    if (not charset or not *charset) return false;
+    gsize numWritten{0};
+    g_autoptr(GError) pError{nullptr};
+    g_autofree gchar* pConverted = g_convert_with_fallback(text.data(), static_cast<gssize>(text.size()), "UTF-8", charset, "\xEF\xBF\xBD",
+                                                           nullptr, &numWritten, &pError);
+    if (pConverted and g_utf8_validate(pConverted, static_cast<gssize>(numWritten), nullptr)) {
+        utf8 = Glib::ustring{std::string{pConverted, numWritten}};
+        return true;
+    }
+    return false;
+}
+
+// Also right for ISO-8859-1, that browsers read in the same way
+static Glib::ustring _decode_windows_1252(const std::string& text)
+{
+    static constexpr std::array<gunichar, 32> from_80{
+        0x20AC, 0x0081, 0x201A, 0x0192, 0x201E, 0x2026, 0x2020, 0x2021, 0x02C6, 0x2030, 0x0160, 0x2039, 0x0152, 0x008D, 0x017D, 0x008F,
+        0x0090, 0x2018, 0x2019, 0x201C, 0x201D, 0x2022, 0x2013, 0x2014, 0x02DC, 0x2122, 0x0161, 0x203A, 0x0153, 0x009D, 0x017E, 0x0178};
+    std::string ret;
+    ret.reserve(text.size());
+    for (const char ch : text) {
+        const auto c = static_cast<unsigned char>(ch);
+        if (c < 0x80) {
+            ret += ch;
+            continue;
+        }
+        gchar buffer[6];
+        ret.append(buffer, static_cast<size_t>(g_unichar_to_utf8(c < 0xA0 ? from_80[c - 0x80u] : c, buffer)));
+    }
+    return Glib::ustring{ret};
+}
+
+Glib::ustring CtStrUtil::markup_to_text(const std::string& bytes)
+{
+    const auto f_text = [&bytes]() -> Glib::ustring {
+        Glib::ustring text;
+        static const std::vector<std::pair<std::string, const char*>> boms{
+            {"\xEF\xBB\xBF", "UTF-8"}, {std::string{"\xFF\xFE\0\0", 4}, "UTF-32LE"}, {std::string{"\0\0\xFE\xFF", 4}, "UTF-32BE"},
+            {"\xFF\xFE", "UTF-16LE"}, {"\xFE\xFF", "UTF-16BE"}};
+        for (const auto& [bom, charset] : boms) {
+            if (str::startswith(bytes, bom) and _decode(bytes.substr(bom.size()), charset, text)) return text;
+        }
+
+        // UTF-8 when nearly all of it is right, also against what the page says. Text in other encodings almost never is
+        g_autofree gchar* pValid = g_utf8_make_valid(bytes.data(), static_cast<gssize>(bytes.size()));
+        const Glib::ustring utf8{pValid};
+        size_t wrong{0u}, beyond_ascii{0u};
+        for (const gunichar ch : utf8) {
+            if (0xFFFD == ch) ++wrong;
+            if (ch >= 0x80) ++beyond_ascii;
+        }
+        if (beyond_ascii > 0u and wrong * 5u < beyond_ascii) return utf8;
+
+        static const std::regex re_charset{R"re(<(?:meta|\?xml)\b[^>]*?\b(?:charset|encoding)\s*=\s*["']?\s*([\w:.\-]+))re", std::regex::icase};
+        std::string charset;
+        std::smatch match;
+        const std::string head = bytes.substr(0, 8192);
+        if (std::regex_search(head, match, re_charset)) charset = Glib::ustring{match[1].str()}.lowercase().raw();
+        if (charset == "gb2312") charset = "gb18030"; // the larger one, that is meant
+        if (str::startswith(charset, "utf-16") or str::startswith(charset, "utf-32")) charset.clear(); // it could not be read here
+        static const std::set<std::string> western{"ascii", "us-ascii", "iso-8859-1", "iso8859-1", "latin1", "windows-1252", "cp1252"};
+        if (0u == western.count(charset)) {
+            if (not charset.empty() and is_codeset_not_utf8(Glib::ustring{charset}.uppercase().raw()) and _decode(bytes, charset.c_str(), text)) return text;
+            if (0u == beyond_ascii) return utf8;
+            // Other alphabets are recognised. The encodings of the Latin one are not, when there are few letters with accents
+            static const std::regex re_latin{"^(ISO-8859-([1-4]|9|1[03-6])|WINDOWS-125[02478]|IBM852|IBM865|MAC-CENTRALEUROPE|VISCII)$", std::regex::icase};
+            const std::string found = get_encoding(bytes.data(), bytes.size());
+            if (not found.empty() and is_codeset_not_utf8(found) and not std::regex_match(found, re_latin) and _decode(bytes, found.c_str(), text)) return text;
+        }
+        return _decode_windows_1252(bytes);
+    };
+    return str::sanitize_bad_symbols(f_text());
+}
+
+std::string CtStrUtil::link_with_new_node_id(const std::string& link, const std::map<gint64, gint64>& newIds)
+{
+    const std::string start = CtConst::LINK_TYPE_NODE + CtConst::CHAR_SPACE;
+    if (not str::startswith(link, start)) return link;
+    const size_t end = std::min(link.find(CtConst::CHAR_SPACE, start.size()), link.size());
+    const auto it = newIds.find(CtStrUtil::stoll_or_default(link.substr(start.size(), end - start.size()), 0));
+    return newIds.end() == it ? "" : start + std::to_string(it->second) + link.substr(end);
 }
 
 bool CtStrUtil::file_any_encoding_to_utf8(const std::string& filepath, Glib::ustring& utf8_text)
@@ -1867,7 +1986,7 @@ std::string str::xml_escape(const Glib::ustring& text)
 Glib::ustring str::sanitize_bad_symbols(const Glib::ustring& xml_content)
 {
     // remove everything forbidden by XML 1.0 specifications
-    static Glib::RefPtr<Glib::Regex> re_pattern = Glib::Regex::create("[^\x09\x0A\x0D\x20-\xFF\x85\xA0-\uD7FF\uE000-\uFDCF\uFDE0-\uFFFD]");
+    static Glib::RefPtr<Glib::Regex> re_pattern = Glib::Regex::create("[^\x09\x0A\x0D\x20-\xFF\x85\xA0-\uD7FF\uE000-\uFDCF\uFDE0-\uFFFD\U00010000-\U0010FFFF]");
     return re_pattern->replace(xml_content, 0/*start_position*/, "", static_cast<Glib::RegexMatchFlags>(0u));
 }
 

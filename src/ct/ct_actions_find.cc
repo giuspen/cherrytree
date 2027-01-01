@@ -405,6 +405,17 @@ void CtActions::replace_again()
 }
 
 // Restore AllMatchesDialog
+void CtActions::find_forget_locked()
+{
+    const bool was_in_loading = _s_state.in_loading;
+    _s_state.in_loading = true; // the list is changed here and not by the user
+    const bool isChanged = _s_state.match_store->remove_rows([this](const gint64 node_id) {
+        return 0 != _pCtMainWin->get_protected_areas().locked_area_of(node_id);
+    });
+    if (isChanged and _s_state.pMatchStoreDialog) _s_state.match_store->load_current_page();
+    _s_state.in_loading = was_in_loading;
+}
+
 void CtActions::find_allmatchesdialog_restore()
 {
     CtDialogs::match_dialog(_s_options.str_find, _pCtMainWin, _s_state);

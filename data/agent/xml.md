@@ -20,8 +20,17 @@ Objects are `codebox`, `table` (with `row` / `cell` children, header row **last*
 
 ## Images and attached files
 
-Their data is left out of the XML: such an element has no content and an attribute `keep="<object index>"`. Leave `keep` as it is, and the write puts the data back. You may move these elements or change their other attributes. An element dropped from the new XML is a deleted object, which the user must confirm.
+Their data is left out of the XML: such an element has no content and an attribute `keep="<object index>"`. Leave `keep` as it is, and the write puts the data back. You may move these elements in the page or change their other attributes. Images and files in the cells of a table come with their data, and `keep` does not work there. An element dropped from the new XML is a deleted object, which the user must confirm.
 
 ## Errors
 
-XML that is not well formed is refused with the parser's message, and so is a `keep` that does not name an image or file of the node.
+The XML is checked before anything is changed. It is refused, with an error that names what is wrong, when:
+
+- it is not well formed;
+- an element or an attribute is not known (`<p>`, `<b>`, `bold="true"`), or is at a place where it cannot be;
+- there is text outside of `rich_text`; only line breaks between elements are allowed;
+- a value is wrong, such as `col_max="auto"` or a color without `#`;
+- a table has no rows, a row has no cells, or a table with elements in its cells has no `is_rich="1"`;
+- an `encoded_png` has neither data nor `keep`, or `keep` does not name an image or file of the node.
+
+What `read_node` gave for the page is always accepted.

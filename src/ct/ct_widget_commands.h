@@ -65,6 +65,7 @@ private:
     std::shared_ptr<CtDocumentModel> _docModel;
     gint64 _nodeId;
     int _charOffset;
+    CtTextAround _around;
     CtWidgetDesc _widgetDesc;
     std::string _description;
     int _oldCursorPos;
@@ -110,6 +111,7 @@ private:
     std::shared_ptr<CtDocumentModel> _docModel;
     gint64 _nodeId;
     int _charOffset;
+    CtTextAround _around;
     CtWidgetDesc _oldWidgetDesc;
     CtWidgetDesc _newWidgetDesc;
     std::string _description;
@@ -211,11 +213,13 @@ public:
 
 private:
     void _applyContent(const CtCellContent& content, gint64 ts);
+    void _checkCell(const CtCellContent& expected) const;
 
     std::shared_ptr<CtDocumentModel> _docModel;
     CtCommandBridge* _bridge;
     gint64 _nodeId;
     int _widgetCharOffset;
+    CtTextAround _around;
     size_t _row;
     size_t _col;
     CtCellContent _oldContent;

@@ -56,4 +56,5 @@ public:
     static std::string serializeCanvas(const CtDrawingCanvas& c);
     static CtDrawingCanvas deserializeCanvas(const std::string& data);
     static std::string serializePoints(const std::vector<CtDrawingPoint>& pts);
+    static std::vector<CtDrawingPoint> deserializePoints(const std::string& data);
 };

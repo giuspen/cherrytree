@@ -39,15 +39,24 @@ public:
     // pIsRead: whether all the entries could be read, to tell a file without entries from one that is locked
     std::vector<CtTimelineEntry> readEntries(bool* pIsRead = nullptr);
     void close();
+    // The last thing that failed did so because the file is no timeline file any more. Not when
+    // another program uses it, and not when there is no permission or no space
+    bool is_damaged() const;
+    // ... or because another program has deleted the file or put another one in its place
+    bool is_replaced() const;
 
 private:
     CtTimelineStorage() = default;
     bool _open_db(const fs::path& dbPath);
-    void _create_table();
+    bool _create_table();
     // Once per file: rebuilds a file written without secure_delete, which may still
     // hold the text of entries deleted from it
     void _drop_old_deleted_data();
 
+    // Remembers why
+    void _failed(const char* what);
+
     sqlite3* _pDb{nullptr};
+    int      _lastError{0};
     fs::path _dbPath;
 };

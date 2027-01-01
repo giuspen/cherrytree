@@ -154,7 +154,14 @@ public:
                    const bool is_reload = false);
     bool file_save_ask_user(const bool isDiscard = false);
     bool file_save(const bool need_vacuum);
-    void file_save_as(const std::string& new_filepath, const CtDocType doc_type, const Glib::ustring& password);
+    bool file_save_as(const std::string& new_filepath, const CtDocType doc_type, const Glib::ustring& password);
+    // False when the document that was to be opened could not be opened, and nothing was made since then
+    bool has_document();
+    // The system ends the session: in the file or, when this is not possible, in a copy in the folder of the settings
+    void file_save_without_questions();
+    const fs::path& rescued_as() const { return _rescuedAs; }
+    // The backups from before the protection of a new area still have its content
+    void offer_to_delete_backups();
     void file_autosave_restart();
     // the autosave interval has passed: save now, or once a timeline replay has finished
     void file_autosave_due();
@@ -222,6 +229,17 @@ public:
     CtDrawingOverlay*                 get_drawing_overlay() { return _pDrawingOverlay.get(); }
     void                              update_drawing_mode_toggle(bool active);
 
+    // The user is in the middle of something that works with the pages: a window or a menu is open, a mouse button
+    // is pressed, or something is half drawn
+    bool          is_user_busy();
+    // The same for the changes of an AI agent: the window with the commands to connect it does not count
+    bool          is_user_busy_for_agents();
+    // Tells the documents apart that this window and the others show. The same one when it is loaded again or saved as another file
+    gint64        document_id() const { return _documentId; }
+    void          rotate_todo_status(const Glib::RefPtr<Gtk::TextBuffer>& buffer, const int offset);
+    // The questions about password protected areas
+    bool          confirm_move_out_of_area();
+    bool          confirm_copy_out_of_area();
     bool&         user_active()      { return _userActive; } // use as a function, because it's easier to put breakpoint
     bool&         force_exit()       { return _forceExit; }
     bool          no_gui()           { return _no_gui; }
@@ -311,6 +329,7 @@ public:
     CtTimelinePanel* get_timeline_panel() { return _uCtTimelinePanel.get(); }
 
     void resetPrevTreeIter()                { _prevTreeIter = CtTreeIter(); }
+    void setPrevTreeIter(const CtTreeIter& treeIter) { _prevTreeIter = treeIter; }
 
 #if GTKMM_MAJOR_VERSION < 4
     void save_position()                    { get_position(_savedXpos, _savedYpos); }
@@ -342,7 +361,11 @@ private:
 
     void _on_treeview_cursor_changed(); // pygtk: on_node_changed
 #if GTKMM_MAJOR_VERSION < 4
+    bool _on_treeview_button_press_event(GdkEventButton* event);
     bool _on_treeview_button_release_event(GdkEventButton* event);
+    bool _isPressOnCurrNode{false};
+    static gboolean _on_any_widget_event(GSignalInvocationHint* pHint, guint numParams, const GValue* pParams, gpointer pData);
+    gulong _anyWidgetEventHook{0u};
     void _on_treeview_event_after(GdkEvent* event); // pygtk: on_event_after_tree
 #endif
     void _on_treeview_row_activated(const Gtk::TreeModel::Path&, Gtk::TreeViewColumn*);
@@ -500,7 +523,16 @@ private:
     sigc::connection    _autosave_timout_connection;
     sigc::connection    _autosave_after_replay_connection;
     sigc::connection    _mod_time_sentinel_timout_connection;
-    time_t              _modTimeAsked{0}; // of a change of the file by another program that the user knows about
+    fs::FileState       _fileStateAsked; // of a change of the file by another program that the user knows about
+    bool                _hasOpenFailed{false};
+    static gint64       _new_document_id();
+    gint64              _documentId{_new_document_id()};
+    bool                _is_user_busy(const int numMainLoops, const bool hasOwnGrab);
+    fs::path            _rescuedAs; // the copy made when the system ends the session
+    void                _forget_rescued();
+    bool                _file_save_over_itself();
+    bool                _file_reload();
+    void                _show_timeline_message(const Glib::ustring& message);
     sigc::connection    _startDialogShowConn;
     bool                _tree_just_auto_expanded{false};
     bool                _treeRestoreInProgress{false};

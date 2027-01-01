@@ -24,6 +24,8 @@
 
 #include "ct_document_model.h"
 #include "ct_node_commands.h"
+#include "ct_const.h"
+#include "ct_text_commands.h"
 #include "ct_command.h"
 #include "gtest/gtest.h"
 #include <vector>
@@ -963,4 +965,77 @@ TEST(CtDocumentModelTest, RemoveNode_DropsDescendantsFromMap)
     EXPECT_EQ(nullptr, model.getNodeById(3));
     // the ids are free again
     EXPECT_NE(nullptr, model.createNode(2));
+}
+
+// ─── Steps of another text ───────────────────────────────────────────────────
+
+namespace {
+
+std::shared_ptr<CtDocumentModel> model_with_text(const Glib::ustring& text)
+{
+    auto pModel = std::make_shared<CtDocumentModel>();
+    auto pNode = std::make_shared<CtNodeModel>(1);
+    CtNodeContent content;
+    content.insertText(0, text, {});
+    pNode->setContent(content);
+    pModel->addNode(pNode, 0);
+    return pModel;
+}
+
+} // namespace
+
+TEST(NodeCommandsTest, AStepOfAnotherTextChangesNothing)
+{
+    auto pModel = model_with_text("one two three");
+    const auto f_text = [&]() { return pModel->getNodeById(1)->getContent().getText().raw(); };
+    InsertTextCommand insertion{pModel, 1, 4, "new ", {}};
+    insertion.execute();
+    EXPECT_EQ("one new two three", f_text());
+    DeleteRangeCommand deletion{pModel, 1, 0, 4};
+    deletion.execute();
+    EXPECT_EQ("new two three", f_text());
+    // somebody has changed the text beside the steps
+    pModel->getNodeById(1)->getContent().insertText(0, "xy", {});
+    EXPECT_THROW(insertion.undo(), CtTextChangedError);
+    EXPECT_EQ("xynew two three", f_text());
+}
+
+// The parts that are done already are taken back
+TEST(NodeCommandsTest, NothingIsHalfUndone)
+{
+    auto pModel = model_with_text("one two");
+    const auto f_text = [&]() { return pModel->getNodeById(1)->getContent().getText().raw(); };
+    CompoundCommand compound{"two parts"};
+    compound.setNodeId(1);
+    compound.setDocumentModel(pModel);
+    for (const int offset : {0, 9}) {
+        auto pInsert = std::make_unique<InsertTextCommand>(pModel, 1, offset, "AB", std::map<std::string, std::string>{});
+        pInsert->execute();
+        compound.addCommand(std::move(pInsert));
+    }
+    ASSERT_EQ("ABone twoAB", f_text());
+    compound.undo();
+    EXPECT_EQ("one two", f_text());
+    compound.redo();
+    ASSERT_EQ("ABone twoAB", f_text());
+    pModel->getNodeById(1)->getContent().deleteRange(0, 1);
+    pModel->getNodeById(1)->getContent().insertText(0, "x", {});
+    EXPECT_THROW(compound.undo(), CtTextChangedError);
+    EXPECT_EQ("xBone twoAB", f_text());
+}
+
+// A line can begin with a picture
+TEST(NodeCommandsTest, AlignmentOfObjects)
+{
+    auto pModel = model_with_text("text");
+    CtWidgetDesc desc{CtAnchWidgType::ImageAnchor, {{"anchor", "a"}, {"justification", "left"}}};
+    pModel->getNodeById(1)->getContent().insertWidget(0, desc);
+    const auto f_align = [&]() { return pModel->getNodeById(1)->getContent().getElements().front().widget.getJustification(); };
+    ApplyFormatCommand command{pModel, 1, 0, 5, CtConst::TAG_JUSTIFICATION, CtConst::TAG_PROP_VAL_CENTER};
+    command.execute();
+    EXPECT_EQ("center", f_align());
+    command.undo();
+    EXPECT_EQ("left", f_align());
+    command.redo();
+    EXPECT_EQ("center", f_align());
 }

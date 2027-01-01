@@ -296,6 +296,13 @@ bool CtDocumentModel::moveNode(gint64 nodeId, gint64 newParentId, int newPositio
         return false;
     }
 
+    for (const CtNodeModel* above = newParent.get(); above; above = above->getParent()) {
+        if (above == node.get()) {
+            spdlog::error("Attempted to move node {} below itself", nodeId);
+            return false;
+        }
+    }
+
     // Remove from old parent
     auto oldParent = node->getParent();
     if (oldParent) {

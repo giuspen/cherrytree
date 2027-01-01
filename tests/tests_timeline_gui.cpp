@@ -3130,3 +3130,280 @@ TEST(TimelineGUI, ClickDuringReplaySetupTakesEffect)
     TestTimelineClickDuringSetupApp app;
     app.run(0, nullptr);
 }
+
+// ── what the user does during a replay: it ends first ──────────────────────
+
+class TimelineInterruptedReplayTest : public ::testing::Test
+{
+protected:
+    class App : public TestTimelineReplayAppBase
+    {
+    public:
+        App(TimelineInterruptedReplayTest& rTest, std::function<void()> steps)
+         : TestTimelineReplayAppBase{"_test_timeline_interrupted"}, _rTest{rTest}, _steps{std::move(steps)} {}
+    private:
+        void on_activate() override
+        {
+            _on_startup();
+            auto _quitGuard = scope_guard([this](void*) { quit(); });
+            CtMainWin* pWin = _open_window(fs::path(UT::unitTestsDataDir) / "test_документ.ctb");
+            ASSERT_TRUE(pWin);
+            _rTest.pWin = pWin;
+            _select_node(pWin, 1);
+            pWin->get_timeline_panel()->clear();
+            _rTest.add_text("older_");
+            _rTest.add_text("newer_");
+            _rTest.now = _rTest.text();
+            // messages, such as the one that no text is selected
+            sigc::connection answers = Glib::signal_timeout().connect([]() {
+                for (Gtk::Window* pWindow : Gtk::Window::list_toplevels()) {
+                    if (auto pDialog = dynamic_cast<Gtk::MessageDialog*>(pWindow)) pDialog->response(Gtk::RESPONSE_CLOSE);
+                }
+                return true;
+            }, 20);
+            _steps();
+            answers.disconnect();
+            _rTest.iterate(300);
+            pWin->force_exit() = true;
+            remove_window(*pWin);
+        }
+        TimelineInterruptedReplayTest& _rTest;
+        std::function<void()> _steps;
+    };
+    void run(std::function<void()> steps)
+    {
+        App app{*this, std::move(steps)};
+        app.run(0, nullptr);
+    }
+    CtTimelinePanel* panel() { return pWin->get_timeline_panel(); }
+    CtCommandBridge* bridge() { return pWin->get_command_bridge(); }
+    CtTreeIter node() { return pWin->get_tree_store().get_node_from_node_id(1); }
+    std::string text() { return node().get_node_text_buffer()->get_text().raw(); }
+    void add_text(const char* added)
+    {
+        bridge()->beginTextEditSession(1);
+        pWin->curr_buffer()->insert(pWin->curr_buffer()->begin(), added);
+        bridge()->endTextEditSession();
+    }
+    static void iterate(const int ms)
+    {
+        const gint64 until = g_get_monotonic_time() + ms * 1000;
+        while (g_get_monotonic_time() < until) {
+            while (gtk_events_pending()) gtk_main_iteration_do(false);
+            g_usleep(1000);
+        }
+    }
+    bool wait_for(const std::function<bool()>& f_is_done)
+    {
+        for (int i = 0; i < 1000 and not f_is_done(); ++i) iterate(10);
+        return f_is_done();
+    }
+    void activate(const size_t actionIdx)
+    {
+        auto& treeView = panel()->getTreeView();
+        treeView.row_activated(timeline_action_path(panel(), actionIdx), *treeView.get_column(0));
+    }
+    // The page has the text of before the first action
+    void start_replay()
+    {
+        size_t numActions{0};
+        for (const auto& group : panel()->getTreeView().get_model()->children()) numActions += group.children().size();
+        activate(numActions - 1);
+        ASSERT_TRUE(wait_for([this]() { return panel()->isReplaying() and std::string::npos == text().find("older_"); }));
+    }
+    void trigger(const char* command)
+    {
+        pWin->get_ct_menu().find_action(command)->run_action();
+        iterate(50);
+    }
+    void wait_for_the_end() { EXPECT_TRUE(wait_for([this]() { return not panel()->isReplaying(); })); }
+    // Queued like ones from the window system
+    void press_key(const guint keyval, const guint state = 0, const bool isModifier = false)
+    {
+        for (const GdkEventType type : {GDK_KEY_PRESS, GDK_KEY_RELEASE}) {
+            GdkEvent* pEvent = gdk_event_new(type);
+            pEvent->key.window = GDK_WINDOW(g_object_ref(gtk_widget_get_window(GTK_WIDGET(pWin->gobj()))));
+            pEvent->key.send_event = TRUE;
+            pEvent->key.time = GDK_CURRENT_TIME;
+            pEvent->key.state = state;
+            pEvent->key.keyval = keyval;
+            pEvent->key.is_modifier = isModifier;
+            GdkKeymapKey* pKeys{nullptr};
+            gint numKeys{0};
+            if (gdk_keymap_get_entries_for_keyval(gdk_keymap_get_for_display(gdk_display_get_default()), keyval, &pKeys, &numKeys)) {
+                pEvent->key.hardware_keycode = static_cast<guint16>(pKeys[0].keycode);
+                g_free(pKeys);
+            }
+            gdk_event_set_device(pEvent, gdk_seat_get_keyboard(gdk_display_get_default_seat(gdk_display_get_default())));
+            gdk_display_put_event(gdk_display_get_default(), pEvent);
+            gdk_event_free(pEvent);
+        }
+    }
+    void mouse(const GdkEventType type, GdkWindow* pGdkWindow, const double x, const double y)
+    {
+        GdkEvent* pEvent = gdk_event_new(type);
+        GdkWindow* const pWindow = GDK_WINDOW(g_object_ref(pGdkWindow));
+        if (GDK_MOTION_NOTIFY == type) {
+            pEvent->motion.window = pWindow;
+            pEvent->motion.x = x;
+            pEvent->motion.y = y;
+            pEvent->motion.state = GDK_BUTTON1_MASK;
+        }
+        else {
+            pEvent->button.window = pWindow;
+            pEvent->button.x = x;
+            pEvent->button.y = y;
+            pEvent->button.button = 1;
+        }
+        gdk_event_set_device(pEvent, gdk_seat_get_pointer(gdk_display_get_default_seat(gdk_display_get_default())));
+        gdk_display_put_event(gdk_display_get_default(), pEvent);
+        gdk_event_free(pEvent);
+    }
+
+    CtMainWin*  pWin{nullptr};
+    std::string now;
+};
+
+TEST_F(TimelineInterruptedReplayTest, TypedText)
+{
+    run([this]() {
+        // also while a state is being laid out, when the replay cannot stop at once
+        for (const int delayMs : {0, 30, 150, 400, 650, 690, 700, 710, 730}) {
+            SCOPED_TRACE(delayMs);
+            start_replay();
+            pWin->get_text_view().mm().grab_focus();
+            press_key(GDK_KEY_Shift_L, 0, true);
+            iterate(1);
+            EXPECT_TRUE(panel()->isReplaying()) << "a key that does nothing";
+            bool isTyped{false};
+            Glib::signal_timeout().connect_once([&]() {
+                for (const guint keyval : {GDK_KEY_t, GDK_KEY_y, GDK_KEY_p}) press_key(keyval);
+                isTyped = true;
+            }, delayMs);
+            ASSERT_TRUE(wait_for([&]() { return isTyped; }));
+            iterate(200);
+            EXPECT_FALSE(panel()->isReplaying());
+            std::string typed = text();
+            const size_t pos = typed.find("typ");
+            ASSERT_NE(std::string::npos, pos) << "the typed text is lost";
+            EXPECT_EQ(now, typed.erase(pos, 3));
+            pWin->get_ct_actions()->requested_step_back();
+            iterate(50);
+            EXPECT_EQ(now, text());
+        }
+    });
+}
+
+TEST_F(TimelineInterruptedReplayTest, ClickInThePage)
+{
+    run([this]() {
+        start_replay();
+        GdkWindow* const pGdkWindow = pWin->get_text_view().mm().get_window(Gtk::TEXT_WINDOW_TEXT)->gobj();
+        mouse(GDK_BUTTON_PRESS, pGdkWindow, 30, 30);
+        mouse(GDK_BUTTON_RELEASE, pGdkWindow, 30, 30);
+        iterate(200);
+        EXPECT_FALSE(panel()->isReplaying());
+        EXPECT_EQ(now, text());
+    });
+}
+
+// Scrolling is no work in the page: the replay goes on, and the page stays where the user scrolls to
+TEST_F(TimelineInterruptedReplayTest, Scroll)
+{
+    run([this]() {
+        std::string lines;
+        for (int i = 0; i < 300; ++i) lines += "line\n";
+        bridge()->beginTextEditSession(1);
+        pWin->curr_buffer()->insert(pWin->curr_buffer()->end(), lines);
+        bridge()->endTextEditSession();
+        add_text("later_"); // with the lines in both states of the page
+        iterate(200);
+        activate(0);
+        ASSERT_TRUE(wait_for([this]() { return panel()->isReplaying(); }));
+        iterate(200);
+        auto vAdj = pWin->getScrolledwindowText().get_vadjustment();
+        vAdj->set_value(500);
+        iterate(1000);
+        EXPECT_TRUE(panel()->isReplaying());
+        EXPECT_NEAR(500, vAdj->get_value(), 30);
+        wait_for_the_end();
+        iterate(200);
+        EXPECT_NEAR(500, vAdj->get_value(), 30);
+    });
+}
+
+TEST_F(TimelineInterruptedReplayTest, Undo)
+{
+    run([this]() {
+        start_replay();
+        trigger("act_undo");
+        wait_for_the_end();
+        EXPECT_NE(std::string::npos, text().find("older_"));
+        EXPECT_EQ(std::string::npos, text().find("newer_"));
+    });
+}
+
+TEST_F(TimelineInterruptedReplayTest, Format)
+{
+    run([this]() {
+        const auto stepsBefore = bridge()->getUndoStackDescriptions();
+        start_replay();
+        pWin->curr_buffer()->select_range(pWin->curr_buffer()->get_iter_at_offset(0), pWin->curr_buffer()->get_iter_at_offset(3));
+        trigger("fmt_bold");
+        wait_for_the_end();
+        EXPECT_EQ(now, text());
+        if (bridge()->getUndoStackDescriptions().size() > stepsBefore.size()) bridge()->undo(1);
+        EXPECT_EQ(stepsBefore, bridge()->getUndoStackDescriptions()) << "steps that the user did not make";
+        EXPECT_EQ(now, text());
+    });
+}
+
+TEST_F(TimelineInterruptedReplayTest, DuplicateNode)
+{
+    run([this]() {
+        start_replay();
+        trigger("tree_dup_node");
+        ASSERT_NE(1, pWin->curr_tree_iter().get_node_id());
+        EXPECT_EQ(now, pWin->curr_buffer()->get_text().raw());
+    });
+}
+
+// A shape drawn on a canvas that the replay shows as it was
+TEST_F(TimelineInterruptedReplayTest, DrawnStroke)
+{
+    run([this]() {
+        CtDrawingOverlay* const pOverlay = pWin->get_drawing_overlay();
+        const auto pNode = bridge()->getDocumentModel()->getNodeById(1);
+        CtDrawingCanvas canvas;
+        canvas.x = 40;
+        canvas.y = 40;
+        canvas.width = 300;
+        canvas.height = 250;
+        const size_t canvasIdx = pNode->getDrawingCanvases().size();
+        bridge()->executeCommand(std::make_unique<AddCanvasCommand>(bridge()->getDocumentModel(), 1, canvas));
+        for (const double y : {50.0, 80.0}) {
+            CtDrawingStroke stroke;
+            stroke.type = CtDrawingElementType::Line;
+            stroke.points = {{50, y}, {120, y}};
+            bridge()->executeCommand(std::make_unique<DrawStrokeCommand>(bridge()->getDocumentModel(), 1, canvasIdx, stroke));
+        }
+        const auto f_strokes = [&]() { return pNode->getDrawingCanvases().at(canvasIdx).strokes.size(); };
+        pWin->getScrolledwindowText().get_vadjustment()->set_value(0);
+        pOverlay->setDrawingMode(true);
+        pOverlay->setCurrentTool(CtDrawingTool::Pencil);
+        iterate(100);
+        activate(0);
+        ASSERT_TRUE(wait_for([&]() { return panel()->isReplaying() and 1u == f_strokes(); }));
+        GdkWindow* const pGdkWindow = pOverlay->getDrawingArea().get_window()->gobj();
+        mouse(GDK_BUTTON_PRESS, pGdkWindow, 100, 180);
+        for (int x = 110; x <= 160; x += 10) mouse(GDK_MOTION_NOTIFY, pGdkWindow, x, 180);
+        mouse(GDK_BUTTON_RELEASE, pGdkWindow, 160, 180);
+        iterate(300);
+        EXPECT_FALSE(panel()->isReplaying());
+        ASSERT_EQ(3u, f_strokes()) << "the stroke is lost";
+        pOverlay->setDrawingMode(false);
+        bridge()->undo(1);
+        ASSERT_EQ(2u, f_strokes());
+        EXPECT_EQ(80.0, pNode->getDrawingCanvases().at(canvasIdx).strokes.at(1).points.at(0).y);
+    });
+}

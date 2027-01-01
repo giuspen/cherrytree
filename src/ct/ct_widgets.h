@@ -24,6 +24,7 @@
 
 #pragma once
 
+#include <map>
 #include "ct_filesystem.h"
 #include "ct_node_content.h"
 
@@ -232,6 +233,10 @@ public:
 
     void set_is_dry_run() { _isDryRun = true; }
 
+    // After import_nodes(): the numbers in the other document, and the new ones here
+    const std::map<gint64, gint64>& get_imported_ids() const { return _importedIds; }
+
 protected:
     bool _isDryRun{false};
+    std::map<gint64, gint64> _importedIds;
 };

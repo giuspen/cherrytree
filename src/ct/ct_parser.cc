@@ -37,6 +37,9 @@ void CtDocumentBuilder::wipe()
     _document = std::make_shared<xmlpp::Document>();
     _current_element = _build_root_el();
     _currOffset = 0;
+    _last_element = nullptr;
+    _open_tags.clear();
+    _missing_images.clear();
 }
 
 xmlpp::Element* CtDocumentBuilder::_build_root_el()
@@ -49,15 +52,60 @@ CtDocumentBuilder::CtDocumentBuilder(const CtConfig* pCtConfig)
  , _current_element{CT_XML_ADD_CHILD(CT_XML_ADD_CHILD(_document->create_root_node("root"), "slot"), "rich_text")}
 {}
 
-void CtDocumentBuilder::add_image(const std::string& path)
+std::optional<CtWidgetDesc> CtDocumentBuilder::get_image(const std::string& path, const std::string& link)
 {
-    try {
-        CtXML::image_to_xml(_current_element->get_parent(), path, _currOffset, CtConst::TAG_PROP_VAL_LEFT);
-        close_current_tag();
-        ++_currOffset;
-    } catch(std::exception& e) {
-        spdlog::error("Exception occured while adding image: {}", e.what());
+    std::string found{path};
+    const bool is_web = CtMiscUtil::URI_TYPE::WEB_URL == CtMiscUtil::get_uri_type(path);
+    if (not is_web and not _local_dir.empty()) {
+        for (const std::string& name : {path, Glib::uri_unescape_string(path)}) {
+            if (name.empty()) continue;
+            const std::string in_folder = Glib::path_is_absolute(name) ? name : Glib::build_filename(_local_dir, name);
+            if (not Glib::file_test(in_folder, Glib::FILE_TEST_IS_REGULAR)) continue;
+            found = in_folder;
+            break;
+        }
     }
+    try {
+        xmlpp::Document doc;
+        xmlpp::Element* const p_image = CtXML::image_to_xml(doc.create_root_node("slot"), found, 0, CtConst::TAG_PROP_VAL_LEFT);
+        CtWidgetDesc desc{CtAnchWidgType::ImagePng, {}};
+        for (const char* name : {"char_offset", CtConst::TAG_JUSTIFICATION}) desc.setProperty(name, p_image->get_attribute_value(name));
+        desc.setProperty("link", link.empty() and is_web ? std::string{p_image->get_attribute_value("link")} : link);
+        if (const auto p_text = CT_XML_GET_CHILD_TEXT(p_image)) desc.contentData = p_text->get_content();
+        return desc;
+    }
+    catch (const std::exception& e) {
+        spdlog::error("Failed to load an image: {}", e.what());
+    }
+    catch (const Glib::Error& e) { // not a std::exception in GTK3
+        spdlog::error("Failed to load an image: {}", std::string{e.what()});
+    }
+    _missing_images.push_back(path);
+    return std::nullopt;
+}
+
+void CtDocumentBuilder::add_image(const std::string& path, const std::string& link/*= ""*/)
+{
+    const std::optional<CtWidgetDesc> desc = get_image(path, link);
+    if (desc) _add_object(*desc);
+}
+
+void CtDocumentBuilder::_add_object(CtWidgetDesc desc)
+{
+    desc.setProperty("char_offset", std::to_string(_currOffset));
+    xmlpp::DomParser parser;
+    parser.parse_memory("<slot>" + desc.toXml(_currOffset).raw() + "</slot>");
+    for (const xmlpp::Node* p_node : parser.get_document()->get_root_node()->get_children()) {
+        if (dynamic_cast<const xmlpp::Element*>(p_node)) _current_element->get_parent()->import_node(p_node);
+    }
+    _object_added();
+}
+
+void CtDocumentBuilder::_object_added()
+{
+    _current_element = CT_XML_ADD_CHILD(_current_element->get_parent(), "rich_text");
+    _open_tags.clear();
+    ++_currOffset;
 }
 
 void CtDocumentBuilder::add_broken_link(const std::string& link)
@@ -86,8 +134,7 @@ void CtDocumentBuilder::add_codebox(const std::string& language, const std::stri
     // the height fits the code, whatever the default height of new code boxes
     p_codebox_node->set_attribute("auto_resize_h", "1");
     p_codebox_node->add_child_text(text);
-    close_current_tag();
-    ++_currOffset;
+    _object_added();
 }
 
 void CtDocumentBuilder::add_ordered_list(unsigned int level, const std::string &data)
@@ -223,8 +270,29 @@ void CtDocumentBuilder::add_table(const std::vector<std::vector<Glib::ustring>>&
 {
     const bool is_light = table_matrix.size() > 0 and table_matrix.size() * table_matrix.front().size() > static_cast<unsigned>(_pCtConfig->tableCellsGoLight);
     CtXmlHelper::table_to_xml(_current_element->get_parent(), table_matrix, _currOffset, CtConst::TAG_PROP_VAL_LEFT, _pCtConfig->tableColWidthDefault, "", is_light);
-    close_current_tag();
-    ++_currOffset;
+    _object_added();
+}
+
+void CtDocumentBuilder::add_table(const std::vector<std::vector<CtCellContent>>& cells)
+{
+    std::vector<std::vector<Glib::ustring>> texts;
+    for (const auto& row : cells) {
+        texts.emplace_back();
+        for (const CtCellContent& cell : row) texts.back().push_back(cell.getPlainText());
+    }
+    const bool is_plain = std::all_of(cells.begin(), cells.end(), [](const auto& row) {
+        return std::all_of(row.begin(), row.end(), [](const CtCellContent& cell) { return cell.isPlainText(); });
+    });
+    if (is_plain) {
+        add_table(texts);
+        return;
+    }
+    CtWidgetDesc desc{CtAnchWidgType::TableRich, {}};
+    desc.setProperty(CtConst::TAG_JUSTIFICATION, CtConst::TAG_PROP_VAL_LEFT);
+    desc.setProperty("col_min", std::to_string(_pCtConfig->tableColWidthDefault));
+    desc.setProperty("col_max", std::to_string(_pCtConfig->tableColWidthDefault));
+    desc.richTableData = cells;
+    _add_object(desc);
 }
 
 #ifdef MD_AUTO_REPLACEMENT

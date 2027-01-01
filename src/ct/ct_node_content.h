@@ -48,6 +48,7 @@
 
 #pragma once
 
+#include <algorithm>
 #include <string>
 #include <vector>
 #include <map>
@@ -66,6 +67,10 @@ class CtMainWin;
 #define CTANCH_WIDG_TYPE_DEFINED
 enum class CtAnchWidgType { None, CodeBox, TableHeavy, TableLight, TableRich, ImagePng, ImageAnchor, ImageLatex, ImageEmbFile, Link, HorizLine };
 #endif
+
+namespace xmlpp { class DomParser; }
+// Parse, retrying once on a repaired copy if the XML is not well formed
+void parse_memory_lenient(xmlpp::DomParser& parser, const Glib::ustring& xml);
 
 // Rich content for a single table cell: formatted text runs + embedded widgets.
 // Used in CtWidgetDesc::richTableData for rich tables.
@@ -145,30 +150,31 @@ struct CtWidgetDesc {
     bool hasRichTableData() const { return !richTableData.empty(); }
 
     // Typed accessors — avoid stoi/bool-string conversions at every callsite
-    int         getCharOffset()         const { return std::stoi(getProperty("char_offset", "0")); }
+    int         getCharOffset()         const { return _intProperty("char_offset", 0); }
     std::string getJustification()      const { return getProperty("justification", "left"); }
     std::string getContent()            const { return !contentData.empty() ? contentData : getProperty("_content"); }
     // CodeBox
     std::string getSyntaxHighlighting() const { return getProperty("syntax_highlighting"); }
-    int         getFrameWidth()         const { return std::stoi(getProperty("frame_width", "0")); }
-    int         getFrameHeight()        const { return std::stoi(getProperty("frame_height", "0")); }
+    int         getFrameWidth()         const { return std::clamp(_intProperty("frame_width", 0), 0, MAX_SIZE); }
+    int         getFrameHeight()        const { return std::clamp(_intProperty("frame_height", 0), 0, MAX_SIZE); }
     bool        isWidthInPixels()       const { const auto v = getProperty("width_in_pixels");    return v == "1" || v == "true"; }
     bool        isHighlightBrackets()   const { const auto v = getProperty("highlight_brackets"); return v == "1" || v == "true"; }
     bool        isShowLineNumbers()     const { const auto v = getProperty("show_line_numbers");  return v == "1" || v == "true"; }
     // Table
-    int         getColWidthDefault()    const { return std::stoi(getProperty("col_max", "60")); }
+    static constexpr int MAX_SIZE{100000}; // of a width or height in pixels. A larger one in a file is a damaged value
+    int         getColWidthDefault()    const { return std::clamp(_intProperty("col_max", 60), 0, MAX_SIZE); }
     std::string getColWidthsStr()       const { return getProperty("col_widths"); }
     // Image/Anchor
     std::string getAnchorName()         const { return getProperty("anchor"); }
     std::string getAnchorState()        const { return getProperty("state"); }
     // EmbFile
     std::string getFileName()           const { return getProperty("filename"); }
-    int64_t     getFileTime()           const { return static_cast<int64_t>(std::stoll(getProperty("time", "0"))); }
+    gint64     getFileTime()           const { return _int64Property("time"); }
     // Png
     std::string getLink()               const { return getProperty("link"); }
     // Widget timestamps
-    gint64      getTsCreation()         const { return static_cast<gint64>(std::stoll(getProperty("ts_creation", "0"))); }
-    gint64      getTsLastSave()         const { return static_cast<gint64>(std::stoll(getProperty("ts_lastsave", "0"))); }
+    gint64      getTsCreation()         const { return _int64Property("ts_creation"); }
+    gint64      getTsLastSave()         const { return _int64Property("ts_lastsave"); }
 
     bool operator==(const CtWidgetDesc& other) const {
         return type == other.type &&
@@ -180,6 +186,11 @@ struct CtWidgetDesc {
 
     Glib::ustring toXml(int charOffset = -1) const;
     static CtWidgetDesc fromXml(const Glib::ustring& xml);
+
+private:
+    // The default also for something that is not a number: a wrong value in a file does not stop a save
+    int     _intProperty(const char* key, int defaultValue) const;
+    gint64 _int64Property(const char* key) const;
 };
 
 // Content element - either a text span or a widget
@@ -245,6 +256,7 @@ public:
     const std::vector<CtContentElement>& getElements() const { return _elements; }
     size_t length() const;  // Total character count (text chars + 1 per widget)
     Glib::ustring getText() const;  // Plain text without formatting
+    Glib::ustring getText(int start, int end) const; // Only the part of [start, end) that exists
     bool isEmpty() const { return _elements.empty(); }
 
     // Element access by offset
@@ -273,7 +285,7 @@ public:
     // Used by DeleteRangeCommand to capture content before buffer deletion
     CtDeletedContent extractRange(int start, int length) const;
 
-    // Apply formatting attribute to range [start, start+length)
+    // Apply formatting attribute to range [start, start+length). The objects there take the alignment too
     // Returns old attribute values for undo
     CtFormatChange applyFormat(int start, int length, const std::string& attribute, const std::string& value);
 

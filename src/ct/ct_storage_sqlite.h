@@ -34,11 +34,18 @@
 #include <gtkmm/textbuffer.h>
 #include <gtkmm/treeiter.h>
 #include <unordered_set>
+#include <functional>
+#include <map>
+#include <optional>
+#include <set>
+#include <stdexcept>
+#include <vector>
 
 class CtMainWin;
 class CtAnchoredWidget;
 class CtTreeIter;
 class CtStorageCache;
+struct CtNodeData;
 
 class CtStorageSqlite : public CtStorageEntity
 {
@@ -47,6 +54,24 @@ public:
      : _pCtMainWin{pCtMainWin}
     {}
     ~CtStorageSqlite();
+
+    // Nodes of a damaged file that had no place in the tree: they are below a new node now
+    struct RecoveredNodes {
+        size_t num{0u};
+        gint64 parent_id{0};
+        std::vector<gint64> child_ids;
+    };
+    const RecoveredNodes& get_recovered_nodes() const { return _recovered; }
+    // The error for a file that another program has for itself
+    static std::string in_use_text(const fs::path& file_path);
+    static bool is_in_use(const fs::path& file_path);
+    // Whether the file has one of these nodes (number and creation) without encryption. None when it cannot be read
+    static std::optional<bool> has_plain_nodes(const fs::path& file_path, const std::map<gint64, gint64>& nodes);
+    // From here on no other program writes, until save_treestore() or cancel_write(). Throws when one is writing
+    void begin_write();
+    void cancel_write();
+    // After an error of the disk, sqlite puts the old content back the next time that it reads. This reads
+    void finish_failed_write();
 
     void close_connect() override;
     void reopen_connect() override;
@@ -79,7 +104,9 @@ private:
     // Throws when the file is not there, unless it has to be created
     void _open_db(const fs::path& path, const bool create = false);
     void _close_db();
-    bool _check_database_integrity();
+    std::string _database_problems() const;
+    // The old connection stays when the file is not good. f_test can throw too
+    void _renew_connection(const std::runtime_error& missing, const std::function<void()>& f_test);
 
     Gtk::TreeModel::iterator _node_from_db(const gint64 node_id,
                                 const gint64 master_id,
@@ -121,7 +148,12 @@ private:
                                           const std::map<gint64, gint64>* pExpoMasterReassign,
                                           const bool isProtectedRoot);
 
-    std::list<std::pair<gint64,gint64>> _get_children_node_ids_from_db(const gint64 father_id);
+    struct ChildRow { gint64 node_id; gint64 master_id; gint64 sequence; };
+    std::list<ChildRow> _get_children_from_db(const gint64 father_id);
+    // The nodes of a damaged file that have no place in the tree, by their parent. The highest ones are below 0
+    std::map<gint64, std::vector<ChildRow>> _get_lost_nodes(const std::unordered_set<gint64>& seen_ids) const;
+    CtNodeData          _new_node_for_the_lost() const;
+    RecoveredNodes      _recovered;
     void                _remove_db_node_with_children(const gint64 node_id);
 
     void                _exec_no_callback(const char* sqlCmd);

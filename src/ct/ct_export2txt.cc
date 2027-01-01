@@ -31,6 +31,12 @@ CtExport2Txt::CtExport2Txt(CtMainWin* pCtMainWin)
 {
 }
 
+static void write_file(const fs::path& filepath, const Glib::ustring& text)
+{
+    if (CtMiscUtil::text_file_set_contents_add_cr_on_win(filepath.string(), text)) return;
+    throw std::runtime_error(str::format(_("Write to %s Failed"), filepath.string()));
+}
+
 // Export the Selected Node To Txt
 Glib::ustring CtExport2Txt::node_export_to_txt(CtTreeIter tree_iter, fs::path filepath, CtExportOptions export_options, int sel_start, int sel_end)
 {
@@ -48,7 +54,7 @@ Glib::ustring CtExport2Txt::node_export_to_txt(CtTreeIter tree_iter, fs::path fi
     plain_text += selection_export_to_txt(tree_iter, pTextBuffer, sel_start, sel_end, false);
     plain_text += str::repeat(CtConst::CHAR_NEWLINE, 2);
     if (not filepath.empty()) {
-        CtMiscUtil::text_file_set_contents_add_cr_on_win(filepath.string(), plain_text);
+        write_file(filepath, plain_text);
     }
     return plain_text;
 }
@@ -80,7 +86,7 @@ void CtExport2Txt::nodes_all_export_to_txt(bool all_tree, fs::path export_dir, f
     }
 
     if (not single_txt_filepath.empty()) {
-        CtMiscUtil::text_file_set_contents_add_cr_on_win(single_txt_filepath.string(), tree_plain_text);
+        write_file(single_txt_filepath, tree_plain_text);
     }
 }
 

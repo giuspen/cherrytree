@@ -2,6 +2,7 @@
 """Check AI agent access with the real program: connect to it as an agent does and use its tools.
 
 Usage: ci_agent_access.py PROGRAM DOCUMENT
+The document is a .ctdx or a .ctbx file: for an older extension CherryTree shows a message, and an agent can change nothing until it is closed.
 It uses the settings folder of the user, so it stops when CherryTree has settings there already.
 """
 
@@ -145,7 +146,7 @@ def main(program, document):
     # Python 3.9, the one of macOS, does not have this; it is needed on Windows only
     options = {"ignore_cleanup_errors": True} if sys.version_info >= (3, 10) else {}
     with tempfile.TemporaryDirectory(**options) as folder:
-        document = shutil.copy(document, os.path.join(folder, "agent.ctb"))
+        document = shutil.copy(document, os.path.join(folder, "agent" + os.path.splitext(document)[1]))
 
         agent = Agent(program)
         code = agent.process.wait(timeout=10)

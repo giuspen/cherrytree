@@ -653,7 +653,8 @@ CtDialogs::CtPickDlgState CtDialogs::colour_pick_dialog(CtMainWin* pCtMainWin,
 
 // Returns True if the user presses OK
 bool CtDialogs::question_dialog(const Glib::ustring& message,
-                                Gtk::Window& parent)
+                                Gtk::Window& parent,
+                                const bool isNoDefault/*= false*/)
 {
 #if GTK_MAJOR_VERSION < 4
     Gtk::MessageDialog dialog{parent, message, true/*use_markup*/, Gtk::MESSAGE_QUESTION, Gtk::BUTTONS_YES_NO, true/*modal*/};
@@ -667,6 +668,7 @@ bool CtDialogs::question_dialog(const Glib::ustring& message,
     auto* pBtnNo = static_cast<Gtk::Button*>(dialog.get_widget_for_response(Gtk::RESPONSE_NO));
     pBtnNo->set_image_from_icon_name("ct_close", Gtk::ICON_SIZE_BUTTON);
     pBtnNo->set_always_show_image(true);
+    if (isNoDefault) pBtnNo->grab_focus();
     return (Gtk::RESPONSE_YES == dialog.run());
 #else
     Gtk::MessageDialog dialog{parent, message, true/*use_markup*/, Gtk::MessageType::QUESTION, Gtk::ButtonsType::YES_NO, true/*modal*/};
@@ -733,6 +735,7 @@ void CtDialogs::info_dialog_with_copy(const Glib::ustring& message,
     pLabelAfter->set_markup(messageAfter);
 #if GTK_MAJOR_VERSION < 4
     Gtk::MessageDialog dialog{parent, message, true/*use_markup*/, Gtk::MESSAGE_INFO, Gtk::BUTTONS_OK, true/*modal*/};
+    dialog.set_name(INFO_WITH_COPY);
     dialog.set_title(_("Info"));
     dialog.set_position(Gtk::WindowPosition::WIN_POS_CENTER_ON_PARENT);
     dialog.property_destroy_with_parent() = true;
@@ -1057,7 +1060,7 @@ Glib::ustring CtDialogs::ask_area_password_dialog(const Glib::ustring& nodeName,
     return dialogTextEntry.get_entry_text();
 }
 
-Glib::ustring CtDialogs::new_area_password_dialog(const Glib::ustring& nodeName, Gtk::Window& parent)
+Glib::ustring CtDialogs::new_area_password_dialog(const Glib::ustring& nodeName, Gtk::Window& parent, const bool isNewArea/*= true*/)
 {
 #if GTK_MAJOR_VERSION >= 4
     (void)nodeName; (void)parent;
@@ -1079,9 +1082,15 @@ Glib::ustring CtDialogs::new_area_password_dialog(const Glib::ustring& nodeName,
     entry_passw_2.set_placeholder_text(_("Repeat Password"));
 
     Gtk::Label label_warning;
-    label_warning.set_markup(Glib::ustring{"<b>"} +
+    Glib::ustring warning = Glib::ustring{"<b>"} +
         _("This node and all its subnodes will be encrypted in the document.") + "</b>\n" +
-        _("If you lose this password the content cannot be recovered."));
+        _("If you lose this password the content cannot be recovered.");
+    if (isNewArea) {
+        // the first save makes a backup of the file as it is now
+        warning += Glib::ustring{"\n\n"} + _("The backups of the document still have this content without encryption. After the next save, "
+                                             "CherryTree asks whether to delete them.");
+    }
+    label_warning.set_markup(warning);
     label_warning.set_width_chars(60);
     label_warning.set_line_wrap(true);
 

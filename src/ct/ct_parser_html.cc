@@ -135,19 +135,12 @@ void CtHtmlParser::feed(const Glib::ustring& html)
     {
         html_attr attr;
         attr.name = *(atts++);
-        if (*atts != nullptr) {
-            attr.value = *(atts++);
-        }
+        attr.value = *atts != nullptr ? *atts : ""; // none in <td nowrap>
+        ++atts;
         attr_list.push_back(attr);
     }
     return attr_list;
 }
-
-const std::set<std::string> CtHtml2Xml::HTML_A_TAGS{
-    "p", "b", "i", "u", "s",
-    CtConst::TAG_PROP_VAL_H1, CtConst::TAG_PROP_VAL_H2, CtConst::TAG_PROP_VAL_H3,
-    CtConst::TAG_PROP_VAL_H4, CtConst::TAG_PROP_VAL_H5, CtConst::TAG_PROP_VAL_H6,
-    "span", "font"};
 
 CtHtml2Xml::CtHtml2Xml(CtConfig* config,
                        std::string image_referrer,
@@ -158,22 +151,25 @@ CtHtml2Xml::CtHtml2Xml(CtConfig* config,
 {
 }
 
-void CtHtml2Xml::feed(const Glib::ustring& html)
+void CtHtml2Xml::feed(const Glib::ustring& page)
 {
+    // A line of Windows would end twice: older versions of libxml2 leave both characters
+    const Glib::ustring html = str::replace(str::replace(page, "\r\n", "\n"), "\r", "\n");
+
     _xml_doc = _outter_doc ? _outter_doc : &_temp_doc;
 
     _state = ParserState::WAIT_BODY;
     _tag_id_generator = 0;
     _tag_styles.clear();
-    _html_pre_tag_open = false;
     _html_td_tag_open = false;
     _parsing_valid_tag = true;
     _head_open = false;
-    _html_a_tag_counter = 0;
-    _list_type = 'u';
-    _list_num = 0;
-    _list_level = -1;
+    _lists.clear();
     _table.clear();
+    _outer_tables = 0;
+    _is_rest_of_table = false;
+    _start_of_line();
+    _missing_images.clear();
 
     _slot_root = _xml_doc->create_root_node("root")->add_child("slot");
     _char_offset = 0;
@@ -181,7 +177,9 @@ void CtHtml2Xml::feed(const Glib::ustring& html)
     _slot_style_id = -1;
     _slot_styles_cache.clear();
 
+#if defined(DEBUG_HTML_PARSING)
     spdlog::debug("{}", html.c_str());
+#endif /*DEBUG_HTML_PARSING*/
 
     const Glib::ustring doctype = "<!DOCTYPE HTML";
     const Glib::ustring html_lower = Glib::ustring{html}.lowercase();
@@ -197,8 +195,60 @@ void CtHtml2Xml::feed(const Glib::ustring& html)
         CtHtmlParser::feed(fixed_html);
     }
 
+    if (_ends_with_source_break and not _slot_text.empty()) _slot_text.pop_back();
     _rich_text_save_pending();
 }
+
+namespace {
+
+// Their text has lines of its own
+bool is_block(const std::string_view tag)
+{
+    static const std::set<std::string_view> blocks{
+        "address", "article", "aside", "blockquote", "center", "dd", "details", "div", "dl", "dt", "fieldset", "figcaption", "figure",
+        "footer", "form", "h1", "h2", "h3", "h4", "h5", "h6", "header", "li", "main", "nav", "ol", "p", "pre", "section", "summary", "ul"};
+    return 0u != blocks.count(tag);
+}
+
+bool is_space(const char ch) { return ' ' == ch or '\n' == ch or '\t' == ch or '\f' == ch; }
+
+bool is_blank(const std::string_view text) { return std::all_of(text.begin(), text.end(), is_space); }
+
+// A line break in the source, with the spaces around it, is one space. So is a tab. None after another space
+std::string without_source_breaks(const std::string_view text, bool after_space, bool& rEndsWithSourceBreak)
+{
+    std::string ret;
+    rEndsWithSourceBreak = false;
+    for (size_t i = 0; i < text.size();) {
+        size_t end{i};
+        bool is_break{false};
+        for (; end < text.size() and is_space(text[end]); ++end) is_break = is_break or ' ' != text[end];
+        if (end == i) {
+            ret += text[i++];
+            after_space = rEndsWithSourceBreak = false;
+            continue;
+        }
+        if (not is_break) ret += text.substr(i, end - i);
+        else if (not after_space) ret += ' ';
+        rEndsWithSourceBreak = is_break and not after_space;
+        after_space = true;
+        i = end;
+    }
+    return ret;
+}
+
+// The text of a cell has nothing below it
+template<typename Spans> void remove_space_at_end(Spans& spans)
+{
+    while (not spans.empty()) {
+        std::string& text = spans.back().text;
+        text.erase(text.find_last_not_of(" \n\t") + 1);
+        if (not text.empty()) break;
+        spans.pop_back();
+    }
+}
+
+} // namespace
 
 void CtHtml2Xml::_parse_style_attribute(const Glib::ustring& style_data)
 {
@@ -244,7 +294,7 @@ void CtHtml2Xml::_parse_style_attribute(const Glib::ustring& style_data)
 
 void CtHtml2Xml::handle_starttag(std::string_view tag, const char** atts)
 {
-    _start_adding_tag_styles();
+    _start_adding_tag_styles(tag, atts);
 
     if (vec::exists(CtConst::INVALID_HTML_TAGS, tag)) {
         _parsing_valid_tag = false;
@@ -253,7 +303,16 @@ void CtHtml2Xml::handle_starttag(std::string_view tag, const char** atts)
     }
     _parsing_valid_tag = true;
 
-    if (HTML_A_TAGS.count(tag.begin())) _html_a_tag_counter += 1;
+    if (ParserState::WAIT_BODY != _state) {
+        if (is_block(tag)) _break_line();
+        if (tag == "ol") {
+            _lists.push_back(html_list{true, 1});
+            for (const auto& tag_attr : char2list_attrs(atts)) {
+                if (tag_attr.name == "start") _lists.back().num = CtStrUtil::stoi_or_default(std::string{tag_attr.value}, 1);
+            }
+        }
+        else if (tag == "ul") _lists.push_back(html_list{false, 0});
+    }
     if (_state == ParserState::WAIT_BODY) {
         if (tag == "body") {
             _state = ParserState::PARSING_BODY;
@@ -261,7 +320,11 @@ void CtHtml2Xml::handle_starttag(std::string_view tag, const char** atts)
     }
     else if (_state == ParserState::PARSING_BODY) {
         if (tag == "table") {
+            _break_line();
+            _write_due_line_break();
             _table.clear();
+            _outer_tables = 0;
+            _is_rest_of_table = false;
             _html_td_tag_open = false;
             _state = ParserState::PARSING_TABLE;
         }
@@ -303,7 +366,7 @@ void CtHtml2Xml::handle_starttag(std::string_view tag, const char** atts)
         else if (tag == CtConst::TAG_PROP_VAL_H1 or tag == CtConst::TAG_PROP_VAL_H2 or tag == CtConst::TAG_PROP_VAL_H3 or
                  tag == CtConst::TAG_PROP_VAL_H4 or tag == CtConst::TAG_PROP_VAL_H5 or tag == CtConst::TAG_PROP_VAL_H6)
         {
-            _rich_text_serialize(CtConst::CHAR_NEWLINE);
+            _write(CtConst::CHAR_NEWLINE);
             _add_tag_style(CtConst::TAG_SCALE, tag.begin());
             for (auto& tag_attr : char2list_attrs(atts)) {
                 if (tag_attr.name == "align")
@@ -316,38 +379,22 @@ void CtHtml2Xml::handle_starttag(std::string_view tag, const char** atts)
                     _add_tag_style(CtConst::TAG_LINK, CtStrUtil::get_internal_link_from_http_url(tag_attr.value.begin()));
             }
         }
-        else if (tag == "br") _rich_text_serialize(CtConst::CHAR_NEWLINE);
-        else if (tag == "ol")  { _list_type = 'o'; _list_num = 1; }
-        else if (tag == "ul")  {
-            _list_type = 'u';
-            _list_num = 0;
-            if (_list_level < static_cast<int>(_pCtConfig->charsListbul.size()) - 1) _list_level++;
+        else if (tag == "br") {
+            _write_due_line_break();
+            _write(CtConst::CHAR_NEWLINE);
         }
         else if (tag == "li") {
-            if (_list_type == 'u') {
-                if (_list_level < 0) {
-                    // A <ul> _should_ have appeared before this
-                    // but ok, use just some default list
-                    _rich_text_serialize(_pCtConfig->charsListbul[0] + CtConst::CHAR_SPACE);
-                }
-                else {
-                    _rich_text_serialize(_pCtConfig->charsListbul[_list_level] + CtConst::CHAR_SPACE);
-                }
-            }
-            else {
-                _rich_text_serialize(std::to_string(_list_num) + ". ");
-                _list_num += 1;
-            }
+            _write(_list_item_start(atts));
+            _line_has_text = false;
         }
         else if (tag  == "img" || tag == "v:imagedata") {
             for (auto& tag_attr: char2list_attrs(atts))
                 if (tag_attr.name == "src")
                     _insert_image(tag_attr.value.begin(), "");
         }
-        else if (tag == "pre") _html_pre_tag_open = true;
         else if (tag == "code") _add_tag_style(CtConst::TAG_FAMILY, CtConst::TAG_PROP_VAL_MONOSPACE);
-        else if (tag == "dt") _rich_text_serialize(CtConst::CHAR_NEWLINE);
-        else if (tag == "dd") _rich_text_serialize(CtConst::CHAR_NEWLINE + Glib::ustring(CtConst::CHAR_TAB));
+        else if (tag == "dt") _write(CtConst::CHAR_NEWLINE);
+        else if (tag == "dd") _write(CtConst::CHAR_NEWLINE + Glib::ustring(CtConst::CHAR_TAB));
     }
     else if (_state == ParserState::PARSING_TABLE) {
         if (tag == "caption") {
@@ -356,12 +403,15 @@ void CtHtml2Xml::handle_starttag(std::string_view tag, const char** atts)
         else if (tag == "div") { // table is used as layout
             if (_table.empty()) {
                 _table.clear();
+                _outer_tables = 0;
                 _html_td_tag_open = false;
                 _state = ParserState::PARSING_BODY;
             }
         }
-        else if (tag == "table") { // nested tables
-            _table.clear();
+        else if (tag == "table") { // nested tables: they go one after the other
+            _insert_part_of_table();
+            ++_outer_tables;
+            _is_rest_of_table = false;
             _html_td_tag_open = false;
         }
         else if (tag == "tr") {
@@ -373,6 +423,7 @@ void CtHtml2Xml::handle_starttag(std::string_view tag, const char** atts)
         }
         else if (tag == "td" || tag == "th") {
             _html_td_tag_open = true;
+            _start_of_line();
             if (_table.empty()) // case of first missing <tr>, this is the header even if <td>
                 _table.push_back(std::list<table_cell>());
             int rowspan = 1;
@@ -381,9 +432,9 @@ void CtHtml2Xml::handle_starttag(std::string_view tag, const char** atts)
                 _add_tag_style(CtConst::TAG_WEIGHT, CtConst::TAG_PROP_VAL_HEAVY);
             for (auto& tag_attr: char2list_attrs(atts)) {
                 if (tag_attr.name == "rowspan")
-                    rowspan = std::atoi(tag_attr.value.begin());
+                    rowspan = CtStrUtil::stoi_or_default(std::string{tag_attr.value}, 1);
                 else if (tag_attr.name == "colspan")
-                    colspan = std::atoi(tag_attr.value.begin());
+                    colspan = CtStrUtil::stoi_or_default(std::string{tag_attr.value}, 1);
                 else if (tag_attr.name == CtConst::TAG_STYLE)
                     _parse_style_attribute(Glib::ustring(tag_attr.value.begin()));
             }
@@ -395,19 +446,12 @@ void CtHtml2Xml::handle_starttag(std::string_view tag, const char** atts)
                     _insert_image(tag_attr.value.begin(), str::repeat(CtConst::CHAR_NEWLINE, 2));
         }
         else if (tag == "br" && _html_td_tag_open) {
-            auto& spans = _table.back().back().spans;
-            if (!spans.empty()) spans.back().text += CtConst::CHAR_NEWLINE;
-            else spans.push_back({{}, CtConst::CHAR_NEWLINE});
+            _write_due_line_break();
+            _write(CtConst::CHAR_NEWLINE, false/*own_style*/);
         }
-        else if (tag == "ol" && _html_td_tag_open) { _list_type = 'o'; _list_num = 1; }
-        else if (tag == "ul" && _html_td_tag_open) { _list_type = 'u'; _list_num = 0; }
         else if (tag == "li" && _html_td_tag_open) {
-            std::string prefix;
-            if (_list_type == 'u') prefix = _pCtConfig->charsListbul[0] + CtConst::CHAR_SPACE;
-            else { prefix = std::to_string(_list_num) + ". "; _list_num += 1; }
-            auto& spans = _table.back().back().spans;
-            if (!spans.empty()) spans.back().text += prefix;
-            else spans.push_back({{}, prefix});
+            _write(_list_item_start(atts), false/*own_style*/);
+            _line_has_text = false;
         }
         else if (_html_td_tag_open) {
             if (tag == "strong" || tag == "b") _add_tag_style(CtConst::TAG_WEIGHT, CtConst::TAG_PROP_VAL_HEAVY);
@@ -443,52 +487,57 @@ void CtHtml2Xml::handle_endtag(std::string_view tag)
     // The text after a script is a part of the page, but not the spaces between the tags of the head
     if (tag == "head") _head_open = false;
     else if ((tag == "script" or tag == "title") and not _head_open) _parsing_valid_tag = true;
-    if (HTML_A_TAGS.count(tag.begin())) _html_a_tag_counter -= 1;
+    if ((tag == "ol" or tag == "ul") and not _lists.empty()) _lists.pop_back();
     if (_state == ParserState::WAIT_BODY) {
         if (tag == CtConst::TAG_STYLE)
             _state = ParserState::PARSING_BODY;
     }
     else if (_state == ParserState::PARSING_BODY) {
         if (tag == "caption") {
-            _rich_text_serialize(CtConst::CHAR_NEWLINE);
+            _write(CtConst::CHAR_NEWLINE);
             _state = ParserState::PARSING_TABLE;
         }
-        else if (tag == "p") _rich_text_serialize(CtConst::CHAR_NEWLINE);
-        else if (tag == "div") _rich_text_serialize(CtConst::CHAR_NEWLINE);
-        else if (tag == "pre") _html_pre_tag_open = false;
-        else if (tag == CtConst::TAG_PROP_VAL_H1 or tag == CtConst::TAG_PROP_VAL_H2 or tag == CtConst::TAG_PROP_VAL_H3 or
+        else if (tag == "p" or tag == "div" or tag == "li" or tag == "ul" or
+                 tag == CtConst::TAG_PROP_VAL_H1 or tag == CtConst::TAG_PROP_VAL_H2 or tag == CtConst::TAG_PROP_VAL_H3 or
                  tag == CtConst::TAG_PROP_VAL_H4 or tag == CtConst::TAG_PROP_VAL_H5 or tag == CtConst::TAG_PROP_VAL_H6)
         {
-            _rich_text_serialize(CtConst::CHAR_NEWLINE);
+            _write(CtConst::CHAR_NEWLINE);
         }
-        else if (tag == "li") _rich_text_serialize(CtConst::CHAR_NEWLINE);
-        else if (tag == "ul") {
-            // Move back up a list level
-            if (_list_level > 0) _list_level--;
-            _rich_text_serialize(CtConst::CHAR_NEWLINE);
-        }
+        else if (is_block(tag)) _break_line();
     }
     else if (_state == ParserState::PARSING_TABLE)
     {
         if (tag == "p" || tag == "li") {
-            if (_html_td_tag_open) {
-                auto& spans = _table.back().back().spans;
-                if (!spans.empty()) spans.back().text += CtConst::CHAR_NEWLINE;
-                else spans.push_back({{}, CtConst::CHAR_NEWLINE});
-            }
+            if (_html_td_tag_open) _write(CtConst::CHAR_NEWLINE, false/*own_style*/);
         }
+        else if (is_block(tag)) _break_line();
         else if (tag == "td" || tag == "th") {
             _html_td_tag_open = false;
         }
         else if (tag == "table") {
-            _state = ParserState::PARSING_BODY;
             if (_table.size() && _table.back().size() == 0) // case of latest <tr> without any <tr> afterwards
                 _table.pop_back();
-            if (_table.size() == 1 && _table.back().size() == 1) // it's a codebox
-                _insert_codebox();
-            else // it's a table
-                _insert_table();
-            _rich_text_serialize(CtConst::CHAR_NEWLINE);
+            if (_is_rest_of_table) _insert_part_of_table();
+            else {
+                if (_table.size() == 1 && _table.back().size() == 1) // it's a codebox
+                    _insert_codebox();
+                else // it's a table
+                    _insert_table();
+                _rich_text_serialize(CtConst::CHAR_NEWLINE);
+            }
+            _start_of_line();
+            _table.clear();
+            if (_outer_tables > 0) {
+                // what comes now is in the cell of the table around it
+                --_outer_tables;
+                _is_rest_of_table = true;
+                _table.push_back(std::list<table_cell>{table_cell{1, 1, {}}});
+                _html_td_tag_open = true;
+            }
+            else {
+                _html_td_tag_open = false;
+                _state = ParserState::PARSING_BODY;
+            }
         }
     }
 }
@@ -497,30 +546,60 @@ void CtHtml2Xml::handle_data(const std::string& text)
 {
     if (_state == ParserState::WAIT_BODY || !_parsing_valid_tag)
         return;
-    if (_html_pre_tag_open) {
-        _rich_text_serialize(text);
+    if (_state == ParserState::PARSING_TABLE and not _html_td_tag_open)
+        return;
+    if (not _tag_styles.empty() and _tag_styles.back().keeps_lines) {
+        _write(text);
         return;
     }
-    Glib::ustring clean_data;
-    if (_html_a_tag_counter > 0) clean_data = str::replace(text, CtConst::CHAR_NEWLINE, CtConst::CHAR_SPACE);
-    else                         clean_data = str::replace(text, CtConst::CHAR_NEWLINE, "");
-    if (clean_data.empty() || clean_data == Glib::ustring{CtConst::CHAR_TAB})
+    bool ends_with_source_break{false};
+    const std::string clean_data = without_source_breaks(text, _ends_with_space or _line_break_due, ends_with_source_break);
+    if (clean_data.empty() or (_line_break_due and is_blank(clean_data)))
         return;
-    if (_state == ParserState::PARSING_BODY) {
-        clean_data = str::replace(clean_data, CtConst::CHAR_TAB, CtConst::CHAR_SPACE);
-        _rich_text_serialize(clean_data);
+    _write(clean_data);
+    _ends_with_source_break = ends_with_source_break;
+}
+
+void CtHtml2Xml::_start_of_line()
+{
+    _line_has_text = false;
+    _line_break_due = false;
+    _ends_with_space = true;
+    _ends_with_source_break = false;
+}
+
+void CtHtml2Xml::_write_due_line_break()
+{
+    if (_line_break_due) _write(CtConst::CHAR_NEWLINE, false/*own_style*/);
+}
+
+void CtHtml2Xml::_write(const std::string& text, const bool own_style/*= true*/)
+{
+    if (text.empty()) return;
+    const bool in_cell = ParserState::PARSING_TABLE == _state;
+    std::vector<cell_span>* const pSpans = in_cell ? &_table.back().back().spans : nullptr;
+    if ('\n' != text.front()) _write_due_line_break();
+    else if (_ends_with_source_break) {
+        // not a space at the end of the line
+        std::string& before = in_cell ? pSpans->back().text : _slot_text;
+        if (not before.empty()) before.pop_back();
     }
-    if (_state == ParserState::PARSING_TABLE && _html_td_tag_open) {
-        clean_data = str::replace(clean_data, CtConst::CHAR_TAB, "");
-        if (!clean_data.empty()) {
-            auto attrs = _current_cell_attrs();
-            auto& spans = _table.back().back().spans;
-            if (!spans.empty() && spans.back().attrs == attrs)
-                spans.back().text += std::string(clean_data);
-            else
-                spans.push_back({std::move(attrs), std::string(clean_data)});
-        }
+
+    if (in_cell) {
+        std::map<std::string, std::string> attrs;
+        if (own_style) attrs = _current_cell_attrs();
+        if (not pSpans->empty() and (not own_style or pSpans->back().attrs == attrs)) pSpans->back().text += text;
+        else pSpans->push_back({std::move(attrs), text});
     }
+    else if (not own_style and not _slot_text.empty()) _slot_text += text;
+    else _rich_text_serialize(text);
+
+    const size_t newline = text.rfind('\n');
+    const bool has_text = not is_blank(std::string_view{text}.substr(std::string::npos == newline ? 0 : newline + 1));
+    _line_has_text = has_text or (std::string::npos == newline and _line_has_text);
+    _line_break_due = false;
+    _ends_with_space = is_space(text.back());
+    _ends_with_source_break = false;
 }
 
 void CtHtml2Xml::set_status_bar(CtStatusBar* status_bar)
@@ -528,10 +607,36 @@ void CtHtml2Xml::set_status_bar(CtStatusBar* status_bar)
     _status_bar = status_bar;
 }
 
-void CtHtml2Xml::_start_adding_tag_styles()
+std::string CtHtml2Xml::_list_item_start(const char** atts)
 {
+    if (_lists.empty() or not _lists.back().is_numbered) {
+        const auto level = std::count_if(_lists.begin(), _lists.end(), [](const html_list& list) { return not list.is_numbered; });
+        // A <ul> _should_ have appeared before this, otherwise it is the first level
+        const bool is_first = level < 1 or ParserState::PARSING_TABLE == _state;
+        const size_t idx = is_first ? 0u : std::min(static_cast<size_t>(level), _pCtConfig->charsListbul.size()) - 1u;
+        return _pCtConfig->charsListbul[idx] + CtConst::CHAR_SPACE;
+    }
+    int& num = _lists.back().num;
+    for (const auto& tag_attr : char2list_attrs(atts)) {
+        if (tag_attr.name == "value") num = CtStrUtil::stoi_or_default(std::string{tag_attr.value}, num);
+    }
+    return std::to_string(num++) + ". ";
+}
+
+void CtHtml2Xml::_start_adding_tag_styles(const std::string_view tag, const char** atts)
+{
+    bool keeps_lines = tag == "pre" or (not _tag_styles.empty() and _tag_styles.back().keeps_lines);
+    for (const auto& tag_attr : char2list_attrs(atts)) {
+        if (tag_attr.name != CtConst::TAG_STYLE or std::string_view::npos == tag_attr.value.find("white-space")) continue;
+        for (const Glib::ustring& style : str::split(Glib::ustring{tag_attr.value.begin()}.lowercase(), ";")) {
+            const size_t colon = style.find(':');
+            if (Glib::ustring::npos == colon or str::trim(style.substr(0, colon)) != "white-space") continue;
+            const Glib::ustring value = str::trim(style.substr(colon + 1));
+            keeps_lines = str::startswith(value, "pre") or str::startswith(value, "break-spaces");
+        }
+    }
     // every tag will have style, even if it's empty
-    _tag_styles.push_back(tag_style{++_tag_id_generator, "", ""});
+    _tag_styles.push_back(tag_style{++_tag_id_generator, "", "", keeps_lines});
 }
 
 void CtHtml2Xml::_add_tag_style(const std::string& style, const std::string& value)
@@ -541,7 +646,7 @@ void CtHtml2Xml::_add_tag_style(const std::string& style, const std::string& val
         current.style = style;
         current.value = value;
     } else {
-        _tag_styles.push_back(tag_style{current.tag_id, style, value});
+        _tag_styles.push_back(tag_style{current.tag_id, style, value, current.keeps_lines});
     }
 }
 
@@ -646,8 +751,14 @@ std::string CtHtml2Xml::_convert_html_color(const std::string& html_color, const
 // Insert Image in Buffer
 void CtHtml2Xml::_insert_image(std::string img_path, std::string trailing_chars)
 {
+    const bool in_body = ParserState::PARSING_BODY == _state; // the one of a cell goes before the table
+    if (in_body) _write_due_line_break();
     _rich_text_save_pending();
 
+    std::string link;
+    for (const tag_style& style : _tag_styles) {
+        if (style.style == CtConst::TAG_LINK) link = style.value;
+    }
     // todo: remove this copy-paste (image.cc)
     auto insert_image = [&](Glib::RefPtr<Gdk::Pixbuf> pixbuf) {
         g_autofree gchar* pBuffer{NULL};
@@ -659,7 +770,7 @@ void CtHtml2Xml::_insert_image(std::string img_path, std::string trailing_chars)
         xmlpp::Element* p_image_node = _slot_root->add_child("encoded_png");
         p_image_node->set_attribute("char_offset", std::to_string(_char_offset));
         p_image_node->set_attribute(CtConst::TAG_JUSTIFICATION, CtConst::TAG_PROP_VAL_LEFT);
-        p_image_node->set_attribute("link", CtConst::LINK_TYPE_WEBS + CtConst::CHAR_SPACE + img_path);
+        p_image_node->set_attribute("link", link.empty() ? CtConst::LINK_TYPE_WEBS + CtConst::CHAR_SPACE + img_path : link);
         p_image_node->add_child_text(encodedBlob);
     };
 
@@ -710,14 +821,14 @@ void CtHtml2Xml::_insert_image(std::string img_path, std::string trailing_chars)
                 image_good = true;
             }
             else {
-                spdlog::warn("downloaded image payload is empty for '{}'", img_path);
+                spdlog::warn("downloaded image payload is empty");
             }
         }
         catch (const Glib::Error& ex) {
-            spdlog::warn("failed to decode downloaded image '{}': {}", img_path, ex.what().raw());
+            spdlog::warn("failed to decode a downloaded image: {}", ex.what().raw());
         }
         catch (const std::exception& ex) {
-            spdlog::warn("failed to decode downloaded image '{}': {}", img_path, ex.what());
+            spdlog::warn("failed to decode a downloaded image: {}", ex.what());
         }
     }
 
@@ -729,14 +840,15 @@ void CtHtml2Xml::_insert_image(std::string img_path, std::string trailing_chars)
             // - No absolute paths or UNC paths (cannot start with '/' or '\')
             // - No directory traversal (cannot contain '..')
             // - No home dir shorthand (cannot start with '~')
-            if (img_path.find(':') == std::string::npos &&
-                img_path.find("..") == std::string::npos &&
-                !img_path.empty() &&
-                img_path.front() != '/' &&
-                img_path.front() != '\\' &&
-                img_path.front() != '~')
-            {
-                const std::string local_image = Glib::build_filename(_local_dir, img_path);
+            // Browsers write "My%20trip_files/a.jpg"
+            for (const std::string& path : {img_path, Glib::uri_unescape_string(img_path)}) {
+                if (image_good or path.empty() or
+                    path.find(':') != std::string::npos or
+                    path.find("..") != std::string::npos or
+                    path.front() == '/' or
+                    path.front() == '\\' or
+                    path.front() == '~') continue;
+                const std::string local_image = Glib::build_filename(_local_dir, path);
                 if (Glib::file_test(local_image, Glib::FILE_TEST_IS_REGULAR)) {
                     Glib::RefPtr<Gdk::Pixbuf> pixbuf = Gdk::Pixbuf::create_from_file(local_image);
                     if (pixbuf) {
@@ -747,10 +859,10 @@ void CtHtml2Xml::_insert_image(std::string img_path, std::string trailing_chars)
             }
         }
         catch (const Glib::Error& ex) {
-            spdlog::warn("failed to load image from disk '{}': {}", img_path, ex.what().raw());
+            spdlog::warn("failed to load image from disk: {}", ex.what().raw());
         }
         catch (const std::exception& ex) {
-            spdlog::warn("failed to load image from disk '{}': {}", img_path, ex.what());
+            spdlog::warn("failed to load image from disk: {}", ex.what());
         }
     }
 
@@ -765,10 +877,15 @@ void CtHtml2Xml::_insert_image(std::string img_path, std::string trailing_chars)
 
     if (image_good) {
         _char_offset += 1;
+        if (in_body) {
+            _line_has_text = true;
+            _ends_with_space = _ends_with_source_break = false;
+        }
         if (!trailing_chars.empty())
             _rich_text_serialize(trailing_chars);
     } else {
-        spdlog::error("Failed to load image {}", img_path);
+        spdlog::error("Failed to load an image");
+        if (not img_path.empty()) _missing_images.push_back(img_path);
     }
 
     if (_status_bar)
@@ -781,29 +898,47 @@ void CtHtml2Xml::_insert_table()
 
     if (_table.empty()) return;
 
-    // add more cells for colspan > 1
     for (auto& row : _table)
-        for (auto iter = row.begin(); iter != row.end(); ++ iter)
-            if (iter->colspan > 1)
-                row.insert(std::next(iter), iter->colspan - 1, table_cell{1, 1, {}});
-    // add more cells for rowspan > 1
-    for (auto& row : _table)
-        for (auto iter = row.begin(); iter != row.end(); ++ iter)
-            if (iter->rowspan > 1)
-                row.insert(std::next(iter), iter->rowspan - 1, table_cell{1, 1, {}});
-    // find bigger row size
-    size_t row_len = 0;
-    for (auto& row : _table)
-        row_len  = std::max(row_len, row.size());
-    // add more cell for rowspan = 0
-    for (auto& row : _table)
-        for (auto iter = row.begin(); iter != row.end(); ++ iter)
-            if (iter->rowspan == 0 && row.size() < row_len)
-                row.insert(std::next(iter), row_len - row.size(), table_cell{1, 1, {}});
-    // add more cell just in case
-    for (auto& row : _table)
-        if (row.size() < row_len)
-            row.insert(row.end(), row_len - row.size(), table_cell{1, 1, {}});
+        for (auto& cell : row) remove_space_at_end(cell.spans);
+
+    // The place of each cell, as in a browser: one that goes over several columns or rows has empty ones
+    // beside it and below it. There is no column without a cell, whatever number the page has
+    std::vector<std::vector<size_t>> columns;
+    size_t row_len{0};
+    std::vector<size_t> rows_below; // for each column, how many of the next rows have a cell from above there
+    for (const auto& row : _table) {
+        const size_t rows_left = _table.size() - columns.size() - 1u;
+        columns.emplace_back();
+        size_t col{0};
+        const auto f_next = [&](const size_t from) {
+            size_t ret{from};
+            while (ret < rows_below.size() and rows_below[ret] > 0u) --rows_below[ret++];
+            return ret;
+        };
+        for (const auto& cell : row) {
+            col = f_next(col);
+            columns.back().push_back(col);
+            row_len = std::max(row_len, col + 1u);
+            const size_t colspan = static_cast<size_t>(std::clamp(cell.colspan, 1, 1000));
+            const size_t below = cell.rowspan > 0 ? std::min(static_cast<size_t>(cell.rowspan) - 1u, rows_left) :
+                                                    (0 == cell.rowspan ? rows_left : 0u);
+            if (rows_below.size() < col + colspan) rows_below.resize(col + colspan, 0u);
+            for (const size_t end = col + colspan; col < end; ++col) rows_below[col] = std::max(below, rows_below[col] - std::min<size_t>(rows_below[col], 1u));
+        }
+        for (; col < rows_below.size(); ++col) rows_below[col] -= std::min<size_t>(rows_below[col], 1u);
+    }
+    size_t row_num{0};
+    for (auto& row : _table) {
+        std::list<table_cell> cells;
+        size_t cell_num{0};
+        for (auto& cell : row) {
+            cells.resize(columns[row_num][cell_num++], table_cell{1, 1, {}});
+            cells.push_back(std::move(cell));
+        }
+        cells.resize(row_len, table_cell{1, 1, {}});
+        row = std::move(cells);
+        ++row_num;
+    }
 
     std::vector<std::vector<Glib::ustring>> table_matrix;
     table_matrix.reserve(_table.size());
@@ -923,6 +1058,35 @@ void CtHtml2Xml::_insert_codebox()
     _char_offset += 1;
 }
 
+void CtHtml2Xml::_insert_part_of_table()
+{
+    const auto f_is_blank = [](const std::list<table_cell>& row) {
+        return std::all_of(row.begin(), row.end(), [](const table_cell& cell) {
+            return is_blank(str::replace(Glib::ustring{cell.plain_text()}, "\xC2\xA0", " ").raw());
+        });
+    };
+    while (not _table.empty() and f_is_blank(_table.front())) _table.pop_front();
+    while (not _table.empty() and f_is_blank(_table.back())) _table.pop_back();
+    if (not _table.empty()) {
+        if (std::any_of(_table.begin(), _table.end(), [](const std::list<table_cell>& row) { return row.size() > 1u; })) _insert_table();
+        else {
+            // it was there only for the layout
+            _rich_text_save_pending();
+            for (auto& row : _table) {
+                if (row.empty()) continue;
+                std::vector<cell_span>& spans = row.front().spans;
+                remove_space_at_end(spans);
+                if (spans.empty()) continue;
+                if (&row != &_table.back()) spans.back().text += CtConst::CHAR_NEWLINE;
+                for (const cell_span& span : spans) _add_rich_text(span.attrs, span.text);
+            }
+        }
+        _rich_text_serialize(CtConst::CHAR_NEWLINE);
+        _table.clear();
+    }
+    _start_of_line();
+}
+
 // Appends a new part to the XML rich text
 void CtHtml2Xml::_rich_text_serialize(const std::string& text)
 {
@@ -955,17 +1119,10 @@ void CtHtml2Xml::_rich_text_save_pending()
 {
     // the style is always on cache top
     if (not _slot_text.empty()) {
-        auto& s_style = _slot_styles_cache.front();
-
-        xmlpp::Element* s = _slot_root->add_child("rich_text");
-        for (auto& attr : s_style.styles) {
-            s->set_attribute(attr.first, attr.second);
-        }
-        s->set_child_text(str::replace(_slot_text, "\xC2\xA0"/*utf8 nbsp*/, " "));
+        _add_rich_text(_slot_styles_cache.front().styles, _slot_text);
 #if defined(DEBUG_HTML_PARSING)
         spdlog::debug("set_child_text('{}')", _slot_text.c_str());
 #endif /*DEBUG_HTML_PARSING*/
-        _char_offset += _slot_text.size();
     }
 
     _slot_text.clear();
@@ -1033,3 +1190,11 @@ CtNoteCaseHTMLParser::node CtNoteCaseHTMLParser::_generate_notecase_node(const n
     return nout;
 }
 
+
+void CtHtml2Xml::_add_rich_text(const std::map<std::string, std::string>& attributes, const std::string& text)
+{
+    xmlpp::Element* const s = _slot_root->add_child("rich_text");
+    for (const auto& attr : attributes) s->set_attribute(attr.first, attr.second);
+    s->set_child_text(str::replace(text, "\xC2\xA0"/*utf8 nbsp*/, " "));
+    _char_offset += Glib::ustring{text}.size(); // characters, as in the files
+}

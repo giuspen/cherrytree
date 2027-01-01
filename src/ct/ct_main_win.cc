@@ -239,6 +239,9 @@ CtMainWin::CtMainWin(bool                            no_gui,
     _uCtPrint.reset(new CtPrint{this});
     _uCtStorage.reset(CtStorageControl::create_dummy_storage(this));
     _uCtProtectedAreas.reset(new CtProtectedAreas{this});
+#if GTKMM_MAJOR_VERSION < 4
+    _anyWidgetEventHook = g_signal_add_emission_hook(g_signal_lookup("event", GTK_TYPE_WIDGET), 0, &CtMainWin::_on_any_widget_event, this, nullptr);
+#endif
 
     _pCtCommandBridge.reset(new CtCommandBridge{this});
     _pCtCommandBridge->setActive(true);
@@ -640,6 +643,9 @@ CtMainWin::~CtMainWin()
     _autosave_timout_connection.disconnect();
     _autosave_after_replay_connection.disconnect();
     _mod_time_sentinel_timout_connection.disconnect();
+#if GTKMM_MAJOR_VERSION < 4
+    g_signal_remove_emission_hook(g_signal_lookup("event", GTK_TYPE_WIDGET), _anyWidgetEventHook);
+#endif
     //std::cout << "~CtMainWin" << std::endl;
 }
 
@@ -734,6 +740,7 @@ void CtMainWin::_reset_CtTreestore_CtTreeview()
     _tree_just_auto_expanded = false;
     _uCtTreeview->signal_cursor_changed().connect(sigc::mem_fun(*this, &CtMainWin::_on_treeview_cursor_changed));
     #if GTKMM_MAJOR_VERSION < 4
+    _uCtTreeview->signal_button_press_event().connect(sigc::mem_fun(*this, &CtMainWin::_on_treeview_button_press_event), false/*before the node is selected*/);
     _uCtTreeview->signal_button_release_event().connect(sigc::mem_fun(*this, &CtMainWin::_on_treeview_button_release_event));
     _uCtTreeview->signal_event_after().connect(sigc::mem_fun(*this, &CtMainWin::_on_treeview_event_after));
     _uCtTreeview->signal_row_activated().connect(sigc::mem_fun(*this, &CtMainWin::_on_treeview_row_activated));
@@ -1629,6 +1636,7 @@ void CtMainWin::_setup_undo_redo_popovers()
             if (idx == 0) return;
             auto pBr = get_command_bridge();
             if (pBr) {
+                if (_pDrawingOverlay) (void)_pDrawingOverlay->cancelDrag();
                 if (isUndo) pBr->undo(idx);
                 else        pBr->redo(idx);
             }
@@ -1932,11 +1940,18 @@ void CtMainWin::_zoom_tree(const std::optional<bool> is_increase)
     }
 }
 
+/*static*/gint64 CtMainWin::_new_document_id()
+{
+    static gint64 s_last{0};
+    return ++s_last;
+}
+
 void CtMainWin::reset()
 {
     auto on_scope_exit = scope_guard([&](void*) { user_active() = true; });
     user_active() = false;
 
+    _documentId = _new_document_id();
     _uCtStorage.reset(CtStorageControl::create_dummy_storage(this));
     _uCtProtectedAreas->clear(); // a new document has no protected areas yet
     _pCtCommandBridge->resetForNewDocument();

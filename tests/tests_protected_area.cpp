@@ -1450,7 +1450,7 @@ void TimelineHidesAreasApp::on_activate()
     ASSERT_TRUE(pWin->file_save(false/*need_vacuum*/));
     pWin->get_tree_view().set_cursor_safe(ctTreeStore.get_node_from_node_id(rootId));
     ASSERT_TRUE(areas.lock(rootId, error)) << error.raw();
-    ASSERT_TRUE(pWin->file_save(false/*need_vacuum*/));
+    ASSERT_TRUE(pWin->file_save(true/*need_vacuum*/));
     const std::string timelineBytes = read_whole_file(timelinePath);
     EXPECT_NE(std::string::npos, timelineBytes.find(_("Protected")));
     EXPECT_EQ(std::string::npos, timelineBytes.find("ocelot")) << "protected text in the timeline file";
@@ -1977,6 +1977,10 @@ TEST_F(ProtectedAreaSaves, NothingGoesInALockedArea)
             for (Gtk::Window* pWindow : Gtk::Window::list_toplevels()) {
                 auto pDialog = dynamic_cast<Gtk::Dialog*>(pWindow);
                 if (not pDialog or not pDialog->get_visible()) continue;
+                if (dynamic_cast<Gtk::MessageDialog*>(pDialog)) { // the copy is not encrypted
+                    pDialog->response(Gtk::RESPONSE_YES);
+                    continue;
+                }
                 Gtk::Entry* pEntry{nullptr};
                 std::function<void(Gtk::Widget*)> f_find_entry = [&](Gtk::Widget* pWidget) {
                     if (auto pFound = dynamic_cast<Gtk::Entry*>(pWidget)) pEntry = pFound;
@@ -2233,7 +2237,9 @@ TEST_F(ProtectedAreaHistory, DeletedAreaLocks)
         areas.lock_all();
         EXPECT_FALSE(areas.is_unlocked(rootId));
         undo_all();
-        EXPECT_FALSE(root());
+        ASSERT_TRUE(root());
+        EXPECT_TRUE(areas.is_locked(rootId)) << "it comes back as it was locked";
+        EXPECT_TRUE(root().get_node_text_buffer()->get_text().empty());
         EXPECT_FALSE(node("c"));
         EXPECT_EQ(std::string::npos, node("e").get_node_text_buffer()->get_text().raw().find("outside"));
         redo_all();
@@ -2853,11 +2859,266 @@ TEST_F(ProtectedAreaExport, Warning)
         for (const char* what : {NODE, NODE_AND_SUBNODES, ALL_TREE}) EXPECT_EQ("file ", f_export(what)) << "a node outside of the area, " << what;
         ASSERT_TRUE(pWin->get_protected_areas().unlock(rootId, "swordfish", error)) << error.raw();
         pWin->get_tree_view().set_cursor_safe(node("b"));
-        for (const char* what : {NODE, NODE_AND_SUBNODES, ALL_TREE}) EXPECT_EQ("file ", f_export(what)) << "unlocked, " << what;
+        EXPECT_EQ("warning ", f_export(NODE)) << "unlocked, and the page alone is not encrypted";
+        for (const char* what : {NODE_AND_SUBNODES, ALL_TREE}) EXPECT_EQ("file ", f_export(what)) << "unlocked, " << what;
         ASSERT_TRUE(pWin->get_protected_areas().lock(rootId, error)) << error.raw();
         ASSERT_EQ(rootId, pWin->curr_tree_iter().get_node_id());
         EXPECT_EQ("warning ", f_export(NODE));
         for (const char* what : {NODE_AND_SUBNODES, ALL_TREE}) EXPECT_EQ("file ", f_export(what)) << "locked, " << what;
     });
 }
+// The locked node is the selected one after a lock: a click on it asks for the password
+TEST_F(ProtectedAreaExport, ClickOnTheSelectedLockedNode)
+{
+    run([this]() {
+        const fs::path document = tmpDoc;
+        CtMainWin* const pFirst = pWin;
+        pWin = f_newWindowWithDialogs();
+        auto windowGuard = scope_guard([this, pFirst](void*) {
+            pWin->force_exit() = true;
+            pWin->get_application()->remove_window(*pWin);
+            pWin = pFirst;
+        });
+        pWin->show_all();
+        int numDialogs{0};
+        sigc::connection answers = Glib::signal_timeout().connect([&]() {
+            for (Gtk::Window* pWindow : Gtk::Window::list_toplevels()) {
+                auto pDialog = dynamic_cast<Gtk::Dialog*>(pWindow);
+                if (not pDialog or not pDialog->get_visible()) continue;
+                ++numDialogs;
+                pDialog->response(Gtk::RESPONSE_CANCEL);
+            }
+            return true;
+        }, 50);
+        auto answersGuard = scope_guard([&answers](void*) { answers.disconnect(); });
+        ASSERT_TRUE(pWin->file_open(document, "d", ""));
+        const auto f_click = [&](const char* name) {
+            CtTreeView& treeView = pWin->get_tree_view();
+            const Gtk::TreePath treePath = pWin->get_tree_store().get_path(node(name));
+            treeView.expand_to_path(treePath);
+            treeView.scroll_to_row(treePath);
+            pump();
+            Gdk::Rectangle area;
+            treeView.get_cell_area(treePath, *treeView.get_column(0), area);
+            numDialogs = 0;
+            for (const GdkEventType type : {GDK_BUTTON_PRESS, GDK_BUTTON_RELEASE}) {
+                GdkEvent* const pEvent = gdk_event_new(type);
+                pEvent->button.window = GDK_WINDOW(g_object_ref(treeView.get_bin_window()->gobj()));
+                pEvent->button.button = 1;
+                pEvent->button.x = area.get_x() + area.get_width() / 2;
+                pEvent->button.y = area.get_y() + area.get_height() / 2;
+                gdk_event_set_device(pEvent, gdk_seat_get_pointer(gdk_display_get_default_seat(gdk_display_get_default())));
+                gtk_widget_event(GTK_WIDGET(treeView.gobj()), pEvent);
+                gdk_event_free(pEvent);
+            }
+            pump();
+            g_usleep(100000);
+            pump();
+            return numDialogs;
+        };
+        ASSERT_TRUE(pWin->get_protected_areas().unlock(rootId, "swordfish", error)) << error.raw();
+        pWin->get_tree_view().set_cursor_safe(node("b"));
+        EXPECT_EQ(0, f_click("b"));
+        ASSERT_TRUE(pWin->get_protected_areas().lock(rootId, error)) << error.raw();
+        ASSERT_EQ(rootId, pWin->curr_tree_iter().get_node_id());
+        EXPECT_EQ(1, f_click("b"));
+        EXPECT_EQ(rootId, pWin->curr_tree_iter().get_node_id());
+    });
+}
+
+// A page can have characters that other pages are read with, and the area too
+TEST_F(ProtectedAreaExport, ContentThatIsNotWellFormed)
+{
+    run([this]() {
+        if (pWin->get_protected_areas().is_locked(rootId)) { ASSERT_TRUE(pWin->get_protected_areas().unlock(rootId, "swordfish", error)) << error.raw(); }
+        CtTreeIter rootIter = pWin->get_tree_store().get_node_from_node_id(rootId);
+        std::string xml = CtProtectedAreaSerial::subtree_to_xml(pWin, rootIter);
+        const size_t text = xml.find("<rich_text>");
+        ASSERT_NE(std::string::npos, text) << xml;
+        xml.insert(text + 11u, "R&D ");
+        while (CtTreeIter child = rootIter.first_child()) pWin->get_tree_store().get_store()->erase(child);
+        ASSERT_TRUE(CtProtectedAreaSerial::subtree_from_xml(pWin, xml, rootIter));
+        EXPECT_NE(std::string::npos, pWin->get_tree_store().get_node_from_node_id(rootId).get_node_text_buffer()->get_text().find("R&D "));
+    });
+}
 #endif // !_WIN32 && !__APPLE__
+
+class ProtectedAreaIdle : public ProtectedAreaMoves
+{
+protected:
+    void set_up_more() override
+    {
+        protect();
+        pWin->get_ct_config()->protectedAreaLockMinutes = 1;
+        pWin->get_protected_areas().msPerMinute = 400;
+    }
+    void wait(const int milliseconds)
+    {
+        const gint64 end = g_get_monotonic_time() + milliseconds * 1000;
+        while (g_get_monotonic_time() < end) {
+            pump();
+            g_usleep(5000);
+        }
+    }
+    bool is_locked() { return pWin->get_protected_areas().is_locked(rootId2); }
+};
+
+// Activity and an open window put the lock off
+TEST_F(ProtectedAreaIdle, Lock)
+{
+    run_moves([this]() {
+        CtProtectedAreas& areas = pWin->get_protected_areas();
+        lock();
+        unlock();
+        for (int i = 0; i < 8; ++i) {
+            wait(100);
+            areas.note_activity();
+        }
+        EXPECT_FALSE(is_locked());
+        {
+            Gtk::Dialog dialog{"test", *pWin, true/*modal*/};
+            bool isLocked{true};
+            Glib::signal_timeout().connect_once([&]() {
+                isLocked = is_locked();
+                dialog.response(Gtk::RESPONSE_OK);
+            }, 1200);
+            dialog.run();
+            EXPECT_FALSE(isLocked);
+        }
+        EXPECT_FALSE(is_locked());
+        wait(1700);
+        EXPECT_TRUE(is_locked());
+    });
+}
+
+// The undo of a move would put an area in another one
+TEST_F(ProtectedAreaMoves, UndoPutsNoAreaInAnother)
+{
+    run([this]() {
+        sigc::connection dialogs = Glib::signal_timeout().connect([]() {
+            for (Gtk::Window* pWindow : Gtk::Window::list_toplevels()) {
+                if (auto pDialog = dynamic_cast<Gtk::MessageDialog*>(pWindow)) pDialog->response(Gtk::RESPONSE_CLOSE);
+            }
+            return true;
+        }, 50);
+        auto dialogsGuard = scope_guard([&dialogs](void*) { dialogs.disconnect(); });
+        topId = add(0, "top", "toptext");
+        insideId = add(topId, "inside", "puma");
+        outsideId = add(0, "outside", "outsidetext");
+        CtProtectedAreas& areas = pWin->get_protected_areas();
+        CtCommandBridge* const pBridge = pWin->get_command_bridge();
+        pBridge->pushNodeCommand(std::make_unique<MoveNodeCommand>(pBridge->getDocumentModel().get(), insideId, topId, 0, 0, 0));
+        ASSERT_FALSE(with_id(insideId).parent());
+        ASSERT_TRUE(areas.protect(with_id(insideId), "swordfish", error)) << error.raw();
+        ASSERT_TRUE(areas.protect(with_id(topId), "swordfish", error)) << error.raw();
+        for (int i = 0; i < 4; ++i) pBridge->undo();
+        ASSERT_TRUE(with_id(insideId));
+        ASSERT_TRUE(with_id(topId));
+        EXPECT_FALSE(areas.is_protected_root(insideId) and areas.is_protected_root(topId) and topId == areas.enclosing_area_id(with_id(insideId).parent()));
+        ASSERT_TRUE(save());
+        reopen();
+        EXPECT_TRUE(with_id(topId));
+    });
+}
+
+// A file that is open in another program belongs to its page, wherever that is
+TEST_F(ProtectedAreaMoves, ChangeOfAnAttachedFile)
+{
+    run_moves([this]() {
+        const auto f_file = [this](const gint64 nodeId) -> CtImageEmbFile* {
+            for (CtAnchoredWidget* const pWidget : with_id(nodeId).get_anchored_widgets()) {
+                if (auto pFile = dynamic_cast<CtImageEmbFile*>(pWidget)) return pFile;
+            }
+            return nullptr;
+        };
+        const auto f_set = [this](const gint64 nodeId, const CtNodeContent& content) {
+            CtCommandBridge* const pBridge = pWin->get_command_bridge();
+            const auto model = pBridge->getDocumentModel();
+            pWin->get_tree_view().set_cursor_safe(with_id(nodeId));
+            pBridge->setPendingCursorPos(0);
+            pBridge->pushNodeCommand(std::make_unique<TextEditCommand>(model, nodeId, model->getNodeById(nodeId)->getContent(), content, 0, 0));
+        };
+        CtWidgetDesc desc{CtAnchWidgType::ImageEmbFile, {{"filename", "plan.txt"}, {"time", "1"}, {"justification", "left"}, {"ts_creation", "77"}}};
+        desc.contentData = Glib::Base64::encode("old");
+        CtNodeContent withFile;
+        withFile.insertWidget(0, desc);
+        f_set(outsideId, withFile);
+        actions()->curr_file_anchor = f_file(outsideId);
+        ASSERT_TRUE(actions()->curr_file_anchor);
+        actions()->embfile_open();
+        const std::string copy = pWin->get_ct_tmp()->getHiddenFilePath(std::to_string(outsideId) + "-1-" + std::to_string(getpid()) + "-plan.txt").string();
+        ASSERT_TRUE(fs::is_regular_file(copy)) << copy;
+        // moved to another page, and then changed
+        f_set(topId, withFile);
+        f_set(outsideId, CtNodeContent{});
+        Glib::file_set_contents(copy, "changed");
+        g_usleep(20000);
+        EXPECT_TRUE(actions()->embfiles_take_changes_or_ask());
+        pump();
+        ASSERT_TRUE(f_file(topId));
+        EXPECT_EQ("changed", f_file(topId)->get_raw_blob());
+        pWin->get_command_bridge()->undo();
+        EXPECT_EQ("old", f_file(topId)->get_raw_blob());
+    });
+}
+
+// The backups of before the protection have the text without encryption
+TEST_F(ProtectedAreaExport, BackupsOfBeforeTheProtection)
+{
+    run([this]() {
+        const fs::path document = tmpDoc;
+        CtMainWin* const pFirst = pWin;
+        pWin = f_newWindowWithDialogs();
+        auto windowGuard = scope_guard([this, pFirst](void*) {
+            pWin->force_exit() = true;
+            pWin->get_application()->remove_window(*pWin);
+            pWin = pFirst;
+        });
+        pWin->show_all();
+        pWin->get_ct_config()->backupCopy = true;
+        pWin->get_ct_config()->customBackupDirOn = false;
+        std::string questions;
+        int answer{Gtk::RESPONSE_NO};
+        sigc::connection answers = Glib::signal_timeout().connect([&]() {
+            for (Gtk::Window* pWindow : Gtk::Window::list_toplevels()) {
+                auto pDialog = dynamic_cast<Gtk::MessageDialog*>(pWindow);
+                if (not pDialog or not pDialog->get_visible()) continue;
+                if (auto pLabel = dynamic_cast<Gtk::Label*>(pDialog->get_message_area()->get_children().front())) questions += pLabel->get_text().raw() + "\n";
+                pDialog->response(pDialog->get_widget_for_response(Gtk::RESPONSE_YES) ? answer : Gtk::RESPONSE_CLOSE);
+            }
+            return true;
+        }, 50);
+        auto answersGuard = scope_guard([&answers](void*) { answers.disconnect(); });
+        ASSERT_TRUE(pWin->file_open(document, "", ""));
+        const auto f_plain_files = [&](const std::string& secret) {
+            size_t num{0};
+            for (const fs::path& file : fs::get_dir_entries(document.parent_path())) {
+                if (fs::is_regular_file(file) and std::string::npos != Glib::file_get_contents(file.string()).find(secret)) ++num;
+            }
+            return num;
+        };
+        for (const bool isYes : {false, true}) {
+            SCOPED_TRACE(isYes);
+            const std::string secret = isYes ? "jaguar secret" : "margay secret";
+            const gint64 nodeId = add(0, isYes ? "yes" : "no", secret.c_str());
+            for (int i = 0; i < 2; ++i) {
+                type(isYes ? "yes" : "no", "x");
+                ASSERT_TRUE(save());
+            }
+            ASSERT_GT(f_plain_files(secret), 1u);
+            ASSERT_TRUE(pWin->get_protected_areas().protect(with_id(nodeId), "swordfish", error)) << error.raw();
+            questions.clear();
+            answer = isYes ? Gtk::RESPONSE_YES : Gtk::RESPONSE_NO;
+            pWin->update_window_save_needed(CtSaveNeededUpdType::book);
+            actions()->file_save();
+            pump();
+            EXPECT_NE(std::string::npos, questions.find("Delete the Backups without Encryption?")) << questions;
+            EXPECT_EQ(isYes, 0u == f_plain_files(secret));
+            // asked once
+            questions.clear();
+            pWin->update_window_save_needed(CtSaveNeededUpdType::book);
+            actions()->file_save();
+            EXPECT_EQ("", questions);
+        }
+    });
+}

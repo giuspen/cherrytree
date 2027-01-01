@@ -256,7 +256,7 @@ TEST(ListsGroup, CtListInfo_1)
                                                               0, bufferContent_1.size()-1,
                                                               pTextBuffer,
                                                               false/*single_file*/);
-    ASSERT_STREQ("<ul><li>primo elemento</li><li>secondo elemento su pi\xC3\xB9 righe<ul><li>terzo elemento indentato</li><li>quarto su pi\xC3\xB9 1 pi\xC3\xB9 2 pi\xC3\xB9 3<ul><li>ancora un livello su pi\xC3\xB9 righe</li><li>stesso livello<ul><li>ancora uno avanti</li></ul></li></ul></li></ul></li></ul>\n<ol><li>primo elemento</li><li>secondo elemento su pi\xC3\xB9 righe<ol><li>terzo indentato</li><li>quarto su pi\xC3\xB9 1 pi\xC3\xB9 2<ol><li>ancora un livello<ol><li>ancora uno avant</li></ol></li></ol></li></ol></li></ol>", out_html.c_str());
+    ASSERT_STREQ("<ul><li>primo elemento</li><li>secondo elemento su pi\xC3\xB9 righe<ul><li>terzo elemento indentato</li><li>quarto su pi\xC3\xB9 1 pi\xC3\xB9 2 pi\xC3\xB9 3<ul><li>ancora un livello su pi\xC3\xB9 righe</li><li>stesso livello<ul><li>ancora uno avanti</li></ul></li></ul></li></ul></li></ul>\n<ol><li value=\"1\">primo elemento</li><li value=\"2\">secondo elemento su pi\xC3\xB9 righe<ol><li value=\"1\">terzo indentato</li><li value=\"2\">quarto su pi\xC3\xB9 1 pi\xC3\xB9 2<ol><li value=\"1\">ancora un livello<ol><li value=\"1\">ancora uno avant</li></ol></li></ol></li></ol></li></ol>", out_html.c_str());
 }
 
 TEST(ListsGroup, RenumberFollowingNumberedItems)
@@ -276,7 +276,7 @@ TEST(ListsGroup, RenumberFollowingNumberedItems)
 
     // iter_from is on line 2 (the empty line)
     Gtk::TextIter iter_from = pTextBuffer->get_iter_at_line(2);
-    ct_list.renumber_following_numbered_items(iter_from, 3/*start_num*/, 0/*level*/);
+    ct_list.renumber_following_numbered_items(iter_from, 3/*start_num*/, 4/*old_num*/, 0/*level*/);
 
     const Glib::ustring expected_text{
         "1) first" _NL
@@ -311,7 +311,7 @@ TEST(ListsGroup, InsertMiddleNumberedItem)
     pTextBuffer->insert(iter_insert, "3) ");
     Gtk::TextIter iter_start = pTextBuffer->get_iter_at_line(2);
     ct_list.char_iter_forward_to_newline(iter_start);
-    ct_list.renumber_following_numbered_items(iter_start, 4/*start_num*/, 0/*level*/);
+    ct_list.renumber_following_numbered_items(iter_start, 4/*start_num*/, 3/*old_num*/, 0/*level*/);
 
     const Glib::ustring expected_text{
         "1) first" _NL
@@ -603,4 +603,19 @@ TEST(ListsGroup, NumberedListNestedSeparateSections)
     ASSERT_TRUE(res);
 
     ASSERT_STREQ(initial_text.c_str(), pTextBuffer->get_text().c_str());
+}
+
+// Dates, years and long numbers are not the next items of a list
+TEST(ListsGroup, NumbersThatAreNoList)
+{
+    Glib::init();
+    Glib::RefPtr<Gtk::TextBuffer> pTextBuffer = Gtk::TextBuffer::create();
+    CtList ct_list{CtConfig::GetCtConfig(), pTextBuffer};
+    pTextBuffer->set_text("1. one" _NL "1984. A novel" _NL "2. two");
+    ct_list.renumber_following_numbered_items(pTextBuffer->get_iter_at_line(0), 3/*start_num*/, 2/*old_num*/, 0/*level*/);
+    EXPECT_STREQ("1. one" _NL "1984. A novel" _NL "2. two", pTextBuffer->get_text().c_str());
+    pTextBuffer->set_text("123456789012345678901234567890. text");
+    CtListInfo list_info;
+    EXPECT_NO_THROW(list_info = ct_list.get_paragraph_list_info(pTextBuffer->begin()));
+    EXPECT_FALSE(static_cast<bool>(list_info));
 }

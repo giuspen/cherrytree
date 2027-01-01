@@ -46,6 +46,8 @@ protected:
 public:
     static Glib::RefPtr<CtApp> create(const Glib::ustring application_id_postfix = Glib::ustring{});
     void                       close_all_windows(const bool fromKillCallback);
+    // The system is about to end the program: saves without questions
+    void                       save_unsaved();
 #if GTKMM_MAJOR_VERSION < 4 && !defined(GTKMM_DISABLE_DEPRECATED)
     void                       systray_show_hide_windows();
 #endif /* GTKMM_MAJOR_VERSION < 4 && !defined(GTKMM_DISABLE_DEPRECATED) */
@@ -82,6 +84,7 @@ protected:
     void        on_window_removed(Gtk::Window* window) override;
 
     void        _on_startup();
+    void        _tell_of_rescued(CtMainWin* pWin, const std::string& opened = "");
     void        _add_main_option_entries();
     void        _print_gresource_icons();
 

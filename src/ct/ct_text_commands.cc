@@ -88,12 +88,16 @@ void TextEditCommand::undo()
                   _nodeId,
                   node->getContent().getElements().size(), node->getContent().length(),
                   _oldContent.getElements().size(), _oldContent.length());
+    checkSameText(_newContent.getText(), node->getContent().getText());
     node->setContent(_oldContent);
     _docModel->notifyNodeChanged(_nodeId);
 }
 
 void TextEditCommand::redo()
 {
+    if (const auto node = _docModel ? _docModel->getNodeById(_nodeId) : nullptr) {
+        checkSameText(_oldContent.getText(), node->getContent().getText());
+    }
     execute();
 }
 
@@ -171,6 +175,7 @@ void CtTextEditSession::begin(gint64 nodeId, const Glib::RefPtr<Gtk::TextBuffer>
     }
 
     _nodeId = nodeId;
+    _pBuffer = buffer->gobj();
     _initialCursorPos = buffer->get_insert()->get_iter().get_offset();
     _active = true;
     _suppressCapture = false;
@@ -437,6 +442,21 @@ void CtTextEditSession::onBufferInsert(const Gtk::TextBuffer::iterator& pos,
         return txt == " " || txt == "\n" || txt == "\t";
     };
 
+    // Coalesce: if last command is an adjacent insert with same attrs, extend it
+    // BUT: don't coalesce special characters (space, newline, tab) - keep them separate
+    InsertTextCommand* last = _capturedCommands.empty() ? nullptr : dynamic_cast<InsertTextCommand*>(_capturedCommands.back().get());
+    // Check if this insert is immediately after the previous insert
+    // The new text starts at 'offset', so check if previous insert ends at 'offset'
+    const bool isNext = last &&
+        last->getOffset() + static_cast<int>(last->getText().length()) == offset &&
+        last->getAttributes() == attrs &&
+        !isSpecialChar(text) &&
+        !isSpecialChar(last->getText());
+
+    // Made before the model changes: it keeps the text around the place
+    std::unique_ptr<InsertTextCommand> insertCmd;
+    if (!isNext) insertCmd = std::make_unique<InsertTextCommand>(_docModel, _nodeId, offset, text, attrs);
+
     // Keep model in sync with buffer during session (needed for delta-based undo/redo).
     // Skip when this session tracks a rich cell buffer (independent of node model).
     if (!_skipModelSync) {
@@ -453,26 +473,8 @@ void CtTextEditSession::onBufferInsert(const Gtk::TextBuffer::iterator& pos,
         }
     }
 
-    // Coalesce: if last command is an adjacent insert with same attrs, extend it
-    // BUT: don't coalesce special characters (space, newline, tab) - keep them separate
-    if (!_capturedCommands.empty()) {
-        auto* last = dynamic_cast<InsertTextCommand*>(_capturedCommands.back().get());
-        // Check if this insert is immediately after the previous insert
-        // The new text starts at 'offset', so check if previous insert ends at 'offset'
-        if (last &&
-            last->getOffset() + static_cast<int>(last->getText().length()) == offset &&
-            last->getAttributes() == attrs &&
-            !isSpecialChar(text) &&
-            !isSpecialChar(last->getText()))
-        {
-            last->appendText(text);
-            return;
-        }
-    }
-
-    // Create new InsertTextCommand
-    _capturedCommands.push_back(
-        std::make_unique<InsertTextCommand>(_docModel, _nodeId, offset, text, attrs));
+    if (isNext) last->appendText(text);
+    else _capturedCommands.push_back(std::move(insertCmd));
 }
 
 void CtTextEditSession::onBufferErase(const Gtk::TextBuffer::iterator& start,
@@ -520,6 +522,7 @@ InsertTextCommand::InsertTextCommand(
     , _newCursorPos(newCursorPos)
     , _insertedLength(static_cast<int>(text.length()))
 {
+    if (const auto node = _docModel ? _docModel->getNodeById(_nodeId) : nullptr) _around.capture(node->getContent(), _offset, _offset);
 }
 
 void InsertTextCommand::execute()
@@ -535,6 +538,7 @@ void InsertTextCommand::execute()
                   node->getContent().getElements().size(), node->getContent().length());
 
     // Insert text into the content model
+    _around.capture(node->getContent(), _offset, _offset);
     int endOffset = node->getContent().insertText(_offset, _text, _attributes);
     _insertedLength = endOffset - _offset;
 
@@ -559,6 +563,8 @@ void InsertTextCommand::undo()
 
     // Use delta-based undo
     int lengthToDelete = static_cast<int>(_text.length());
+    checkSameText(_text, node->getContent().getText(_offset, _offset + lengthToDelete));
+    _around.check(node->getContent(), _offset, _offset + lengthToDelete);
     node->getContent().deleteRange(_offset, lengthToDelete);
 
     // Notify observers
@@ -570,6 +576,7 @@ void InsertTextCommand::undo()
 
 void InsertTextCommand::redo()
 {
+    if (const auto node = _docModel->getNodeById(_nodeId)) _around.check(node->getContent(), _offset, _offset);
     // Re-execute the insert
     execute();
 }
@@ -652,6 +659,7 @@ DeleteRangeCommand::DeleteRangeCommand(
     auto node = _docModel->getNodeById(_nodeId);
     if (node) {
         _deletedContent = node->getContent().extractRange(_start, _length);
+        _around.capture(node->getContent(), _start, _start + _length);
         spdlog::debug("DeleteRangeCommand: captured {} elements from range [{}, {})",
                       _deletedContent.elements.size(), _start, _start + _length);
     }
@@ -664,6 +672,8 @@ void DeleteRangeCommand::execute()
         spdlog::error("DeleteRangeCommand: node {} not found", _nodeId);
         return;
     }
+
+    _around.capture(node->getContent(), _start, _start + _length);
 
     // Delete range (content already captured in constructor for buffer-first flow)
     // If executed normally (model-first flow), capture content now
@@ -694,6 +704,7 @@ void DeleteRangeCommand::undo()
                   node->getContent().getElements().size(), node->getContent().length());
 
     // Re-insert the deleted content
+    _around.check(node->getContent(), _start, _start);
     node->getContent().reinsertContent(_deletedContent);
 
     // Notify observers
@@ -716,6 +727,12 @@ void DeleteRangeCommand::redo()
                   node->getContent().getElements().size(), node->getContent().length());
 
     // Delete again (don't call execute() because we don't want to overwrite _deletedContent)
+    Glib::ustring deleted;
+    for (const CtContentElement& elem : _deletedContent.elements) {
+        deleted += elem.isTextSpan() ? elem.textSpan.text : Glib::ustring(1, static_cast<gunichar>(0xFFFC));
+    }
+    checkSameText(deleted, node->getContent().getText(_start, _start + _length));
+    _around.check(node->getContent(), _start, _start + _length);
     node->getContent().deleteRange(_start, _length);
 
     // Notify observers
@@ -759,12 +776,13 @@ void ApplyFormatCommand::execute()
 
     // Apply format and capture old values for undo
     _formatChange = node->getContent().applyFormat(_start, _length, _attribute, _value);
+    _around.capture(node->getContent(), _start, _start + _length);
 
     // Notify observers
     _docModel->notifyNodeChanged(_nodeId);
 
-    spdlog::debug("ApplyFormatCommand: applied {}={} to {} chars at offset {} in node {}",
-                  _attribute, _value, _length, _start, _nodeId);
+    spdlog::debug("ApplyFormatCommand: applied {} to {} chars at offset {} in node {}",
+                  _attribute, _length, _start, _nodeId);
 }
 
 void ApplyFormatCommand::undo()
@@ -776,12 +794,13 @@ void ApplyFormatCommand::undo()
     }
 
     // Restore old format values
+    _around.check(node->getContent(), _start, _start + _length);
     node->getContent().restoreFormat(_start, _length, _attribute, _formatChange);
 
     // Notify observers
     _docModel->notifyNodeChanged(_nodeId);
 
-    spdlog::debug("ApplyFormatCommand: undone format {}={} in node {}", _attribute, _value, _nodeId);
+    spdlog::debug("ApplyFormatCommand: undone format {} in node {}", _attribute, _nodeId);
 }
 
 void ApplyFormatCommand::redo()
@@ -793,6 +812,7 @@ void ApplyFormatCommand::redo()
     }
 
     // Re-apply format (don't call execute() to avoid overwriting _formatChange)
+    _around.check(node->getContent(), _start, _start + _length);
     node->getContent().applyFormat(_start, _length, _attribute, _value);
 
     // Notify observers
@@ -834,6 +854,7 @@ void RemoveFormatCommand::execute()
 
     // Remove format and capture old values for undo
     _formatChange = node->getContent().removeFormat(_start, _length, _attribute);
+    _around.capture(node->getContent(), _start, _start + _length);
 
     // Notify observers
     _docModel->notifyNodeChanged(_nodeId);
@@ -851,6 +872,7 @@ void RemoveFormatCommand::undo()
     }
 
     // Restore old format values
+    _around.check(node->getContent(), _start, _start + _length);
     node->getContent().restoreFormat(_start, _length, _attribute, _formatChange);
 
     // Notify observers
@@ -868,6 +890,7 @@ void RemoveFormatCommand::redo()
     }
 
     // Re-remove format (don't call execute() to avoid overwriting _formatChange)
+    _around.check(node->getContent(), _start, _start + _length);
     node->getContent().removeFormat(_start, _length, _attribute);
 
     // Notify observers
@@ -944,6 +967,7 @@ void ApplyFormatCommand::captureOldValues()
     auto node = _docModel->getNodeById(_nodeId);
     if (!node) return;
     _formatChange = node->getContent().captureFormatState(_start, _length, _attribute);
+    _around.capture(node->getContent(), _start, _start + _length);
 }
 
 std::string ApplyFormatCommand::serializeDelta() const
@@ -963,6 +987,7 @@ void RemoveFormatCommand::captureOldValues()
     auto node = _docModel->getNodeById(_nodeId);
     if (!node) return;
     _formatChange = node->getContent().captureFormatState(_start, _length, _attribute);
+    _around.capture(node->getContent(), _start, _start + _length);
 }
 
 std::string RemoveFormatCommand::serializeDelta() const

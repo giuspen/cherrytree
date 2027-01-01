@@ -23,6 +23,9 @@
  */
 
 #include <glib/gstdio.h>
+#ifndef _WIN32
+#include <glib-unix.h>
+#endif // not _WIN32
 #include "ct_app.h"
 #include "ct_agent_server.h"
 #if GTKMM_MAJOR_VERSION >= 4 && defined(_WIN32)
@@ -177,6 +180,14 @@ CtApp::CtApp(const Glib::ustring application_id_postfix, Gio::ApplicationFlags f
     // we want to rely on actions for handling options, we need to call it here. This appears to
     // have no unwanted side-effect. It will also trigger the call to on_startup().
     register_application();
+
+#if GTKMM_MAJOR_VERSION < 4
+    // where the desktop has a session manager, it tells when the session ends
+    g_object_set(G_OBJECT(gobj()), "register-session", TRUE, nullptr);
+    if (g_signal_lookup("query-end", G_OBJECT_TYPE(gobj()))) {
+        g_signal_connect(gobj(), "query-end", G_CALLBACK(+[](GtkApplication*, gpointer pData) { static_cast<CtApp*>(pData)->save_unsaved(); }), this);
+    }
+#endif
 }
 
 CtApp::~CtApp()
@@ -199,6 +210,15 @@ static void kill_callback_handler(int signum)
     spdlog::debug("{} {}", __FUNCTION__, signum);
     _pCtApp->close_all_windows(true/*fromKillCallback*/);
 }
+
+#ifndef _WIN32
+// In the main loop: a signal can come in the middle of anything
+static gboolean kill_callback_in_main_loop(gpointer)
+{
+    _pCtApp->close_all_windows(true/*fromKillCallback*/);
+    return G_SOURCE_REMOVE;
+}
+#endif // not _WIN32
 
 // small optimization: second instance doesn't need all UI initialization, so we call it on the real startup
 void CtApp::_on_startup()
@@ -268,11 +288,14 @@ void CtApp::_on_startup()
 
     if (not _no_gui) {
         _pCtApp = this;
+#ifdef _WIN32
         signal(SIGTERM, kill_callback_handler); // kill/killall
         signal(SIGINT, kill_callback_handler);  // Ctrl+C
-#ifndef _WIN32
+#else
+        g_unix_signal_add(SIGTERM, kill_callback_in_main_loop, nullptr); // kill/killall, the end of the session
+        g_unix_signal_add(SIGINT, kill_callback_in_main_loop, nullptr);  // Ctrl+C
+        g_unix_signal_add(SIGHUP, kill_callback_in_main_loop, nullptr);  // user’s terminal disconnected
         signal(SIGQUIT, kill_callback_handler); // Ctrl+Backslash
-        signal(SIGHUP, kill_callback_handler);  // user’s terminal disconnected
 #endif // not _WIN32
         // SIGKILL cannot be handled or ignored, and is therefore always fatal
 
@@ -330,6 +353,7 @@ void CtApp::on_activate()
         if (_pCtConfig->checkVersion) {
             pAppWindow->get_ct_actions()->check_for_newer_version();
         }
+        _tell_of_rescued(pAppWindow, pAppWindow->get_ct_storage()->get_file_path().string());
         pAppWindow->maybe_show_start_dialog();
 #if GTKMM_MAJOR_VERSION < 4 && !defined(GTKMM_DISABLE_DEPRECATED)
         if (not pAppWindow->start_on_systray_is_active())
@@ -476,7 +500,10 @@ int CtApp::on_command_line(const Glib::RefPtr<Gio::ApplicationCommandLine>& comm
         int status = 1;
         gint64 new_id = 0;
         Glib::ustring error;
-        if (win->get_file_save_needed()) {
+        if (not win->get_timeline_panel()->stop_replay()) {
+            error = "The timeline is showing past content; try again";
+        }
+        else if (win->get_file_save_needed()) {
             error = "Document contains unsaved changes; save it before using this command";
         }
         else {
@@ -771,11 +798,58 @@ CtMainWin* CtApp::_create_window(const bool no_gui)
     return pCtMainWin;
 }
 
+// At the start, after which the user gets one message: about the copy that is open as the last document, each time, and about
+// the other copies of the last session, one time
+void CtApp::_tell_of_rescued(CtMainWin* pWin, const std::string& opened/*= ""*/)
+{
+    // the start does not wait for the answer
+    Glib::signal_idle().connect_once([this, pWin, opened]() {
+        if (not vec::exists(get_windows(), static_cast<Gtk::Window*>(pWin))) return; // closed meanwhile
+        Glib::ustring text;
+        if (const auto original = opened.empty() ? std::nullopt : _pCtConfig->get_original_of_rescued(opened)) {
+            if (original->empty()) {
+                text = str::format(_("When you logged out or shut down the computer, this document had never been saved. CherryTree saved it in a file, which is open now:\n\n%s\n\nUse \"Save As\" to give it a name and a place."), str::xml_escape(opened));
+            }
+            else {
+                text = str::format(_("When you logged out or shut down the computer, your last changes were not saved in the document. CherryTree saved them in a copy, which is open now:\n\n%s\n\nThe original file does not have these changes:\n\n%s\n\nUse \"Save As\" to give the copy a name and a place."),
+                                   str::xml_escape(opened), str::xml_escape(*original));
+            }
+        }
+        const std::set<std::string> untold = _pCtConfig->rescuedUntold;
+        std::string others;
+        for (const std::string& filepath : untold) {
+            if (fs::exists(filepath) and not _get_window_by_path(filepath)) others += (others.empty() ? "" : "\n") + str::xml_escape(filepath);
+        }
+        if (not others.empty()) {
+            if (not text.empty()) text += "\n\n";
+            text += str::format(_("CherryTree saved changes in these files when you logged out or shut down the computer. They are not open now:\n\n%s\n\nOpen them to see the changes. This message names them only once."), others);
+        }
+        if (not text.empty()) CtDialogs::info_dialog(text, *pWin);
+        for (const std::string& filepath : untold) _pCtConfig->rescuedUntold.erase(filepath);
+    });
+}
+
+// The system ends the session. A question could stay without an answer until the system kills the program
+void CtApp::save_unsaved()
+{
+    for (Gtk::Window* pWin : get_windows()) {
+        auto pCtMainWin = dynamic_cast<CtMainWin*>(pWin);
+        if (not pCtMainWin) continue;
+        pCtMainWin->file_save_without_questions();
+        if (not pCtMainWin->rescued_as().empty()) _pCtConfig->recentDocsFilepaths.move_or_push_front(pCtMainWin->rescued_as());
+        pCtMainWin->config_update_data_from_curr_status();
+    }
+    _pCtConfig->write_to_file();
+    _pCtConfig->move_from_tmp();
+}
+
 CtMainWin* CtApp::_get_window_by_path(const std::string& filepath)
 {
     for (Gtk::Window* pWin : get_windows()) {
         CtMainWin* pCtMainWin = dynamic_cast<CtMainWin*>(pWin);
-        if (filepath == pCtMainWin->get_ct_storage()->get_file_path()) {
+        if (not pCtMainWin) continue;
+        const fs::path document = pCtMainWin->get_ct_storage()->get_file_path();
+        if (filepath == document.string() or fs::is_same_file(filepath, document)) {
             return pCtMainWin;
         }
     }
@@ -805,7 +879,11 @@ bool CtApp::_quit_or_hide_window(CtMainWin* pCtMainWin, const bool from_delete, 
         }
     }
     else {
-        // It's too dangerous to try and save the document while being killed
+        pCtMainWin->file_save_without_questions();
+        // the next start opens the copy
+        if (not pCtMainWin->rescued_as().empty()) _pCtConfig->recentDocsFilepaths.move_or_push_front(pCtMainWin->rescued_as());
+        _pCtConfig->write_to_file();
+        _pCtConfig->move_from_tmp();
     }
 
     pCtMainWin->force_exit() = true; // this is for on_window_removed

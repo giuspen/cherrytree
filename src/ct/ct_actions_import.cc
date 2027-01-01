@@ -298,6 +298,49 @@ void CtActions::import_nodes_from_notecase_html()
     _import_from_file(&importer);
 }
 
+// One message about everything, empty when nothing is missing
+static Glib::ustring what_was_left_out(const CtImporterInterface& importer)
+{
+    Glib::ustring message;
+    const auto f_add = [&message](const Glib::ustring& title, const std::vector<Glib::ustring>& names) {
+        if (names.empty()) return;
+        constexpr size_t MAX_NAMES{10};
+        if (not message.empty()) message += "\n\n";
+        message += title + " " + std::to_string(names.size());
+        for (size_t i = 0; i < std::min(names.size(), MAX_NAMES); ++i) message += "\n\t• " + names[i];
+        if (names.size() > MAX_NAMES) message += "\n\t…";
+    };
+    f_add(_("Files and folders that could not be read:"), importer.left_out_files);
+    f_add(_("Pictures that could not be read:"), importer.left_out_pictures);
+    return message;
+}
+
+void CtActions::_import_path(CtImporterInterface* importer, const std::string& path, const bool is_folder, const bool dummy_root)
+{
+    Glib::ustring reason;
+    try {
+        const std::unique_ptr<CtImportedNode> pNode = is_folder ? CtImports::traverse_dir(path, importer) : importer->import_file(path);
+        if (pNode) {
+            if (not _create_imported_nodes(pNode.get(), dummy_root)) return;
+            const Glib::ustring left_out = what_was_left_out(*importer);
+            if (not left_out.empty()) {
+                CtDialogs::warning_dialog(str::xml_escape(Glib::ustring{_("Not everything could be imported.")} + "\n\n" + left_out), *_pCtMainWin);
+            }
+            return;
+        }
+        reason = what_was_left_out(*importer);
+        if (reason.empty()) reason = _("There is nothing of this kind in it.");
+    }
+    catch (const std::exception& e) {
+        reason = e.what();
+    }
+    catch (const Glib::Error& e) { // not a std::exception in GTK3
+        reason = e.what();
+    }
+    spdlog::error("{}: {}", __FUNCTION__, reason.raw());
+    CtDialogs::error_dialog(str::xml_escape(str::format(_("The file '%s' could not be imported."), path) + "\n\n" + reason), *_pCtMainWin);
+}
+
 void CtActions::_import_from_file(CtImporterInterface* importer, const bool dummy_root)
 {
     CtDialogs::CtFileSelectArgs args{};
@@ -310,15 +353,7 @@ void CtActions::_import_from_file(CtImporterInterface* importer, const bool dumm
     spdlog::debug("{} {}", __FUNCTION__, filepath);
     _pCtConfig->pickDirImport = Glib::path_get_dirname(filepath);
 
-    try {
-        std::unique_ptr<CtImportedNode> pNode = importer->import_file(filepath);
-        if (pNode) {
-            _create_imported_nodes(pNode.get(), dummy_root);
-        }
-    }
-    catch (std::exception& ex) {
-        spdlog::error("import exception: {}", ex.what());
-    }
+    _import_path(importer, filepath, false/*is_folder*/, dummy_root);
 }
 
 void CtActions::_import_from_dir(CtImporterInterface* importer, const std::string& custom_dir)
@@ -329,19 +364,13 @@ void CtActions::_import_from_dir(CtImporterInterface* importer, const std::strin
     if (custom_dir.empty()) {
         _pCtConfig->pickDirImport = import_dir;
     }
-    try {
-        auto dir_node = CtImports::traverse_dir(import_dir, importer);
-        _create_imported_nodes(dir_node.get());
-    }
-    catch (std::exception& ex) {
-        spdlog::error("import exception: {}", ex.what());
-    }
+    _import_path(importer, import_dir, true/*is_folder*/, false/*dummy_root*/);
 }
 
-void CtActions::_create_imported_nodes(CtImportedNode* imported_nodes, const bool dummy_root)
+bool CtActions::_create_imported_nodes(CtImportedNode* imported_nodes, const bool dummy_root)
 {
     if (not imported_nodes) {
-        return;
+        return false;
     }
 
     // to apply functions to nodes
@@ -422,8 +451,9 @@ void CtActions::_create_imported_nodes(CtImportedNode* imported_nodes, const boo
 
     std::optional<Gtk::TreeModel::iterator> parent_iter = select_parent_dialog(_pCtMainWin);
     if (not parent_iter.has_value()) {
-        return;
+        return false;
     }
+    const size_t num_before = (parent_iter.value() ? parent_iter.value()->children() : ct_treestore.get_store()->children()).size();
     if (not dummy_root and imported_nodes->has_content()) {
         f_create_nodes(parent_iter.value(), imported_nodes);
     }
@@ -434,10 +464,10 @@ void CtActions::_create_imported_nodes(CtImportedNode* imported_nodes, const boo
     }
 
     ct_treestore.nodes_sequences_fix(parent_iter.value(), true);
-    // The rows were created directly in the GTK tree; the model must know them
-    // too, otherwise node commands (delete, move, edit) on them fail silently.
+    // The rows were created directly in the GTK tree: the model must know them, and the undo
     if (auto* pBridge = _pCtMainWin->get_command_bridge()) {
-        pBridge->registerNewChildrenInModel(parent_iter.value());
+        pBridge->recordNewNodes(parent_iter.value(), num_before, "Import " + imported_nodes->path.filename().string());
     }
     _pCtMainWin->update_window_save_needed();
+    return true;
 }

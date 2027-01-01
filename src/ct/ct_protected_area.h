@@ -96,6 +96,9 @@ public:
     bool   is_locked(const gint64 nodeId) const { return is_protected_root(nodeId) and not is_unlocked(nodeId); }
     // the protected root at or above this node, 0 when the node is not in an area
     gint64 enclosing_area_id(CtTreeIter iter) const;
+    // The locked area that has the content of this node: its root, or the one that the node was in when it was
+    // locked. 0 when there is none
+    gint64 locked_area_of(const gint64 nodeId) const;
     std::vector<gint64> area_ids() const;
     // The highest number that is known of a node in the areas, also while they are locked. In a document of
     // an older version it is not known until they are unlocked
@@ -131,6 +134,9 @@ public:
     bool change_password(const gint64 nodeId, const std::string& newPassword, Glib::ustring& rError);
     bool lock(const gint64 nodeId, Glib::ustring& rError);
     void lock_all();
+    // Encrypts again the unlocked areas with changes, topIter or below it: they are about to be deleted,
+    // and can be locked before undo brings them back
+    bool seal_changes_below(CtTreeIter topIter, Glib::ustring& rError);
 
     // storage integration: re-seals the areas that are unlocked. Throws when that fails,
     // because the bytes it holds are then older than what is in the tree
@@ -148,12 +154,25 @@ public:
     static void clear_hit_locked_area() { _hitLockedArea = false; }
     static void note_hit_locked_area() { _hitLockedArea = true; }
 
-    // Inactivity relock. The timer ticks once a minute and counts idle minutes;
-    // note_activity() resets the count and is called from the key press, text
-    // view and tree selection handlers.
+    // The protections that the document has since it was opened, for the question about the backups from before them
+    // (CtMainWin::offer_to_delete_backups). For each area, the numbers of its nodes at that time, with their creation
+    struct NewAreas {
+        std::set<gint64> areaIds;
+        std::map<gint64, gint64> nodes;
+    };
+    // To be asked after a save: then they are in the file of the document
+    NewAreas get_new_saved_areas() const;
+    // Whether these records, read from the file, have the new areas as they are here
+    bool are_new_areas_in(const std::vector<CtProtectedAreaRecord>& records) const;
+    void forget_new_saved_areas() { _newAreas = NewAreas{}; }
+
+    // Inactivity relock. The areas lock when the user has done nothing in the window for the time
+    // of the preferences. While he is busy with something that works with the pages
+    // (CtMainWin::is_user_busy) they stay open, and the time counts from its end.
     void timer_restart();
     void timer_stop();
-    void note_activity() { _idleMinutes = 0; }
+    void note_activity() { _lastActivity = g_get_monotonic_time(); }
+    int msPerMinute{60*1000}; // shorter in the tests
 
 private:
     // collects the ids of every node below rootIter, deepest last
@@ -168,15 +187,23 @@ private:
 
     inline static bool _hitLockedArea{false};
 
+    NewAreas          _newAreas;
     std::set<gint64> _areaIdsToRemove;
     gint64 _maxNodeId{0};
 
     CtMainWin* const _pCtMainWin;
     sigc::connection _lockTimerConnection;
-    int _idleMinutes{0};
+    gint64 _lastActivity{0};
+    void _start_timer(const gint64 milliseconds);
+    void _lock_when_idle();
+    gint64 _lock_time() const; // milliseconds, 0 for never
+    void _forget_key(const gint64 nodeId);
+    // Undo and redo must not bring back the text of the area
+    void _purge_history(const gint64 areaId);
     std::map<gint64, CtProtectedAreaRecord> _records;
     std::map<gint64, std::string>           _derivedKeys; // unlocked areas only
     // The checksum of the XML of an unlocked area when it was sealed or unlocked. It is made
     // from the tree and not from the sealed XML, that can differ in the form of the same content
     std::map<gint64, std::string>           _sealedChecksums;
+    std::map<gint64, std::vector<gint64>>   _lockedNodeIds; // the nodes of the areas that were locked here
 };

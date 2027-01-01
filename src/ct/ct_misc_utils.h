@@ -178,6 +178,9 @@ bool system_cmd(const char* shell_cmd, const char* cwd);
 
 std::string get_ct_language();
 
+// The log has no content of the document: without the name of the node that an error can have
+std::string error_for_log(const std::string& error);
+
 std::string get_doc_extension(const CtDocType ctDocType, const CtDocEncrypt ctDocEncrypt);
 
 void filepath_extension_fix(const CtDocType ctDocType, const CtDocEncrypt ctDocEncrypt, std::string& filepath);
@@ -388,6 +391,8 @@ bool is_256sum(const Glib::ustring& in_string);
 gint64 gint64_from_gstring(const gchar* inGstring, bool hexPrefix=false);
 
 int stoi_or_default(const std::string& inStr, int defaultVal = 0);
+// A width, a height or a border in a file: a damaged one would need more memory than there is
+int size_or_default(const std::string& inStr, int defaultVal = 0);
 gint64 stoll_or_default(const std::string& inStr, gint64 defaultVal = 0);
 
 guint32 guint32_from_hex_chars(const char* hexChars, guint8 numChars);
@@ -463,6 +468,14 @@ bool string_any_encoding_to_utf8(const char* pChar, Glib::ustring& utf8_text);
 
 bool file_any_encoding_load_into_source_buffer(const std::string& filepath, GtkSourceBuffer* pGtkSourceBuffer);
 bool file_any_encoding_to_utf8(const std::string& filepath, Glib::ustring& utf8_text);
+
+// The text of a file with HTML or Markdown, in the encoding that it has or that an HTML page says.
+// Without the characters that XML does not allow
+Glib::ustring markup_to_text(const std::string& bytes);
+
+// For nodes that got other numbers: a link "node 12", or "node 12 name of the anchor", with the new number.
+// Any other link stays. Empty when newIds does not have the node
+std::string link_with_new_node_id(const std::string& link, const std::map<gint64, gint64>& newIds);
 
 } // namespace CtStrUtil
 

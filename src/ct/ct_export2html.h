@@ -142,6 +142,7 @@ private:
     fs::path _export_dir;
     fs::path _images_dir;
     std::set<std::string> _exported_icon_names;
+    std::map<std::string, std::string> _embfile_checksums; // by the name in lower case
     fs::path _embed_dir;
     fs::path _res_dir;
 };

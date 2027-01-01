@@ -51,9 +51,13 @@ It cannot run code, export, save, change your preferences or unlock protected ar
 
 ## Stay in control
 
+**One document.** An agent stays with the document that it used first, also when you go to the window of another one. To let it work on the other document, ask it to switch.
+
+**While you work.** You can read and write while an agent works: your page, your cursor and your selection stay where they are. While a menu or a window of CherryTree is open, or you are drawing a line, an agent can read but not change anything. The window with the commands to connect an agent is the exception: you can leave it open while you try the connection.
+
 **Undo.** Each change is one undo step with a name that starts with "Agent:". Press `Ctrl+Z` to undo it. If the [timeline](undo-and-timeline.md#timeline) is on, the changes are listed there too.
 
-**Questions before deleting.** The program asks you before an agent deletes nodes, objects, drawings, table rows or columns, or a large amount of text. The window shows what would be lost.
+**Questions before deleting.** The program asks you before an agent deletes nodes, objects, drawings, table rows or columns, or a large amount of text. This includes the pictures and files in the cells of a table, and a picture that is replaced with another one. The window shows what would be lost.
 
 ![The question shown when an agent wants to delete a node](images/agent-delete.png)
 

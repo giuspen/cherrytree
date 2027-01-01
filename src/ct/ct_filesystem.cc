@@ -32,6 +32,8 @@
 #include <unordered_map>
 
 #include "ct_filesystem.h"
+#include <chrono>
+#include <filesystem>
 #include "ct_misc_utils.h"
 #include "ct_const.h"
 #include "ct_logging.h"
@@ -308,6 +310,51 @@ time_t getmtime(const path& p)
     if (g_stat(p.c_str(), &st) == 0)
         time = st.st_mtime;
     return time;
+}
+
+static gint64 to_ms(const std::filesystem::file_time_type time)
+{
+    return std::chrono::duration_cast<std::chrono::milliseconds>(time.time_since_epoch()).count();
+}
+
+FileState file_state(const path& p)
+{
+    std::error_code error;
+    const std::filesystem::path std_path = std::filesystem::u8path(p.string());
+    const auto time = std::filesystem::last_write_time(std_path, error);
+    if (error) return FileState{};
+    const auto size = std::filesystem::is_directory(std_path, error) ? 0u : std::filesystem::file_size(std_path, error);
+    return FileState{to_ms(time), error ? -1 : static_cast<gint64>(size)};
+}
+
+gint64 file_age(const FileState& state)
+{
+    return to_ms(std::filesystem::file_time_type::clock::now()) - state.mtimeMs;
+}
+
+bool is_same_file(const path& a, const path& b)
+{
+    std::error_code error;
+    return std::filesystem::equivalent(std::filesystem::u8path(a.string()), std::filesystem::u8path(b.string()), error) and not error;
+}
+
+std::string allowed_filename(std::string name)
+{
+#if defined(_WIN32)
+    for (char& c : name) {
+        if (static_cast<unsigned char>(c) < 0x20 or std::string::npos != std::string{"<>:\"/\\|?*"}.find(c)) c = '_';
+    }
+    // Windows removes these from the end, and the file would have another name
+    for (size_t i = name.size(); i > 0 and ('.' == name[i - 1] or ' ' == name[i - 1]); --i) name[i - 1] = '_';
+#endif // _WIN32
+    return name;
+}
+
+void copy_permissions(const path& from, const path& to)
+{
+    std::error_code error;
+    const auto status = std::filesystem::status(std::filesystem::u8path(from.string()), error);
+    if (not error) std::filesystem::permissions(std::filesystem::u8path(to.string()), status.permissions(), error);
 }
 
 std::uintmax_t file_size(const path& p)

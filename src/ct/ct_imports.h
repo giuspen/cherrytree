@@ -68,10 +68,17 @@ struct CtImportedNode
 class CtImporterInterface
 {
 public:
+    virtual ~CtImporterInterface() = default;
+    // Null when the file is of another kind. Throws CtImportException when it cannot be read
     virtual std::unique_ptr<CtImportedNode> import_file(const fs::path& file) = 0;
     virtual std::string                     file_pattern_name() { return ""; }
     virtual std::vector<Glib::ustring>      file_patterns() { return {}; }
     virtual std::vector<Glib::ustring>      file_mime_types() { return {}; }
+
+    // What could not be read: files and folders of traverse_dir, and the pictures of the files
+    std::vector<Glib::ustring> left_out_files, left_out_pictures;
+protected:
+    void _add_left_out_pictures(const fs::path& file, const std::vector<std::string>& pictures);
 };
 
 /// Implementation of file patterns for HTML importers
@@ -108,7 +115,7 @@ xmlpp::Element* image_to_xml(xmlpp::Element* parent, const std::string& path, in
  */
 class CtImportException: public std::runtime_error {
 public:
-    explicit CtImportException(const std::string& msg) : std::runtime_error("[Import Exception]: " + msg) {}
+    explicit CtImportException(const std::string& msg) : std::runtime_error(msg) {}
 };
 
 class CtConfig;

@@ -329,13 +329,14 @@ struct CtStorageSyncPending
 enum class CtBackupType { None, SingleFile, MultiFile };
 struct CtBackupEncryptData
 {
-    CtBackupType backupType;
-    bool needEncrypt;
+    CtBackupType backupType{CtBackupType::None};
+    bool needEncrypt{false};
     std::string main_backup;
     std::string file_path;
     std::string password;
     std::string extracted_copy;
-    time_t* p_mod_time;
+    bool isChecked{false}; // the copy is known to be good
+    std::function<void()> pNote; // the file of the document was written
     std::shared_ptr<std::promise<void>> pDone; // only tells that everything before it is done
 };
 
@@ -530,6 +531,8 @@ public:
     static Glib::RefPtr<CtMatchDialogStore> create(const size_t maxMatchesInPage);
 
     void deep_clear();
+    // Of the nodes for which isGone is true. Returns whether there were any
+    bool remove_rows(const std::function<bool(gint64)>& isGone);
     CtMatchRowData* add_row(const gint64 node_id,
                             const Glib::ustring& node_name,
                             const Glib::ustring& node_hier_name,

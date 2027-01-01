@@ -71,6 +71,10 @@ public:
 
     // [state]
     CtRecentDocsRestore                         recentDocsRestore;
+    std::map<std::string, std::string>          rescuedDocs; // a copy made at the end of a session -> its document, empty when it had no file
+    std::set<std::string>                       rescuedUntold; // the copies that no message has named yet
+    // The document of which this file is a copy made at the end of a session, empty when it had no file
+    std::optional<std::string> get_original_of_rescued(const fs::path& filepath) const;
     bool                                        toolbarVisible{true};
     bool                                        statusbarVisible{true};
     bool                                        treeLinesVisible{false};
@@ -318,7 +322,7 @@ public:
     bool                                        startOnSystray{false};
     bool                                        autosaveOn{true};
     int                                         autosaveMinutes{10};
-    int                                         protectedAreaLockMinutes{1};
+    int                                         protectedAreaLockMinutes{5};
     bool                                        checkVersion{false};
     bool                                        wordCountOn{true};
     bool                                        nodeSizeOn{true};

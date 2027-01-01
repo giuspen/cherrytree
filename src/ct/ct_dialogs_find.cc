@@ -883,6 +883,19 @@ void CtMatchDialogStore::deep_clear()
     _all_matches.clear();
 }
 
+bool CtMatchDialogStore::remove_rows(const std::function<bool(gint64)>& isGone)
+{
+    const size_t num_before = _all_matches.size();
+    _all_matches.erase(std::remove_if(_all_matches.begin(), _all_matches.end(), [&isGone](const CtMatchRowData& row) {
+        return isGone(row.node_id);
+    }), _all_matches.end());
+    if (_all_matches.size() == num_before) return false;
+    clear();
+    saved_path.clear();
+    _page_idx = 0;
+    return true;
+}
+
 CtMatchRowData* CtMatchDialogStore::add_row(const gint64 node_id,
                                             const Glib::ustring& node_name,
                                             const Glib::ustring& node_hier_name,
