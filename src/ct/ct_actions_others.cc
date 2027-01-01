@@ -331,7 +331,7 @@ void CtActions::image_edit()
     Gtk::TextIter iter_insert = _curr_buffer()->get_iter_at_child_anchor(curr_image_anchor->getTextChildAnchor());
     Gtk::TextIter iter_bound = iter_insert;
     iter_bound.forward_char();
-    _image_edit_dialog(curr_image_anchor->get_pixbuf(), iter_insert, &iter_bound);
+    _image_edit_dialog(curr_image_anchor->get_pixbuf(), iter_insert, &iter_bound, curr_image_anchor->get_link());
 }
 
 void CtActions::image_cut()

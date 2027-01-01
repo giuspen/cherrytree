@@ -1,7 +1,7 @@
 /*
  * ct_actions.h
  *
- * Copyright 2009-2026
+ * Copyright 2009-2027
  * Giuseppe Penone <giuspen@gmail.com>
  * Evgenii Gurianov <https://github.com/txe>
  *
@@ -384,7 +384,8 @@ private:
     // helper for edit actions
     void _image_edit_dialog(Glib::RefPtr<Gdk::Pixbuf> rPixbuf,
                             Gtk::TextIter insertIter,
-                            Gtk::TextIter* pIterBound);
+                            Gtk::TextIter* pIterBound,
+                            const Glib::ustring& link = "");
     void _latex_edit_dialog(const Glib::ustring& latex_text,
                             Gtk::TextIter insertIter,
                             Gtk::TextIter* pIterBound);

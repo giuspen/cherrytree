@@ -1,7 +1,7 @@
 /*
  * ct_dialogs_gen_purp.cc
  *
- * Copyright 2009-2026
+ * Copyright 2009-2027
  * Giuseppe Penone <giuspen@gmail.com>
  * Evgenii Gurianov <https://github.com/txe>
  *
@@ -318,6 +318,16 @@ std::time_t CtDialogs::date_select_dialog(Gtk::Window& parent,
                                           const Glib::ustring& title,
                                           const std::time_t& curr_time)
 {
+    std::tm* pLocalTime = std::localtime(&curr_time);
+    if (not pLocalTime) {
+        const std::time_t fallback_time = std::time(nullptr);
+        pLocalTime = std::localtime(&fallback_time);
+    }
+    std::tm struct_time = pLocalTime ? *pLocalTime : std::tm{};
+    if (not pLocalTime) {
+        struct_time.tm_year = 70;
+        struct_time.tm_mday = 1;
+    }
 #if GTKMM_MAJOR_VERSION < 4 && !defined(GTKMM_DISABLE_DEPRECATED)
     Gtk::Dialog dialog{title,
                        parent,
@@ -326,7 +336,6 @@ std::time_t CtDialogs::date_select_dialog(Gtk::Window& parent,
     (void)CtMiscUtil::dialog_add_button(&dialog, _("Cancel"), Gtk::RESPONSE_REJECT, "ct_cancel");
     (void)CtMiscUtil::dialog_add_button(&dialog, _("OK"), Gtk::RESPONSE_ACCEPT, "ct_done", true/*isDefault*/);
     dialog.set_position(Gtk::WindowPosition::WIN_POS_CENTER_ON_PARENT);
-    std::tm struct_time = *std::localtime(&curr_time);
     Gtk::Box* pContentArea = dialog.get_content_area();
     Gtk::Calendar calendar;
     calendar.select_month((guint)(struct_time.tm_mon), (guint)(struct_time.tm_year + 1900));
@@ -361,7 +370,6 @@ std::time_t CtDialogs::date_select_dialog(Gtk::Window& parent,
     dialog.add_button(_("OK"), Gtk::ResponseType::ACCEPT);
     dialog.set_default_response(Gtk::ResponseType::ACCEPT);
 
-    std::tm struct_time = *std::localtime(&curr_time);
     auto date_time = Glib::DateTime::create_local(struct_time.tm_year + 1900,
                                                   struct_time.tm_mon + 1,
                                                   struct_time.tm_mday,

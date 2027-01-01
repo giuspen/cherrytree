@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 10:20+0000\n"
+"POT-Creation-Date: 2027-01-01 22:35+0000\n"
 "PO-Revision-Date: 2026-05-11 00:15+0400\n"
 "Last-Translator: Seda Stamboltsyan <sedastam@yandex.com>\n"
 "Language-Team: Armenian\n"
@@ -732,9 +732,8 @@ msgstr "Պտտել ձախ"
 msgid "Rotate Right"
 msgstr "Պտտել աջ"
 
-msgid ""
-"In order to crop the image, select the area with the mouse before clicking OK"
-msgstr "Նկարը եզրատելու համար մկնիկով ընտրեք անհրաժեշտ մասը և սեղմեք OK"
+msgid "Select an area with the mouse, then click Crop."
+msgstr "Մկնիկով ընտրեք հատվածը, ապա սեղմեք «Կտրել»։"
 
 msgid "Flip Horizontally"
 msgstr "Հորիզոնական շրջում"
@@ -1143,7 +1142,6 @@ msgstr "Չհաջողվեց մատչել գործարկելի dvipng-ին"
 msgid "Downloading"
 msgstr "Բեռնում"
 
-#, c-format
 #, c-format
 msgid "Failed to decode the text file '%s'. Try another encoding."
 msgstr "Չհաջողվեց վերծանել «%s» տեքստային ֆայլը։ Փորձեք այլ կոդավորում։"
@@ -1912,7 +1910,9 @@ msgid "Set/Unset _Numbered List"
 msgstr "Հա_մարակալված ցանկ"
 
 msgid "Set/Unset the Current Paragraph/Selection as a Numbered List"
-msgstr "Ընթացիկ պարբերությունը/ընտրված մասը համարակալված ցանկի վերածել կամ ցանկից հանել"
+msgstr ""
+"Ընթացիկ պարբերությունը/ընտրված մասը համարակալված ցանկի վերածել կամ ցանկից "
+"հանել"
 
 msgid "Set/Unset _To-Do List"
 msgstr "_Անելիքի ցանկ"
@@ -2207,7 +2207,8 @@ msgid "Sort Siblings D_escending"
 msgstr "Դասավորել ենթաճյուղերն ըստ ն_վազման կարգի"
 
 msgid "Sort all the Siblings of the Selected Node Descending"
-msgstr "Դասավորել ընտրված ճյուղի նույն մակարդակի բոլոր ճյուղերն ըստ նվազման կարգի"
+msgstr ""
+"Դասավորել ընտրված ճյուղի նույն մակարդակի բոլոր ճյուղերն ըստ նվազման կարգի"
 
 msgid "De_lete Node"
 msgstr "Ջնջել ճյուղը"
@@ -3281,6 +3282,11 @@ msgstr "Leo փաստաթուղթ"
 
 msgid "Are you sure to Reset to Default?"
 msgstr "Վերականգնե՞լ սկզբնադիր տարբերակը։"
+
+#~ msgid ""
+#~ "In order to crop the image, select the area with the mouse before "
+#~ "clicking OK"
+#~ msgstr "Նկարը եզրատելու համար մկնիկով ընտրեք անհրաժեշտ մասը և սեղմեք OK"
 
 #~ msgid "Format _Latest"
 #~ msgstr "Գործածել վերջին _ձևաչափումը"

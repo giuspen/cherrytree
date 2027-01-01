@@ -1,7 +1,7 @@
 /*
  * ct_dialogs_anch_widg.cc
  *
- * Copyright 2009-2026
+ * Copyright 2009-2027
  * Giuseppe Penone <giuspen@gmail.com>
  * Evgenii Gurianov <https://github.com/txe>
  *
@@ -158,6 +158,23 @@ public:
 
     }
 
+    bool has_crop_selection() const {
+        const int img_w = get_pixbuf()->get_width();
+        const int img_h = get_pixbuf()->get_height();
+        const int abs_w = w < 0 ? -w : w;
+        const int abs_h = h < 0 ? -h : h;
+        return moved && abs_w >= 1 && abs_h >= 1 && (abs_w < img_w || abs_h < img_h);
+    }
+
+    void reset_crop() {
+        x = 0;
+        y = 0;
+        w = get_pixbuf()->get_width();
+        h = get_pixbuf()->get_height();
+        moved = false;
+        queue_draw();
+    }
+
 protected:
 
     bool on_draw(const Cairo::RefPtr<Cairo::Context>& cr) override {
@@ -211,6 +228,7 @@ protected:
             y = 0;
             w = get_pixbuf()->get_width();
             h = get_pixbuf()->get_height();
+            moved = false;
         }
 
         queue_draw();
@@ -275,7 +293,8 @@ Glib::RefPtr<Gdk::Pixbuf> CtDialogs::image_handle_dialog(Gtk::Window& parent_win
     hbox_1.pack_start(button_rotate_90_cw, false, false);
     Gtk::Button button_crop;
     button_crop.set_image_from_icon_name("ct_edit_cut", Gtk::ICON_SIZE_DND);
-    button_crop.set_tooltip_text(_("In order to crop the image, select the area with the mouse before clicking OK"));
+    const Glib::ustring crop_hint = _("Select an area with the mouse, then click Crop.");
+    button_crop.set_tooltip_text(crop_hint);
     Gtk::Button button_flip_horizontal;
     button_flip_horizontal.set_image_from_icon_name("ct_flip-horizontal", Gtk::ICON_SIZE_DND);
     button_flip_horizontal.set_tooltip_text(_("Flip Horizontally"));
@@ -304,6 +323,7 @@ Glib::RefPtr<Gdk::Pixbuf> CtDialogs::image_handle_dialog(Gtk::Window& parent_win
     pContentArea->set_spacing(6);
 
     bool stop_update = false;
+    bool modified = false;
     auto image_load_into_dialog = [&]() {
         stop_update = true;
         spinbutton_width.set_value(width);
@@ -333,35 +353,77 @@ Glib::RefPtr<Gdk::Pixbuf> CtDialogs::image_handle_dialog(Gtk::Window& parent_win
         rOriginalPixbuf = rOriginalPixbuf->rotate_simple(Gdk::PixbufRotation::PIXBUF_ROTATE_CLOCKWISE);
         image_w_h_ration = 1./image_w_h_ration;
         std::swap(width, height); // new width is the former height and vice versa
+        modified = true;
         image_load_into_dialog();
     });
     button_rotate_90_ccw.signal_clicked().connect([&](){
         rOriginalPixbuf = rOriginalPixbuf->rotate_simple(Gdk::PixbufRotation::PIXBUF_ROTATE_COUNTERCLOCKWISE);
         image_w_h_ration = 1./image_w_h_ration;
         std::swap(width, height); // new width is the former height and vice versa
+        modified = true;
         image_load_into_dialog();
     });
     button_flip_horizontal.signal_clicked().connect([&](){
         rOriginalPixbuf = rOriginalPixbuf->flip(true);
+        modified = true;
         image_load_into_dialog();
     });
+    auto apply_crop = [&]() -> Glib::RefPtr<Gdk::Pixbuf> {
+        double x, y, w, h;
+        image.get_crop(width, height, &x, &y, &w, &h);
+        if (x < 0) { w += x; x = 0; }
+        if (y < 0) { h += y; y = 0; }
+        if (x + w > width) { w = width - x; }
+        if (y + h > height) { h = height - y; }
+        const int crop_w = std::max(1, (int)w);
+        const int crop_h = std::max(1, (int)h);
+        Glib::RefPtr<Gdk::Pixbuf> rPixbuf = Gdk::Pixbuf::create(
+            rOriginalPixbuf->get_colorspace(),
+            rOriginalPixbuf->get_has_alpha(),
+            rOriginalPixbuf->get_bits_per_sample(),
+            crop_w, crop_h);
+        rOriginalPixbuf->scale(rPixbuf,
+            0, 0, /* Top left X & Y on dest pixbuf */
+            crop_w, crop_h, /* Width & height of destination image */
+            -x, -y, /* Top left on src, after scaling */
+            (double)width / rOriginalPixbuf->get_width(), /* Scale */
+            (double)height / rOriginalPixbuf->get_height(),
+            Gdk::INTERP_BILINEAR);
+        return rPixbuf;
+    };
     button_crop.signal_clicked().connect([&](){
-        CtDialogs::info_dialog(_("In order to crop the image, select the area with the mouse before clicking OK"), dialog);
+        if (not image.has_crop_selection()) {
+            CtDialogs::info_dialog(crop_hint, dialog);
+            return;
+        }
+        Glib::RefPtr<Gdk::Pixbuf> rCropped = apply_crop();
+        if (rCropped) {
+            rOriginalPixbuf = rCropped;
+            width = rOriginalPixbuf->get_width();
+            height = rOriginalPixbuf->get_height();
+            image_w_h_ration = (double)width / height;
+            modified = true;
+            image_load_into_dialog();
+            image.reset_crop();
+        }
     });
     button_flip_vertical.signal_clicked().connect([&](){
         rOriginalPixbuf = rOriginalPixbuf->flip(false);
+        modified = true;
         image_load_into_dialog();
     });
     spinbutton_width.signal_value_changed().connect([&](){
         if (stop_update) return;
         width = spinbutton_width.get_value_as_int();
         height = (int)(width/image_w_h_ration);
+        modified = true;
         image_load_into_dialog();
     });
     spinbutton_height.signal_value_changed().connect([&](){
         if (stop_update) return;
         height = spinbutton_height.get_value_as_int();
         width = (int)(height*image_w_h_ration);
+        modified = true;
         image_load_into_dialog();
     });
     auto on_key_press_dialog = [&](GdkEventKey* pEventKey)->bool{
@@ -383,21 +445,13 @@ Glib::RefPtr<Gdk::Pixbuf> CtDialogs::image_handle_dialog(Gtk::Window& parent_win
     image_load_into_dialog();
     pContentArea->show_all();
     if ( Gtk::RESPONSE_ACCEPT == dialog.run() ) {
-        double x, y, w, h;
-        image.get_crop( width, height, &x, &y, &w, &h );
-        Glib::RefPtr<Gdk::Pixbuf> rPixbuf = Gdk::Pixbuf::create(
-            rOriginalPixbuf->get_colorspace(),
-            rOriginalPixbuf->get_has_alpha(),
-            rOriginalPixbuf->get_bits_per_sample(),
-            w, h );
-        rOriginalPixbuf->scale( rPixbuf,
-            0, 0, /* Top left X & Y on dest pixbuf */
-            w, h, /* Width & height of destination image */
-            - x, - y, /* Top left on src, after scaling */
-            (double) width / rOriginalPixbuf->get_width(), /* Scale */
-            (double) height / rOriginalPixbuf->get_height(),
-            Gdk::INTERP_BILINEAR );
-        return rPixbuf;
+        if (not modified) {
+            return rOriginalPixbuf;
+        }
+        if (width != rOriginalPixbuf->get_width() or height != rOriginalPixbuf->get_height()) {
+            return rOriginalPixbuf->scale_simple(std::max(1, width), std::max(1, height), Gdk::INTERP_BILINEAR);
+        }
+        return rOriginalPixbuf;
     } else {
         return Glib::RefPtr<Gdk::Pixbuf>{};
     }

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 10:20+0000\n"
+"POT-Creation-Date: 2027-01-01 22:35+0000\n"
 "PO-Revision-Date: 2022-01-02 09:41+0530\n"
 "Last-Translator: giuspen <giuspen@gmail.com>\n"
 "Language-Team: Hindi <fedora-trans-hi@redhat.com>\n"
@@ -381,8 +381,10 @@ msgstr "मुख्य सत्र से स्वतंत्र, द्व�
 
 msgid "Failed to decode clipboard text."
 msgstr "क्लिपबोर्ड पाठ को डीकोड करने में विफल।"
+
 msgid "Failed to decode clipboard HTML."
 msgstr "क्लिपबोर्ड HTML को डीकोड करने में विफल।"
+
 msgid "Failed to decode clipboard links."
 msgstr "क्लिपबोर्ड लिंकों को डीकोड करने में विफल।"
 
@@ -724,9 +726,8 @@ msgstr "बाएं घुमाएं"
 msgid "Rotate Right"
 msgstr "दाएं घुमाएं"
 
-msgid ""
-"In order to crop the image, select the area with the mouse before clicking OK"
-msgstr "छवि क्रॉप करने के लिए, OK क्लिक करने से पहले माउस से क्षेत्र का चयन करें"
+msgid "Select an area with the mouse, then click Crop."
+msgstr "माउस से एक क्षेत्र चुनें, फिर क्रॉप पर क्लिक करें।"
 
 msgid "Flip Horizontally"
 msgstr "क्षैतिज रूप से पलटें"
@@ -1132,7 +1133,6 @@ msgstr "'dvipng' निष्पादन योग्य फ़ाइल तक
 msgid "Downloading"
 msgstr "डाउनलोड"
 
-#, c-format
 #, c-format
 msgid "Failed to decode the text file '%s'. Try another encoding."
 msgstr "पाठ फ़ाइल '%s' को डीकोड करने में विफल। दूसरी एन्कोडिंग आज़माएँ।"
@@ -2111,7 +2111,8 @@ msgstr "चिल्ड्रन सिंटैक्स _इनहेरिट
 msgid ""
 "Change the Selected Node's Children Syntax Highlighting to the Parent's "
 "Syntax Highlighting"
-msgstr "चयनित नोड के चाइल्ड नोड्स की सिंटैक्स हाइलाइटिंग को पैरेंट नोड की सिंटैक्स हाइलाइटिंग में बदलें"
+msgstr ""
+"चयनित नोड के चाइल्ड नोड्स की सिंटैक्स हाइलाइटिंग को पैरेंट नोड की सिंटैक्स हाइलाइटिंग में बदलें"
 
 msgid "_Handle Bookmarks..."
 msgstr "_बुकमार्क संभालें..."
@@ -3260,6 +3261,11 @@ msgstr "Leo डाक्यूमेंट"
 
 msgid "Are you sure to Reset to Default?"
 msgstr "क्या आप निश्चित रूप से डिफ़ॉल्ट पर रीसेट करना चाहते हैं?"
+
+#~ msgid ""
+#~ "In order to crop the image, select the area with the mouse before "
+#~ "clicking OK"
+#~ msgstr "छवि क्रॉप करने के लिए, OK क्लिक करने से पहले माउस से क्षेत्र का चयन करें"
 
 #~ msgid "Format _Latest"
 #~ msgstr "प्रारूप _नवीनतम"

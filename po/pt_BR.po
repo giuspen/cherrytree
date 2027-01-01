@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CherryTree 0.30.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 10:20+0000\n"
+"POT-Creation-Date: 2027-01-01 22:35+0000\n"
 "PO-Revision-Date: 2026-05-11 11:25-0300\n"
 "Last-Translator: Giuseppe Penone <giuspen@gmail.com>\n"
 "Language-Team: Brazilian Portuguese\n"
@@ -179,7 +179,8 @@ msgid "Automatic"
 msgstr "Automático"
 
 msgid "Select Text Encoding (applies to all imported files)"
-msgstr "Selecionar codificação de texto (aplica-se a todos os arquivos importados)"
+msgstr ""
+"Selecionar codificação de texto (aplica-se a todos os arquivos importados)"
 
 msgid "Encoding"
 msgstr "Codificação"
@@ -741,10 +742,8 @@ msgstr "Girar para a esquerda"
 msgid "Rotate Right"
 msgstr "Girar para a direita"
 
-msgid ""
-"In order to crop the image, select the area with the mouse before clicking OK"
-msgstr ""
-"Para recortar a imagem, selecione a área com o mouse antes de clicar em OK"
+msgid "Select an area with the mouse, then click Crop."
+msgstr "Selecione uma área com o mouse e depois clique em Recortar."
 
 msgid "Flip Horizontally"
 msgstr "Inverter Horizontalmente"
@@ -1155,7 +1154,9 @@ msgstr "Baixando"
 
 #, c-format
 msgid "Failed to decode the text file '%s'. Try another encoding."
-msgstr "Não foi possível decodificar o arquivo de texto '%s'. Tente outra codificação."
+msgstr ""
+"Não foi possível decodificar o arquivo de texto '%s'. Tente outra "
+"codificação."
 
 #, c-format
 msgid "The Path %s does Not Exist"
@@ -2101,7 +2102,8 @@ msgstr "Inserir nó do dia de _amanhã"
 
 msgid ""
 "Insert a Node with Hierarchy Year/Month/Day for Tomorrow Under the Tree Root"
-msgstr "Insere um nó com hierarquia Ano/Mês/Dia para amanhã sob a raiz da árvore"
+msgstr ""
+"Insere um nó com hierarquia Ano/Mês/Dia para amanhã sob a raiz da árvore"
 
 msgid "Insert Tomorro_w's Node Under Selected Node"
 msgstr "Inserir nó de _amanhã sob o nó selecionado"
@@ -2290,7 +2292,8 @@ msgid "_Clear All Exclusions From Search"
 msgstr "Limpar todas as exclusões da pesquisa"
 
 msgid "Clear All Tree Nodes Properties of Exclusions From Search"
-msgstr "Limpar as propriedades de exclusão da pesquisa de todos os nós da árvore"
+msgstr ""
+"Limpar as propriedades de exclusão da pesquisa de todos os nós da árvore"
 
 msgid "View"
 msgstr "Visualizar"
@@ -3255,12 +3258,16 @@ msgstr "Uma Restauração Do Backup Foi Necessária Para:"
 
 #, c-format
 msgid "The database file %s is corrupt, see log for more details."
-msgstr "O arquivo de banco de dados %s está corrompido; consulte o log para mais detalhes."
+msgstr ""
+"O arquivo de banco de dados %s está corrompido; consulte o log para mais "
+"detalhes."
 
 #, c-format
 msgid ""
 "%s write failed - file is missing. Reattach USB drive or shared resource."
-msgstr "%s falha na gravação - arquivo ausente. Reanexe o dispositivo USB ou o recurso compartilhado."
+msgstr ""
+"%s falha na gravação - arquivo ausente. Reanexe o dispositivo USB ou o "
+"recurso compartilhado."
 
 #, c-format
 msgid "%s write failed - is file blocked by a sync program?"
@@ -3298,6 +3305,12 @@ msgstr "Documento Leo"
 
 msgid "Are you sure to Reset to Default?"
 msgstr "Você realmente quer restaurar aos valores padrão?"
+
+#~ msgid ""
+#~ "In order to crop the image, select the area with the mouse before "
+#~ "clicking OK"
+#~ msgstr ""
+#~ "Para recortar a imagem, selecione a área com o mouse antes de clicar em OK"
 
 #~ msgid "Format _Latest"
 #~ msgstr "Formatação Mais Recente"

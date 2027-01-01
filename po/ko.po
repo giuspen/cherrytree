@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 10:20+0000\n"
+"POT-Creation-Date: 2027-01-01 22:35+0000\n"
 "PO-Revision-Date: 2025-12-25 19:08+0900\n"
 "Last-Translator: sean.lee <icarusean@gmail.com>\n"
 "Language-Team: Korean\n"
@@ -281,8 +281,8 @@ msgid ""
 "Changing the node type to Automatic Syntax Highlighting removes all rich "
 "text formatting in this node. Do you want to Continue?"
 msgstr ""
-"노트를 자동 구문 강조로 변경하면 이 노트의 모든 형식 있는 텍스트 양식이 제"
-"거됩니다. 계속 하시겠습니까?"
+"노트를 자동 구문 강조로 변경하면 이 노트의 모든 형식 있는 텍스트 양식이 제거"
+"됩니다. 계속 하시겠습니까?"
 
 #, c-format
 msgid "Are you sure to <b>Delete the node '%s'?</b>"
@@ -625,8 +625,7 @@ msgstr "내부 터미널 사용"
 msgid ""
 "A Hierarchical Note Taking Application, featuring Rich Text and Syntax "
 "Highlighting"
-msgstr ""
-"서식 있는 텍스트와 구문 강조를 지원하는 계층형 노트 작성 애플리케이션"
+msgstr "서식 있는 텍스트와 구문 강조를 지원하는 계층형 노트 작성 애플리케이션"
 
 msgid ""
 "\n"
@@ -724,9 +723,8 @@ msgstr "왼쪽으로 회전"
 msgid "Rotate Right"
 msgstr "오른쪽으로 회전"
 
-msgid ""
-"In order to crop the image, select the area with the mouse before clicking OK"
-msgstr "이미지를 자르려면 마우스로 영역을 선택한 후 확인을 클릭하세요"
+msgid "Select an area with the mouse, then click Crop."
+msgstr "마우스로 영역을 선택한 다음 자르기를 클릭하세요."
 
 msgid "Flip Horizontally"
 msgstr "좌우 뒤집기"
@@ -1133,9 +1131,9 @@ msgid "Downloading"
 msgstr "다운로드합니다"
 
 #, c-format
-#, c-format
 msgid "Failed to decode the text file '%s'. Try another encoding."
-msgstr "텍스트 파일 '%s'을(를) 디코딩하지 못했습니다. 다른 인코딩을 시도하세요."
+msgstr ""
+"텍스트 파일 '%s'을(를) 디코딩하지 못했습니다. 다른 인코딩을 시도하세요."
 
 #, c-format
 msgid "The Path %s does Not Exist"
@@ -3270,6 +3268,11 @@ msgstr "Leo 문서"
 
 msgid "Are you sure to Reset to Default?"
 msgstr "기본값으로 초기화 하겠습니까?"
+
+#~ msgid ""
+#~ "In order to crop the image, select the area with the mouse before "
+#~ "clicking OK"
+#~ msgstr "이미지를 자르려면 마우스로 영역을 선택한 후 확인을 클릭하세요"
 
 #~ msgid "Format _Latest"
 #~ msgstr "마지막에 사용한 서식(_L)"

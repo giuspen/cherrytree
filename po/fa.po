@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 10:20+0000\n"
+"POT-Creation-Date: 2027-01-01 22:35+0000\n"
 "PO-Revision-Date: 2025-05-14 11:02+0330\n"
 "Last-Translator: giuspen <giuspen@gmail.com>\n"
 "Language-Team: Persian <translation-team-fa@lists.sourceforge.net>\n"
@@ -386,8 +386,10 @@ msgstr "اجرا در نشست ثانویه، مستقل از نشست اصلی"
 
 msgid "Failed to decode clipboard text."
 msgstr "رمزگشایی متن کلیپ‌بورد ناموفق بود."
+
 msgid "Failed to decode clipboard HTML."
 msgstr "رمزگشایی HTML کلیپ‌بورد ناموفق بود."
+
 msgid "Failed to decode clipboard links."
 msgstr "رمزگشایی پیوندهای کلیپ‌بورد ناموفق بود."
 
@@ -626,8 +628,7 @@ msgstr "استفاده از ترمینال داخلی"
 msgid ""
 "A Hierarchical Note Taking Application, featuring Rich Text and Syntax "
 "Highlighting"
-msgstr ""
-"نرم‌افزار یادداشت‌برداری سلسله‌مراتبی با متن غنی و برجسته‌سازی نحوی"
+msgstr "نرم‌افزار یادداشت‌برداری سلسله‌مراتبی با متن غنی و برجسته‌سازی نحوی"
 
 msgid ""
 "\n"
@@ -723,9 +724,8 @@ msgstr "چرخاندن به چپ"
 msgid "Rotate Right"
 msgstr "چرخاندن به راست"
 
-msgid ""
-"In order to crop the image, select the area with the mouse before clicking OK"
-msgstr "برای برش تصویر، پیش از زدن «تأیید»، ناحیهٔ موردنظر را با ماوس انتخاب کنید."
+msgid "Select an area with the mouse, then click Crop."
+msgstr "یک ناحیه را با ماوس انتخاب کنید، سپس روی برش کلیک کنید."
 
 msgid "Flip Horizontally"
 msgstr "چرخاندن افقی"
@@ -1132,7 +1132,6 @@ msgstr "نمی توان به فایل های اجرایی 'dvipng'دسترسی �
 msgid "Downloading"
 msgstr "در حال دانلود"
 
-#, c-format
 #, c-format
 msgid "Failed to decode the text file '%s'. Try another encoding."
 msgstr "رمزگشایی فایل متنی «%s» ناموفق بود. کدگذاری دیگری را امتحان کنید."
@@ -2111,8 +2110,7 @@ msgstr "فرزندان _نحو را به ارث می‌برند"
 msgid ""
 "Change the Selected Node's Children Syntax Highlighting to the Parent's "
 "Syntax Highlighting"
-msgstr ""
-"تغییر رنگ‌آمیزی نحوی فرزندان گره انتخاب‌شده به رنگ‌آمیزی نحوی گره والد"
+msgstr "تغییر رنگ‌آمیزی نحوی فرزندان گره انتخاب‌شده به رنگ‌آمیزی نحوی گره والد"
 
 msgid "_Handle Bookmarks..."
 msgstr "_مدیریت نشانک‌ها..."
@@ -3269,6 +3267,12 @@ msgstr "سند Leo"
 
 msgid "Are you sure to Reset to Default?"
 msgstr "آیا از بازگرداندن به حالت پیش فرض اطمینان دارید؟"
+
+#~ msgid ""
+#~ "In order to crop the image, select the area with the mouse before "
+#~ "clicking OK"
+#~ msgstr ""
+#~ "برای برش تصویر، پیش از زدن «تأیید»، ناحیهٔ موردنظر را با ماوس انتخاب کنید."
 
 #~ msgid "Format _Latest"
 #~ msgstr "قالب بندی اخیر"

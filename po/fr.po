@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: svn_cherrytree 0.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 10:20+0000\n"
+"POT-Creation-Date: 2027-01-01 22:35+0000\n"
 "PO-Revision-Date: 2025-09-24 12:56+0200\n"
 "Last-Translator: Francis Gernet <fgernet@concretx.com>\n"
 "Language-Team: French\n"
@@ -181,7 +181,8 @@ msgid "Automatic"
 msgstr "Automatique"
 
 msgid "Select Text Encoding (applies to all imported files)"
-msgstr "Sélectionner l’encodage du texte (appliqué à tous les fichiers importés)"
+msgstr ""
+"Sélectionner l’encodage du texte (appliqué à tous les fichiers importés)"
 
 msgid "Encoding"
 msgstr "Encodage"
@@ -318,7 +319,8 @@ msgid "The new parent can't be one of the nodes to move."
 msgstr "Le nouveau nœud parent ne peut pas être l’un des nœuds à déplacer."
 
 msgid "The new parent can't be a descendant of a node to move."
-msgstr "Le nouveau nœud parent ne peut pas être un descendant d’un nœud à déplacer."
+msgstr ""
+"Le nouveau nœud parent ne peut pas être un descendant d’un nœud à déplacer."
 
 msgid "The new parent can't be the very node to move!"
 msgstr "Le nouveau parent ne peut être le nœud à déplacer !"
@@ -753,11 +755,8 @@ msgstr "Tourner à gauche"
 msgid "Rotate Right"
 msgstr "Tourner à droite"
 
-msgid ""
-"In order to crop the image, select the area with the mouse before clicking OK"
-msgstr ""
-"Pour recadrer l'image, sélectionner la zone avec la souris avant de cliquer "
-"sur OK"
+msgid "Select an area with the mouse, then click Crop."
+msgstr "Sélectionnez une zone avec la souris, puis cliquez sur Rogner."
 
 msgid "Flip Horizontally"
 msgstr "Basculement horizontal"
@@ -1134,7 +1133,9 @@ msgid "Index"
 msgstr "Index"
 
 msgid "Warning: One or More Images Were Reduced to Enter the Page!"
-msgstr "Avertissement : une ou plusieurs images ont été réduites pour entrer sur la page !"
+msgstr ""
+"Avertissement : une ou plusieurs images ont été réduites pour entrer sur la "
+"page !"
 
 msgid "LaTeX rendering was blocked for security reasons"
 msgstr "Le rendu LaTeX a été bloqué pour des raisons de sécurité"
@@ -1171,7 +1172,8 @@ msgstr "Téléchargement"
 
 #, c-format
 msgid "Failed to decode the text file '%s'. Try another encoding."
-msgstr "Impossible de décoder le fichier texte '%s'. Essayez un autre encodage."
+msgstr ""
+"Impossible de décoder le fichier texte '%s'. Essayez un autre encodage."
 
 #, c-format
 msgid "The Path %s does Not Exist"
@@ -1256,7 +1258,8 @@ msgid "Cannot Save: \"%s\" is Read-Only"
 msgstr "Impossible d'enregistrer : \"%s\" est en lecture seule"
 
 msgid "The Document was Reloaded After External Update to CT* File."
-msgstr "Le document a été rechargé après la mise à jour externe du fichier CT*."
+msgstr ""
+"Le document a été rechargé après la mise à jour externe du fichier CT*."
 
 msgid "Previous"
 msgstr "Précédent"
@@ -1973,14 +1976,16 @@ msgid "Set/Unset _Numbered List"
 msgstr "(Dés)Activer la liste _numérotée"
 
 msgid "Set/Unset the Current Paragraph/Selection as a Numbered List"
-msgstr "Activer/désactiver la numérotation du paragraphe courant/de la sélection"
+msgstr ""
+"Activer/désactiver la numérotation du paragraphe courant/de la sélection"
 
 # where to place the underscore?
 msgid "Set/Unset _To-Do List"
 msgstr "(Dés)Activer la liste de choses à faire"
 
 msgid "Set/Unset the Current Paragraph/Selection as a To-Do List"
-msgstr "Marquer/Démarquer le paragraphe courant/la sélection comme liste de tâches"
+msgstr ""
+"Marquer/Démarquer le paragraphe courant/la sélection comme liste de tâches"
 
 # where to place the underscore?
 msgid "Justify _Left"
@@ -2199,7 +2204,9 @@ msgstr "Propager la colorat_ion syntaxe vers les enfants"
 msgid ""
 "Change the Selected Node's Children Syntax Highlighting to the Parent's "
 "Syntax Highlighting"
-msgstr "Remplacer la coloration syntaxique des enfants du nœud sélectionné par celle du parent"
+msgstr ""
+"Remplacer la coloration syntaxique des enfants du nœud sélectionné par celle "
+"du parent"
 
 # where to place the underscore?
 msgid "_Handle Bookmarks..."
@@ -2458,8 +2465,7 @@ msgstr "Moins de nœuds récemment consultés dans la barre de nom de nœ_ud"
 # à vérifier à l'usage
 msgid "Decrease the Number of Last Visited Nodes on Node Name Header"
 msgstr ""
-"Réduire le nombre de derniers nœuds consultés dans la barre de nom de "
-"nœud"
+"Réduire le nombre de derniers nœuds consultés dans la barre de nom de nœud"
 
 msgid "Full Screen _On/Off"
 msgstr "Plein écran (_Oui/Non)"
@@ -3007,7 +3013,9 @@ msgstr "Choisir un dossier..."
 
 # À vérifier à l'usage
 msgid "Multiple Files Storage, Use Embedded File Name On Disk"
-msgstr "Stockage dans plusieurs fichiers : utiliser le nom du fichier incorporé sur le disque"
+msgstr ""
+"Stockage dans plusieurs fichiers : utiliser le nom du fichier incorporé sur "
+"le disque"
 
 msgid "Saving"
 msgstr "Enregistrement"
@@ -3405,6 +3413,13 @@ msgstr "Document Leo"
 
 msgid "Are you sure to Reset to Default?"
 msgstr "Êtes-vous sûr de vouloir restaurer les valeurs par défaut ?"
+
+#~ msgid ""
+#~ "In order to crop the image, select the area with the mouse before "
+#~ "clicking OK"
+#~ msgstr ""
+#~ "Pour recadrer l'image, sélectionner la zone avec la souris avant de "
+#~ "cliquer sur OK"
 
 # where to place the underscore?
 #~ msgid "Format _Latest"

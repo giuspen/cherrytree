@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cherrytree\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 10:20+0000\n"
+"POT-Creation-Date: 2027-01-01 22:35+0000\n"
 "PO-Revision-Date: 2026-06-11 16:09+0100\n"
 "Last-Translator: Vincenzo Reale <smart2128vr@gmail.com>\n"
 "Language-Team: Italian <kde-i18n-it@kde.org>\n"
@@ -731,11 +731,8 @@ msgstr "Ruota a sinistra"
 msgid "Rotate Right"
 msgstr "Ruota a destra"
 
-msgid ""
-"In order to crop the image, select the area with the mouse before clicking OK"
-msgstr ""
-"Per ritagliare l'immagine, seleziona l'area con il mouse prima di fare clic "
-"su OK"
+msgid "Select an area with the mouse, then click Crop."
+msgstr "Seleziona un'area con il mouse, poi fai clic su Ritaglia."
 
 msgid "Flip Horizontally"
 msgstr "Ribalta orizzontalmente"
@@ -1149,7 +1146,8 @@ msgstr "Scaricamento"
 
 #, c-format
 msgid "Failed to decode the text file '%s'. Try another encoding."
-msgstr "Impossibile decodificare il file di testo '%s'. Prova un'altra codifica."
+msgstr ""
+"Impossibile decodificare il file di testo '%s'. Prova un'altra codifica."
 
 #, c-format
 msgid "The Path %s does Not Exist"
@@ -3310,3 +3308,10 @@ msgstr "Documento di Leo"
 
 msgid "Are you sure to Reset to Default?"
 msgstr "Sei sicuro di voler ripristinare i valori predefiniti?"
+
+#~ msgid ""
+#~ "In order to crop the image, select the area with the mouse before "
+#~ "clicking OK"
+#~ msgstr ""
+#~ "Per ritagliare l'immagine, seleziona l'area con il mouse prima di fare "
+#~ "clic su OK"

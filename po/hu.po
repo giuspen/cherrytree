@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 10:20+0000\n"
+"POT-Creation-Date: 2027-01-01 22:35+0000\n"
 "PO-Revision-Date: 2026-02-05 20:45+0100\n"
 "Last-Translator: giuspen <giuspen@gmail.com>\n"
 "Language-Team: Hungarian <translation-team-hu@lists.sourceforge.net>\n"
@@ -728,10 +728,8 @@ msgstr "Forgatás balra"
 msgid "Rotate Right"
 msgstr "Forgatás jobbra"
 
-msgid ""
-"In order to crop the image, select the area with the mouse before clicking OK"
-msgstr ""
-"A kép körbevágásához jelöld ki a területet egérrel, majd kattints az OK-ra"
+msgid "Select an area with the mouse, then click Crop."
+msgstr "Jelöljön ki egy területet az egérrel, majd kattintson a Körbevágás gombra."
 
 msgid "Flip Horizontally"
 msgstr "Vízszintes tükrözés"
@@ -1141,7 +1139,8 @@ msgstr "Letöltés"
 
 #, c-format
 msgid "Failed to decode the text file '%s'. Try another encoding."
-msgstr "Nem sikerült dekódolni a(z) '%s' szövegfájlt. Próbálj meg másik kódolást."
+msgstr ""
+"Nem sikerült dekódolni a(z) '%s' szövegfájlt. Próbálj meg másik kódolást."
 
 #, c-format
 msgid "The Path %s does Not Exist"
@@ -1484,7 +1483,9 @@ msgid "Insert T_OC and Headers Collapsors..."
 msgstr "T_artalomjegyzék és fejléchorgonyok beszúrása..."
 
 msgid "Insert Table of Contents and Headers Collapsors/Expanders"
-msgstr "Tartalomjegyzék és fejlécek összecsukását/kibontását szolgáló elemek beszúrása"
+msgstr ""
+"Tartalomjegyzék és fejlécek összecsukását/kibontását szolgáló elemek "
+"beszúrása"
 
 msgid "Insert Timestam_p"
 msgstr "_Időbélyeg beszúrása"
@@ -1520,7 +1521,8 @@ msgid "_Toggle Case of Selection/Word"
 msgstr "Kisbetű - nagybetű _cseréje"
 
 msgid "Toggle the Case of the Selection/the Underlying Word"
-msgstr "A kijelölt szöveg vagy a kurzor alatti szó kis- és nagybetűinek felcserélése"
+msgstr ""
+"A kijelölt szöveg vagy a kurzor alatti szó kis- és nagybetűinek felcserélése"
 
 msgid "Cu_t as Plain Text"
 msgstr "_Kivágás egyszerű szövegként"
@@ -2205,13 +2207,15 @@ msgid "Sort Siblings A_scending"
 msgstr "Testvércsomópontok rendezése _növekvő sorrendbe"
 
 msgid "Sort all the Siblings of the Selected Node Ascending"
-msgstr "A kijelölt csomópont testvércsomópontjainak rendezése növekvő sorrendben"
+msgstr ""
+"A kijelölt csomópont testvércsomópontjainak rendezése növekvő sorrendben"
 
 msgid "Sort Siblings D_escending"
 msgstr "Szomszédok rendezése _csökkenő sorrendbe"
 
 msgid "Sort all the Siblings of the Selected Node Descending"
-msgstr "A kijelölt csomópont testvércsomópontjainak rendezése csökkenő sorrendbe"
+msgstr ""
+"A kijelölt csomópont testvércsomópontjainak rendezése csökkenő sorrendbe"
 
 msgid "De_lete Node"
 msgstr "Csomópont _törlése"
@@ -2448,7 +2452,9 @@ msgid "From _Folder of Markdown Files"
 msgstr "_Markdown mappából"
 
 msgid "Add Nodes from a Folder of Markdown Files to the Current Tree"
-msgstr "Csomópontok hozzáadása Markdown-fájlokat tartalmazó mappából az aktuális fához"
+msgstr ""
+"Csomópontok hozzáadása Markdown-fájlokat tartalmazó mappából az aktuális "
+"fához"
 
 msgid "From _Gnote Folder"
 msgstr "_Gnote mappából"
@@ -3291,6 +3297,12 @@ msgstr "Leo dokumentum"
 
 msgid "Are you sure to Reset to Default?"
 msgstr "Biztosan visszaállítod az alapértelmezett beállításokat?"
+
+#~ msgid ""
+#~ "In order to crop the image, select the area with the mouse before "
+#~ "clicking OK"
+#~ msgstr ""
+#~ "A kép körbevágásához jelöld ki a területet egérrel, majd kattints az OK-ra"
 
 #~ msgid "Format _Latest"
 #~ msgstr "_Legutóbbi formázás"

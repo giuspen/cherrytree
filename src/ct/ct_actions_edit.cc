@@ -1107,10 +1107,12 @@ void CtActions::image_insert_latex(Gtk::TextIter iter_insert,
 // Insert/Edit Image Dialog
 void CtActions::_image_edit_dialog(Glib::RefPtr<Gdk::Pixbuf> rPixbuf,
                                    Gtk::TextIter insert_iter,
-                                   Gtk::TextIter* pIterBound)
+                                   Gtk::TextIter* pIterBound,
+                                   const Glib::ustring& link)
 {
     Glib::RefPtr<Gdk::Pixbuf> ret_pixbuf = CtDialogs::image_handle_dialog(*_pCtMainWin, rPixbuf);
     if (not ret_pixbuf) return;
+    if (pIterBound and ret_pixbuf == rPixbuf) return;
     Glib::ustring image_justification;
     if (pIterBound) { // only in case of modify
         image_justification = CtTextIterUtil::get_text_iter_alignment(insert_iter, _pCtMainWin);
@@ -1118,7 +1120,7 @@ void CtActions::_image_edit_dialog(Glib::RefPtr<Gdk::Pixbuf> rPixbuf,
         _curr_buffer()->erase(insert_iter, *pIterBound);
         insert_iter = _curr_buffer()->get_iter_at_offset(image_offset);
     }
-    image_insert_png(insert_iter, ret_pixbuf, ""/*link*/, image_justification);
+    image_insert_png(insert_iter, ret_pixbuf, link, image_justification);
 }
 
 void CtActions::image_insert_png(Gtk::TextIter iter_insert,

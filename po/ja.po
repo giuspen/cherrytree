@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 10:20+0000\n"
+"POT-Creation-Date: 2027-01-01 22:35+0000\n"
 "PO-Revision-Date: 2026-05-11 04:20+0900\n"
 "Last-Translator: Giuseppe Penone <giuspen@gmail.com>\n"
 "Language-Team: Japanese\n"
@@ -628,8 +628,7 @@ msgstr "内部ターミナルを使用する"
 msgid ""
 "A Hierarchical Note Taking Application, featuring Rich Text and Syntax "
 "Highlighting"
-msgstr ""
-"リッチテキストと構文強調表示に対応した階層型ノートアプリケーション"
+msgstr "リッチテキストと構文強調表示に対応した階層型ノートアプリケーション"
 
 msgid ""
 "\n"
@@ -727,9 +726,8 @@ msgstr "左に回転"
 msgid "Rotate Right"
 msgstr "右に回転"
 
-msgid ""
-"In order to crop the image, select the area with the mouse before clicking OK"
-msgstr "切り抜く領域をマウスで選択してから、OKをクリックしてください"
+msgid "Select an area with the mouse, then click Crop."
+msgstr "マウスで範囲を選択してから、切り抜きをクリックしてください。"
 
 msgid "Flip Horizontally"
 msgstr "左右反転"
@@ -1139,9 +1137,10 @@ msgid "Downloading"
 msgstr "ダウンロードしています"
 
 #, c-format
-#, c-format
 msgid "Failed to decode the text file '%s'. Try another encoding."
-msgstr "テキストファイル '%s' をデコードできませんでした。別のエンコーディングを試してください。"
+msgstr ""
+"テキストファイル '%s' をデコードできませんでした。別のエンコーディングを試し"
+"てください。"
 
 #, c-format
 msgid "The Path %s does Not Exist"
@@ -3279,6 +3278,11 @@ msgstr "Leo ドキュメント"
 
 msgid "Are you sure to Reset to Default?"
 msgstr "既定値に初期化しますか？"
+
+#~ msgid ""
+#~ "In order to crop the image, select the area with the mouse before "
+#~ "clicking OK"
+#~ msgstr "切り抜く領域をマウスで選択してから、OKをクリックしてください"
 
 #~ msgid "Format _Latest"
 #~ msgstr "最後に使用した書式(_L)"
