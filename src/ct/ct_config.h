@@ -1,7 +1,7 @@
 /*
  * ct_config.h
  *
- * Copyright 2009-2026
+ * Copyright 2009-2027
  * Giuseppe Penone <giuspen@gmail.com>
  * Evgenii Gurianov <https://github.com/txe>
  *
@@ -274,7 +274,7 @@ public:
     bool                                        autosaveOnQuit{false};
     bool                                        customBackupDirOn{false};
     std::string                                 customBackupDir{""};
-    int                                         limitUndoableSteps{10};
+    int                                         limitUndoableSteps{100};
 
     // [proxy]
     std::string                                 proxyUrlColonPort;

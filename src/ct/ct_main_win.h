@@ -1,7 +1,7 @@
 /*
  * ct_main_win.h
  *
- * Copyright 2009-2026
+ * Copyright 2009-2027
  * Giuseppe Penone <giuspen@gmail.com>
  * Evgenii Gurianov <https://github.com/txe>
  *
@@ -142,6 +142,7 @@ public:
     void re_load_current_buffer(const bool new_machine_state = false);
     void switch_buffer_text_source(Glib::RefPtr<Gtk::TextBuffer> text_buffer, CtTreeIter tree_iter, const std::string& new_syntax, const std::string& old_syntax);
     void update_window_save_not_needed();
+    void try_clear_save_needed_if_clean(CtTreeIter treeIter);
     bool get_file_save_needed();
 
     void update_selected_node_statusbar_info();

@@ -71,6 +71,7 @@ package_add_test(run_tests_no_x
   tests_filesystem.cpp
   tests_imports.cpp
   tests_misc_utils.cpp
+  tests_state_machine.cpp
   tests_tmp_n_p7zip.cpp
   tests_types.cpp
   tests_lists.cpp
@@ -87,6 +88,7 @@ package_add_test(run_tests_with_x_2
   tests_export_txt_folders.cpp
   tests_multi_node.cpp
   tests_read_write.cpp
+  tests_undo_redo.cpp
   ../src/ct/icons.gresource.cc
 )
 

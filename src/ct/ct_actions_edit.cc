@@ -1,7 +1,7 @@
 /*
  * ct_actions_find.cc
  *
- * Copyright 2009-2026
+ * Copyright 2009-2027
  * Giuseppe Penone <giuspen@gmail.com>
  * Evgenii Gurianov <https://github.com/txe>
  *
@@ -55,6 +55,7 @@ void CtActions::requested_step_back()
         auto step_back = _pCtMainWin->get_state_machine().requested_state_previous(currTreeIter.get_node_id_data_holder());
         if (step_back) {
             _pCtMainWin->load_buffer_from_state(step_back, currTreeIter);
+            _pCtMainWin->try_clear_save_needed_if_clean(currTreeIter);
         }
     }
     else {
@@ -63,7 +64,12 @@ void CtActions::requested_step_back()
         auto pGtkSourceBuffer = GTK_SOURCE_BUFFER(pTextBuffer->gobj());
         if (gtk_source_buffer_can_undo(pGtkSourceBuffer)) {
             gtk_source_buffer_undo(pGtkSourceBuffer);
-            _pCtMainWin->update_window_save_needed(CtSaveNeededUpdType::nbuf);
+            if (pTextBuffer->get_modified()) {
+                _pCtMainWin->update_window_save_needed(CtSaveNeededUpdType::nbuf);
+            }
+            else {
+                _pCtMainWin->try_clear_save_needed_if_clean(currTreeIter);
+            }
         }
         #else
         // GtkSourceView 5 removed direct undo/redo - rely on GtkSourceBuffer's internal handling
@@ -83,6 +89,7 @@ void CtActions::requested_step_ahead()
         auto step_ahead = _pCtMainWin->get_state_machine().requested_state_subsequent(currTreeIter.get_node_id_data_holder());
         if (step_ahead) {
             _pCtMainWin->load_buffer_from_state(step_ahead, currTreeIter);
+            _pCtMainWin->try_clear_save_needed_if_clean(currTreeIter);
         }
     }
     else {
@@ -91,7 +98,12 @@ void CtActions::requested_step_ahead()
         auto pGtkSourceBuffer = GTK_SOURCE_BUFFER(pTextBuffer->gobj());
         if (gtk_source_buffer_can_redo(pGtkSourceBuffer)) {
             gtk_source_buffer_redo(pGtkSourceBuffer);
-            _pCtMainWin->update_window_save_needed(CtSaveNeededUpdType::nbuf);
+            if (pTextBuffer->get_modified()) {
+                _pCtMainWin->update_window_save_needed(CtSaveNeededUpdType::nbuf);
+            }
+            else {
+                _pCtMainWin->try_clear_save_needed_if_clean(currTreeIter);
+            }
         }
         #else
         // GtkSourceView 5 removed direct undo/redo - rely on GtkSourceBuffer's internal handling

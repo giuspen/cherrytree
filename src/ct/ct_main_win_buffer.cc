@@ -1,7 +1,7 @@
 /*
  * ct_main_win_buffer.cc
  *
- * Copyright 2009-2026
+ * Copyright 2009-2027
  * Giuseppe Penone <giuspen@gmail.com>
  * Evgenii Gurianov <https://github.com/txe>
  *
@@ -505,59 +505,220 @@ void CtMainWin::re_load_current_buffer(const bool new_machine_state)
     load_buffer_from_state(currState, currTreeIter);
 }
 
-// Load Text Buffer from State Machine
+// Load Text Buffer from State Machine (in-place patching to preserve unchanged text/widgets and avoid jumps)
 void CtMainWin::load_buffer_from_state(std::shared_ptr<CtNodeState> state, CtTreeIter tree_iter, bool update_view)
 {
-    bool user_active_restore = user_active();
+    if (not state or not state->elements or not tree_iter) {
+        return;
+    }
+
+    const bool user_active_restore = user_active();
     user_active() = false;
+    auto on_scope_exit = scope_guard([&](void*) {
+        user_active() = user_active_restore;
+    });
 
     Glib::RefPtr<Gtk::TextBuffer> pTextBuffer = tree_iter.get_node_text_buffer();
     #if GTK_SOURCE_MAJOR_VERSION < 5
     auto pGtkSourceBuffer = GTK_SOURCE_BUFFER(pTextBuffer->gobj());
     #endif
 
-    CT_SOURCE_BUFFER_BEGIN_NOT_UNDOABLE(pGtkSourceBuffer);
-
-    // erase is slow on empty buffer
-    if (pTextBuffer->begin() != pTextBuffer->end()) {
-        pTextBuffer->erase(pTextBuffer->begin(), pTextBuffer->end());
-    }
-    tree_iter.remove_all_embedded_widgets();
-    std::list<CtAnchoredWidget*> widgets;
-    for (xmlpp::Node* text_node : state->buffer_xml.get_root_node()->get_children()) {
-        CtStorageXmlHelper{this}.get_text_buffer_one_slot_from_xml(pTextBuffer, text_node, widgets, nullptr, -1, "");
+    // Resolve data holder row for anchored-widget storage (shared nodes store widgets on master)
+    CtTreeIter dataHolderIter = tree_iter;
+    const gint64 masterId = tree_iter.get_node_shared_master_id();
+    if (masterId > 0) {
+        CtTreeIter masterIter = get_tree_store().get_node_from_node_id(masterId);
+        if (masterIter) {
+            dataHolderIter = masterIter;
+        }
     }
 
-    // xml storage doesn't have widgets, so load them separately
-    for (auto widgetState : state->widgetStates) {
-        widgets.push_back(widgetState->to_widget(this));
-    }
-    for (auto widget : widgets) {
-        widget->insertInTextBuffer(pTextBuffer);
-    }
-    get_tree_store().addAnchoredWidgets(tree_iter, widgets, update_view ? &get_text_view().mm() : nullptr);
+    const auto currWidgets = tree_iter.get_anchored_widgets();
+    const bool isEmptyBuffer = (pTextBuffer->get_char_count() == 0 and currWidgets.empty());
 
-    CT_SOURCE_BUFFER_END_NOT_UNDOABLE(pGtkSourceBuffer);
+    CtUndoBufferDiff diff;
+    std::shared_ptr<CtNodeState> currState;
+    if (isEmptyBuffer) {
+        diff.oldStart = 0;
+        diff.oldEnd = 0;
+        diff.newStart = 0;
+        diff.newEnd = state->total_char_count;
+        diff.oldTotalLen = 0;
+        diff.newTotalLen = state->total_char_count;
+    }
+    else {
+        currState = _ctStateMachine.capture_node_state(tree_iter, state.get());
+        diff = ct_compute_undo_diff(*currState->elements, *state->elements);
+    }
+
+    bool widgetsChanged = false;
+    if (not diff.is_empty()) {
+        CT_SOURCE_BUFFER_BEGIN_NOT_UNDOABLE(pGtkSourceBuffer);
+
+        const int offsetDelta = (diff.newEnd - diff.newStart) - (diff.oldEnd - diff.oldStart);
+
+        // Separate widgets into removed (strictly inside erased range) and surviving (prefix/suffix)
+        std::list<CtAnchoredWidget*> removedWidgets;
+        std::list<CtAnchoredWidget*> keptWidgets;
+        if (not isEmptyBuffer) {
+            for (CtAnchoredWidget* pWidget : currWidgets) {
+                const int wOff = pWidget->getOffset();
+                if (wOff >= diff.oldStart and wOff < diff.oldEnd) {
+                    removedWidgets.push_back(pWidget);
+                }
+                else {
+                    keptWidgets.push_back(pWidget);
+                }
+            }
+        }
+
+        // Delete only removed widgets BEFORE erasing their buffer range (matches existing teardown order)
+        // so embedded views/buffers are disconnected cleanly while their anchors are still valid.
+        if (not removedWidgets.empty()) {
+            widgetsChanged = true;
+            if (update_view and not _multiNodeMode) {
+                get_text_view().mm().grab_focus();
+            }
+            for (CtAnchoredWidget* pWidget : removedWidgets) {
+                delete pWidget;
+            }
+            dataHolderIter->set_value(get_tree_store().get_columns().colAnchoredWidgets, keptWidgets);
+        }
+
+        // Erase only the changed middle range so untouched prefix/suffix text & anchors remain intact
+        if (diff.oldEnd > diff.oldStart) {
+            pTextBuffer->erase(pTextBuffer->get_iter_at_offset(diff.oldStart),
+                               pTextBuffer->get_iter_at_offset(diff.oldEnd));
+        }
+
+        // Insert only the target elements overlapping [diff.newStart, diff.newEnd)
+        std::list<CtAnchoredWidget*> newWidgets;
+        int currInsertOff = diff.newStart;
+        int elemOff = 0;
+        for (const auto& elem : *state->elements) {
+            const int elemLen = elem.char_length();
+            const int elemEnd = elemOff + elemLen;
+            const int ovStart = std::max(elemOff, diff.newStart);
+            const int ovEnd = std::min(elemEnd, diff.newEnd);
+            if (ovStart < ovEnd) {
+                if (elem.is_widget()) {
+                    CtAnchoredWidget* pNewWidget = elem.widgetState->to_widget(this);
+                    if (pNewWidget) {
+                        pNewWidget->updateOffset(currInsertOff);
+                        pNewWidget->insertInTextBuffer(pTextBuffer);
+                        newWidgets.push_back(pNewWidget);
+                    }
+                    currInsertOff += 1;
+                }
+                else if (elem.textSpan) {
+                    const int sliceStart = ovStart - elemOff;
+                    const int sliceLen = ovEnd - ovStart;
+                    const Glib::ustring slice = (sliceStart == 0 and sliceLen == elem.textSpan->charLength)
+                        ? elem.textSpan->text
+                        : elem.textSpan->text.substr(sliceStart, sliceLen);
+                    if (isEmptyBuffer) {
+                        if (elem.textSpan->attributes.empty()) {
+                            pTextBuffer->insert(pTextBuffer->get_iter_at_offset(currInsertOff), slice);
+                        }
+                        else {
+                            std::vector<Glib::ustring> tagNames;
+                            tagNames.reserve(elem.textSpan->attributes.size());
+                            for (const auto& attr : elem.textSpan->attributes) {
+                                tagNames.push_back(get_text_tag_name_exist_or_create(attr.first, attr.second));
+                            }
+                            pTextBuffer->insert_with_tags_by_name(pTextBuffer->get_iter_at_offset(currInsertOff), slice, tagNames);
+                        }
+                    }
+                    else {
+                        pTextBuffer->insert(pTextBuffer->get_iter_at_offset(currInsertOff), slice);
+                        Gtk::TextIter itStart = pTextBuffer->get_iter_at_offset(currInsertOff);
+                        Gtk::TextIter itEnd = pTextBuffer->get_iter_at_offset(currInsertOff + sliceLen);
+                        pTextBuffer->remove_all_tags(itStart, itEnd);
+                        for (const auto& attr : elem.textSpan->attributes) {
+                            pTextBuffer->apply_tag_by_name(
+                                get_text_tag_name_exist_or_create(attr.first, attr.second),
+                                itStart,
+                                itEnd);
+                        }
+                    }
+                    currInsertOff += sliceLen;
+                }
+            }
+            elemOff = elemEnd;
+            if (elemOff >= diff.newEnd) {
+                break;
+            }
+        }
+
+        // Update cached offsets on surviving suffix widgets
+        if (offsetDelta != 0) {
+            for (CtAnchoredWidget* pWidget : keptWidgets) {
+                if (pWidget->getOffset() >= diff.oldEnd) {
+                    pWidget->updateOffset(pWidget->getOffset() + offsetDelta);
+                }
+            }
+        }
+
+        if (not newWidgets.empty()) {
+            widgetsChanged = true;
+            get_tree_store().addAnchoredWidgets(
+                tree_iter,
+                newWidgets,
+                (update_view and not _multiNodeMode) ? &get_text_view().mm() : nullptr);
+        }
+
+        CT_SOURCE_BUFFER_END_NOT_UNDOABLE(pGtkSourceBuffer);
+    }
+
     pTextBuffer->set_modified(false);
 
     if (update_view) {
-        if (_multiNodeMode) refresh_multi_node_editor();
-        else _uCtTreestore->text_view_apply_textbuffer(tree_iter, &get_text_view());
+        if (_multiNodeMode) {
+            if (widgetsChanged) {
+                refresh_multi_node_editor();
+            }
+        }
+        else if (get_text_view().get_buffer() != pTextBuffer) {
+            _uCtTreestore->text_view_apply_textbuffer(tree_iter, &get_text_view());
+        }
         get_text_view().mm().grab_focus();
         get_text_view().set_spell_check(curr_tree_iter().get_node_is_text());
 
-        pTextBuffer->place_cursor(pTextBuffer->get_iter_at_offset(state->cursor_pos));
+        // In GTK, switching/loading a buffer can leave pending text-layout validations.
+        // Only drain pending events when attaching/populating a brand-new buffer or changing widgets.
+        if (isEmptyBuffer or widgetsChanged) {
+        #if GTKMM_MAJOR_VERSION < 4 && !defined(GTKMM_DISABLE_DEPRECATED)
+            while (gtk_events_pending()) gtk_main_iteration();
+        #else
+            while (g_main_context_pending(nullptr)) g_main_context_iteration(nullptr, false);
+        #endif
+        }
+        const int endOffset = pTextBuffer->get_char_count();
+        const int safeCursorPos = std::clamp(state->cursor_pos, 0, endOffset);
+        Gtk::TextIter curIter = pTextBuffer->get_iter_at_offset(safeCursorPos);
+        pTextBuffer->place_cursor(curIter);
         (void)_try_move_focus_to_anchored_widget_if_on_it();
 
-    #if GTKMM_MAJOR_VERSION < 4 && !defined(GTKMM_DISABLE_DEPRECATED)
-        while (gtk_events_pending()) gtk_main_iteration();
-    #else
-        while (g_main_context_pending(nullptr)) g_main_context_iteration(nullptr, false);
-    #endif
-        _scrolledwindowText.get_vadjustment()->set_value(state->v_adj_val);
+        auto pVAdj = _scrolledwindowText.get_vadjustment();
+        if (pVAdj) {
+            const int targetVAdj = state->v_adj_val;
+            auto apply_clamped_scroll = [pVAdj, targetVAdj]() {
+                const double lower = pVAdj->get_lower();
+                const double upper = pVAdj->get_upper();
+                const double pageSize = pVAdj->get_page_size();
+                const double maxValue = upper > (lower + pageSize) ? (upper - pageSize) : lower;
+                const double safeValue = std::clamp(static_cast<double>(targetVAdj), lower, maxValue);
+                if (std::abs(pVAdj->get_value() - safeValue) > 0.5) {
+                    pVAdj->set_value(safeValue);
+                }
+            };
+            apply_clamped_scroll();
+            if (widgetsChanged) {
+                // Re-apply once after GTK completes asynchronous size allocation for new/removed widgets
+                Glib::signal_idle().connect_once(sigc::track_obj(apply_clamped_scroll, _scrolledwindowText), Glib::PRIORITY_LOW);
+            }
+        }
     }
-
-    user_active() = user_active_restore;
 
     update_window_save_needed(update_view ? CtSaveNeededUpdType::nbuf : CtSaveNeededUpdType::None, false, &tree_iter);
 }

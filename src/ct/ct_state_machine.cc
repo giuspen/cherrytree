@@ -1,7 +1,7 @@
 /*
  * ct_state_machine.cc
  *
- * Copyright 2009-2025
+ * Copyright 2009-2027
  * Giuseppe Penone <giuspen@gmail.com>
  * Evgenii Gurianov <https://github.com/txe>
  *
@@ -23,25 +23,326 @@
 
 #include "ct_state_machine.h"
 #include "ct_main_win.h"
-#include "ct_storage_xml.h"
+#include "ct_misc_utils.h"
+#include <algorithm>
+#include <cstring>
+
+namespace {
+
+bool pixbufs_equal(const Glib::RefPtr<Gdk::Pixbuf>& lhs, const Glib::RefPtr<Gdk::Pixbuf>& rhs)
+{
+    if (lhs.get() == rhs.get()) return true;
+    if (not lhs or not rhs) return false;
+    const gsize len = lhs->get_byte_length();
+    return len == rhs->get_byte_length() and
+           0 == std::memcmp(lhs->get_pixels(), rhs->get_pixels(), len * sizeof(guint8));
+}
+
+int utf8_common_prefix_chars(const Glib::ustring& a, const Glib::ustring& b, int maxChars)
+{
+    const char* pa = a.data();
+    const char* pb = b.data();
+    const char* aEnd = pa + a.bytes();
+    const char* bEnd = pb + b.bytes();
+    int matched = 0;
+    while (matched < maxChars and pa < aEnd and pb < bEnd) {
+        if (g_utf8_get_char(pa) != g_utf8_get_char(pb)) break;
+        pa = g_utf8_next_char(pa);
+        pb = g_utf8_next_char(pb);
+        ++matched;
+    }
+    return matched;
+}
+
+int utf8_common_suffix_chars(const Glib::ustring& a, const Glib::ustring& b, int maxChars)
+{
+    const char* aStart = a.data();
+    const char* bStart = b.data();
+    const char* pa = aStart + a.bytes();
+    const char* pb = bStart + b.bytes();
+    int matched = 0;
+    while (matched < maxChars and pa > aStart and pb > bStart) {
+        pa = g_utf8_prev_char(pa);
+        pb = g_utf8_prev_char(pb);
+        if (g_utf8_get_char(pa) != g_utf8_get_char(pb)) break;
+        ++matched;
+    }
+    return matched;
+}
+
+std::vector<std::pair<std::string, std::string>> attrs_map_to_sorted_vec(const CtCurrAttributesMap& attrMap)
+{
+    std::vector<std::pair<std::string, std::string>> out;
+    out.reserve(attrMap.size());
+    for (const auto& kv : attrMap) {
+        if (not kv.second.empty()) {
+            out.emplace_back(std::string{kv.first}, kv.second);
+        }
+    }
+    std::sort(out.begin(), out.end());
+    return out;
+}
+
+bool elements_equal(const std::vector<CtUndoBufferElement>& lhs, const std::vector<CtUndoBufferElement>& rhs)
+{
+    if (lhs.size() != rhs.size()) return false;
+    for (size_t i = 0; i < lhs.size(); ++i) {
+        const auto& a = lhs[i];
+        const auto& b = rhs[i];
+        if (a.is_widget() != b.is_widget()) return false;
+        if (a.is_widget()) {
+            if (not a.widgetState->equal(b.widgetState)) return false;
+        }
+        else {
+            if (a.textSpan.get() != b.textSpan.get()) {
+                if (not a.textSpan or not b.textSpan or *a.textSpan != *b.textSpan) return false;
+            }
+        }
+    }
+    return true;
+}
+
+void share_widget_payload(CtAnchoredWidgetState& target, const CtAnchoredWidgetState& source)
+{
+    if (auto* t = dynamic_cast<CtAnchoredWidgetState_ImagePng*>(&target)) {
+        if (auto* s = dynamic_cast<const CtAnchoredWidgetState_ImagePng*>(&source)) {
+            t->pixbuf = s->pixbuf;
+        }
+    }
+    else if (auto* t = dynamic_cast<CtAnchoredWidgetState_EmbFile*>(&target)) {
+        if (auto* s = dynamic_cast<const CtAnchoredWidgetState_EmbFile*>(&source)) {
+            t->rawBlob = s->rawBlob;
+        }
+    }
+    else if (auto* t = dynamic_cast<CtAnchoredWidgetState_Codebox*>(&target)) {
+        if (auto* s = dynamic_cast<const CtAnchoredWidgetState_Codebox*>(&source)) {
+            t->content = s->content;
+        }
+    }
+    else if (auto* t = dynamic_cast<CtAnchoredWidgetState_TableCommon*>(&target)) {
+        if (auto* s = dynamic_cast<const CtAnchoredWidgetState_TableCommon*>(&source)) {
+            t->rows = s->rows;
+        }
+    }
+}
+
+std::shared_ptr<CtAnchoredWidgetState> capture_and_reuse_widget_state(
+    CtAnchoredWidget* widget,
+    const std::list<std::shared_ptr<CtAnchoredWidgetState>>* pPrevStates)
+{
+    // Avoid copying ImagePng pixbuf when an identical state already exists in prevState.
+    if (pPrevStates) {
+        if (auto* pImage = dynamic_cast<CtImagePng*>(widget)) {
+            const int offset = pImage->getOffset();
+            const std::string& just = pImage->getJustification();
+            const Glib::ustring& link = pImage->get_link();
+            const auto livePixbuf = pImage->get_pixbuf();
+            for (const auto& prev : *pPrevStates) {
+                auto* prevImg = dynamic_cast<CtAnchoredWidgetState_ImagePng*>(prev.get());
+                if (prevImg and prevImg->link == link and prevImg->justification == just and
+                    pixbufs_equal(livePixbuf, prevImg->pixbuf))
+                {
+                    if (prevImg->charOffset == offset) {
+                        return prev;
+                    }
+                    return std::make_shared<CtAnchoredWidgetState_ImagePng>(offset, just, link, prevImg->pixbuf);
+                }
+            }
+        }
+    }
+
+    auto newState = widget->get_state();
+    if (pPrevStates and newState) {
+        for (const auto& prev : *pPrevStates) {
+            if (newState->equal(prev)) {
+                return prev;
+            }
+            if (newState->same_payload(*prev)) {
+                share_widget_payload(*newState, *prev);
+                break;
+            }
+        }
+    }
+    return newState;
+}
+
+void share_unchanged_text_spans(std::vector<CtUndoBufferElement>& newElements,
+                                const std::vector<CtUndoBufferElement>& prevElements)
+{
+    const size_t minSize = std::min(newElements.size(), prevElements.size());
+    size_t prefix = 0;
+    while (prefix < minSize) {
+        if (newElements[prefix].is_widget() or prevElements[prefix].is_widget()) {
+            if (newElements[prefix].is_widget() and prevElements[prefix].is_widget() and
+                newElements[prefix].widgetState->same_payload(*prevElements[prefix].widgetState))
+            {
+                ++prefix;
+                continue;
+            }
+            break;
+        }
+        if (*newElements[prefix].textSpan == *prevElements[prefix].textSpan) {
+            newElements[prefix].textSpan = prevElements[prefix].textSpan;
+            ++prefix;
+        }
+        else {
+            break;
+        }
+    }
+    size_t suffix = 0;
+    while (prefix + suffix < minSize) {
+        const size_t ni = newElements.size() - 1 - suffix;
+        const size_t pi = prevElements.size() - 1 - suffix;
+        if (newElements[ni].is_widget() or prevElements[pi].is_widget()) {
+            if (newElements[ni].is_widget() and prevElements[pi].is_widget() and
+                newElements[ni].widgetState->same_payload(*prevElements[pi].widgetState))
+            {
+                ++suffix;
+                continue;
+            }
+            break;
+        }
+        if (*newElements[ni].textSpan == *prevElements[pi].textSpan) {
+            newElements[ni].textSpan = prevElements[pi].textSpan;
+            ++suffix;
+        }
+        else {
+            break;
+        }
+    }
+}
+
+} // namespace
+
+CtUndoBufferDiff ct_compute_undo_diff(const std::vector<CtUndoBufferElement>& oldElements,
+                                      const std::vector<CtUndoBufferElement>& newElements)
+{
+    CtUndoBufferDiff diff;
+    for (const auto& e : oldElements) diff.oldTotalLen += e.char_length();
+    for (const auto& e : newElements) diff.newTotalLen += e.char_length();
+
+    // Forward prefix walk
+    int prefixLen = 0;
+    size_t oi = 0, ni = 0;
+    int oOff = 0, nOff = 0;
+    while (oi < oldElements.size() and ni < newElements.size()) {
+        const auto& oe = oldElements[oi];
+        const auto& ne = newElements[ni];
+        if (oe.is_widget() != ne.is_widget()) break;
+        if (oe.is_widget()) {
+            if (not oe.widgetState->same_payload(*ne.widgetState)) break;
+            ++prefixLen;
+            ++oi;
+            ++ni;
+            oOff = 0;
+            nOff = 0;
+            continue;
+        }
+        if (not oe.textSpan or not ne.textSpan) break;
+        if (not oe.textSpan->same_attributes(*ne.textSpan)) break;
+        const int oRem = oe.textSpan->charLength - oOff;
+        const int nRem = ne.textSpan->charLength - nOff;
+        const int maxCmp = std::min(oRem, nRem);
+        const Glib::ustring oSub = (oOff == 0 and oRem == oe.textSpan->charLength) ? oe.textSpan->text : oe.textSpan->text.substr(oOff);
+        const Glib::ustring nSub = (nOff == 0 and nRem == ne.textSpan->charLength) ? ne.textSpan->text : ne.textSpan->text.substr(nOff);
+        const int matched = utf8_common_prefix_chars(oSub, nSub, maxCmp);
+        prefixLen += matched;
+        if (matched < maxCmp) break;
+        oOff += matched;
+        nOff += matched;
+        if (oOff >= oe.textSpan->charLength) { ++oi; oOff = 0; }
+        if (nOff >= ne.textSpan->charLength) { ++ni; nOff = 0; }
+    }
+
+    // Backward suffix walk (never crossing prefixLen)
+    const int maxSuffix = std::min(diff.oldTotalLen, diff.newTotalLen) - prefixLen;
+    int suffixLen = 0;
+    size_t oEndIdx = oldElements.size();
+    size_t nEndIdx = newElements.size();
+    int oBackOff = 0; // chars already consumed from end of element [oEndIdx - 1]
+    int nBackOff = 0;
+    while (suffixLen < maxSuffix and oEndIdx > 0 and nEndIdx > 0) {
+        const auto& oe = oldElements[oEndIdx - 1];
+        const auto& ne = newElements[nEndIdx - 1];
+        if (oe.is_widget() != ne.is_widget()) break;
+        if (oe.is_widget()) {
+            if (not oe.widgetState->same_payload(*ne.widgetState)) break;
+            ++suffixLen;
+            --oEndIdx;
+            --nEndIdx;
+            oBackOff = 0;
+            nBackOff = 0;
+            continue;
+        }
+        if (not oe.textSpan or not ne.textSpan) break;
+        if (not oe.textSpan->same_attributes(*ne.textSpan)) break;
+        const int oRem = oe.textSpan->charLength - oBackOff;
+        const int nRem = ne.textSpan->charLength - nBackOff;
+        const int maxCmp = std::min({oRem, nRem, maxSuffix - suffixLen});
+        const Glib::ustring oSub = (oBackOff == 0) ? oe.textSpan->text : oe.textSpan->text.substr(0, oRem);
+        const Glib::ustring nSub = (nBackOff == 0) ? ne.textSpan->text : ne.textSpan->text.substr(0, nRem);
+        const int matched = utf8_common_suffix_chars(oSub, nSub, maxCmp);
+        suffixLen += matched;
+        if (matched < maxCmp) break;
+        oBackOff += matched;
+        nBackOff += matched;
+        if (oBackOff >= oe.textSpan->charLength) { --oEndIdx; oBackOff = 0; }
+        if (nBackOff >= ne.textSpan->charLength) { --nEndIdx; nBackOff = 0; }
+    }
+
+    diff.oldStart = prefixLen;
+    diff.oldEnd = diff.oldTotalLen - suffixLen;
+    diff.newStart = prefixLen;
+    diff.newEnd = diff.newTotalLen - suffixLen;
+    return diff;
+}
+
+bool CtNodeState::has_same_content(const CtNodeState& other) const
+{
+    if (total_char_count != other.total_char_count) return false;
+    if (widgetStates.size() != other.widgetStates.size()) return false;
+    const bool widgetsEqual = std::equal(
+        widgetStates.begin(), widgetStates.end(),
+        other.widgetStates.begin(), other.widgetStates.end(),
+        [](const std::shared_ptr<CtAnchoredWidgetState>& lhs, const std::shared_ptr<CtAnchoredWidgetState>& rhs) {
+            return lhs.get() == rhs.get() or (lhs and rhs and lhs->equal(rhs));
+        });
+    if (not widgetsEqual) return false;
+    if (elements.get() == other.elements.get()) return true;
+    if (not elements or not other.elements) return false;
+    return elements_equal(*elements, *other.elements);
+}
 
 // ImagePng
 CtAnchoredWidgetState_ImagePng::CtAnchoredWidgetState_ImagePng(CtImagePng* image)
  : CtAnchoredWidgetState{image->getOffset(), image->getJustification()}
  , link{image->get_link()}
- , pixbuf{image->get_pixbuf()->copy()}
+ , pixbuf{image->get_pixbuf()}
 {
+}
+
+CtAnchoredWidgetState_ImagePng::CtAnchoredWidgetState_ImagePng(int charOffset,
+                                                               const std::string& justification,
+                                                               const Glib::ustring& link,
+                                                               Glib::RefPtr<Gdk::Pixbuf> sharedPixbuf)
+ : CtAnchoredWidgetState{charOffset, justification}
+ , link{link}
+ , pixbuf{std::move(sharedPixbuf)}
+{
+}
+
+bool CtAnchoredWidgetState_ImagePng::same_payload(const CtAnchoredWidgetState& other) const
+{
+    const auto* other_state = dynamic_cast<const CtAnchoredWidgetState_ImagePng*>(&other);
+    return other_state and
+           justification == other_state->justification and
+           link == other_state->link and
+           pixbufs_equal(pixbuf, other_state->pixbuf);
 }
 
 bool CtAnchoredWidgetState_ImagePng::equal(std::shared_ptr<CtAnchoredWidgetState> state)
 {
-    CtAnchoredWidgetState_ImagePng* other_state = dynamic_cast<CtAnchoredWidgetState_ImagePng*>(state.get());
-    return other_state and
-           charOffset == other_state->charOffset and
-           justification == other_state->justification and
-           link == other_state->link and
-           pixbuf->get_byte_length() == other_state->pixbuf->get_byte_length() and
-           0 == memcmp(pixbuf->get_pixels(), other_state->pixbuf->get_pixels(), pixbuf->get_byte_length() * sizeof(guint8));
+    return state and charOffset == state->charOffset and same_payload(*state);
 }
 
 CtAnchoredWidget* CtAnchoredWidgetState_ImagePng::to_widget(CtMainWin* pCtMainWin)
@@ -57,14 +358,18 @@ CtAnchoredWidgetState_Anchor::CtAnchoredWidgetState_Anchor(CtImageAnchor* anchor
 {
 }
 
-bool CtAnchoredWidgetState_Anchor::equal(std::shared_ptr<CtAnchoredWidgetState> state)
+bool CtAnchoredWidgetState_Anchor::same_payload(const CtAnchoredWidgetState& other) const
 {
-    CtAnchoredWidgetState_Anchor* other_state = dynamic_cast<CtAnchoredWidgetState_Anchor*>(state.get());
+    const auto* other_state = dynamic_cast<const CtAnchoredWidgetState_Anchor*>(&other);
     return other_state and
-           charOffset == other_state->charOffset and
            justification == other_state->justification and
            name == other_state->name and
            expCollState == other_state->expCollState;
+}
+
+bool CtAnchoredWidgetState_Anchor::equal(std::shared_ptr<CtAnchoredWidgetState> state)
+{
+    return state and charOffset == state->charOffset and same_payload(*state);
 }
 
 CtAnchoredWidget* CtAnchoredWidgetState_Anchor::to_widget(CtMainWin* pCtMainWin)
@@ -80,14 +385,18 @@ CtAnchoredWidgetState_Latex::CtAnchoredWidgetState_Latex(CtImageLatex* latex)
 {
 }
 
-bool CtAnchoredWidgetState_Latex::equal(std::shared_ptr<CtAnchoredWidgetState> state)
+bool CtAnchoredWidgetState_Latex::same_payload(const CtAnchoredWidgetState& other) const
 {
-    CtAnchoredWidgetState_Latex* other_state = dynamic_cast<CtAnchoredWidgetState_Latex*>(state.get());
+    const auto* other_state = dynamic_cast<const CtAnchoredWidgetState_Latex*>(&other);
     return other_state and
-           charOffset == other_state->charOffset and
            justification == other_state->justification and
            text == other_state->text and
            uniqueId == other_state->uniqueId;
+}
+
+bool CtAnchoredWidgetState_Latex::equal(std::shared_ptr<CtAnchoredWidgetState> state)
+{
+    return state and charOffset == state->charOffset and same_payload(*state);
 }
 
 CtAnchoredWidget* CtAnchoredWidgetState_Latex::to_widget(CtMainWin* pCtMainWin)
@@ -99,35 +408,41 @@ CtAnchoredWidget* CtAnchoredWidgetState_Latex::to_widget(CtMainWin* pCtMainWin)
 CtAnchoredWidgetState_EmbFile::CtAnchoredWidgetState_EmbFile(CtImageEmbFile* embFile)
  : CtAnchoredWidgetState{embFile->getOffset(), embFile->getJustification()}
  , fileName{embFile->get_file_name()}
- , rawBlob{embFile->get_raw_blob()}
+ , rawBlob{std::make_shared<std::string>(embFile->get_raw_blob())}
  , timeSeconds{embFile->get_time()}
  , uniqueId{embFile->get_unique_id()}
  , pathLastMultiFile{embFile->get_pathLastMultiFile()}
 {
 }
 
-bool CtAnchoredWidgetState_EmbFile::equal(std::shared_ptr<CtAnchoredWidgetState> state)
+bool CtAnchoredWidgetState_EmbFile::same_payload(const CtAnchoredWidgetState& other) const
 {
-    CtAnchoredWidgetState_EmbFile* other_state = dynamic_cast<CtAnchoredWidgetState_EmbFile*>(state.get());
-    return other_state and
-           charOffset == other_state->charOffset and
-           justification == other_state->justification and
+    const auto* other_state = dynamic_cast<const CtAnchoredWidgetState_EmbFile*>(&other);
+    if (not other_state) return false;
+    const bool blobEq = (rawBlob.get() == other_state->rawBlob.get()) or
+                        (rawBlob and other_state->rawBlob and *rawBlob == *other_state->rawBlob);
+    return justification == other_state->justification and
            fileName == other_state->fileName and
-           rawBlob == other_state->rawBlob and
+           blobEq and
            timeSeconds == other_state->timeSeconds and
            uniqueId == other_state->uniqueId and
            pathLastMultiFile == other_state->pathLastMultiFile;
 }
 
+bool CtAnchoredWidgetState_EmbFile::equal(std::shared_ptr<CtAnchoredWidgetState> state)
+{
+    return state and charOffset == state->charOffset and same_payload(*state);
+}
+
 CtAnchoredWidget* CtAnchoredWidgetState_EmbFile::to_widget(CtMainWin* pCtMainWin)
 {
-    return new CtImageEmbFile{pCtMainWin, fileName, rawBlob, timeSeconds, charOffset, justification, uniqueId, pathLastMultiFile};
+    return new CtImageEmbFile{pCtMainWin, fileName, rawBlob ? *rawBlob : std::string{}, timeSeconds, charOffset, justification, uniqueId, pathLastMultiFile};
 }
 
 // Codebox
 CtAnchoredWidgetState_Codebox::CtAnchoredWidgetState_Codebox(CtCodebox* codebox)
  : CtAnchoredWidgetState{codebox->getOffset(), codebox->getJustification()}
- , content{codebox->get_text_content()}
+ , content{std::make_shared<Glib::ustring>(codebox->get_text_content())}
  , syntax{codebox->get_syntax_highlighting()}
  , width{codebox->get_frame_width()}
  , height{codebox->get_frame_height()}
@@ -137,25 +452,31 @@ CtAnchoredWidgetState_Codebox::CtAnchoredWidgetState_Codebox(CtCodebox* codebox)
 {
 }
 
-bool CtAnchoredWidgetState_Codebox::equal(std::shared_ptr<CtAnchoredWidgetState> state)
+bool CtAnchoredWidgetState_Codebox::same_payload(const CtAnchoredWidgetState& other) const
 {
-    CtAnchoredWidgetState_Codebox* other_state = dynamic_cast<CtAnchoredWidgetState_Codebox*>(state.get());
-    return other_state and
-           charOffset == other_state->charOffset and
-           justification == other_state->justification and
+    const auto* other_state = dynamic_cast<const CtAnchoredWidgetState_Codebox*>(&other);
+    if (not other_state) return false;
+    const bool contentEq = (content.get() == other_state->content.get()) or
+                           (content and other_state->content and *content == *other_state->content);
+    return justification == other_state->justification and
            syntax == other_state->syntax and
            width == other_state->width and
            height == other_state->height and
            widthInPixels == other_state->widthInPixels and
            brackets == other_state->brackets and
            showNum == other_state->showNum and
-           content == other_state->content;
+           contentEq;
+}
+
+bool CtAnchoredWidgetState_Codebox::equal(std::shared_ptr<CtAnchoredWidgetState> state)
+{
+    return state and charOffset == state->charOffset and same_payload(*state);
 }
 
 CtAnchoredWidget* CtAnchoredWidgetState_Codebox::to_widget(CtMainWin* pCtMainWin)
 {
     return new CtCodebox{pCtMainWin,
-                         content,
+                         content ? *content : Glib::ustring{},
                          syntax,
                          width,
                          height,
@@ -174,31 +495,53 @@ CtAnchoredWidgetState_TableCommon::CtAnchoredWidgetState_TableCommon(const CtTab
  , currRow{table->current_row()}
  , currCol{table->current_column()}
 {
-    table->write_strings_matrix(rows);
+    auto matrix = std::make_shared<std::vector<std::vector<Glib::ustring>>>();
+    table->write_strings_matrix(*matrix);
+    rows = std::move(matrix);
 }
 
-bool CtAnchoredWidgetState_TableCommon::equal(std::shared_ptr<CtAnchoredWidgetState> state)
+bool CtAnchoredWidgetState_TableCommon::same_payload(const CtAnchoredWidgetState& other) const
 {
-    CtAnchoredWidgetState_TableCommon* other_state = dynamic_cast<CtAnchoredWidgetState_TableCommon*>(state.get());
-    return other_state and
-           charOffset == other_state->charOffset and
-           justification == other_state->justification and
+    const auto* other_state = dynamic_cast<const CtAnchoredWidgetState_TableCommon*>(&other);
+    if (not other_state) return false;
+    const bool rowsEq = (rows.get() == other_state->rows.get()) or
+                        (rows and other_state->rows and *rows == *other_state->rows);
+    return justification == other_state->justification and
            colWidthDefault == other_state->colWidthDefault and
            colWidths == other_state->colWidths and
            currRow == other_state->currRow and
            currCol == other_state->currCol and
-           rows == other_state->rows;
+           rowsEq;
+}
+
+bool CtAnchoredWidgetState_TableCommon::equal(std::shared_ptr<CtAnchoredWidgetState> state)
+{
+    return state and charOffset == state->charOffset and same_payload(*state);
+}
+
+bool CtAnchoredWidgetState_TableLight::same_payload(const CtAnchoredWidgetState& other) const
+{
+    return dynamic_cast<const CtAnchoredWidgetState_TableLight*>(&other) and
+           CtAnchoredWidgetState_TableCommon::same_payload(other);
+}
+
+bool CtAnchoredWidgetState_TableHeavy::same_payload(const CtAnchoredWidgetState& other) const
+{
+    return dynamic_cast<const CtAnchoredWidgetState_TableHeavy*>(&other) and
+           CtAnchoredWidgetState_TableCommon::same_payload(other);
 }
 
 CtTableLight* CtAnchoredWidgetState_TableCommon::to_widget_light(CtMainWin* pCtMainWin) const
 {
     CtTableMatrix tableMatrix;
-    tableMatrix.reserve(rows.size());
-    for (const auto& row : rows) {
-        tableMatrix.push_back(CtTableRow{});
-        tableMatrix.back().reserve(row.size());
-        for (const auto& cell : row) {
-            tableMatrix.back().push_back(new Glib::ustring{cell});
+    if (rows) {
+        tableMatrix.reserve(rows->size());
+        for (const auto& row : *rows) {
+            tableMatrix.push_back(CtTableRow{});
+            tableMatrix.back().reserve(row.size());
+            for (const auto& cell : row) {
+                tableMatrix.back().push_back(new Glib::ustring{cell});
+            }
         }
     }
     return new CtTableLight{pCtMainWin,
@@ -214,12 +557,14 @@ CtTableLight* CtAnchoredWidgetState_TableCommon::to_widget_light(CtMainWin* pCtM
 CtTableHeavy* CtAnchoredWidgetState_TableCommon::to_widget_heavy(CtMainWin* pCtMainWin) const
 {
     CtTableMatrix tableMatrix;
-    tableMatrix.reserve(rows.size());
-    for (const auto& row : rows) {
-        tableMatrix.push_back(CtTableRow{});
-        tableMatrix.back().reserve(row.size());
-        for (const auto& cell : row) {
-            tableMatrix.back().push_back(new CtTextCell{pCtMainWin, cell, CtConst::TABLE_CELL_TEXT_ID});
+    if (rows) {
+        tableMatrix.reserve(rows->size());
+        for (const auto& row : *rows) {
+            tableMatrix.push_back(CtTableRow{});
+            tableMatrix.back().reserve(row.size());
+            for (const auto& cell : row) {
+                tableMatrix.back().push_back(new CtTextCell{pCtMainWin, cell, CtConst::TABLE_CELL_TEXT_ID});
+            }
         }
     }
     return new CtTableHeavy{pCtMainWin,
@@ -230,6 +575,84 @@ CtTableHeavy* CtAnchoredWidgetState_TableCommon::to_widget_heavy(CtMainWin* pCtM
                             colWidths,
                             currRow,
                             currCol};
+}
+
+/*static*/ std::vector<CtUndoBufferElement> CtStateMachine::extract_buffer_elements(
+    const CtConfig* pCtConfig,
+    const Glib::RefPtr<Gtk::TextBuffer>& pTextBuffer,
+    const std::list<CtAnchoredWidget*>& sortedWidgets,
+    const std::list<std::shared_ptr<CtAnchoredWidgetState>>& widgetStates)
+{
+    std::vector<CtUndoBufferElement> elements;
+    auto collectGap = [&](int gapStart, int gapEnd) {
+        if (gapStart >= gapEnd) return;
+        CtTextIterUtil::SerializeFunc f_collect = [&](Gtk::TextIter& start_iter,
+                                                      Gtk::TextIter& end_iter,
+                                                      CtCurrAttributesMap& curr_attributes,
+                                                      CtListInfo* /*pCurrListInfo*/)
+        {
+            Glib::ustring text = start_iter.get_text(end_iter);
+            if (text.empty()) return;
+            auto attrs = attrs_map_to_sorted_vec(curr_attributes);
+            if (not elements.empty() and not elements.back().is_widget() and
+                elements.back().textSpan->attributes == attrs)
+            {
+                auto merged = std::make_shared<CtUndoTextSpan>(
+                    elements.back().textSpan->text + text, std::move(attrs));
+                elements.back().textSpan = std::move(merged);
+            }
+            else {
+                elements.push_back(CtUndoBufferElement::make_text(
+                    std::make_shared<CtUndoTextSpan>(text, std::move(attrs))));
+            }
+        };
+        CtTextIterUtil::generic_process_slot(pCtConfig, gapStart, gapEnd, pTextBuffer, f_collect);
+    };
+
+    int prevEnd = 0;
+    auto wsIter = widgetStates.begin();
+    for (CtAnchoredWidget* pWidget : sortedWidgets) {
+        const int wOff = pWidget->getOffset();
+        collectGap(prevEnd, wOff);
+        if (wsIter != widgetStates.end()) {
+            elements.push_back(CtUndoBufferElement::make_widget(*wsIter));
+            ++wsIter;
+        }
+        prevEnd = wOff + 1;
+    }
+    const int bufLen = pTextBuffer->get_char_count();
+    collectGap(prevEnd, bufLen);
+    return elements;
+}
+
+std::shared_ptr<CtNodeState> CtStateMachine::capture_node_state(CtTreeIter node,
+                                                                const CtNodeState* pPrevState) const
+{
+    auto state = std::make_shared<CtNodeState>();
+    const auto pTextBuffer = node.get_node_text_buffer();
+    const auto sortedWidgets = node.get_anchored_widgets();
+    const auto* pPrevWidgets = pPrevState ? &pPrevState->widgetStates : nullptr;
+
+    for (CtAnchoredWidget* pWidget : sortedWidgets) {
+        state->widgetStates.push_back(capture_and_reuse_widget_state(pWidget, pPrevWidgets));
+    }
+
+    auto elems = extract_buffer_elements(_pCtMainWin->get_ct_config(), pTextBuffer, sortedWidgets, state->widgetStates);
+    for (const auto& e : elems) state->total_char_count += e.char_length();
+
+    if (pPrevState and pPrevState->elements) {
+        if (elements_equal(elems, *pPrevState->elements)) {
+            state->elements = pPrevState->elements;
+        }
+        else {
+            share_unchanged_text_spans(elems, *pPrevState->elements);
+            state->elements = std::make_shared<const std::vector<CtUndoBufferElement>>(std::move(elems));
+        }
+    }
+    else {
+        state->elements = std::make_shared<const std::vector<CtUndoBufferElement>>(std::move(elems));
+    }
+    return state;
 }
 
 CtStateMachine::CtStateMachine(CtMainWin *pCtMainWin)
@@ -286,16 +709,11 @@ void CtStateMachine::node_selected_changed(const gint64 node_id_data_holder)
     }
     if (not map::exists(_node_states, node_id_data_holder)) {
         CtTreeIter node = _pCtMainWin->curr_tree_iter();
-        auto state = std::shared_ptr<CtNodeState>(new CtNodeState{});
-        CtStorageXmlHelper{_pCtMainWin}.save_buffer_no_widgets_to_xml(state->buffer_xml.get_root_node(),
-                                                                      node.get_node_text_buffer(), 0, -1, 'n');
-        state->buffer_xml_string = state->buffer_xml.write_to_string();
-        for (auto widget : node.get_anchored_widgets()) {
-            state->widgetStates.push_back(widget->get_state());
-        }
+        auto state = capture_node_state(node, nullptr);
 
         CtNodeStates states;
         states.states.push_back(state);
+        states.saved_state = state;
         states.index = 0;     // first state
         states.indicator = 0; // the current buffer state is saved
         _node_states.insert(std::make_pair(node_id_data_holder, states));
@@ -347,7 +765,11 @@ std::shared_ptr<CtNodeState> CtStateMachine::requested_state_previous(const gint
 // The current state is requested
 std::shared_ptr<CtNodeState> CtStateMachine::requested_state_current(const gint64 node_id_data_holder)
 {
-    return _node_states[node_id_data_holder].get_state();
+    const auto it = _node_states.find(node_id_data_holder);
+    if (it == _node_states.end() or it->second.states.empty()) {
+        return nullptr;
+    }
+    return it->second.get_state();
 }
 
 // A Subsequent State, if Existing, is Requested
@@ -373,8 +795,12 @@ void CtStateMachine::delete_states(const gint64 node_id_data_holder)
 // Are we in the last state?
 bool CtStateMachine::curr_index_is_last_index(const gint64 node_id_data_holder)
 {
-    int curr_index = _node_states[node_id_data_holder].index;
-    int last_index = _node_states[node_id_data_holder].states.size() - 1;
+    const auto it = _node_states.find(node_id_data_holder);
+    if (it == _node_states.end() or it->second.states.empty()) {
+        return true;
+    }
+    int curr_index = it->second.index;
+    int last_index = static_cast<int>(it->second.states.size()) - 1;
     return curr_index == last_index;
 }
 
@@ -407,27 +833,11 @@ void CtStateMachine::update_state(CtTreeIter tree_iter)
         node_states.states.erase(node_states.states.begin() + node_states.index + 1, node_states.states.end());
     }
 
-    auto new_state = std::shared_ptr<CtNodeState>(new CtNodeState{});
-    CtStorageXmlHelper{_pCtMainWin}.save_buffer_no_widgets_to_xml(new_state->buffer_xml.get_root_node(),
-                                                                  tree_iter.get_node_text_buffer(), 0, -1, 'n');
-    new_state->buffer_xml_string = new_state->buffer_xml.write_to_string();
-    for (auto widget : tree_iter.get_anchored_widgets()) {
-        new_state->widgetStates.push_back(widget->get_state());
-    }
+    const CtNodeState* pPrevState = node_states.states.empty() ? nullptr : node_states.states.back().get();
+    auto new_state = capture_node_state(tree_iter, pPrevState);
 
-    if (node_states.states.size() > 0) {
-        auto compare_widgets = [](const std::list<std::shared_ptr<CtAnchoredWidgetState>> lhs,
-                                  const std::list<std::shared_ptr<CtAnchoredWidgetState>> rhs){
-            return std::equal(lhs.begin(), lhs.end(), rhs.begin(), rhs.end(), [](std::shared_ptr<CtAnchoredWidgetState> lhs, std::shared_ptr<CtAnchoredWidgetState> rhs) {
-                return lhs->equal(rhs);
-            });
-        };
-        auto last_state = node_states.states.back();
-        if (new_state->buffer_xml_string == last_state->buffer_xml_string and
-            compare_widgets(new_state->widgetStates, last_state->widgetStates))
-        {
-            return; // #print "update_state not needed"
-        }
+    if (pPrevState and new_state->has_same_content(*pPrevState)) {
+        return; // update_state not needed
     }
 
     new_state->cursor_pos = _pCtMainWin->curr_buffer()->property_cursor_position();
@@ -446,7 +856,7 @@ void CtStateMachine::update_curr_state_cursor_pos(const gint64 node_id_data_hold
     if (not_undoable_timeslot_get()) return;
     if (not _pCtMainWin->user_active()) return;
     const auto iterStates = _node_states.find(node_id_data_holder);
-    if (iterStates == _node_states.end()) return;
+    if (iterStates == _node_states.end() or iterStates->second.states.empty()) return;
     if (0 == iterStates->second.indicator) {
         const int cursor_pos = _pCtMainWin->curr_buffer()->property_cursor_position();
         iterStates->second.get_state()->cursor_pos = cursor_pos;
@@ -458,9 +868,66 @@ void CtStateMachine::update_curr_state_v_adj_val(const gint64 node_id_data_holde
     if (not_undoable_timeslot_get()) return;
     if (not _pCtMainWin->user_active()) return;
     const auto iterStates = _node_states.find(node_id_data_holder);
-    if (iterStates == _node_states.end()) return;
+    if (iterStates == _node_states.end() or iterStates->second.states.empty()) return;
     if (0 == iterStates->second.indicator) {
         const int v_adj_val = round(_pCtMainWin->getScrolledwindowText().get_vadjustment()->get_value());
         iterStates->second.get_state()->v_adj_val = v_adj_val;
     }
+}
+
+void CtStateMachine::mark_all_saved(CtTreeIter curr_tree_iter)
+{
+    if (curr_tree_iter and curr_tree_iter.get_node_is_rich_text()) {
+        const bool savedNotUndoable = _not_undoable_timeslot;
+        _not_undoable_timeslot = false;
+        update_state(curr_tree_iter);
+        _not_undoable_timeslot = savedNotUndoable;
+    }
+    for (auto& kv : _node_states) {
+        if (not kv.second.states.empty() and
+            kv.second.index >= 0 and
+            kv.second.index < static_cast<int>(kv.second.states.size()))
+        {
+            kv.second.saved_state = kv.second.states[kv.second.index];
+        }
+    }
+}
+
+bool CtStateMachine::is_at_saved_state(const gint64 node_id_data_holder) const
+{
+    const auto it = _node_states.find(node_id_data_holder);
+    if (it == _node_states.end() or not it->second.saved_state or it->second.states.empty()) {
+        return false;
+    }
+    if (it->second.index < 0 or it->second.index >= static_cast<int>(it->second.states.size())) {
+        return false;
+    }
+    const auto& currState = it->second.states[it->second.index];
+    if (not currState) {
+        return false;
+    }
+    return currState.get() == it->second.saved_state.get() or
+           currState->has_same_content(*it->second.saved_state);
+}
+
+bool CtStateMachine::all_tracked_nodes_clean() const
+{
+    for (const auto& kv : _node_states) {
+        if (not kv.second.saved_state) {
+            return false;
+        }
+        if (kv.second.states.empty() or
+            kv.second.index < 0 or
+            kv.second.index >= static_cast<int>(kv.second.states.size()))
+        {
+            continue;
+        }
+        const auto& currState = kv.second.states[kv.second.index];
+        if (currState and currState.get() != kv.second.saved_state.get() and
+            not currState->has_same_content(*kv.second.saved_state))
+        {
+            return false;
+        }
+    }
+    return true;
 }

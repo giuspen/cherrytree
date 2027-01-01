@@ -1,7 +1,7 @@
 /*
  * ct_storage_control.cc
  *
- * Copyright 2009-2026
+ * Copyright 2009-2027
  * Giuseppe Penone <giuspen@gmail.com>
  * Evgenii Gurianov <https://github.com/txe>
  *
@@ -797,6 +797,18 @@ void CtStorageControl::pending_edit_db_node_buff(const gint64 node_id)
         node_state.buff = true;
         _syncPending.nodes_to_write_dict[node_id] = node_state;
     }
+}
+
+void CtStorageControl::clear_pending_edit_db_node_buff(const gint64 node_id)
+{
+    auto it = _syncPending.nodes_to_write_dict.find(node_id);
+    if (it == _syncPending.nodes_to_write_dict.end()) {
+        return;
+    }
+    if (not it->second.is_update_of_existing or it->second.prop or it->second.hier) {
+        return;
+    }
+    _syncPending.nodes_to_write_dict.erase(it);
 }
 
 void CtStorageControl::pending_edit_db_node_hier(const gint64 node_id)

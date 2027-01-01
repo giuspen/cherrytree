@@ -1,7 +1,7 @@
 /*
  * ct_actions_others.cc
  *
- * Copyright 2009-2026
+ * Copyright 2009-2027
  * Giuseppe Penone <giuspen@gmail.com>
  * Evgenii Gurianov <https://github.com/txe>
  *
@@ -803,12 +803,12 @@ void CtActions::table_column_copy()
 {
     if (not _is_there_anch_widg_selection_or_error('t')) return;
     auto table_state = std::dynamic_pointer_cast<CtAnchoredWidgetState_TableCommon>(curr_table_anchor->get_state());
-    std::vector<std::vector<Glib::ustring>> new_rows;
+    auto new_rows = std::make_shared<std::vector<std::vector<Glib::ustring>>>();
     const size_t num_rows = curr_table_anchor->get_num_rows();
     const size_t curr_col = curr_table_anchor->current_column();
     for (size_t r = 0u; r < num_rows; ++r) {
-        new_rows.push_back(std::vector<Glib::ustring>{});
-        new_rows.back().push_back(table_state->rows.at(r).at(curr_col));
+        new_rows->push_back(std::vector<Glib::ustring>{});
+        new_rows->back().push_back(table_state->rows->at(r).at(curr_col));
     }
     table_state->rows = std::move(new_rows);
     auto new_table = dynamic_cast<CtTableCommon*>(table_state->to_widget(_pCtMainWin));
@@ -887,12 +887,14 @@ void CtActions::table_row_copy()
 {
     if (not _is_there_anch_widg_selection_or_error('t')) return;
     auto table_state = std::dynamic_pointer_cast<CtAnchoredWidgetState_TableCommon>(curr_table_anchor->get_state());
+    auto filtered_rows = std::make_shared<std::vector<std::vector<Glib::ustring>>>(*table_state->rows);
     // remove rows after current
-    while (table_state->rows.size() > curr_table_anchor->current_row() + 1)
-        table_state->rows.pop_back();
+    while (filtered_rows->size() > curr_table_anchor->current_row() + 1)
+        filtered_rows->pop_back();
     // remove rows before current but after header
-    while (table_state->rows.size() > 2)
-        table_state->rows.erase(table_state->rows.begin() + 1);
+    while (filtered_rows->size() > 2)
+        filtered_rows->erase(filtered_rows->begin() + 1);
+    table_state->rows = std::move(filtered_rows);
     auto new_table = dynamic_cast<CtTableCommon*>(table_state->to_widget(_pCtMainWin));
     CtClipboard{_pCtMainWin}.table_row_to_clipboard(new_table);
     delete new_table;

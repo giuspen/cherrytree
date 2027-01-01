@@ -1,7 +1,7 @@
 /*
  * ct_column_edit.cc
  *
- * Copyright 2009-2024
+ * Copyright 2009-2027
  * Giuseppe Penone <giuspen@gmail.com>
  * Evgenii Gurianov <https://github.com/txe>
  *
@@ -367,7 +367,7 @@ void CtColumnEdit::column_mode_off()
 
 void CtColumnEdit::text_inserted(const Gtk::TextIter& pos, const Glib::ustring& text)
 {
-    Glib::signal_idle().connect_once([&](){
+    Glib::signal_idle().connect_once(sigc::track_obj([this](){
         const Gdk::Point cursorPlace = _get_cursor_place();
         if (_newCursorRowColCallback) {
             _newCursorRowColCallback(cursorPlace.get_y()+1, cursorPlace.get_x());
@@ -375,7 +375,7 @@ void CtColumnEdit::text_inserted(const Gtk::TextIter& pos, const Glib::ustring& 
         else {
             spdlog::debug("{} {},{}", __FUNCTION__, cursorPlace.get_y()+1, cursorPlace.get_x());
         }
-    });  
+    }, _textView));
     if (CtColEditState::Off == _state or _myOwnInsertDelete) {
         return;
     }
@@ -384,17 +384,17 @@ void CtColumnEdit::text_inserted(const Gtk::TextIter& pos, const Glib::ustring& 
         _lastInsertedText = text;
         _lastInsertedPoint = _get_point(pos);
     }
-    Glib::signal_idle().connect_once([&](){
+    Glib::signal_idle().connect_once(sigc::track_obj([this](){
         if (CtColEditState::PrEdit == _state) {
             _predit_to_edit();
         }
         _edit_insert_delete(true/*isInsert*/);
-    });
+    }, _textView));
 }
 
 void CtColumnEdit::text_removed(const Gtk::TextIter& range_start, const Gtk::TextIter& range_end)
 {
-    Glib::signal_idle().connect_once([&](){
+    Glib::signal_idle().connect_once(sigc::track_obj([this](){
         const Gdk::Point cursorPlace = _get_cursor_place();
         if (_newCursorRowColCallback) {
             _newCursorRowColCallback(cursorPlace.get_y()+1, cursorPlace.get_x());
@@ -402,7 +402,7 @@ void CtColumnEdit::text_removed(const Gtk::TextIter& range_start, const Gtk::Tex
         else {
             spdlog::debug("{} {},{}", __FUNCTION__, cursorPlace.get_y()+1, cursorPlace.get_x());
         }
-    }); 
+    }, _textView));
     if (CtColEditState::Off == _state or _myOwnInsertDelete) {
         return;
     }
@@ -452,7 +452,7 @@ void CtColumnEdit::text_removed(const Gtk::TextIter& range_start, const Gtk::Tex
             return;
         }
     }
-    Glib::signal_idle().connect_once([&](){
+    Glib::signal_idle().connect_once(sigc::track_obj([this](){
         if (CtColEditState::PrEdit == _state) {
             _predit_to_edit();
             std::lock_guard<std::mutex> lock(_mutexLastInOut);
@@ -469,7 +469,7 @@ void CtColumnEdit::text_removed(const Gtk::TextIter& range_start, const Gtk::Tex
         else {
             _edit_insert_delete(false/*isInsert*/);
         }
-    });
+    }, _textView));
 }
 
 void CtColumnEdit::button_1_released()

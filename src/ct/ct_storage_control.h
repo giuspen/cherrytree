@@ -1,7 +1,7 @@
 /*
  * ct_storage_control.h
  *
- * Copyright 2009-2025
+ * Copyright 2009-2027
  * Giuseppe Penone <giuspen@gmail.com>
  * Evgenii Gurianov <https://github.com/txe>
  *
@@ -77,6 +77,7 @@ public:
 
     void pending_edit_db_node_prop(const gint64 node_id);
     void pending_edit_db_node_buff(const gint64 node_id);
+    void clear_pending_edit_db_node_buff(const gint64 node_id);
     void pending_edit_db_node_hier(const gint64 node_id);
     void pending_new_db_node(const gint64 node_id);
     void pending_rm_db_nodes(const std::vector<gint64>& node_ids);

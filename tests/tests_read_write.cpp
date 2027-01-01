@@ -1,7 +1,7 @@
 /*
  * tests_read_write.cpp
  *
- * Copyright 2009-2026
+ * Copyright 2009-2027
  * Giuseppe Penone <giuspen@gmail.com>
  * Evgenii Gurianov <https://github.com/txe>
  *
@@ -27,6 +27,7 @@
 #include "tests_common.h"
 #include "tests_export_txt_folders.h"
 #include "tests_multi_node.h"
+#include "tests_undo_redo.h"
 
 namespace
 {
@@ -156,6 +157,7 @@ void TestCtApp::_run_test(const fs::path doc_filepath_from, const fs::path doc_f
     ASSERT_TRUE(pWin->file_open(doc_filepath_from, ""/*node_to_focus*/, ""/*anchor_to_focus*/, docEncrypt_from != CtDocEncrypt::True ? "" : UT::testPassword));
     if (_multi_node_only) {
         assert_multi_node_selection(pWin);
+        assert_undo_redo_and_anchored_widgets(pWin);
         assert_txt_export_to_subfolders(pWin);
         assert_smart_quotes(pWin);
         pWin->force_exit() = true;

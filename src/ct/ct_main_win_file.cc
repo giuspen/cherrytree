@@ -1,7 +1,7 @@
 /*
  * ct_main_win_file.cc
  *
- * Copyright 2009-2026
+ * Copyright 2009-2027
  * Giuseppe Penone <giuspen@gmail.com>
  * Evgenii Gurianov <https://github.com/txe>
  *
@@ -114,6 +114,34 @@ void CtMainWin::update_window_save_not_needed()
             pAnchoredWidget->set_modified_false();
         }
     }
+    _ctStateMachine.mark_all_saved(treeIter);
+}
+
+void CtMainWin::try_clear_save_needed_if_clean(CtTreeIter treeIter)
+{
+    if (not treeIter) {
+        return;
+    }
+    const gint64 nodeIdDataHolder = treeIter.get_node_id_data_holder();
+    const bool nodeIsClean = treeIter.get_node_is_rich_text()
+        ? _ctStateMachine.is_at_saved_state(nodeIdDataHolder)
+        : not treeIter.get_node_text_buffer()->get_modified();
+    if (not nodeIsClean) {
+        return;
+    }
+    _uCtStorage->clear_pending_edit_db_node_buff(nodeIdDataHolder);
+    const CtStorageSyncPending* pPending = _uCtStorage->get_storage_sync_pending();
+    if (not pPending or
+        pPending->bookmarks_to_write or
+        not pPending->nodes_to_rm_set.empty() or
+        not pPending->nodes_to_write_dict.empty() or
+        not _ctStateMachine.all_tracked_nodes_clean())
+    {
+        return;
+    }
+    treeIter.get_node_text_buffer()->set_modified(false);
+    _fileSaveNeeded = false;
+    window_title_update(false/*save_needed*/);
 }
 
 void CtMainWin::update_window_save_needed(const CtSaveNeededUpdType update_type,

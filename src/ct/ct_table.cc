@@ -1,7 +1,7 @@
 /*
  * ct_table.cc
  *
- * Copyright 2009-2024
+ * Copyright 2009-2027
  * Giuseppe Penone <giuspen@gmail.com>
  * Evgenii Gurianov <https://github.com/txe>
  *
@@ -639,7 +639,7 @@ bool CtTableHeavy::_row_sort(const bool sortAsc)
     std::list<size_t> changed;
     const size_t num_rows = get_num_rows();
     for (size_t rowIdx = 1; rowIdx < num_rows; ++rowIdx) {
-        if (pPrevState->rows.at(rowIdx) != pCurrState->rows.at(rowIdx)) {
+        if (pPrevState->rows->at(rowIdx) != pCurrState->rows->at(rowIdx)) {
             changed.push_back(rowIdx);
             _grid.remove_row(rowIdx);
             _grid.insert_row(rowIdx);
