@@ -13,6 +13,10 @@ on:
         default: 'false'
         type: boolean
 
+permissions:
+  actions: read # SignPath reads the run and downloads the unsigned artifact
+  contents: read
+
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
   BUILD_NOLATEX: ${{ github.event.inputs.build_nolatex }}
@@ -25,9 +29,11 @@ jobs:
         shell: msys2 {0}
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v5.1.0
+        with:
+          persist-credentials: false
       - name: Setup MSYS2
-        uses: msys2/setup-msys2@v2
+        uses: msys2/setup-msys2@v2.35.0
         with:
           msystem: UCRT64
           update: true
@@ -88,7 +94,7 @@ jobs:
       - name: Upload Portable Files for Signing
         id: upload-portable-files
         if: ${{ github.event.inputs.sign_build == 'true' }}
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: cherrytree-portable-unsigned
           path: build/*_win64_portable*/
@@ -97,7 +103,7 @@ jobs:
           if-no-files-found: error
       - name: Sign Portable Files with SignPath
         if: ${{ github.event.inputs.sign_build == 'true' }}
-        uses: signpath/github-action-submit-signing-request@v2
+        uses: signpath/github-action-submit-signing-request@v2.3
         with:
           api-token: '${{ secrets.SIGNPATH_API_TOKEN }}'
           organization-id: '${{ vars.SIGNPATH_ORGANIZATION_ID }}'
@@ -184,7 +190,7 @@ jobs:
           & $isccExe "/Q" "scripts\cherrytree.iss"
       - name: Upload Unsigned Artifact
         id: upload-unsigned-artifact
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: cherrytree-unsigned
           path: |
@@ -194,7 +200,7 @@ jobs:
           if-no-files-found: error
       - name: SignPath Signing
         if: ${{ github.event.inputs.sign_build == 'true' }}
-        uses: signpath/github-action-submit-signing-request@v2
+        uses: signpath/github-action-submit-signing-request@v2.3
         with:
           api-token: '${{ secrets.SIGNPATH_API_TOKEN }}'
           organization-id: '${{ vars.SIGNPATH_ORGANIZATION_ID }}'
@@ -214,7 +220,7 @@ jobs:
           fi
       - name: Upload Signed Artifact
         if: ${{ github.event.inputs.sign_build == 'true' }}
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: cherrytree-signed
           path: cherrytree-final/*

@@ -256,3 +256,10 @@ Troubleshooting:
 - Cannot build: make sure to start 64-bit terminal
 - Cannot build: remove `cherrytree/build` folder and start `build.sh` script again
 - Cannot start cherrytree: you either have to run cherrytree from the msys2 ucrt64 terminal or copy and replace cherrytree in `cherrytree_0.99.X_win64_portable` folder (downloaded from the site) by the new one, so dependencies are fulfilled
+
+## Updating the GitHub Actions workflows
+`.github/workflows/actions.lock` records the exact commit of each action the workflows use. A job fails when its action is missing from that file, so after changing a `uses:` line or adding a workflow, update it and commit both together:
+```sh
+gh extension install github/gh-actions-lock # once, needs the GitHub CLI
+gh actions-lock
+```
