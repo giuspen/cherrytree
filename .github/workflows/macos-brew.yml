@@ -48,6 +48,7 @@ jobs:
           cmake -S . -B build \
                 -DCMAKE_INSTALL_PREFIX="${BREW_PREFIX}" \
                 -DCMAKE_FIND_FRAMEWORK=LAST \
+                -DWITH_LIBXMLPP5='ON' \
                 -DBUILD_TESTING='' -DCMAKE_VERBOSE_MAKEFILE=ON \
                 -DCMAKE_EXE_LINKER_FLAGS="-L${BREW_PREFIX}/lib"
           VERBOSE=1 cmake --build build
