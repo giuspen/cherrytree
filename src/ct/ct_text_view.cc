@@ -1,7 +1,7 @@
 /*
  * ct_text_view.cc
  *
- * Copyright 2009-2026
+ * Copyright 2009-2027
  * Giuseppe Penone <giuspen@gmail.com>
  * Evgenii Gurianov <https://github.com/txe>
  *
@@ -442,7 +442,7 @@ void CtTextView::_libspelling_rebuild_adapter(GtkTextBuffer* pGtkTextBuffer)
     gtk_text_view_set_extra_menu(GTK_TEXT_VIEW(_pGtkSourceView), nullptr);
     gtk_widget_insert_action_group(GTK_WIDGET(_pGtkSourceView), "spelling", nullptr);
 
-    if (not pGtkTextBuffer or not GTK_SOURCE_IS_BUFFER(pGtkTextBuffer)) {
+    if (not pGtkTextBuffer or not GTK_SOURCE_IS_BUFFER(pGtkTextBuffer) or not _pCtConfig->enableSpellCheck) {
         return;
     }
 
@@ -1007,6 +1007,10 @@ void CtTextView::set_spell_check(bool allow_on)
 #elif defined(HAVE_LIBSPELLING)
     auto gtk_view = GTK_TEXT_VIEW(gobj());
     auto gtk_buffer = gtk_text_view_get_buffer(gtk_view);
+    if (not (allow_on and _pCtConfig->enableSpellCheck)) {
+        _libspelling_rebuild_adapter(nullptr);
+        return;
+    }
     if (not _spellingAdapter and gtk_buffer) {
         _libspelling_rebuild_adapter(gtk_buffer);
     }
@@ -1017,7 +1021,7 @@ void CtTextView::set_spell_check(bool allow_on)
     if (not _pCtConfig->spellCheckLang.empty()) {
         spelling_text_buffer_adapter_set_language(_spellingAdapter, _pCtConfig->spellCheckLang.c_str());
     }
-    spelling_text_buffer_adapter_set_enabled(_spellingAdapter, allow_on && _pCtConfig->enableSpellCheck);
+    spelling_text_buffer_adapter_set_enabled(_spellingAdapter, true);
 #else
     (void)allow_on;
     _pCtConfig->enableSpellCheck = false;

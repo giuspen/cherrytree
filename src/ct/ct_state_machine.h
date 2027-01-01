@@ -68,6 +68,8 @@ public:
     virtual bool equal(std::shared_ptr<CtAnchoredWidgetState> state) = 0;
     // Compares justification and payload, ignoring charOffset (used for suffix matching and payload sharing).
     virtual bool same_payload(const CtAnchoredWidgetState& other) const = 0;
+    // Attempts to update an existing live widget in place without destroying/recreating it.
+    virtual bool try_apply_in_place(CtAnchoredWidget* /*pWidget*/) const { return false; }
     virtual CtAnchoredWidget* to_widget(CtMainWin* pCtMainWin) = 0;
 
 public:
@@ -123,6 +125,7 @@ public:
 
     bool equal(std::shared_ptr<CtAnchoredWidgetState> state) override;
     bool same_payload(const CtAnchoredWidgetState& other) const override;
+    bool try_apply_in_place(CtAnchoredWidget* pWidget) const override;
     CtAnchoredWidget* to_widget(CtMainWin* pCtMainWin) override;
 
 public:
@@ -182,6 +185,7 @@ public:
 
     bool equal(std::shared_ptr<CtAnchoredWidgetState> state) override;
     bool same_payload(const CtAnchoredWidgetState& other) const override;
+    bool try_apply_in_place(CtAnchoredWidget* pWidget) const override;
     CtAnchoredWidget* to_widget(CtMainWin* pCtMainWin) override;
 
 public:
@@ -216,6 +220,7 @@ public:
      : CtAnchoredWidgetState_TableCommon{table}
     {}
     bool same_payload(const CtAnchoredWidgetState& other) const override;
+    bool try_apply_in_place(CtAnchoredWidget* pWidget) const override;
     CtAnchoredWidget* to_widget(CtMainWin* pCtMainWin) override {
         return to_widget_light(pCtMainWin);
     }
@@ -227,6 +232,7 @@ public:
      : CtAnchoredWidgetState_TableCommon{table}
     {}
     bool same_payload(const CtAnchoredWidgetState& other) const override;
+    bool try_apply_in_place(CtAnchoredWidget* pWidget) const override;
     CtAnchoredWidget* to_widget(CtMainWin* pCtMainWin) override {
         return to_widget_heavy(pCtMainWin);
     }

@@ -345,6 +345,19 @@ bool CtAnchoredWidgetState_ImagePng::equal(std::shared_ptr<CtAnchoredWidgetState
     return state and charOffset == state->charOffset and same_payload(*state);
 }
 
+bool CtAnchoredWidgetState_ImagePng::try_apply_in_place(CtAnchoredWidget* pWidget) const
+{
+    auto* pImage = dynamic_cast<CtImagePng*>(pWidget);
+    if (not pImage or pImage->getJustification() != justification or not pixbufs_equal(pixbuf, pImage->get_pixbuf())) {
+        return false;
+    }
+    if (pImage->get_link() != link) {
+        pImage->set_link(link);
+        pImage->update_label_widget();
+    }
+    return true;
+}
+
 CtAnchoredWidget* CtAnchoredWidgetState_ImagePng::to_widget(CtMainWin* pCtMainWin)
 {
     return new CtImagePng{pCtMainWin, pixbuf->copy(), link, charOffset, justification};
@@ -473,6 +486,29 @@ bool CtAnchoredWidgetState_Codebox::equal(std::shared_ptr<CtAnchoredWidgetState>
     return state and charOffset == state->charOffset and same_payload(*state);
 }
 
+bool CtAnchoredWidgetState_Codebox::try_apply_in_place(CtAnchoredWidget* pWidget) const
+{
+    auto* pCodebox = dynamic_cast<CtCodebox*>(pWidget);
+    if (not pCodebox or
+        pCodebox->getJustification() != justification or
+        pCodebox->get_syntax_highlighting() != syntax or
+        pCodebox->get_frame_width() != width or
+        pCodebox->get_frame_height() != height or
+        pCodebox->get_width_in_pixels() != widthInPixels or
+        pCodebox->get_highlight_brackets() != brackets or
+        pCodebox->get_show_line_numbers() != showNum)
+    {
+        return false;
+    }
+    const Glib::ustring newContent = content ? *content : Glib::ustring{};
+    if (pCodebox->get_text_content() != newContent) {
+        auto buf = pCodebox->get_buffer();
+        if (not buf) return false;
+        buf->set_text(newContent);
+    }
+    return true;
+}
+
 CtAnchoredWidget* CtAnchoredWidgetState_Codebox::to_widget(CtMainWin* pCtMainWin)
 {
     return new CtCodebox{pCtMainWin,
@@ -525,10 +561,60 @@ bool CtAnchoredWidgetState_TableLight::same_payload(const CtAnchoredWidgetState&
            CtAnchoredWidgetState_TableCommon::same_payload(other);
 }
 
+bool CtAnchoredWidgetState_TableLight::try_apply_in_place(CtAnchoredWidget* pWidget) const
+{
+    auto* pTable = dynamic_cast<CtTableLight*>(pWidget);
+    if (not pTable or not rows or rows->empty() or rows->front().empty() or
+        pTable->getJustification() != justification or
+        pTable->get_col_width_default() != colWidthDefault or
+        pTable->get_col_widths_raw() != colWidths or
+        pTable->get_num_rows() != rows->size() or
+        pTable->get_num_columns() != rows->front().size())
+    {
+        return false;
+    }
+    for (size_t r = 0; r < rows->size(); ++r) {
+        for (size_t c = 0; c < (*rows)[r].size(); ++c) {
+            if (pTable->get_cell_text(r, c) != (*rows)[r][c]) {
+                pTable->set_cell_text(r, c, (*rows)[r][c]);
+            }
+        }
+    }
+    return true;
+}
+
 bool CtAnchoredWidgetState_TableHeavy::same_payload(const CtAnchoredWidgetState& other) const
 {
     return dynamic_cast<const CtAnchoredWidgetState_TableHeavy*>(&other) and
            CtAnchoredWidgetState_TableCommon::same_payload(other);
+}
+
+bool CtAnchoredWidgetState_TableHeavy::try_apply_in_place(CtAnchoredWidget* pWidget) const
+{
+    auto* pTable = dynamic_cast<CtTableHeavy*>(pWidget);
+    if (not pTable or not rows or rows->empty() or rows->front().empty() or
+        pTable->getJustification() != justification or
+        pTable->get_col_width_default() != colWidthDefault or
+        pTable->get_col_widths_raw() != colWidths or
+        pTable->get_num_rows() != rows->size() or
+        pTable->get_num_columns() != rows->front().size())
+    {
+        return false;
+    }
+    for (size_t r = 0; r < rows->size(); ++r) {
+        for (size_t c = 0; c < (*rows)[r].size(); ++c) {
+            if (not pTable->get_buffer(r, c)) return false;
+        }
+    }
+    for (size_t r = 0; r < rows->size(); ++r) {
+        for (size_t c = 0; c < (*rows)[r].size(); ++c) {
+            auto buf = pTable->get_buffer(r, c);
+            if (buf->get_text() != (*rows)[r][c]) {
+                buf->set_text((*rows)[r][c]);
+            }
+        }
+    }
+    return true;
 }
 
 CtTableLight* CtAnchoredWidgetState_TableCommon::to_widget_light(CtMainWin* pCtMainWin) const

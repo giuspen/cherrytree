@@ -572,6 +572,29 @@ void CtMainWin::load_buffer_from_state(std::shared_ptr<CtNodeState> state, CtTre
             }
         }
 
+        // Fast path: single modified widget whose type/layout did not change — update it in place
+        // instead of destroying and recreating it (avoids replacing large tables/codeboxes).
+        bool updatedWidgetInPlace = false;
+        if (not isEmptyBuffer and
+            removedWidgets.size() == 1 and
+            (diff.oldEnd - diff.oldStart) == 1 and
+            (diff.newEnd - diff.newStart) == 1)
+        {
+            int elemOff = 0;
+            for (const auto& elem : *state->elements) {
+                const int elemLen = elem.char_length();
+                if (elemOff == diff.newStart and elem.is_widget() and elem.widgetState) {
+                    if (elem.widgetState->try_apply_in_place(removedWidgets.front())) {
+                        updatedWidgetInPlace = true;
+                    }
+                    break;
+                }
+                elemOff += elemLen;
+                if (elemOff > diff.newStart) break;
+            }
+        }
+
+        if (not updatedWidgetInPlace) {
         // Delete only removed widgets BEFORE erasing their buffer range (matches existing teardown order)
         // so embedded views/buffers are disconnected cleanly while their anchors are still valid.
         if (not removedWidgets.empty()) {
@@ -666,6 +689,7 @@ void CtMainWin::load_buffer_from_state(std::shared_ptr<CtNodeState> state, CtTre
                 newWidgets,
                 (update_view and not _multiNodeMode) ? &get_text_view().mm() : nullptr);
         }
+        } // not updatedWidgetInPlace
 
         CT_SOURCE_BUFFER_END_NOT_UNDOABLE(pGtkSourceBuffer);
     }

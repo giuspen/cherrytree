@@ -54,7 +54,6 @@ CtTreeIter add_rich_node(CtMainWin* pWin, const Glib::ustring& name)
     return pWin->get_tree_store().to_ct_tree_iter(iter);
 }
 
-#ifndef HAVE_LIBSPELLING
 Glib::RefPtr<Gdk::Pixbuf> make_test_pixbuf(int w, int h, guint32 rgba)
 {
 #if GTKMM_MAJOR_VERSION >= 4
@@ -76,7 +75,6 @@ T* find_widget_of_type(CtTreeIter iter)
     }
     return nullptr;
 }
-#endif // !HAVE_LIBSPELLING
 
 void assert_text_and_formatting_undo_redo(CtMainWin* pWin)
 {
@@ -113,7 +111,6 @@ void assert_text_and_formatting_undo_redo(CtMainWin* pWin)
     EXPECT_FALSE(buf->get_iter_at_offset(6).has_tag(tag));
 }
 
-#ifndef HAVE_LIBSPELLING
 void assert_in_place_widget_preservation_and_payload_sharing(CtMainWin* pWin)
 {
     CtTreeIter iter = add_rich_node(pWin, "undo-inplace-share");
@@ -209,7 +206,7 @@ void assert_all_anchored_widget_types_undo_redo(CtMainWin* pWin)
     buf->set_text("start ");
     sm.update_state(iter);
 
-    // 1. CtImagePng insert + link edit + undo/redo
+    // 1. CtImagePng insert + link edit + undo/redo (updated in place)
     auto* pImg = new CtImagePng{pWin, make_test_pixbuf(12, 12, 0x00ff00ff), "webs https://a.example", buf->get_char_count(), CtConst::TAG_PROP_VAL_LEFT};
     pImg->insertInTextBuffer(buf);
     pWin->get_tree_store().addAnchoredWidgets(iter, {pImg}, &pWin->get_text_view().mm());
@@ -217,10 +214,11 @@ void assert_all_anchored_widget_types_undo_redo(CtMainWin* pWin)
     pImg->set_link("webs https://b.example");
     sm.update_state(iter);
     pWin->load_buffer_from_state(sm.requested_state_previous(id), iter);
-    ASSERT_TRUE(find_widget_of_type<CtImagePng>(iter));
-    EXPECT_EQ(Glib::ustring{"webs https://a.example"}, find_widget_of_type<CtImagePng>(iter)->get_link());
+    EXPECT_EQ(pImg, find_widget_of_type<CtImagePng>(iter));
+    EXPECT_EQ(Glib::ustring{"webs https://a.example"}, pImg->get_link());
     pWin->load_buffer_from_state(sm.requested_state_subsequent(id), iter);
-    EXPECT_EQ(Glib::ustring{"webs https://b.example"}, find_widget_of_type<CtImagePng>(iter)->get_link());
+    EXPECT_EQ(pImg, find_widget_of_type<CtImagePng>(iter));
+    EXPECT_EQ(Glib::ustring{"webs https://b.example"}, pImg->get_link());
 
     // 2. CtImageAnchor insert + undo/redo
     auto* pAnchor = new CtImageAnchor{pWin, "my_anchor", CtAnchorExpCollState::None, buf->get_char_count(), CtConst::TAG_PROP_VAL_LEFT};
@@ -255,7 +253,7 @@ void assert_all_anchored_widget_types_undo_redo(CtMainWin* pWin)
     ASSERT_TRUE(find_widget_of_type<CtImageEmbFile>(iter));
     EXPECT_EQ(std::string("payload123"), find_widget_of_type<CtImageEmbFile>(iter)->get_raw_blob());
 
-    // 5. CtCodebox insert + edit + undo/redo
+    // 5. CtCodebox insert + edit + undo/redo (updated in place)
     auto* pCbox = new CtCodebox{pWin, "code v1", "python", 180, 60, buf->get_char_count(), CtConst::TAG_PROP_VAL_LEFT, true, false, true};
     pCbox->insertInTextBuffer(buf);
     pWin->get_tree_store().addAnchoredWidgets(iter, {pCbox}, &pWin->get_text_view().mm());
@@ -263,12 +261,13 @@ void assert_all_anchored_widget_types_undo_redo(CtMainWin* pWin)
     pCbox->get_buffer()->set_text("code v2");
     sm.update_state(iter);
     pWin->load_buffer_from_state(sm.requested_state_previous(id), iter);
-    ASSERT_TRUE(find_widget_of_type<CtCodebox>(iter));
-    EXPECT_EQ(Glib::ustring{"code v1"}, find_widget_of_type<CtCodebox>(iter)->get_text_content());
+    EXPECT_EQ(pCbox, find_widget_of_type<CtCodebox>(iter));
+    EXPECT_EQ(Glib::ustring{"code v1"}, pCbox->get_text_content());
     pWin->load_buffer_from_state(sm.requested_state_subsequent(id), iter);
-    EXPECT_EQ(Glib::ustring{"code v2"}, find_widget_of_type<CtCodebox>(iter)->get_text_content());
+    EXPECT_EQ(pCbox, find_widget_of_type<CtCodebox>(iter));
+    EXPECT_EQ(Glib::ustring{"code v2"}, pCbox->get_text_content());
 
-    // 6. CtTableLight insert + edit + undo/redo
+    // 6. CtTableLight insert + edit + undo/redo (updated in place)
     CtTableMatrix lm;
     lm.push_back({new Glib::ustring{"A1"}, new Glib::ustring{"B1"}});
     auto* pLight = new CtTableLight{pWin, lm, 60, buf->get_char_count(), CtConst::TAG_PROP_VAL_LEFT, {}};
@@ -278,12 +277,13 @@ void assert_all_anchored_widget_types_undo_redo(CtMainWin* pWin)
     pLight->set_cell_text(0, 0, "A2");
     sm.update_state(iter);
     pWin->load_buffer_from_state(sm.requested_state_previous(id), iter);
-    ASSERT_TRUE(find_widget_of_type<CtTableLight>(iter));
-    EXPECT_EQ(Glib::ustring{"A1"}, find_widget_of_type<CtTableLight>(iter)->get_cell_text(0, 0));
+    EXPECT_EQ(pLight, find_widget_of_type<CtTableLight>(iter));
+    EXPECT_EQ(Glib::ustring{"A1"}, pLight->get_cell_text(0, 0));
     pWin->load_buffer_from_state(sm.requested_state_subsequent(id), iter);
-    EXPECT_EQ(Glib::ustring{"A2"}, find_widget_of_type<CtTableLight>(iter)->get_cell_text(0, 0));
+    EXPECT_EQ(pLight, find_widget_of_type<CtTableLight>(iter));
+    EXPECT_EQ(Glib::ustring{"A2"}, pLight->get_cell_text(0, 0));
 
-    // 7. CtTableHeavy insert + edit + undo/redo
+    // 7. CtTableHeavy insert + edit + undo/redo (updated in place)
     CtTableMatrix hm;
     hm.push_back({new CtTextCell{pWin, "H1", CtConst::TABLE_CELL_TEXT_ID}});
     auto* pHeavy = new CtTableHeavy{pWin, hm, 60, buf->get_char_count(), CtConst::TAG_PROP_VAL_LEFT, {}};
@@ -293,10 +293,11 @@ void assert_all_anchored_widget_types_undo_redo(CtMainWin* pWin)
     pHeavy->get_buffer(0, 0)->set_text("H2");
     sm.update_state(iter);
     pWin->load_buffer_from_state(sm.requested_state_previous(id), iter);
-    ASSERT_TRUE(find_widget_of_type<CtTableHeavy>(iter));
-    EXPECT_EQ(Glib::ustring{"H1"}, find_widget_of_type<CtTableHeavy>(iter)->get_buffer(0, 0)->get_text());
+    EXPECT_EQ(pHeavy, find_widget_of_type<CtTableHeavy>(iter));
+    EXPECT_EQ(Glib::ustring{"H1"}, pHeavy->get_buffer(0, 0)->get_text());
     pWin->load_buffer_from_state(sm.requested_state_subsequent(id), iter);
-    EXPECT_EQ(Glib::ustring{"H2"}, find_widget_of_type<CtTableHeavy>(iter)->get_buffer(0, 0)->get_text());
+    EXPECT_EQ(pHeavy, find_widget_of_type<CtTableHeavy>(iter));
+    EXPECT_EQ(Glib::ustring{"H2"}, pHeavy->get_buffer(0, 0)->get_text());
 
     // Duplicate into a new empty node via load_buffer_from_state
     auto dupState = sm.requested_state_current(id);
@@ -310,7 +311,6 @@ void assert_all_anchored_widget_types_undo_redo(CtMainWin* pWin)
     EXPECT_TRUE(find_widget_of_type<CtTableLight>(dupIter));
     EXPECT_TRUE(find_widget_of_type<CtTableHeavy>(dupIter));
 }
-#endif // !HAVE_LIBSPELLING
 
 void assert_dedup_and_limit_and_shared_node(CtMainWin* pWin)
 {
@@ -405,17 +405,6 @@ void assert_save_needed_tracks_undo_redo(CtMainWin* pWin)
 
 } // namespace
 
-#ifdef HAVE_LIBSPELLING
-void assert_undo_redo_and_anchored_widgets(CtMainWin* pWin)
-{
-    // libspelling 0.4.11 asserts in _cjh_text_region_insert when a GtkTextChildAnchor
-    // is inserted into a buffer that has an attached SpellingTextBufferAdapter.
-    // Exercise the full state machine and in-place patching without keeping the adapter attached.
-    assert_text_and_formatting_undo_redo(pWin);
-    assert_dedup_and_limit_and_shared_node(pWin);
-    assert_save_needed_tracks_undo_redo(pWin);
-}
-#else
 void assert_undo_redo_and_anchored_widgets(CtMainWin* pWin)
 {
     assert_text_and_formatting_undo_redo(pWin);
@@ -424,4 +413,3 @@ void assert_undo_redo_and_anchored_widgets(CtMainWin* pWin)
     assert_dedup_and_limit_and_shared_node(pWin);
     assert_save_needed_tracks_undo_redo(pWin);
 }
-#endif
