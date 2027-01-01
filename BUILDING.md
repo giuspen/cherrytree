@@ -179,6 +179,9 @@ sudo tlmgr update --self
 sudo tlmgr install dvipng
 ```
 
+The Homebrew `libxml++` formula provides libxml++ 5.0, and `build.sh` selects
+it automatically on macOS.
+
 Get cherrytree source, compile and run:
 ```sh
 git clone https://github.com/giuspen/cherrytree.git

@@ -138,7 +138,12 @@ fi
 
 [ -n "${BUNDLED_SPDLOG_FMT}" ] && EXTRA_CMAKE_FLAGS="${EXTRA_CMAKE_FLAGS} -DUSE_SHARED_FMT_SPDLOG=''"
 
-[[ "$OSTYPE" == "darwin"* ]] && export PKG_CONFIG_PATH="/usr/local/opt/icu4c/lib/pkgconfig" && NO_TESTS="Y"
+if [[ "$OSTYPE" == "darwin"* ]]
+then
+  export PKG_CONFIG_PATH="/usr/local/opt/icu4c/lib/pkgconfig"
+  NO_TESTS="Y"
+  WITH_LIBXMLPP5="Y"
+fi
 
 if [ -n "${NO_TESTS}" ]
 then
