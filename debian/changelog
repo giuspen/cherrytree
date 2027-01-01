@@ -182,7 +182,7 @@ cherrytree-docmodel (1.7.4+docmodel24-1) plucky; urgency=low
     lists began with 1. An export with a full disk gives an error
   * Export to PDF: one very large image stopped it
   * Dates and long numbers at the start of a line are not items of a list
-  * When LaTeX rejects a formula, its error message is printed too
+  * When LaTeX rejects a formula, the debug log has its error message
   * Help menu: the online manual, website, source code, bug reports and the
     check for a newer version are those of DocModel; the About window
     credits the authors of both programs
