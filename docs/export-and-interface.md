@@ -19,7 +19,9 @@ You can also export to plain text, or to another CherryTree document.
 {: .note }
 The content of locked [password-protected areas](password-protection.md) is left out. Unlock them first if you need it.
 
-An export to a SQLite document (`.ctbx` or `.ctxx`) is different. An area that you export with its subnodes stays protected with the same password, also when it is locked. The page of an unlocked area on its own, or a node from inside the area, is exported **without encryption**.
+An export to a SQLite document (`.ctbx` or `.ctxx`) is different. An area that you export with its subnodes stays protected with the same password, also when it is locked. The page of an unlocked area on its own, or a node from inside the area, is exported **without encryption**. CherryTree asks you first.
+
+When the export has content of an **unlocked** area, CherryTree asks you first, as the exported files are not encrypted. **No** exports nothing. Print and the CSV file of a table ask the same.
 
 ### Export from the command line
 
@@ -29,7 +31,15 @@ cherrytree-docmodel notes.ctbx --export_to_html_dir ~/export
 cherrytree-docmodel notes.ctbx --export_to_txt_dir ~/export
 ```
 
-Add `--export_overwrite` to replace files that already exist. For all the options, run `cherrytree-docmodel --help`.
+Add `--export_overwrite` to replace files that already exist. For all the options, run `cherrytree-docmodel --help`. Password-protected areas are always locked here, so their content is left out.
+
+## Import
+
+**File > Import** adds the nodes of other documents and files. `Ctrl+Z` takes back an import as one step.
+
+Links between the nodes of another CherryTree document go to the imported nodes. A link to a node that was not imported is removed, and its text stays.
+
+HTML and Markdown files can have pictures beside them: they are imported too. If files or pictures could not be read, a message at the end names them.
 
 ## Change the menus
 

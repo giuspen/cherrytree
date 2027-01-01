@@ -45,7 +45,7 @@ Click an entry. The program opens the node and switches between the content befo
 
 ![A replay of a box being added to a drawing](images/timeline-replay.gif)
 
-To stop a replay, select another node.
+You can scroll the page during a replay, or change its zoom with `Ctrl` and the mouse wheel. The replay stops as soon as you press a key, click somewhere else than on a scroll bar, or use a command, so you can go on working at once.
 
 ### Settings
 
@@ -63,6 +63,8 @@ To stop a replay, select another node.
 ### Where it is stored
 
 The timeline is a separate file next to the document, with `.timeline` added to its name. For a multiple-file document, it is `timeline.db` inside the folder. If you copy only the document, the copy has no history.
+
+A problem with this file does not affect the document. If the file cannot be read or written, for example because another program is using it, CherryTree tells you once and tries again at each save. If it is damaged, CherryTree gives it a new name that ends in `.timeline.damaged_` and the date, tells you the name, and starts a new file.
 
 {: .warning }
 The timeline file is not encrypted, and it contains text you typed. It does not contain text from [password-protected areas](password-protection.md#protected-areas-in-the-timeline): changes there are listed only as **Protected**. Documents in the encrypted formats (`.ctxx` and `.ctzx`) have no timeline.

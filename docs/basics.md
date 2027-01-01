@@ -85,4 +85,8 @@ Open the preferences with `Shift+Alt+P`, or with **File > Preferences > Preferen
 
 `Ctrl+S` saves the document. It is also saved automatically every 10 minutes when something has changed. You can change this, and the number of backup copies to keep, in **Preferences > Miscellaneous**.
 
+When you log out or shut down the computer, CherryTree saves your changes without asking. A document that has no file yet, or that CherryTree does not save by itself, goes into a new file with `_rescued_` in its name, in the folder that **File > Preferences > Open Preferences Directory** shows. CherryTree opens that file at the next start, and a message shows its path. If the document has a file of its own, the message shows that path too, because the original file does not have your last changes. The message comes at each start until you use **Save As** to give the new file a name and a place.
+
+If there was more than one such document, only one opens. The message also names the new files of the others, one time.
+
 To choose the file format, see [Opening existing notes](existing-notes.md#file-formats).
