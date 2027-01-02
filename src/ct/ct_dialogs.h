@@ -1,7 +1,7 @@
 /*
  * ct_dialogs.h
  *
- * Copyright 2009-2026
+ * Copyright 2009-2027
  * Giuseppe Penone <giuspen@gmail.com>
  * Evgenii Gurianov <https://github.com/txe>
  *
@@ -233,6 +233,10 @@ CtYesNoCancel exit_save_dialog(CtMainWin& ct_main_win);
 bool exec_code_confirm_dialog(CtMainWin& ct_main_win,
                               const std::string& syntax_highl,
                               const Glib::ustring& code_txt);
+
+#if GTKMM_MAJOR_VERSION < 4
+void apply_parent_keep_above(Gtk::Window& dialog, Gtk::Window& parent);
+#endif
 
 // Application About Dialog
 #if GTKMM_MAJOR_VERSION >= 4

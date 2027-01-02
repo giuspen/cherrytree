@@ -46,6 +46,7 @@ Glib::ustring CtDialogs::latex_handle_dialog(CtMainWin* pCtMainWin,
 
     dialog.set_position(Gtk::WindowPosition::WIN_POS_CENTER_ON_PARENT);
     dialog.set_default_size(400, 250);
+    CtDialogs::apply_parent_keep_above(dialog, *pCtMainWin);
     Gtk::Box* pContentArea = dialog.get_content_area();
     auto hbox = Gtk::manage(new Gtk::Box{Gtk::ORIENTATION_HORIZONTAL, 2/*spacing*/});
     auto vbox = Gtk::manage(new Gtk::Box{Gtk::ORIENTATION_VERTICAL, 2/*spacing*/});
@@ -273,6 +274,7 @@ Glib::RefPtr<Gdk::Pixbuf> CtDialogs::image_handle_dialog(Gtk::Window& parent_win
 
     dialog.set_position(Gtk::WindowPosition::WIN_POS_CENTER_ON_PARENT);
     dialog.set_default_size(600, 500);
+    CtDialogs::apply_parent_keep_above(dialog, parent_win);
     Gtk::Button button_rotate_90_ccw;
     button_rotate_90_ccw.set_image_from_icon_name("ct_rotate-left", Gtk::ICON_SIZE_DND);
     button_rotate_90_ccw.set_tooltip_text(_("Rotate Left"));
@@ -469,6 +471,7 @@ bool CtDialogs::codeboxhandle_dialog(CtMainWin* pCtMainWin,
 
     dialog.set_default_size(300, -1);
     dialog.set_position(Gtk::WIN_POS_CENTER_ON_PARENT);
+    CtDialogs::apply_parent_keep_above(dialog, *pCtMainWin);
 
     CtConfig* pConfig = pCtMainWin->get_ct_config();
 
@@ -655,6 +658,7 @@ CtDialogs::TableHandleResp CtDialogs::table_handle_dialog(CtMainWin* pCtMainWin,
 
     dialog.set_position(Gtk::WindowPosition::WIN_POS_CENTER_ON_PARENT);
     dialog.set_default_size(300, -1);
+    CtDialogs::apply_parent_keep_above(dialog, *pCtMainWin);
 
     auto pCtConfig = pCtMainWin->get_ct_config();
     auto label_rows = Gtk::Label{_("Rows")};

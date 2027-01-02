@@ -1,7 +1,7 @@
 /*
  * ct_dialogs_link.cc
  *
- * Copyright 2009-2026
+ * Copyright 2009-2027
  * Giuseppe Penone <giuspen@gmail.com>
  * Evgenii Gurianov <https://github.com/txe>
  *
@@ -355,6 +355,7 @@ bool CtDialogs::link_handle_dialog(CtMainWin& ctMainWin,
 
     dialog.set_position(Gtk::WindowPosition::WIN_POS_CENTER_ON_PARENT);
     dialog.set_default_size(700, 500);
+    CtDialogs::apply_parent_keep_above(dialog, ctMainWin);
 
     Gtk::Box hbox_webs{Gtk::ORIENTATION_HORIZONTAL, 5/*spacing*/};
     Gtk::Image image_webs;

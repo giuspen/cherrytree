@@ -1,7 +1,7 @@
 /*
  * ct_dialogs_sel_node.cc
  *
- * Copyright 2009-2025
+ * Copyright 2009-2027
  * Giuseppe Penone <giuspen@gmail.com>
  * Evgenii Gurianov <https://github.com/txe>
  *
@@ -204,6 +204,7 @@ gint64 CtDialogs::dialog_selnode(CtMainWin* pCtMainWin, const Glib::ustring& ent
     Gtk::Dialog popup_dialog("", *pCtMainWin, Gtk::DialogFlags::DIALOG_MODAL | Gtk::DialogFlags::DIALOG_DESTROY_WITH_PARENT);
     popup_dialog.set_transient_for(*pCtMainWin);
     popup_dialog.set_position(Gtk::WindowPosition::WIN_POS_CENTER_ON_PARENT);
+    CtDialogs::apply_parent_keep_above(popup_dialog, *pCtMainWin);
     popup_dialog.set_skip_taskbar_hint(true);
     popup_dialog.set_default_size(-1, 200);
     popup_dialog.set_size_request(-1, 350);

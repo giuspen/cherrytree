@@ -1,7 +1,7 @@
 /*
  * ct_pref_dlg.cc
  *
- * Copyright 2009-2026
+ * Copyright 2009-2027
  * Giuseppe Penone <giuspen@gmail.com>
  * Evgenii Gurianov <https://github.com/txe>
  *
@@ -93,6 +93,7 @@ CtPrefDlg::CtPrefDlg(CtMainWin* parent)
 #if GTKMM_MAJOR_VERSION >= 4
     get_content_area()->append(*pNotebook);
 #else
+    CtDialogs::apply_parent_keep_above(*this, *_pCtMainWin);
     get_content_area()->pack_start(*pNotebook);
     get_content_area()->show_all();
 #endif

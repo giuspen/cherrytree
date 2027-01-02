@@ -1,7 +1,7 @@
 /*
  * ct_dialogs_find.cc
  *
- * Copyright 2009-2026
+ * Copyright 2009-2027
  * Giuseppe Penone <giuspen@gmail.com>
  * Evgenii Gurianov <https://github.com/txe>
  *
@@ -105,6 +105,7 @@ void CtDialogs::dialog_search(CtMainWin* pCtMainWin,
 
     pDialog->set_position(Gtk::WIN_POS_CENTER_ON_PARENT);
     pDialog->set_default_size(400, -1);
+    CtDialogs::apply_parent_keep_above(*pDialog, *pCtMainWin);
 
     auto search_combo = Gtk::manage(new Gtk::ComboBoxText{true/*has_entry*/});
     auto search_entry = dynamic_cast<Gtk::Entry*>(search_combo->get_entry());
@@ -816,6 +817,7 @@ void CtDialogs::no_matches_dialog(CtMainWin* pCtMainWin,
 
     dialog.set_position(Gtk::WindowPosition::WIN_POS_CENTER_ON_PARENT);
     dialog.set_default_size(300, -1);
+    CtDialogs::apply_parent_keep_above(dialog, *pCtMainWin);
     Gtk::Label message_label{message};
     message_label.set_use_markup(true);
     message_label.set_margin_start(3);
@@ -1012,6 +1014,7 @@ void CtDialogs::match_dialog(const std::string& str_find,
                                           Gtk::DialogFlags::DIALOG_DESTROY_WITH_PARENT};
     s_state.pMatchStoreDialog = pMatchesDialog;
     pMatchesDialog->set_transient_for(*pCtMainWin);
+    CtDialogs::apply_parent_keep_above(*pMatchesDialog, *pCtMainWin);
     if (rModel->dlg_size[0] > 0) {
         pMatchesDialog->set_default_size(rModel->dlg_size[0], rModel->dlg_size[1]);
         pMatchesDialog->move(rModel->dlg_pos[0], rModel->dlg_pos[1]);
@@ -1258,6 +1261,7 @@ void CtDialogs::iterated_find_dialog(CtMainWin* pCtMainWin, CtSearchState& s_sta
                                        *pCtMainWin,
                                        Gtk::DialogFlags::DIALOG_DESTROY_WITH_PARENT};
         pDialog->set_transient_for(*pCtMainWin);
+        CtDialogs::apply_parent_keep_above(*pDialog, *pCtMainWin);
         auto button_close = pDialog->add_button(_("Close"), 0);
         auto button_find_bw = pDialog->add_button(_("Find Previous"), 4);
         auto button_find_fw = pDialog->add_button(_("Find Next"), 1);

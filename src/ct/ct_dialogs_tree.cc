@@ -1,7 +1,7 @@
 /*
  * ct_dialogs_tree.cc
  *
- * Copyright 2009-2026
+ * Copyright 2009-2027
  * Giuseppe Penone <giuspen@gmail.com>
  * Evgenii Gurianov <https://github.com/txe>
  *
@@ -360,6 +360,7 @@ bool CtDialogs::node_prop_dialog(const Glib::ustring &title,
 
     dialog.set_default_size(300, -1);
     dialog.set_position(Gtk::WindowPosition::WIN_POS_CENTER_ON_PARENT);
+    CtDialogs::apply_parent_keep_above(dialog, *pCtMainWin);
     auto name_entry = Gtk::manage(new Gtk::Entry);
     name_entry->set_text(nodeData.name);
 
@@ -709,6 +710,7 @@ Gtk::TreeModel::iterator CtDialogs::choose_node_dialog(CtMainWin* pCtMainWin,
 
     dialog.set_position(Gtk::WindowPosition::WIN_POS_CENTER_ON_PARENT);
     dialog.set_default_size(600, 500);
+    CtDialogs::apply_parent_keep_above(dialog, *pCtMainWin);
     Gtk::TreeView treeview_2{pCtTreeStore->get_store()};
     treeview_2.set_headers_visible(false);
     treeview_2.set_search_column(1);
@@ -801,6 +803,7 @@ CtExporting CtDialogs::selnode_selnodeandsub_alltree_dialog(Gtk::Window& parent,
                        parent,
                        Gtk::DialogFlags::DIALOG_MODAL | Gtk::DialogFlags::DIALOG_DESTROY_WITH_PARENT};
     dialog.set_transient_for(parent);
+    CtDialogs::apply_parent_keep_above(dialog, parent);
 
     (void)CtMiscUtil::dialog_add_button(&dialog, _("Cancel"), Gtk::RESPONSE_REJECT, "ct_cancel");
     (void)CtMiscUtil::dialog_add_button(&dialog, _("OK"), Gtk::RESPONSE_ACCEPT, "ct_done", true/*isDefault*/);

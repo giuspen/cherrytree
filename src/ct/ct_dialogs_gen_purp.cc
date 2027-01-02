@@ -152,6 +152,7 @@ Gtk::TreeModel::iterator CtDialogs::choose_item_dialog(Gtk::Window& parent,
                        parent,
                        Gtk::DialogFlags::DIALOG_MODAL | Gtk::DialogFlags::DIALOG_DESTROY_WITH_PARENT};
     dialog.set_transient_for(parent);
+    CtDialogs::apply_parent_keep_above(dialog, parent);
     (void)CtMiscUtil::dialog_add_button(&dialog, _("Cancel"), Gtk::RESPONSE_REJECT, "ct_cancel");
     (void)CtMiscUtil::dialog_add_button(&dialog, _("OK"), Gtk::RESPONSE_ACCEPT, "ct_done", true/*isDefault*/);
     dialog.set_position(Gtk::WindowPosition::WIN_POS_CENTER_ON_PARENT);
@@ -270,6 +271,7 @@ Glib::ustring CtDialogs::img_n_entry_dialog(Gtk::Window& parent,
     (void)CtMiscUtil::dialog_add_button(&dialog, _("Cancel"), Gtk::RESPONSE_REJECT, "ct_cancel");
     (void)CtMiscUtil::dialog_add_button(&dialog, _("OK"), Gtk::RESPONSE_ACCEPT, "ct_done", true/*isDefault*/);
     dialog.set_position(Gtk::WindowPosition::WIN_POS_CENTER_ON_PARENT);
+    CtDialogs::apply_parent_keep_above(dialog, parent);
     dialog.set_default_size(300, -1);
     Gtk::Image image;
     image.set_from_icon_name(img_stock, Gtk::ICON_SIZE_BUTTON);
@@ -333,6 +335,7 @@ std::time_t CtDialogs::date_select_dialog(Gtk::Window& parent,
                        parent,
                        Gtk::DialogFlags::DIALOG_MODAL | Gtk::DialogFlags::DIALOG_DESTROY_WITH_PARENT};
     dialog.set_transient_for(parent);
+    CtDialogs::apply_parent_keep_above(dialog, parent);
     (void)CtMiscUtil::dialog_add_button(&dialog, _("Cancel"), Gtk::RESPONSE_REJECT, "ct_cancel");
     (void)CtMiscUtil::dialog_add_button(&dialog, _("OK"), Gtk::RESPONSE_ACCEPT, "ct_done", true/*isDefault*/);
     dialog.set_position(Gtk::WindowPosition::WIN_POS_CENTER_ON_PARENT);
@@ -411,6 +414,7 @@ CtDialogs::CtPickDlgState CtDialogs::colour_pick_dialog(CtMainWin* pCtMainWin,
     Gtk::ColorChooserDialog dialog{title};
     dialog.set_transient_for(*pCtMainWin);
     dialog.set_modal(true);
+    CtDialogs::apply_parent_keep_above(dialog, *pCtMainWin);
     dialog.property_destroy_with_parent() = true;
     dialog.set_position(Gtk::WindowPosition::WIN_POS_CENTER_ON_PARENT);
     // The ColorChooserDialog adds Cancel and Select Color buttons internally using plain text
@@ -647,6 +651,22 @@ CtDialogs::CtPickDlgState CtDialogs::colour_pick_dialog(CtMainWin* pCtMainWin,
 #endif
 }
 
+#if GTK_MAJOR_VERSION < 4
+void CtDialogs::apply_parent_keep_above(Gtk::Window& dialog, Gtk::Window& parent)
+{
+    Gtk::Window* pCurr = &parent;
+    while (pCurr) {
+        if (auto* pMainWin = dynamic_cast<CtMainWin*>(pCurr)) {
+            if (pMainWin->is_always_on_top()) {
+                dialog.set_keep_above(true);
+            }
+            return;
+        }
+        pCurr = pCurr->get_transient_for();
+    }
+}
+#endif
+
 // Returns True if the user presses OK
 bool CtDialogs::question_dialog(const Glib::ustring& message,
                                 Gtk::Window& parent)
@@ -656,6 +676,7 @@ bool CtDialogs::question_dialog(const Glib::ustring& message,
     dialog.set_title(_("Question"));
     dialog.set_position(Gtk::WindowPosition::WIN_POS_CENTER_ON_PARENT);
     dialog.property_destroy_with_parent() = true;
+    CtDialogs::apply_parent_keep_above(dialog, parent);
     auto* pBtnYes = static_cast<Gtk::Button*>(dialog.get_widget_for_response(Gtk::RESPONSE_YES));
     pBtnYes->set_image_from_icon_name("ct_done", Gtk::ICON_SIZE_BUTTON);
     pBtnYes->set_always_show_image(true);
@@ -682,6 +703,7 @@ void CtDialogs::info_dialog(const Glib::ustring& message,
     dialog.set_title(_("Info"));
     dialog.set_position(Gtk::WindowPosition::WIN_POS_CENTER_ON_PARENT);
     dialog.property_destroy_with_parent() = true;
+    CtDialogs::apply_parent_keep_above(dialog, parent);
     auto* pBtnOkInfo = static_cast<Gtk::Button*>(dialog.get_widget_for_response(Gtk::RESPONSE_OK));
     pBtnOkInfo->set_image_from_icon_name("ct_done", Gtk::ICON_SIZE_BUTTON);
     pBtnOkInfo->set_always_show_image(true);
@@ -701,6 +723,7 @@ void CtDialogs::warning_dialog(const Glib::ustring& message,
     dialog.set_title(_("Warning"));
     dialog.set_position(Gtk::WindowPosition::WIN_POS_CENTER_ON_PARENT);
     dialog.property_destroy_with_parent() = true;
+    CtDialogs::apply_parent_keep_above(dialog, parent);
     auto* pBtnOkWarn = static_cast<Gtk::Button*>(dialog.get_widget_for_response(Gtk::RESPONSE_OK));
     pBtnOkWarn->set_image_from_icon_name("ct_done", Gtk::ICON_SIZE_BUTTON);
     pBtnOkWarn->set_always_show_image(true);
@@ -720,6 +743,7 @@ void CtDialogs::error_dialog(const Glib::ustring& message,
     dialog.set_title(_("Error"));
     dialog.set_position(Gtk::WindowPosition::WIN_POS_CENTER_ON_PARENT);
     dialog.property_destroy_with_parent() = true;
+    CtDialogs::apply_parent_keep_above(dialog, parent);
     auto* pBtnOkErr = static_cast<Gtk::Button*>(dialog.get_widget_for_response(Gtk::RESPONSE_OK));
     pBtnOkErr->set_image_from_icon_name("ct_done", Gtk::ICON_SIZE_BUTTON);
     pBtnOkErr->set_always_show_image(true);
@@ -893,6 +917,7 @@ std::string CtDialogs::folder_save_as_dialog(Gtk::Window* pParentWin, const CtFi
 #else
     // GTK4 minimal: use SELECT_FOLDER instead of create folder
     auto chooser = std::make_unique<Gtk::FileChooserDialog>(*pParentWin, _("Save To Folder"), Gtk::FILE_CHOOSER_ACTION_CREATE_FOLDER);
+    CtDialogs::apply_parent_keep_above(*chooser, *pParentWin);
     (void)CtMiscUtil::dialog_add_button(chooser.get(), _("Cancel"), Gtk::RESPONSE_CANCEL, "ct_cancel");
     (void)CtMiscUtil::dialog_add_button(chooser.get(), _("Save"), Gtk::RESPONSE_ACCEPT, "ct_save-as");
     chooser->property_destroy_with_parent() = true;

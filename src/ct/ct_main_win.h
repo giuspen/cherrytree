@@ -287,7 +287,17 @@ public:
 #endif /* GTKMM_MAJOR_VERSION < 4 && !defined(GTKMM_DISABLE_DEPRECATED) */
 
 #if GTKMM_MAJOR_VERSION < 4
-    void toggle_always_on_top() { _alwaysOnTop = not _alwaysOnTop; set_keep_above(_alwaysOnTop); }
+    void toggle_always_on_top() {
+        _alwaysOnTop = not _alwaysOnTop;
+        const bool keepAbove = _alwaysOnTop;
+        // Defer so the menu popup releases its grab before Win32 changes Z-order.
+        Glib::signal_idle().connect_once([this, keepAbove](){
+            if (keepAbove == _alwaysOnTop) {
+                set_keep_above(keepAbove);
+            }
+        });
+    }
+    bool is_always_on_top() const { return _alwaysOnTop; }
 #endif /* GTKMM_MAJOR_VERSION < 4 */
 
     void resetAutoSaveCounter() { if (_autoSaveCounter) { _autoSaveCounter = 0; spdlog::debug("autoSaveCounter->0"); } }

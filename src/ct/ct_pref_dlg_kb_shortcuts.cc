@@ -1,7 +1,7 @@
 /*
  * ct_pref_dlg_kb_shortcuts.cc
  *
- * Copyright 2009-2026
+ * Copyright 2009-2027
  * Giuseppe Penone <giuspen@gmail.com>
  * Evgenii Gurianov <https://github.com/txe>
  *
@@ -228,6 +228,7 @@ bool CtPrefDlg::edit_shortcut_dialog(std::string& shortcut, const std::string& d
     (void)CtMiscUtil::dialog_add_button(&dialog, _("Cancel"), Gtk::ResponseType::REJECT, "ct_cancel");
     (void)CtMiscUtil::dialog_add_button(&dialog, _("OK"), Gtk::ResponseType::ACCEPT, "ct_done", true/*isDefault*/);
 #else
+    CtDialogs::apply_parent_keep_above(dialog, *this);
     (void)CtMiscUtil::dialog_add_button(&dialog, _("Cancel"), Gtk::RESPONSE_REJECT, "ct_cancel");
     (void)CtMiscUtil::dialog_add_button(&dialog, _("OK"), Gtk::RESPONSE_ACCEPT, "ct_done", true/*isDefault*/);
 #endif

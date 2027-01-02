@@ -1,7 +1,7 @@
 /*
  * ct_dialogs.cc
  *
- * Copyright 2009-2026
+ * Copyright 2009-2027
  * Giuseppe Penone <giuspen@gmail.com>
  * Evgenii Gurianov <https://github.com/txe>
  *
@@ -451,6 +451,7 @@ void CtDialogs::bookmarks_handle_dialog(CtMainWin* pCtMainWin)
 
     dialog.set_position(Gtk::WindowPosition::WIN_POS_CENTER_ON_PARENT);
     dialog.set_default_size(500, 400);
+    CtDialogs::apply_parent_keep_above(dialog, *pCtMainWin);
 
     Glib::RefPtr<CtChooseDialogTreeStore> pModel = CtChooseDialogTreeStore::create();
     for (const gint64 node_id : bookmarks) {
@@ -819,6 +820,7 @@ bool CtDialogs::choose_data_storage_dialog(CtMainWin* pCtMainWin, CtStorageSelec
 
     dialog.set_default_size(350, -1);
     dialog.set_position(Gtk::WIN_POS_CENTER_ON_PARENT);
+    CtDialogs::apply_parent_keep_above(dialog, *pCtMainWin);
 
     Gtk::RadioButton radiobutton_sqlite_not_protected(Glib::ustring{_("Single SQLite File")} + " (.ctb)");
     Gtk::RadioButton::Group rbGroup = radiobutton_sqlite_not_protected.get_group();
@@ -1014,6 +1016,7 @@ CtYesNoCancel CtDialogs::exit_save_dialog(CtMainWin& ct_main_win)
 
     dialog.set_default_size(350, 150);
     dialog.set_position(Gtk::WindowPosition::WIN_POS_CENTER_ON_PARENT);
+    CtDialogs::apply_parent_keep_above(dialog, ct_main_win);
     Gtk::Image image;
     image.set_from_icon_name("ct_warning", Gtk::ICON_SIZE_DIALOG);
     Gtk::Label label(Glib::ustring("<b>")+_("The Current Document was Updated.")+"</b>\n\n<b>"+_("Do you want to Save the Changes?")+"</b>");
@@ -1067,6 +1070,7 @@ Gtk::Button* pButtonCancel = CtMiscUtil::dialog_add_button(&dialog, _("Cancel"),
 
     dialog.set_default_size(350, 150);
     dialog.set_position(Gtk::WindowPosition::WIN_POS_CENTER_ON_PARENT);
+    CtDialogs::apply_parent_keep_above(dialog, ct_main_win);
     Gtk::Image image;
     image.set_from_icon_name(ct_main_win.get_code_icon_name(syntax_highl), Gtk::ICON_SIZE_DIALOG);
     image.set_tooltip_text(syntax_highl);
@@ -1142,7 +1146,7 @@ void CtDialogs::dialog_about(Gtk::Window& parent, Glib::RefPtr<Gdk::Pixbuf> icon
     auto* dialog = new Gtk::AboutDialog();
     dialog->set_program_name("CherryTree");
     dialog->set_version(CtConst::CT_VERSION);
-    dialog->set_copyright("Copyright © 2009-2026\n"
+    dialog->set_copyright("Copyright © 2009-2027\n"
                          "Giuseppe Penone <giuspen@gmail.com>\n"
                          "Evgenii Gurianov <https://github.com/txe>");
     dialog->set_comments(_("A Hierarchical Note Taking Application, featuring Rich Text and Syntax Highlighting"));
@@ -1200,7 +1204,7 @@ MA 02110-1301, USA.
     auto dialog = Gtk::AboutDialog();
     dialog.set_program_name("CherryTree");
     dialog.set_version(CtConst::CT_VERSION);
-    dialog.set_copyright("Copyright © 2009-2026\n"
+    dialog.set_copyright("Copyright © 2009-2027\n"
                          "Giuseppe Penone <giuspen@gmail.com>\n"
                          "Evgenii Gurianov <https://github.com/txe>");
     dialog.set_comments(_("A Hierarchical Note Taking Application, featuring Rich Text and Syntax Highlighting"));
@@ -1256,6 +1260,7 @@ void CtDialogs::summary_info_dialog(CtMainWin* pCtMainWin, const CtSummaryInfo& 
 
     dialog.set_default_size(400, 300);
     dialog.set_position(Gtk::WindowPosition::WIN_POS_CENTER_ON_PARENT);
+    CtDialogs::apply_parent_keep_above(dialog, *pCtMainWin);
     Gtk::Grid grid;
     grid.property_margin() = 6;
     grid.set_row_spacing(4);
